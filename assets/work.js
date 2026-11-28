@@ -131,4 +131,17 @@
   });
 
   window.addEventListener('resize', function () { clampT(); apply(); });
+
+  /* the hint has to name the gesture the device actually has:
+     a finger does not press Esc, and a phone has no drag-the-mouse */
+  var hint = document.querySelector('.wp-zoomnote');
+  if (hint) {
+    var touchOnly = window.matchMedia('(hover: none)').matches || window.innerWidth <= 900;
+    if (touchOnly) {
+      hint.setAttribute('data-en', 'Tap the work to inspect it at 2× · drag to move · tap again to step back');
+      hint.setAttribute('data-kr', '작품을 누르면 2배로 확대 · 끌어서 이동 · 다시 누르면 원래대로');
+      var lk = document.documentElement.lang === 'ko' ? 'data-kr' : 'data-en';
+      hint.textContent = hint.getAttribute(lk);
+    }
+  }
 })();

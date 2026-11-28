@@ -308,6 +308,11 @@
     if (ui) ui.setAttribute('aria-pressed', u === 'in' ? 'true' : 'false');
     if (wlabel && wlabel.classList.contains('on')) showLabel(wlabel.dataset.i);
     if (lb && lb.classList.contains('open')) render(lbIndex);
+    /* the curated grid prints its dimensions in the caption, so it is set again in the new unit */
+    if (grid && !grid.hidden) buildGrid();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-unit]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-unit') === u ? 'true' : 'false');
+    });
   }
   var ucm = document.getElementById('unit-cm'), uin = document.getElementById('unit-in');
   if (ucm) ucm.addEventListener('click', function () { applyUnit('cm'); });
@@ -372,6 +377,9 @@
       var b = e.target.closest ? e.target.closest('[data-filter]') : null;
       if (b) applyFilter(b.dataset.filter);
     });
+    Array.prototype.forEach.call(mSheet.querySelectorAll('[data-unit]'), function (b) {
+      b.addEventListener('click', function () { applyUnit(b.getAttribute('data-unit')); });
+    });
     document.addEventListener('langchange', function () {
       Array.prototype.forEach.call(mBody.querySelectorAll('[data-en][data-kr]'), function (el) {
         el.textContent = el.getAttribute(langNow() === 'kr' ? 'data-kr' : 'data-en') || el.textContent;
@@ -392,6 +400,17 @@
       btns[i].setAttribute('aria-pressed', btns[i].dataset.filter === activeFilter ? 'true' : 'false');
     }
     if (mValue) mValue.textContent = labelFor(activeFilter);
+    /* the chapter strip scrolls sideways on a phone: bring the chosen chapter into view */
+    if (stripEl && stripEl.scrollWidth > stripEl.clientWidth + 4) {
+      var act = stripEl.querySelector('[data-filter="' + activeFilter + '"]');
+      if (act) {
+        var box = stripEl.getBoundingClientRect();
+        var rb = act.getBoundingClientRect();
+        if (rb.left < box.left || rb.right > box.right) {
+          stripEl.scrollTo({ left: stripEl.scrollLeft + (rb.left - box.left) - 22, behavior: 'smooth' });
+        }
+      }
+    }
   }
 
   var viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
@@ -858,7 +877,7 @@
 
   var SERIES_LABEL = {
     cc: { en: 'Delegated Consciousness', kr: '위임된 의식' },
-    frame: { en: 'Frame – We Are Always Confined', kr: 'Frame – 우리는 늘 갇혀 있다' },
+    frame: { en: 'Frame', kr: 'Frame' },
     tp: { en: 'Tremors of Countless Particles', kr: '무수한 입자의 떨림' },
     sil: { en: 'Silhouette', kr: '실루엣' },
     bird: { en: 'Like a Bird with a Broken Leg', kr: '다리가 부러진 새처럼' },
@@ -878,8 +897,8 @@
   function seriesLabel(w) {
     var k = langNow();
     var sl = SERIES_LABEL[w.series];
-    if (!sl && /^y\d{4}$/.test(w.series)) sl = { en: w.series.slice(1), kr: w.series.slice(1) };
-    if (!sl) sl = { en: '', kr: '' };
+    /* a year bucket is not a series: the label's third line already opens with the year */
+    if (!sl) return '';
     var name = k === 'kr' ? sl.kr : sl.en;
     if (w.series === 'short' && w.grp && GRP_LABEL[w.grp]) {
       var g = GRP_LABEL[w.grp];
@@ -904,7 +923,9 @@
     var line2 = [med, st].filter(Boolean).join(' · ');
     if (!line2) line2 = (k === 'kr' ? '재료와 크기 문의' : 'Medium and dimensions on request');
     if (lbLine2) lbLine2.textContent = line2;
-    if (lbLine3) lbLine3.textContent = [w.year, seriesLabel(w)].filter(Boolean).join(' · ');
+    var slabel = seriesLabel(w);
+    if (slabel && slabel === lbTitle.textContent) slabel = '';
+    if (lbLine3) lbLine3.textContent = [w.year, slabel].filter(Boolean).join(' · ');
     var title = k === 'kr' ? w.title_kr : w.title_en;
     var subj = (k === 'kr' ? '[작품 문의] ' : 'Inquiry: ') + title + ' (' + w.year + (st ? ', ' + st : '') + ')';
     var body = (k === 'kr'
@@ -967,7 +988,14 @@
   lb.querySelector('.lb-close').addEventListener('click', close);
   lb.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
   lb.querySelector('.lb-next').addEventListener('click', function () { step(1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  /* on a phone the work fills the stage, so a tap on the painting itself dismisses it;
+     a swipe is a step, and the click that follows a swipe is swallowed */
+  var swiped = false;
+  lb.addEventListener('click', function (e) {
+    if (swiped) { swiped = false; return; }
+    var t = e.target;
+    if (t === lb || t.classList.contains('lb-stage') || t.id === 'lb-img' || t.classList.contains('lb-bar')) close();
+  });
 
   var tx = 0, ty = 0;
   var lbStage = lb.querySelector('.lb-stage');
@@ -979,7 +1007,11 @@
     lbStage.addEventListener('touchend', function (e) {
       var dx = e.changedTouches[0].clientX - tx;
       var dy = e.changedTouches[0].clientY - ty;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        step(dx < 0 ? 1 : -1);
+        swiped = true;
+        window.setTimeout(function () { swiped = false; }, 500);
+      }
     }, { passive: true });
   }
 
