@@ -1,4 +1,4 @@
-/* E.ZY — site behaviour
+/* Lee Ji Hwan · Studio E.ZY — site behaviour
    language · header · menu · reveal · the room · works filter · lightbox */
 (function () {
   'use strict';
@@ -10,12 +10,12 @@
   /* ---------------- language ---------------- */
   var STORE = 'ezy-lang';
   var titles = {
-    'index.html':   { en: 'E.ZY — Lee Ji Hwan', kr: 'E.ZY — 이지환' },
-    'works.html':   { en: 'Works — E.ZY', kr: '작품 — E.ZY' },
-    'series.html':  { en: 'Series — E.ZY', kr: '연작 — E.ZY' },
-    'archive.html': { en: 'Archive — E.ZY', kr: '아카이브 — E.ZY' },
-    'about.html':   { en: 'About — E.ZY', kr: '소개 — E.ZY' },
-    '404.html':     { en: 'Page not found — E.ZY', kr: '페이지를 찾을 수 없습니다 — E.ZY' }
+    'index.html':   { en: 'Lee Ji Hwan — Studio E.ZY', kr: '이지환 — Studio E.ZY' },
+    'works.html':   { en: 'Works — Lee Ji Hwan', kr: '작품 — 이지환' },
+    'series.html':  { en: 'Series — Lee Ji Hwan', kr: '연작 — 이지환' },
+    'archive.html': { en: 'Archive — Lee Ji Hwan', kr: '아카이브 — 이지환' },
+    'about.html':   { en: 'About — Lee Ji Hwan', kr: '소개 — 이지환' },
+    '404.html':     { en: 'Page not found — Lee Ji Hwan', kr: '페이지를 찾을 수 없습니다 — 이지환' }
   };
 
   function readLang() {
@@ -933,7 +933,7 @@
       : 'I am writing about ' + title + ' (' + [w.year, w.medium_en, st].filter(Boolean).join(', ') + ').\n\n');
     lbInquire.href = 'mailto:e.zy@kakao.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body + (k === 'kr' ? '성함:\n소속:\n\n감사합니다.' : 'Name:\nAffiliation:\n\nThank you.'));
     lbPress.href = w.img;
-    lbPress.setAttribute('download', 'E.ZY_' + w.id + '.jpg');
+    lbPress.setAttribute('download', 'Lee_Ji_Hwan_' + w.id + '.jpg');
     if (lbMore) {
       if (w.page) {
         lbMore.href = w.page;
