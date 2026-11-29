@@ -1,4 +1,4 @@
-/* Lee Ji Hwan · Studio E.ZY — work page: inspect the work at 2×
+/* Lee Ji Hwan — work page: inspect the work at 2×
    click / tap = 2× and back · drag = move · double click = reset
    wheel is deliberately not used (it fights the scroll) · pinch on touch */
 (function () {
