@@ -242,17 +242,24 @@ html[lang="ko"] .room-cap .m{font-family:var(--kr-serif);font-style:normal;font-
 }
 html[lang="ko"] .room-next{font-size:12px}
 .room-next:hover{color:rgba(var(--ink),.86)}
-/* mobile: the room ends where the painting and its label end — no 100svh void */
-@media (max-width:640px){
-  .room{min-height:0;padding-top:calc(var(--head) + 4px)}
-  .room-inner{justify-content:flex-start;padding-top:0}
+/* mobile: the first screen is the room alone — painting centred between the header
+   and the foot bar, and the statement begins only after a full screen.
+   100svh is the small viewport of iOS Safari (toolbar shown), so nothing of the
+   statement can reach the opening screen; 100vh is the fallback for older browsers. */
+@media (max-width:768px){
+  .room{min-height:100vh;min-height:100svh;padding-top:calc(var(--head-h) + 22px)}
+  .room-inner{flex:1 1 auto;justify-content:center;padding:0 var(--edge)}
   .room-stage{min-height:0}
-  .room-stage img{max-width:92vw;max-height:54vh}
-  .room-cap{margin-top:24px;min-height:0;gap:6px}
+  .room-stage img{max-width:92vw;max-height:54vh;max-height:54svh}
+  .room-cap{margin-top:clamp(18px,3vh,26px);min-height:0;gap:6px;padding:0}
   .room-cap .t{font-size:17px;line-height:1.45}
   .room-cap .m,.room-cap .y{font-size:12px}
-  .room-foot{grid-template-columns:1fr auto;align-items:center;padding:14px var(--edge) 6px}
-  .room-place,.room-cue{display:none}
+  .room-foot{
+    grid-template-columns:1fr auto;align-items:center;
+    padding:8px var(--edge) max(20px,env(safe-area-inset-bottom));
+  }
+  .room-place{display:none}
+  .room-cue{display:inline-flex;align-items:center;justify-self:start;min-height:44px;font-size:13px}
   .room-next{justify-self:end;font-size:12px;min-height:44px;display:inline-flex;align-items:center}
   .section{padding-top:clamp(56px,8vh,84px)}
   .section--tight{padding-top:clamp(46px,6vh,72px)}
