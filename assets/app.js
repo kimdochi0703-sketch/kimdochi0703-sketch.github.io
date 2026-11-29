@@ -1,4 +1,4 @@
-/* Lee Ji Hwan · Studio E.ZY — site behaviour
+/* Lee Ji Hwan — site behaviour
    language · header · menu · reveal · the room · works filter · lightbox */
 (function () {
   'use strict';
@@ -10,7 +10,7 @@
   /* ---------------- language ---------------- */
   var STORE = 'ezy-lang';
   var titles = {
-    'index.html':   { en: 'Lee Ji Hwan — Studio E.ZY', kr: '이지환 — Studio E.ZY' },
+    'index.html':   { en: 'Lee Ji Hwan — Painter, Seoul', kr: '이지환 — 회화, 서울' },
     'works.html':   { en: 'Works — Lee Ji Hwan', kr: '작품 — 이지환' },
     'series.html':  { en: 'Series — Lee Ji Hwan', kr: '연작 — 이지환' },
     'archive.html': { en: 'Archive — Lee Ji Hwan', kr: '아카이브 — 이지환' },
