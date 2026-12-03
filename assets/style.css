@@ -1,5 +1,5 @@
 /* =========================================================
-   E.ZY — Lee Ji Hwan · studio-ezy.com
+   Lee Ji Hwan · studio-ezy.com
    The dark room: one painting in a dark space, wall-label captions.
    No rules, no numbers, no boxes, no labels. Space divides.
    Display: Cormorant Garamond · Noto Serif KR
@@ -987,6 +987,7 @@ html[lang="ko"] .wp-label p{font-size:13.5px;letter-spacing:-.005em}
 .wp-label .wp-series a{color:rgba(var(--ink),.64);border-bottom:1px solid rgba(var(--ink),.16);transition:color .3s,border-color .3s}
 .wp-label .wp-series a:hover{color:rgba(var(--ink),.94);border-color:rgba(var(--ink),.45)}
 .wp-label .wp-ask{color:rgba(var(--ink),.5)}
+.wp-label .wp-install{margin-top:7px;color:rgba(var(--ink),.5)}
 .wp-actions{margin-top:clamp(24px,3vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:13px}
 .wp-inquire{font-size:12.5px;color:rgba(var(--ink),.76);border-bottom:1px solid rgba(var(--ink),.22);padding-bottom:3px;transition:color .3s,border-color .3s}
 .wp-inquire:hover{color:rgba(var(--ink),1);border-color:rgba(var(--ink),.66)}
@@ -1139,3 +1140,47 @@ html[lang="ko"] .lb-label p{font-size:13.5px;letter-spacing:-.005em}
   body{background:#fff;color:#111}
   .prose p,.year p,.serie-body p,.about-text p{color:#333}
 }
+
+
+/* ---------- works: static links to the pages that have one ---------- */
+.works-deeplinks{
+  max-width:var(--max);margin:0 auto;
+  padding:clamp(64px,8vw,110px) var(--edge) 0;
+}
+.works-deeplinks .deeplinks-label{
+  font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.02em;
+  color:rgba(var(--ink),.42);margin:0 0 18px;
+}
+html[lang="ko"] .works-deeplinks .deeplinks-label{font-family:var(--kr-serif);font-style:normal;font-size:11.5px;letter-spacing:.02em}
+.works-deeplinks ul{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:2px clamp(20px,3vw,52px);
+}
+.works-deeplinks a{
+  display:inline-block;font-size:12px;line-height:2.1;color:rgba(var(--ink),.55);text-decoration:none;
+  border-bottom:1px solid transparent;transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.works-deeplinks a:hover{color:rgba(var(--ink),.94);border-bottom-color:rgba(var(--ink),.34)}
+@media (max-width:1100px){.works-deeplinks ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.works-deeplinks ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,3vw,30px)}.works-deeplinks a{font-size:11.5px;line-height:2.2}}
+@media (max-width:430px){.works-deeplinks ul{grid-template-columns:minmax(0,1fr)}.works-deeplinks a{font-size:11.5px;line-height:2.15}}
+
+/* ---------- contact page ---------- */
+.contact-body{
+  max-width:var(--max);margin:0 auto;
+  padding:clamp(44px,6vw,84px) var(--edge) clamp(80px,11vh,140px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(32px,4vw,52px) clamp(40px,7vw,110px);align-content:start;
+}
+.contact-body h2{
+  font-family:var(--serif);font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(var(--ink),.46);margin:0 0 10px;
+}
+html[lang="ko"] .contact-body h2{font-family:var(--kr-serif);font-size:12px;letter-spacing:.09em}
+.contact-body p{margin:0;font-size:14px;line-height:1.9;color:rgba(var(--ink),.66);max-width:34em}
+.contact-body a:link,.contact-body a:visited{color:rgba(var(--ink),.86);text-decoration:none;border-bottom:1px solid rgba(var(--ink),.22)}
+.contact-body a:hover{border-bottom-color:rgba(var(--ink),.6)}
+.contact-body .contact-line{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:15px}
+html[lang="ko"] .contact-body .contact-line{font-family:var(--kr-serif);font-style:normal;font-size:14px}
+@media (max-width:760px){.contact-body{grid-template-columns:minmax(0,1fr)}}
