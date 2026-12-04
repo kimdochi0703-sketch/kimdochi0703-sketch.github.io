@@ -10,11 +10,11 @@
   /* ---------------- language ---------------- */
   var STORE = 'ezy-lang';
   var titles = {
-    'index.html':   { en: 'Lee Ji Hwan — Painter, Oil Pastel, Seoul', kr: '이지환 — 회화, 오일파스텔, 서울' },
-    'works.html':   { en: 'Works — Lee Ji Hwan, 2020–2026', kr: '작품 — 이지환, 2020–2026' },
+    'index.html':   { en: 'Lee Ji Hwan (이지환) — Painter, Oil Pastel, Seoul', kr: '이지환 (Lee Ji Hwan) — 회화, 오일파스텔, 서울' },
+    'works.html':   { en: 'Works — Lee Ji Hwan (이지환), 2020–2026', kr: '작품 — 이지환, 2020–2026' },
     'series.html':  { en: 'Series — Lee Ji Hwan', kr: '연작 — 이지환' },
     'archive.html': { en: 'Archive — Lee Ji Hwan', kr: '아카이브 — 이지환' },
-    'about.html':   { en: 'About — Lee Ji Hwan, Painter in Seoul', kr: '소개 — 이지환, 서울' },
+    'about.html':   { en: 'About — Lee Ji Hwan (이지환), Painter in Seoul', kr: '소개 — 이지환, 서울' },
     'inquiry.html': { en: 'Contact — Lee Ji Hwan', kr: '문의 — 이지환' },
     '404.html':     { en: 'Page not found — Lee Ji Hwan', kr: '페이지를 찾을 수 없습니다 — 이지환' }
   };
