@@ -152,18 +152,21 @@
     if (!a) return;
     var tEl = document.querySelector('.wp-title');
     var lEl = document.querySelector('.wp-line2');
+    var yEl = document.querySelector('.wp-line3');
     var cEl = document.querySelector('link[rel="canonical"]');
     var url = cEl ? cEl.getAttribute('href') : location.href;
     function build() {
       var kr = document.documentElement.getAttribute('data-lang') === 'kr';
       var t = tEl ? tEl.getAttribute(kr ? 'data-kr' : 'data-en') : '';
       var l = lEl ? lEl.getAttribute(kr ? 'data-kr' : 'data-en') : '';
+      var y = yEl ? (yEl.getAttribute(kr ? 'data-kr' : 'data-en') || '').split('·')[0].trim() : '';
+      if (y && l.indexOf(y) === -1) l = l ? l + ', ' + y : y;
       var subj = (kr ? '[작품 문의] ' : 'Enquiry: ') + t;
       var body = kr
         ? '안녕하세요. ' + t + (l ? ' (' + l + ')' : '') + ' 작품을 문의드립니다.\n' + url +
-          '\n\n성함:\n소속:\n\n감사합니다.'
-        : 'Hello,\n\nI am writing about ' + t + (l ? ', ' + l : '') + '.\n' + url +
-          '\n\nName:\nAffiliation:\nDelivery city:\n\nThank you.';
+          '\n\n성함:\n소속:\n이메일:\n\n감사합니다.'
+        : 'Hello,\n\nI am writing about ' + t + (l ? ' (' + l + ')' : '') + '.\n' + url +
+          '\n\nName:\nAffiliation:\nEmail:\nDelivery city:\n\nThank you.';
       a.href = 'mailto:e.zy@kakao.com?subject=' + encodeURIComponent(subj) +
                '&body=' + encodeURIComponent(body);
     }
