@@ -872,7 +872,6 @@
   var lbLine3 = document.getElementById('lb-line3');
   var lbInquire = document.getElementById('lb-inquire');
   var lbPress = document.getElementById('lb-press');
-  var lbMore = document.getElementById('lb-more');
   var lbIndex = -1;
   var lastFocus = null;
 
@@ -935,15 +934,6 @@
     lbInquire.href = 'mailto:e.zy@kakao.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body + (k === 'kr' ? '성함:\n소속:\n\n감사합니다.' : 'Name:\nAffiliation:\n\nThank you.'));
     lbPress.href = w.img;
     lbPress.setAttribute('download', 'Lee_Ji_Hwan_' + w.id + '.jpg');
-    if (lbMore) {
-      if (w.page) {
-        lbMore.href = w.page;
-        lbMore.hidden = false;
-        lbMore.querySelector('span').textContent = k === 'kr' ? '작품 페이지' : 'Work page';
-      } else {
-        lbMore.hidden = true;
-      }
-    }
   }
 
   function preload(i) {
