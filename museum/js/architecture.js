@@ -14,8 +14,9 @@
    2  FRAME GALLERY   x −3.6…3.6, z −4.8…2.4, h 5.40 m.  Lined limestone walls
                      with 20 mm corner / 25 mm base / 30 mm head shadow gaps;
                      a floating 2.4 × 3.394 m (1:√2) limestone tablet on the
-                     north wall; the work 1.20 × 0.90 m at centre y 2.00 m on an
-                     anodised tray, 64 mm proud of the wall; 4.8 × 3.0 m louvered
+                     north wall; the work 1.20 × 0.90 m at centre y 2.00 m — a
+                     mixed-media relief slab 48 mm thick hung directly on the
+                     tablet, no frame, 7 mm shadow gap; 4.8 × 3.0 m louvered
                      skylight (16 blades) + 3.0 × 0.3 m grazing slot; bench
                      2.4 × 0.46 × 0.44 m; closed bronze portal to Wing II in the
                      east wall with a 12 mm seam of light.
@@ -28,11 +29,12 @@
 
 import * as THREE from "../vendor/three.module.min.js";
 import {
-  createTextures, createMaterials, makeLabelTexture, makeLabelTextureCC, makeWallTextTexture,
-  makeSeriesWallTextTexture, makeEntrySignTexture, makePortalPlateTexture, makePortal3PlateTexture,
+  createTextures, createMaterials, makeLabelTexture, makeLabelTextureCC, makeLabelTextureW3, makeWallTextTexture,
+  makeSeriesWallTextTexture, makeSeriesWallTextTPTexture, makeSilenceWallTextTexture, makeEntrySignTexture,
+  makePortalPlateTexture, makePortal3PlateTexture, makePortal4PlateTexture,
   makeRoomPlateTexture, mulberry32, smoothstep,
 } from "./textures.js";
-import { WORKS, SERIES } from "./data.js";
+import { WORKS, SERIES, TOTAL } from "./data.js";
 
 const PI = Math.PI;
 
@@ -49,8 +51,11 @@ export const BRIDGE = { x0: -0.9, x1: 0.9, z0: 10.2, z1: 18.6, y0: -0.2 };
 export const CANOPY = { x0: -4.8, x1: 4.8, z0: 10.26, z1: 19.8, yb: 2.70, yt: 3.0 };
 export const TABLET = { x0: -1.2, x1: 1.2, y0: 0.303, y1: 3.697, z0: -4.775, z1: -4.695 };
 
-export const WORK_POS = new THREE.Vector3(0, 2.0, -4.651);   // centre of the art plane
-export const WORK_SIZE = { w: 1.2, h: 0.9 };                  // 120 × 90 cm, actual size
+// 《Frame》 is a mixed-media relief, not paper on a plane: the work is a 3D panel slab
+// 1.20 × 0.90 × 0.048 m hung directly on the plaster tablet with a 7 mm shadow gap — no tray, no frame.
+export const FRAME_PANEL = { w: 1.2, h: 0.9, depth: 0.048, gap: 0.007 };   // 48 mm side thickness
+export const WORK_POS = new THREE.Vector3(0, 2.0, -4.640);   // centre of the art face (front of the slab)
+export const WORK_SIZE = { w: 1.2, h: 0.9 };                  // 120 × 90 cm, actual size (front face)
 export const WORK_VIEW = { x: 0, z: -2.50 };                  // 2.15 m in front of the work
 
 /* ------------------------------------------------------------------- views */
@@ -99,6 +104,31 @@ export const VIEWS = {
   portal3:  { pos: [25.45, EYE, -2.70], yaw: -PI / 2, pitch: 0.04 },
   portal3b: { pos: [26.25, EYE, -1.50], yaw: -2.02, pitch: 0.03 },
   concrete: { pos: [8.68, EYE, -4.25], yaw: 0.95, pitch: 0.30 },            // concrete tie-hole / formwork close-up
+
+  // ---- Wing III — threshold → Hall of Matter (garden) → Room of Silence → Wing IV portal ----
+  wing3:    { pos: [28.30, EYE, -2.70], yaw: -PI / 2, pitch: 0.055 },     // inside the threshold, east to the hall
+  w3threshold: { pos: [27.92, EYE, -2.70], yaw: -PI / 2, pitch: 0.05 },
+  w3thresholdText: { pos: [28.86, EYE, -1.58], yaw: 0.0, pitch: 0.15 },   // 《무수한 입자의 떨림》 series text, north wall
+  w3thresholdBack: { pos: [29.30, EYE, -2.70], yaw: PI / 2, pitch: 0.02 }, // looking back through the opened portal
+  w3portalLook: { pos: [26.20, EYE, -2.70], yaw: -PI / 2, pitch: 0.045 }, // Wing II Room III → opened portal
+  w3hall:   { pos: [30.95, EYE, -2.70], yaw: -PI / 2, pitch: 0.095 },      // entering the hall: the axis to garden
+  w3hallAxis: { pos: [34.00, EYE, -2.70], yaw: -PI / 2, pitch: 0.085 },
+  w3hallN:  { pos: [36.90, EYE, -3.05], yaw: 0.0, pitch: 0.035 },          // drawing-in on the north wall
+  w3hallS:  { pos: [36.90, EYE, -2.30], yaw: PI, pitch: 0.035 },           // closed-construct on the south wall
+  w3hallNE: { pos: [39.20, EYE, -3.40], yaw: -0.85, pitch: 0.06 },         // north-east corner: filling-emptying
+  w3hallSE: { pos: [37.70, EYE, -1.55], yaw: -2.35, pitch: 0.04 },         // south wall + passage opening
+  w3grazing: { pos: [37.60, EYE, 0.02], yaw: 0.0, pitch: 0.64 },           // perimeter grazing slot, north wall top (from across the hall)
+  w3ceiling: { pos: [36.00, EYE, -2.70], yaw: -1.30, pitch: 0.95 },        // the dark slate soffit and its light cove
+  w3bench:  { pos: [40.10, EYE, -1.30], yaw: -2.20, pitch: -0.06 },        // hall looking back over the bench
+  w3pass:   { pos: [42.00, EYE, -0.40], yaw: PI, pitch: 0.04 },            // looking south through the passage into the silence
+  w3silence: { pos: [42.00, EYE, 1.30], yaw: PI, pitch: 0.05 },            // Room of Silence: silhouettes right, field-void left, portal ahead
+  w3silWest: { pos: [43.30, EYE, 3.50], yaw: PI / 2, pitch: 0.02 },        // the four silhouettes in a row (west wall)
+  w3silEast: { pos: [42.85, EYE, 3.50], yaw: -PI / 2, pitch: 0.035 },      // field-void on the slate panel (east wall)
+  w3silPanel: { pos: [42.70, EYE, 2.45], yaw: -2.02, pitch: 0.04 },        // slate panel in the charred wall, angled
+  w3silText: { pos: [43.70, EYE, 4.50], yaw: 0.0, pitch: 0.10 },           // 《장과 공》 · 《실루엣》 text on the charred north wall
+  w3portal4: { pos: [42.00, EYE, 2.60], yaw: PI, pitch: 0.085 },           // the closed Wing IV portal
+  w3portal4b: { pos: [40.35, EYE, 4.60], yaw: 3.02, pitch: -0.02 },        // the 제4관 plate beside the portal
+  w3silCeil: { pos: [42.00, EYE, 3.60], yaw: PI, pitch: 0.95 }             // slate ceiling of the silence room
 };
 
 /* ------------------------------------------------------------- navigation */
@@ -118,7 +148,14 @@ export const NAV_RECTS = [
   { id: "room2", x0: 15.3, x1: 20.1, z0: -5.1, z1: -0.3 },
   { id: "portal34", x0: 20.1, x1: 20.82, z0: -3.57, z1: -1.83 },
   { id: "room3", x0: 20.82, x1: 27.12, z0: -5.1, z1: -0.3 },
-  { id: "portal3", x0: 27.12, x1: 27.60, z0: -3.57, z1: -1.83 },
+  { id: "portal3", x0: 27.12, x1: 27.72, z0: -3.57, z1: -1.83 },
+  // ---- Wing III: threshold → Hall of Matter → passage → Room of Silence → Wing IV portal ----
+  { id: "w3th", x0: 27.72, x1: 30.00, z0: -3.90, z1: -1.50 },
+  { id: "w3hallin", x0: 30.00, x1: 30.60, z0: -3.90, z1: -1.50 },
+  { id: "w3hall", x0: 30.60, x1: 43.20, z0: -5.70, z1: 0.30 },
+  { id: "w3pass", x0: 41.33, x1: 42.67, z0: 0.30, z1: 0.90 },
+  { id: "w3sil", x0: 39.30, x1: 44.70, z0: 0.90, z1: 6.10 },
+  { id: "w3portal4", x0: 40.83, x1: 43.17, z0: 6.10, z1: 6.52 },
 ];
 export const NAV_BLOCKS = [
   [-1.28, 1.28, -1.17, -0.63],         // bench (Wing I)
@@ -126,6 +163,7 @@ export const NAV_BLOCKS = [
   [1.17, 2.4, 7.77, 7.83], [-2.4, -1.17, 7.77, 7.83],     // screen z=7.8
   [9.95, 12.55, -2.98, -2.42],         // bench on the axis, Room I
   [17.45, 17.95, -3.36, -2.04],        // central travertine monolith, Room II
+  [37.00, 39.40, -2.93, -2.47],        // slate bench on the axis, Hall of Matter (facing garden)
 ];
 
 export function navQuery(x, z) {
@@ -143,6 +181,12 @@ export function navQuery(x, z) {
 }
 
 export function zoneOf(x, z) {
+  if (x > 27.72) {
+    if (x < 30.30) return "w3threshold";
+    if (z > 6.08) return "w3portal4";
+    if (z > 0.30) return "w3silence";
+    return "w3hall";
+  }
   if (x > 4.2) {
     if (x > 26.55 && z > -4.05 && z < -1.35) return "portal3";
     if (x < 7.2) return "threshold";
@@ -240,6 +284,41 @@ function glowSpotMaterial(color, opacity, power = 1.8) {
         vec2 d = (vUv - 0.5) * 2.0; float r = length(d);
         float f = pow(clamp(1.0 - r, 0.0, 1.0), uPower);
         gl_FragColor = vec4(uColor * f * uOpacity, 1.0);
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+  });
+}
+
+/* cove light: the inner face of the upstand, brightest at the ceiling slab (uv.y = 1), fading down the slot */
+function glowCoveMaterial(color, opacity, power = 1.5) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity }, uPower: { value: power } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uOpacity; uniform float uPower; varying vec2 vUv;
+      void main(){
+        float f = mix(0.35, 1.0, pow(clamp(vUv.y, 0.0, 1.0), uPower));
+        gl_FragColor = vec4(uColor * f * uOpacity, 1.0);
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+  });
+}
+
+/* perimeter grazing wash: brightest along the top edge (uv.y = 1), fading down */
+function glowTopMaterial(color, opacity, softX = 0.3, power = 2.4) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity },
+      uSoftX: { value: softX }, uPower: { value: power },
+    },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uOpacity; uniform float uSoftX; uniform float uPower; varying vec2 vUv;
+      void main(){
+        float ex = clamp(min(vUv.x, 1.0 - vUv.x) / max(uSoftX, 1e-4), 0.0, 1.0);
+        float fx = ex * ex * (3.0 - 2.0 * ex);
+        float fy = pow(clamp(vUv.y, 0.0, 1.0), uPower);
+        gl_FragColor = vec4(uColor * fx * fy * uOpacity, 1.0);
       }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
   });
@@ -366,6 +445,11 @@ export function buildMuseum({ scene, renderer, images }) {
   M.concrete.userData = { tile: 2.4, uvOff: 0.15 };
   M.travertine.userData = { tile: 2.4 };
   M.travFloor.userData = { tile: 2.4 };
+  // Wing III — stacked gneiss courses (0.15 m) on world y ≡ 0 (mod 0.15); charred boards 0.12 m
+  M.gneiss.userData = { tile: 2.4 };
+  M.gneissFloor.userData = { tile: 2.4 };
+  M.slate.userData = { tile: 2.4 };
+  M.charred.userData = { tile: 2.4 };
 
   const root = new THREE.Group(); root.name = "wing1";
   scene.add(root);
@@ -634,24 +718,34 @@ export function buildMuseum({ scene, renderer, images }) {
   for (const sx of [-0.95, 0.95]) for (const sy of [0.62, 3.38]) standoffs.push([sx - 0.03, sx + 0.03, sy - 0.03, sy + 0.03, -4.8, -4.77]);
   instances(G.props, M.steelFlat, standoffs, { name: "standoffs" });
 
-  // anodised tray (1.24 × 0.94 × 40 mm) — gives a 4 mm shadow silhouette around the work
-  box(G.props, -0.62, 0.62, 1.63, 2.57, -4.695, -4.655, M.bronze, { cast: true, name: "tray" });
-  // the artwork plane — EXACT 1.200 × 0.900 m (120 × 90 cm), centre y 2.00
+  // 《Frame》 — a mixed-media relief slab, NOT a flat sheet: a 3D panel box 1.20 × 0.90 m,
+  // 48 mm thick, hung directly on the plaster tablet with no tray and no frame.
+  //   · front (+Z) face = the artwork, exact 1.200 × 0.900 m (120 × 90 cm), centre y 2.00, z −4.640
+  //   · the four side faces + back = matte warm stone / beige tone drawn from the work's own grounds
+  //   · 7 mm gap to the tablet face (z −4.695) with a dark recess behind it → fine shadow line
   {
-    const geo = new THREE.PlaneGeometry(WORK_SIZE.w, WORK_SIZE.h);
+    const P = FRAME_PANEL;
+    const zBack = TABLET.z1 + P.gap;                      // −4.688 (7 mm off the tablet face)
+    const zFront = zBack + P.depth;                       // −4.640
+    const geo = new THREE.BoxGeometry(P.w, P.h, P.depth);
     const tex = new THREE.Texture(images.frame);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     tex.needsUpdate = true;
-    const mat = new THREE.MeshStandardMaterial({
+    const front = new THREE.MeshStandardMaterial({
       map: tex, roughness: 0.68, metalness: 0.0, envMapIntensity: 0.35,
       emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.10,
       color: 0xffffff,
     });
-    const art = new THREE.Mesh(geo, mat);
-    art.position.copy(WORK_POS);
+    const edge = M.frameEdge;                             // matte warm stone/beige side
+    // BoxGeometry material order: +X, −X, +Y, −Y, +Z (front), −Z (back)
+    const art = new THREE.Mesh(geo, [edge, edge, edge, edge, front, edge]);
+    art.position.set(WORK_POS.x, WORK_POS.y, zBack + P.depth / 2);
+    art.castShadow = true; art.receiveShadow = true;
     art.name = "work-frame";
     G.props.add(art);
+    // dark recess behind the slab, inset 10 mm — the 7 mm gap reads as a crisp shadow line
+    box(G.props, -P.w / 2 + 0.01, P.w / 2 - 0.01, WORK_POS.y - P.h / 2 + 0.01, WORK_POS.y + P.h / 2 - 0.01, TABLET.z1 + 0.0005, zBack - 0.0005, M.trimDark, { name: "frame-gap-shadow" });
   }
 
   // wall label (300 × 170 mm, 9 mm off the wall, to the right of the tablet)
@@ -990,16 +1084,23 @@ export function buildMuseum({ scene, renderer, images }) {
     return 0.85;
   }
 
-  function addArt(wk, pos, yaw) {
+  function addArt(wk, pos, yaw, emissive = 0.10) {
     const im = images[wk.id];
     if (!im) return null;
     const tex = new THREE.Texture(im);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (wk.crop) {
+      // UV window [u0, v0, du, dv] — v from the bottom (Texture flipY = true).
+      // field-void: the live image is the installation photo of the pair; one panel is shown.
+      tex.repeat.set(wk.crop[2], wk.crop[3]);
+      tex.offset.set(wk.crop[0], wk.crop[1]);
+      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    }
     tex.needsUpdate = true;
     const mat = new THREE.MeshStandardMaterial({
       map: tex, roughness: 0.66, metalness: 0.0, envMapIntensity: 0.32,
-      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.10, color: 0xffffff,
+      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: emissive, color: 0xffffff,
     });
     const art = new THREE.Mesh(new THREE.PlaneGeometry(wk.w, wk.h), mat);
     art.position.set(pos[0], pos[1], pos[2]);
@@ -1010,7 +1111,7 @@ export function buildMuseum({ scene, renderer, images }) {
   }
 
   function addLabel(wk, cx, cy, z, yaw) {
-    const tex = makeLabelTextureCC(wk, 24);
+    const tex = makeLabelTextureCC(wk, TOTAL);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.17), new THREE.MeshBasicMaterial({
       map: tex, transparent: true, depthWrite: false, opacity: 0.92, toneMapped: true, color: 0xd9d5cc,
     }));
@@ -1255,24 +1356,16 @@ export function buildMuseum({ scene, renderer, images }) {
   for (const [ax0, ax1] of [[7.2, 8.1], [14.4, 15.3], [20.1, 20.82]]) {
     box(G.floor, ax0 + 0.002, ax1 - 0.002, -0.01, 0.004, W2.zC - 0.0125, W2.zC + 0.0125, M.bronzeFrame, { name: "w2-axis-line" });
   }
-  // e block: Room III → closed Wing III portal (0.60 thick, portal 1.8 × 3.0), door seated at 0.53 m
+  // e block: Room III → OPENED Wing III portal (0.60 thick, opening 1.8 × 3.0, bronze reveal)
   portalBlock({ x0: W2.e.x0, x1: W2.e.x1, top: W2.r3.h - W2.gap, a0: -3.6, a1: -1.8, top0: 3.0,
     faces: [{ xf: W2.e.x0, sign: -1, z0: W2.zN, z1: W2.zS, h: W2.r3.h }] });
-  box(G.floor, W2.e.x0, 27.65, -0.3, 0, -3.6, -1.8, M.travFloor, { recv: true, name: "w2-floor" });
+  box(G.floor, W2.e.x0, 27.72, -0.3, 0, -3.6, -1.8, M.travFloor, { recv: true, name: "w2-floor" });
   {
-    // closed bronze door + 12 mm vertical seam + 10 mm floor seam + halo + floor pool
-    box(G.props, 27.64, 27.69, 0.0, 2.97, -3.57, -1.83, M.bronze, { name: "door3" });
-    box(G.props, 27.632, 27.64, 0.012, 2.958, -2.706, -2.694, M.warmSeam, { name: "door3-seam" });
-    box(G.props, 27.12, 27.636, 0.008, 0.02, -2.706, -2.694, M.warmSeam, { name: "door3-seam-h" });
-    const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 2.94), glowRectMaterial(0xffc98c, 0.22, 0.5, 0.05, 1.3));
-    halo.position.set(27.628, 1.48, -2.7);
-    halo.rotation.y = -PI / 2;
-    halo.renderOrder = 2;
-    halo.name = "decal-w2-door-halo";
-    G.decal.add(halo);
-    planeH(G.decal, 25.6, 27.62, -4.05, -1.35, 0.0075, glowRectMaterial(0xffc98c, 0.18, 0.42, 0.30, 1.5), { up: true, order: 2, name: "decal-w2-door-pool" });
-    // plate《제3관 — Forthcoming》 beside the door
-    const p3 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortal3PlateTexture(SERIES.tp), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
+    // the closed bronze door and its seam are gone: the reveal runs straight into the
+    // Wing III threshold. A 5 mm bronze strip marks where travertine meets gneiss.
+    box(G.floor, 27.60, 27.72, 0.0, 0.005, -3.57, -1.83, M.bronzeDeep, { recv: true, name: "w3-threshold-strip" });
+    // plate announcing the open wing《제3관 · 무수한 입자의 떨림》
+    const p3 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortal3PlateTexture(SERIES.tp, SERIES.fv, SERIES.sil), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
     p3.position.set(W2.e.x0 - 0.0095, 1.52, -1.05);
     p3.rotation.y = -PI / 2;
     p3.name = "portal3-plate";
@@ -1341,6 +1434,341 @@ export function buildMuseum({ scene, renderer, images }) {
       const dist = viewDistFor(wk);
       registerModel(wk, [artX, cy, cz], f.yaw, dist, [artX + f.sign * dist, cz], "room2");
     }
+  }
+
+  /* ======================================================================
+     6c. WING III — 《무수한 입자의 떨림》 · 《장과 공》 · 《실루엣》 — 12 works
+     ------------------------------------------------------------------------
+     Past the opened Wing II → Wing III portal (e 27.12…27.72, 1.8 × 3.0):
+       THRESHOLD CLEFT  x 27.72…30.00  z −3.90…−1.50  h 3.40   dark gneiss, axial light slit,
+                        《무수한 입자의 떨림》 series text on the north wall
+       HALL WEST WALL   x 30.00…30.60  opening z −3.90…−1.50 × 3.00 (bronze reveal)
+       HALL OF MATTER   x 30.60…42.00  z −5.70…0.30  h 5.70
+                        stacked gneiss walls to 5.28 m; the roof is lifted to 5.70 so a
+                        0.42 m perimeter grazing light slot washes every wall. 16-course
+                        stacked gneiss (0.15 m courses), bronze crown, corner beads, 30 mm
+                        base shadow gap. garden (162 × 130 cm) on the east wall; six 50/30-ho
+                        works on the north & south walls at 3.0 m bays; slate bench.
+       PASSAGE          x 40.10…41.50  z 0.30…0.90  top 2.60   bronze-lined doorway
+       ROOM OF SILENCE  x 38.10…43.50  z 0.90…6.10  h 4.10    charred timber walls,
+                        slate floor & ceiling; 4 silhouettes on the west wall, field-void
+                        (33.4 × 24.2 cm, UV-cropped) on a slate panel on the east wall.
+       WING IV PORTAL   south wall z 6.10…6.70, opening x 39.60…42.00 × 3.00, closed
+                        double bronze door at 0.45 m, 14 mm seam of light, 제4관 plate.
+     ====================================================================== */
+  const W3 = {
+    zC: -2.70,
+    base: 0.03,
+    T:  { x0: 27.72, x1: 30.00, z0: -3.90, z1: -1.50, h: 3.40, top: 3.365 },
+    HW: { x0: 30.00, x1: 30.60, z0: -3.90, z1: -1.50, top: 3.00 },
+    H:  { x0: 30.60, x1: 43.20, z0: -5.70, z1: 0.30, h: 5.70, top: 5.28 },
+    P:  { x0: 41.30, x1: 42.70, top: 2.60 },
+    S:  { x0: 39.30, x1: 44.70, z0: 0.90, z1: 6.10, h: 4.10, top: 4.065 },
+    P4: { x0: 40.80, x1: 43.20, top: 3.00, depth: 0.45 },
+  };
+  const W3_MODEL = {};
+  const w3op = { cast: true, recv: true };
+  const W3_WALL = {
+    hallN:  { axis: "z", face: -5.70, into: 1,  yaw: 0 },
+    hallS:  { axis: "z", face: 0.30,  into: -1, yaw: PI },
+    hallE:  { axis: "x", face: 43.20, into: -1, yaw: -PI / 2 },
+    hallW:  { axis: "x", face: 30.60, into: 1,  yaw: PI / 2 },
+    silW:   { axis: "x", face: 39.30, into: 1,  yaw: PI / 2 },
+    silE:   { axis: "x", face: 44.70, into: -1, yaw: -PI / 2 },
+    panelE: { axis: "x", face: 44.670, into: -1, yaw: -PI / 2 },
+  };
+  const w3At = (wall, d) => (wall.into > 0 ? wall.face + d : wall.face - d);
+  function w3Box(parent, wall, a0, a1, y0, y1, dA, dB, mat, o = {}) {
+    const p0 = w3At(wall, dA), p1 = w3At(wall, dB);
+    if (wall.axis === "z") return box(parent, a0, a1, y0, y1, Math.min(p0, p1), Math.max(p0, p1), mat, o);
+    return box(parent, Math.min(p0, p1), Math.max(p0, p1), y0, y1, a0, a1, mat, o);
+  }
+  function w3Decal(wall, a0, a1, y0, y1, mat, d = 0.006, order = 2, name = "decal-w3") {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(a1 - a0, y1 - y0), mat);
+    const p = w3At(wall, d);
+    if (wall.axis === "z") { m.position.set((a0 + a1) / 2, (y0 + y1) / 2, p); m.rotation.y = wall.into > 0 ? 0 : PI; }
+    else { m.position.set(p, (y0 + y1) / 2, (a0 + a1) / 2); m.rotation.y = wall.into > 0 ? PI / 2 : -PI / 2; }
+    m.renderOrder = order; m.name = name;
+    G.decal.add(m);
+    return m;
+  }
+  function viewDistForW3(wk) {
+    const l = Math.max(wk.w, wk.h);
+    if (l >= 1.50) return 2.40;      // garden — 162 × 130 cm
+    if (l >= 1.10) return 2.30;      // drawing-in, filling-emptying — 117 cm
+    if (l >= 0.80) return 1.95;      // 91–92 cm works
+    if (l >= 0.50) return 1.30;      // silhouettes — 56 cm archive scale
+    if (l >= 0.30) return 1.05;      // field-void — 33.4 × 24.2 cm
+    return 0.85;
+  }
+  function w3Hang(wk, wall, cx, cy, zone, opts = {}) {
+    if (!wk) return;
+    const m = opts.margin != null ? opts.margin : 0.07;
+    const gap = opts.gap != null ? opts.gap : 0.018;      // shadow gap between wall and plate
+    const th = opts.plateTh != null ? opts.plateTh : 0.014;
+    const bw = wk.w + 2 * m, bh = wk.h + 2 * m;
+    const dArt = gap + th + 0.004;
+    // dark shadow reveal behind the plate (inset 12 mm, fills the gap)
+    w3Box(G.props, wall, cx - bw / 2 + 0.012, cx + bw / 2 - 0.012, cy - bh / 2 + 0.012, cy + bh / 2 - 0.012, -0.002, gap - 0.001, M.trimDark, { name: "w3-shadow" });
+    // floating bronze backplate, tailored to the work (+ m all round)
+    w3Box(G.props, wall, cx - bw / 2, cx + bw / 2, cy - bh / 2, cy + bh / 2, gap, gap + th, M.bronzeFrame, { cast: true, name: "w3-backplate" });
+    // the work — exact data size (1 cm = 0.01 m); field-void carries its UV crop
+    const artPos = wall.axis === "z" ? [cx, cy, w3At(wall, dArt)] : [w3At(wall, dArt), cy, cx];
+    addArt(wk, artPos, wall.yaw, opts.emissive != null ? opts.emissive : 0.12);
+    // wall label — bronze tablet + pale ink plate, 0.60 m above the floor
+    const labY = opts.labelY != null ? opts.labelY : 0.60;
+    w3Box(G.props, wall, cx - 0.16, cx + 0.16, labY - 0.09, labY + 0.09, 0.004, 0.016, M.bronzePlate, { cast: true, name: "w3-label-plate" });
+    {
+      const lm = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.17), new THREE.MeshBasicMaterial({ map: makeLabelTextureW3(wk, TOTAL), transparent: true, depthWrite: false, opacity: 0.97, toneMapped: false, color: 0xe8dfcd }));
+      const lp = w3At(wall, 0.0175);
+      if (wall.axis === "z") lm.position.set(cx, labY, lp); else lm.position.set(lp, labY, cx);
+      lm.rotation.y = wall.yaw; lm.renderOrder = 3; lm.name = "w3-label";
+      G.props.add(lm);
+    }
+    // concealed linear light slot above the work (bronze strip + glowing line)
+    const slotW = opts.slotW != null ? opts.slotW : Math.min(1.9, Math.max(0.46, bw + 0.30));
+    const slotY = cy + bh / 2 + (opts.slotGap != null ? opts.slotGap : 0.32);
+    w3Box(G.props, wall, cx - slotW / 2, cx + slotW / 2, slotY - 0.010, slotY + 0.010, -0.002, 0.006, M.bronzeDeep, { name: "w3-slot-frame" });
+    w3Box(G.props, wall, cx - slotW / 2 + 0.03, cx + slotW / 2 - 0.03, slotY - 0.0045, slotY + 0.0045, 0.006, 0.0085, M.slotGlow, { name: "w3-slot-light" });
+    // grazing wash falling from the slot + soft pool around the plate (additive)
+    w3Decal(wall, cx - slotW / 2 - 0.16, cx + slotW / 2 + 0.16, Math.max(0.2, cy - bh / 2 - 0.50), slotY - 0.012, glowTopMaterial(0xfff0dc, opts.glow != null ? opts.glow : 0.20, opts.softX != null ? opts.softX : 0.34, 2.2), 0.006, 2, "decal-w3-wash");
+    w3Decal(wall, cx - bw / 2 - 0.36, cx + bw / 2 + 0.36, cy - bh / 2 - 0.32, slotY - 0.02, glowRectMaterial(0xffedcf, opts.pool != null ? opts.pool : 0.10, 0.40, 0.42, 1.5), 0.008, 2, "decal-w3-pool");
+    // standing model
+    const dist = opts.dist != null ? opts.dist : viewDistForW3(wk);
+    const stand = [artPos[0] + Math.sin(wall.yaw) * dist, artPos[2] + Math.cos(wall.yaw) * dist];
+    const pitch = Math.atan((cy - EYE) / dist);
+    W3_MODEL[wk.id] = { pos: artPos.slice(), yaw: wall.yaw, dist, stand, pitch, zone, crop: !!wk.crop };
+    VIEWS[wk.id] = { pos: [stand[0], EYE, stand[1]], yaw: wall.yaw, pitch };
+  }
+  const W3W = (id) => WORKS.find((w) => w.id === id);
+
+  /* ---------------- 6c-1. THRESHOLD CLEFT (x 27.72…30.00, z −3.90…−1.50, h 3.40) ---------------- */
+  {
+    const T = W3.T;
+    box(G.floor, T.x0, T.x1, -0.3, 0, T.z0, T.z1, M.gneissFloor, { recv: true, name: "w3-floor" });
+    // north and south walls (0.60 thick)
+    box(G.shell, T.x0, T.x1, W3.base, T.top, T.z0 - 0.60, T.z0, M.gneiss, { ...w3op, name: "w3-wall" });
+    box(G.shell, T.x0, T.x1, W3.base, T.top, T.z1, T.z1 + 0.60, M.gneiss, { ...w3op, name: "w3-wall" });
+    // base kicks (recessed 24 mm) + head shadow gap (35 mm)
+    box(G.lining, T.x0, T.x1, -0.30, W3.base, T.z0 - 0.60, T.z0 - 0.024, M.trimDark, { name: "w3-kick" });
+    box(G.lining, T.x0, T.x1, -0.30, W3.base, T.z1 + 0.024, T.z1 + 0.60, M.trimDark, { name: "w3-kick" });
+    box(G.lining, T.x0, T.x1, T.top, T.h, T.z0 - 0.60, T.z0 - 0.024, M.trimDark, { name: "w3-head" });
+    box(G.lining, T.x0, T.x1, T.top, T.h, T.z1 + 0.024, T.z1 + 0.60, M.trimDark, { name: "w3-head" });
+    // corner beads (25 mm bronze)
+    for (const [bx, bz] of [[T.x0, T.z0], [T.x1 - 0.025, T.z0], [T.x0, T.z1 - 0.025], [T.x1 - 0.025, T.z1 - 0.025]]) {
+      box(G.props, bx, bx + 0.025, W3.base, T.top, bz, bz + 0.025, M.bronzeDeep, { name: "w3-corner-bead" });
+    }
+    // ceiling slab with a single axial light slit (0.15 × 1.52 m) and its well
+    const SKYT = { x0: 28.10, x1: 29.62, z0: W3.zC - 0.075, z1: W3.zC + 0.075 };
+    slabXZ(G.shell, T.x0, T.x1, T.h, T.h + 0.24, T.z0 - 0.60, T.z1 + 0.60, [SKYT], M.slate, { recv: true, cast: true, name: "w3-th-ceiling" });
+    const wt = 0.035, wth = 0.46;
+    box(G.shell, SKYT.x0, SKYT.x1, T.h, T.h + wth, SKYT.z0, SKYT.z0 + wt, M.white, { cast: true });
+    box(G.shell, SKYT.x0, SKYT.x1, T.h, T.h + wth, SKYT.z1 - wt, SKYT.z1, M.white, { cast: true });
+    box(G.shell, SKYT.x0, SKYT.x0 + wt, T.h, T.h + wth, SKYT.z0 + wt, SKYT.z1 - wt, M.white, { cast: true });
+    box(G.shell, SKYT.x1 - wt, SKYT.x1, T.h, T.h + wth, SKYT.z0 + wt, SKYT.z1 - wt, M.white, { cast: true });
+    planeH(G.shell, SKYT.x0 + wt, SKYT.x1 - wt, SKYT.z0 + wt, SKYT.z1 - wt, T.h + wth - 0.02, M.grazingGlow, { name: "w3-th-slotglow" });
+    box(G.shell, SKYT.x0 - 0.10, SKYT.x1 + 0.10, T.h + wth, T.h + wth + 0.06, SKYT.z0 - 0.10, SKYT.z1 + 0.10, M.slate, { cast: true });
+    // 《무수한 입자의 떨림》 series text (Korean & English verbatim), north wall
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.80), new THREE.MeshBasicMaterial({
+      map: makeSeriesWallTextTPTexture(SERIES.tp), transparent: true, depthWrite: false, opacity: 0.96, toneMapped: true, color: 0xe9e4d9,
+    }));
+    st.position.set(28.86, 1.90, T.z0 + 0.014);
+    st.renderOrder = 3; st.name = "w3-walltext";
+    G.props.add(st);
+    // additive floor pool under the slit
+    planeH(G.decal, SKYT.x0 - 0.12, SKYT.x1 + 0.12, W3.zC - 0.44, W3.zC + 0.44, 0.0075, glowRectMaterial(0xf8f5ee, 0.14, 0.30, 0.40, 1.5), { up: true, order: 2, name: "decal-w3-th-pool" });
+    // bronze axis inlay: through the reveal (to the threshold strip) and the threshold floor
+    box(G.floor, 27.124, 27.60, -0.01, 0.004, W3.zC - 0.0125, W3.zC + 0.0125, M.bronzeFrame, { name: "w3-axis-line" });
+    box(G.floor, T.x0 + 0.004, T.x1 - 0.004, -0.01, 0.004, W3.zC - 0.0125, W3.zC + 0.0125, M.bronzeFrame, { name: "w3-axis-line" });
+  }
+
+  /* ---------------- 6c-2. HALL OF MATTER (x 30.60…42.00, z −5.70…0.30, h 5.70) ---------------- */
+  {
+    const H = W3.H;
+    // floor through the west opening and the hall
+    box(G.floor, W3.HW.x0, W3.HW.x1, -0.3, 0, W3.HW.z0, W3.HW.z1, M.gneissFloor, { recv: true, name: "w3-floor" });
+    box(G.floor, H.x0, H.x1, -0.3, 0, H.z0, H.z1, M.gneissFloor, { recv: true, name: "w3-floor" });
+    // ---- stacked gneiss walls (0.60 thick, to 5.28 m; the roof is lifted to 5.70) ----
+    const wo = { ...w3op, name: "w3-wall" };
+    box(G.shell, 30.00, 43.80, W3.base, H.top, -6.30, -5.70, M.gneiss, wo);                                   // north band
+    wallX(G.shell, 30.00, 30.60, W3.base, H.top, -5.70, 0.30, M.gneiss, { a0: W3.HW.z0, a1: W3.HW.z1, top: W3.HW.top }, wo);  // west band + entry opening
+    box(G.shell, 43.20, 43.80, W3.base, H.top, -5.70, 0.30, M.gneiss, wo);                                   // east band (garden wall)
+    box(G.shell, 30.00, 38.70, W3.base, H.top, 0.30, 0.90, M.gneiss, wo);                                    // south band B0
+    wallZ(G.shell, 38.70, 43.20, W3.base, H.top, 0.30, 0.90, M.gneiss, { a0: W3.P.x0, a1: W3.P.x1, top: W3.P.top }, wo);       // south band B1 + passage opening
+    box(G.shell, 43.20, 45.30, W3.base, H.top, 0.30, 0.90, M.gneiss, wo);                                    // south band B2 (north of Room of Silence, east)
+    // ---- 30 mm base shadow gap (dark kick slab 24 mm behind the face) ----
+    box(G.lining, 30.60, 43.20, -0.30, W3.base, -6.00, -5.724, M.trimDark, { name: "w3-kick" });            // north face
+    box(G.lining, 30.60, W3.P.x0, -0.30, W3.base, 0.324, 0.60, M.trimDark, { name: "w3-kick" });            // south face west of passage
+    box(G.lining, W3.P.x1, 43.20, -0.30, W3.base, 0.324, 0.60, M.trimDark, { name: "w3-kick" });            // south face east of passage
+    box(G.lining, 30.324, 30.60, -0.30, W3.base, -5.70, W3.HW.z0, M.trimDark, { name: "w3-kick" });         // west face (hall side)
+    box(G.lining, 30.324, 30.60, -0.30, W3.base, W3.HW.z1, 0.30, M.trimDark, { name: "w3-kick" });
+    box(G.lining, 30.00, 30.276, -0.30, W3.base, -5.70, W3.HW.z0, M.trimDark, { name: "w3-kick" });         // west band, threshold side
+    box(G.lining, 30.00, 30.276, -0.30, W3.base, W3.HW.z1, 0.30, M.trimDark, { name: "w3-kick" });
+    box(G.lining, 43.224, 43.50, -0.30, W3.base, -5.70, 0.30, M.trimDark, { name: "w3-kick" });             // east face (garden wall)
+    // ---- bronze crown along the top inner edge + 25 mm corner beads ----
+    box(G.props, 30.64, 43.16, 5.240, 5.280, -5.70, -5.66, M.bronzeDeep, { cast: true, name: "w3-crown" });
+    box(G.props, 30.64, 43.16, 5.240, 5.280, 0.26, 0.30, M.bronzeDeep, { cast: true, name: "w3-crown" });
+    box(G.props, 30.60, 30.64, 5.240, 5.280, -5.70, 0.30, M.bronzeDeep, { cast: true, name: "w3-crown" });
+    box(G.props, 43.16, 43.20, 5.240, 5.280, -5.70, 0.30, M.bronzeDeep, { cast: true, name: "w3-crown" });
+    for (const [bx, bz] of [[30.60, -5.70], [43.175, -5.70], [30.60, 0.275], [43.175, 0.275]]) {
+      box(G.props, bx, bx + 0.025, W3.base, 5.240, bz, bz + 0.025, M.bronzeDeep, { name: "w3-corner-bead" });
+    }
+    // ---- roof lifted off the walls: outer upstand ring + dark slate lid (soffit 5.70) ----
+    box(G.shell, 30.00, 43.80, H.top, H.h, -6.30, -6.16, M.gneiss, { cast: true, name: "w3-upstand" });
+    box(G.shell, 30.00, 43.80, H.top, H.h, 0.76, 0.90, M.gneiss, { cast: true, name: "w3-upstand" });
+    box(G.shell, 30.00, 30.14, H.top, H.h, -6.16, 0.76, M.gneiss, { cast: true, name: "w3-upstand" });
+    box(G.shell, 43.66, 43.80, H.top, H.h, -6.16, 0.76, M.gneiss, { cast: true, name: "w3-upstand" });
+    box(G.shell, 30.00, 43.80, H.h, H.h + 0.26, -6.30, 0.90, M.slate, { cast: true, recv: true, name: "w3-lid" });
+    // the light in the cove: the inner faces of the upstand ring glow, seen only through the 0.42 m slot
+    const cove = glowCoveMaterial(0xffe9d2, 0.62, 1.35);
+    w3Decal({ axis: "z", face: -6.16, into: 1, yaw: 0 }, 30.30, 43.50, 5.30, 5.68, cove, 0.006, 1, "w3-slot-glow");
+    w3Decal({ axis: "z", face: 0.76, into: -1, yaw: PI }, 30.30, 43.50, 5.30, 5.68, cove, 0.006, 1, "w3-slot-glow");
+    w3Decal({ axis: "x", face: 30.14, into: 1, yaw: PI / 2 }, -5.92, 0.54, 5.30, 5.68, cove, 0.006, 1, "w3-slot-glow");
+    w3Decal({ axis: "x", face: 43.66, into: -1, yaw: -PI / 2 }, -5.92, 0.54, 5.30, 5.68, cove, 0.006, 1, "w3-slot-glow");
+    // the soffit edge near the north and south slots catches the same light (additive, fading inward)
+    planeH(G.decal, 30.62, 43.18, -5.70, -5.05, 5.696, glowTopMaterial(0xffecd6, 0.20, 0.10, 1.6), { up: true, order: 2, name: "decal-w3-soffit" });
+    planeH(G.decal, 30.62, 43.18, 0.30, -0.25, 5.696, glowTopMaterial(0xffecd6, 0.20, 0.10, 1.6), { up: false, order: 2, name: "decal-w3-soffit" });
+    // grazing wash down every wall from the perimeter slot (additive)
+    const gTop = 5.238;
+    const grazeN = glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05);
+    w3Decal(W3_WALL.hallN, 30.62, 43.18, 2.05, gTop, grazeN, 0.006, 2, "decal-w3-graze");
+    w3Decal(W3_WALL.hallS, 30.62, 43.18, 2.05, gTop, glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05), 0.006, 2, "decal-w3-graze");
+    w3Decal(W3_WALL.hallE, -5.68, 0.28, 2.05, gTop, glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05), 0.006, 2, "decal-w3-graze");
+    // west wall: split around the entry opening
+    w3Decal(W3_WALL.hallW, -5.68, W3.HW.z0 - 0.02, 2.05, gTop, glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05), 0.006, 2, "decal-w3-graze");
+    w3Decal(W3_WALL.hallW, W3.HW.z1 + 0.02, 0.28, 2.05, gTop, glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05), 0.006, 2, "decal-w3-graze");
+    w3Decal(W3_WALL.hallW, W3.HW.z0, W3.HW.z1, W3.HW.top + 0.02, gTop, glowTopMaterial(0xffe8cf, 0.30, 0.26, 2.05), 0.006, 2, "decal-w3-graze");
+    // ---- entry opening in the west wall: 30 mm bronze reveal ----
+    box(G.frame, 30.00, 30.60, 0.0, W3.HW.top, W3.HW.z0, W3.HW.z0 + 0.03, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, 30.00, 30.60, 0.0, W3.HW.top, W3.HW.z1 - 0.03, W3.HW.z1, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, 30.00, 30.60, W3.HW.top - 0.03, W3.HW.top, W3.HW.z0 + 0.03, W3.HW.z1 - 0.03, M.bronzeDeep, { name: "w3-reveal" });
+    // ---- passage (Hall → Room of Silence): 1.40 × 2.60 opening in the south band, bronze lined ----
+    box(G.frame, W3.P.x0, W3.P.x0 + 0.03, 0.0, W3.P.top, 0.30, 0.90, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, W3.P.x1 - 0.03, W3.P.x1, 0.0, W3.P.top, 0.30, 0.90, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, W3.P.x0 + 0.03, W3.P.x1 - 0.03, W3.P.top - 0.03, W3.P.top, 0.30, 0.90, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.floor, W3.P.x0, W3.P.x1, -0.3, 0, 0.30, 0.90, M.gneissFloor, { recv: true, name: "w3-floor" });
+    box(G.floor, W3.P.x0 + 0.03, W3.P.x1 - 0.03, 0.0, 0.005, 0.30, 0.40, M.bronzeDeep, { recv: true, name: "w3-threshold-strip" });
+    // ---- the works: 3 bays at 3.0 m pitch on each side; garden on the east wall ----
+    const BAYS = [33.90, 36.90, 39.90];
+    w3Hang(W3W("flow"), W3_WALL.hallN, BAYS[0], 1.68, "w3hall", {});
+    w3Hang(W3W("drawing-in"), W3_WALL.hallN, BAYS[1], 1.68, "w3hall", {});
+    w3Hang(W3W("filling-emptying"), W3_WALL.hallN, BAYS[2], 1.68, "w3hall", {});
+    w3Hang(W3W("contemplation"), W3_WALL.hallS, BAYS[0], 1.68, "w3hall", {});
+    w3Hang(W3W("closed-construct"), W3_WALL.hallS, BAYS[1], 1.68, "w3hall", {});
+    w3Hang(W3W("filling-and-emptying"), W3_WALL.hallS, BAYS[2], 1.68, "w3hall", {});
+    w3Hang(W3W("garden"), W3_WALL.hallE, W3.zC, 1.90, "w3hall", { glow: 0.26, pool: 0.14, slotW: 2.10, slotGap: 0.34 });
+    // ---- slate bench on the axis (2.40 × 0.46 × 0.43 m), facing garden ----
+    {
+      const cx = 38.20, cz = W3.zC;
+      box(G.props, cx - 1.20, cx + 1.20, 0.36, 0.43, cz - 0.23, cz + 0.23, M.gneissFloor, { cast: true, recv: true, name: "w3-bench-top" });
+      box(G.props, cx - 1.16, cx + 1.16, 0.43, 0.452, cz - 0.165, cz + 0.165, M.leather, { cast: true, name: "w3-bench-pad" });
+      box(G.props, cx - 0.86, cx + 0.86, 0.345, 0.36, cz - 0.19, cz + 0.19, M.steelFlat, { name: "w3-bench-frame" });
+      box(G.props, cx - 0.925, cx - 0.875, 0.0, 0.345, cz - 0.20, cz + 0.20, M.bronzeDeep, { cast: true, name: "w3-bench-leg" });
+      box(G.props, cx + 0.875, cx + 0.925, 0.0, 0.345, cz - 0.20, cz + 0.20, M.bronzeDeep, { cast: true, name: "w3-bench-leg" });
+    }
+    // bronze axis inlay from the threshold to the bench (x 30.00…37.00)
+    box(G.floor, 30.004, 37.00, -0.01, 0.004, W3.zC - 0.0125, W3.zC + 0.0125, M.bronzeFrame, { name: "w3-axis-line" });
+    // room plate at the hall entrance (west wall face, viewer's right = south of the opening)
+    {
+      const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.169), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture({ eyebrow: "제3관  ·  물성의 방", ko: "무수한 입자의 떨림", en: "Tremors of Countless Particles" }), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
+      rp.position.set(30.6095, 1.52, -1.05);
+      rp.rotation.y = PI / 2;
+      rp.name = "w3-room-plate";
+      G.props.add(rp);
+    }
+    // plate over the passage announcing the Room of Silence
+    {
+      const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.169), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture({ eyebrow: "제3관  ·  침묵의 방", ko: "장과 공 · 실루엣", en: "Field and Void · Silhouette" }), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
+      rp.position.set(42.00, 2.92, 0.2905);
+      rp.rotation.y = PI;
+      rp.name = "w3-room-plate";
+      G.props.add(rp);
+    }
+  }
+
+  /* ---------------- 6c-3. ROOM OF SILENCE (x 38.10…43.50, z 0.90…6.10, h 4.10) ---------------- */
+  {
+    const S = W3.S;
+    box(G.floor, S.x0, S.x1, -0.3, 0, S.z0, S.z1, M.gneissFloor, { recv: true, name: "w3-floor" });
+    // charred timber walls: west & east bands
+    box(G.shell, 38.70, 39.30, W3.base, S.top, S.z0, S.z1, M.charred, { ...w3op, name: "w3-sil-wall" });
+    box(G.shell, 44.70, 45.30, W3.base, S.top, S.z0, S.z1, M.charred, { ...w3op, name: "w3-sil-wall" });
+    // south band (dark gneiss end wall) with the Wing IV portal opening
+    wallZ(G.shell, 38.70, 45.30, W3.base, S.top, S.z1, S.z1 + 0.60, M.gneiss, { a0: W3.P4.x0, a1: W3.P4.x1, top: W3.P4.top }, { ...w3op, name: "w3-sil-wall" });
+    // charred lining (30 mm) on the shared north wall (face z 0.93), passage opening cut
+    box(G.lining, S.x0, W3.P.x0, W3.base, S.top, 0.90, 0.93, M.charred, { recv: true, name: "w3-sil-lining" });
+    box(G.lining, W3.P.x1, S.x1, W3.base, S.top, 0.90, 0.93, M.charred, { recv: true, name: "w3-sil-lining" });
+    box(G.lining, W3.P.x0, W3.P.x1, W3.P.top, S.top, 0.90, 0.93, M.charred, { recv: true, name: "w3-sil-lining" });
+    // base kicks & head shadow gaps
+    box(G.lining, 38.70, 39.276, -0.30, W3.base, 0.90, 6.10, M.trimDark, { name: "w3-kick" });
+    box(G.lining, 38.70, 39.276, S.top, S.h, 0.90, 6.10, M.trimDark, { name: "w3-head" });
+    box(G.lining, 44.724, 45.30, -0.30, W3.base, 0.90, 6.10, M.trimDark, { name: "w3-kick" });
+    box(G.lining, 44.724, 45.30, S.top, S.h, 0.90, 6.10, M.trimDark, { name: "w3-head" });
+    box(G.lining, 38.70, W3.P4.x0, -0.30, W3.base, 6.124, 6.40, M.trimDark, { name: "w3-kick" });
+    box(G.lining, W3.P4.x1, 45.30, -0.30, W3.base, 6.124, 6.40, M.trimDark, { name: "w3-kick" });
+    box(G.lining, 38.70, W3.P4.x0, S.top, S.h, 6.124, 6.40, M.trimDark, { name: "w3-head" });
+    box(G.lining, W3.P4.x1, 45.30, S.top, S.h, 6.124, 6.40, M.trimDark, { name: "w3-head" });
+    box(G.lining, S.x0 + 0.024, W3.P.x0, -0.28, W3.base, 0.870, 0.906, M.trimDark, { name: "w3-kick" });
+    box(G.lining, W3.P.x1, S.x1 - 0.024, -0.28, W3.base, 0.870, 0.906, M.trimDark, { name: "w3-kick" });
+    box(G.lining, S.x0, S.x1, S.top, S.h, 0.906, 0.93, M.trimDark, { name: "w3-head" });
+    // slate ceiling slab (4.10…4.30)
+    box(G.shell, 38.70, 45.30, S.h, S.h + 0.20, S.z0, 6.70, M.slate, { recv: true, cast: true, name: "w3-sil-ceiling" });
+    // bronze corner beads
+    for (const [bx, bz] of [[S.x0, 0.93], [S.x1 - 0.025, 0.93], [S.x0, S.z1 - 0.025], [S.x1 - 0.025, S.z1 - 0.025]]) {
+      box(G.props, bx, bx + 0.025, W3.base, S.top, bz, bz + 0.025, M.bronzeDeep, { name: "w3-corner-bead" });
+    }
+    // slate panel on the east charred wall (1.40 × 2.48 m) carrying field-void, slim bronze frame
+    box(G.props, 44.670, 44.702, 0.66, 3.14, 2.80, 4.20, M.slate, { cast: true, recv: true, name: "w3-slate-panel" });
+    box(G.props, 44.658, 44.670, 3.14, 3.165, 2.775, 4.225, M.bronzeFrame, { cast: true, name: "w3-panel-frame" });
+    box(G.props, 44.658, 44.670, 0.635, 0.66, 2.775, 4.225, M.bronzeFrame, { cast: true, name: "w3-panel-frame" });
+    box(G.props, 44.658, 44.670, 0.66, 3.14, 2.775, 2.80, M.bronzeFrame, { cast: true, name: "w3-panel-frame" });
+    box(G.props, 44.658, 44.670, 0.66, 3.14, 4.20, 4.225, M.bronzeFrame, { cast: true, name: "w3-panel-frame" });
+    // field-void — 33.4 × 24.2 cm, UV-cropped single panel, under one focused slot
+    w3Hang(W3W("field-void"), W3_WALL.panelE, 3.50, 1.58, "w3silence", { glow: 0.30, pool: 0.24, softX: 0.22, slotW: 0.52, slotGap: 0.28, labelY: 0.86, emissive: 0.16 });
+    // the four silhouettes on the west charred wall (pitch 1.20 m, symmetric about z 3.50)
+    for (const [id, cz] of [["ig324", 1.70], ["ig327", 2.90], ["ig330", 4.10], ["ig335", 5.30]]) {
+      w3Hang(W3W(id), W3_WALL.silW, cz, 1.62, "w3silence", { glow: 0.30, pool: 0.18, softX: 0.24, slotW: 0.56, slotGap: 0.24, emissive: 0.16 });
+    }
+    // 《장과 공》 · 《실루엣》 wall text on the charred north lining (east of the passage)
+    {
+      const wtxt = new THREE.Mesh(new THREE.PlaneGeometry(1.00, 1.333), new THREE.MeshBasicMaterial({
+        map: makeSilenceWallTextTexture(SERIES.fv, SERIES.sil), transparent: true, depthWrite: false, opacity: 0.95, toneMapped: true, color: 0xe4e0d7,
+      }));
+      wtxt.position.set(43.70, 2.02, 0.943);
+      wtxt.renderOrder = 3; wtxt.name = "w3-sil-walltext";
+      G.props.add(wtxt);
+    }
+    // ---- WING IV PORTAL — closed double bronze door 0.45 m into the end wall ----
+    box(G.frame, W3.P4.x0, W3.P4.x0 + 0.03, 0.0, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, W3.P4.x1 - 0.03, W3.P4.x1, 0.0, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.frame, W3.P4.x0 + 0.03, W3.P4.x1 - 0.03, W3.P4.top - 0.03, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
+    box(G.floor, W3.P4.x0, W3.P4.x1, -0.3, 0, S.z1, S.z1 + 0.46, M.gneissFloor, { recv: true, name: "w3-floor" });
+    const dZ = S.z1 + W3.P4.depth;     // 6.55 — face of the door
+    const seamX = 42.00;
+    box(G.props, W3.P4.x0 + 0.03, seamX - 0.007, 0.014, 2.97, dZ, dZ + 0.05, M.bronzeDeep, { cast: true, name: "door4-l" });
+    box(G.props, seamX + 0.007, W3.P4.x1 - 0.03, 0.014, 2.97, dZ, dZ + 0.05, M.bronzeDeep, { cast: true, name: "door4-r" });
+    box(G.props, seamX - 0.007, seamX + 0.007, 0.014, 2.97, dZ + 0.02, dZ + 0.06, M.warmSeam, { name: "door4-seam" });
+    box(G.props, W3.P4.x0 + 0.03, W3.P4.x1 - 0.03, 0.0, 0.014, dZ + 0.016, dZ + 0.06, M.warmSeam, { name: "door4-seam-h" });
+    // leaf edges: two 12 mm bronze lines where each leaf meets the reveal (the leaf is a slab, not a wall)
+    box(G.props, W3.P4.x0 + 0.042, W3.P4.x0 + 0.054, 0.014, 2.97, dZ + 0.050, dZ + 0.056, M.bronzeFrame, { name: "door4-edge" });
+    box(G.props, W3.P4.x1 - 0.054, W3.P4.x1 - 0.042, 0.014, 2.97, dZ + 0.050, dZ + 0.056, M.bronzeFrame, { name: "door4-edge" });
+    {
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.20, 2.96), glowRectMaterial(0xffc98c, 0.20, 0.5, 0.05, 1.3));
+      halo.position.set(seamX, 1.49, dZ - 0.004);
+      halo.rotation.y = PI;
+      halo.renderOrder = 2; halo.name = "decal-w3-door-halo";
+      G.decal.add(halo);
+      planeH(G.decal, 40.30, 43.70, 4.30, 6.08, 0.0075, glowRectMaterial(0xffc98c, 0.16, 0.42, 0.30, 1.5), { up: true, order: 2, name: "decal-w3-door-pool" });
+    }
+    {
+      const p4 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortal4PlateTexture(), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
+      p4.position.set(40.45, 1.52, S.z1 - 0.0095);
+      p4.rotation.y = PI;
+      p4.name = "portal4-plate";
+      G.props.add(p4);
+    }
+    // bronze axis inlay: passage → Room of Silence → Wing IV portal
+    box(G.floor, seamX - 0.0125, seamX + 0.0125, -0.01, 0.004, 0.40, S.z1 - 0.002, M.bronzeFrame, { name: "w3-axis-line" });
   }
 
   /* ======================================================================
@@ -1422,7 +1850,8 @@ export function buildMuseum({ scene, renderer, images }) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera;
-  sc.left = -30; sc.right = 30; sc.top = 27; sc.bottom = -27; sc.near = 5; sc.far = 140;
+  // widened east so Wing III (x up to 44.1) stays inside the sun's shadow map
+  sc.left = -12; sc.right = 46; sc.top = 30; sc.bottom = -18; sc.near = 5; sc.far = 140;
   sc.updateProjectionMatrix();
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.028;
@@ -1478,10 +1907,37 @@ export function buildMuseum({ scene, renderer, images }) {
   const w2Room3b = new THREE.PointLight(0xf6f2e9, 12, 14, 2.0);
   w2Room3b.position.set(25.45, 3.85, -2.70);
   scene.add(w2Room3b);
-  // warm seam light at the closed Wing III door
+  // warm seam light at the closed Wing III door (now opened — intensity 0; the threshold has its own slit)
   const door3Light = new THREE.PointLight(0xffd3a4, 0.0, 3.0, 2.0);
   door3Light.position.set(27.30, 1.30, -2.70);
   scene.add(door3Light);
+
+  // ---- Wing III interior light: dark gneiss washed from the perimeter slot, one quiet slit ----
+  const w3ThLight = new THREE.PointLight(0xfff0dc, 5.0, 8, 2.0);
+  w3ThLight.position.set(28.86, 3.02, -2.70);
+  scene.add(w3ThLight);
+  const w3HallA = new THREE.PointLight(0xfff1de, 30, 17, 2.0);
+  w3HallA.position.set(34.20, 4.15, -2.70);
+  scene.add(w3HallA);
+  const w3HallB = new THREE.PointLight(0xfff1de, 30, 17, 2.0);
+  w3HallB.position.set(39.90, 4.15, -2.70);
+  scene.add(w3HallB);
+  const w3SilLight = new THREE.PointLight(0xffe8cc, 3.6, 8, 2.0);
+  w3SilLight.position.set(42.00, 3.60, 3.50);
+  scene.add(w3SilLight);
+  // focused spots: field-void and the four silhouettes
+  const w3FieldSpot = new THREE.SpotLight(0xfff2e2, 22, 7, 0.36, 0.8, 2.0);
+  w3FieldSpot.position.set(43.50, 3.80, 3.50);
+  w3FieldSpot.target.position.set(44.64, 1.58, 3.50);
+  scene.add(w3FieldSpot); scene.add(w3FieldSpot.target);
+  const w3SilSpots = [];
+  for (const cz of [1.70, 2.90, 4.10, 5.30]) {
+    const sp = new THREE.SpotLight(0xfff2e2, 9, 5, 0.20, 0.8, 2.0);
+    sp.position.set(40.20, 3.90, cz);
+    sp.target.position.set(39.31, 1.62, cz);
+    scene.add(sp); scene.add(sp.target);
+    w3SilSpots.push(sp);
+  }
 
   // additive accents — grazing wash on the north wall above/beside the tablet
   {
@@ -1567,7 +2023,8 @@ export function buildMuseum({ scene, renderer, images }) {
     waterRT, floorRT, waterMat, floorMat, workMeshes: G.props, tick, setSize,
     sun, hemi, graze, down, doorLight, corrLight,
     w2VestLight, w2Room1a, w2Room1b, w2Room2a, w2Room2b, w2Room3a, w2Room3b, door3Light,
-    w2Model: W2_MODEL,
+    w3ThLight, w3HallA, w3HallB, w3SilLight, w3FieldSpot, w3SilSpots,
+    w2Model: W2_MODEL, w3Model: W3_MODEL,
     work: { pos: WORK_POS.clone(), size: WORK_SIZE, view: WORK_VIEW },
   };
 }

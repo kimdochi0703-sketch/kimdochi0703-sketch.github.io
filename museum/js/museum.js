@@ -129,10 +129,12 @@ for (let i = 0; i < WORKS.length; i++) {
 const api = buildMuseum({ scene, renderer, images });
 if (veilFill) veilFill.style.width = "92%";
 
-/* work → standing point, gaze and distance (Wing I constants + Wing II layout) */
+/* work → standing point, gaze and distance (Wing I constants + Wing II / III layout) */
 const FRAME_MODEL = { pos: WORK_POS.toArray(), yaw: 0.0, dist: Math.abs(WORK_POS.z - WORK_VIEW.z), stand: [WORK_VIEW.x, WORK_VIEW.z], pitch: 0.193, zone: "frame" };
 function modelOf(w) {
-  return w.series === "cc" && api.w2Model[w.id] ? api.w2Model[w.id] : FRAME_MODEL;
+  if (w.series === "cc" && api.w2Model[w.id]) return api.w2Model[w.id];
+  if (api.w3Model && api.w3Model[w.id]) return api.w3Model[w.id];
+  return FRAME_MODEL;
 }
 
 /* ============================================================ STATE */
@@ -166,7 +168,7 @@ function canStand(x, z) {
   return true;
 }
 
-const BX0 = -5.6, BX1 = 28.4, BZ0 = -6.2, BZ1 = 21.2;
+const BX0 = -5.6, BX1 = 44.6, BZ0 = -6.2, BZ1 = 21.2;
 const GC = 0.24;
 const GW = Math.ceil((BX1 - BX0) / GC), GH = Math.ceil((BZ1 - BZ0) / GC), GN = GW * GH;
 const walkable = new Uint8Array(GN);
@@ -547,7 +549,9 @@ function workPanelHTML(w) {
   const ko = lang === "ko";
   const title1 = ko ? w.title.ko : w.title.en;
   const title2 = ko ? w.title.en : w.title.ko;
-  const note = ko ? s.text.ko.slice(2) : s.text.en.slice(2);
+  // series note — every line of the series text after the title/meta lines, verbatim
+  const srcNote = (s.text && s.text[lang]) || [];
+  const note = s.id === "fv" ? srcNote.slice() : srcNote.slice(2);
   const wing = (STR.wingOf[w.series] || STR.wingOf.frame)[lang];
   const meta = [
     [STR.panel.year[lang], w.year],
@@ -558,13 +562,26 @@ function workPanelHTML(w) {
   const install = w.install ? `
     <p class="p-sec-label p-sec-gap">${esc(STR.panel.install[lang])}</p>
     <p class="p-install">${esc(w.install[lang])}</p>` : "";
+  // cropped works (field-void): the panel shows the same single panel that hangs on the wall
+  let fig;
+  if (w.crop) {
+    const [u0, v0, du, dv] = w.crop;
+    const st = `left:${(-u0 / du * 100).toFixed(3)}%;top:${(-(1 - v0 - dv) / dv * 100).toFixed(3)}%;width:${(100 / du).toFixed(3)}%`;
+    const ar = `${w.w} / ${w.h}`;
+    fig = `<figure class="p-figure has-crop" id="p-figure" role="button" tabindex="0" aria-label="${esc(STR.panel.view2x[lang])}">
+      <div class="p-crop" style="aspect-ratio:${ar}"><img id="p-img" src="${esc(w.img)}" alt="${esc(w.title[lang])}" style="${st}"></div>
+    </figure>
+    <p class="p-cropnote">${esc(STR.panel.cropNote[lang])}</p>`;
+  } else {
+    fig = `<figure class="p-figure" id="p-figure" role="button" tabindex="0" aria-label="${esc(STR.panel.view2x[lang])}">
+      <img id="p-img" src="${esc(w.img)}" alt="${esc(w.title[lang])}">
+    </figure>`;
+  }
   return `
     <p class="p-top">${esc(wing)} &nbsp;—&nbsp; ${w.no} / ${TOTAL}</p>
     <h2 class="p-title" id="panel-title">${esc(title1)}</h2>
     <p class="p-alt">${esc(title2)}</p>
-    <figure class="p-figure" id="p-figure" role="button" tabindex="0" aria-label="${esc(STR.panel.view2x[lang])}">
-      <img id="p-img" src="${esc(w.img)}" alt="${esc(w.title[lang])}">
-    </figure>
+    ${fig}
     <p class="p-figcap">${ko ? "이지환" : "Lee Ji Hwan"}, <i>${esc(w.title[lang])}</i>, ${w.year}. ${esc(ko ? w.medium.ko : w.medium.en)}, ${esc(w.dims[lang].split(" · ")[0])}.</p>
     <p class="p-install">${esc(scaleNote(w))}</p>
     <dl class="p-meta" style="margin-top:16px">
@@ -637,7 +654,21 @@ function openLightbox(id) {
   lightboxImg.alt = w.title[lang];
   lightboxCap.textContent = lbCaption(w);
   lightboxHint.textContent = STR.panel.lightboxHint[lang];
-  lightbox.style.setProperty("--lw", ((w.nat && w.nat[0]) || 1100) + "px");
+  const cropBox = $("lb-crop");
+  if (w.crop) {
+    // the crop window [u0, v0, du, dv] (v from the bottom) applied to the lightbox image too
+    const [u0, v0, du, dv] = w.crop;
+    if (cropBox) { cropBox.classList.add("is-crop"); cropBox.style.setProperty("--ar", `${w.w} / ${w.h}`); }
+    lightboxImg.style.width = (100 / du).toFixed(3) + "%";
+    lightboxImg.style.left = (-u0 / du * 100).toFixed(3) + "%";
+    lightboxImg.style.top = (-(1 - v0 - dv) / dv * 100).toFixed(3) + "%";
+    const cw = Math.max(1, Math.round(du * ((w.nat && w.nat[0]) || 1400)));
+    lightbox.style.setProperty("--lw", cw + "px");
+  } else {
+    if (cropBox) { cropBox.classList.remove("is-crop"); cropBox.style.removeProperty("--ar"); }
+    lightboxImg.style.width = ""; lightboxImg.style.left = ""; lightboxImg.style.top = "";
+    lightbox.style.setProperty("--lw", ((w.nat && w.nat[0]) || 1100) + "px");
+  }
   lightbox.classList.remove("is-zoom");
   state.lbZoom = false;
   const b = $("lightbox-zoom");
@@ -718,6 +749,9 @@ function pickCurrentWork() {
 let lastZone = null;
 const roomBtns = Array.from(document.querySelectorAll(".room-btn"));
 const roomNav = $("roomnav");
+const roomBtn3 = Array.from(document.querySelectorAll(".room-btn3"));
+const roomNav3 = $("roomnav3");
+const W3_ZONES = ["w3threshold", "w3hall", "w3silence", "w3portal4"];
 function updateZoneUI() {
   const z = zoneOf(state.x, state.z);
   if (z === lastZone) return;
@@ -726,13 +760,19 @@ function updateZoneUI() {
   $("zone-en").textContent = zs.en; $("zone-ko").textContent = zs.ko;
   navBtns.forEach((b) => {
     const id = b.getAttribute("data-view");
-    const active = (id === "court" && z === "court") || (id === "corridor" && (z === "framing" || z === "bridge")) || (id === "frame" && (z === "frame" || z === "portal2")) || (id === "wing2" && (z === "threshold" || z === "room1" || z === "room2" || z === "room3" || z === "portal3"));
+    const active = (id === "court" && z === "court") || (id === "corridor" && (z === "framing" || z === "bridge")) || (id === "frame" && (z === "frame" || z === "portal2")) || (id === "wing2" && (z === "threshold" || z === "room1" || z === "room2" || z === "room3" || z === "portal3")) || (id === "wing3" && W3_ZONES.includes(z));
     b.classList.toggle("is-active", active);
   });
   if (roomNav) {
     const inW2 = z === "threshold" || z === "room1" || z === "room2" || z === "room3" || z === "portal3";
     roomNav.hidden = !inW2;
     roomBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-roomview") === z));
+  }
+  if (roomNav3) {
+    const inW3 = W3_ZONES.includes(z);
+    roomNav3.hidden = !inW3;
+    const act = z === "w3portal4" ? "w3silence" : z;
+    roomBtn3.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-w3view") === act));
   }
 }
 
@@ -851,8 +891,10 @@ navBtns.forEach((b) => b.addEventListener("click", () => {
   else if (v === "corridor") jumpView("corridor");
   else if (v === "frame") jumpView("frame");
   else if (v === "wing2") jumpView("wing2");
+  else if (v === "wing3") jumpView("wing3");
 }));
 roomBtns.forEach((b) => b.addEventListener("click", () => { if (b.dataset.roomview) jumpView(b.dataset.roomview); }));
+roomBtn3.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w3view) jumpView(b.dataset.w3view); }));
 langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn"))));
 $("panel-close").addEventListener("click", closePanel);
 $("lightbox-close").addEventListener("click", closeLightbox);
@@ -975,6 +1017,8 @@ window.__EZY6__ = {
     sun: api.sun.intensity, hemi: api.hemi.intensity, fill: 0, graze: api.graze.intensity, down: api.down.intensity,
     env: scene.environmentIntensity,
     w2VestLight: api.w2VestLight.intensity, w2Room1: api.w2Room1a.intensity, w2Room2: api.w2Room2a.intensity, w2Room3: api.w2Room3a.intensity, door3Light: api.door3Light.intensity,
+    w3ThLight: api.w3ThLight.intensity, w3HallA: api.w3HallA.intensity, w3HallB: api.w3HallB.intensity, w3SilLight: api.w3SilLight.intensity,
+    w3FieldSpot: api.w3FieldSpot.intensity, w3SilSpots: api.w3SilSpots.map((s) => s.intensity),
   }),
   setExposure: (v) => { renderer.toneMappingExposure = v; },
   setLight: (name, v) => {
@@ -994,6 +1038,12 @@ window.__EZY6__ = {
     else if (name === "w2Room3a") api.w2Room3a.intensity = v;
     else if (name === "w2Room3b") api.w2Room3b.intensity = v;
     else if (name === "door3Light") api.door3Light.intensity = v;
+    else if (name === "w3ThLight") api.w3ThLight.intensity = v;
+    else if (name === "w3HallA") api.w3HallA.intensity = v;
+    else if (name === "w3HallB") api.w3HallB.intensity = v;
+    else if (name === "w3SilLight") api.w3SilLight.intensity = v;
+    else if (name === "w3FieldSpot") api.w3FieldSpot.intensity = v;
+    else if (name === "w3SilSpots") api.w3SilSpots.forEach((s) => { s.intensity = v; });
   },
 };
 

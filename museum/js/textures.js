@@ -438,6 +438,285 @@ function makeTravertine(renderer, o = {}) {
   };
 }
 
+/* ------------------------------------------------- stacked gneiss (Wing III) */
+
+/*
+  1024² tile = 2.4 m of horizontally stacked dark gneiss / slate.
+    · 16 horizontal courses (0.15 m each); each course is 2–3 slabs (0.8–1.2 m)
+      with straight vertical joints staggered course by course
+    · fine foliation: warped mica-rich / felsic bands running along the courses
+    · mica flecks (light) and pits (dark) — the mineral grain of gneiss
+    · 3 px course joints (≈ 7 mm) and 2 px vertical joints (≈ 5 mm)
+  World UVs: courses sit on world y ≡ 0 (mod 0.15 m), u along the wall.
+*/
+function makeGneiss(renderer, o = {}) {
+  const S = 1024, TILE = 2.4, PPM = S / TILE;
+  const col = canvas(S, S), rgh = canvas(S, S), nrm = canvas(S, S);
+  const cctx = col.getContext("2d"), rctx = rgh.getContext("2d"), nctx = nrm.getContext("2d");
+  const cimg = cctx.createImageData(S, S), rimg = rctx.createImageData(S, S), nimg = nctx.createImageData(S, S);
+  const cd = cimg.data, rd = rimg.data, nd = nimg.data;
+  const H = new Float32Array(S * S);
+  const seed = o.seed || 911;
+  const CO = 16, CH = S / CO;                     // 64 px = 0.15 m course
+  const base = o.base || [60, 60, 64];
+  const [br, bg, bb] = base;
+  const fCloud = makeFbm(seed, 2, 4);
+  const fMid = makeFbm(seed + 13, 8, 3);
+  const fFine = makeFbm(seed + 29, 48, 2);
+  const fFol = makeFbm(seed + 47, 4, 4);          // broad foliation (sampled v*8)
+  const fFol2 = makeFbm(seed + 59, 12, 3);        // fine bands (sampled v*10)
+  const fSpeck = makeFbm(seed + 83, 96, 2);       // mineral speckle (very fine)
+  const rnd = mulberry32(seed + 7);
+
+  // per course: slab joints (px, tileable — start at 0 and sum to S) + slab tone + temperature
+  const courses = [];
+  for (let c = 0; c < CO; c++) {
+    const rr = rnd();
+    const n = rr < 0.28 ? 1 : (rr < 0.78 ? 2 : 3);   // 1 (a single 2.4 m slab), 2 or 3 slabs per course
+    let lens = [];
+    let sum = 0;
+    for (let i = 0; i < n; i++) { const l = 0.55 + rnd(); lens.push(l); sum += l; }
+    const js = [0];
+    for (let i = 0; i < n; i++) js.push(js[i] + lens[i] / sum * S);
+    const tones = [];
+    for (let i = 0; i < n; i++) tones.push(0.80 + rnd() * 0.42);
+    courses.push({ js, tones, n, warm: (rnd() - 0.5) * 2, cTone: 0.94 + rnd() * 0.12 });
+  }
+
+  const nStr = o.normalStrength != null ? o.normalStrength : 2.6;
+  const roughBase = o.rough != null ? o.rough : 0.62;
+  const flakeSheen = (a, b) => Math.max(0, (a - 0.5) * (b - 0.5)) * 40;
+
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    const cyf = (y + 0.5) / CH;
+    const ci = Math.floor(cyf) % CO;
+    const ly = (y + 0.5) - Math.floor(cyf) * CH;
+    const cr = courses[ci];
+    const dy = Math.min(ly, CH - ly);
+    const jointH = 1 - smoothstep(0.8, 2.6, dy);
+    for (let x = 0; x < S; x++) {
+      const u = x / S, i = y * S + x;
+      const fx = x + 0.5;
+      let k = 0;
+      while (k < cr.n - 1 && fx >= cr.js[k + 1]) k++;
+      const dx = Math.min(fx - cr.js[k], cr.js[k + 1] - fx);
+      const jointV = 1 - smoothstep(0.6, 2.0, dx);
+      const joint = Math.max(jointH, jointV * (cr.n > 1 ? 0.62 : 0));
+
+      const cloud = fCloud(u, v);
+      const mid = fMid(u, v);
+      const fine = fFine(u, v);
+      const band = fFol(u + cloud * 0.06, v * 8 + mid * 0.12);
+      const band2 = fFol2(u + cloud * 0.03, v * 10 + mid * 0.10);
+      const speck = fSpeck(u, v);
+      const strata = (band - 0.5) * 2 * 0.30 + (band2 - 0.5) * 2 * 0.14 + (speck - 0.5) * 2 * 0.09;
+      const r = rnd();
+      const mica = r < 0.010 ? 1 : (r > 0.990 ? -1 : 0);
+
+      let m = cr.tones[k] * cr.cTone * (1 + 0.12 * (cloud - 0.5) * 2 + 0.06 * (mid - 0.5) * 2 + 0.04 * (fine - 0.5) * 2 + strata);
+      m *= 1 - 0.34 * joint;
+      if (mica > 0) m *= 1.55; else if (mica < 0) m *= 0.66;
+      const warm = (band - 0.5) * 0.035 + cr.warm * 0.014;
+      cd[i * 4] = Math.max(0, Math.min(255, br * m * (1 + warm) + 6 * flakeSheen(band, mid)));
+      cd[i * 4 + 1] = Math.max(0, Math.min(255, bg * m * (1 + warm * 0.35)));
+      cd[i * 4 + 2] = Math.max(0, Math.min(255, bb * m * (1 - warm * 1.3)));
+      cd[i * 4 + 3] = 255;
+
+      const hh = 0.62 + 0.09 * (band - 0.5) + 0.05 * (band2 - 0.5) + 0.06 * (cloud - 0.5) + 0.04 * (fine - 0.5) + 0.02 * (speck - 0.5)
+        + mica * 0.06 - 0.46 * joint;
+      H[i] = hh;
+      const rb = roughBase + 0.13 * (band - 0.5) * 2 + 0.07 * (fine - 0.5) + 0.07 * (speck - 0.5) + 0.14 * joint - (mica > 0 ? 0.18 : 0) + (mica < 0 ? 0.12 : 0);
+      const rv = Math.max(0, Math.min(255, rb * 255));
+      rd[i * 4] = rv; rd[i * 4 + 1] = rv; rd[i * 4 + 2] = rv; rd[i * 4 + 3] = 255;
+    }
+  }
+  for (let y = 0; y < S; y++) {
+    const y0 = (y - 1 + S) % S, y1 = (y + 1) % S;
+    for (let x = 0; x < S; x++) {
+      const x0 = (x - 1 + S) % S, x1 = (x + 1) % S;
+      const gx = (H[y * S + x0] - H[y * S + x1]) * nStr * 5.0;
+      const gy = (H[y0 * S + x] - H[y1 * S + x]) * nStr * 5.0;
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+      const i = (y * S + x) * 4;
+      nd[i] = (gx * inv * 0.5 + 0.5) * 255;
+      nd[i + 1] = (gy * inv * 0.5 + 0.5) * 255;
+      nd[i + 2] = (inv * 0.5 + 0.5) * 255;
+      nd[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cimg, 0, 0);
+  rctx.putImageData(rimg, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  return {
+    map: toTex(col, renderer, { srgb: true }),
+    roughnessMap: toTex(rgh, renderer, { srgb: false }),
+    normalMap: toTex(nrm, renderer, { srgb: false }),
+  };
+}
+
+/* ---------------------------------------- honed dark slate floor / ceiling */
+
+/*
+  1024² tile = 2.4 m: 2 × 2 honed slate slabs (1.2 m joints), fine mineral
+  banding and faint pale veins. Roughness about 0.46 (a quiet sheen).
+*/
+function makeSlateSlab(renderer, o = {}) {
+  const S = 1024, TILE = 2.4;
+  const col = canvas(S, S), rgh = canvas(S, S), nrm = canvas(S, S);
+  const cctx = col.getContext("2d"), rctx = rgh.getContext("2d"), nctx = nrm.getContext("2d");
+  const cimg = cctx.createImageData(S, S), rimg = rctx.createImageData(S, S), nimg = nctx.createImageData(S, S);
+  const cd = cimg.data, rd = rimg.data, nd = nimg.data;
+  const H = new Float32Array(S * S);
+  const seed = o.seed || 1301;
+  const base = o.base || [50, 50, 54];
+  const [br, bg, bb] = base;
+  const fCloud = makeFbm(seed, 2, 4);
+  const fMid = makeFbm(seed + 13, 8, 3);
+  const fFine = makeFbm(seed + 29, 48, 2);
+  const fFol = makeFbm(seed + 47, 4, 4);
+  const fVein = makeFbm(seed + 71, 6, 4);
+  const rnd = mulberry32(seed + 5);
+  const tones = [1, 1, 1, 1].map(() => 0.93 + rnd() * 0.14);
+  const jpx = o.jointPx != null ? o.jointPx : 2.2;
+  const roughBase = o.rough != null ? o.rough : 0.46;
+  const nStr = o.normalStrength != null ? o.normalStrength : 1.3;
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    const dy = Math.min((y + 0.5) % 512, 512 - (y + 0.5) % 512);
+    for (let x = 0; x < S; x++) {
+      const u = x / S, i = y * S + x;
+      const dx = Math.min((x + 0.5) % 512, 512 - (x + 0.5) % 512);
+      const joint = 1 - smoothstep(jpx * 0.5, jpx * 1.2, Math.min(dx, dy));
+      const tone = tones[(y >= 512 ? 2 : 0) + (x >= 512 ? 1 : 0)];
+      const cloud = fCloud(u, v), mid = fMid(u, v), fine = fFine(u, v);
+      const band = fFol(u + cloud * 0.08, v * 7 + mid * 0.15);
+      const vv = fVein(u + cloud * 0.1, v * 2 + mid * 0.08);
+      const vein = Math.pow(1 - Math.min(1, Math.abs(vv * 2 - 1) * 2.2), 12);
+      let m = tone * (1 + 0.10 * (cloud - 0.5) * 2 + 0.05 * (mid - 0.5) * 2 + 0.03 * (fine - 0.5) * 2 + 0.16 * (band - 0.5) * 2 + 0.20 * vein);
+      m *= 1 - 0.55 * joint;
+      cd[i * 4] = Math.max(0, Math.min(255, br * m));
+      cd[i * 4 + 1] = Math.max(0, Math.min(255, bg * m));
+      cd[i * 4 + 2] = Math.max(0, Math.min(255, bb * m * 1.02));
+      cd[i * 4 + 3] = 255;
+      H[i] = 0.62 + 0.06 * (band - 0.5) + 0.05 * (cloud - 0.5) + 0.02 * (fine - 0.5) + 0.04 * vein - 0.55 * joint;
+      const rb = roughBase + 0.10 * (cloud - 0.5) * 2 + 0.05 * (band - 0.5) - 0.06 * vein + 0.22 * joint;
+      const rv = Math.max(0, Math.min(255, rb * 255));
+      rd[i * 4] = rv; rd[i * 4 + 1] = rv; rd[i * 4 + 2] = rv; rd[i * 4 + 3] = 255;
+    }
+  }
+  for (let y = 0; y < S; y++) {
+    const y0 = (y - 1 + S) % S, y1 = (y + 1) % S;
+    for (let x = 0; x < S; x++) {
+      const x0 = (x - 1 + S) % S, x1 = (x + 1) % S;
+      const gx = (H[y * S + x0] - H[y * S + x1]) * nStr * 5.0;
+      const gy = (H[y0 * S + x] - H[y1 * S + x]) * nStr * 5.0;
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+      const i = (y * S + x) * 4;
+      nd[i] = (gx * inv * 0.5 + 0.5) * 255;
+      nd[i + 1] = (gy * inv * 0.5 + 0.5) * 255;
+      nd[i + 2] = (inv * 0.5 + 0.5) * 255;
+      nd[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cimg, 0, 0);
+  rctx.putImageData(rimg, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  return {
+    map: toTex(col, renderer, { srgb: true }),
+    roughnessMap: toTex(rgh, renderer, { srgb: false }),
+    normalMap: toTex(nrm, renderer, { srgb: false }),
+  };
+}
+
+/* ------------------------------------------------ charred timber (Wing III) */
+
+/*
+  1024² tile = 2.4 m: 20 vertical charred boards (0.12 m each), each with its own
+  char depth. Alligator cracks run along the grain (thin dark fissures), raised
+  flaked ridges catch a warm brown sheen, board joints are 2–3 px dark grooves.
+*/
+function makeCharredTimber(renderer, o = {}) {
+  const S = 1024, TILE = 2.4;
+  const col = canvas(S, S), rgh = canvas(S, S), nrm = canvas(S, S);
+  const cctx = col.getContext("2d"), rctx = rgh.getContext("2d"), nctx = nrm.getContext("2d");
+  const cimg = cctx.createImageData(S, S), rimg = rctx.createImageData(S, S), nimg = nctx.createImageData(S, S);
+  const cd = cimg.data, rd = rimg.data, nd = nimg.data;
+  const H = new Float32Array(S * S);
+  const seed = o.seed || 1717;
+  const BO = 20, BW = S / BO;                    // 51.2 px = 0.12 m board
+  const base = o.base || [26, 22, 20];
+  const [br, bg, bb] = base;
+  const fCloud = makeFbm(seed, 2, 4);
+  const fMid = makeFbm(seed + 13, 8, 3);
+  const fFine = makeFbm(seed + 29, 64, 2);
+  const fCrack = makeFbm(seed + 41, 16, 3);      // sampled (u, v*0.125) — long along the grain
+  const fCrack2 = makeFbm(seed + 53, 24, 2);     // shorter fissures, also along the grain
+  const fGrain = makeFbm(seed + 67, 64, 2);      // sampled (u, v*0.0625) — vertical grain
+  const rnd = mulberry32(seed + 3);
+  const tones = []; const jw = [];
+  for (let i = 0; i < BO; i++) { tones.push(0.80 + rnd() * 0.42); jw.push(1.6 + rnd() * 1.8); }
+  const nStr = o.normalStrength != null ? o.normalStrength : 2.4;
+  const roughBase = o.rough != null ? o.rough : 0.72;
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    for (let x = 0; x < S; x++) {
+      const u = x / S, i = y * S + x;
+      const bf = (x + 0.5) / BW;
+      const bi = Math.floor(bf) % BO;
+      const lx = (bf - Math.floor(bf)) * BW;      // px inside board
+      const dx = Math.min(lx, BW - lx);
+      const joint = 1 - smoothstep(jw[bi] * 0.5, jw[bi] * 1.25, dx);
+      const cloud = fCloud(u, v), mid = fMid(u, v), fine = fFine(u, v);
+      // alligator char: thin fissures running along the grain, patchy
+      const patch = smoothstep(0.36, 0.64, fMid(u * 1 + 0.3, v * 2 + 0.1));
+      const c1 = fCrack(u + cloud * 0.01, v * 0.125 + mid * 0.02);
+      const c2 = fCrack2(u + cloud * 0.02, v * 0.25 + 0.3);
+      const cr1 = 1 - smoothstep(0.0, 0.030, Math.abs(c1 - 0.5));
+      const cr2 = (1 - smoothstep(0.0, 0.024, Math.abs(c2 - 0.5))) * 0.75;
+      const crack = Math.max(cr1, cr2) * (0.30 + 0.70 * patch);
+      const grain = fGrain(u + cloud * 0.01, v * 0.0625);
+      const g2 = (grain - 0.5) * 2;
+      const flake = Math.max(0, g2);               // raised flaked ridge (slight warm sheen)
+      let m = tones[bi] * (1 + 0.20 * (cloud - 0.5) * 2 + 0.10 * (mid - 0.5) * 2 + 0.16 * g2);
+      m *= 1 - 0.70 * crack;
+      m *= 1 - 0.55 * joint;
+      const fl = flake * flake;
+      cd[i * 4] = Math.max(0, Math.min(255, (br + 6 * fl) * m));
+      cd[i * 4 + 1] = Math.max(0, Math.min(255, (bg + 3.5 * fl) * m));
+      cd[i * 4 + 2] = Math.max(0, Math.min(255, (bb + 1.5 * fl) * m));
+      cd[i * 4 + 3] = 255;
+      const hh = 0.58 + 0.09 * (cloud - 0.5) + 0.08 * g2 * 0.5 + 0.07 * fl - 0.40 * crack - 0.50 * joint;
+      H[i] = hh;
+      const rb = roughBase + 0.10 * (cloud - 0.5) * 2 - 0.14 * fl + 0.14 * crack + 0.16 * joint;
+      const rv = Math.max(0, Math.min(255, rb * 255));
+      rd[i * 4] = rv; rd[i * 4 + 1] = rv; rd[i * 4 + 2] = rv; rd[i * 4 + 3] = 255;
+    }
+  }
+  for (let y = 0; y < S; y++) {
+    const y0 = (y - 1 + S) % S, y1 = (y + 1) % S;
+    for (let x = 0; x < S; x++) {
+      const x0 = (x - 1 + S) % S, x1 = (x + 1) % S;
+      const gx = (H[y * S + x0] - H[y * S + x1]) * nStr * 5.0;
+      const gy = (H[y0 * S + x] - H[y1 * S + x]) * nStr * 5.0;
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+      const i = (y * S + x) * 4;
+      nd[i] = (gx * inv * 0.5 + 0.5) * 255;
+      nd[i + 1] = (gy * inv * 0.5 + 0.5) * 255;
+      nd[i + 2] = (inv * 0.5 + 0.5) * 255;
+      nd[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cimg, 0, 0);
+  rctx.putImageData(rimg, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  return {
+    map: toTex(col, renderer, { srgb: true }),
+    roughnessMap: toTex(rgh, renderer, { srgb: false }),
+    normalMap: toTex(nrm, renderer, { srgb: false }),
+  };
+}
+
 /* ----------------------------------------------------------- brushed metal */
 
 function makeBrushed(renderer, { seed = 5, size = 512, base = 205, streak = 22 } = {}) {
@@ -626,6 +905,10 @@ export function createTextures(renderer) {
   T.brushed = makeBrushed(renderer, { seed: 5, size: 512, base: 208, streak: 16 });
   T.steel = makeBrushed(renderer, { seed: 9, size: 256, base: 120, streak: 10 });
   T.frit = makeFrit(renderer);
+  // ---- Wing III: stacked dark gneiss, honed slate slabs, charred timber ----
+  T.gneiss = makeGneiss(renderer, { seed: 911, base: [58, 57, 61] });
+  T.gneissFloor = makeSlateSlab(renderer, { seed: 1301, base: [46, 46, 50], rough: 0.46 });
+  T.charred = makeCharredTimber(renderer, { seed: 1717, base: [27, 23, 20], rough: 0.72 });
   return T;
 }
 
@@ -669,6 +952,16 @@ export function createMaterials(renderer, T) {
   M.warmWash = new THREE.MeshBasicMaterial({ color: 0xfff0d8, toneMapped: false });
   M.warmWashCool = new THREE.MeshBasicMaterial({ color: 0xf4f2ec, toneMapped: false });
   M.bronzePlate = std({ color: 0x2c251f, metalness: 0.58, roughness: 0.5, envMapIntensity: 0.9 });
+  // ---- Wing III materials: stacked gneiss, slate, charred timber, deep bronze ----
+  M.gneiss = std({ map: T.gneiss.map, normalMap: T.gneiss.normalMap, normalScale: new THREE.Vector2(0.9, 0.9), roughnessMap: T.gneiss.roughnessMap, roughness: 1.0, metalness: 0.02, envMapIntensity: 0.34 });
+  M.gneissFloor = std({ map: T.gneissFloor.map, normalMap: T.gneissFloor.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: T.gneissFloor.roughnessMap, roughness: 1.0, metalness: 0.04, envMapIntensity: 0.72 });
+  M.slate = std({ map: T.gneissFloor.map, normalMap: T.gneissFloor.normalMap, normalScale: new THREE.Vector2(0.5, 0.5), roughnessMap: T.gneissFloor.roughnessMap, roughness: 1.0, metalness: 0.03, envMapIntensity: 0.5 });
+  M.charred = std({ map: T.charred.map, normalMap: T.charred.normalMap, normalScale: new THREE.Vector2(0.95, 0.95), roughnessMap: T.charred.roughnessMap, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.3 });
+  M.bronzeDeep = std({ color: 0x2b241e, metalness: 0.62, roughness: 0.48, envMapIntensity: 0.95 });
+  // 《Frame》 panel sides — matte warm stone / beige sampled from the work's own ground (not a metal frame)
+  M.frameEdge = std({ color: 0xb3a284, roughness: 0.93, metalness: 0.0, envMapIntensity: 0.3 });
+  M.slotGlow = new THREE.MeshBasicMaterial({ color: 0xffe4bd, toneMapped: false });
+  M.grazingGlow = new THREE.MeshBasicMaterial({ color: 0xffeed8, toneMapped: false, side: THREE.DoubleSide });
   return M;
 }
 
@@ -794,8 +1087,8 @@ export function makePortalPlateTexture(series = null) {
   return toTex(c, null, { srgb: true, repeat: false });
 }
 
-export function makePortal3PlateTexture(tp) {
-  // closed portal at the end of Room III — the next wing, forthcoming
+export function makePortal3PlateTexture(tp, fv = null, sil = null) {
+  // entrance plate at the opened Wing II → Wing III portal (Wing III: 12 works)
   const W = 768, H = 540;
   const c = canvas(W, H), ctx = c.getContext("2d");
   ctx.fillStyle = "#22201d";
@@ -807,7 +1100,7 @@ export function makePortal3PlateTexture(tp) {
   spaced(ctx, "제3관  ·  WING III", 54, 100, 5.0);
   ctx.fillStyle = "#ece7d9";
   const ko = (tp && tp.name && tp.name.ko) || "";
-  let size = 92;
+  let size = 96;
   for (;;) { ctx.font = `400 ${size}px ${SERIF}`; if (ctx.measureText(ko).width <= W - 104 || size <= 40) break; size -= 4; }
   ctx.fillText(ko, 50, 236);
   ctx.fillStyle = "rgba(236,231,217,.72)";
@@ -818,11 +1111,41 @@ export function makePortal3PlateTexture(tp) {
   ctx.fillStyle = "rgba(236,231,217,.26)";
   ctx.fillRect(52, 360, W - 104, 2);
   ctx.fillStyle = "rgba(236,231,217,.78)";
+  ctx.font = `400 34px ${SERIF}`;
+  const meta = (tp && tp.meta && tp.meta.ko) || "";
+  const extra = [fv && fv.name && fv.name.ko, sil && sil.name && sil.name.ko].filter(Boolean).join("  ·  ");
+  ctx.fillText(meta + (extra ? "  ·  " + extra : ""), 52, 428);
+  ctx.fillStyle = "rgba(236,231,217,.5)";
+  ctx.font = `500 23px ${SANS}`;
+  spacedFit(ctx, "THRESHOLD  →  HALL OF MATTER  ·  ROOM OF SILENCE", 52, 488, 2.8, W - 104, (s) => `500 ${s}px ${SANS}`, 23, 14);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makePortal4PlateTexture() {
+  // closed Wing IV portal at the end of the Room of Silence — forthcoming
+  const W = 768, H = 540;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.fillStyle = "#22201d";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(233,228,214,.20)"; ctx.lineWidth = 2;
+  ctx.strokeRect(9, 9, W - 18, H - 18);
+  ctx.fillStyle = "#b79a6e";
+  ctx.font = `500 30px ${SANS}`;
+  spaced(ctx, "제4관  ·  WING IV", 54, 100, 5.0);
+  ctx.fillStyle = "#ece7d9";
+  ctx.font = `400 84px ${SERIF}`;
+  ctx.fillText("전작 아카이브 홀", 50, 236);
+  ctx.fillStyle = "rgba(236,231,217,.72)";
+  ctx.font = `italic 400 58px ${SERIF}`;
+  ctx.fillText("The Inventory", 52, 316);
+  ctx.fillStyle = "rgba(236,231,217,.26)";
+  ctx.fillRect(52, 360, W - 104, 2);
+  ctx.fillStyle = "rgba(236,231,217,.78)";
   ctx.font = `400 36px ${SERIF}`;
   ctx.fillText("다음 전시  —  Forthcoming", 52, 428);
   ctx.fillStyle = "rgba(236,231,217,.5)";
   ctx.font = `500 23px ${SANS}`;
-  spaced(ctx, "WING III  ·  IN PREPARATION", 52, 488, 3.2);
+  spaced(ctx, "WING IV  ·  THE INVENTORY  ·  IN PREPARATION", 52, 488, 3.0);
   return toTex(c, null, { srgb: true, repeat: false });
 }
 
@@ -932,3 +1255,121 @@ export function makeSeriesWallTextTexture(series) {
 }
 
 export { toTex, canvas, smoothstep };
+
+/* ---- Wing III typographic maps ---- */
+
+export function makeLabelTextureW3(work, total = 36) {
+  const W = 768, H = 435;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = PALE;
+  let ts = 50;
+  const tko = work.title.ko;
+  for (;;) { ctx.font = `400 ${ts}px ${SERIF}`; if (ctx.measureText(tko).width <= W - 20 || ts <= 26) break; ts -= 2; }
+  ctx.fillText(tko, 10, 78);
+  ctx.fillStyle = PALE_SOFT;
+  let es = 36;
+  const ten = work.title.en;
+  for (;;) { ctx.font = `italic 400 ${es}px ${SERIF}`; if (ctx.measureText(ten).width <= W - 20 || es <= 20) break; es -= 1; }
+  ctx.fillText(ten, 10, 132);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(10, 168, W - 20, 2);
+  ctx.fillStyle = PALE;
+  let ms = 26;
+  const med = `${work.year}  ·  ${work.medium.ko}  ·  ${work.medium.en.toUpperCase()}`;
+  for (;;) { ctx.font = `500 ${ms}px ${SANS}`; if (ctx.measureText(med).width <= W - 20 || ms <= 15) break; ms -= 1; }
+  spaced(ctx, med, 10, 224, 1.8);
+  let ds = 34;
+  const dims = work.dims.ko;
+  for (;;) { ctx.font = `400 ${ds}px ${SERIF}`; if (ctx.measureText(dims).width <= W - 20 || ds <= 17) break; ds -= 1; }
+  ctx.fillText(dims, 10, 290);
+  ctx.fillStyle = PALE_SOFT;
+  const wings = { tp: "위임된 의식", fv: "장과 공", sil: "실루엣" };
+  const ser = work.series === "tp" ? "무수한 입자의 떨림" : (work.series === "fv" ? "장과 공" : "실루엣");
+  spacedFit(ctx, `WING III  ·  ${ser}  ·  ${work.no} / ${total}`, 10, 366, 2.4, W - 20, (s) => `400 ${s}px ${SANS}`, 22, 13);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makeSeriesWallTextTPTexture(tp) {
+  // 《무수한 입자의 떨림》 series text on the threshold north wall — Korean and English, verbatim
+  const W = 1024, H = 1365;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const x = 74;
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "제3관  ·  연작 — WING III · SERIES", x, 96, 4.2, W - x * 2, (s) => `500 ${s}px ${SANS}`, 25, 16);
+  ctx.fillStyle = PALE;
+  let ts = 118;
+  for (;;) { ctx.font = `400 ${ts}px ${SERIF}`; if (ctx.measureText(tp.name.ko).width <= W - x * 2 + 12 || ts <= 56) break; ts -= 4; }
+  ctx.fillText(tp.name.ko, x - 4, 262);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 46px ${SERIF}`;
+  ctx.fillText(tp.name.en, x, 338);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(x, 386, W - x * 2, 2);
+  ctx.fillStyle = PALE;
+  ctx.font = `400 40px ${SERIF}`;
+  let y = 480;
+  for (const s of tp.text.ko.slice(2)) {
+    for (const line of wrapKo(ctx, s, W - x * 2 - 10)) { ctx.fillText(line, x, y); y += 62; }
+    y += 24;
+  }
+  y += 40;
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 34px ${SERIF}`;
+  for (const s of tp.text.en.slice(2)) {
+    for (const line of wrapLines(ctx, s, W - x * 2 - 20)) { ctx.fillText(line, x, y); y += 48; }
+    y += 16;
+  }
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "무수한 입자의 떨림 — TREMORS OF COUNTLESS PARTICLES  ·  2023–2024 · 7 WORKS", x, H - 52, 2.4, W - x * 2, (s) => `500 ${s}px ${SANS}`, 22, 13);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makeSilenceWallTextTexture(fv, sil) {
+  // 《장과 공》 · 《실루엣》 — notes verbatim, for the Room of Silence
+  const W = 1024, H = 1365;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const x = 74;
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "제3관  ·  침묵의 방 — WING III · ROOM OF SILENCE", x, 96, 3.4, W - x * 2, (s) => `500 ${s}px ${SANS}`, 24, 14);
+  // 장과 공
+  ctx.fillStyle = PALE;
+  ctx.font = `400 92px ${SERIF}`;
+  ctx.fillText(fv.name.ko, x - 4, 236);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 44px ${SERIF}`;
+  ctx.fillText(fv.name.en, x, 298);
+  ctx.fillStyle = PALE;
+  ctx.font = `400 33px ${SERIF}`;
+  let y = 372;
+  for (const s of fv.text.ko) for (const line of wrapKo(ctx, s, W - x * 2 - 10)) { ctx.fillText(line, x, y); y += 50; }
+  y += 12;
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 28px ${SERIF}`;
+  for (const s of fv.text.en) for (const line of wrapLines(ctx, s, W - x * 2 - 20)) { ctx.fillText(line, x, y); y += 40; }
+  y += 26;
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(x, y, W - x * 2, 2);
+  y += 78;
+  // 실루엣
+  ctx.fillStyle = PALE;
+  ctx.font = `400 92px ${SERIF}`;
+  ctx.fillText(sil.name.ko, x - 4, y);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 44px ${SERIF}`;
+  ctx.fillText(sil.name.en, x, y + 62);
+  y += 130;
+  ctx.fillStyle = PALE;
+  ctx.font = `400 33px ${SERIF}`;
+  for (const s of sil.text.ko.slice(2)) for (const line of wrapKo(ctx, s, W - x * 2 - 10)) { ctx.fillText(line, x, y); y += 50; }
+  y += 10;
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 28px ${SERIF}`;
+  for (const s of sil.text.en.slice(2)) for (const line of wrapLines(ctx, s, W - x * 2 - 20)) { ctx.fillText(line, x, y); y += 40; }
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "장과 공 · 실루엣 — FIELD AND VOID · SILHOUETTE  ·  WING III · ROOM OF SILENCE", x, H - 46, 2.2, W - x * 2, (s) => `500 ${s}px ${SANS}`, 21, 12);
+  return toTex(c, null, { srgb: true, repeat: false });
+}

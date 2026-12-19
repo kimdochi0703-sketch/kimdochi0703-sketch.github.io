@@ -371,3 +371,55 @@ html[data-lang="en"] #zone-ko{ display:none; }
   #work-prev, #work-next{ padding:10px 9px; }
   #work-chip{ max-width:none; }
 }
+
+/* ------------------------------------------------------------ V6 · Wing III */
+
+#roomnav3{
+  position:fixed; top:112px; left:28px; z-index:25;
+  display:flex; align-items:stretch; gap:0; padding:3px;
+  background:rgba(8,7,6,.66); border:1px solid rgba(236,231,219,.14);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+#roomnav3[hidden]{ display:none; }
+.room-btn3{
+  padding:6px 11px; font-family:var(--sans); font-size:9.5px; letter-spacing:.12em; color:var(--ui-70);
+  transition:background .2s, color .2s; white-space:nowrap;
+}
+.room-btn3:hover{ color:var(--ui); background:rgba(236,231,219,.08); }
+.room-btn3.is-active{ background:rgba(236,231,219,.14); color:var(--ui); }
+
+/* five places on the rail — a touch tighter */
+@media (max-width: 1180px){
+  .wing-btn{ padding-inline:11px; }
+}
+@media (max-width: 760px){
+  #roomnav3{ top:80px; left:14px; right:14px; justify-content:space-between; }
+  .room-btn3{ flex:1 1 0; text-align:center; padding:7px 4px; }
+  .wing-btn{ letter-spacing:0; font-size:8.5px; gap:4px; padding:8px 2px; }
+  .wing-t{ max-width:58px; }
+}
+
+/* ------------------------------------------------------------ cropped works (field-void) */
+
+.p-figure.has-crop{ background:#0e0d0b; overflow:hidden; }
+.p-crop{ position:relative; overflow:hidden; width:auto; height:300px; margin:0 auto; }
+.p-crop img{ position:absolute; display:block; height:auto; max-width:none; max-height:none; }
+.p-cropnote{ font-family:var(--sans); font-size:9px; letter-spacing:.06em; color:var(--ink-52); margin:0 0 12px; }
+
+#lb-crop{ display:flex; margin:auto; flex:none; }
+#lb-crop.is-crop{
+  position:relative; display:block; overflow:hidden; flex:none;
+  aspect-ratio:var(--ar, 0.7246);
+  height:min(calc(100vh - 140px), calc(94vw / var(--ar, 0.7246)));
+  margin:auto; box-shadow:0 20px 70px rgba(0,0,0,.7);
+}
+#lb-crop.is-crop #lightbox-img{
+  position:absolute; max-width:none; max-height:none; height:auto; margin:0; cursor:zoom-in; box-shadow:none;
+}
+#lightbox.is-zoom #lb-crop{ margin:0; }
+#lightbox.is-zoom #lb-crop.is-crop{
+  height:auto; max-height:none; max-width:none; width:calc(var(--lw, 307px) * 2);
+}
+@media (max-width: 760px){
+  .p-crop{ height:240px; }
+}
