@@ -2037,6 +2037,8 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     const w4Brass = M.bronzeFrame;
     const w4Glow = M.slotGlow;
     const w4GlowCool = new THREE.MeshBasicMaterial({ color: 0xffeed6, toneMapped: false });
+    // gallery soffits: pale concrete with a faint self-lit bounce so the underside of a deck reads as a lit ceiling, not a black slab
+    const w4SoffitM = w4BodyM.clone(); w4SoffitM.color = new THREE.Color(0xa8a8b0); w4SoffitM.emissive = new THREE.Color(0x4a4a54); w4SoffitM.emissiveIntensity = 1.0;
     const rnd2 = mulberry32(4242);
 
     // ---------------------------------------------------------- threshold slot
@@ -2257,7 +2259,12 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
       // ---- deck slabs: gneiss floor finish, dark steel perimeter girder, slim steel columns to the ground
       for (const d of W4_DECKS) {
         box(G.floor, d.x0, d.x1, d.y - SL, d.y, d.z0, d.z1, w4FloorM, { recv: true, cast: true, name: "w4-deck" });
-        box(G.shell, d.x0 + 0.05, d.x1 - 0.05, d.y - SL - 0.16, d.y - SL, d.z0 + 0.05, d.z1 - 0.05, w4BodyM, { cast: true, name: "w4-deck-soffit" });
+        box(G.shell, d.x0 + 0.05, d.x1 - 0.05, d.y - SL - 0.16, d.y - SL, d.z0 + 0.05, d.z1 - 0.05, w4SoffitM, { cast: true, name: "w4-deck-soffit" });
+        // warm cove strip under every gallery ceiling along the wall side
+        const covX = d.x0 < 42 ? d.x0 + 0.22 : d.x1 - 0.32;
+        box(G.props, covX, covX + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
+        const covX2 = d.x0 < 42 ? d.x1 - 0.28 : d.x0 + 0.22;
+        box(G.props, covX2, covX2 + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
         // dark steel fascia lip so the slab edge reads as a crisp blade from across the atrium
         box(G.shell, d.x0, d.x1, d.y - 0.09, d.y - 0.03, d.z0, d.z1, w4Steel, { name: "w4-deck-edge" });
       }
@@ -2348,7 +2355,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
           m1.position.set(0, -drop, 0); m1.castShadow = true; m1.name = nm; g.add(m1);
           return g;
         };
-        mkSlope(w4Deck, (s.x1 - s.x0) - 0.02, 0.07, 0.075, "w4-stair-soffit");
+        mkSlope(w4SoffitM, (s.x1 - s.x0) - 0.02, 0.07, 0.075, "w4-stair-soffit");
         // side stringers + balustrade plates (follow the slope)
         for (const sx of [s.x0, s.x1]) {
           const g = new THREE.Group(); g.position.set(sx, cy, cz); g.rotation.x = ang; g.name = "w4-stair-guard"; G.floor.add(g);
