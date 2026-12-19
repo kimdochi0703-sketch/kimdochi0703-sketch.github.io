@@ -36,7 +36,7 @@ import {
 } from "./textures.js";
 import { WORKS, SERIES, TOTAL } from "./data.js";
 import { W4 } from "./layout_w4.js";
-import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_BRIDGE_LEN } from "./walk_w4.js";
+import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_LAYERS, W4_BRIDGE_LEN } from "./walk_w4.js";
 import { ARCHIVE, ARCHIVE_SHEETS } from "./data_w4.js";
 
 const PI = Math.PI;
@@ -201,6 +201,11 @@ export const NAV_BLOCKS = [
   [49.55, 51.45, 14.55, 16.45], [49.55, 51.45, 22.55, 24.45], [49.55, 51.45, 30.55, 32.45],
   [26.00, 26.40, 15.05, 15.95], [26.00, 26.40, 23.05, 23.95], [26.00, 26.40, 31.05, 31.95],
   [57.60, 58.00, 15.05, 15.95], [57.60, 58.00, 23.05, 23.95], [57.60, 58.00, 31.05, 31.95],
+  // Wing IV — the folded stair: low bodies of the two flights that touch the floor, and the low wing of T1
+  // (the stair cells stay walkable through the upper-layer surface query; only the ground path is kept out)
+  [32.35, 34.95, 35.95, 40.40],        // swa  lane E, ground → T1 (low body)
+  [51.75, 54.55, 38.40, 40.90],        // sea  east stair (low body; its foot cell at z 41.2 stays free)
+  [34.95, 37.60, 40.40, 43.40],        // T1 cantilever wing over the mirror floor (soffit + ribs hang to 1.5 m)
 ];
 
 export function navQuery(x, z) {
@@ -563,6 +568,11 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
   G.decal.name = "decals";
   G.floor.name = "floor";
   G.props.name = "props";
+  G.land.name = "land";
+  G.shell.name = "shell";
+  G.lining.name = "lining";
+  G.water.name = "water";
+  G.sky.name = "sky";
 
   /* ----------------------------------------------------------- primitives */
 
@@ -1156,15 +1166,14 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
      The court and the glass corridor no longer open onto an empty plane:
        · stone terrace (limestone paving) around the wing, then a basalt-gravel field
        · a 2.6 m limestone boundary wall with granite coping, gate piers on the south approach
-       · bamboo groves and low-poly tree masses just outside the wall
+       · three nested baffle-wall layers (concrete 2.54 m · limestone 3.52 m · outer wall 6.30 m with a sky slot),
+         transverse axis screens, a terminal wall with a vertical slit at the end of the approach, flanking path
+         walls and a few free-standing shadow blades — the garden is architecture, not planting
        · three layered ridge silhouettes (62 / 88 / 118 m) fading into the fog + sky dome
      Everything is low-poly, uses existing tiled materials or flat colour (no new textures → no VRAM).
      ====================================================================== */
   {
-    const rndL = mulberry32(20261219);
     const matGravel = new THREE.MeshStandardMaterial({ color: 0x908c85, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.15 });
-    const matBamboo = new THREE.MeshStandardMaterial({ color: 0x4c5d4c, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.12 });
-    const matTree = new THREE.MeshStandardMaterial({ color: 0x39493f, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.1 });
 
     // ---- basalt-gravel field (top y −0.040) and the stone terrace around the wing (top y −0.024)
     box(G.land, -40, 40, -0.30, -0.040, -30, 52, matGravel, { recv: true, name: "land-gravel" });
@@ -1217,41 +1226,113 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
       box(G.land, sx * 1.8 - 0.06, sx * 1.8 + 0.06, 0.9, 2.7, WZ_S + 0.35, WZ_S + 0.37, M.bronze, { name: "land-gate-plate" });
     }
 
-    // ---- bamboo groves outside the wall (thin tall culms in clusters), 1 instanced draw call
+    // ---- NESTED COURTYARD WALLS — three baffle layers frame the court, corridor and approach ----------------
+    //   No planting: the garden is made of overlapping walls at stepped heights, each with its own openings.
+    //   L1  board-formed concrete, top 2.54 m · x ±(8.20…8.80) · eye-level slot 1.56…1.80 · vertical slits
+    //   L2  limestone,            top 3.52 m · x ±(11.60…12.20) · upper slot 2.34…2.62 · vertical slits
+    //   L3  outer limestone,      top 6.30 m · x ±(19.00…19.60) · sky slot 5.26…5.66 carried on slit piers
+    //   plus transverse screens framing the axis between court and gate, a terminal wall with an axial slit at
+    //   the end of the approach path, two flanking pairs along that path and a few free-standing shadow blades
+    //   in the gaps between the layers. Existing tiled materials only → no new textures, no VRAM cost.
     {
-      const stems = [];
-      const cluster = (cx, cz, r, n, hMin, hMax) => {
-        for (let i = 0; i < n; i++) {
-          const a = rndL() * Math.PI * 2, rr = Math.sqrt(rndL()) * r;
-          const x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr;
-          const h = hMin + rndL() * (hMax - hMin);
-          const w = 0.09 + rndL() * 0.06;
-          stems.push([x - w / 2, x + w / 2, -0.04, h, z - w / 2, z + w / 2]);
+      // board-formed concrete with tie holes — cloned only to lift the shade-side value a touch (no new texture)
+      const matConc = M.concrete.clone();
+      matConc.color = new THREE.Color(0xffffff); matConc.emissive = new THREE.Color(0x26262b); matConc.emissiveIntensity = 1.0;
+      matConc.userData = { tile: 2.4, uvOff: 0.15 };
+      const matStone = M.wall;      // limestone
+      // z-running baffle wall: x ∈ [xa, xb], z ∈ [z0, z1], base −0.05 … top h
+      //   o.slot [y0, y1] : a horizontal light slot with solid ends (o.slotEnd)
+      //   o.slits [[z0, z1], …] : full-height vertical slits that split the wall into panels
+      //   o.capProj : signed projection of the granite coping toward the court (+x / −x)
+      const wallRunZ = (xa, xb, z0, z1, h, mat, o = {}) => {
+        const Y0 = -0.05;
+        const slits = (o.slits || []).slice().sort((a, b) => a[0] - b[0]);
+        const slot = o.slot || null, endPad = o.slotEnd != null ? o.slotEnd : 1.6;
+        const segs = []; let cur = z0;
+        for (const [s0, s1] of slits) { if (s0 > cur + 0.05) segs.push([cur, s0]); cur = Math.max(cur, s1); }
+        if (cur < z1 - 0.05) segs.push([cur, z1]);
+        for (const [a, b] of segs) {
+          if (slot && (b - a) > 2 * endPad + 0.6) {
+            box(G.land, xa, xb, Y0, slot[0], a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, xa, xb, slot[1], h, a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, xa, xb, slot[0], slot[1], a, a + endPad, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, xa, xb, slot[0], slot[1], b - endPad, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
+          } else {
+            box(G.land, xa, xb, Y0, h, a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
+          }
         }
+        box(G.land, xa - 0.012, xb + 0.012, Y0, 0.055, z0, z1, M.trimDark, { name: "baffle-kick" });
+        const cp = o.capProj || 0, ch = o.capH != null ? o.capH : 0.10, co = 0.035;
+        const cx0 = cp > 0 ? xa - co : xa - co + cp;
+        const cx1 = cp > 0 ? xb + co + cp : xb + co;
+        box(G.land, cx0, cx1, h, h + ch, z0 - co, z1 + co, M.granite, { cast: true, name: "baffle-cap" });
       };
-      // west band · east band (only south of Wing II) · north backdrop · two south groves beside the path
-      for (let z = -10; z <= 27; z += 1.6) { cluster(-18.6 + rndL() * 1.2, z, 1.05, 10, 6.0, 11.5); }
-      for (let z = 6; z <= 27; z += 1.6) { cluster(18.4 + rndL() * 1.2, z, 1.05, 10, 6.0, 11.5); }
-      for (let x = -13; x <= 13; x += 1.6) { cluster(x, -17.4 + rndL() * 1.2, 1.05, 10, 6.5, 12.0); }
-      for (const sx of [-1, 1]) { cluster(sx * 8.5, 34.5, 1.9, 18, 6.0, 11.0); cluster(sx * 11.5, 36.0, 1.6, 12, 5.5, 10.0); }
-      instances(G.land, matBamboo, stems, { cast: false, name: "land-bamboo" });
-    }
-    // ---- low-poly tree masses (two stacked 7-sided cones per tree) behind the wall
-    {
-      const trees = [];
-      const put = (x, z, h, r) => {
-        trees.push({ x, z, h: h * 0.62, r, y: 0.9 });
-        trees.push({ x: x + (rndL() - 0.5) * 0.5, z: z + (rndL() - 0.5) * 0.5, h: h * 0.55, r: r * 0.72, y: 0.9 + h * 0.42 });
+      // x-running baffle wall: z ∈ [z0, z1], x ∈ [x0, x1] (slits along x, coping projection along ±z)
+      const wallRunX = (z0, z1, x0, x1, h, mat, o = {}) => {
+        const Y0 = -0.05;
+        const slits = (o.slits || []).slice().sort((a, b) => a[0] - b[0]);
+        const slot = o.slot || null, endPad = o.slotEnd != null ? o.slotEnd : 1.0;
+        const segs = []; let cur = x0;
+        for (const [s0, s1] of slits) { if (s0 > cur + 0.05) segs.push([cur, s0]); cur = Math.max(cur, s1); }
+        if (cur < x1 - 0.05) segs.push([cur, x1]);
+        for (const [a, b] of segs) {
+          if (slot && (b - a) > 2 * endPad + 0.5) {
+            box(G.land, a, b, Y0, slot[0], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, a, b, slot[1], h, z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, a, a + endPad, slot[0], slot[1], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
+            box(G.land, b - endPad, b, slot[0], slot[1], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
+          } else {
+            box(G.land, a, b, Y0, h, z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
+          }
+        }
+        box(G.land, x0, x1, Y0, 0.055, z0 - 0.012, z1 + 0.012, M.trimDark, { name: "baffle-kick" });
+        const cp = o.capProj || 0, ch = o.capH != null ? o.capH : 0.10, co = 0.035;
+        const cz0 = cp > 0 ? z0 - co : z0 - co + cp;
+        const cz1 = cp > 0 ? z1 + co + cp : z1 + co;
+        box(G.land, x0 - co, x1 + co, h, h + ch, cz0, cz1, M.granite, { cast: true, name: "baffle-cap" });
       };
-      for (const x of [-25, -17, -9, 9, 17, 25]) put(x + (rndL() - 0.5) * 2, -20.5 - rndL() * 3, 8.5 + rndL() * 2.5, 3.0 + rndL() * 0.8);
-      for (const z of [-7, 3, 12, 21, 27]) { put(-23 - rndL() * 2, z + (rndL() - 0.5) * 2, 8.5 + rndL() * 3, 3.0 + rndL() * 0.8); }
-      for (const z of [8, 16, 23, 28]) { put(21.6 + rndL() * 0.6, z + (rndL() - 0.5) * 2, 8.0 + rndL() * 2.5, 1.9 + rndL() * 0.5); }   // kept clear of the Wing IV west wall (x 25.2)
-      for (const x of [-14, -6.8, 6.8, 14]) put(x, 38.5 + rndL() * 2, 8.5 + rndL() * 2.5, 2.8 + rndL() * 0.8);
-      const geo = new THREE.ConeGeometry(1, 1, 7, 1, false);
-      const im = new THREE.InstancedMesh(geo, matTree, trees.length);
-      const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3();
-      trees.forEach((t, i) => { sv.set(t.r, t.h, t.r); pv.set(t.x, -0.04 + t.y + t.h / 2, t.z); mtx.compose(pv, q, sv); im.setMatrixAt(i, mtx); });
-      im.instanceMatrix.needsUpdate = true; im.name = "land-trees"; G.land.add(im);
+
+      // ---- LAYER 1 · inner court baffles — board-formed concrete, top 2.54 m, eye-level slot + slits
+      wallRunZ(-8.80, -8.20, -8.20, 24.60, 2.54, matConc, { slot: [1.56, 1.80], slotEnd: 1.35, slits: [[-3.06, -2.80], [13.90, 14.16]], capProj: 0.42, capH: 0.12, name: "baffle-l1" });
+      wallRunZ(8.20, 8.80, 1.00, 23.80, 2.54, matConc, { slot: [1.56, 1.80], slotEnd: 1.35, slits: [[8.20, 8.46], [18.60, 18.86]], capProj: -0.42, capH: 0.12, name: "baffle-l1" });
+      wallRunZ(8.20, 8.80, -7.80, -6.10, 2.54, matConc, { capProj: -0.42, capH: 0.12, name: "baffle-l1" });
+
+      // ---- LAYER 2 · middle baffles — limestone, top 3.52 m, upper slot + slits
+      wallRunZ(-12.20, -11.60, -8.80, 27.40, 3.52, matStone, { slot: [2.34, 2.62], slotEnd: 1.7, slits: [[-1.40, -1.08], [19.30, 19.62]], capProj: 0.55, capH: 0.12, name: "baffle-l2" });
+      wallRunZ(11.60, 12.20, 1.80, 26.60, 3.52, matStone, { slot: [2.34, 2.62], slotEnd: 1.7, slits: [[6.40, 6.72], [16.80, 17.12]], capProj: -0.55, capH: 0.12, name: "baffle-l2" });
+
+      // ---- LAYER 3 · outer baffle — limestone, top 6.30 m, a band of sky carried over long horizontal slots
+      wallRunZ(-19.60, -19.00, -12.00, 31.00, 6.30, matStone, { slot: [5.26, 5.66], slotEnd: 2.1, slits: [[-5.20, -4.80], [15.20, 15.60], [25.60, 26.00]], capProj: 0.24, capH: 0.12, name: "baffle-l3" });
+      wallRunZ(19.00, 19.60, 1.20, 31.00, 6.30, matStone, { slot: [5.26, 5.66], slotEnd: 2.1, slits: [[9.40, 9.80], [24.20, 24.60]], capProj: -0.24, capH: 0.12, name: "baffle-l3" });
+      wallRunZ(19.00, 19.60, -11.00, -6.20, 6.30, matStone, { slits: [[-8.80, -8.40]], capProj: -0.24, capH: 0.12, name: "baffle-l3" });
+
+      // ---- transverse screens framing the axis between the court and the gate (with links out to layer 2)
+      wallRunX(24.60, 25.10, -11.60, -8.80, 2.30, matConc, { capProj: -0.20, name: "baffle-link" });                  // west link L1 → L2
+      wallRunX(24.60, 25.10, -8.80, -2.60, 3.30, matConc, { slot: [2.10, 2.40], slotEnd: 0.85, slits: [[-5.90, -5.62]], capProj: -0.30, capH: 0.12, name: "baffle-screen" });
+      wallRunX(23.40, 23.90, 8.80, 11.60, 2.30, matConc, { capProj: -0.20, name: "baffle-link" });                   // east link L1 → L2
+      wallRunX(23.40, 23.90, 2.60, 8.80, 3.30, matConc, { slot: [2.10, 2.40], slotEnd: 0.85, slits: [[5.10, 5.38]], capProj: -0.30, capH: 0.12, name: "baffle-screen" });
+      // links L2 → L3 (staggered)
+      wallRunX(27.40, 27.85, -19.00, -12.20, 2.90, matConc, { capProj: -0.20, name: "baffle-link" });
+      wallRunX(26.60, 27.05, 12.20, 19.00, 2.90, matConc, { capProj: -0.20, name: "baffle-link" });
+
+      // ---- free-standing shadow blades standing in the gaps between layer 1 and layer 2
+      wallRunZ(-9.95, -9.65, 7.20, 12.60, 2.25, matConc, { capProj: 0.0, name: "baffle-blade" });
+      wallRunZ(-10.32, -10.00, 17.80, 22.40, 2.70, matConc, { capProj: 0.0, name: "baffle-blade" });
+      wallRunZ(9.65, 9.95, 11.00, 16.60, 2.25, matConc, { capProj: 0.0, name: "baffle-blade" });
+      wallRunZ(10.10, 10.42, 19.40, 22.60, 2.70, matConc, { capProj: 0.0, name: "baffle-blade" });
+
+      // ---- the approach: two flanking pairs along the path, closed by a terminal wall with one vertical slit on the axis
+      wallRunZ(-4.30, -3.90, 31.40, 44.80, 2.15, matStone, { slot: [1.42, 1.64], slotEnd: 1.3, slits: [[37.40, 37.70]], capProj: 0.25, name: "baffle-path" });
+      wallRunZ(3.90, 4.30, 31.80, 45.20, 2.15, matStone, { slot: [1.42, 1.64], slotEnd: 1.3, slits: [[35.20, 35.50]], capProj: -0.25, name: "baffle-path" });
+      wallRunZ(-7.70, -7.20, 32.80, 45.60, 3.05, matConc, { slot: [2.05, 2.33], slotEnd: 1.5, slits: [[39.00, 39.30]], capProj: 0.35, name: "baffle-path" });
+      wallRunZ(7.20, 7.70, 33.20, 45.60, 3.05, matConc, { slot: [2.05, 2.33], slotEnd: 1.5, slits: [[36.80, 37.10]], capProj: -0.35, name: "baffle-path" });
+      wallRunX(45.60, 46.10, -8.60, -0.42, 4.20, matConc, { slot: [2.95, 3.25], slotEnd: 1.2, slits: [[-4.40, -4.10]], capProj: -0.45, capH: 0.12, name: "baffle-terminal" });
+      wallRunX(45.60, 46.10, 0.42, 8.60, 4.20, matConc, { slot: [2.95, 3.25], slotEnd: 1.2, slits: [[3.60, 3.90]], capProj: -0.45, capH: 0.12, name: "baffle-terminal" });
+      // dark bronze reveals lining the axial slit of the terminal wall
+      for (const sx of [-1, 1]) {
+        box(G.land, sx * 0.42 - 0.02, sx * 0.42 + 0.02, -0.05, 4.20, 45.58, 45.63, M.trimDark, { name: "baffle-terminal-reveal" });
+        box(G.land, sx * 0.42 - 0.02, sx * 0.42 + 0.02, -0.05, 4.20, 46.07, 46.12, M.trimDark, { name: "baffle-terminal-reveal" });
+      }
     }
     // ---- layered ridge silhouettes (curtain rings around the whole museum site)
     {
@@ -2249,26 +2330,77 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     }
 
     // ================================================================
-    // 6d-2. MULTI-LEVEL GALLERIES — 2F decks · 3F decks · stairs · sky bridge
+    // 6d-2. MULTI-LEVEL GALLERIES — THE FOLDED STAIR · terraces · decks · sky bridge
     // Walk data lives in walk_w4.js (W4_DECKS / W4_STAIRS / W4_BRIDGE) — the geometry below
     // is generated from exactly those rectangles so what you see is what you walk on.
+    //   west bay  x 29.45…35.25, z 32.6…43.4 : a folded concrete stair monolith — four flights
+    //             in two lanes, split by a spine blade · light slits cut in the blades · fine steel treads
+    //             with nosing lights · terraces T1 (2.3 m) and T3 (7.8 m) breaking out east to x 37.6
+    //             over the mirror floor, each an open framed lookout (T1 also carries a light slot
+    //             cut through T3 above it)
+    //   east bay  x 51.45…54.85, z 33.0…41.2 : one monolithic flight between two slitted blades
     // ================================================================
     {
       const ML = W4_ML, SL = ML.SLAB, RH = ML.RAIL_H;
-      const postRect = [], railBoxes = [];
-      // ---- deck slabs: gneiss floor finish, dark steel perimeter girder, slim steel columns to the ground
-      for (const d of W4_DECKS) {
-        box(G.floor, d.x0, d.x1, d.y - SL, d.y, d.z0, d.z1, w4FloorM, { recv: true, cast: true, name: "w4-deck" });
-        box(G.shell, d.x0 + 0.05, d.x1 - 0.05, d.y - SL - 0.16, d.y - SL, d.z0 + 0.05, d.z1 - 0.05, w4SoffitM, { cast: true, name: "w4-deck-soffit" });
-        // warm cove strip under every gallery ceiling along the wall side
-        const covX = d.x0 < 42 ? d.x0 + 0.22 : d.x1 - 0.32;
-        box(G.props, covX, covX + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
-        const covX2 = d.x0 < 42 ? d.x1 - 0.28 : d.x0 + 0.22;
-        box(G.props, covX2, covX2 + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
-        // dark steel fascia lip so the slab edge reads as a crisp blade from across the atrium
-        box(G.shell, d.x0, d.x1, d.y - 0.09, d.y - 0.03, d.z0, d.z1, w4Steel, { name: "w4-deck-edge" });
+      const postRect = [], railBoxes = [], parapetBoxes = [], parapetCaps = [], treads = [], nosings = [];
+      // solid cast concrete for the terrace parapets (instanced, flat colour — no map stretch on thin members)
+      const w4ParapetM = new THREE.MeshStandardMaterial({ color: 0x8a8a92, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.3 });
+      const w4BladeM = w4WallM.clone(); w4BladeM.color = new THREE.Color(0x8f8f97); w4BladeM.roughness = 0.97; w4BladeM.userData = { tile: 2.4, uvOff: 0.15 };
+
+      // a box in the local frame of a slope: (cx, cy, cz) is the slope centre, ang the rotation about X
+      // local +x = world x (across) · local +y = normal above the slope · local +z = along the run toward z1
+      function slopeBox(parent, mat, cx, cy, cz, ang, lx0, lx1, ly0, ly1, lz0, lz1, o = {}) {
+        const sx = lx1 - lx0, sy = ly1 - ly0, sz = lz1 - lz0;
+        const geo = new THREE.BoxGeometry(sx, sy, sz);
+        const tile = o.tile || (mat.userData && mat.userData.tile) || 2.4;
+        const uv = geo.attributes.uv;
+        const dims = [[sz, sy], [sz, sy], [sx, sz], [sx, sz], [sx, sy], [sx, sy]];
+        for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
+          const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile);
+        }
+        uv.needsUpdate = true;
+        const m = new THREE.Mesh(geo, mat);
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(ang, 0, 0));
+        const p = new THREE.Vector3((lx0 + lx1) / 2, (ly0 + ly1) / 2, (lz0 + lz1) / 2).applyQuaternion(q);
+        m.position.set(cx + p.x, cy + p.y, cz + p.z);
+        m.quaternion.copy(q);
+        if (o.cast) m.castShadow = true;
+        if (o.recv) m.receiveShadow = true;
+        if (o.name) m.name = o.name;
+        parent.add(m);
+        return m;
       }
-      // ---- steel columns under the decks (to the atrium floor) — slim 0.16 m square posts
+
+      // ---- deck slabs: galleries (pale soffit · steel lip · cove lights) and terraces (thick cast slab · ribs · under-glow)
+      for (const d of W4_DECKS) {
+        const thick = d.terr ? 0.40 : SL;
+        box(G.floor, d.x0, d.x1, d.y - thick, d.y, d.z0, d.z1, w4FloorM, { recv: true, cast: true, name: "w4-deck" });
+        if (!d.terr) {
+          box(G.shell, d.x0 + 0.05, d.x1 - 0.05, d.y - SL - 0.16, d.y - SL, d.z0 + 0.05, d.z1 - 0.05, w4SoffitM, { cast: true, name: "w4-deck-soffit" });
+          const covX = d.x0 < 42 ? d.x0 + 0.22 : d.x1 - 0.32;
+          box(G.props, covX, covX + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
+          const covX2 = d.x0 < 42 ? d.x1 - 0.28 : d.x0 + 0.22;
+          box(G.props, covX2, covX2 + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
+          box(G.shell, d.x0, d.x1, d.y - 0.09, d.y - 0.03, d.z0, d.z1, w4Steel, { name: "w4-deck-edge" });
+        } else {
+          const yb = d.y - thick;
+          box(G.shell, d.x1 > 35.3 ? 35.20 : d.x0 + 0.04, d.x1 - 0.04, yb - 0.035, yb + 0.01, d.z0 + 0.03, d.z1 - 0.03, w4BladeM, { cast: true, name: "w4-terrace-soffit" });
+          if (d.x1 > 35.3) {
+            // transverse ribs under the cantilevered wing + a downstand edge beam at its tip
+            for (let z = d.z0 + 0.40; z < d.z1 - 0.18; z += 1.0) {
+              box(G.shell, 35.22, 37.40, yb - 0.36, yb - 0.02, z - 0.065, z + 0.065, w4BladeM, { cast: true, name: "w4-terrace-rib" });
+            }
+            box(G.shell, 37.36, 37.60, yb - 0.42, d.y - 0.02, d.z0 + 0.02, d.z1 - 0.02, w4BladeM, { cast: true, name: "w4-terrace-beam" });
+            box(G.props, 35.32, 37.36, yb - 0.07, yb - 0.04, d.z0 + 0.12, d.z0 + 0.17, w4Glow, { name: "w4-terrace-glow" });
+            box(G.props, 35.32, 37.36, yb - 0.07, yb - 0.04, d.z1 - 0.17, d.z1 - 0.12, w4Glow, { name: "w4-terrace-glow" });
+          } else {
+            // terrace soffit strip light on the outer edge
+            box(G.props, d.x0 + 0.12, d.x1 - 0.12, yb - 0.06, yb - 0.035, d.z0 + 0.08, d.z0 + 0.13, w4Glow, { name: "w4-terrace-glow" });
+          }
+        }
+      }
+
+      // ---- steel columns under the galleries (to the atrium floor) — slim 0.16 m square posts
       {
         const cols = [];
         const addCol = (x, z, y0, y1) => cols.push([x - 0.08, x + 0.08, y0, y1, z - 0.08, z + 0.08]);
@@ -2279,7 +2411,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
         instances(G.shell, w4Steel, cols, { cast: true, name: "w4-deck-columns" });
       }
 
-      // ---- rails: posts (instanced) + top / mid / kick rails (boxes)
+      // ---- steel rails on the galleries (posts instanced, top / mid / kick bars)
       function railRun(x0, z0, x1, z1, y) {
         const alongZ = Math.abs(z1 - z0) >= Math.abs(x1 - x0);
         const len = Math.hypot(x1 - x0, z1 - z0);
@@ -2292,9 +2424,9 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
         const xa = Math.min(x0, x1), xb = Math.max(x0, x1), za = Math.min(z0, z1), zb = Math.max(z0, z1);
         if (alongZ) {
           const cx = (x0 + x1) / 2;
-          railBoxes.push([cx - 0.035, cx + 0.035, y + RH - 0.05, y + RH, za, zb]);         // top rail
-          railBoxes.push([cx - 0.016, cx + 0.016, y + 0.52, y + 0.56, za, zb]);           // mid rail
-          railBoxes.push([cx - 0.012, cx + 0.012, y + 0.04, y + 0.12, za, zb]);           // kick plate
+          railBoxes.push([cx - 0.035, cx + 0.035, y + RH - 0.05, y + RH, za, zb]);
+          railBoxes.push([cx - 0.016, cx + 0.016, y + 0.52, y + 0.56, za, zb]);
+          railBoxes.push([cx - 0.012, cx + 0.012, y + 0.04, y + 0.12, za, zb]);
         } else {
           const cz = (z0 + z1) / 2;
           railBoxes.push([xa, xb, y + RH - 0.05, y + RH, cz - 0.035, cz + 0.035]);
@@ -2302,25 +2434,25 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
           railBoxes.push([xa, xb, y + 0.04, y + 0.12, cz - 0.012, cz + 0.012]);
         }
       }
-      // 2F west gallery + landing
-      railRun(29.45, 12.20, 29.45, 29.50, 4.6);          // east edge of gallery (landing connection is open)
-      railRun(26.45, 12.20, 29.45, 12.20, 4.6);           // north edge
-      railRun(26.45, 33.00, 29.45, 33.00, 4.6);           // south edge
-      railRun(32.25, 29.50, 32.25, 33.00, 4.6);           // landing east edge
-      railRun(29.45, 29.50, 32.25, 29.50, 4.6);           // landing north edge
+      // 2F west gallery (w2, z 12.2…35.4)
+      railRun(29.45, 12.20, 29.45, 32.60, 4.6);          // east edge, north of the 2F landing
+      railRun(26.45, 12.20, 29.45, 12.20, 4.6);          // north edge
+      railRun(26.45, 35.40, 29.45, 35.40, 4.6);          // south edge
       // 2F east gallery + landing
       railRun(54.55, 12.20, 54.55, 29.50, 4.6);
       railRun(54.55, 12.20, 57.55, 12.20, 4.6);
       railRun(54.55, 33.00, 57.55, 33.00, 4.6);
       railRun(51.75, 29.50, 51.75, 33.00, 4.6);
       railRun(51.75, 29.50, 54.55, 29.50, 4.6);
-      // 3F west gallery + landing + head plate
+      // 3F west gallery + bridge landing + head plate
       railRun(29.45, 12.60, 29.45, 13.00, 11.0);
-      railRun(29.45, 18.90, 29.45, 44.50, 11.0);
+      railRun(29.45, 18.90, 29.45, 32.60, 11.0);         // east edge between bridge landing and stair landing
+      railRun(29.45, 35.40, 29.45, 44.50, 11.0);
       railRun(26.45, 12.60, 29.45, 12.60, 11.0);
       railRun(26.45, 44.50, 29.45, 44.50, 11.0);
       railRun(29.45, 13.00, 32.25, 13.00, 11.0);         // landing north edge
       railRun(32.25, 13.00, 32.25, 16.70, 11.0);         // landing east edge (north of the bridge head)
+      railRun(29.45, 18.90, 32.25, 18.90, 11.0);         // landing south edge (the old straight flight is gone)
       railRun(32.25, 16.70, 32.95, 16.70, 11.0);         // bridge head plate north edge
       // 3F east gallery
       railRun(54.55, 22.60, 57.55, 22.60, 11.0);
@@ -2330,42 +2462,101 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
       instances(G.frame, w4Steel, postRect, { cast: true, name: "w4-rail-posts" });
       instances(G.frame, w4Steel, railBoxes, { name: "w4-rail-bars" });
 
-      // ---- stairs (W4_STAIRS): steel treads, side stringers, sloped plate balustrades, soffit slab
-      const treads = [], strg = [], guards = [];
-      for (const s of W4_STAIRS) {
-        const rise = Math.abs(s.yTop - s.yBot), run = s.z1 - s.z0;
-        const n = Math.round(rise / 0.17);
-        const riseStep = rise / n, runStep = run / n;
-        const y0 = Math.min(s.yTop, s.yBot);           // yBot (south, z1)
-        const upSouth = s.yTop < s.yBot ? -1 : 1;     // +1 when height grows with z (not used: yTop is north)
-        for (let i = 0; i < n; i++) {
-          // step i: counted from the south (low) end, rises northwards
-          const yTopI = y0 + (i + 1) * riseStep;
-          const za = s.z1 - (i + 1) * runStep + 0.012, zb = s.z1 - i * runStep;
-          treads.push([s.x0 + 0.05, s.x1 - 0.05, yTopI - 0.045, yTopI, za, zb]);
-        }
-        // sloping soffit slab (a thin rotated slab from the low to the high end) + side stringers
-        const len = Math.hypot(run, rise);
-        const ang = Math.atan2(rise, run);                   // rotate about X
-        const cx = (s.x0 + s.x1) / 2, cy = (s.yTop + s.yBot) / 2, cz = (s.z0 + s.z1) / 2;
-        const mkSlope = (mat, w, th, drop, nm) => {
-          const g = new THREE.Group(); g.position.set(cx, cy, cz); g.rotation.x = ang; g.name = nm; G.floor.add(g);
-          // local frame: +x across, z along the run (centred), y across the thickness; +z (south) drops by ang
-          const m1 = new THREE.Mesh(new THREE.BoxGeometry(w, th, len), mat);
-          m1.position.set(0, -drop, 0); m1.castShadow = true; m1.name = nm; g.add(m1);
-          return g;
-        };
-        mkSlope(w4SoffitM, (s.x1 - s.x0) - 0.02, 0.07, 0.075, "w4-stair-soffit");
-        // side stringers + balustrade plates (follow the slope)
-        for (const sx of [s.x0, s.x1]) {
-          const g = new THREE.Group(); g.position.set(sx, cy, cz); g.rotation.x = ang; g.name = "w4-stair-guard"; G.floor.add(g);
-          const bx = sx === s.x0 ? 0.035 : -0.035;
-          const stringer = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.30, len), w4Steel); stringer.position.set(bx, -0.02, 0); stringer.castShadow = true; g.add(stringer);
-          const plate = new THREE.Mesh(new THREE.BoxGeometry(0.035, RH, len), w4Steel); plate.position.set(bx, 0.12 + RH / 2, 0); plate.castShadow = true; g.add(plate);
-          const hand = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, len), w4Steel); hand.position.set(bx, 0.125 + RH, 0); g.add(hand);
+      // ---- solid concrete parapets around the terraces and stair landings (1.06 m high · 0.16 m thick · steel cap)
+      function parapetRun(x0, z0, x1, z1, y) {
+        const alongZ = Math.abs(z1 - z0) >= Math.abs(x1 - x0);
+        const xa = Math.min(x0, x1), xb = Math.max(x0, x1), za = Math.min(z0, z1), zb = Math.max(z0, z1);
+        const h = 1.06, t = 0.16;
+        if (alongZ) {
+          const cx = (xa + xb) / 2;
+          parapetBoxes.push([cx - t / 2, cx + t / 2, y - 0.10, y + h, za, zb]);
+          parapetCaps.push([cx - t / 2 - 0.025, cx + t / 2 + 0.025, y + h, y + h + 0.045, za - 0.02, zb + 0.02]);
+        } else {
+          const cz = (za + zb) / 2;
+          parapetBoxes.push([xa, xb, y - 0.10, y + h, cz - t / 2, cz + t / 2]);
+          parapetCaps.push([xa - 0.02, xb + 0.02, y + h, y + h + 0.045, cz - t / 2 - 0.025, cz + t / 2 + 0.025]);
         }
       }
-      instances(G.floor, w4Deck, treads, { cast: true, name: "w4-stair-treads" });
+      // 2F landing (w2s)
+      parapetRun(29.45, 32.60, 34.95, 32.60, 4.6);
+      parapetRun(34.95, 32.60, 34.95, 35.40, 4.6);
+      // T1 terrace (y 2.3) — wing parapets + solid edges; the north edge is closed by the stair blades
+      parapetRun(29.45, 40.40, 29.45, 43.40, 2.3);
+      parapetRun(29.45, 43.40, 37.60, 43.40, 2.3);
+      parapetRun(37.60, 40.40, 37.60, 43.40, 2.3);
+      parapetRun(35.25, 40.40, 37.60, 40.40, 2.3);
+      // T3 terrace (y 7.8) — wing + slot guard (the open slot over T1 is x 29.45–32.05 · z 41.8–43.4)
+      parapetRun(35.25, 40.40, 37.60, 40.40, 7.8);
+      parapetRun(37.60, 40.40, 37.60, 43.40, 7.8);
+      parapetRun(32.35, 43.40, 37.60, 43.40, 7.8);
+      parapetRun(29.45, 40.40, 29.45, 41.80, 7.8);
+      parapetRun(29.45, 41.80, 32.27, 41.80, 7.8);
+      parapetRun(32.35, 41.80, 32.35, 43.40, 7.8);
+      // 3F stair landing (w3s)
+      parapetRun(29.45, 32.60, 34.95, 32.60, 11.0);
+      parapetRun(34.95, 32.60, 34.95, 35.40, 11.0);
+      parapetRun(32.35, 35.40, 34.95, 35.40, 11.0);
+      instances(G.shell, w4ParapetM, parapetBoxes, { cast: true, recv: true, name: "w4-parapet" });
+      instances(G.frame, w4Steel, parapetCaps, { name: "w4-parapet-cap" });
+
+      // ---- stairs: folded concrete flights (W4_STAIRS) ---------------------------------
+      //   steel treads with a warm nosing light under each leading edge · concrete flank blades 0.30 m
+      //   (vertical light slits with a luminous insert + a thin handrail line light) · dark steel cap
+      //   · concrete soffit with transverse ribs under the flight
+      W4_STAIRS.forEach((s, si) => {
+        const dy = s.yBot - s.yTop, dz = s.z1 - s.z0;
+        const rise = Math.abs(dy), len = Math.hypot(dz, dy);
+        const ang = Math.atan2(-dy, dz);
+        const cx = (s.x0 + s.x1) / 2, cy = (s.yTop + s.yBot) / 2, cz = (s.z0 + s.z1) / 2;
+        const w = s.x1 - s.x0;
+        const n = Math.round(rise / 0.17);
+        const riseStep = rise / n, runStep = dz / n;
+        const lowSouth = dy < 0;
+        for (let i = 0; i < n; i++) {
+          let za, zb, yHi;
+          if (lowSouth) { za = s.z1 - (i + 1) * runStep; zb = s.z1 - i * runStep; yHi = s.yBot + (i + 1) * riseStep; }
+          else { za = s.z0 + i * runStep; zb = s.z0 + (i + 1) * runStep; yHi = s.yTop + (i + 1) * riseStep; }
+          treads.push([s.x0 + 0.015, s.x1 - 0.015, yHi - 0.05, yHi, za + 0.004, zb - 0.004]);
+          const ez = lowSouth ? zb - 0.004 : za + 0.004;
+          nosings.push([s.x0 + 0.10, s.x1 - 0.10, yHi - 0.088, yHi - 0.050, ez - 0.016, ez + 0.016]);
+        }
+        const halfLen = len / 2;
+        // folded concrete soffit + transverse ribs
+        slopeBox(G.shell, w4SoffitM, cx, cy, cz, ang, -(w / 2 + 0.28), (w / 2 + 0.28), -0.46, -0.26, -halfLen, halfLen, { cast: true, recv: true, name: "w4-stair-soffit" });
+        for (let z = -halfLen + 0.42; z < halfLen - 0.25; z += 1.12) {
+          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, -(w / 2 + 0.26), (w / 2 + 0.26), -0.74, -0.46, z - 0.085, z + 0.085, { cast: true, name: "w4-stair-rib" });
+        }
+        // flank blades: one outside each side of the lane; thickness varies by 8 mm per flight so crossing blades never share a face
+        const bt = 0.30 - si * 0.008;
+        for (const side of [-1, 1]) {
+          const bc = side < 0 ? s.x0 - 0.15 : s.x1 + 0.15;         // blade centre line
+          const lx0 = bc - bt / 2 - cx, lx1 = bc + bt / 2 - cx;
+          const lxm = bc - cx;
+          const inner = side < 0 ? lx1 : lx0;                       // face toward the lane
+          // lower wall, upper solid band with slits, lintel band, steel cap
+          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, -0.46, 0.56, -halfLen, halfLen, { cast: true, recv: true, name: "w4-blade" });
+          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 1.06, 1.16, -halfLen, halfLen, { cast: true, recv: true, name: "w4-blade" });
+          slopeBox(G.shell, w4Steel, cx, cy, cz, ang, lx0 - 0.025, lx1 + 0.025, 1.16, 1.205, -halfLen - 0.015, halfLen + 0.015, { cast: true, name: "w4-blade-cap" });
+          // upper band split by vertical light slits (0.16 m wide · 0.50 m tall)
+          const margin = 0.42, gapW = 0.16;
+          const nGap = Math.max(1, Math.floor((len - 2 * margin) / 1.45));
+          const first = -halfLen + margin, span = (len - 2 * margin);
+          let cur = -halfLen;
+          for (let g = 0; g < nGap; g++) {
+            const gc = first + (g + 0.5) * span / nGap;
+            if (gc - gapW / 2 > cur + 0.05) slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 0.56, 1.06, cur, gc - gapW / 2, { cast: true, recv: true, name: "w4-blade" });
+            // luminous insert inside the slit (reads as a blade of light through the concrete)
+            slopeBox(G.props, w4Glow, cx, cy, cz, ang, lxm - 0.012, lxm + 0.012, 0.585, 1.035, gc - gapW / 2 + 0.012, gc + gapW / 2 - 0.012, { name: "w4-blade-slit" });
+            cur = gc + gapW / 2;
+          }
+          if (halfLen > cur + 0.05) slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 0.56, 1.06, cur, halfLen, { cast: true, recv: true, name: "w4-blade" });
+          // thin handrail line light on the lane face, just under the cap
+          const gx0 = side < 0 ? inner - 0.005 : inner - 0.03, gx1 = side < 0 ? inner + 0.03 : inner + 0.005;
+          slopeBox(G.props, w4Glow, cx, cy, cz, ang, gx0, gx1, 1.02, 1.045, -halfLen + 0.05, halfLen - 0.05, { name: "w4-blade-line" });
+        }
+      });
+      instances(G.floor, w4Deck, treads, { cast: true, recv: true, name: "w4-stair-treads" });
+      instances(G.props, w4Glow, nosings, { name: "w4-stair-nosing" });
     }
 
     // ---- Wing IV interior light (kept to 5 sources: shader cost in software GL is high) ----

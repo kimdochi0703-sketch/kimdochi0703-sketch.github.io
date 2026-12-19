@@ -101,6 +101,39 @@ html[data-lang="ko"] .lang-en{ display:none !important; }
 #site-link:hover{ background:var(--ui); color:var(--ink); border-color:var(--ui); }
 .site-short{ display:none; }
 
+/* ---- auto tour button (top bar) + status chip ---- */
+#tour-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 14px; border:1px solid var(--hair); border-radius:1px;
+  background:rgba(10,9,8,.36); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  color:var(--ui); font-family:var(--sans); font-size:10px; letter-spacing:.14em; white-space:nowrap;
+  transition:background .25s, color .25s, border-color .25s;
+}
+#tour-btn:hover{ border-color:var(--ui); background:rgba(236,231,219,.10); }
+#tour-btn .tour-ico{
+  width:0; height:0; border-style:solid; border-width:4px 0 4px 7px;
+  border-color:transparent transparent transparent var(--brass);
+  transition:border-color .2s;
+}
+#tour-btn.is-on{ background:var(--ui); color:var(--ink); border-color:var(--ui); }
+#tour-btn.is-on .tour-ico{
+  width:7px; height:7px; border-width:0; background:var(--brass-d);
+  animation:tour-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tour-pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+#tour-status{
+  position:fixed; left:50%; bottom:92px; transform:translate(-50%, 6px); z-index:24;
+  display:flex; align-items:center; gap:9px; padding:7px 14px;
+  background:rgba(8,7,6,.62); border:1px solid rgba(236,231,219,.14);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  font-family:var(--sans); font-size:9.5px; letter-spacing:.12em; color:var(--ui-70);
+  white-space:nowrap; pointer-events:none; opacity:0; visibility:hidden;
+  transition:opacity .35s ease, transform .35s var(--ease), visibility 0s linear .35s;
+}
+#tour-status.is-on{ opacity:1; visibility:visible; transform:translate(-50%, 0); transition:opacity .35s ease, transform .35s var(--ease); }
+.tour-status__dot{ width:5px; height:5px; border-radius:50%; background:var(--brass); flex:none; }
+html[data-lang="ko"] #tour-status{ letter-spacing:.04em; font-size:10.5px; color:var(--ui-70); }
+
 /* ---------------------------------------------------------- zone indicator */
 
 #zone{
@@ -278,7 +311,10 @@ html[data-lang="en"] #zone-ko{ display:none; }
   #topbar{ padding:calc(env(safe-area-inset-top) + 12px) 14px 24px 14px; }
   .brand__word{ font-size:18px; }
   .brand__sub{ display:none; }
-  .topbar__right{ gap:12px; }
+  .topbar__right{ gap:9px; }
+  #tour-btn{ padding:7px 10px; gap:6px; font-size:9px; letter-spacing:.06em; }
+  #tour-status{ bottom:calc(118px + env(safe-area-inset-bottom)); font-size:8.5px; padding:6px 11px; max-width:calc(100vw - 28px); overflow:hidden; text-overflow:ellipsis; }
+  html[data-lang="ko"] #tour-status{ font-size:9.5px; }
   .site-long{ display:none; }
   .site-short{ display:inline; }
   #site-link{ padding:7px 11px; }

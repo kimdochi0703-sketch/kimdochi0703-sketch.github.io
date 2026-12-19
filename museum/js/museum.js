@@ -10,7 +10,7 @@ import * as THREE from "../vendor/three.module.min.js";
 import { SERIES, WORK, WORKS, WORK_BY_ID, STR, TOTAL } from "./data.js";
 import { ARCHIVE, ARCHIVE_BY_ID, ARCHIVE_TOTAL, ARCHIVE_SHEETS, STR_W4, W4, SURFACES_W4 } from "./data_w4.js";
 import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE, NAV_RECTS, NAV_BLOCKS } from "./architecture.js";
-import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_BRIDGE_LEN, w4SurfaceAt, w4OnBridge, w4BridgeCoords } from "./walk_w4.js";
+import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_LAYERS, W4_BRIDGE_LEN, w4SurfaceAt, w4OnBridge, w4BridgeCoords } from "./walk_w4.js";
 import { setTextureScale } from "./textures.js";
 
 if (!VIEWS.frame) VIEWS.frame = VIEWS.work;
@@ -30,6 +30,9 @@ const lightboxHint = $("lightbox-hint");
 const hoverTip = $("hoverTip");
 const navBtns = Array.from(document.querySelectorAll(".wing-btn"));
 const langBtns = Array.from(document.querySelectorAll("[data-lang-btn]"));
+const tourBtn = $("tour-btn");
+const tourStatus = $("tour-status");
+const tourStatusT = $("tour-status-t");
 
 const params = new URLSearchParams(location.search);
 let lang = rootEl.getAttribute("data-lang") === "ko" ? "ko" : "en";
@@ -280,19 +283,21 @@ const ELEV_CANT = new Set(["c_e1", "c_w1", "c_e2", "c_w2"]);
 const SIDE_BAY = /^[we]_b[0-3]$/;
 const elevSpots = [];
 {
-  const addDeckSpots = (layer, ids) => {
+  /* viewing spots live only on the gallery decks (gal: true) — 2F galleries (tier 2) and 3F galleries + bridge (tier 3);
+     the terraces T1 / T3 (layers 1, 3) are lookouts, not work-viewing galleries */
+  const addDeckSpots = (layer, tier) => {
     for (const d of W4_DECKS) {
-      if (d.layer !== layer || !ids.includes(d.id)) continue;
+      if (d.layer !== layer || !d.gal) continue;
       const x0 = d.x0 + 0.55, x1 = d.x1 - 0.55, z0 = d.z0 + 0.55, z1 = d.z1 - 0.55;
-      for (let z = z0; z <= z1 + 1e-6; z += 1.0) for (let x = x0; x <= x1 + 1e-6; x += 1.0) elevSpots.push({ x, z, y: d.y, layer });
+      for (let z = z0; z <= z1 + 1e-6; z += 1.0) for (let x = x0; x <= x1 + 1e-6; x += 1.0) elevSpots.push({ x, z, y: d.y, layer, tier });
     }
   };
-  addDeckSpots(1, ["w2", "w2l", "e2", "e2l"]);
-  addDeckSpots(2, ["w3", "w3l", "w3p", "e3"]);
+  addDeckSpots(2, 2);
+  addDeckSpots(4, 3);
   // sky bridge centre line
   const B = W4_BRIDGE;
   const ux = (B.bx - B.ax) / W4_BRIDGE_LEN, uz = (B.bz - B.az) / W4_BRIDGE_LEN;
-  for (let t = 1.2; t <= W4_BRIDGE_LEN - 1.0; t += 0.7) elevSpots.push({ x: B.ax + ux * t, z: B.az + uz * t, y: B.y, layer: B.layer });
+  for (let t = 1.2; t <= W4_BRIDGE_LEN - 1.0; t += 0.7) elevSpots.push({ x: B.ax + ux * t, z: B.az + uz * t, y: B.y, layer: B.layer, tier: 3 });
 }
 const elevCache = new Map();
 function elevatedViewFor(a) {
@@ -305,8 +310,8 @@ function elevatedViewFor(a) {
     const wx = a.pos[0], wy = a.pos[1], wz = a.pos[2];
     let best = null, bd = Infinity;
     for (const c of elevSpots) {
-      if (side && c.layer !== 1) continue;
-      if (cant && c.layer !== 2) continue;
+      if (side && c.tier !== 2) continue;
+      if (cant && c.tier !== 3) continue;
       if ((c.x - wx) * nx + (c.z - wz) * nz < 1.25) continue;   // must stand in front of the work
       const d = Math.hypot(c.x - wx, c.z - wz, wy - (c.y + EYE));
       if (d < bd) { bd = d; best = c; }
@@ -359,7 +364,7 @@ const STEP = W4_ML.STEP;              // max foot step across neighbouring sampl
 function footAt(x, z, yCur) {
   let best = null;
   if (navQuery(x, z).ok && Math.abs(yCur) <= STEP) best = 0;
-  for (let k = 1; k <= 2; k++) {
+  for (let k = 1; k < NLAYER; k++) {
     const h = w4SurfaceAt(k, x, z);
     if (h != null && Math.abs(h - yCur) <= STEP && (best == null || h > best)) best = h;
   }
@@ -378,21 +383,21 @@ function canStand(x, z, y = 0) { return canStandAt(x, z, y); }
 const BX0 = -5.6, BX1 = 59.6, BZ0 = -6.2, BZ1 = 48.5;
 const GC = 0.24;
 const GW = Math.ceil((BX1 - BX0) / GC), GH = Math.ceil((BZ1 - BZ0) / GC), GN = GW * GH;
-const NLAYER = 3;
-const walkL = [new Uint8Array(GN), new Uint8Array(GN), new Uint8Array(GN)];
-const yL = [new Float32Array(GN), new Float32Array(GN), new Float32Array(GN)];
+const NLAYER = W4_LAYERS;
+const walkL = [], yL = [];
+for (let k = 0; k < NLAYER; k++) { walkL.push(new Uint8Array(GN)); yL.push(new Float32Array(GN)); }
 for (let iz = 0; iz < GH; iz++) {
   for (let ix = 0; ix < GW; ix++) {
     const cx = BX0 + (ix + 0.5) * GC, cz = BZ0 + (iz + 0.5) * GC;
     walkL[0][iz * GW + ix] = canStand(cx, cz, 0) ? 1 : 0;
-    for (let k = 1; k <= 2; k++) {
+    for (let k = 1; k < NLAYER; k++) {
       const h0 = w4SurfaceAt(k, cx, cz);
       if (h0 == null) continue;
       let ok = true;
       for (let s = 0; s < SAMPLE.length; s++) {
         const xx = cx + SAMPLE[s][0] * BODY_R, zz = cz + SAMPLE[s][1] * BODY_R;
         let hit = navQuery(xx, zz).ok && Math.abs(h0) <= STEP;
-        if (!hit) for (let kk = 1; kk <= 2; kk++) {
+        if (!hit) for (let kk = 1; kk < NLAYER; kk++) {
           const h = w4SurfaceAt(kk, xx, zz);
           if (h != null && Math.abs(h - h0) <= STEP) { hit = true; break; }
         }
@@ -476,7 +481,7 @@ function lineWalkable3D(ax, az, ay, bx, bz, by) {
     const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t, yLine = ay + (by - ay) * t;
     let best = null;
     if (navQuery(x, z).ok && Math.abs(yLine) <= 0.35 && Math.abs(y) <= 0.45) best = 0;
-    for (let k = 1; k <= 2; k++) {
+    for (let k = 1; k < NLAYER; k++) {
       const h = w4SurfaceAt(k, x, z);
       if (h != null && Math.abs(h - yLine) <= 0.35 && Math.abs(h - y) <= 0.45 && (best == null || h > best)) best = h;
     }
@@ -625,7 +630,7 @@ function updateWalk(dt) {
   }
   // path following
   if (state.path.length) {
-    let remain = 2.25 * dt;
+    let remain = (tour.on && tour.phase === "walk" ? tour.speed : 2.25) * dt;
     while (remain > 0 && state.pathIdx < state.path.length) {
       const [tx, tz] = state.path[state.pathIdx];
       const dx = tx - state.x, dz = tz - state.z;
@@ -672,6 +677,7 @@ function applyCamera() {
 
 function simulate(dt) {
   updateWalk(dt);
+  updateTour(dt);
   applyCamera();
   updateZoneUI();
   const cw = pickCurrentWork();
@@ -746,7 +752,7 @@ function hitFloor(e) {
   const p = h.point;
   // the walkable surface just under the hit point (ground = 0, or an upper 2F/3F deck / stair / bridge)
   let bestK = -1, bestDy = Infinity;
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < NLAYER; k++) {
     const sh = k === 0 ? 0 : w4SurfaceAt(k, p.x, p.z);
     if (sh == null) continue;
     const dy = p.y - sh;
@@ -1167,6 +1173,7 @@ function setLang(l) {
       lightboxHint.textContent = src.place === "archive" ? STR_W4.lightboxHint[lang] : STR.panel.lightboxHint[lang];
     }
   }
+  if (tour.on && tour.label) setTourStatus(tour.label);
   updateZoneUI();
 }
 
@@ -1249,7 +1256,7 @@ function updateZoneUI() {
     roomNav4.hidden = !inW4;
     let act;
     if (z === "w4th") act = "w4threshold";
-    else if (state.y > 5.5) act = "w4bridgeTop";
+    else if (state.y > 9.0) act = "w4bridgeTop";
     else if (state.y > 1.5) act = "w4gallery2";
     else act = state.z >= 32.0 ? "w4tower" : "w4atrium";
     roomBtn4.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-w4view") === act));
@@ -1276,6 +1283,154 @@ function hideHover() {
   canvas.classList.remove("is-hover");
 }
 
+/* ============================================================ AUTO TOUR */
+
+/* A cinematic waypoint tour that walks the real navigation graph — through Wings I–IV, up the folded stair
+   and across the sky bridge — pausing at highlights to turn toward the framed view. Any manual input
+   (drag, click, work click, WASD / arrows, wheel, the tour button again) stops it at once and hands control back. */
+const TOUR_GATE_LABEL = { ko: "제4관 준비 중 · 1,632점 아카이브 불러오는 중", en: "Preparing Wing IV · loading the 1,632 archive" };
+const TOUR_STOPS = [
+  // ---- stage 0 · Wing I — water court · framing gallery · 《Frame》 ----
+  { stage: 0, x: 0.00,  z: 19.30, y: 0,    yaw: 0.00,  pitch: 0.085, dwell: 3.2, ko: "제1관 · 수반 마당", en: "Wing I · Water Court" },
+  { stage: 0, x: 0.00,  z: 15.40, y: 0,    yaw: 1.22,  pitch: 0.055, dwell: 2.4, ko: "제1관 · 겹친 마당 벽", en: "Wing I · Nested courtyard walls" },
+  { stage: 0, x: 0.00,  z: 9.55,  y: 0,    yaw: 0.00,  pitch: 0.035, dwell: 2.4, ko: "제1관 · 빛의 프레이밍 회랑", en: "Wing I · Framing Gallery" },
+  { stage: 0, x: 0.00,  z: -2.50, y: 0,    yaw: 0.00,  pitch: 0.193, dwell: 4.2, ko: "제1관 · 《Frame》", en: "Wing I · Frame" },
+  // ---- stage 1 · Wing II — 《위임된 의식》 ----
+  { stage: 1, x: 4.95,  z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.075, dwell: 2.2, ko: "제2관 · 전이 전실", en: "Wing II · Threshold" },
+  { stage: 1, x: 8.42,  z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.055, dwell: 3.0, ko: "제2관 · 《위임된 의식》 제1실", en: "Wing II · Delegated Consciousness, Room I" },
+  { stage: 1, x: 15.58, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.070, dwell: 2.8, ko: "제2관 · 제2실", en: "Wing II · Room II" },
+  { stage: 1, x: 21.12, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.050, dwell: 2.8, ko: "제2관 · 제3실", en: "Wing II · Room III" },
+  // ---- stage 2 · Wing III — Hall of Matter · Room of Silence → the Wing IV portal ----
+  { stage: 2, x: 27.92, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.050, dwell: 2.0, ko: "제3관 · 전이 틈", en: "Wing III · Threshold" },
+  { stage: 2, x: 30.95, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.095, dwell: 3.0, ko: "제3관 · 물성의 방", en: "Wing III · Hall of Matter" },
+  { stage: 2, x: 34.00, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.085, dwell: 2.4, ko: "제3관 · 《무수한 입자의 떨림》", en: "Wing III · Tremors of Countless Particles" },
+  { stage: 2, x: 42.00, z: 1.30,  y: 0,    yaw: Math.PI,      pitch: 0.050, dwell: 3.0, ko: "제3관 · 침묵의 방", en: "Wing III · Room of Silence" },
+  { stage: 2, x: 42.00, z: 4.60,  y: 0,    yaw: Math.PI,      pitch: 0.085, dwell: 1.0, gate: true, ko: "제4관 · 입장 준비", en: "Wing IV · Preparing" },
+  // ---- stage 3 · Wing IV — threshold · atrium · folded stair · terraces · sky bridge · tower wall ----
+  { stage: 3, x: 42.00, z: 8.60,  y: 0,    yaw: Math.PI,      pitch: 0.050, dwell: 1.6, ko: "제4관 · 문턱", en: "Wing IV · Threshold" },
+  { stage: 3, x: 42.00, z: 13.60, y: 0,    yaw: Math.PI,      pitch: 0.420, dwell: 3.0, ko: "제4관 · 전작 아카이브 홀", en: "Wing IV · The Inventory" },
+  { stage: 3, x: 42.00, z: 22.00, y: 0,    yaw: Math.PI,      pitch: 0.460, dwell: 3.0, ko: "제4관 · 25 m 아트리움", en: "Wing IV · 25 m Atrium" },
+  { stage: 3, x: 33.65, z: 33.40, y: 0,    yaw: Math.PI,      pitch: 0.140, dwell: 2.6, ko: "제4관 · 조형 계단", en: "Wing IV · The Folded Stair" },
+  { stage: 3, x: 35.20, z: 41.80, y: 2.3,  yaw: -0.35,  pitch: 0.190, dwell: 2.8, ko: "제4관 · T1 전망 테라스", en: "Wing IV · T1 Terrace" },
+  { stage: 3, x: 33.00, z: 34.00, y: 4.6,  yaw: -1.15,  pitch: 0.120, dwell: 2.4, ko: "제4관 · 2층 갤러리", en: "Wing IV · Level 2 Gallery" },
+  { stage: 3, x: 27.90, z: 30.50, y: 4.6,  yaw: Math.PI / 2,  pitch: 0.140, dwell: 2.4, ko: "제4관 · 2층 서측 아카이브", en: "Wing IV · West Archive Gallery" },
+  { stage: 3, x: 35.60, z: 42.60, y: 7.8,  yaw: Math.PI,      pitch: -0.030, dwell: 3.0, ko: "제4관 · T3 타워 월 테라스", en: "Wing IV · T3 Tower-Wall Terrace" },
+  { stage: 3, x: 28.00, z: 32.60, y: 11.0, yaw: -1.25,  pitch: 0.000, dwell: 2.6, ko: "제4관 · 3층 갤러리 전망대", en: "Wing IV · Level 3 Gallery Lookout" },
+  { stage: 3, x: 43.40, z: 23.25, y: 11.0, yaw: 3.10,  pitch: -0.120, dwell: 2.8, ko: "제4관 · 스카이 브리지", en: "Wing IV · Sky Bridge" },
+  { stage: 3, x: 55.80, z: 40.50, y: 11.0, yaw: 2.05,  pitch: -0.100, dwell: 4.0, ko: "제4관 · 1,632점 타워 월", en: "Wing IV · The 1,632 Tower Wall" },
+];
+const tour = { on: false, idx: 0, phase: "idle", t: 0, speed: 1.75, faded: false, label: null };
+
+function setTourStatus(label) {
+  if (!tourStatus || !tourStatusT) return;
+  tour.label = label || null;
+  if (!label) { tourStatus.classList.remove("is-on"); return; }
+  tourStatusT.textContent = lang === "ko" ? label.ko : label.en;
+  tourStatus.classList.add("is-on");
+}
+function setTourButton() {
+  if (!tourBtn) return;
+  tourBtn.classList.toggle("is-on", tour.on);
+  tourBtn.setAttribute("aria-pressed", String(tour.on));
+  document.body.classList.toggle("tour-on", tour.on);
+}
+function beginTourLeg() {
+  const s = TOUR_STOPS[tour.idx];
+  if (!s) { stopTour(); return; }
+  setTourStatus(s);
+  state.targetYaw = null; state.targetPitch = null;
+  const here = Math.hypot(state.x - s.x, state.z - s.z, (state.y - s.y) * 1.4);
+  if (here < 0.35) { state.targetYaw = s.yaw; state.targetPitch = s.pitch; tour.phase = "look"; tour.t = 0; return; }
+  const p = findPath(state.x, state.z, s.x, s.z, state.y, s.y);
+  if (!p || !p.length) {
+    // unreachable stop → try the next one (bounded by the stop list)
+    tour.idx++;
+    if (tour.idx >= TOUR_STOPS.length) { stopTour(); return; }
+    beginTourLeg(); return;
+  }
+  state.path = p; state.pathIdx = 0; onArrive = null;
+  tour.phase = "walk"; tour.t = 0;
+}
+function advanceTour() {
+  const cur = TOUR_STOPS[tour.idx];
+  if (cur && cur.gate && !atlasReady()) {
+    // hold behind the fade while the Wing IV archive atlas streams in
+    tour.phase = "gate"; tour.t = 0; tour.faded = true;
+    fade.classList.add("is-on");
+    setTourStatus(TOUR_GATE_LABEL);
+    ensureAtlases().then(() => {
+      if (!tour.on || tour.phase !== "gate") return;
+      fade.classList.remove("is-on"); tour.faded = false;
+      tour.idx++;
+      if (tour.idx >= TOUR_STOPS.length) { stopTour(); return; }
+      beginTourLeg();
+    }).catch(() => {
+      if (!tour.on || tour.phase !== "gate") return;
+      fade.classList.remove("is-on"); tour.faded = false;
+      tour.idx++;
+      if (tour.idx >= TOUR_STOPS.length) { stopTour(); return; }
+      beginTourLeg();
+    });
+    return;
+  }
+  tour.idx++;
+  if (tour.idx >= TOUR_STOPS.length) { stopTour(); return; }
+  beginTourLeg();
+}
+function updateTour(dt) {
+  if (!tour.on) return;
+  const s = TOUR_STOPS[tour.idx];
+  if (!s) { stopTour(); return; }
+  if (tour.phase === "walk") {
+    state.targetYaw = null;                 // the walker turns toward the path on its own; look ahead to the arriving gaze
+    state.targetPitch = s.pitch;
+    if (state.path.length === 0) {
+      state.targetYaw = s.yaw; state.targetPitch = s.pitch;
+      tour.phase = "look"; tour.t = 0;
+    }
+  } else if (tour.phase === "look") {
+    state.targetYaw = s.yaw; state.targetPitch = s.pitch;
+    tour.t += dt;
+    const done = Math.abs(angDiff(state.yaw, s.yaw)) < 0.03 && Math.abs(state.pitch - s.pitch) < 0.04;
+    if (done || tour.t > 2.4) { tour.phase = "dwell"; tour.t = 0; }
+  } else if (tour.phase === "dwell") {
+    tour.t += dt;
+    if (tour.t >= s.dwell) advanceTour();
+  }
+}
+function startTour() {
+  if (tour.on) { stopTour(); return; }
+  if (lightbox.classList.contains("is-open")) closeLightbox();
+  if (panel.classList.contains("is-open")) closePanel();
+  cancelWalk(); state.targetYaw = null; state.targetPitch = null; keys.clear(); hideHover();
+  const z = zoneOf(state.x, state.z);
+  let stage = 0;
+  if (z === "w4th" || z === "w4hall") stage = 3;
+  else if (W3_ZONES.includes(z)) stage = 2;
+  else if (["threshold", "room1", "room2", "room3", "portal3"].includes(z)) stage = 1;
+  // join the tour at the nearest reachable highlight of the current wing
+  let best = -1, bestD = Infinity;
+  for (let i = 0; i < TOUR_STOPS.length; i++) {
+    const s = TOUR_STOPS[i];
+    if (s.stage !== stage) continue;
+    const d3 = Math.hypot(state.x - s.x, state.z - s.z, (state.y - s.y) * 1.6);
+    if (d3 < bestD && findPath(state.x, state.z, s.x, s.z, state.y, s.y)) { bestD = d3; best = i; }
+  }
+  if (best < 0) { best = TOUR_STOPS.findIndex((s) => s.stage >= stage); if (best < 0) best = 0; }
+  else if (bestD < 0.9 && best + 1 < TOUR_STOPS.length && TOUR_STOPS[best + 1].stage === stage) best += 1;
+  tour.on = true; tour.idx = best; tour.phase = "idle"; tour.t = 0; tour.faded = false;
+  setTourButton();
+  beginTourLeg();
+}
+function stopTour() {
+  if (!tour.on) return;
+  tour.on = false; tour.phase = "idle"; tour.idx = 0; tour.t = 0;
+  if (tour.faded) { fade.classList.remove("is-on"); tour.faded = false; }
+  cancelWalk(); state.targetYaw = null; state.targetPitch = null;
+  setTourButton();
+  setTourStatus(null);
+}
+
 /* ============================================================ INPUT */
 
 const keys = new Set();
@@ -1283,11 +1438,13 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (lightbox.classList.contains("is-open")) { closeLightbox(); return; }
     if (panel.classList.contains("is-open")) { closePanel(); return; }
+    if (tour.on) { stopTour(); return; }
     cancelWalk();
     return;
   }
   if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return;
   if (["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"].includes(e.code)) {
+    if (tour.on) stopTour();
     keys.add(e.code);
     if (e.code.startsWith("Arrow") || e.code === "KeyW" || e.code === "KeyS") e.preventDefault();
   }
@@ -1300,6 +1457,7 @@ const pointers = new Map();
 let pinch = null;
 
 canvas.addEventListener("pointerdown", (e) => {
+  if (tour.on) stopTour();
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pointers.size === 2) {
@@ -1367,6 +1525,7 @@ canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("pointerleave", () => hideHover());
 canvas.addEventListener("wheel", (e) => {
   // optional gentle zoom with the wheel (clamped)
+  if (tour.on) stopTour();
   e.preventDefault();
   camera.fov = clamp(camera.fov + e.deltaY * 0.02, 32, 76);
   camera.updateProjectionMatrix();
@@ -1389,6 +1548,7 @@ roomBtns.forEach((b) => b.addEventListener("click", () => { if (b.dataset.roomvi
 roomBtn3.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w3view) jumpView(b.dataset.w3view); }));
 roomBtn4.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w4view) jumpViewGated(b.dataset.w4view); }));
 langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn"))));
+if (tourBtn) tourBtn.addEventListener("click", () => { if (tour.on) stopTour(); else startTour(); });
 $("panel-close").addEventListener("click", closePanel);
 $("lightbox-close").addEventListener("click", closeLightbox);
 $("lightbox-zoom").addEventListener("click", toggleLbZoom);
@@ -1504,9 +1664,14 @@ window.__EZY6__ = {
   pathPoints: () => state.path.map((p) => [Number(p[0].toFixed(2)), Number(p[1].toFixed(2))]),
   setPose: (x, z, yaw = 0, pitch = 0, y = 0) => { cancelWalk(); state.x = x; state.z = z; state.y = y; state.yaw = yaw; state.pitch = pitch; state.targetYaw = null; state.targetPitch = null; state.bob = 0; state.bobAmp = 0; applyCamera(); updateZoneUI(); },
   footAt: (x, z, y) => footAt(x, z, y),
+  layerCells: (k) => { let c = 0; const w = walkL[k] || []; for (let i = 0; i < w.length; i++) c += w[i]; return c; },
+  layerAt: (x, z) => { const r = []; for (let k = 0; k < NLAYER; k++) { const i = cellOfL(k, x, z); r.push(i < 0 ? null : +yL[k][i].toFixed(3)); } return r; },
   surfaceAt: (layer, x, z) => w4SurfaceAt(layer, x, z),
   onBridge: (x, z) => w4OnBridge(x, z),
   jumpView,
+  startTour, stopTour,
+  tourStops: () => TOUR_STOPS.map((s) => ({ stage: s.stage, x: s.x, z: s.z, y: s.y, yaw: s.yaw, pitch: s.pitch, dwell: s.dwell, gate: !!s.gate, ko: s.ko, en: s.en })),
+  tourState: () => ({ on: tour.on, idx: tour.idx, phase: tour.phase, stops: TOUR_STOPS.length, x: +state.x.toFixed(2), z: +state.z.toFixed(2), y: +state.y.toFixed(2), label: tour.label ? tour.label[lang] : null, statusText: tourStatusT ? tourStatusT.textContent : "", buttonOn: tourBtn ? tourBtn.classList.contains("is-on") : false }),
   goToWork, goToWorkNow, stepWork,
   walkTo: (x, z, ty = null) => { const ok = goToPoint(x, z, null, ty); return ok; },
   openPanel, closePanel, openLightbox, closeLightbox, toggleLbZoom, setLang,
