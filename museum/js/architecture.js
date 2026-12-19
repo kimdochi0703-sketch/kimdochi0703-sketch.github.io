@@ -519,7 +519,7 @@ function skyMaterial(sunDir) {
    buildMuseum
    ========================================================================== */
 
-export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs = [] }) {
+export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs = [], shadowMapSize = 2048 }) {
   const T = createTextures(renderer);
   const M = createMaterials(renderer, T);
   // material → world tile size (metres per texture repeat)
@@ -2100,7 +2100,10 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     w4ThLight = new THREE.PointLight(0xfff0dc, 5.0, 9, 2.0); w4ThLight.position.set(42.0, 3.2, 8.7); scene.add(w4ThLight);
   }
 
-  /* Wing IV: 1,632 archive works as 7 atlas InstancedMeshes (7 draw calls) */
+  /* Wing IV: 1,632 archive works as 7 atlas InstancedMeshes (7 draw calls).
+     The atlas sheets are streamed lazily (see museum.js ensureAtlases): sheets that
+     have not arrived yet stay hidden behind a 1×1 placeholder texture, so Wings I–III
+     never hold the atlas VRAM at all. */
   const archiveInstanced = buildArchiveInstances(atlases, atlasBlobs, renderer);
   for (const m of archiveInstanced.list) root.add(m);
 
@@ -2202,7 +2205,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
   sun.position.copy(SUN_POS).add(new THREE.Vector3(0, 0, 6));
   sun.target.position.set(0, 0, 6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
   const sc = sun.shadow.camera;
   // widened east & south so Wing IV (x up to 58.8, z up to 48.5) stays inside the sun's shadow map
   sc.left = -14; sc.right = 68; sc.top = 48; sc.bottom = -26; sc.near = 5; sc.far = 190;
@@ -2447,31 +2450,37 @@ function buildArchiveInstances(atlases, atlasBlobs, renderer) {
   const info = { sheets: 0, drawCalls: 0, instances: 0, bySheet: [] };
   const pos = new THREE.Vector3(), scl = new THREE.Vector3(), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), eul = new THREE.Euler();
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  // 1×1 neutral placeholder while a sheet has not been streamed yet
+  const placeholder = new THREE.DataTexture(new Uint8Array([10, 10, 12, 255]), 1, 1);
+  placeholder.colorSpace = THREE.NoColorSpace;
+  placeholder.needsUpdate = true;
   for (let s = 0; s < ARCHIVE_SHEETS; s++) {
     const list = bySheet[s];
     if (!list.length) continue;
-    const src = atlases[s];
-    if (!src) throw new Error("atlas sheet missing: " + s);
-    let tex;
-    if (src.isTexture) {
-      tex = src;                             // already uploaded in museum.js (streamed one bitmap at a time)
-    } else {
-      tex = new THREE.Texture(src);
-      tex.flipY = false;                     // ImageBitmap was decoded with imageOrientation "flipY"
-      tex.colorSpace = THREE.NoColorSpace;
-      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = true;
-      tex.anisotropy = aniso;
-      tex.needsUpdate = true;
-      renderer.initTexture(tex);             // upload now …
-      if (src && typeof src.close === "function") src.close();   // … then free the decoded bitmap
+    const src = (atlases && atlases[s]) || null;
+    let tex = null;
+    if (src) {
+      if (src.isTexture) {
+        tex = src;                             // supplied already (eager mode)
+      } else {
+        tex = new THREE.Texture(src);
+        tex.flipY = false;                     // ImageBitmap was decoded with imageOrientation "flipY"
+        tex.colorSpace = THREE.NoColorSpace;
+        tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = true;
+        tex.anisotropy = aniso;
+        tex.needsUpdate = true;
+        renderer.initTexture(tex);             // upload now …
+        if (src && typeof src.close === "function") src.close();   // … then free the decoded bitmap
+      }
     }
-    textures.push({ tex, blob: atlasBlobs[s] });
+    const rec = { tex, blob: (atlasBlobs && atlasBlobs[s]) || null, mat: null, mesh: null };
+    textures[s] = rec;
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uMap: { value: tex }, uFrameA: { value: FRAME_A }, uFrameB: { value: FRAME_B },
+        uMap: { value: tex || placeholder }, uFrameA: { value: FRAME_A }, uFrameB: { value: FRAME_B },
         uBrass: { value: BRASS }, uMatte: { value: MATTE },
       },
       vertexShader: `
@@ -2518,6 +2527,7 @@ function buildArchiveInstances(atlases, atlasBlobs, renderer) {
     const geo = new THREE.PlaneGeometry(1, 1);
     const mesh = new THREE.InstancedMesh(geo, mat, list.length);
     mesh.name = "arcsheet-" + s;
+    mesh.visible = !!tex;                     // stays hidden until the sheet arrives
     const uvArr = new Float32Array(list.length * 4), prArr = new Float32Array(list.length * 4);
     list.forEach((a, i) => {
       const fwW = a.w + a.fw * 2, fwH = a.h + a.fw * 2;
@@ -2537,8 +2547,19 @@ function buildArchiveInstances(atlases, atlasBlobs, renderer) {
     geo.setAttribute("aParams", new THREE.InstancedBufferAttribute(prArr, 4));
     mesh.userData.archiveIds = list.map((a) => a.id);
     mesh.userData.sheet = s;
+    rec.mat = mat; rec.mesh = mesh;
     sheets.push(mesh);
     info.sheets++; info.drawCalls++; info.instances += list.length; info.bySheet.push(list.length);
   }
-  return { sheets, list: sheets, info, textures };
+  /* attach a streamed atlas sheet: GPU texture → shader uniform, then reveal the mesh */
+  function setSheet(s, tex, blob) {
+    const rec = textures[s];
+    if (!rec || !tex) return false;
+    rec.tex = tex;
+    if (blob) rec.blob = blob;
+    rec.mat.uniforms.uMap.value = tex;
+    rec.mesh.visible = true;
+    return true;
+  }
+  return { sheets, list: sheets, info, textures, setSheet };
 }

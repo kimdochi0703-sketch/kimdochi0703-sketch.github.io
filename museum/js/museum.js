@@ -10,6 +10,7 @@ import * as THREE from "../vendor/three.module.min.js";
 import { SERIES, WORK, WORKS, WORK_BY_ID, STR, TOTAL } from "./data.js";
 import { ARCHIVE, ARCHIVE_BY_ID, ARCHIVE_TOTAL, ARCHIVE_SHEETS, STR_W4, W4, SURFACES_W4 } from "./data_w4.js";
 import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE, NAV_RECTS, NAV_BLOCKS } from "./architecture.js";
+import { setTextureScale } from "./textures.js";
 
 if (!VIEWS.frame) VIEWS.frame = VIEWS.work;
 
@@ -32,7 +33,16 @@ const langBtns = Array.from(document.querySelectorAll("[data-lang-btn]"));
 const params = new URLSearchParams(location.search);
 let lang = rootEl.getAttribute("data-lang") === "ko" ? "ko" : "en";
 const isCoarse = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+const isMobile = isCoarse || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Mobile memory budget (iOS Safari kills a tab that passes ~1 GB):
+   · work textures: longest side ≤ 1024 px (desktop keeps the original image)
+   · procedural canvases / labels: half resolution (1/4 of the VRAM per texture)
+   · Wing IV atlas sheets: 2048² instead of 4096² (16 MB instead of 64 MB each) */
+const WORK_MAX_MOBILE = 1024;
+const ATLAS_MAX_MOBILE = 2048;
+const TEXTURE_SCALE_MOBILE = 0.5;
+const SHADOW_SIZE = isMobile ? 1024 : 2048;
 
 const L = (o) => (o ? (o[lang] != null ? o[lang] : o.en) : "");
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -63,7 +73,8 @@ try {
 }
 
 const dprOverride = parseFloat(params.get("dpr"));
-const dpr = Number.isFinite(dprOverride) ? clamp(dprOverride, 0.5, 2) : Math.min(window.devicePixelRatio || 1, 2);
+const dprCap = isMobile ? 1.5 : 2;
+const dpr = Number.isFinite(dprOverride) ? clamp(dprOverride, 0.5, 2) : Math.min(window.devicePixelRatio || 1, dprCap);
 renderer.setPixelRatio(dpr);
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -75,17 +86,19 @@ renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.needsUpdate = true;
 
 let glLost = false;
+/* the museum api is created after the work images finish loading (see below) */
+let api = null;
 canvas.addEventListener("webglcontextlost", () => {
   glLost = true;
   setTimeout(() => { if (glLost) location.reload(); }, 12000);
 });
 canvas.addEventListener("webglcontextrestored", async () => {
   glLost = false;
-  /* the 7 atlas bitmaps were closed right after upload — rebuild them from the fetched blobs */
+  /* atlas bitmaps were closed right after upload — rebuild the ones that were loaded from their blobs */
   try {
-    for (const rec of (typeof api !== "undefined" && api.archiveTextures) || []) {
-      if (!rec.blob) continue;
-      const bmp = await createImageBitmap(rec.blob, { imageOrientation: "flipY" });
+    for (const rec of (api && api.archiveTextures) || []) {
+      if (!rec || !rec.blob || !rec.tex) continue;
+      const bmp = await decodeAtlasBitmap(rec.blob);
       rec.tex.image = bmp; rec.tex.needsUpdate = true;
       renderer.initTexture(rec.tex);
       if (bmp.close) bmp.close();
@@ -127,50 +140,115 @@ function loadImage(src) {
 }
 if (veilFill) veilFill.style.width = "8%";
 const images = {};
+/* phones/tablets: draw a work into a smaller canvas so its 3D texture stays ≤ 1024 px
+   (desktop keeps the original image at full resolution; the lightbox always uses the original file) */
+function downscaleToCanvas(im, maxSide) {
+  const sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height;
+  const k = Math.min(1, maxSide / Math.max(sw, sh));
+  if (k >= 1) return null;
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(sw * k));
+  c.height = Math.max(1, Math.round(sh * k));
+  const cx = c.getContext("2d");
+  cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+  cx.drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
 for (let i = 0; i < WORKS.length; i++) {
   const w = WORKS[i];
   try {
-    images[w.id] = await loadImage(w.img);
+    const im = await loadImage(w.img);
+    images[w.id] = (isMobile && downscaleToCanvas(im, WORK_MAX_MOBILE)) || im;
   } catch (e) {
     console.warn("work image could not be loaded", w.id, e);
   }
-  if (veilFill) veilFill.style.width = Math.round(8 + (i + 1) / WORKS.length * 46) + "%";
+  if (veilFill) veilFill.style.width = Math.round(8 + (i + 1) / WORKS.length * 84) + "%";
 }
 
 /* Wing IV — 7 atlas sheets (4096² · 16×16 cells of 256² · all 1,632 works).
-   Decoded one at a time as an ImageBitmap (flipped so v=1 is the top of each cell),
-   uploaded to the GPU immediately, then closed — only one 64 MB bitmap is ever alive. */
-const atlases = new Array(ARCHIVE_SHEETS);
-const atlasBlobs = new Array(ARCHIVE_SHEETS);
-let atlasOk = 0;
-for (let i = 0; i < ARCHIVE_SHEETS; i++) {
-  const url = "assets/atlas/atlas_" + String(i).padStart(2, "0") + ".jpg";
-  try {
-    const blob = await (await fetch(url)).blob();
-    atlasBlobs[i] = blob;
-    const bmp = await createImageBitmap(blob, { imageOrientation: "flipY" });
-    const tex = new THREE.Texture(bmp);
-    tex.flipY = false;
-    tex.colorSpace = THREE.NoColorSpace;
-    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.minFilter = THREE.LinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = false;
-    tex.anisotropy = 1;
-    tex.needsUpdate = true;
-    renderer.initTexture(tex);
-    if (bmp.close) bmp.close();
-    atlases[i] = tex;
-    atlasOk++;
-    if (veilFill) veilFill.style.width = (54 + (atlasOk / ARCHIVE_SHEETS) * 34) + "%";
-  } catch (e) {
-    console.warn("atlas preload problem", url, e);
+   NOT loaded at startup. They are streamed by ensureAtlases() the first time the
+   visitor steps into the Room of Silence or Wing IV, so Wings I–III never carry the
+   7 × 64 MB = 448 MB of atlas VRAM that used to be uploaded behind the loading veil.
+   On phones/tablets each sheet is decoded to 2048² (16 MB instead of 64 MB). */
+function atlasUrl(i) { return "assets/atlas/atlas_" + String(i).padStart(2, "0") + ".jpg"; }
+let atlasPromise = null;
+let atlasLoaded = 0;
+let atlasLastAuto = -1e9;
+const atlasReady = () => atlasLoaded >= ARCHIVE_SHEETS;
+
+/* shrink a (flipped) bitmap to at most maxSide on its longest side — the pixels stay flipped,
+   so the texture still needs flipY = false */
+async function shrinkBitmap(bmp, maxSide) {
+  const m = Math.max(bmp.width, bmp.height);
+  if (m <= maxSide) return bmp;
+  const k = maxSide / m;
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(bmp.width * k));
+  c.height = Math.max(1, Math.round(bmp.height * k));
+  const cx = c.getContext("2d");
+  cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+  cx.drawImage(bmp, 0, 0, c.width, c.height);
+  if (bmp.close) bmp.close();
+  const small = await createImageBitmap(c);
+  c.width = 0; c.height = 0;
+  return small;
+}
+
+async function decodeAtlasBitmap(blob) {
+  if (isMobile) {
+    let bmp = null;
+    try {
+      // ask the decoder for the reduced size directly (no full 4096² bitmap ever exists)
+      bmp = await createImageBitmap(blob, {
+        imageOrientation: "flipY", resizeWidth: ATLAS_MAX_MOBILE, resizeHeight: ATLAS_MAX_MOBILE, resizeQuality: "high",
+      });
+    } catch (e) { bmp = null; }
+    if (!bmp) {
+      try { bmp = await createImageBitmap(blob, { imageOrientation: "flipY" }); } catch (e) { bmp = null; }
+    }
+    if (bmp) return shrinkBitmap(bmp, ATLAS_MAX_MOBILE);   // resize options ignored → shrink through a canvas
   }
+  return createImageBitmap(blob, { imageOrientation: "flipY" });
+}
+
+function ensureAtlases() {
+  if (!atlasPromise) {
+    atlasPromise = (async () => {
+      for (let i = 0; i < ARCHIVE_SHEETS; i++) {
+        const rec = api && api.archiveTextures ? api.archiveTextures[i] : null;
+        if (rec && rec.tex) continue;                    // already streamed
+        const url = atlasUrl(i);
+        try {
+          const blob = await (await fetch(url)).blob();
+          const bmp = await decodeAtlasBitmap(blob);
+          const tex = new THREE.Texture(bmp);
+          tex.flipY = false;
+          tex.colorSpace = THREE.NoColorSpace;
+          tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          tex.anisotropy = 1;
+          tex.needsUpdate = true;
+          renderer.initTexture(tex);
+          if (bmp.close) bmp.close();
+          if (api && api.archiveInstanced && api.archiveInstanced.setSheet) api.archiveInstanced.setSheet(i, tex, blob);
+          atlasLoaded++;
+        } catch (e) {
+          console.warn("atlas load problem", url, e);
+        }
+      }
+      if (atlasLoaded < ARCHIVE_SHEETS) atlasPromise = null;   // allow a retry on the next approach
+      return atlasLoaded;
+    })();
+  }
+  return atlasPromise;
 }
 
 /* ------------------------------------------------------------ the museum */
 
-const api = buildMuseum({ scene, renderer, images, atlases, atlasBlobs });
+setTextureScale(isMobile ? TEXTURE_SCALE_MOBILE : 1);
+api = buildMuseum({ scene, renderer, images, shadowMapSize: SHADOW_SIZE });
 if (veilFill) veilFill.style.width = "92%";
 
 /* work → standing point, gaze and distance (Wing I constants + Wing II / III / IV layout) */
@@ -486,7 +564,8 @@ function hitWork(e) {
   if (!artMeshes.length && !arcSheets.length) return null;
   setNdc(e);
   raycaster.setFromCamera(ndc, camera);
-  const hits = raycaster.intersectObjects([...artMeshes, ...arcSheets], false);
+  // archive sheets stay hidden until their atlas has streamed in — an invisible sheet is not clickable
+  const hits = raycaster.intersectObjects([...artMeshes, ...arcSheets], false).filter((h) => h.object.visible);
   if (!hits.length) return null;
   const h0 = hits[0];
   if (h0.object.isInstancedMesh) {
@@ -621,11 +700,7 @@ function jumpView(name, cb = null) {
   if (!v) return;
   cancelWalk();
   const doJump = () => {
-    state.x = v.pos[0]; state.z = v.pos[2];
-    state.yaw = v.yaw; state.pitch = v.pitch;
-    state.targetYaw = null; state.targetPitch = null;
-    state.bob = 0; state.bobAmp = 0;
-    applyCamera(); updateZoneUI();
+    setViewImmediate(v);
     if (cb) cb();
   };
   if (reducedMotion) { doJump(); return; }
@@ -634,6 +709,35 @@ function jumpView(name, cb = null) {
     doJump();
     setTimeout(() => fade.classList.remove("is-on"), 40);
   }, 240);
+}
+
+function setViewImmediate(v) {
+  state.x = v.pos[0]; state.z = v.pos[2];
+  state.yaw = v.yaw; state.pitch = v.pitch;
+  state.targetYaw = null; state.targetPitch = null;
+  state.bob = 0; state.bobAmp = 0;
+  applyCamera(); updateZoneUI();
+}
+
+/* view jumps into Wing IV wait for the streamed atlas sheets behind the black curtain,
+   so the visitor never lands in an empty archive hall */
+const needsAtlases = (name) => name === "wing4" || name === "w4threshold" || name === "w4atrium" || name === "w4tower" || name === "w4entry";
+async function jumpViewGated(name, cb = null) {
+  const v = VIEWS[name];
+  if (!v) return;
+  if (!needsAtlases(name) || atlasReady()) { jumpView(name, cb); return; }
+  cancelWalk();
+  if (reducedMotion) {
+    await ensureAtlases();
+    setViewImmediate(v); if (cb) cb();
+    return;
+  }
+  fade.classList.add("is-on");
+  try { await ensureAtlases(); } catch (e) { /* ignore */ }
+  setTimeout(() => {
+    setViewImmediate(v); if (cb) cb();
+    setTimeout(() => fade.classList.remove("is-on"), 40);
+  }, 220);
 }
 
 function teleport(name) {
@@ -942,6 +1046,13 @@ const W3_ZONES = ["w3threshold", "w3hall", "w3silence", "w3portal4"];
 const W4_ZONES = ["w4th", "w4hall"];
 function updateZoneUI() {
   const z = zoneOf(state.x, state.z);
+  // Wing IV atlases stream in as soon as the visitor steps into the Room of Silence
+  // (or is already in the threshold / atrium); Wings I–II never load them.
+  if (!atlasPromise && !atlasReady() && performance.now() - atlasLastAuto > 15000 &&
+      (z === "w3silence" || z === "w3portal4" || z === "w4th" || z === "w4hall")) {
+    atlasLastAuto = performance.now();
+    ensureAtlases();
+  }
   if (z !== lastZone) {
     lastZone = z;
     const zs = STR.zones[z] || { en: "", ko: "" };
@@ -1096,11 +1207,11 @@ navBtns.forEach((b) => b.addEventListener("click", () => {
   else if (v === "frame") jumpView("frame");
   else if (v === "wing2") jumpView("wing2");
   else if (v === "wing3") jumpView("wing3");
-  else if (v === "wing4") jumpView("wing4");
+  else if (v === "wing4") jumpViewGated("wing4");
 }));
 roomBtns.forEach((b) => b.addEventListener("click", () => { if (b.dataset.roomview) jumpView(b.dataset.roomview); }));
 roomBtn3.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w3view) jumpView(b.dataset.w3view); }));
-roomBtn4.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w4view) jumpView(b.dataset.w4view); }));
+roomBtn4.forEach((b) => b.addEventListener("click", () => { if (b.dataset.w4view) jumpViewGated(b.dataset.w4view); }));
 langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn"))));
 $("panel-close").addEventListener("click", closePanel);
 $("lightbox-close").addEventListener("click", closeLightbox);
@@ -1180,13 +1291,18 @@ window.__EZY6__ = {
   nav: { rects: NAV_RECTS, blocks: NAV_BLOCKS, zoneOf },
   state: () => ({ x: state.x, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, panelPlace: state.panelPlace, currentWork: state.currentWork, currentPlace: state.currentPlace, lang }),
   info: () => ({
-    fov: camera.fov, aspect: camera.aspect, dpr, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+    fov: camera.fov, aspect: camera.aspect, dpr, dprCap, isMobile, textureScale: isMobile ? TEXTURE_SCALE_MOBILE : 1,
+    atlasLoaded, atlasPending: !!atlasPromise, atlasReady: atlasReady(), atlasSheet: isMobile ? ATLAS_MAX_MOBILE : 4096,
+    shadowSize: SHADOW_SIZE, workMax: isMobile ? WORK_MAX_MOBILE : null,
+    calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
     textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries,
     workSize: WORK_SIZE, workPos: WORK_POS.toArray(), work: WORK.title,
     works: WORKS.length, artMeshes: artMeshes.length,
     archive: ARCHIVE.length, archiveInstances: api.archiveInfo.instances, archiveDrawCalls: api.archiveInfo.drawCalls,
     archiveSheets: api.archiveInfo.sheets, archiveBySheet: api.archiveInfo.bySheet, archiveMeshes: arcSheets.length,
   }),
+  loadAtlases: () => ensureAtlases(),
+  atlasState: () => ({ atlasLoaded, atlasPending: !!atlasPromise, ready: atlasReady(), visibleSheets: arcSheets.filter((m) => m.visible).length }),
   archive: (from = 0, count = ARCHIVE.length) => ARCHIVE.slice(from, from + count).map((a) => ({
     i: a.i, id: a.id, year: a.year, series: a.series, title: a.title, group: a.group, medium: a.medium,
     dims: a.dims, H_cm: a.H_cm, W_cm: a.W_cm, w: a.w, h: a.h, fw: a.fw, unrecorded: a.unrecorded, nat: a.nat,

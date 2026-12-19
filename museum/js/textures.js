@@ -32,8 +32,31 @@ function canvas(w, h) {
   return c;
 }
 
+/* Global texture scale — 1 on desktop (full resolution), 0.5 on phones/tablets.
+   Generators always paint at their design resolution and toTex() downsamples the
+   finished canvas before it becomes a texture, so mobile keeps the same look with
+   1/4 of the GPU VRAM and 1/4 of the canvas backing store. */
+let TEX_SCALE = 1;
+export function setTextureScale(s) {
+  TEX_SCALE = Math.min(1, Math.max(0.25, Number(s) || 1));
+}
+export function getTextureScale() { return TEX_SCALE; }
+
 function toTex(c, renderer, { srgb = false, repeat = true, aniso = 8 } = {}) {
-  const t = new THREE.CanvasTexture(c);
+  let src = c;
+  if (TEX_SCALE < 1) {
+    const w = Math.max(1, Math.round(c.width * TEX_SCALE));
+    const h = Math.max(1, Math.round(c.height * TEX_SCALE));
+    if (w < c.width || h < c.height) {
+      const d = canvas(w, h);
+      const dctx = d.getContext("2d");
+      dctx.imageSmoothingEnabled = true; dctx.imageSmoothingQuality = "high";
+      dctx.drawImage(c, 0, 0, w, h);
+      try { c.width = 0; c.height = 0; } catch (e) { /* release the full-size backing store */ }
+      src = d;
+    }
+  }
+  const t = new THREE.CanvasTexture(src);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   t.anisotropy = renderer ? Math.min(aniso, renderer.capabilities.getMaxAnisotropy()) : 1;
