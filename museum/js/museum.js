@@ -10,6 +10,7 @@ import * as THREE from "../vendor/three.module.min.js";
 import { SERIES, WORK, WORKS, WORK_BY_ID, STR, TOTAL } from "./data.js";
 import { ARCHIVE, ARCHIVE_BY_ID, ARCHIVE_TOTAL, ARCHIVE_SHEETS, STR_W4, W4, SURFACES_W4 } from "./data_w4.js";
 import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE, NAV_RECTS, NAV_BLOCKS } from "./architecture.js";
+import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_BRIDGE_LEN, w4SurfaceAt, w4OnBridge, w4BridgeCoords } from "./walk_w4.js";
 import { setTextureScale } from "./textures.js";
 
 if (!VIEWS.frame) VIEWS.frame = VIEWS.work;
@@ -260,18 +261,72 @@ function modelOf(w) {
 }
 /* Wing IV archive work → standing view stored by the layout (pos, yaw, view.pos, view.yaw, view.pitch) */
 function arcModel(a) {
+  const ev = elevatedViewFor(a);
+  if (ev) {
+    return { pos: a.pos, yaw: a.yaw, dist: ev.dist, stand: ev.stand, gy: ev.gy, pitch: ev.pitch, viewYaw: ev.viewYaw, zone: zoneOf(ev.stand[0], ev.stand[1]) };
+  }
   const vx = a.view.pos[0], vz = a.view.pos[1];
   return {
     pos: a.pos, yaw: a.yaw, dist: Math.hypot(a.pos[0] - vx, a.pos[2] - vz),
-    stand: [vx, vz], pitch: a.view.pitch, viewYaw: a.view.yaw, zone: zoneOf(vx, vz),
+    stand: [vx, vz], gy: 0, pitch: a.view.pitch, viewYaw: a.view.yaw, zone: zoneOf(vx, vz),
   };
 }
+
+/* ---- elevated viewing points for the upper works of Wing IV ----
+   Works hung high (the four cantilever faces c_e1 · c_w1 · c_e2 · c_w2, and the upper rows of the side-wall bays)
+   are viewed from the 2F / 3F galleries or the sky bridge: the nearest walkable platform spot in front of the work,
+   with the gaze aimed at the work centre and the height solved for the eye on that floor. */
+const ELEV_CANT = new Set(["c_e1", "c_w1", "c_e2", "c_w2"]);
+const SIDE_BAY = /^[we]_b[0-3]$/;
+const elevSpots = [];
+{
+  const addDeckSpots = (layer, ids) => {
+    for (const d of W4_DECKS) {
+      if (d.layer !== layer || !ids.includes(d.id)) continue;
+      const x0 = d.x0 + 0.55, x1 = d.x1 - 0.55, z0 = d.z0 + 0.55, z1 = d.z1 - 0.55;
+      for (let z = z0; z <= z1 + 1e-6; z += 1.0) for (let x = x0; x <= x1 + 1e-6; x += 1.0) elevSpots.push({ x, z, y: d.y, layer });
+    }
+  };
+  addDeckSpots(1, ["w2", "w2l", "e2", "e2l"]);
+  addDeckSpots(2, ["w3", "w3l", "w3p", "e3"]);
+  // sky bridge centre line
+  const B = W4_BRIDGE;
+  const ux = (B.bx - B.ax) / W4_BRIDGE_LEN, uz = (B.bz - B.az) / W4_BRIDGE_LEN;
+  for (let t = 1.2; t <= W4_BRIDGE_LEN - 1.0; t += 0.7) elevSpots.push({ x: B.ax + ux * t, z: B.az + uz * t, y: B.y, layer: B.layer });
+}
+const elevCache = new Map();
+function elevatedViewFor(a) {
+  if (elevCache.has(a.id)) return elevCache.get(a.id);
+  let res = null;
+  const cant = ELEV_CANT.has(a.surface);
+  const side = SIDE_BAY.test(a.surface) && a.pos[1] > 4.4;
+  if (cant || side) {
+    const nx = Math.sin(a.yaw), nz = Math.cos(a.yaw);       // outward normal of the work plane
+    const wx = a.pos[0], wy = a.pos[1], wz = a.pos[2];
+    let best = null, bd = Infinity;
+    for (const c of elevSpots) {
+      if (side && c.layer !== 1) continue;
+      if (cant && c.layer !== 2) continue;
+      if ((c.x - wx) * nx + (c.z - wz) * nz < 1.25) continue;   // must stand in front of the work
+      const d = Math.hypot(c.x - wx, c.z - wz, wy - (c.y + EYE));
+      if (d < bd) { bd = d; best = c; }
+    }
+    if (best) {
+      const dx = wx - best.x, dz = wz - best.z, hd = Math.hypot(dx, dz);
+      res = { stand: [best.x, best.z], gy: best.y, viewYaw: Math.atan2(-dx, -dz), pitch: Math.atan2(wy - (best.y + EYE), hd), dist: hd };
+    }
+  }
+  elevCache.set(a.id, res);
+  return res;
+}
+const arcModelCache = new Map();
+function arcModelCached(a) { let m = arcModelCache.get(a.id); if (!m) { m = arcModel(a); arcModelCache.set(a.id, m); } return m; }
 const arcById = (id) => (Object.prototype.hasOwnProperty.call(ARCHIVE_BY_ID, id) ? ARCHIVE_BY_ID[id] : null);
 
 /* ============================================================ STATE */
 
 const state = {
-  x: VIEWS.start.pos[0], z: VIEWS.start.pos[2],
+  x: VIEWS.start.pos[0], z: VIEWS.start.pos[2], y: 0,
   yaw: VIEWS.start.yaw, pitch: VIEWS.start.pitch,
   targetYaw: null, targetPitch: null,
   path: [], pathIdx: 0,
@@ -294,36 +349,72 @@ const SAMPLE = [
   [0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, 0.7071], [-0.7071, -0.7071],
 ];
 const BODY_R = 0.30;
+const STEP = W4_ML.STEP;              // max foot step across neighbouring samples (m)
+
+/* ---- foot height: the highest walkable surface reachable from yCur at (x, z) ----
+   layer 0 = atrium floor (y 0 wherever navQuery allows) · layer 1 = 2F galleries · layer 2 = 3F galleries + sky bridge.
+   A surface counts only when it lies within one step of yCur; among those the highest wins, so stepping onto a stair
+   foot (which lies over the ground) lifts the visitor onto the stair instead of leaving them on the floor beneath.
+   Returns null when nothing is within one step — a deck edge can never be stepped off into the void. */
+function footAt(x, z, yCur) {
+  let best = null;
+  if (navQuery(x, z).ok && Math.abs(yCur) <= STEP) best = 0;
+  for (let k = 1; k <= 2; k++) {
+    const h = w4SurfaceAt(k, x, z);
+    if (h != null && Math.abs(h - yCur) <= STEP && (best == null || h > best)) best = h;
+  }
+  return best;
+}
 function pointOk(x, z) { return navQuery(x, z).ok; }
-function canStand(x, z) {
+function canStandAt(x, z, y) {
   for (let i = 0; i < SAMPLE.length; i++) {
-    if (!pointOk(x + SAMPLE[i][0] * BODY_R, z + SAMPLE[i][1] * BODY_R)) return false;
+    const h = footAt(x + SAMPLE[i][0] * BODY_R, z + SAMPLE[i][1] * BODY_R, y);
+    if (h == null || Math.abs(h - y) > STEP) return false;
   }
   return true;
 }
+function canStand(x, z, y = 0) { return canStandAt(x, z, y); }
 
 const BX0 = -5.6, BX1 = 59.6, BZ0 = -6.2, BZ1 = 48.5;
 const GC = 0.24;
 const GW = Math.ceil((BX1 - BX0) / GC), GH = Math.ceil((BZ1 - BZ0) / GC), GN = GW * GH;
-const walkable = new Uint8Array(GN);
+const NLAYER = 3;
+const walkL = [new Uint8Array(GN), new Uint8Array(GN), new Uint8Array(GN)];
+const yL = [new Float32Array(GN), new Float32Array(GN), new Float32Array(GN)];
 for (let iz = 0; iz < GH; iz++) {
   for (let ix = 0; ix < GW; ix++) {
     const cx = BX0 + (ix + 0.5) * GC, cz = BZ0 + (iz + 0.5) * GC;
-    walkable[iz * GW + ix] = canStand(cx, cz) ? 1 : 0;
+    walkL[0][iz * GW + ix] = canStand(cx, cz, 0) ? 1 : 0;
+    for (let k = 1; k <= 2; k++) {
+      const h0 = w4SurfaceAt(k, cx, cz);
+      if (h0 == null) continue;
+      let ok = true;
+      for (let s = 0; s < SAMPLE.length; s++) {
+        const xx = cx + SAMPLE[s][0] * BODY_R, zz = cz + SAMPLE[s][1] * BODY_R;
+        let hit = navQuery(xx, zz).ok && Math.abs(h0) <= STEP;
+        if (!hit) for (let kk = 1; kk <= 2; kk++) {
+          const h = w4SurfaceAt(kk, xx, zz);
+          if (h != null && Math.abs(h - h0) <= STEP) { hit = true; break; }
+        }
+        if (!hit) { ok = false; break; }
+      }
+      if (ok) { walkL[k][iz * GW + ix] = 1; yL[k][iz * GW + ix] = h0; }
+    }
   }
 }
 const cellX = (ix) => BX0 + (ix + 0.5) * GC;
 const cellZ = (iz) => BZ0 + (iz + 0.5) * GC;
-
-function cellOf(x, z) {
+const cellOfL = (layer, x, z) => {
   const ix = Math.floor((x - BX0) / GC), iz = Math.floor((z - BZ0) / GC);
   if (ix < 0 || iz < 0 || ix >= GW || iz >= GH) return -1;
   const idx = iz * GW + ix;
-  return walkable[idx] ? idx : -1;
-}
-function nearestWalkable(x, z, maxR = 30) {
+  return walkL[layer][idx] ? idx : -1;
+};
+function cellOf(x, z) { return cellOfL(0, x, z); }
+function nearestWalkableL(layer, x, z, maxR = 30) {
   const ix0 = clamp(Math.floor((x - BX0) / GC), 0, GW - 1);
   const iz0 = clamp(Math.floor((z - BZ0) / GC), 0, GH - 1);
+  const wl = walkL[layer];
   let best = -1, bestD = Infinity;
   for (let r = 0; r <= maxR; r++) {
     for (let dz = -r; dz <= r; dz++) {
@@ -332,7 +423,7 @@ function nearestWalkable(x, z, maxR = 30) {
         const ix = ix0 + dx, iz = iz0 + dz;
         if (ix < 0 || iz < 0 || ix >= GW || iz >= GH) continue;
         const idx = iz * GW + ix;
-        if (!walkable[idx]) continue;
+        if (!wl[idx]) continue;
         const d = (cellX(ix) - x) ** 2 + (cellZ(iz) - z) ** 2;
         if (d < bestD) { bestD = d; best = idx; }
       }
@@ -341,6 +432,7 @@ function nearestWalkable(x, z, maxR = 30) {
   }
   return -1;
 }
+function nearestWalkable(x, z, maxR = 30, layer = 0) { return nearestWalkableL(layer, x, z, maxR); }
 
 class MinHeap {
   constructor() { this.k = []; this.v = []; }
@@ -376,71 +468,118 @@ class MinHeap {
   }
 }
 
-function lineWalkable(ax, az, bx, bz) {
+function lineWalkable3D(ax, az, ay, bx, bz, by) {
   const d = Math.hypot(bx - ax, bz - az);
-  const n = Math.max(1, Math.ceil(d / 0.12));
-  for (let i = 1; i < n; i++) {
-    const t = i / n;
-    if (!pointOk(ax + (bx - ax) * t, az + (bz - az) * t)) return false;
+  const n = Math.max(1, Math.ceil(d / 0.10));
+  let y = ay;
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t, yLine = ay + (by - ay) * t;
+    let best = null;
+    if (navQuery(x, z).ok && Math.abs(yLine) <= 0.35 && Math.abs(y) <= 0.45) best = 0;
+    for (let k = 1; k <= 2; k++) {
+      const h = w4SurfaceAt(k, x, z);
+      if (h != null && Math.abs(h - yLine) <= 0.35 && Math.abs(h - y) <= 0.45 && (best == null || h > best)) best = h;
+    }
+    if (best == null) return false;
+    y = best;
   }
   return true;
 }
 
-function findPath(sx, sz, tx, tz) {
-  let s = cellOf(sx, sz); if (s < 0) s = nearestWalkable(sx, sz);
-  let g = cellOf(tx, tz); if (g < 0) g = nearestWalkable(tx, tz);
-  if (s < 0 || g < 0) return null;
-  if (s === g) return [[tx, tz]];
-  const gIx = g % GW, gIz = (g / GW) | 0;
-  const gScore = new Float32Array(GN).fill(Infinity);
-  const came = new Int32Array(GN).fill(-1);
-  const closed = new Uint8Array(GN);
-  const heap = new MinHeap();
-  gScore[s] = 0;
-  const h = (idx) => {
+/* multi-layer A* — node = layer * GN + cell.
+   Edges: 8-way inside one layer, plus vertical edges where two layers meet (stair foot / stair top, ±0.5 m). */
+function findPath(sx, sz, tx, tz, sy = 0, ty = null) {
+  const startNodes = [];
+  for (let k = 0; k < NLAYER; k++) {
+    const idx = cellOfL(k, sx, sz);
+    if (idx < 0) continue;
+    const yy = yL[k][idx];
+    if (Math.abs(yy - sy) <= 0.6) startNodes.push([Math.abs(yy - sy), k * GN + idx]);
+  }
+  if (!startNodes.length) {
+    for (let k = 0; k < NLAYER; k++) {
+      const idx = nearestWalkableL(k, sx, sz, 10);
+      if (idx >= 0 && Math.abs(yL[k][idx] - sy) <= 1.2) startNodes.push([Math.abs(yL[k][idx] - sy), k * GN + idx]);
+    }
+  }
+  if (!startNodes.length) return null;
+  startNodes.sort((a, b) => a[0] - b[0]);
+  const wantY = ty != null ? ty : sy;
+  let gNode = -1, gBest = Infinity;
+  for (let k = 0; k < NLAYER; k++) {
+    let idx = cellOfL(k, tx, tz);
+    if (idx < 0) idx = nearestWalkableL(k, tx, tz, 6);
+    if (idx < 0) continue;
+    const hy = yL[k][idx];
+    if (ty != null && Math.abs(hy - wantY) > 0.7) continue;
+    const d = Math.abs(hy - wantY) + Math.hypot(cellX(idx % GW) - tx, cellZ((idx / GW) | 0) - tz) * 0.02;
+    if (d < gBest) { gBest = d; gNode = k * GN + idx; }
+  }
+  if (gNode < 0) return null;
+  const gk = (gNode / GN) | 0, gIdx = gNode - gk * GN;
+  const gY = yL[gk][gIdx];
+  const NNONE = NLAYER * GN;
+  if (!findPath._g) { findPath._g = new Float32Array(NNONE); findPath._came = new Int32Array(NNONE); findPath._closed = new Uint8Array(NNONE); }
+  const gScore = findPath._g, came = findPath._came, closed = findPath._closed;
+  gScore.fill(Infinity); came.fill(-1); closed.fill(0);
+  const gIx = gIdx % GW, gIz = (gIdx / GW) | 0;
+  const hfn = (node) => {
+    const k = (node / GN) | 0, idx = node - k * GN;
     const ix = idx % GW, iz = (idx / GW) | 0;
     const dx = Math.abs(ix - gIx), dz = Math.abs(iz - gIz);
-    return (dx + dz) + (Math.SQRT2 - 2) * Math.min(dx, dz);
+    return (dx + dz) + (Math.SQRT2 - 2) * Math.min(dx, dz) + Math.abs(yL[k][idx] - gY) * 0.15;
   };
-  heap.push(h(s), s);
+  const heap = new MinHeap();
+  for (const [, node] of startNodes) { gScore[node] = 0; heap.push(hfn(node), node); }
   const NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
   while (heap.size) {
     const cur = heap.pop();
     if (closed[cur]) continue;
     closed[cur] = 1;
-    if (cur === g) break;
-    const cix = cur % GW, ciz = (cur / GW) | 0;
+    if (cur === gNode) break;
+    const k = (cur / GN) | 0, idx = cur - k * GN;
+    const cix = idx % GW, ciz = (idx / GW) | 0;
+    const yCur = yL[k][idx];
     for (const [dx, dz, cost] of NB) {
       const nx = cix + dx, nz = ciz + dz;
       if (nx < 0 || nz < 0 || nx >= GW || nz >= GH) continue;
       const ni = nz * GW + nx;
-      if (!walkable[ni] || closed[ni]) continue;
+      if (!walkL[k][ni] || closed[k * GN + ni]) continue;
+      if (Math.abs(yL[k][ni] - yCur) > 0.45) continue;
       if (dx && dz) {
-        if (!walkable[ciz * GW + nx] || !walkable[nz * GW + cix]) continue;
+        if (!walkL[k][ciz * GW + nx] || !walkL[k][nz * GW + cix]) continue;
+        if (Math.abs(yL[k][ciz * GW + nx] - yCur) > 0.45 || Math.abs(yL[k][nz * GW + cix] - yCur) > 0.45) continue;
       }
       const ng = gScore[cur] + cost;
-      if (ng < gScore[ni]) {
-        gScore[ni] = ng; came[ni] = cur;
-        heap.push(ng + h(ni) * 1.02, ni);
-      }
+      const nn = k * GN + ni;
+      if (ng < gScore[nn]) { gScore[nn] = ng; came[nn] = cur; heap.push(ng + hfn(nn) * 1.02, nn); }
+    }
+    // vertical transition (stair foot / stair top) to the other layer at the same cell
+    for (let k2 = 0; k2 < NLAYER; k2++) {
+      if (k2 === k) continue;
+      const nn = k2 * GN + idx;
+      if (!walkL[k2][idx] || closed[nn]) continue;
+      if (Math.abs(yL[k2][idx] - yCur) > 0.5) continue;
+      const ng = gScore[cur] + 0.3;
+      if (ng < gScore[nn]) { gScore[nn] = ng; came[nn] = cur; heap.push(ng + hfn(nn) * 1.02, nn); }
     }
   }
-  if (came[g] < 0) return null;
+  if (!closed[gNode]) return null;
   const raw = [];
-  for (let c = g; c !== -1; c = came[c]) raw.push([cellX(c % GW), cellZ((c / GW) | 0)]);
+  for (let c = gNode; c !== -1; c = came[c]) { const k = (c / GN) | 0, i = c - k * GN; raw.push({ x: cellX(i % GW), z: cellZ((i / GW) | 0), y: yL[k][i] }); }
   raw.reverse();
-  raw[raw.length - 1] = [tx, tz];
-  // string-pull (line of sight smoothing)
+  if (cellOfL(gk, tx, tz) >= 0) raw[raw.length - 1] = { x: tx, z: tz, y: gY };
+  // string-pull with a height-aware line of sight
   const out = [];
   let i = 0;
   while (i < raw.length - 1) {
     let j = raw.length - 1;
-    while (j > i + 1 && !lineWalkable(raw[i][0], raw[i][1], raw[j][0], raw[j][1])) j--;
+    while (j > i + 1 && !lineWalkable3D(raw[i].x, raw[i].z, raw[i].y, raw[j].x, raw[j].z, raw[j].y)) j--;
     out.push(raw[j]);
     i = j;
   }
   if (!out.length) out.push(raw[raw.length - 1]);
-  return out;
+  return out.map((p) => [p.x, p.z]);
 }
 
 function angDiff(a, b) {
@@ -474,9 +613,15 @@ function updateWalk(dt) {
     const len = Math.hypot(mx, mz) || 1;
     mx = mx / len * speed; mz = mz / len * speed;
     const nx = state.x + mx, nz = state.z + mz;
-    if (canStand(nx, nz)) { state.x = nx; state.z = nz; moving = true; }
-    else if (canStand(nx, state.z)) { state.x = nx; moving = true; }
-    else if (canStand(state.x, nz)) { state.z = nz; moving = true; }
+    const stepTo = (qx, qz) => {
+      if (!canStandAt(qx, qz, state.y)) return false;
+      const h = footAt(qx, qz, state.y);
+      if (h == null) return false;
+      state.x = qx; state.z = qz; state.y = h; return true;
+    };
+    if (stepTo(nx, nz)) moving = true;
+    else if (stepTo(nx, state.z)) moving = true;
+    else if (stepTo(state.x, nz)) moving = true;
   }
   // path following
   if (state.path.length) {
@@ -488,6 +633,9 @@ function updateWalk(dt) {
       const stepLen = Math.min(d, remain);
       if (d > 0.0001) {
         state.x += dx / d * stepLen; state.z += dz / d * stepLen;
+        const hh = footAt(state.x, state.z, state.y);
+        if (hh == null) { state.path = []; state.pathIdx = 0; onArrive = null; break; }
+        state.y = hh;
         if (!state.targetYaw) state.yaw += angDiff(state.yaw, Math.atan2(-dx, -dz)) * Math.min(1, dt * 6.5);
         moving = true;
       }
@@ -495,7 +643,7 @@ function updateWalk(dt) {
       if (d <= remain + 1e-4 || d < 0.03) { state.pathIdx++; remain -= d; }
       else break;
     }
-    if (state.pathIdx >= state.path.length) {
+    if (state.path.length && state.pathIdx >= state.path.length) {
       state.path = []; state.pathIdx = 0;
       if (onArrive) { const cb = onArrive; onArrive = null; cb(); }
     }
@@ -517,7 +665,7 @@ function updateWalk(dt) {
 }
 
 function applyCamera() {
-  camera.position.set(state.x, EYE + Math.sin(state.bob) * 0.008 * state.bobAmp, state.z);
+  camera.position.set(state.x, state.y + EYE + Math.sin(state.bob) * 0.008 * state.bobAmp, state.z);
   camera.rotation.set(state.pitch, state.yaw, 0, "YXZ");
   camera.updateMatrixWorld();
 }
@@ -547,13 +695,23 @@ const arcSheets = [];
 scene.traverse((o) => {
   if (o.isInstancedMesh && typeof o.name === "string" && o.name.startsWith("arcsheet-")) arcSheets.push(o);
 });
+/* every walkable floor mesh lives in the named group "floor" (Wings I–IV floors, and the Wing IV 2F/3F decks,
+   stair treads and sloped soffits), so one group lookup catches all of them — including the Wing III gneiss floors
+   (“w3-floor”) that used to be missing from the old hard-coded name list. */
 const floorPick = [];
-scene.traverse((o) => {
-  if (!o.isMesh) return;
-  const n = o.name || "";
-  if (n === "floor" || n === "w2-floor" || n === "corr-floor" || n === "apron" || n === "bridge" || n === "w4-floor" || n === "w4-th-floor" || n === "w4-floor-nave") floorPick.push(o);
-  else if (o.parent && o.parent.name === "floor" && o.geometry.type === "BoxGeometry" && !n.startsWith("decal")) floorPick.push(o);
-});
+{
+  let floorGroup = null;
+  scene.traverse((o) => { if (!floorGroup && o.isGroup && o.name === "floor") floorGroup = o; });
+  if (floorGroup) floorGroup.traverse((o) => {
+    if (!o.isMesh) return;
+    const n = o.name || "";
+    if (n.startsWith("decal")) return;
+    floorPick.push(o);
+  });
+  // safety net: named floor meshes wherever they sit in the hierarchy (the sky-bridge deck lives in its own tilted group)
+  const extra = new Set(["floor", "w2-floor", "corr-floor", "apron", "bridge", "w3-floor", "w4-floor", "w4-th-floor", "w4-floor-nave", "w4-bridge-deck"]);
+  scene.traverse((o) => { if (o.isMesh && extra.has(o.name || "") && !floorPick.includes(o)) floorPick.push(o); });
+}
 
 function setNdc(e) {
   const r = canvas.getBoundingClientRect();
@@ -585,18 +743,28 @@ function hitFloor(e) {
   const hits = raycaster.intersectObjects(floorPick, false);
   if (!hits.length) return null;
   const h = hits[0];
-  const q = navQuery(h.point.x, h.point.z);
-  if (q.ok) return h.point.clone();
-  // nearest walkable cell
-  const idx = nearestWalkable(h.point.x, h.point.z, 8);
+  const p = h.point;
+  // the walkable surface just under the hit point (ground = 0, or an upper 2F/3F deck / stair / bridge)
+  let bestK = -1, bestDy = Infinity;
+  for (let k = 0; k < 3; k++) {
+    const sh = k === 0 ? 0 : w4SurfaceAt(k, p.x, p.z);
+    if (sh == null) continue;
+    const dy = p.y - sh;
+    if (dy < -0.10) continue;                       // that surface lies above the click
+    if (dy < bestDy) { bestDy = dy; bestK = k; }
+  }
+  if (bestK < 0) return null;
+  let idx = cellOfL(bestK, p.x, p.z);
+  if (idx < 0) idx = nearestWalkableL(bestK, p.x, p.z, 8);
   if (idx < 0) return null;
-  return new THREE.Vector3(cellX(idx % GW), 0, cellZ((idx / GW) | 0));
+  const ix = idx % GW, iz = (idx / GW) | 0;
+  return new THREE.Vector3(cellX(ix), yL[bestK][idx], cellZ(iz));
 }
 
 /* ============================================================ ACTIONS */
 
-function goToPoint(tx, tz, cb = null) {
-  const p = findPath(state.x, state.z, tx, tz);
+function goToPoint(tx, tz, cb = null, ty = null) {
+  const p = findPath(state.x, state.z, tx, tz, state.y, ty);
   if (!p || !p.length) return false;
   state.path = p; state.pathIdx = 0;
   state.targetYaw = null; state.targetPitch = null;
@@ -619,7 +787,7 @@ function resolvePlace(id, place) {
   return null;
 }
 function modelFor(id, place) {
-  if (place === "archive") { const a = arcById(id); return a ? arcModel(a) : null; }
+  if (place === "archive") { const a = arcById(id); return a ? arcModelCached(a) : null; }
   const w = WORK_BY_ID[id];
   return w ? modelOf(w) : null;
 }
@@ -630,7 +798,8 @@ function goToWork(id = "frame", opts = {}) {
   if (!place) return;
   const m = modelFor(id, place);
   const wantOpen = opts.open !== false;
-  const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1]);
+  const mgy = m.gy != null ? m.gy : 0;
+  const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1], state.y - mgy);
   if (d < 0.25) {
     faceWork(id, place);
     state.currentWork = id; state.currentPlace = place;
@@ -641,7 +810,7 @@ function goToWork(id = "frame", opts = {}) {
     faceWork(id, place);
     state.currentWork = id; state.currentPlace = place;
     if (wantOpen) setTimeout(() => openPanel(id, place), 420);
-  });
+  }, mgy);
   if (!ok) {
     // cannot walk there (e.g. from another room far away) — fade-jump instead
     jumpViewTo(m, () => { if (wantOpen) setTimeout(() => openPanel(id, place), 260); });
@@ -679,7 +848,7 @@ function stepWork(dir) {
 function jumpViewTo(m, cb = null) {
   cancelWalk();
   const doJump = () => {
-    state.x = m.stand[0]; state.z = m.stand[1];
+    state.x = m.stand[0]; state.z = m.stand[1]; state.y = m.gy != null ? m.gy : 0;
     state.yaw = m.viewYaw != null ? m.viewYaw : m.yaw;
     state.pitch = m.pitch;
     state.targetYaw = null; state.targetPitch = null;
@@ -712,7 +881,7 @@ function jumpView(name, cb = null) {
 }
 
 function setViewImmediate(v) {
-  state.x = v.pos[0]; state.z = v.pos[2];
+  state.x = v.pos[0]; state.z = v.pos[2]; state.y = Math.max(0, v.pos[1] - EYE);
   state.yaw = v.yaw; state.pitch = v.pitch;
   state.targetYaw = null; state.targetPitch = null;
   state.bob = 0; state.bobAmp = 0;
@@ -721,7 +890,8 @@ function setViewImmediate(v) {
 
 /* view jumps into Wing IV wait for the streamed atlas sheets behind the black curtain,
    so the visitor never lands in an empty archive hall */
-const needsAtlases = (name) => name === "wing4" || name === "w4threshold" || name === "w4atrium" || name === "w4tower" || name === "w4entry";
+const needsAtlases = (name) => name === "wing4" || name === "w4threshold" || name === "w4atrium" || name === "w4tower" || name === "w4entry" ||
+  name === "w4gallery2" || name === "w4gallery2w" || name === "w4gallery2e" || name === "w4bridgeTop" || name === "w4deck3" || name === "w4deck3e";
 async function jumpViewGated(name, cb = null) {
   const v = VIEWS[name];
   if (!v) return;
@@ -745,7 +915,7 @@ function teleport(name) {
   const v = VIEWS[name];
   if (!v) return false;
   cancelWalk();
-  state.x = v.pos[0]; state.z = v.pos[2];
+  state.x = v.pos[0]; state.z = v.pos[2]; state.y = Math.max(0, v.pos[1] - EYE);
   state.yaw = v.yaw; state.pitch = v.pitch;
   state.targetYaw = null; state.targetPitch = null;
   state.bob = 0; state.bobAmp = 0;
@@ -1021,13 +1191,13 @@ function pickCurrentWork() {
   let best = state.currentWork || "frame", bd = Infinity, bpl = state.currentPlace || "main";
   for (const w of WORKS) {
     const m = modelOf(w);
-    const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1]);
+    const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1], (state.y - (m.gy || 0)) * 2.5);
     if (d < bd) { bd = d; best = w.id; bpl = "main"; }
   }
   if (z === "w4hall" || z === "w4th") {
     for (const a of ARCHIVE) {
-      const v = a.view.pos;
-      const d = Math.hypot(state.x - v[0], state.z - v[1]);
+      const m = arcModelCached(a);
+      const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1], (state.y - m.gy) * 2.5);
       if (d < bd) { bd = d; best = a.id; bpl = "archive"; }
     }
   }
@@ -1077,7 +1247,11 @@ function updateZoneUI() {
   if (roomNav4) {
     const inW4 = W4_ZONES.includes(z);
     roomNav4.hidden = !inW4;
-    const act = z === "w4th" ? "w4threshold" : (state.z >= 32.0 ? "w4tower" : "w4atrium");
+    let act;
+    if (z === "w4th") act = "w4threshold";
+    else if (state.y > 5.5) act = "w4bridgeTop";
+    else if (state.y > 1.5) act = "w4gallery2";
+    else act = state.z >= 32.0 ? "w4tower" : "w4atrium";
     roomBtn4.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-w4view") === act));
   }
 }
@@ -1151,8 +1325,10 @@ canvas.addEventListener("pointermove", (e) => {
     drag.x = e.clientX; drag.y = e.clientY;
     drag.moved += Math.abs(dx) + Math.abs(dy);
     if (drag.moved > 5) {
-      state.yaw = drag.yaw - (e.clientX - drag.sx) * 0.0027;
-      state.pitch = clamp(drag.pitch - (e.clientY - drag.sy) * 0.0022, -0.55, 0.95);
+      // grab-the-world drag: pulling the scene right moves the view left, pulling it down moves the view up
+      // (both yaw and pitch are inverted relative to a mouse-look camera; touch and mouse share this handler)
+      state.yaw = drag.yaw + (e.clientX - drag.sx) * 0.0027;
+      state.pitch = clamp(drag.pitch + (e.clientY - drag.sy) * 0.0022, -0.55, 0.95);
       state.targetYaw = null; state.targetPitch = null;
       hideHover();
     }
@@ -1182,8 +1358,8 @@ function endPointer(e) {
   if (w) { hideHover(); goToWork(w.id, { open: true, place: w.place }); return; }
   const p = hitFloor(e);
   if (p) {
-    const d = Math.hypot(p.x - state.x, p.z - state.z);
-    if (d > 0.12) goToPoint(p.x, p.z);
+    const d = Math.hypot(p.x - state.x, p.z - state.z, p.y - state.y);
+    if (d > 0.12) goToPoint(p.x, p.z, null, p.y);
   }
 }
 canvas.addEventListener("pointerup", endPointer);
@@ -1289,7 +1465,7 @@ window.__EZY6__ = {
   THREE, scene, camera, renderer, api,
   views: VIEWS,
   nav: { rects: NAV_RECTS, blocks: NAV_BLOCKS, zoneOf },
-  state: () => ({ x: state.x, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, panelPlace: state.panelPlace, currentWork: state.currentWork, currentPlace: state.currentPlace, lang }),
+  state: () => ({ x: state.x, y: state.y, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, panelPlace: state.panelPlace, currentWork: state.currentWork, currentPlace: state.currentPlace, lang }),
   info: () => ({
     fov: camera.fov, aspect: camera.aspect, dpr, dprCap, isMobile, textureScale: isMobile ? TEXTURE_SCALE_MOBILE : 1,
     atlasLoaded, atlasPending: !!atlasPromise, atlasReady: atlasReady(), atlasSheet: isMobile ? ATLAS_MAX_MOBILE : 4096,
@@ -1325,10 +1501,14 @@ window.__EZY6__ = {
   }),
   teleport,
   canStand,
-  setPose: (x, z, yaw = 0, pitch = 0) => { cancelWalk(); state.x = x; state.z = z; state.yaw = yaw; state.pitch = pitch; state.targetYaw = null; state.targetPitch = null; state.bob = 0; state.bobAmp = 0; applyCamera(); updateZoneUI(); },
+  pathPoints: () => state.path.map((p) => [Number(p[0].toFixed(2)), Number(p[1].toFixed(2))]),
+  setPose: (x, z, yaw = 0, pitch = 0, y = 0) => { cancelWalk(); state.x = x; state.z = z; state.y = y; state.yaw = yaw; state.pitch = pitch; state.targetYaw = null; state.targetPitch = null; state.bob = 0; state.bobAmp = 0; applyCamera(); updateZoneUI(); },
+  footAt: (x, z, y) => footAt(x, z, y),
+  surfaceAt: (layer, x, z) => w4SurfaceAt(layer, x, z),
+  onBridge: (x, z) => w4OnBridge(x, z),
   jumpView,
   goToWork, goToWorkNow, stepWork,
-  walkTo: (x, z) => { const ok = goToPoint(x, z); return ok; },
+  walkTo: (x, z, ty = null) => { const ok = goToPoint(x, z, null, ty); return ok; },
   openPanel, closePanel, openLightbox, closeLightbox, toggleLbZoom, setLang,
   pause: () => { state.paused = true; cancelAnimationFrame(rafId); },
   resume: () => { state.paused = false; lastNow = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); },
@@ -1339,7 +1519,7 @@ window.__EZY6__ = {
     const w = hitWork({ clientX, clientY });
     if (w) { goToWork(w.id, { open: true, place: w.place }); return "work:" + w.id; }
     const p = hitFloor({ clientX, clientY });
-    if (p) { const ok = goToPoint(p.x, p.z); return ok ? `floor:${p.x.toFixed(2)},${p.z.toFixed(2)}` : "floor-nopath"; }
+    if (p) { const ok = goToPoint(p.x, p.z, null, p.y); return ok ? `floor:${p.x.toFixed(2)},${p.z.toFixed(2)}` : "floor-nopath"; }
     return "none";
   },
   hitAt: (clientX, clientY) => hitWork({ clientX, clientY }),
