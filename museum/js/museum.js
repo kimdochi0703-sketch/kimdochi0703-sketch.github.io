@@ -1,13 +1,16 @@
 /* ==========================================================================
-   V6 · 제1관 《Frame》 — gallery controller
+   V6 · 3D 미술관 — Wings I–II controller
    Renderer (r169), camera (near 0.15 / far 340), click-to-walk A* (0.24 m grid,
-   body r 0.30 sampled in 9 directions), drag-to-look, WASD, hover & click on
-   the work, nav jumps, bilingual panel, 2× lightbox, planar reflections tick.
+   body r 0.30 sampled in 9 directions), drag-to-look, WASD, hover & click on the
+   24 works (Wing I 《Frame》 + Wing II 《위임된 의식》 cc-01…cc-23), nav jumps,
+   prev / next work, bilingual panel, 2× lightbox, planar reflections tick.
    ========================================================================== */
 
 import * as THREE from "../vendor/three.module.min.js";
-import { SERIES, WORK, WORKS, WORK_BY_ID, STR } from "./data.js";
-import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE } from "./architecture.js";
+import { SERIES, WORK, WORKS, WORK_BY_ID, STR, TOTAL } from "./data.js";
+import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE, NAV_RECTS, NAV_BLOCKS } from "./architecture.js";
+
+if (!VIEWS.frame) VIEWS.frame = VIEWS.work;
 
 const $ = (id) => document.getElementById(id);
 const rootEl = document.documentElement;
@@ -111,17 +114,26 @@ function loadImage(src) {
 }
 if (veilFill) veilFill.style.width = "8%";
 const images = {};
-try {
-  images.frame = await loadImage("assets/works/frame.jpg");
-} catch (e) {
-  console.warn("work image could not be loaded", e);
+for (let i = 0; i < WORKS.length; i++) {
+  const w = WORKS[i];
+  try {
+    images[w.id] = await loadImage(w.img);
+  } catch (e) {
+    console.warn("work image could not be loaded", w.id, e);
+  }
+  if (veilFill) veilFill.style.width = Math.round(8 + (i + 1) / WORKS.length * 84) + "%";
 }
-if (veilFill) veilFill.style.width = "48%";
 
 /* ------------------------------------------------------------ the museum */
 
 const api = buildMuseum({ scene, renderer, images });
 if (veilFill) veilFill.style.width = "92%";
+
+/* work → standing point, gaze and distance (Wing I constants + Wing II layout) */
+const FRAME_MODEL = { pos: WORK_POS.toArray(), yaw: 0.0, dist: Math.abs(WORK_POS.z - WORK_VIEW.z), stand: [WORK_VIEW.x, WORK_VIEW.z], pitch: 0.193, zone: "frame" };
+function modelOf(w) {
+  return w.series === "cc" && api.w2Model[w.id] ? api.w2Model[w.id] : FRAME_MODEL;
+}
 
 /* ============================================================ STATE */
 
@@ -134,6 +146,8 @@ const state = {
   zone: null,
   paused: false,
   panelWork: null,
+  currentWork: "frame",
+  lbWork: null,
   t: 0,
 };
 
@@ -152,7 +166,7 @@ function canStand(x, z) {
   return true;
 }
 
-const BX0 = -5.6, BX1 = 5.6, BZ0 = -6.2, BZ1 = 21.2;
+const BX0 = -5.6, BX1 = 28.4, BZ0 = -6.2, BZ1 = 21.2;
 const GC = 0.24;
 const GW = Math.ceil((BX1 - BX0) / GC), GH = Math.ceil((BZ1 - BZ0) / GC), GN = GW * GH;
 const walkable = new Uint8Array(GN);
@@ -376,19 +390,27 @@ function simulate(dt) {
   updateWalk(dt);
   applyCamera();
   updateZoneUI();
+  const cw = pickCurrentWork();
+  if (cw !== state.currentWork) { state.currentWork = cw; updateWorkChip(); }
 }
 
 /* ============================================================ RAYCASTING */
 
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
-let artMesh = null;
-scene.traverse((o) => { if (o.name === "work-frame") artMesh = o; });
+const artMeshes = [];
+const artById = {};
+scene.traverse((o) => {
+  if (o.isMesh && typeof o.name === "string" && o.name.startsWith("work-")) {
+    artMeshes.push(o);
+    artById[o.name.slice(5)] = o;
+  }
+});
 const floorPick = [];
 scene.traverse((o) => {
   if (!o.isMesh) return;
   const n = o.name || "";
-  if (n === "floor" || n === "corr-floor" || n === "apron" || n === "bridge") floorPick.push(o);
+  if (n === "floor" || n === "w2-floor" || n === "corr-floor" || n === "apron" || n === "bridge") floorPick.push(o);
   else if (o.parent && o.parent.name === "floor" && o.geometry.type === "BoxGeometry" && !n.startsWith("decal")) floorPick.push(o);
 });
 
@@ -398,13 +420,14 @@ function setNdc(e) {
   ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
 }
 function hitWork(e) {
-  if (!artMesh) return null;
+  if (!artMeshes.length) return null;
   setNdc(e);
   raycaster.setFromCamera(ndc, camera);
-  const hits = raycaster.intersectObject(artMesh, false);
+  const hits = raycaster.intersectObjects(artMeshes, false);
   if (!hits.length) return null;
   if (hits[0].distance > 14) return null;
-  return { id: "frame", distance: hits[0].distance };
+  const id = hits[0].object.name.slice(5);
+  return { id, distance: hits[0].distance };
 }
 function hitFloor(e) {
   setNdc(e);
@@ -431,31 +454,54 @@ function goToPoint(tx, tz, cb = null) {
   return true;
 }
 
-function faceWork(pitch = 0.193) {
-  state.targetYaw = 0.0;
-  state.targetPitch = pitch;
+function faceWork(id, pitch) {
+  const w = WORK_BY_ID[id];
+  const m = w ? modelOf(w) : FRAME_MODEL;
+  state.targetYaw = m.yaw;
+  state.targetPitch = pitch != null ? pitch : m.pitch;
 }
 
-function goToWork(opts = {}) {
+function goToWork(id = "frame", opts = {}) {
+  if (id && typeof id === "object") { opts = id; id = opts.id || state.currentWork || "frame"; }
+  const w = WORK_BY_ID[id];
+  if (!w) return;
+  const m = modelOf(w);
   const wantOpen = opts.open !== false;
-  const d = Math.hypot(state.x - WORK_VIEW.x, state.z - WORK_VIEW.z);
+  const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1]);
   if (d < 0.25) {
-    faceWork();
-    if (wantOpen) setTimeout(() => openPanel("frame"), 420);
+    faceWork(id);
+    state.currentWork = id;
+    if (wantOpen) setTimeout(() => openPanel(id), 420);
     return;
   }
-  const ok = goToPoint(WORK_VIEW.x, WORK_VIEW.z, () => {
-    faceWork();
-    if (wantOpen) setTimeout(() => openPanel("frame"), 420);
+  const ok = goToPoint(m.stand[0], m.stand[1], () => {
+    faceWork(id);
+    state.currentWork = id;
+    if (wantOpen) setTimeout(() => openPanel(id), 420);
   });
   if (!ok) {
-    // cannot walk there (e.g. from outside) — fade-jump instead
-    jumpView("work");
-    if (wantOpen) setTimeout(() => openPanel("frame"), 600);
+    // cannot walk there (e.g. from another room far away) — fade-jump instead
+    jumpView(id, () => { if (wantOpen) setTimeout(() => openPanel(id), 260); });
+    state.currentWork = id;
   }
 }
 
-function jumpView(name) {
+/* jump straight to a work's standing view (fade) and open its panel — prev / next */
+function goToWorkNow(id) {
+  const w = WORK_BY_ID[id];
+  if (!w || !VIEWS[id]) return;
+  state.currentWork = id;
+  jumpView(id, () => { ensurePanel(id); });
+}
+function stepWork(dir) {
+  const cur = state.panelWork || state.currentWork || "frame";
+  let i = WORKS.findIndex((w) => w.id === cur);
+  if (i < 0) i = 0;
+  const n = (i + dir + WORKS.length) % WORKS.length;
+  goToWorkNow(WORKS[n].id);
+}
+
+function jumpView(name, cb = null) {
   const v = VIEWS[name];
   if (!v) return;
   cancelWalk();
@@ -465,6 +511,7 @@ function jumpView(name) {
     state.targetYaw = null; state.targetPitch = null;
     state.bob = 0; state.bobAmp = 0;
     applyCamera(); updateZoneUI();
+    if (cb) cb();
   };
   if (reducedMotion) { doJump(); return; }
   fade.classList.add("is-on");
@@ -489,49 +536,54 @@ function teleport(name) {
 
 /* ============================================================ PANEL */
 
+function scaleNote(w) {
+  if (w.unrecorded) return STR.panel.scaleUnrecorded[lang];
+  if (w.series === "frame") return STR.panel.scale[lang];
+  return STR.panel.scaleMeasured[lang].replace("{s}", `${w.w} × ${w.h}`);
+}
+
 function workPanelHTML(w) {
-  const s = SERIES.frame;
+  const s = SERIES[w.series] || SERIES.frame;
   const ko = lang === "ko";
   const title1 = ko ? w.title.ko : w.title.en;
   const title2 = ko ? w.title.en : w.title.ko;
   const note = ko ? s.text.ko.slice(2) : s.text.en.slice(2);
+  const wing = (STR.wingOf[w.series] || STR.wingOf.frame)[lang];
   const meta = [
     [STR.panel.year[lang], w.year],
     [STR.panel.medium[lang], ko ? w.medium.ko : w.medium.en],
     [STR.panel.dims[lang], w.dims[lang]],
     [STR.panel.series[lang], `${s.name[lang]} — ${s.sub[lang]} · ${s.meta[lang]}`],
   ];
+  const install = w.install ? `
+    <p class="p-sec-label p-sec-gap">${esc(STR.panel.install[lang])}</p>
+    <p class="p-install">${esc(w.install[lang])}</p>` : "";
   return `
-    <p class="p-top">${ko ? "제1관 · Frame" : "Wing I · Frame"} &nbsp;—&nbsp; ${w.no} / 01</p>
+    <p class="p-top">${esc(wing)} &nbsp;—&nbsp; ${w.no} / ${TOTAL}</p>
     <h2 class="p-title" id="panel-title">${esc(title1)}</h2>
     <p class="p-alt">${esc(title2)}</p>
     <figure class="p-figure" id="p-figure" role="button" tabindex="0" aria-label="${esc(STR.panel.view2x[lang])}">
       <img id="p-img" src="${esc(w.img)}" alt="${esc(w.title[lang])}">
     </figure>
     <p class="p-figcap">${ko ? "이지환" : "Lee Ji Hwan"}, <i>${esc(w.title[lang])}</i>, ${w.year}. ${esc(ko ? w.medium.ko : w.medium.en)}, ${esc(w.dims[lang].split(" · ")[0])}.</p>
-    <dl class="p-meta">
+    <p class="p-install">${esc(scaleNote(w))}</p>
+    <dl class="p-meta" style="margin-top:16px">
       ${meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
     </dl>
     <p class="p-sec-label">${esc(STR.panel.note[lang])}</p>
-    <div class="p-note">${note.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-    <p class="p-sec-label p-sec-gap">${esc(STR.panel.install[lang])}</p>
-    <p class="p-install">${esc(w.install[lang])}</p>
+    <div class="p-note">${note.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${install}
     <div class="p-links">
       <button class="p-link" id="p-zoom" type="button">${esc(STR.panel.view2x[lang])} &nbsp;⤢</button>
       <a class="p-link" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(STR.panel.workPage[lang])} ↗</a>
       <a class="p-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(STR.panel.seriesPage[lang])} ↗</a>
+    </div>
+    <div class="p-nav">
+      <button class="p-link" id="p-prev" type="button">← ${esc(STR.panel.prev[lang])}</button>
+      <button class="p-link" id="p-next" type="button">${esc(STR.panel.next[lang])} →</button>
     </div>`;
 }
 
-function openPanel(id = "frame") {
-  const w = WORK_BY_ID[id];
-  if (!w) return;
-  state.panelWork = id;
-  panelBody.innerHTML = workPanelHTML(w);
-  panelBody.scrollTop = 0;
-  panel.classList.add("is-open");
-  panel.setAttribute("aria-hidden", "false");
-  document.body.classList.add("panel-open");
+function wirePanel(id) {
   const fig = $("p-figure");
   if (fig) {
     fig.addEventListener("click", () => openLightbox(id));
@@ -539,7 +591,30 @@ function openPanel(id = "frame") {
   }
   const z = $("p-zoom");
   if (z) z.addEventListener("click", () => openLightbox(id));
+  const pv = $("p-prev"), nx = $("p-next");
+  if (pv) pv.addEventListener("click", () => stepWork(-1));
+  if (nx) nx.addEventListener("click", () => stepWork(1));
+}
+
+function openPanel(id = "frame") {
+  const w = WORK_BY_ID[id];
+  if (!w) return;
+  if (state.panelWork === id && panel.classList.contains("is-open")) return;
+  state.panelWork = id;
+  state.currentWork = id;
+  panelBody.innerHTML = workPanelHTML(w);
+  panelBody.scrollTop = 0;
+  panel.classList.add("is-open");
+  panel.setAttribute("aria-hidden", "false");
+  document.body.classList.add("panel-open");
+  wirePanel(id);
+  updateWorkChip();
   updateZoneUI();
+}
+/* open id if the panel is closed, or swap its content if another work is showing */
+function ensurePanel(id) {
+  if (state.panelWork === id && panel.classList.contains("is-open")) return;
+  openPanel(id);
 }
 function closePanel() {
   panel.classList.remove("is-open");
@@ -551,16 +626,22 @@ function closePanel() {
 /* ============================================================ LIGHTBOX */
 
 state.lbZoom = false;
+function lbCaption(w) {
+  return `이지환, ${w.title[lang]}, ${w.year}. ${w.medium[lang]}, ${w.dims[lang].split(" · ")[0]}`;
+}
 function openLightbox(id) {
   const w = WORK_BY_ID[id];
   if (!w) return;
+  state.lbWork = id;
   lightboxImg.src = w.img;
   lightboxImg.alt = w.title[lang];
-  lightboxCap.textContent = `이지환, ${w.title[lang]}, ${w.year}. ${w.medium[lang]}, ${w.dims[lang].split(" · ")[0]}`;
+  lightboxCap.textContent = lbCaption(w);
   lightboxHint.textContent = STR.panel.lightboxHint[lang];
   lightbox.style.setProperty("--lw", ((w.nat && w.nat[0]) || 1100) + "px");
   lightbox.classList.remove("is-zoom");
   state.lbZoom = false;
+  const b = $("lightbox-zoom");
+  if (b) b.textContent = "2×";
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   const sc = lightbox.querySelector(".lb__scroll");
@@ -604,15 +685,10 @@ function setLang(l) {
     const sc = panelBody.scrollTop;
     panelBody.innerHTML = workPanelHTML(WORK_BY_ID[state.panelWork]);
     panelBody.scrollTop = sc;
-    const fig = $("p-figure");
-    if (fig) {
-      fig.addEventListener("click", () => openLightbox("frame"));
-      fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox("frame"); } });
-    }
-    const z = $("p-zoom"); if (z) z.addEventListener("click", () => openLightbox("frame"));
+    wirePanel(state.panelWork);
   }
-  if (lightbox.classList.contains("is-open")) {
-    lightboxCap.textContent = `이지환, ${WORK.title[lang]}, ${WORK.year}. ${WORK.medium[lang]}, ${WORK.dims[lang].split(" · ")[0]}`;
+  if (lightbox.classList.contains("is-open") && state.lbWork && WORK_BY_ID[state.lbWork]) {
+    lightboxCap.textContent = lbCaption(WORK_BY_ID[state.lbWork]);
     lightboxHint.textContent = STR.panel.lightboxHint[lang];
   }
   updateZoneUI();
@@ -620,11 +696,28 @@ function setLang(l) {
 
 function updateWorkChip() {
   const c = $("work-count"), n = $("work-name");
-  if (c) c.textContent = "01 / 01";
-  if (n) n.textContent = WORK.title[lang];
+  const w = WORK_BY_ID[state.currentWork] || WORK;
+  if (c) c.textContent = `${w.no} / ${TOTAL}`;
+  if (n) n.textContent = w.title[lang];
+}
+
+/* which work the counter shows: the open panel, else the nearest standing view */
+function pickCurrentWork() {
+  if (state.panelWork) return state.panelWork;
+  const z = zoneOf(state.x, state.z);
+  if (z === "court" || z === "bridge" || z === "framing") return "frame";
+  let best = state.currentWork || "frame", bd = Infinity;
+  for (const w of WORKS) {
+    const m = modelOf(w);
+    const d = Math.hypot(state.x - m.stand[0], state.z - m.stand[1]);
+    if (d < bd) { bd = d; best = w.id; }
+  }
+  return bd <= 4.2 ? best : (state.currentWork || best);
 }
 
 let lastZone = null;
+const roomBtns = Array.from(document.querySelectorAll(".room-btn"));
+const roomNav = $("roomnav");
 function updateZoneUI() {
   const z = zoneOf(state.x, state.z);
   if (z === lastZone) return;
@@ -633,15 +726,20 @@ function updateZoneUI() {
   $("zone-en").textContent = zs.en; $("zone-ko").textContent = zs.ko;
   navBtns.forEach((b) => {
     const id = b.getAttribute("data-view");
-    const active = (id === "court" && z === "court") || (id === "corridor" && (z === "framing" || z === "bridge")) || (id === "frame" && (z === "frame" || z === "portal2"));
+    const active = (id === "court" && z === "court") || (id === "corridor" && (z === "framing" || z === "bridge")) || (id === "frame" && (z === "frame" || z === "portal2")) || (id === "wing2" && (z === "threshold" || z === "room1" || z === "room2" || z === "room3" || z === "portal3"));
     b.classList.toggle("is-active", active);
   });
+  if (roomNav) {
+    const inW2 = z === "threshold" || z === "room1" || z === "room2" || z === "room3" || z === "portal3";
+    roomNav.hidden = !inW2;
+    roomBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-roomview") === z));
+  }
 }
 
-function showHover() {
+function showHover(w) {
   hoverTip.classList.add("is-on");
-  $("hoverTip-n").textContent = "01";
-  $("hoverTip-t").textContent = WORK.title[lang];
+  $("hoverTip-n").textContent = w.no;
+  $("hoverTip-t").textContent = w.title[lang];
   canvas.classList.add("is-hover");
 }
 function hideHover() {
@@ -706,7 +804,8 @@ canvas.addEventListener("pointermove", (e) => {
     return;
   }
   if (e.pointerType === "mouse" && !e.buttons) {
-    if (hitWork(e)) showHover(); else hideHover();
+    const hw = hitWork(e);
+    if (hw && WORK_BY_ID[hw.id]) showHover(WORK_BY_ID[hw.id]); else hideHover();
   }
 });
 function endPointer(e) {
@@ -725,7 +824,7 @@ function endPointer(e) {
   // a click
   if (lightbox.classList.contains("is-open")) return;
   const w = hitWork(e);
-  if (w) { hideHover(); goToWork({ open: true }); return; }
+  if (w) { hideHover(); goToWork(w.id, { open: true }); return; }
   const p = hitFloor(e);
   if (p) {
     const d = Math.hypot(p.x - state.x, p.z - state.z);
@@ -750,14 +849,18 @@ navBtns.forEach((b) => b.addEventListener("click", () => {
   const v = b.getAttribute("data-view");
   if (v === "court") jumpView("court");
   else if (v === "corridor") jumpView("corridor");
-  else if (v === "frame") jumpView("work");
+  else if (v === "frame") jumpView("frame");
+  else if (v === "wing2") jumpView("wing2");
 }));
+roomBtns.forEach((b) => b.addEventListener("click", () => { if (b.dataset.roomview) jumpView(b.dataset.roomview); }));
 langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn"))));
 $("panel-close").addEventListener("click", closePanel);
 $("lightbox-close").addEventListener("click", closeLightbox);
 $("lightbox-zoom").addEventListener("click", toggleLbZoom);
 lightboxImg.addEventListener("click", toggleLbZoom);
-$("work-chip").addEventListener("click", () => goToWork({ open: true }));
+$("work-chip").addEventListener("click", () => goToWork(state.currentWork || "frame", { open: true }));
+if ($("work-prev")) $("work-prev").addEventListener("click", () => stepWork(-1));
+if ($("work-next")) $("work-next").addEventListener("click", () => stepWork(1));
 document.querySelectorAll("[data-jump]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.jump) teleport(el.dataset.jump); }));
 
 // lightbox drag-to-pan while zoomed
@@ -826,17 +929,29 @@ window.__EZY6__ = {
   ready: false,
   THREE, scene, camera, renderer, api,
   views: VIEWS,
-  nav: { rects: NAV_RECTS_FOR_API(), blocks: NAV_BLOCKS_FOR_API(), zoneOf },
-  state: () => ({ x: state.x, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, lang }),
+  nav: { rects: NAV_RECTS, blocks: NAV_BLOCKS, zoneOf },
+  state: () => ({ x: state.x, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, currentWork: state.currentWork, lang }),
   info: () => ({
     fov: camera.fov, aspect: camera.aspect, dpr, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
     textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries,
     workSize: WORK_SIZE, workPos: WORK_POS.toArray(), work: WORK.title,
+    works: WORKS.length, artMeshes: artMeshes.length,
+  }),
+  works: () => WORKS.map((w) => {
+    const m = modelOf(w);
+    const mesh = artById[w.id];
+    return {
+      id: w.id, no: w.no, series: w.series, title: w.title, year: w.year, medium: w.medium, dims: w.dims,
+      w: w.w, h: w.h, unrecorded: !!w.unrecorded, nat: w.nat, img: w.img, url: w.url, hasInstall: !!w.install,
+      model: m,
+      mesh: mesh ? { w: mesh.geometry.parameters.width, h: mesh.geometry.parameters.height, pos: mesh.position.toArray(), yaw: mesh.rotation.y, name: mesh.name } : null,
+    };
   }),
   teleport,
   setPose: (x, z, yaw = 0, pitch = 0) => { cancelWalk(); state.x = x; state.z = z; state.yaw = yaw; state.pitch = pitch; state.targetYaw = null; state.targetPitch = null; state.bob = 0; state.bobAmp = 0; applyCamera(); updateZoneUI(); },
   jumpView,
-  goToWork,
+  goToWork, goToWorkNow, stepWork,
+  walkTo: (x, z) => { const ok = goToPoint(x, z); return ok; },
   openPanel, closePanel, openLightbox, closeLightbox, toggleLbZoom, setLang,
   pause: () => { state.paused = true; cancelAnimationFrame(rafId); },
   resume: () => { state.paused = false; lastNow = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); },
@@ -845,11 +960,12 @@ window.__EZY6__ = {
   renderAt: (viewName) => { teleport(viewName); renderFrame(1.0); },
   clickAt: (clientX, clientY) => { // programmatic click through the same handlers
     const w = hitWork({ clientX, clientY });
-    if (w) { goToWork({ open: true }); return "work:" + w.id; }
+    if (w) { goToWork(w.id, { open: true }); return "work:" + w.id; }
     const p = hitFloor({ clientX, clientY });
     if (p) { const ok = goToPoint(p.x, p.z); return ok ? `floor:${p.x.toFixed(2)},${p.z.toFixed(2)}` : "floor-nopath"; }
     return "none";
   },
+  hitAt: (clientX, clientY) => hitWork({ clientX, clientY }),
   project: (x, y, z) => {
     const v = new THREE.Vector3(x, y, z).project(camera);
     return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight, z: v.z };
@@ -858,24 +974,26 @@ window.__EZY6__ = {
     exposure: renderer.toneMappingExposure,
     sun: api.sun.intensity, hemi: api.hemi.intensity, fill: 0, graze: api.graze.intensity, down: api.down.intensity,
     env: scene.environmentIntensity,
+    w2VestLight: api.w2VestLight.intensity, w2Room1: api.w2Room1a.intensity, w2Room2: api.w2Room2a.intensity, w2Room3: api.w2Room3a.intensity, door3Light: api.door3Light.intensity,
   }),
   setExposure: (v) => { renderer.toneMappingExposure = v; },
-  setLight: (name, v) => { if (name === "hemi") api.hemi.intensity = v; else if (name === "sun") api.sun.intensity = v; else if (name === "graze") api.graze.intensity = v; else if (name === "down") api.down.intensity = v; else if (name === "exposure") renderer.toneMappingExposure = v; else if (name === "env") scene.environmentIntensity = v; else if (name === "corrLight") api.corrLight.intensity = v; else if (name === "doorLight") api.doorLight.intensity = v; },
+  setLight: (name, v) => {
+    if (name === "hemi") api.hemi.intensity = v;
+    else if (name === "sun") api.sun.intensity = v;
+    else if (name === "graze") api.graze.intensity = v;
+    else if (name === "down") api.down.intensity = v;
+    else if (name === "exposure") renderer.toneMappingExposure = v;
+    else if (name === "env") scene.environmentIntensity = v;
+    else if (name === "corrLight") api.corrLight.intensity = v;
+    else if (name === "doorLight") api.doorLight.intensity = v;
+    else if (name === "w2VestLight") api.w2VestLight.intensity = v;
+    else if (name === "w2Room1a") api.w2Room1a.intensity = v;
+    else if (name === "w2Room1b") api.w2Room1b.intensity = v;
+    else if (name === "w2Room2a") api.w2Room2a.intensity = v;
+    else if (name === "w2Room2b") api.w2Room2b.intensity = v;
+    else if (name === "w2Room3a") api.w2Room3a.intensity = v;
+    else if (name === "w2Room3b") api.w2Room3b.intensity = v;
+    else if (name === "door3Light") api.door3Light.intensity = v;
+  },
 };
 
-function NAV_RECTS_FOR_API() {
-  return [
-    { id: "landing", x0: -4.8, x1: 4.8, z0: 18.6, z1: 20.4 },
-    { id: "bridge", x0: -0.9, x1: 0.9, z0: 10.2, z1: 18.6 },
-    { id: "corridor", x0: -1.8, x1: 1.8, z0: 3.0, z1: 10.2 },
-    { id: "portal", x0: -1.2, x1: 1.2, z0: 2.4, z1: 3.0 },
-    { id: "gallery", x0: -3.6, x1: 3.6, z0: -4.8, z1: 2.4 },
-  ];
-}
-function NAV_BLOCKS_FOR_API() {
-  return [
-    [-1.28, 1.28, -1.17, -0.63],
-    [1.17, 2.4, 5.37, 5.43], [-2.4, -1.17, 5.37, 5.43],
-    [1.17, 2.4, 7.77, 7.83], [-2.4, -1.17, 7.77, 7.83],
-  ];
-}

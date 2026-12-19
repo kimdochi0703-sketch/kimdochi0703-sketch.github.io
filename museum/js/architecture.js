@@ -28,9 +28,11 @@
 
 import * as THREE from "../vendor/three.module.min.js";
 import {
-  createTextures, createMaterials, makeLabelTexture, makeWallTextTexture,
-  makeEntrySignTexture, makePortalPlateTexture, mulberry32, smoothstep,
+  createTextures, createMaterials, makeLabelTexture, makeLabelTextureCC, makeWallTextTexture,
+  makeSeriesWallTextTexture, makeEntrySignTexture, makePortalPlateTexture, makePortal3PlateTexture,
+  makeRoomPlateTexture, mulberry32, smoothstep,
 } from "./textures.js";
+import { WORKS, SERIES } from "./data.js";
 
 const PI = Math.PI;
 
@@ -74,6 +76,29 @@ export const VIEWS = {
   portal2b: { pos: [1.0, EYE, -0.3], yaw: -1.40, pitch: 0.05 },
   east:     { pos: [-1.6, EYE, -2.4], yaw: -1.35, pitch: 0.05 },
   lookback: { pos: [0, EYE, -3.9], yaw: PI, pitch: 0.10 },
+
+  // ---- Wing II — threshold vestibule → Rooms I–III (deep concrete, travertine, bronze) ----
+  frameRoomAxis: { pos: [2.45, EYE, -2.7], yaw: -PI / 2, pitch: 0.045 },   // gallery → open east portal
+  wing2:    { pos: [4.95, EYE, -2.70], yaw: -PI / 2, pitch: 0.075 },        // inside the threshold, east along the slot
+  threshold:{ pos: [4.85, EYE, -2.70], yaw: -PI / 2, pitch: 0.085 },
+  thresholdText: { pos: [5.70, EYE, -1.42], yaw: 0.0, pitch: 0.14 },       // series wall text on the north wall
+  thresholdWest: { pos: [6.55, EYE, -2.70], yaw: PI / 2, pitch: 0.05 },     // looking back through the bronze reveal
+  room1:    { pos: [8.42, EYE, -2.70], yaw: -PI / 2, pitch: 0.055 },
+  room1side:{ pos: [9.35, EYE, -1.05], yaw: -0.56, pitch: 0.03 },
+  room1bench:{ pos: [10.35, EYE, -1.15], yaw: 0.42, pitch: -0.02 },
+  room1seat:{ pos: [12.05, EYE, -2.35], yaw: -2.50, pitch: -0.10 },
+  room1ceil: { pos: [10.4, EYE, -2.2], yaw: -1.2, pitch: 0.70 },
+  room1niche: { pos: [11.05, EYE, -4.31], yaw: 0.02, pitch: 0.10 },         // cc-03/cc-04 niche close view
+  room2:    { pos: [15.58, EYE, -2.70], yaw: -PI / 2, pitch: 0.07 },
+  room2side:{ pos: [16.15, EYE, -1.35], yaw: -0.52, pitch: 0.04 },
+  room2ceil: { pos: [15.95, EYE, -4.55], yaw: -2.45, pitch: 0.52 },
+  room3:    { pos: [21.12, EYE, -2.70], yaw: -PI / 2, pitch: 0.05 },
+  room3side:{ pos: [22.1, EYE, -1.25], yaw: -0.56, pitch: 0.03 },
+  room3ceil: { pos: [23.6, EYE, -2.7], yaw: -1.57, pitch: 0.60 },
+  room3end: { pos: [25.05, EYE, -2.70], yaw: -PI / 2, pitch: 0.05 },
+  portal3:  { pos: [25.45, EYE, -2.70], yaw: -PI / 2, pitch: 0.04 },
+  portal3b: { pos: [26.25, EYE, -1.50], yaw: -2.02, pitch: 0.03 },
+  concrete: { pos: [8.68, EYE, -4.25], yaw: 0.95, pitch: 0.30 },            // concrete tie-hole / formwork close-up
 };
 
 /* ------------------------------------------------------------- navigation */
@@ -84,11 +109,23 @@ export const NAV_RECTS = [
   { id: "corridor", x0: -1.8, x1: 1.8, z0: 3.0, z1: 10.2 },
   { id: "portal", x0: -1.2, x1: 1.2, z0: 2.4, z1: 3.0 },
   { id: "gallery", x0: -3.6, x1: 3.6, z0: -4.8, z1: 2.4 },
+  // ---- Wing II: opened east portal → threshold → Room I → Room II → Room III → Wing III door ----
+  { id: "door2", x0: 3.6, x1: 4.2, z0: -3.578, z1: -1.822 },
+  { id: "threshold", x0: 4.2, x1: 7.2, z0: -4.5, z1: -0.9 },
+  { id: "portal12", x0: 7.2, x1: 8.1, z0: -3.57, z1: -1.83 },
+  { id: "room1", x0: 8.1, x1: 14.4, z0: -5.1, z1: -0.3 },
+  { id: "portal23", x0: 14.4, x1: 15.3, z0: -3.87, z1: -1.53 },
+  { id: "room2", x0: 15.3, x1: 20.1, z0: -5.1, z1: -0.3 },
+  { id: "portal34", x0: 20.1, x1: 20.82, z0: -3.57, z1: -1.83 },
+  { id: "room3", x0: 20.82, x1: 27.12, z0: -5.1, z1: -0.3 },
+  { id: "portal3", x0: 27.12, x1: 27.60, z0: -3.57, z1: -1.83 },
 ];
 export const NAV_BLOCKS = [
-  [-1.28, 1.28, -1.17, -0.63],         // bench
+  [-1.28, 1.28, -1.17, -0.63],         // bench (Wing I)
   [1.17, 2.4, 5.37, 5.43], [-2.4, -1.17, 5.37, 5.43],     // screen z=5.4
   [1.17, 2.4, 7.77, 7.83], [-2.4, -1.17, 7.77, 7.83],     // screen z=7.8
+  [9.95, 12.55, -2.98, -2.42],         // bench on the axis, Room I
+  [17.45, 17.95, -3.36, -2.04],        // central travertine monolith, Room II
 ];
 
 export function navQuery(x, z) {
@@ -106,6 +143,13 @@ export function navQuery(x, z) {
 }
 
 export function zoneOf(x, z) {
+  if (x > 4.2) {
+    if (x > 26.55 && z > -4.05 && z < -1.35) return "portal3";
+    if (x < 7.2) return "threshold";
+    if (x < 14.4) return "room1";
+    if (x < 20.1) return "room2";
+    return "room3";
+  }
   if (z > 18.6) return "court";
   if (z > 10.2) return "bridge";
   if (z > 3.0) return "framing";
@@ -115,12 +159,12 @@ export function zoneOf(x, z) {
 
 /* ------------------------------------------------------------- utilities */
 
-function worldUV(geo, cx, cy, cz, tile) {
+function worldUV(geo, cx, cy, cz, tile, off = 0) {
   const pos = geo.attributes.position, uv = geo.attributes.uv;
   for (let f = 0; f < 6; f++) {
     for (let k = 0; k < 4; k++) {
       const i = f * 4 + k;
-      const x = pos.getX(i) + cx, y = pos.getY(i) + cy, z = pos.getZ(i) + cz;
+      const x = pos.getX(i) + cx + off, y = pos.getY(i) + cy + off, z = pos.getZ(i) + cz + off;
       let u, v;
       if (f < 2) { u = z; v = y; }
       else if (f < 4) { u = x; v = z; }
@@ -152,6 +196,18 @@ function subtractRect(r, h) {
   if (h.z0 > r.z0 + 1e-5) out.push({ x0: ix0, x1: ix1, z0: r.z0, z1: Math.min(h.z0, r.z1) });
   if (h.z1 < r.z1 - 1e-5) out.push({ x0: ix0, x1: ix1, z0: Math.max(h.z1, r.z0), z1: r.z1 });
   return out.filter((q) => q.x1 - q.x0 > 1e-4 && q.z1 - q.z0 > 1e-4);
+}
+
+function subtractAB(r, h) {
+  const ia0 = Math.max(r.a0, h.a0), ia1 = Math.min(r.a1, h.a1);
+  const ib0 = Math.max(r.b0, h.b0), ib1 = Math.min(r.b1, h.b1);
+  if (ia1 <= ia0 + 1e-5 || ib1 <= ib0 + 1e-5) return [r];
+  const out = [];
+  if (h.a0 > r.a0 + 1e-5) out.push({ a0: r.a0, a1: Math.min(h.a0, r.a1), b0: r.b0, b1: r.b1 });
+  if (h.a1 < r.a1 - 1e-5) out.push({ a0: Math.max(h.a1, r.a0), a1: r.a1, b0: r.b0, b1: r.b1 });
+  if (h.b0 > r.b0 + 1e-5) out.push({ a0: ia0, a1: ia1, b0: r.b0, b1: Math.min(h.b0, r.b1) });
+  if (h.b1 < r.b1 - 1e-5) out.push({ a0: ia0, a1: ia1, b0: Math.max(h.b1, r.b0), b1: r.b1 });
+  return out.filter((q) => q.a1 - q.a0 > 1e-4 && q.b1 - q.b0 > 1e-4);
 }
 
 /* ------------------------------------------------------------ glow shaders */
@@ -306,6 +362,10 @@ export function buildMuseum({ scene, renderer, images }) {
   M.roof.userData = { tile: 2.4 };
   M.alum.userData = { tile: 2.4 };
   M.steel.userData = { tile: 2.4 };
+  // Wing II — concrete is shifted 0.15 m so tie holes sit at world ≡ 0.15 (mod 0.6)
+  M.concrete.userData = { tile: 2.4, uvOff: 0.15 };
+  M.travertine.userData = { tile: 2.4 };
+  M.travFloor.userData = { tile: 2.4 };
 
   const root = new THREE.Group(); root.name = "wing1";
   scene.add(root);
@@ -324,7 +384,8 @@ export function buildMuseum({ scene, renderer, images }) {
     const geo = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
     const tile = o.tile || (mat.userData && mat.userData.tile);
-    if (tile) worldUV(geo, cx, cy, cz, tile);
+    const uvOff = o.uvOff != null ? o.uvOff : ((mat.userData && mat.userData.uvOff) || 0);
+    if (tile) worldUV(geo, cx, cy, cz, tile, uvOff);
     const m = new THREE.Mesh(geo, mat);
     m.position.set(cx, cy, cz);
     if (o.cast) m.castShadow = true;
@@ -332,6 +393,28 @@ export function buildMuseum({ scene, renderer, images }) {
     if (o.name) m.name = o.name;
     parent.add(m);
     return m;
+  }
+
+  // slab in the XY plane (walls along X) with rectangular holes in x / y
+  function slabXY(parent, x0, x1, y0, y1, z0, z1, holes, mat, o = {}) {
+    let rects = [{ a0: x0, a1: x1, b0: y0, b1: y1 }];
+    for (const h of holes || []) {
+      const next = [];
+      for (const r of rects) next.push(...subtractAB(r, h));
+      rects = next;
+    }
+    return rects.map((r) => box(parent, r.a0, r.a1, r.b0, r.b1, z0, z1, mat, o));
+  }
+
+  // slab in the ZY plane (walls along Z) with rectangular holes in z / y
+  function slabZY(parent, x0, x1, y0, y1, z0, z1, holes, mat, o = {}) {
+    let rects = [{ a0: z0, a1: z1, b0: y0, b1: y1 }];
+    for (const h of holes || []) {
+      const next = [];
+      for (const r of rects) next.push(...subtractAB(r, h));
+      rects = next;
+    }
+    return rects.map((r) => box(parent, x0, x1, r.b0, r.b1, r.a0, r.a1, mat, o));
   }
 
   function slabXZ(parent, x0, x1, y0, y1, z0, z1, holes, mat, o = {}) {
@@ -597,34 +680,23 @@ export function buildMuseum({ scene, renderer, images }) {
   }
 
   /* ======================================================================
-     3. WING II PORTAL (east wall) + plate
+     3. WING II PORTAL (east wall) — OPENED + bronze threshold + entrance plate
+     The closed bronze door is gone: the 0.6 m bronze-lined reveal now leads
+     straight into the Wing II threshold vestibule (built in section 6b).
      ====================================================================== */
   {
-    // bronze reveal lining inside the 0.6 m opening
+    // bronze reveal lining inside the 0.6 m opening (the deep reveal you pass through)
     box(G.frame, 3.6, 4.2, 0.0, 3.0, -3.6, -3.578, M.bronze, {});
     box(G.frame, 3.6, 4.2, 0.0, 3.0, -1.822, -1.8, M.bronze, {});
     box(G.frame, 3.6, 4.2, 2.978, 3.0, -3.578, -1.822, M.bronze, {});
-    // door — closed, recessed 0.54 m
-    box(G.props, 4.14, 4.19, 0.0, 2.972, -3.574, -1.826, M.bronze, { name: "door2" });
-    // 12 mm vertical seam of warm light + 10 mm floor seam
-    box(G.props, 4.132, 4.14, 0.012, 2.960, -2.706, -2.694, M.warmSeam, { name: "door2-seam" });
-    box(G.props, 3.60, 4.136, 0.008, 0.02, -2.706, -2.694, M.warmSeam, { name: "door2-seam-h" });
-    // plaque beside the door (0.42 × 0.295 m)
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortalPlateTexture(), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
+    // bronze threshold plate through the reveal (6 mm proud of the limestone floor)
+    box(G.floor, 3.64, 4.2, -0.3, 0.006, -3.57, -1.83, M.bronze, { name: "threshold-plate" });
+    // entrance plaque beside the portal (0.42 × 0.295 m) — now announcing the open wing
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortalPlateTexture(SERIES.cc), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
     plate.position.set(3.5905, 1.52, -0.62);
     plate.rotation.y = -PI / 2;
     plate.name = "portal-plate";
     G.props.add(plate);
-    // soft warm pool on the floor in front of the door
-    const pool = planeH(G.decal, 2.55, 4.13, -4.05, -1.35, 0.004, glowRectMaterial(0xffc98c, 0.20, 0.42, 0.3, 1.5), { up: true, order: 2 });
-    pool.name = "decal-door-pool";
-    // soft warm halo around the 12 mm seam (additive, no specular hotspot)
-    const halo = planeXY(G.decal, -2.70, -2.70, 0.02, 2.96, 0, glowRectMaterial(0xffc98c, 0.22, 0.5, 0.05, 1.3), { order: 2 });
-    halo.geometry.dispose();
-    halo.geometry = new THREE.PlaneGeometry(0.62, 2.94);
-    halo.position.set(4.128, 1.48, -2.7);
-    halo.rotation.y = -PI / 2;
-    halo.name = "decal-door-halo";
   }
 
   /* ======================================================================
@@ -866,6 +938,412 @@ export function buildMuseum({ scene, renderer, images }) {
   }
 
   /* ======================================================================
+     6b. WING II — 《위임된 의식 / Delegated Consciousness》 23 works
+     ----------------------------------------------------------------
+     Past the opened east portal (x 4.2, z −3.6…−1.8):
+       threshold vestibule  x 4.2…7.2   z −4.5…−0.9  h 4.2   basalt floor, series text
+       servant block       x 7.2…8.1   (0.90)  portal 1.8 × 3.0
+       Room I   cc-01…07   x 8.1…14.4  z −5.1…−0.3  h 4.8   4 + 3 niches + seat alcove
+       servant block       x 14.4…15.3 (0.90)  portal 2.4 × 3.4
+       Room II  cc-08…15   x 15.3…20.1              h 5.0   square; 3 + 3 niches + central monolith
+       servant block       x 20.1…20.82 (0.72) portal 1.8 × 3.0
+       Room III cc-16…23   x 20.82…27.12            h 4.6   4 + 4 niches → closed Wing III portal
+     Every room: deep concrete beams (0.30 × 0.60) on the 1.5 m module, a linear
+     skylight slot (0.6 m) between the end beams, three suspended aluminium
+     reflector fins below them; travertine niche linings 1.2 × 1.5 m (y 0.90–2.40)
+     inside bronze 25 mm frames, bronze backplate behind every work.
+     ====================================================================== */
+  const W2 = {
+    zN: -5.1, zS: -0.3, zC: -2.7, zOutN: -5.7, zOutS: 0.3,
+    base: 0.03, gap: 0.035, slab: 0.30, edge: 0.025,
+    vest: { x0: 4.2, x1: 7.2, z0: -4.5, z1: -0.9, h: 4.2 },
+    cw1: { x0: 7.2, x1: 8.1 },
+    r1: { x0: 8.1, x1: 14.4, h: 4.8 },
+    cw2: { x0: 14.4, x1: 15.3 },
+    r2: { x0: 15.3, x1: 20.1, h: 5.0 },
+    cw3: { x0: 20.1, x1: 20.82 },
+    r3: { x0: 20.82, x1: 27.12, h: 4.6 },
+    e: { x0: 27.12, x1: 27.72 },
+  };
+  const NC = { w: 1.2, h: 1.5, y0: 0.90, y1: 2.40, cy: 1.65, d: 0.22, lin: 0.02, edge: 0.015, bp: 0.014, art: 0.004, frame: 0.025, proud: 0.022 };
+  const W2_ROOMS = [
+    { id: "r1", zone: "room1", r: W2.r1, bays: [9.0, 10.5, 12.0, 13.5], north: ["cc-01", "cc-02", "cc-03", "cc-04"], south: ["cc-05", "cc-06", "cc-07", null] },
+    { id: "r2", zone: "room2", r: W2.r2, bays: [16.2, 17.7, 19.2], north: ["cc-08", "cc-09", "cc-10"], south: ["cc-11", "cc-12", "cc-13"] },
+    { id: "r3", zone: "room3", r: W2.r3, bays: [21.72, 23.22, 24.72, 26.22], north: ["cc-16", "cc-17", "cc-18", "cc-19"], south: ["cc-20", "cc-21", "cc-22", "cc-23"] },
+  ];
+  const W2_MODEL = {};
+
+  const w2TrimZ = (x0, x1, zf, sign, y0, y1, depth, d, mat) => {
+    const zb = zf - sign * depth;
+    return box(G.lining, x0, x1, y0, y1, Math.min(zb, zb - sign * d), Math.max(zb, zb - sign * d), mat, { name: "w2-trim" });
+  };
+  const w2TrimX = (z0, z1, xf, sign, y0, y1, depth, d, mat) => {
+    const xb = xf - sign * depth;
+    return box(G.lining, Math.min(xb, xb - sign * d), Math.max(xb, xb - sign * d), y0, y1, z0, z1, mat, { name: "w2-trim" });
+  };
+
+  function viewDistFor(wk) {
+    const l = Math.max(wk.w, wk.h);
+    if (l >= 0.50) return 1.30;
+    if (l >= 0.32) return 1.05;
+    if (l >= 0.24) return 0.90;
+    return 0.85;
+  }
+
+  function addArt(wk, pos, yaw) {
+    const im = images[wk.id];
+    if (!im) return null;
+    const tex = new THREE.Texture(im);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    tex.needsUpdate = true;
+    const mat = new THREE.MeshStandardMaterial({
+      map: tex, roughness: 0.66, metalness: 0.0, envMapIntensity: 0.32,
+      emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.10, color: 0xffffff,
+    });
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(wk.w, wk.h), mat);
+    art.position.set(pos[0], pos[1], pos[2]);
+    art.rotation.y = yaw;
+    art.name = "work-" + wk.id;
+    G.props.add(art);
+    return art;
+  }
+
+  function addLabel(wk, cx, cy, z, yaw) {
+    const tex = makeLabelTextureCC(wk, 24);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.17), new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, depthWrite: false, opacity: 0.92, toneMapped: true, color: 0xd9d5cc,
+    }));
+    m.position.set(cx, cy, z);
+    m.rotation.y = yaw;
+    m.renderOrder = 3;
+    m.name = "w2-label";
+    G.props.add(m);
+    return m;
+  }
+
+  function registerModel(wk, pos, yaw, dist, stand, zone) {
+    const pitch = Math.atan((NC.cy - EYE) / dist);
+    W2_MODEL[wk.id] = { pos: pos.slice(), yaw, dist, stand: stand.slice(), pitch, zone };
+    VIEWS[wk.id] = { pos: [stand[0], EYE, stand[1]], yaw, pitch };
+  }
+
+  /* ---- one niche: travertine lining, bronze frame, backplate, art, label, wash ---- */
+  function buildNiche(room, wall, cx, id) {
+    const wk = WORKS.find((w) => w.id === id);
+    if (!wk) return;
+    const sign = wall === "N" ? 1 : -1;
+    const zf = wall === "N" ? W2.zN : W2.zS;
+    const fz = (d) => zf + sign * d;
+    const rotY = wall === "N" ? 0 : PI;
+    const x0 = cx - NC.w / 2, x1 = cx + NC.w / 2;
+    const y0 = NC.y0, y1 = NC.y1, cy = NC.cy;
+    const mk = (px0, px1, py0, py1, d0, d1, mat, o = {}) => box(G.props, px0, px1, py0, py1, Math.min(fz(d0), fz(d1)), Math.max(fz(d0), fz(d1)), mat, o);
+    // travertine lining (back plate + reveals, front edge 15 mm inside the wall plane)
+    const dBack = -NC.d, dLin = -(NC.d - NC.lin), dEdge = -NC.edge;
+    mk(x0, x1, y0, y1, dBack, dLin, M.travertine, { recv: true, cast: true, name: "w2-niche-back" });
+    mk(x0, x0 + NC.lin, y0, y1, dLin, dEdge, M.travertine, { recv: true, name: "w2-niche-side" });
+    mk(x1 - NC.lin, x1, y0, y1, dLin, dEdge, M.travertine, { recv: true, name: "w2-niche-side" });
+    mk(x0 + NC.lin, x1 - NC.lin, y0, y0 + NC.lin, dLin, dEdge, M.travertine, { recv: true, name: "w2-niche-sill" });
+    mk(x0 + NC.lin, x1 - NC.lin, y1 - NC.lin, y1, dLin, dEdge, M.travertine, { recv: true, name: "w2-niche-head" });
+    // bronze frame around the opening, 25 mm band, 22 mm proud of the concrete face
+    const fw = NC.frame;
+    mk(x0, x0 + fw, y0, y1, 0, NC.proud, M.bronzeFrame, { cast: true, name: "w2-niche-frame" });
+    mk(x1 - fw, x1, y0, y1, 0, NC.proud, M.bronzeFrame, { cast: true, name: "w2-niche-frame" });
+    mk(x0 + fw, x1 - fw, y0, y0 + fw, 0, NC.proud, M.bronzeFrame, { cast: true, name: "w2-niche-frame" });
+    mk(x0 + fw, x1 - fw, y1 - fw, y1, 0, NC.proud, M.bronzeFrame, { cast: true, name: "w2-niche-frame" });
+    // recessed linear wash under the travertine head
+    mk(cx - 0.50, cx + 0.50, y1 - NC.lin - 0.008, y1 - NC.lin, -0.08, -0.015, M.warmWash, { name: "w2-niche-light" });
+    // additive wash behind the backplate (soft pool on the travertine border)
+    planeXY(G.decal, x0 + NC.lin, x1 - NC.lin, y0 + NC.lin, y1 - NC.lin, fz(dLin + 0.002), glowRectMaterial(0xffedcf, 0.13, 0.40, 0.34, 1.5), { rotY, order: 2, name: "decal-w2-niche" });
+    // bronze backplate, tailored to the work (+70 mm all round)
+    const bw = wk.w + 0.14, bh = wk.h + 0.14;
+    mk(cx - bw / 2, cx + bw / 2, cy - bh / 2, cy + bh / 2, dLin, dLin + NC.bp, M.bronzeFrame, { cast: true, name: "w2-backplate" });
+    // the work — actual size from the data (1 cm = 0.01 m; unrecorded at archive scale)
+    const dArt = dLin + NC.bp + NC.art;
+    const artPos = [cx, cy, fz(dArt)];
+    addArt(wk, artPos, rotY);
+    // label on the concrete 0.60 m above the floor
+    addLabel(wk, cx, 0.60, fz(0.009), rotY);
+    // model
+    const dist = viewDistFor(wk);
+    registerModel(wk, artPos, rotY, dist, [cx, artPos[2] + sign * dist], room.zone);
+  }
+
+  /* ---- a room wall with hole list (niche bays, optional seat alcove) ---- */
+  function buildRoomWalls(room) {
+    const { x0, x1, h } = room.r;
+    const yb = W2.base, yt = h - W2.gap;
+    const conO = { cast: true, recv: true, name: "w2-wall" };
+    const holesN = [], holesS = [];
+    const ab = (i) => ({ a0: room.bays[i] - NC.w / 2, a1: room.bays[i] + NC.w / 2 });
+    room.north.forEach((id, i) => { if (id) holesN.push({ ...ab(i), b0: NC.y0, b1: NC.y1 }); });
+    room.south.forEach((id, i) => {
+      if (id) holesS.push({ ...ab(i), b0: NC.y0, b1: NC.y1 });
+      else holesS.push({ ...ab(i), b0: -0.5, b1: NC.y1 });           // seat alcove (full height)
+    });
+    const xa = x0 + W2.edge, xb = x1 - W2.edge;
+    // corner trim columns (25 mm), dark, full height
+    box(G.lining, x0, xa, 0, h, W2.zOutN, W2.zN, M.trim, { name: "w2-corner" });
+    box(G.lining, xb, x1, 0, h, W2.zOutN, W2.zN, M.trim, { name: "w2-corner" });
+    box(G.lining, x0, xa, 0, h, W2.zS, W2.zOutS, M.trim, { name: "w2-corner" });
+    box(G.lining, xb, x1, 0, h, W2.zS, W2.zOutS, M.trim, { name: "w2-corner" });
+
+    // ---------- NORTH WALL ----------
+    box(G.shell, xa, xb, yb, yt, W2.zOutN, W2.zN - NC.d, M.concrete, conO);
+    slabXY(G.shell, xa, xb, yb, yt, W2.zN - NC.d, W2.zN, holesN, M.concrete, conO);
+    box(G.lining, xa, xb, -0.3, yb, W2.zOutN, W2.zN - 0.024, M.trim, { name: "w2-kick" });
+    w2TrimZ(xa + 0.003, xb - 0.003, W2.zN, 1, h - 0.045, h + 0.004, 0.022, 0.04, M.trimDark);
+
+    // ---------- SOUTH WALL ----------
+    const alc = room.south.findIndex((id) => !id);
+    if (alc >= 0) {
+      const a = ab(alc);
+      // back slab split: the alcove digs 0.45 m into the wall (0.22 + 0.23), 0.15 m left behind it
+      slabXY(G.shell, xa, xb, yb, yt, W2.zS + NC.d, W2.zS + 0.45, [{ a0: a.a0, a1: a.a1, b0: -0.6, b1: NC.y1 }], M.concrete, conO);
+      box(G.shell, xa, xb, yb, yt, W2.zS + 0.45, W2.zOutS, M.concrete, conO);
+      // alcove travertine lining + seat block + dark plinth
+      box(G.props, a.a0, a.a1, yb, NC.y1, W2.zS + 0.43, W2.zS + 0.45, M.travertine, { recv: true, cast: true, name: "w2-alcove-back" });
+      box(G.props, a.a0, a.a0 + NC.lin, yb, NC.y1, W2.zS + 0.015, W2.zS + 0.43, M.travertine, { recv: true, name: "w2-alcove-side" });
+      box(G.props, a.a1 - NC.lin, a.a1, yb, NC.y1, W2.zS + 0.015, W2.zS + 0.43, M.travertine, { recv: true, name: "w2-alcove-side" });
+      box(G.props, a.a0 + NC.lin, a.a1 - NC.lin, NC.y1 - NC.lin, NC.y1, W2.zS + 0.015, W2.zS + 0.43, M.travertine, { recv: true, name: "w2-alcove-head" });
+      // seat slab (top 0.44 m — the bench height of Wing I) and floating dark plinth below it
+      box(G.props, a.a0 + NC.lin, a.a1 - NC.lin, 0.30, 0.44, W2.zS + 0.006, W2.zS + 0.43, M.travertine, { recv: true, cast: true, name: "w2-alcove-seat" });
+      box(G.lining, a.a0 + 0.03, a.a1 - 0.03, -0.3, 0.30, W2.zS + 0.03, W2.zS + 0.42, M.trim, { name: "w2-alcove-plinth" });
+      // bronze frame: two uprights + head (the seat closes the bottom)
+      box(G.props, a.a0, a.a0 + NC.frame, 0.44, NC.y1, W2.zS - NC.proud, W2.zS, M.bronzeFrame, { cast: true, name: "w2-alcove-frame" });
+      box(G.props, a.a1 - NC.frame, a.a1, 0.44, NC.y1, W2.zS - NC.proud, W2.zS, M.bronzeFrame, { cast: true, name: "w2-alcove-frame" });
+      box(G.props, a.a0 + NC.frame, a.a1 - NC.frame, NC.y1 - NC.frame, NC.y1, W2.zS - NC.proud, W2.zS, M.bronzeFrame, { cast: true, name: "w2-alcove-frame" });
+      // front layer with the bay open, and the kick split around the bay
+      slabXY(G.shell, xa, xb, yb, yt, W2.zS, W2.zS + NC.d, holesS, M.concrete, conO);
+      box(G.lining, xa, a.a0, 0.0, yb, W2.zS + 0.024, W2.zOutS, M.trim, { name: "w2-kick" });
+      box(G.lining, a.a1, xb, 0.0, yb, W2.zS + 0.024, W2.zOutS, M.trim, { name: "w2-kick" });
+    } else {
+      box(G.shell, xa, xb, yb, yt, W2.zS + NC.d, W2.zOutS, M.concrete, conO);
+      slabXY(G.shell, xa, xb, yb, yt, W2.zS, W2.zS + NC.d, holesS, M.concrete, conO);
+      box(G.lining, xa, xb, -0.3, yb, W2.zS + 0.024, W2.zOutS, M.trim, { name: "w2-kick" });
+    }
+    w2TrimZ(xa + 0.003, xb - 0.003, W2.zS, -1, h - 0.045, h + 0.004, 0.022, 0.04, M.trimDark);
+  }
+
+  /* ---- cross blocks (servant) with portal openings, bronze linings and face trims ---- */
+  function portalBlock(b) {
+    const conO = { cast: true, recv: true, name: "w2-block" };
+    const hole = { a0: b.a0, a1: b.a1, b0: -0.6, b1: b.top0 };
+    slabZY(G.shell, b.x0, b.x1, W2.base, b.top, W2.zOutN, W2.zOutS, [hole], M.concrete, conO);
+    // bronze lining of the deep reveal (30 mm) — two jambs + lintel
+    box(G.frame, b.x0, b.x1, 0.0, b.top0, b.a0, b.a0 + 0.03, M.bronze, { name: "w2-reveal" });
+    box(G.frame, b.x0, b.x1, 0.0, b.top0, b.a1 - 0.03, b.a1, M.bronze, { name: "w2-reveal" });
+    box(G.frame, b.x0, b.x1, b.top0 - 0.03, b.top0, b.a0 + 0.03, b.a1 - 0.03, M.bronze, { name: "w2-reveal" });
+    // trims on each room-facing side
+    for (const f of b.faces || []) {
+      w2TrimX(f.z0 + W2.edge, b.a0 - 0.003, f.xf, f.sign, 0.0, 0.036, 0.024, 0.02, M.trim);
+      w2TrimX(b.a1 + 0.003, f.z1 - W2.edge, f.xf, f.sign, 0.0, 0.036, 0.024, 0.02, M.trim);
+      w2TrimX(f.z0 + W2.edge + 0.003, f.z1 - W2.edge - 0.003, f.xf, f.sign, f.h - 0.045, f.h + 0.004, 0.022, 0.04, M.trimDark);
+    }
+  }
+
+  /* ---- ceiling: slab with slot, deep beams, well, suspended reflector fins ---- */
+  function buildW2Ceiling(room) {
+    const { x0, x1, h } = room.r;
+    const centers = [x0 + 0.15];
+    for (let i = 0; i < room.bays.length - 1; i++) centers.push((room.bays[i] + room.bays[i + 1]) / 2);
+    centers.push(x1 - 0.15);
+    const SKY = { x0: centers[0] + 0.15, x1: centers[centers.length - 1] - 0.15, z0: W2.zC - 0.30, z1: W2.zC + 0.30 };
+    slabXZ(G.shell, x0, x1, h, h + W2.slab, W2.zOutN, W2.zOutS, [SKY], M.concrete, { recv: true, cast: true, name: "w2-ceiling" });
+    for (const c of centers) box(G.shell, c - 0.15, c + 0.15, h - 0.60, h, W2.zN, W2.zS, M.concrete, { recv: true, cast: true, name: "w2-beam" });
+    // skylight well (1.4 m) + glowing soffit + roof cap
+    const wh = 1.4, wl = 0.07;
+    box(G.shell, SKY.x0, SKY.x1, h, h + wh, SKY.z0, SKY.z0 + wl, M.white, { cast: true });
+    box(G.shell, SKY.x0, SKY.x1, h, h + wh, SKY.z1 - wl, SKY.z1, M.white, { cast: true });
+    box(G.shell, SKY.x0, SKY.x0 + wl, h, h + wh, SKY.z0 + wl, SKY.z1 - wl, M.white, { cast: true });
+    box(G.shell, SKY.x1 - wl, SKY.x1, h, h + wh, SKY.z0 + wl, SKY.z1 - wl, M.white, { cast: true });
+    planeH(G.shell, SKY.x0 + wl, SKY.x1 - wl, SKY.z0 + wl, SKY.z1 - wl, h + wh - 0.02, M.emissiveWhiteDS, { name: "w2-skyglow" }).castShadow = true;
+    box(G.shell, SKY.x0, SKY.x1, h + wh, h + wh + 0.05, SKY.z0, SKY.z1, M.white, { cast: true });
+    // suspended linear reflector fins below the beams (three blades along the slot)
+    const finZ = [W2.zC - 0.15, W2.zC, W2.zC + 0.15];
+    const finY1 = h - 0.60 - 0.06, finY0 = finY1 - 0.42;
+    const finX0 = centers[0], finX1 = centers[centers.length - 1];
+    for (const fz of finZ) box(G.frame, finX0, finX1, finY0, finY1, fz - 0.014, fz + 0.014, M.reflector, { cast: true, name: "w2-reflector" });
+    const rods = [];
+    for (const c of centers) for (const fz of finZ) rods.push([c - 0.008, c + 0.008, finY1, h - 0.60, fz - 0.008, fz + 0.008]);
+    instances(G.frame, M.steelFlat, rods, { name: "w2-reflector-rods" });
+    // additive glow: slot mouth on the ceiling + light pools on the floor under each coffer
+    planeH(G.decal, SKY.x0, SKY.x1, W2.zC - 0.58, W2.zC + 0.58, h - 0.003, glowRectMaterial(0xfff2e2, 0.15, 0.26, 0.42, 1.5), { name: "decal-w2-slot" });
+    for (const bx of room.bays) {
+      planeH(G.decal, bx - 0.50, bx + 0.50, W2.zC - 0.55, W2.zC + 0.55, 0.0075, glowRectMaterial(0xfff1dd, 0.05, 0.42, 0.40, 1.6), { up: true, order: 2, name: "decal-w2-pool" });
+    }
+    // floor axial bronze inlay (4 mm proud), continuous from the threshold to the Wing III door
+    box(G.floor, x0 + 0.002, x1 - 0.002, -0.01, 0.004, W2.zC - 0.0125, W2.zC + 0.0125, M.bronzeFrame, { name: "w2-axis-line" });
+  }
+
+  /* ======================================================================
+     6b-1. THRESHOLD VESTIBULE — dark concrete, basalt floor, vertical light slot,
+           《위임된 의식》 series text on the north wall
+     ====================================================================== */
+  {
+    const V = W2.vest;
+    box(G.floor, V.x0, V.x1, -0.3, 0, V.z0, V.z1, M.basalt, { recv: true, name: "w2-floor" });
+    const yb = W2.base, yt = V.h - W2.gap;
+    const conO = { cast: true, recv: true, name: "w2-vest-wall" };
+    // north wall (z −5.1…−4.5) and south wall (z −0.9…−0.3), 25 mm corner clearances
+    box(G.shell, V.x0 + W2.edge, V.x1 - W2.edge, yb, yt, V.z0 - 0.6, V.z0, M.concrete, conO);
+    box(G.shell, V.x0 + W2.edge, V.x1 - W2.edge, yb, yt, V.z1, V.z1 + 0.6, M.concrete, conO);
+    // corner trim columns (25 mm), dark
+    box(G.lining, V.x0, V.x0 + W2.edge, 0, V.h, V.z0 - 0.6, V.z0, M.trim, { name: "w2-corner" });
+    box(G.lining, V.x1 - W2.edge, V.x1, 0, V.h, V.z0 - 0.6, V.z0, M.trim, { name: "w2-corner" });
+    box(G.lining, V.x0, V.x0 + W2.edge, 0, V.h, V.z1, V.z1 + 0.6, M.trim, { name: "w2-corner" });
+    box(G.lining, V.x1 - W2.edge, V.x1, 0, V.h, V.z1, V.z1 + 0.6, M.trim, { name: "w2-corner" });
+    // base kicks + head trims
+    box(G.lining, V.x0 + W2.edge, V.x1 - W2.edge, -0.3, yb, V.z0 - 0.6, V.z0 - 0.024, M.trim, { name: "w2-kick" });
+    box(G.lining, V.x0 + W2.edge, V.x1 - W2.edge, -0.3, yb, V.z1 + 0.024, V.z1 + 0.6, M.trim, { name: "w2-kick" });
+    w2TrimZ(V.x0 + W2.edge + 0.003, V.x1 - W2.edge - 0.003, V.z0, 1, V.h - 0.045, V.h + 0.004, 0.022, 0.04, M.trimDark);
+    w2TrimZ(V.x0 + W2.edge + 0.003, V.x1 - W2.edge - 0.003, V.z1, -1, V.h - 0.045, V.h + 0.004, 0.022, 0.04, M.trimDark);
+    // ceiling slab with a single linear slot down the axis, and its well
+    const SKYV = { x0: 4.8, x1: 6.6, z0: W2.zC - 0.225, z1: W2.zC + 0.225 };
+    slabXZ(G.shell, V.x0, V.x1, V.h, V.h + W2.slab, V.z0 - 0.6, V.z1 + 0.6, [SKYV], M.concrete, { recv: true, cast: true, name: "w2-vest-ceiling" });
+    const whv = 1.4, wl = 0.06;
+    box(G.shell, SKYV.x0, SKYV.x1, V.h, V.h + whv, SKYV.z0, SKYV.z0 + wl, M.white, { cast: true });
+    box(G.shell, SKYV.x0, SKYV.x1, V.h, V.h + whv, SKYV.z1 - wl, SKYV.z1, M.white, { cast: true });
+    box(G.shell, SKYV.x0, SKYV.x0 + wl, V.h, V.h + whv, SKYV.z0 + wl, SKYV.z1 - wl, M.white, { cast: true });
+    box(G.shell, SKYV.x1 - wl, SKYV.x1, V.h, V.h + whv, SKYV.z0 + wl, SKYV.z1 - wl, M.white, { cast: true });
+    planeH(G.shell, SKYV.x0 + wl, SKYV.x1 - wl, SKYV.z0 + wl, SKYV.z1 - wl, V.h + whv - 0.02, M.emissiveWhiteDS, { name: "w2-vest-skyglow" }).castShadow = true;
+    box(G.shell, SKYV.x0, SKYV.x1, V.h + whv, V.h + whv + 0.05, SKYV.z0, SKYV.z1, M.white, { cast: true });
+    // bright floor pool below the slot (additive)
+    planeH(G.decal, SKYV.x0 - 0.1, SKYV.x1 + 0.1, W2.zC - 0.42, W2.zC + 0.42, 0.0075, glowRectMaterial(0xf8f5ee, 0.18, 0.34, 0.40, 1.4), { up: true, order: 2, name: "decal-w2-vest-pool" });
+    // series wall text《위임된 의식》 — Korean and English verbatim (1.9 × 2.375 m)
+    const wt = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.375), new THREE.MeshBasicMaterial({
+      map: makeSeriesWallTextTexture(SERIES.cc), transparent: true, depthWrite: false, opacity: 0.96, toneMapped: true, color: 0xe4e0d7,
+    }));
+    wt.position.set(5.70, 2.10, V.z0 + 0.014);
+    wt.renderOrder = 3;
+    wt.name = "w2-walltext";
+    G.props.add(wt);
+    // bronze threshold strip at the mouth of the vestibule (x 4.2) and axis inlay
+    box(G.floor, V.x0 + 0.002, V.x1 - 0.002, -0.01, 0.004, W2.zC - 0.0125, W2.zC + 0.0125, M.bronzeFrame, { name: "w2-axis-line" });
+  }
+
+  /* ======================================================================
+     6b-2. ROOMS I–III — walls, niches, ceilings, floors
+     ====================================================================== */
+  for (const room of W2_ROOMS) {
+    const { x0, x1, h } = room.r;
+    buildRoomWalls(room);
+    buildW2Ceiling(room);
+    box(G.floor, x0, x1, -0.3, 0, W2.zN, W2.zS, M.travFloor, { recv: true, name: "w2-floor" });
+    // niches
+    room.north.forEach((id, i) => { if (id) buildNiche(room, "N", room.bays[i], id); });
+    room.south.forEach((id, i) => { if (id) buildNiche(room, "S", room.bays[i], id); });
+  }
+
+  /* ======================================================================
+     6b-3. SERVANT BLOCKS, PORTAL FLOORS, ROOM PLATES, WING III DOOR
+     ====================================================================== */
+  // cw1: vestibule → Room I (0.90 thick, portal 1.8 × 3.0); bronze threshold floor
+  portalBlock({ x0: W2.cw1.x0, x1: W2.cw1.x1, top: W2.r1.h - W2.gap, a0: -3.6, a1: -1.8, top0: 3.0,
+    faces: [{ xf: W2.cw1.x0, sign: -1, z0: W2.vest.z0, z1: W2.vest.z1, h: W2.vest.h }, { xf: W2.cw1.x1, sign: 1, z0: W2.zN, z1: W2.zS, h: W2.r1.h }] });
+  box(G.floor, W2.cw1.x0, W2.cw1.x1, -0.3, 0, -3.6, -1.8, M.travFloor, { recv: true, name: "w2-floor" });
+  // cw2: Room I → Room II (0.90 thick, portal 2.4 × 3.4)
+  portalBlock({ x0: W2.cw2.x0, x1: W2.cw2.x1, top: W2.r2.h - W2.gap, a0: -3.9, a1: -1.5, top0: 3.4,
+    faces: [{ xf: W2.cw2.x0, sign: -1, z0: W2.zN, z1: W2.zS, h: W2.r1.h }, { xf: W2.cw2.x1, sign: 1, z0: W2.zN, z1: W2.zS, h: W2.r2.h }] });
+  box(G.floor, W2.cw2.x0, W2.cw2.x1, -0.3, 0, -3.9, -1.5, M.travFloor, { recv: true, name: "w2-floor" });
+  // cw3: Room II → Room III (0.72 thick, portal 1.8 × 3.0)
+  portalBlock({ x0: W2.cw3.x0, x1: W2.cw3.x1, top: W2.r2.h - W2.gap, a0: -3.6, a1: -1.8, top0: 3.0,
+    faces: [{ xf: W2.cw3.x0, sign: -1, z0: W2.zN, z1: W2.zS, h: W2.r2.h }, { xf: W2.cw3.x1, sign: 1, z0: W2.zN, z1: W2.zS, h: W2.r3.h }] });
+  box(G.floor, W2.cw3.x0, W2.cw3.x1, -0.3, 0, -3.6, -1.8, M.travFloor, { recv: true, name: "w2-floor" });
+  // axis inlay through the portals
+  for (const [ax0, ax1] of [[7.2, 8.1], [14.4, 15.3], [20.1, 20.82]]) {
+    box(G.floor, ax0 + 0.002, ax1 - 0.002, -0.01, 0.004, W2.zC - 0.0125, W2.zC + 0.0125, M.bronzeFrame, { name: "w2-axis-line" });
+  }
+  // e block: Room III → closed Wing III portal (0.60 thick, portal 1.8 × 3.0), door seated at 0.53 m
+  portalBlock({ x0: W2.e.x0, x1: W2.e.x1, top: W2.r3.h - W2.gap, a0: -3.6, a1: -1.8, top0: 3.0,
+    faces: [{ xf: W2.e.x0, sign: -1, z0: W2.zN, z1: W2.zS, h: W2.r3.h }] });
+  box(G.floor, W2.e.x0, 27.65, -0.3, 0, -3.6, -1.8, M.travFloor, { recv: true, name: "w2-floor" });
+  {
+    // closed bronze door + 12 mm vertical seam + 10 mm floor seam + halo + floor pool
+    box(G.props, 27.64, 27.69, 0.0, 2.97, -3.57, -1.83, M.bronze, { name: "door3" });
+    box(G.props, 27.632, 27.64, 0.012, 2.958, -2.706, -2.694, M.warmSeam, { name: "door3-seam" });
+    box(G.props, 27.12, 27.636, 0.008, 0.02, -2.706, -2.694, M.warmSeam, { name: "door3-seam-h" });
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 2.94), glowRectMaterial(0xffc98c, 0.22, 0.5, 0.05, 1.3));
+    halo.position.set(27.628, 1.48, -2.7);
+    halo.rotation.y = -PI / 2;
+    halo.renderOrder = 2;
+    halo.name = "decal-w2-door-halo";
+    G.decal.add(halo);
+    planeH(G.decal, 25.6, 27.62, -4.05, -1.35, 0.0075, glowRectMaterial(0xffc98c, 0.18, 0.42, 0.30, 1.5), { up: true, order: 2, name: "decal-w2-door-pool" });
+    // plate《제3관 — Forthcoming》 beside the door
+    const p3 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortal3PlateTexture(SERIES.tp), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
+    p3.position.set(W2.e.x0 - 0.0095, 1.52, -1.05);
+    p3.rotation.y = -PI / 2;
+    p3.name = "portal3-plate";
+    G.props.add(p3);
+  }
+  // room plates beside the three deep portals (on the servant block faces, viewer's right)
+  for (const [xf, zC, room] of [
+    [W2.cw1.x1, -0.95, { eyebrow: "제1실  ·  ROOM I", ko: "시선의 이동", en: "Movement of the Gaze" }],
+    [W2.cw2.x1, -0.95, { eyebrow: "제2실  ·  ROOM II", ko: "경계와 대칭", en: "Boundary and Symmetry" }],
+    [W2.cw3.x1, -0.95, { eyebrow: "제3실  ·  ROOM III", ko: "비워짐과 채워짐", en: "Emptying and Filling" }],
+  ]) {
+    const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.169), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture(room), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
+    rp.position.set(xf + 0.0095, 1.52, zC);
+    rp.rotation.y = PI / 2;
+    rp.name = "room-plate";
+    G.props.add(rp);
+  }
+
+  /* ======================================================================
+     6b-4. BENCH (Room I, on the axis) + CENTRAL MONOLITH (Room II)
+     ====================================================================== */
+  {
+    // bench: travertine slab on two bronze blades + leather pad — 2.40 × 0.46 × 0.44, centred x 11.25, z −2.70
+    const cx = 11.25, cz = -2.70;
+    box(G.props, cx - 1.20, cx + 1.20, 0.36, 0.43, cz - 0.23, cz + 0.23, M.travertine, { cast: true, recv: true, name: "w2-bench-top" });
+    box(G.props, cx - 1.16, cx + 1.16, 0.43, 0.452, cz - 0.165, cz + 0.165, M.leather, { cast: true, name: "w2-bench-pad" });
+    box(G.props, cx - 0.86, cx + 0.86, 0.345, 0.36, cz - 0.19, cz + 0.19, M.steelFlat, { name: "w2-bench-frame" });
+    box(G.props, cx - 0.925, cx - 0.875, 0.0, 0.345, cz - 0.20, cz + 0.20, M.bronzeFrame, { cast: true, name: "w2-bench-leg" });
+    box(G.props, cx + 0.875, cx + 0.925, 0.0, 0.345, cz - 0.20, cz + 0.20, M.bronzeFrame, { cast: true, name: "w2-bench-leg" });
+  }
+  {
+    // central travertine monolith — 1.20 × 0.36 × 3.60 m on a recessed bronze plinth, bronze cap
+    const mx0 = 17.52, mx1 = 17.88, mz0 = -3.30, mz1 = -2.10;
+    box(G.props, mx0 + 0.04, mx1 - 0.04, -0.0, 0.07, mz0 + 0.04, mz1 - 0.04, M.bronzeFrame, { cast: true, name: "w2-monolith-plinth" });
+    box(G.props, mx0, mx1, 0.07, 3.67, mz0, mz1, M.travertine, { cast: true, recv: true, name: "w2-monolith" });
+    box(G.props, mx0 - 0.008, mx1 + 0.008, 3.67, 3.695, mz0 - 0.008, mz1 + 0.008, M.bronzeFrame, { cast: true, name: "w2-monolith-cap" });
+    // two works: cc-14 on the west face (greets you from the portal), cc-15 on the east face
+    const faces = [
+      { id: "cc-14", sign: -1, xf: mx0, yaw: -PI / 2 },
+      { id: "cc-15", sign: 1, xf: mx1, yaw: PI / 2 },
+    ];
+    for (const f of faces) {
+      const wk = WORKS.find((w) => w.id === f.id);
+      if (!wk) continue;
+      const cy = NC.cy, cz = W2.zC;
+      const bw = wk.w + 0.14, bh = wk.h + 0.14;
+      // backplate proud 14 mm; art 4 mm in front of it
+      box(G.props, Math.min(f.xf, f.xf + f.sign * 0.014), Math.max(f.xf, f.xf + f.sign * 0.014), cy - bh / 2, cy + bh / 2, cz - bw / 2, cz + bw / 2, M.bronzeFrame, { cast: true, name: "w2-backplate" });
+      const artX = f.xf + f.sign * 0.018;
+      addArt(wk, [artX, cy, cz], f.yaw);
+      // wash glow behind the backplate
+      planeXY(G.decal, cz - bw / 2 - 0.20, cz + bw / 2 + 0.20, cy - bh / 2 - 0.22, cy + bh / 2 + 0.22, 0, glowRectMaterial(0xffedcf, 0.20, 0.36, 0.32, 1.5), { order: 2, name: "decal-w2-niche" });
+      const gd = G.decal.children[G.decal.children.length - 1];
+      gd.geometry.dispose();
+      gd.geometry = new THREE.PlaneGeometry(0.78, 0.96);
+      gd.position.set(f.xf + f.sign * 0.002, cy, cz);
+      gd.rotation.y = f.yaw;
+      // bronze label plaque on the monolith 0.60 m above the floor + pale label
+      box(G.props, Math.min(f.xf, f.xf + f.sign * 0.015), Math.max(f.xf, f.xf + f.sign * 0.015), 0.515, 0.685, cz - 0.15, cz + 0.15, M.bronzePlate, { cast: true, name: "w2-label-plate" });
+      addLabel(wk, f.xf + f.sign * 0.0175, 0.60, cz, f.yaw);
+      // linear light bar at the top of the face, washing it downward
+      const armX0 = Math.min(f.xf, f.xf + f.sign * 0.22), armX1 = Math.max(f.xf, f.xf + f.sign * 0.22);
+      box(G.props, armX0, armX1, 3.30, 3.33, cz - 0.15, cz + 0.15, M.bronzeFrame, { cast: true, name: "w2-light-arm" });
+      box(G.props, Math.min(f.xf, f.xf + f.sign * 0.20), Math.max(f.xf, f.xf + f.sign * 0.20), 3.292, 3.30, cz - 0.11, cz + 0.11, M.warmWash, { name: "w2-light-bar" });
+      // model
+      const dist = viewDistFor(wk);
+      registerModel(wk, [artX, cy, cz], f.yaw, dist, [artX + f.sign * dist, cz], "room2");
+    }
+  }
+
+  /* ======================================================================
      7. WATER SURFACES + floor reflection overlay (RT targets)
      ====================================================================== */
   const drawSize = renderer.getDrawingBufferSize(new THREE.Vector2());
@@ -944,7 +1422,8 @@ export function buildMuseum({ scene, renderer, images }) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera;
-  sc.left = -15; sc.right = 15; sc.top = 17; sc.bottom = -17; sc.near = 5; sc.far = 120;
+  sc.left = -30; sc.right = 30; sc.top = 27; sc.bottom = -27; sc.near = 5; sc.far = 140;
+  sc.updateProjectionMatrix();
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.028;
   scene.add(sun); scene.add(sun.target);
@@ -972,6 +1451,37 @@ export function buildMuseum({ scene, renderer, images }) {
   const corrLight = new THREE.PointLight(0xf4f6f8, 1.6, 9, 1.9);
   corrLight.position.set(0, 3.35, 6.6);
   scene.add(corrLight);
+
+  // ---- Wing II interior light: soft, indirect, falling from the linear slots ----
+  // threshold vestibule — one quiet source under the slot, walls stay in shadow
+  const w2VestLight = new THREE.PointLight(0xf4f3ee, 4.0, 11, 2.0);
+  w2VestLight.position.set(5.70, 3.80, -2.70);
+  scene.add(w2VestLight);
+  // Room I (h 4.8)
+  const w2Room1a = new THREE.PointLight(0xf6f2e9, 13, 14, 2.0);
+  w2Room1a.position.set(10.05, 4.05, -2.70);
+  scene.add(w2Room1a);
+  const w2Room1b = new THREE.PointLight(0xf6f2e9, 13, 14, 2.0);
+  w2Room1b.position.set(12.45, 4.05, -2.70);
+  scene.add(w2Room1b);
+  // Room II (h 5.0) — higher, symmetric
+  const w2Room2a = new THREE.PointLight(0xf7f3ea, 15, 15, 2.0);
+  w2Room2a.position.set(16.50, 4.25, -2.70);
+  scene.add(w2Room2a);
+  const w2Room2b = new THREE.PointLight(0xf7f3ea, 15, 15, 2.0);
+  w2Room2b.position.set(18.90, 4.25, -2.70);
+  scene.add(w2Room2b);
+  // Room III (h 4.6)
+  const w2Room3a = new THREE.PointLight(0xf6f2e9, 12, 14, 2.0);
+  w2Room3a.position.set(22.50, 3.85, -2.70);
+  scene.add(w2Room3a);
+  const w2Room3b = new THREE.PointLight(0xf6f2e9, 12, 14, 2.0);
+  w2Room3b.position.set(25.45, 3.85, -2.70);
+  scene.add(w2Room3b);
+  // warm seam light at the closed Wing III door
+  const door3Light = new THREE.PointLight(0xffd3a4, 0.0, 3.0, 2.0);
+  door3Light.position.set(27.30, 1.30, -2.70);
+  scene.add(door3Light);
 
   // additive accents — grazing wash on the north wall above/beside the tablet
   {
@@ -1032,10 +1542,11 @@ export function buildMuseum({ scene, renderer, images }) {
     waterMat.uniforms.uCamPos.value.copy(camera.position);
     floorMat.uniforms.uCamPos.value.copy(camera.position);
     const pz = camera.position.z;
-    if (pz > 3.15 && (zoneIsCourtVisible(camera))) {
+    const px = camera.position.x;
+    if (pz > 3.15 && px < 4.3 && (zoneIsCourtVisible(camera))) {
       renderPlanar(waterRT, WATER_Y, _clipW, waterTexM, hideForWater(), camera);
     }
-    if (pz < 4.2) {
+    if (pz < 4.2 && px < 4.3) {
       renderPlanar(floorRT, 0.0, _clipF, floorTexM, hideForFloor(), camera);
     }
   }
@@ -1055,6 +1566,8 @@ export function buildMuseum({ scene, renderer, images }) {
     THREE, root, groups: G, tex: T, materials: M, ticks: { skyMat, waterMat, floorMat },
     waterRT, floorRT, waterMat, floorMat, workMeshes: G.props, tick, setSize,
     sun, hemi, graze, down, doorLight, corrLight,
+    w2VestLight, w2Room1a, w2Room1b, w2Room2a, w2Room2b, w2Room3a, w2Room3b, door3Light,
+    w2Model: W2_MODEL,
     work: { pos: WORK_POS.clone(), size: WORK_SIZE, view: WORK_VIEW },
   };
 }

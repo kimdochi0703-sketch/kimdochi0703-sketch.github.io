@@ -208,6 +208,236 @@ function makeStone(renderer, o) {
   };
 }
 
+/* ------------------------------------------------------ board-formed concrete */
+
+/*
+  1024² tile = 2.4 m of exposed, board-formed concrete.
+    · horizontal form boards 0.15 m (16 per tile) with a 1–2 px groove and a
+      per-board tone
+    · formwork panel joints: vertical every 1.2 m, stronger horizontal every 0.6 m
+    · tie-rod holes on a 0.6 m grid at the cell centres (u,v = 0.3, 0.9, 1.5, 2.1 m)
+      — a recessed cone with a soft drip stain below
+    · bug holes, cloud mottle, fine aggregate grain
+  Exposed concrete maps are read with world coordinates; architecture.js shifts
+  them so the tie holes sit at world coordinates ≡ 0.15 m (mod 0.6 m) and never
+  collide with the niche openings.
+*/
+function makeConcrete(renderer) {
+  const S = 1024, TILE = 2.4, PPM = S / TILE;
+  const col = canvas(S, S), rgh = canvas(S, S), nrm = canvas(S, S);
+  const cctx = col.getContext("2d"), rctx = rgh.getContext("2d"), nctx = nrm.getContext("2d");
+  const cimg = cctx.createImageData(S, S), rimg = rctx.createImageData(S, S), nimg = nctx.createImageData(S, S);
+  const cd = cimg.data, rd = rimg.data, nd = nimg.data;
+  const H = new Float32Array(S * S);
+  const seed = 401;
+  const fCloud = makeFbm(seed, 2, 4);
+  const fMid = makeFbm(seed + 13, 8, 3);
+  const fFine = makeFbm(seed + 29, 48, 2);
+  const fStreak = makeFbm(seed + 53, 20, 2);
+  const rnd = mulberry32(seed + 7);
+
+  // per-board tone (16 boards of 0.15 m, 64 px each) and per-panel tone
+  const boards = 16, bpx = S / boards;
+  const boardTone = [];
+  for (let i = 0; i < boards; i++) boardTone.push(1 + (rnd() - 0.5) * 0.07);
+  // tie holes: 4 × 4 per tile at 0.3, 0.9, 1.5, 2.1 m
+  const holes = [];
+  for (let iy = 0; iy < 4; iy++) for (let ix = 0; ix < 4; ix++) {
+    const cx = (0.3 + ix * 0.6) * PPM, cy = (0.3 + iy * 0.6) * PPM;
+    holes.push({ cx, cy, r: 0.0155 * PPM, drip: (0.03 + rnd() * 0.11) * PPM, seed: rnd() * 100 });
+  }
+  const base = [116, 111, 104];
+  const [br, bg, bb] = base;
+
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    const vpx = (y + 0.5);
+    const bi = Math.min(boards - 1, Math.floor(vpx / bpx));
+    const bt = boardTone[bi];
+    // board groove: distance (px) to the nearest board line
+    const dv = vpx % bpx;
+    const db = Math.min(dv, bpx - dv);
+    const boardGroove = 1 - smoothstep(0.6, 2.2, db);
+    // deeper horizontal panel joint every 0.6 m (every 4 boards)
+    const dp = vpx % (bpx * 4);
+    const dpj = Math.min(dp, bpx * 4 - dp);
+    const panelH = 1 - smoothstep(0.7, 3.0, dpj);
+    for (let x = 0; x < S; x++) {
+      const u = x / S, i = y * S + x;
+      // vertical formwork joint every 1.2 m (512 px)
+      const du = (x + 0.5) % 512;
+      const dvj = Math.min(du, 512 - du);
+      const panelV = 1 - smoothstep(0.7, 3.0, dvj);
+      const joint = Math.max(boardGroove * 0.52, panelH * 0.85, panelV * 0.85);
+
+      const cloud = fCloud(u, v);
+      const mid = fMid(u, v);
+      const fine = fFine(u, v);
+      const streak = fStreak(u * 0.22 + 0.37, v * 2.2);   // horizontal pulp grain
+
+      // tie holes
+      let hole = 0, holeRim = 0, drip = 0;
+      for (let k = 0; k < holes.length; k++) {
+        const h = holes[k];
+        let dx = Math.abs(x + 0.5 - h.cx); if (dx > S / 2) dx = S - dx;
+        let dy = y + 0.5 - h.cy;
+        const dyw = Math.abs(dy) > S / 2 ? (dy > 0 ? dy - S : dy + S) : dy;
+        const d = Math.hypot(dx, dyw);
+        if (d < h.r * 1.9) {
+          if (d < h.r) hole = Math.max(hole, 1 - smoothstep(h.r * 0.72, h.r, d));
+          else holeRim = Math.max(holeRim, 1 - smoothstep(h.r, h.r * 1.85, d));
+        }
+        if (dx < 4.5 && dy > 0 && dy < h.drip) {
+          drip = Math.max(drip, (1 - dx / 4.5) * (1 - dy / h.drip));
+        }
+      }
+
+      // bug holes (small voids)
+      const hv = rnd();
+      const bug = hv < 0.0045 ? 1 : 0;
+
+      // colour
+      let m = bt * (1 + 0.075 * (cloud - 0.5) * 2 + 0.04 * (mid - 0.5) * 2 + 0.03 * (streak - 0.5) * 2 + 0.025 * (fine - 0.5) * 2);
+      m *= 1 - 0.24 * joint;
+      m *= 1 - 0.10 * holeRim - 0.60 * hole - 0.07 * drip;
+      if (bug) m *= 0.88;
+      // faint cool/warm drift
+      const drift = (cloud - 0.5) * 0.035;
+      cd[i * 4] = Math.max(0, Math.min(255, br * m * (1 + drift)));
+      cd[i * 4 + 1] = Math.max(0, Math.min(255, bg * m));
+      cd[i * 4 + 2] = Math.max(0, Math.min(255, bb * m * (1 - drift * 1.4)));
+      cd[i * 4 + 3] = 255;
+
+      // height 0..1
+      let hh = 0.60 + 0.14 * (cloud - 0.5) + 0.08 * (mid - 0.5) + 0.05 * (fine - 0.5) + 0.04 * (streak - 0.5)
+        - 0.16 * boardGroove - 0.26 * Math.max(panelH, panelV) - 0.12 * holeRim - 0.55 * hole - (bug ? 0.20 : 0);
+      H[i] = hh;
+
+      // roughness
+      const rb = 0.86 + 0.055 * (cloud - 0.5) * 2 + 0.03 * (mid - 0.5) + 0.09 * Math.max(panelH, panelV, boardGroove) + 0.10 * hole + (bug ? 0.06 : 0);
+      const rv = Math.max(0, Math.min(255, rb * 255));
+      rd[i * 4] = rv; rd[i * 4 + 1] = rv; rd[i * 4 + 2] = rv; rd[i * 4 + 3] = 255;
+    }
+  }
+  const nStr = 2.3;
+  for (let y = 0; y < S; y++) {
+    const y0 = (y - 1 + S) % S, y1 = (y + 1) % S;
+    for (let x = 0; x < S; x++) {
+      const x0 = (x - 1 + S) % S, x1 = (x + 1) % S;
+      const gx = (H[y * S + x0] - H[y * S + x1]) * nStr * 5.0;
+      const gy = (H[y0 * S + x] - H[y1 * S + x]) * nStr * 5.0;
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+      const i = (y * S + x) * 4;
+      nd[i] = (gx * inv * 0.5 + 0.5) * 255;
+      nd[i + 1] = (gy * inv * 0.5 + 0.5) * 255;
+      nd[i + 2] = (inv * 0.5 + 0.5) * 255;
+      nd[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cimg, 0, 0);
+  rctx.putImageData(rimg, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  return {
+    map: toTex(col, renderer, { srgb: true }),
+    roughnessMap: toTex(rgh, renderer, { srgb: false }),
+    normalMap: toTex(nrm, renderer, { srgb: false }),
+  };
+}
+
+/* --------------------------------------------------------------- travertine */
+
+/*
+  1024² tile = 2.4 m of honed travertine: long horizontal strata (thin 1–3 px
+  bands), elongated vapour pits, soft cloud. Optional 1.2 m slab joints for floors.
+*/
+function makeTravertine(renderer, o = {}) {
+  const S = 1024, TILE = 2.4, PPM = S / TILE;
+  const col = canvas(S, S), rgh = canvas(S, S), nrm = canvas(S, S);
+  const cctx = col.getContext("2d"), rctx = rgh.getContext("2d"), nctx = nrm.getContext("2d");
+  const cimg = cctx.createImageData(S, S), rimg = rctx.createImageData(S, S), nimg = nctx.createImageData(S, S);
+  const cd = cimg.data, rd = rimg.data, nd = nimg.data;
+  const H = new Float32Array(S * S);
+  const seed = o.seed || 733;
+  const fCloud = makeFbm(seed, 2, 4);
+  const fMid = makeFbm(seed + 17, 8, 3);
+  const fFine = makeFbm(seed + 31, 40, 2);
+  const fGrain = makeFbm(seed + 47, 24, 2);
+  const fBand = makeFbm(seed + 61, 6, 3);
+  const fPit = makeFbm(seed + 79, 40, 2);
+  const rnd = mulberry32(seed + 3);
+  const base = o.base || [186, 174, 154];
+  const [br, bg, bb] = base;
+  const joints = !!o.joints;            // 1.2 m slabs (2 × 2 per tile)
+  const jointPx = o.jointPx != null ? o.jointPx : 2.4;
+  const jointDark = o.jointDark != null ? o.jointDark : 0.32;
+  const roughBase = o.rough != null ? o.rough : 0.68;
+  const tone2 = joints ? [[1.0, 1.012], [0.988, 1.004]] : [[1, 1], [1, 1]];
+
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    for (let x = 0; x < S; x++) {
+      const u = x / S, i = y * S + x;
+      const cloud = fCloud(u, v);
+      const mid = fMid(u, v);
+      const fine = fFine(u, v);
+      // gentle horizontal strata: wide bands warped slowly along u
+      const band = fBand(u * 0.16 + mid * 0.06, v * 2.6 + cloud * 0.20);
+      // fine horizontal grain (long along u, thin in v)
+      const grain = fGrain(u * 0.45 + 0.13, v * 11.0);
+      // tiny vapour pits: short dashes ~5 cm × 6 mm, sparse
+      const p = fPit(u * 1.1 + 0.2, v * 12.0 + mid * 0.2);
+      const pit = p > 0.742 ? Math.min(1, (p - 0.742) / 0.05) : 0;
+      const speck = rnd() < 0.0016 ? 1 : 0;
+
+      let joint = 0;
+      if (joints) {
+        const ddx = Math.min((x + 0.5) % 512, 512 - (x + 0.5) % 512);
+        const ddy = Math.min((y + 0.5) % 512, 512 - (y + 0.5) % 512);
+        joint = 1 - smoothstep(jointPx * 0.5, jointPx * 1.15, Math.min(ddx, ddy));
+      }
+      const tone = tone2[Math.floor(y / 512) % 2][Math.floor(x / 512) % 2];
+      let m = tone * (1 + 0.045 * (cloud - 0.5) * 2 + 0.028 * (mid - 0.5) * 2 + 0.018 * (band - 0.5) * 2
+        + 0.024 * (grain - 0.5) * 2 + 0.016 * (fine - 0.5) * 2);
+      m *= 1 - 0.08 * pit - (speck ? 0.10 : 0);
+      m *= 1 - jointDark * joint;
+      cd[i * 4] = Math.max(0, Math.min(255, br * m));
+      cd[i * 4 + 1] = Math.max(0, Math.min(255, bg * m * 1.006));
+      cd[i * 4 + 2] = Math.max(0, Math.min(255, bb * m * 1.012));
+      cd[i * 4 + 3] = 255;
+
+      const hh = 0.62 + 0.025 * (band - 0.5) + 0.05 * (cloud - 0.5) + 0.03 * (mid - 0.5)
+        + 0.035 * (grain - 0.5) + 0.02 * (fine - 0.5) - 0.16 * pit - (speck ? 0.12 : 0) - 0.55 * joint;
+      H[i] = hh;
+      const rb = roughBase + 0.045 * (cloud - 0.5) * 2 + 0.02 * (band - 0.5) + 0.10 * pit + (joints ? 0.20 * joint : 0);
+      const rv = Math.max(0, Math.min(255, rb * 255));
+      rd[i * 4] = rv; rd[i * 4 + 1] = rv; rd[i * 4 + 2] = rv; rd[i * 4 + 3] = 255;
+    }
+  }
+  const nStr = 1.1;
+  for (let y = 0; y < S; y++) {
+    const y0 = (y - 1 + S) % S, y1 = (y + 1) % S;
+    for (let x = 0; x < S; x++) {
+      const x0 = (x - 1 + S) % S, x1 = (x + 1) % S;
+      const gx = (H[y * S + x0] - H[y * S + x1]) * nStr * 5.0;
+      const gy = (H[y0 * S + x] - H[y1 * S + x]) * nStr * 5.0;
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+      const i = (y * S + x) * 4;
+      nd[i] = (gx * inv * 0.5 + 0.5) * 255;
+      nd[i + 1] = (gy * inv * 0.5 + 0.5) * 255;
+      nd[i + 2] = (inv * 0.5 + 0.5) * 255;
+      nd[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cimg, 0, 0);
+  rctx.putImageData(rimg, 0, 0);
+  nctx.putImageData(nimg, 0, 0);
+  return {
+    map: toTex(col, renderer, { srgb: true }),
+    roughnessMap: toTex(rgh, renderer, { srgb: false }),
+    normalMap: toTex(nrm, renderer, { srgb: false }),
+  };
+}
+
 /* ----------------------------------------------------------- brushed metal */
 
 function makeBrushed(renderer, { seed = 5, size = 512, base = 205, streak = 22 } = {}) {
@@ -298,14 +528,32 @@ function wrapLines(ctx, text, maxWidth) {
 }
 
 function wrapKo(ctx, text, maxWidth) {
-  // Korean: break by syllable when needed
+  // Korean: break between words (eojeol); only split by syllable if a word is longer than the line
   const lines = []; let cur = "";
-  for (const ch of Array.from(text)) {
-    const t = cur + ch;
-    if (ctx.measureText(t).width > maxWidth && cur) { lines.push(cur); cur = ch; } else cur = t;
+  for (const w of text.split(" ")) {
+    const t = cur ? cur + " " + w : w;
+    if (ctx.measureText(t).width <= maxWidth) { cur = t; continue; }
+    if (cur) { lines.push(cur); cur = ""; }
+    if (ctx.measureText(w).width <= maxWidth) { cur = w; continue; }
+    for (const ch of Array.from(w)) {
+      if (ctx.measureText(cur + ch).width > maxWidth && cur) { lines.push(cur); cur = ch; } else cur += ch;
+    }
   }
   if (cur) lines.push(cur);
   return lines;
+}
+
+function spacedFit(ctx, text, x, y, sp, maxWidth, fontFor, px, minPx = 16) {
+  let size = px, spacing = sp;
+  for (;;) {
+    ctx.font = fontFor(size);
+    let total = 0;
+    for (const ch of Array.from(text)) total += ctx.measureText(ch).width + spacing;
+    total -= spacing;
+    if (total <= maxWidth || size <= minPx) break;
+    size -= 1; spacing = Math.max(0.6, spacing * 0.95);
+  }
+  spaced(ctx, text, x, y, spacing);
 }
 
 function spaced(ctx, text, x, y, sp, align = "left") {
@@ -370,6 +618,11 @@ export function createTextures(renderer) {
     mottle: 0.09, grain: 0.07, vein: { amp: 0.02, freq: 4, sharp: 5 }, pores: 0.01,
     normalStrength: 1.6, rough: { base: 0.85, var: 0.06, vein: 0.01, joint: 0 },
   });
+  // exposed board-formed concrete — 2.4 m tile (tie holes on the 0.6 m grid)
+  T.concrete = makeConcrete(renderer);
+  // honed travertine — wall / niche / monolith (no joints) and floor (1.2 m slabs)
+  T.travertine = makeTravertine(renderer, { seed: 733, rough: 0.70, joints: false });
+  T.travFloor = makeTravertine(renderer, { seed: 811, rough: 0.55, joints: true });
   T.brushed = makeBrushed(renderer, { seed: 5, size: 512, base: 208, streak: 16 });
   T.steel = makeBrushed(renderer, { seed: 9, size: 256, base: 120, streak: 10 });
   T.frit = makeFrit(renderer);
@@ -404,8 +657,18 @@ export function createMaterials(renderer, T) {
   });
   M.podium = std({ color: 0xa8a8a4, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.2 });
   M.emissiveWhite = new THREE.MeshBasicMaterial({ color: 0xfbfaf5, toneMapped: false });
+  M.emissiveWhiteDS = new THREE.MeshBasicMaterial({ color: 0xfbfaf5, toneMapped: false, side: THREE.DoubleSide });
   M.warmSeam = new THREE.MeshBasicMaterial({ color: 0xffcf9a, toneMapped: false });
   M.dark = std({ color: 0x0a0a0b, roughness: 0.95, metalness: 0.0 });
+  // ---- Wing II materials: exposed concrete, travertine, bronze frames, reflectors ----
+  M.concrete = std({ map: T.concrete.map, normalMap: T.concrete.normalMap, normalScale: new THREE.Vector2(0.85, 0.85), roughnessMap: T.concrete.roughnessMap, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.28 });
+  M.travertine = std({ map: T.travertine.map, normalMap: T.travertine.normalMap, normalScale: new THREE.Vector2(0.34, 0.34), roughnessMap: T.travertine.roughnessMap, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.42 });
+  M.travFloor = std({ map: T.travFloor.map, normalMap: T.travFloor.normalMap, normalScale: new THREE.Vector2(0.32, 0.32), roughnessMap: T.travFloor.roughnessMap, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.62 });
+  M.bronzeFrame = std({ color: 0x3a3128, metalness: 0.66, roughness: 0.46, envMapIntensity: 1.05 });
+  M.reflector = std({ map: T.brushed.map, color: 0xe8eaec, metalness: 0.66, roughness: 0.30, roughnessMap: T.brushed.map, envMapIntensity: 1.5, emissive: 0x4c4f52, emissiveIntensity: 0.55 });
+  M.warmWash = new THREE.MeshBasicMaterial({ color: 0xfff0d8, toneMapped: false });
+  M.warmWashCool = new THREE.MeshBasicMaterial({ color: 0xf4f2ec, toneMapped: false });
+  M.bronzePlate = std({ color: 0x2c251f, metalness: 0.58, roughness: 0.5, envMapIntensity: 0.9 });
   return M;
 }
 
@@ -503,7 +766,8 @@ export function makeEntrySignTexture() {
   return toTex(c, null, { srgb: true, repeat: false });
 }
 
-export function makePortalPlateTexture() {
+export function makePortalPlateTexture(series = null) {
+  // entrance plate at the open Wing I → Wing II portal (now open: 23 works)
   const W = 768, H = 540;
   const c = canvas(W, H), ctx = c.getContext("2d");
   ctx.fillStyle = "#22201d";
@@ -521,12 +785,64 @@ export function makePortalPlateTexture() {
   ctx.fillText("Delegated Consciousness", 52, 316);
   ctx.fillStyle = "rgba(236,231,217,.26)";
   ctx.fillRect(52, 360, W - 104, 2);
-  ctx.fillStyle = "rgba(236,231,217,.72)";
+  ctx.fillStyle = "rgba(236,231,217,.78)";
   ctx.font = `400 34px ${SERIF}`;
-  ctx.fillText("다음 전시  —  Forthcoming", 52, 432);
+  ctx.fillText("2026 — 진행 중 · 23점", 52, 428);
   ctx.fillStyle = "rgba(236,231,217,.5)";
   ctx.font = `500 24px ${SANS}`;
-  spaced(ctx, "2026 — ONGOING  ·  23 WORKS", 52, 490, 3.2);
+  spaced(ctx, "THRESHOLD → ROOMS I–III", 52, 488, 3.2);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makePortal3PlateTexture(tp) {
+  // closed portal at the end of Room III — the next wing, forthcoming
+  const W = 768, H = 540;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.fillStyle = "#22201d";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(233,228,214,.20)"; ctx.lineWidth = 2;
+  ctx.strokeRect(9, 9, W - 18, H - 18);
+  ctx.fillStyle = "#b79a6e";
+  ctx.font = `500 30px ${SANS}`;
+  spaced(ctx, "제3관  ·  WING III", 54, 100, 5.0);
+  ctx.fillStyle = "#ece7d9";
+  const ko = (tp && tp.name && tp.name.ko) || "";
+  let size = 92;
+  for (;;) { ctx.font = `400 ${size}px ${SERIF}`; if (ctx.measureText(ko).width <= W - 104 || size <= 40) break; size -= 4; }
+  ctx.fillText(ko, 50, 236);
+  ctx.fillStyle = "rgba(236,231,217,.72)";
+  const en = (tp && tp.name && tp.name.en) || "";
+  let es = 46;
+  for (;;) { ctx.font = `italic 400 ${es}px ${SERIF}`; if (ctx.measureText(en).width <= W - 104 || es <= 24) break; es -= 2; }
+  ctx.fillText(en, 52, 316);
+  ctx.fillStyle = "rgba(236,231,217,.26)";
+  ctx.fillRect(52, 360, W - 104, 2);
+  ctx.fillStyle = "rgba(236,231,217,.78)";
+  ctx.font = `400 36px ${SERIF}`;
+  ctx.fillText("다음 전시  —  Forthcoming", 52, 428);
+  ctx.fillStyle = "rgba(236,231,217,.5)";
+  ctx.font = `500 23px ${SANS}`;
+  spaced(ctx, "WING III  ·  IN PREPARATION", 52, 488, 3.2);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makeRoomPlateTexture(room) {
+  // small bronze room plate beside each deep portal in Wing II
+  const W = 768, H = 360;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.fillStyle = "#2c251f";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(233,228,214,.18)"; ctx.lineWidth = 2;
+  ctx.strokeRect(8, 8, W - 16, H - 16);
+  ctx.fillStyle = "#b79a6e";
+  ctx.font = `500 26px ${SANS}`;
+  spaced(ctx, room.eyebrow, 46, 82, 4.2);
+  ctx.fillStyle = "#ece7d9";
+  ctx.font = `400 82px ${SERIF}`;
+  ctx.fillText(room.ko, 44, 196);
+  ctx.fillStyle = "rgba(236,231,217,.68)";
+  ctx.font = `italic 400 38px ${SERIF}`;
+  ctx.fillText(room.en, 46, 272);
   return toTex(c, null, { srgb: true, repeat: false });
 }
 
@@ -541,6 +857,77 @@ export function makeWallSignTexture() {
   ctx.fillStyle = INK_SOFT;
   ctx.font = `italic 400 34px ${SERIF}`;
   ctx.fillText("The Corridor of Contours", 8, 122);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+/* ---- Wing II typographic maps (pale ink for concrete / bronze) ---- */
+
+const PALE = "rgba(236,231,219,0.95)";
+const PALE_SOFT = "rgba(236,231,219,0.64)";
+
+export function makeLabelTextureCC(work, total = 24) {
+  const W = 768, H = 435;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = PALE;
+  ctx.font = `400 50px ${SERIF}`;
+  ctx.fillText(work.title.ko, 10, 78);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 36px ${SERIF}`;
+  ctx.fillText(work.title.en, 10, 132);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(10, 168, W - 20, 2);
+  ctx.fillStyle = PALE;
+  // medium line, auto-fitted
+  let ms = 26;
+  const med = `2026  ·  ${work.medium.ko}  ·  ${work.medium.en.toUpperCase()}`;
+  for (;;) { ctx.font = `500 ${ms}px ${SANS}`; if (ctx.measureText(med).width <= W - 20 || ms <= 15) break; ms -= 1; }
+  spaced(ctx, med, 10, 224, 1.8);
+  // dimensions line, auto-fitted
+  let ds = 34;
+  const dims = work.dims.ko;
+  for (;;) { ctx.font = `400 ${ds}px ${SERIF}`; if (ctx.measureText(dims).width <= W - 20 || ds <= 17) break; ds -= 1; }
+  ctx.fillText(dims, 10, 290);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `400 22px ${SANS}`;
+  spaced(ctx, `WING II  ·  위임된 의식  ·  ${work.no} / ${total}`, 10, 366, 2.6);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makeSeriesWallTextTexture(series) {
+  // 《위임된 의식》 series text in full — Korean and English, verbatim
+  const W = 1024, H = 1280;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const x = 74;
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "제2관  ·  연작 02  —  WING II · SERIES 02", x, 96, 4.2, W - x * 2, (s) => `500 ${s}px ${SANS}`, 25, 16);
+  ctx.fillStyle = PALE;
+  ctx.font = `400 132px ${SERIF}`;
+  ctx.fillText(series.name.ko, x - 4, 262);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 50px ${SERIF}`;
+  ctx.fillText(series.name.en, x, 338);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(x, 386, W - x * 2, 2);
+  // Korean note — two paragraphs, verbatim
+  ctx.fillStyle = PALE;
+  ctx.font = `400 36px ${SERIF}`;
+  let y = 470;
+  for (const s of series.text.ko.slice(2)) {
+    for (const line of wrapKo(ctx, s, W - x * 2 - 10)) { ctx.fillText(line, x, y); y += 54; }
+    y += 20;
+  }
+  y += 26;
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 29px ${SERIF}`;
+  for (const s of series.text.en.slice(2)) {
+    for (const line of wrapLines(ctx, s, W - x * 2 - 26)) { ctx.fillText(line, x, y); y += 40; }
+    y += 14;
+  }
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "위임된 의식 — DELEGATED CONSCIOUSNESS  ·  2026 — ONGOING  ·  23 WORKS", x, H - 46, 2.4, W - x * 2, (s) => `500 ${s}px ${SANS}`, 22, 14);
   return toTex(c, null, { srgb: true, repeat: false });
 }
 

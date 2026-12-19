@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>이지환 — 3D 미술관 V6 · 제1관 《Frame》</title>
-<meta name="description" content="이지환(Lee Ji Hwan) 전용 3D 미술관 V6 · 제1관 《Frame》 — 윤곽의 회랑. 낮은 캐노피와 수반, 프릿 유리와 매트 블랙 스틸 멀리언의 프레이밍 회랑, 5.4 m 석회암 전시실의 《Frame – 우리는 늘 갇혀 있다》(2026, 혼합매체, 90 × 120 cm, 실측 크기 그대로).">
+<title>이지환 — 3D 미술관 V6 · 제1관 《Frame》 · 제2관 《위임된 의식》</title>
+<meta name="description" content="이지환(Lee Ji Hwan) 전용 3D 미술관 V6 · 제1관 《Frame》과 제2관 《위임된 의식 / Delegated Consciousness》 23점. 수반 마당과 프릿 유리 회랑, 5.4 m 석회암 전시실을 지나 열린 동쪽 포털 너머 노출 콘크리트·트래버틴·브론즈의 전이 전실과 제1~3실이 이어진다. 모든 작품은 실측 치수 그대로 걸려 있다.">
 <link rel="canonical" href="https://studio-ezy.com/museum/">
-<meta property="og:title" content="이지환 — 3D 미술관 V6 · 제1관 《Frame》">
-<meta property="og:description" content="낮은 캐노피와 수반, 프릿 유리의 프레이밍 회랑, 5.4 m 석회암 전시실의 《Frame – 우리는 늘 갇혀 있다》. 걸어 다니며 보는 이지환(Lee Ji Hwan)의 3D 미술관.">
+<meta property="og:title" content="이지환 — 3D 미술관 V6 · 제1관 《Frame》 · 제2관 《위임된 의식》">
+<meta property="og:description" content="수반 마당과 프릿 유리 회랑, 5.4 m 석회암 전시실의 제1관 《Frame》과 노출 콘크리트·트래버틴·브론즈의 전이 전실과 제1~3실에 걸린 제2관 《위임된 의식》 23점 — 총 24점을 걸어 다니며 보는 이지환(Lee Ji Hwan)의 3D 미술관.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studio-ezy.com/museum/">
 <meta name="theme-color" content="#0A0908">
@@ -28,15 +28,15 @@
 </head>
 <body>
 
-<canvas id="scene" aria-label="이지환 — 3D 미술관 V6, 제1관 Frame. 드래그하여 둘러보고, 바닥을 클릭해 걸으며, 작품을 클릭해 살펴봅니다."></canvas>
+<canvas id="scene" aria-label="이지환 — 3D 미술관 V6, 제1관 Frame과 제2관 위임된 의식. 드래그하여 둘러보고, 바닥을 클릭해 걸으며, 작품을 클릭해 살펴봅니다."></canvas>
 <div id="vignette" aria-hidden="true"></div>
 
 <!-- loading veil -->
 <div id="veil" aria-hidden="true">
   <div class="veil__in">
-    <p class="veil__label"><span class="lang-en" lang="en">3D museum · V6 · Wing I · 2026</span><span class="lang-ko" lang="ko">3D 미술관 · V6 · 제1관 · 2026</span></p>
+    <p class="veil__label"><span class="lang-en" lang="en">3D museum · V6 · Wings I–II · 2026</span><span class="lang-ko" lang="ko">3D 미술관 · V6 · 제1관 · 제2관 · 2026</span></p>
     <p class="veil__word"><span class="lang-en" lang="en">Lee Ji Hwan</span><span class="lang-ko" lang="ko">이지환</span></p>
-    <p class="veil__line"><span class="lang-en" lang="en">Wing I — Frame · The Corridor of Contours</span><span class="lang-ko" lang="ko">제1관 — Frame · 윤곽의 회랑</span></p>
+    <p class="veil__line"><span class="lang-en" lang="en">Wing I Frame — Wing II Delegated Consciousness</span><span class="lang-ko" lang="ko">제1관 Frame — 제2관 위임된 의식</span></p>
     <div class="veil__bar"><span id="veil-fill"></span></div>
     <p class="veil__status"><span class="lang-en" lang="en">Entering</span><span class="lang-ko" lang="ko">들어가는 중</span></p>
   </div>
@@ -46,7 +46,7 @@
 <header id="topbar">
   <button id="brand" type="button" aria-label="처음 입구로">
     <span class="brand__word">Lee Ji Hwan</span>
-    <span class="brand__sub"><span class="lang-en" lang="en">3D Museum · Wing I · Frame</span><span class="lang-ko" lang="ko">3D 미술관 · 제1관 · Frame</span></span>
+    <span class="brand__sub"><span class="lang-en" lang="en">3D Museum · Wings I–II</span><span class="lang-ko" lang="ko">3D 미술관 · 제1관 · 제2관</span></span>
   </button>
   <div class="topbar__right">
     <div class="lang" role="group" aria-label="Language / 언어">
@@ -67,6 +67,14 @@
   <span id="zone-ko" class="zone__t zone__t--ko"></span>
 </div>
 
+<!-- Wing II room jump (only inside the threshold / Rooms I–III) -->
+<nav id="roomnav" aria-label="제2관 전실과 방 이동" hidden>
+  <button type="button" class="room-btn" data-roomview="threshold"><span class="lang-en" lang="en" data-en="Threshold" data-ko="전이 전실">전이 전실</span></button>
+  <button type="button" class="room-btn" data-roomview="room1"><span class="lang-en" lang="en" data-en="Room I" data-ko="제1실">제1실</span></button>
+  <button type="button" class="room-btn" data-roomview="room2"><span class="lang-en" lang="en" data-en="Room II" data-ko="제2실">제2실</span></button>
+  <button type="button" class="room-btn" data-roomview="room3"><span class="lang-en" lang="en" data-en="Room III" data-ko="제3실">제3실</span></button>
+</nav>
+
 <!-- hover tip -->
 <div id="hoverTip" aria-hidden="true"><span id="hoverTip-n"></span><span id="hoverTip-t"></span></div>
 
@@ -82,13 +90,16 @@
     <button type="button" class="wing-btn" data-view="court"><span class="wing-n">0</span><span class="wing-t"><span class="lang-en" lang="en">Water Court</span><span class="lang-ko" lang="ko">수반</span></span></button>
     <button type="button" class="wing-btn" data-view="corridor"><span class="wing-n">1</span><span class="wing-t"><span class="lang-en" lang="en">Framing</span><span class="lang-ko" lang="ko">회랑</span></span></button>
     <button type="button" class="wing-btn" data-view="frame"><span class="wing-n">2</span><span class="wing-t"><span class="lang-en" lang="en">Frame</span><span class="lang-ko" lang="ko">Frame</span></span></button>
+    <button type="button" class="wing-btn" data-view="wing2"><span class="wing-n">3</span><span class="wing-t"><span class="lang-en" lang="en">Delegated Consciousness</span><span class="lang-ko" lang="ko">위임된 의식</span></span></button>
   </div>
   <span class="rail__sep" aria-hidden="true"></span>
   <div class="rail__works" role="group" aria-label="작품 정보">
+    <button type="button" class="rail-arrow" id="work-prev" aria-label="이전 작품"><span aria-hidden="true">‹</span></button>
     <button id="work-chip" title="작품 정보 열기">
-      <span id="work-count">01 / 01</span>
+      <span id="work-count">01 / 24</span>
       <span id="work-name"></span>
     </button>
+    <button type="button" class="rail-arrow" id="work-next" aria-label="다음 작품"><span aria-hidden="true">›</span></button>
   </div>
 </nav>
 
