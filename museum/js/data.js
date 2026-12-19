@@ -1559,8 +1559,8 @@ export const STR = {
   "ko": "3D 미술관 · V6 · 제1관 · 제2관 · 제3관 · 2026"
  },
  "veilLine": {
-  "en": "Wing I Frame — Wing II Delegated Consciousness — Wing III Tremors",
-  "ko": "제1관 Frame — 제2관 위임된 의식 — 제3관 무수한 입자의 떨림"
+  "en": "Wings I–IV · Wing IV The Inventory, all 1,632 works",
+  "ko": "제1관 Frame — 제2관 위임된 의식 — 제3관 무수한 입자의 떨림 — 제4관 전작 아카이브 1,632점"
  },
  "veilStatus": {
   "en": "Entering",
@@ -1630,6 +1630,14 @@ export const STR = {
   "w3portal4": {
    "en": "Portal to Wing IV",
    "ko": "제4관으로의 포털"
+  },
+  "w4th": {
+   "en": "Wing IV · Threshold",
+   "ko": "제4관 · 문턱"
+  },
+  "w4hall": {
+   "en": "Wing IV · The Inventory — 1,632 Works",
+   "ko": "제4관 · 전작 아카이브 홀 — 1,632점"
   }
  },
  "nav": [

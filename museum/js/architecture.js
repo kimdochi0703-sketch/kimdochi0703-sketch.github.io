@@ -32,9 +32,11 @@ import {
   createTextures, createMaterials, makeLabelTexture, makeLabelTextureCC, makeLabelTextureW3, makeWallTextTexture,
   makeSeriesWallTextTexture, makeSeriesWallTextTPTexture, makeSilenceWallTextTexture, makeEntrySignTexture,
   makePortalPlateTexture, makePortal3PlateTexture, makePortal4PlateTexture,
-  makeRoomPlateTexture, mulberry32, smoothstep,
+  makeRoomPlateTexture, makeInventoryWallTextTexture, makeArchivePlaqueTexture, mulberry32, smoothstep,
 } from "./textures.js";
 import { WORKS, SERIES, TOTAL } from "./data.js";
+import { W4 } from "./layout_w4.js";
+import { ARCHIVE, ARCHIVE_SHEETS } from "./data_w4.js";
 
 const PI = Math.PI;
 
@@ -126,9 +128,28 @@ export const VIEWS = {
   w3silEast: { pos: [42.85, EYE, 3.50], yaw: -PI / 2, pitch: 0.035 },      // field-void on the slate panel (east wall)
   w3silPanel: { pos: [42.70, EYE, 2.45], yaw: -2.02, pitch: 0.04 },        // slate panel in the charred wall, angled
   w3silText: { pos: [43.70, EYE, 4.50], yaw: 0.0, pitch: 0.10 },           // 《장과 공》 · 《실루엣》 text on the charred north wall
-  w3portal4: { pos: [42.00, EYE, 2.60], yaw: PI, pitch: 0.085 },           // the closed Wing IV portal
+  w3portal4: { pos: [42.00, EYE, 2.60], yaw: PI, pitch: 0.085 },           // the opened Wing IV portal
   w3portal4b: { pos: [40.35, EYE, 4.60], yaw: 3.02, pitch: -0.02 },        // the 제4관 plate beside the portal
-  w3silCeil: { pos: [42.00, EYE, 3.60], yaw: PI, pitch: 0.95 }             // slate ceiling of the silence room
+  w3silCeil: { pos: [42.00, EYE, 3.60], yaw: PI, pitch: 0.95 },            // slate ceiling of the silence room
+
+  // ---- Wing IV — threshold slot → 25 m Inventory atrium → south tower wall ----
+  wing4:      { pos: [42.00, EYE, 8.60], yaw: PI, pitch: 0.06 },            // inside the slot, toward the hall
+  w4threshold:{ pos: [42.00, EYE, 8.20], yaw: PI, pitch: 0.05 },
+  w4entry:    { pos: [42.00, EYE, 13.40], yaw: PI, pitch: 0.42 },           // first step into the atrium
+  w4atrium:   { pos: [42.00, EYE, 22.00], yaw: PI, pitch: 0.46 },           // mid-nave, the whole tower wall
+  w4tower:    { pos: [42.00, EYE, 36.20], yaw: PI, pitch: 0.44 },           // in front of the south tower wall
+  w4north:    { pos: [42.00, EYE, 22.00], yaw: 0.0, pitch: 0.34 },          // looking back to the entry wall
+  w4west:     { pos: [30.60, EYE, 19.50], yaw: PI / 2, pitch: 0.30 },       // west wall bays
+  w4east:     { pos: [53.40, EYE, 19.50], yaw: -PI / 2, pitch: 0.30 },      // east wall bays
+  w4cantE:    { pos: [42.60, EYE, 19.50], yaw: -PI / 2, pitch: 0.52 },      // cantilever box E1
+  w4cantW:    { pos: [42.60, EYE, 27.50], yaw: PI / 2, pitch: 0.58 },       // cantilever box W1
+  w4cantE2:   { pos: [42.60, EYE, 35.30], yaw: -PI / 2, pitch: 0.62 },      // cantilever box E2
+  w4towerT1:  { pos: [36.55, EYE, 17.50], yaw: PI, pitch: 0.40 },           // suspended archive tower T1
+  w4towerT2:  { pos: [46.45, EYE, 23.00], yaw: PI, pitch: 0.40 },           // suspended archive tower T2
+  w4mirror:   { pos: [42.00, EYE, 17.00], yaw: PI, pitch: -0.06 },          // the mirror floor
+  w4sky:      { pos: [42.00, EYE, 20.00], yaw: PI, pitch: 0.95 },           // coffered skylights and light shafts
+  w4bridge:   { pos: [42.00, EYE, 40.00], yaw: 0.0, pitch: 0.50 },          // the black steel sky bridge crossing the nave, seen from the south
+  w4plaque:   { pos: [42.00, EYE, 31.00], yaw: PI, pitch: 0.62 }            // the 1,632 plaque above the tower wall
 };
 
 /* ------------------------------------------------------------- navigation */
@@ -156,6 +177,9 @@ export const NAV_RECTS = [
   { id: "w3pass", x0: 41.33, x1: 42.67, z0: 0.30, z1: 0.90 },
   { id: "w3sil", x0: 39.30, x1: 44.70, z0: 0.90, z1: 6.10 },
   { id: "w3portal4", x0: 40.83, x1: 43.17, z0: 6.10, z1: 6.52 },
+  // ---- Wing IV: opened portal → threshold slot → 32 × 36 m Inventory atrium ----
+  { id: "w4th", x0: 40.83, x1: 43.17, z0: 6.52, z1: 11.50 },
+  { id: "w4hall", x0: 26.00, x1: 58.00, z0: 11.50, z1: 47.50 },
 ];
 export const NAV_BLOCKS = [
   [-1.28, 1.28, -1.17, -0.63],         // bench (Wing I)
@@ -164,6 +188,11 @@ export const NAV_BLOCKS = [
   [9.95, 12.55, -2.98, -2.42],         // bench on the axis, Room I
   [17.45, 17.95, -3.36, -2.04],        // central travertine monolith, Room II
   [37.00, 39.40, -2.93, -2.47],        // slate bench on the axis, Hall of Matter (facing garden)
+  // Wing IV — the six megastructure pillars (plinth 1.9 m square) and the six wall pilasters
+  [32.55, 34.45, 14.55, 16.45], [32.55, 34.45, 22.55, 24.45], [32.55, 34.45, 30.55, 32.45],
+  [49.55, 51.45, 14.55, 16.45], [49.55, 51.45, 22.55, 24.45], [49.55, 51.45, 30.55, 32.45],
+  [26.00, 26.40, 15.05, 15.95], [26.00, 26.40, 23.05, 23.95], [26.00, 26.40, 31.05, 31.95],
+  [57.60, 58.00, 15.05, 15.95], [57.60, 58.00, 23.05, 23.95], [57.60, 58.00, 31.05, 31.95],
 ];
 
 export function navQuery(x, z) {
@@ -181,7 +210,10 @@ export function navQuery(x, z) {
 }
 
 export function zoneOf(x, z) {
+  if (z > 11.5 && x > 25.0 && x < 59.0) return "w4hall";
   if (x > 27.72) {
+    if (z > 11.5) return "w4hall";
+    if (z > 6.52) return (x > 40.6 && x < 43.4) ? "w4th" : "w4hall";
     if (x < 30.30) return "w3threshold";
     if (z > 6.08) return "w3portal4";
     if (z > 0.30) return "w3silence";
@@ -393,6 +425,66 @@ function floorReflectionMaterial(rtTexture, textureMatrix) {
   });
 }
 
+/* Wing IV — polished black granite mirror floor: planar reflection, brighter than the honed stone */
+function mirrorFloorMaterial(rtTexture, textureMatrix, strength = 0.56) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: rtTexture }, uTextureMatrix: { value: textureMatrix },
+      uCamPos: { value: new THREE.Vector3() }, uStrength: { value: strength }, uTime: { value: 0 },
+    },
+    vertexShader: `
+      uniform mat4 uTextureMatrix; varying vec4 vUv4; varying vec3 vWorld;
+      void main(){
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorld = wp.xyz; vUv4 = uTextureMatrix * wp;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform vec3 uCamPos; uniform float uStrength; uniform float uTime;
+      varying vec4 vUv4; varying vec3 vWorld;
+      void main(){
+        vec2 uv = vUv4.xy / vUv4.w;
+        vec3 refl = texture2D(tDiffuse, uv).rgb * 0.50
+                  + texture2D(tDiffuse, uv + vec2(0.0011, 0.0011)).rgb * 0.25
+                  + texture2D(tDiffuse, uv - vec2(0.0011, 0.0011)).rgb * 0.25;
+        vec3 V = normalize(uCamPos - vWorld);
+        float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 1.9);
+        float k = uStrength * (0.32 + 0.68 * fres);
+        gl_FragColor = vec4(refl * k, 1.0);
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: true,
+  });
+}
+
+/* Wing IV — volumetric light shaft: soft-edged vertical glow plane, brightest under the skylight */
+function w4ShaftMaterial(color, opacity) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity }, uTime: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uOpacity; uniform float uTime; varying vec2 vUv;
+      void main(){
+        float ex = smoothstep(0.0, 0.26, min(vUv.x, 1.0 - vUv.x));
+        float fy = pow(clamp(vUv.y, 0.0, 1.0), 1.55) * (0.52 + 0.48 * smoothstep(0.0, 0.22, vUv.y));
+        float shimmer = 0.88 + 0.12 * sin(uTime * 0.32 + vUv.y * 9.0 + vUv.x * 5.0);
+        gl_FragColor = vec4(uColor * ex * fy * shimmer * uOpacity, 1.0);
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+  });
+}
+
+/* Wing IV — luminous sky seen through the coffered skylights */
+function w4SkyMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: { uTop: { value: new THREE.Color(0.60, 0.73, 0.90) }, uBot: { value: new THREE.Color(0.90, 0.94, 0.98) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform vec3 uTop, uBot; varying vec2 vUv;
+      void main(){ gl_FragColor = vec4(mix(uBot, uTop, smoothstep(0.0, 1.0, vUv.y)), 1.0); }`,
+    side: THREE.DoubleSide, toneMapped: false, fog: false,
+  });
+}
+
 function skyMaterial(sunDir) {
   return new THREE.ShaderMaterial({
     uniforms: {
@@ -427,7 +519,7 @@ function skyMaterial(sunDir) {
    buildMuseum
    ========================================================================== */
 
-export function buildMuseum({ scene, renderer, images }) {
+export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs = [] }) {
   const T = createTextures(renderer);
   const M = createMaterials(renderer, T);
   // material → world tile size (metres per texture repeat)
@@ -1738,28 +1830,12 @@ export function buildMuseum({ scene, renderer, images }) {
       wtxt.renderOrder = 3; wtxt.name = "w3-sil-walltext";
       G.props.add(wtxt);
     }
-    // ---- WING IV PORTAL — closed double bronze door 0.45 m into the end wall ----
+    // ---- WING IV PORTAL — opened: the doors are gone; the slot beyond is built in 6d ----
     box(G.frame, W3.P4.x0, W3.P4.x0 + 0.03, 0.0, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
     box(G.frame, W3.P4.x1 - 0.03, W3.P4.x1, 0.0, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
     box(G.frame, W3.P4.x0 + 0.03, W3.P4.x1 - 0.03, W3.P4.top - 0.03, W3.P4.top, S.z1, S.z1 + 0.60, M.bronzeDeep, { name: "w3-reveal" });
     box(G.floor, W3.P4.x0, W3.P4.x1, -0.3, 0, S.z1, S.z1 + 0.46, M.gneissFloor, { recv: true, name: "w3-floor" });
-    const dZ = S.z1 + W3.P4.depth;     // 6.55 — face of the door
     const seamX = 42.00;
-    box(G.props, W3.P4.x0 + 0.03, seamX - 0.007, 0.014, 2.97, dZ, dZ + 0.05, M.bronzeDeep, { cast: true, name: "door4-l" });
-    box(G.props, seamX + 0.007, W3.P4.x1 - 0.03, 0.014, 2.97, dZ, dZ + 0.05, M.bronzeDeep, { cast: true, name: "door4-r" });
-    box(G.props, seamX - 0.007, seamX + 0.007, 0.014, 2.97, dZ + 0.02, dZ + 0.06, M.warmSeam, { name: "door4-seam" });
-    box(G.props, W3.P4.x0 + 0.03, W3.P4.x1 - 0.03, 0.0, 0.014, dZ + 0.016, dZ + 0.06, M.warmSeam, { name: "door4-seam-h" });
-    // leaf edges: two 12 mm bronze lines where each leaf meets the reveal (the leaf is a slab, not a wall)
-    box(G.props, W3.P4.x0 + 0.042, W3.P4.x0 + 0.054, 0.014, 2.97, dZ + 0.050, dZ + 0.056, M.bronzeFrame, { name: "door4-edge" });
-    box(G.props, W3.P4.x1 - 0.054, W3.P4.x1 - 0.042, 0.014, 2.97, dZ + 0.050, dZ + 0.056, M.bronzeFrame, { name: "door4-edge" });
-    {
-      const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.20, 2.96), glowRectMaterial(0xffc98c, 0.20, 0.5, 0.05, 1.3));
-      halo.position.set(seamX, 1.49, dZ - 0.004);
-      halo.rotation.y = PI;
-      halo.renderOrder = 2; halo.name = "decal-w3-door-halo";
-      G.decal.add(halo);
-      planeH(G.decal, 40.30, 43.70, 4.30, 6.08, 0.0075, glowRectMaterial(0xffc98c, 0.16, 0.42, 0.30, 1.5), { up: true, order: 2, name: "decal-w3-door-pool" });
-    }
     {
       const p4 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.295), new THREE.MeshStandardMaterial({ map: makePortal4PlateTexture(), roughness: 0.52, metalness: 0.35, envMapIntensity: 0.5 }));
       p4.position.set(40.45, 1.52, S.z1 - 0.0095);
@@ -1767,9 +1843,266 @@ export function buildMuseum({ scene, renderer, images }) {
       p4.name = "portal4-plate";
       G.props.add(p4);
     }
-    // bronze axis inlay: passage → Room of Silence → Wing IV portal
+    // bronze axis inlay: passage → Room of Silence → opened portal (continues into the threshold slot)
     box(G.floor, seamX - 0.0125, seamX + 0.0125, -0.01, 0.004, 0.40, S.z1 - 0.002, M.bronzeFrame, { name: "w3-axis-line" });
+    box(G.floor, seamX - 0.0125, seamX + 0.0125, -0.01, 0.004, S.z1 + 0.002, 6.556, M.bronzeFrame, { name: "w4-axis-line" });
   }
+
+  /* ======================================================================
+     6d. WING IV — 〈전작 아카이브 홀 · The Inventory〉 — 1,632 archive works
+     ------------------------------------------------------------------------
+     Opened behind the Room of Silence: a 25 m atrium, x 26…58, z 11.5…47.5.
+       THRESHOLD SLOT   x 40.8…43.2  z 6.70…10.70  h 3.60  dark gneiss, axial slit
+       HALL             32 × 36 m, ceiling 25 m; board-formed concrete walls
+       6 MEGA PILLARS   x 33.5 / 50.5 · z 15.5 · 23.5 · 31.5 (plinth 1.9 · shaft 1.36 · capital 2.2)
+       5 COFFERED SKYLIGHTS  x 38.6…45.4 on the nave axis, each with a light shaft
+       MIRROR FLOOR     x 34…50, z 12…46.8 — polished black granite, planar reflection
+       4 CANTILEVER BOXES  E1 · W1 · E2 · W2 — archive masses hung off the side walls
+       2 SUSPENDED TOWERS  T1 · T2 — hanging monoliths, works on both faces
+       SKY BRIDGE        black steel, across the nave (26,17.5,10.6) → (58,26.5,12.2)
+       SOUTH TOWER WALL  z 47.5 — 32 × 25 m; four work panels rising 15.5 m + the 1,632 plaque
+     ====================================================================== */
+  const A4 = W4;
+  const A4X0 = A4.X0, A4X1 = A4.X1, A4H = A4.H;
+  let w4Spots = [], w4PointA = null, w4PointB = null, w4PointC = null, w4ThLight = null;
+  let w4SkyMat = null, w4ShaftMats = [], w4Dust = null, w4DustBase = null;
+  {
+    // ---- Wing IV material palette (clones of the V6 procedural set) ----
+    const w4WallM = M.concrete.clone();
+    w4WallM.color = new THREE.Color(0xb4b4bc); w4WallM.roughness = 1.0; w4WallM.metalness = 0.0;
+    w4WallM.userData = { tile: 2.4, uvOff: 0.15 };
+    const w4WallDark = w4WallM.clone(); w4WallDark.color = new THREE.Color(0x88888f); w4WallDark.userData = { tile: 2.4, uvOff: 0.15 };
+    const w4FloorM = M.gneissFloor.clone(); w4FloorM.color = new THREE.Color(0xb8b8c0); w4FloorM.userData = { tile: 2.4 };
+    const w4FloorDark = M.gneissFloor.clone(); w4FloorDark.color = new THREE.Color(0x6c6c74); w4FloorDark.userData = { tile: 2.4 };
+    const w4RoofM = w4WallM.clone(); w4RoofM.color = new THREE.Color(0x74747e); w4RoofM.userData = { tile: 2.4, uvOff: 0.15 };
+    const w4BodyM = w4WallM.clone(); w4BodyM.color = new THREE.Color(0x8e8e98); w4BodyM.userData = { tile: 2.4, uvOff: 0.15 };
+    const w4Steel = new THREE.MeshStandardMaterial({ color: 0x1c1e22, metalness: 0.72, roughness: 0.42, envMapIntensity: 0.9 });
+    w4Steel.userData = { tile: 2.4 };
+    const w4Deck = new THREE.MeshStandardMaterial({ color: 0x24262b, metalness: 0.55, roughness: 0.58, envMapIntensity: 0.7 });
+    const w4Brass = M.bronzeFrame;
+    const w4Glow = M.slotGlow;
+    const w4GlowCool = new THREE.MeshBasicMaterial({ color: 0xffeed6, toneMapped: false });
+    const rnd2 = mulberry32(4242);
+
+    // ---------------------------------------------------------- threshold slot
+    const TH = A4.threshold;   // x 40.8…43.2, z 6.70…10.70, h 3.60
+    box(G.floor, TH.x0, TH.x1, -0.3, 0, 6.56, TH.z1, w4FloorM, { recv: true, name: "w4-th-floor" });
+    box(G.shell, TH.x0 - 0.60, TH.x0, 0.03, TH.h, TH.z0, TH.z1, w4WallDark, { cast: true, recv: true, name: "w4-th-wall" });
+    box(G.shell, TH.x1, TH.x1 + 0.60, 0.03, TH.h, TH.z0, TH.z1, w4WallDark, { cast: true, recv: true, name: "w4-th-wall" });
+    box(G.lining, TH.x0 - 0.60, TH.x0 - 0.024, -0.30, 0.03, TH.z0, TH.z1, M.trimDark, { name: "w4-th-kick" });
+    box(G.lining, TH.x1 + 0.024, TH.x1 + 0.60, -0.30, 0.03, TH.z0, TH.z1, M.trimDark, { name: "w4-th-kick" });
+    const slit = { x0: 41.925, x1: 42.075, z0: 7.3, z1: 10.1 };
+    slabXZ(G.shell, TH.x0 - 0.60, TH.x1 + 0.60, TH.h, TH.h + 0.24, TH.z0, TH.z1, [slit], M.slate, { cast: true, recv: true, name: "w4-th-ceiling" });
+    {
+      const wth = 0.42, wt = 0.035;
+      box(G.shell, slit.x0, slit.x1, TH.h, TH.h + wth, slit.z0, slit.z0 + wt, M.white, { cast: true });
+      box(G.shell, slit.x0, slit.x1, TH.h, TH.h + wth, slit.z1 - wt, slit.z1, M.white, { cast: true });
+      box(G.shell, slit.x0, slit.x0 + wt, TH.h, TH.h + wth, slit.z0 + wt, slit.z1 - wt, M.white, { cast: true });
+      box(G.shell, slit.x1 - wt, slit.x1, TH.h, TH.h + wth, slit.z0 + wt, slit.z1 - wt, M.white, { cast: true });
+      planeH(G.shell, slit.x0 + wt, slit.x1 - wt, slit.z0 + wt, slit.z1 - wt, TH.h + wth - 0.02, M.grazingGlow, { name: "w4-th-slotglow" });
+      box(G.shell, slit.x0 - 0.10, slit.x1 + 0.10, TH.h + wth, TH.h + wth + 0.06, slit.z0 - 0.10, slit.z1 + 0.10, M.slate, { cast: true });
+      planeH(G.decal, 41.62, 42.38, slit.z0 - 0.2, slit.z1 + 0.4, 0.0075, glowRectMaterial(0xf8f5ee, 0.13, 0.30, 0.40, 1.5), { up: true, order: 2, name: "decal-w4-th-pool" });
+    }
+    // bronze axis inlay through the slot + 5 mm threshold strip at the hall mouth
+    box(G.floor, slit.x0 - 0.0625, slit.x0 + 0.0625, -0.01, 0.004, TH.z0 + 0.004, TH.z1 - 0.004, w4Brass, { name: "w4-axis-line" });
+    box(G.floor, TH.x0 + 0.03, TH.x1 - 0.03, 0.0, 0.005, 11.47, 11.50, w4Brass, { recv: true, name: "w4-threshold-strip" });
+    // 30 mm bronze reveal lining the 0.8 m opening in the north wall
+    box(G.frame, TH.x0, TH.x0 + 0.03, 0.0, TH.h, 10.70, 11.50, w4Brass, { name: "w4-reveal" });
+    box(G.frame, TH.x1 - 0.03, TH.x1, 0.0, TH.h, 10.70, 11.50, w4Brass, { name: "w4-reveal" });
+    box(G.frame, TH.x0 + 0.03, TH.x1 - 0.03, TH.h - 0.03, TH.h, 10.70, 11.50, w4Brass, { name: "w4-reveal" });
+
+    // ---------------------------------------------------------------- the hall
+    box(G.floor, A4X0 - 0.80, A4X1 + 0.80, -0.3, 0, 10.70, A4.Z1 + 0.80, w4FloorM, { recv: true, name: "w4-floor" });
+    // darker granite under the mirror inlay
+    box(G.floor, 33.0, 51.0, -0.01, 0.004, 11.80, 47.20, w4FloorDark, { recv: true, name: "w4-floor-nave" });
+    // walls — north (with the entry opening), west, east, south tower wall
+    wallZ(G.shell, A4X0 - 0.80, A4X1 + 0.80, 0.0, A4H, 10.70, 11.50, w4WallM, { a0: 40.80, a1: 43.20, top: 3.60 }, { cast: true, recv: true, name: "w4-wall" });
+    box(G.shell, A4X0 - 0.80, A4X0, 0.0, A4H, 11.50, A4.Z1, w4WallM, { cast: true, recv: true, name: "w4-wall" });
+    box(G.shell, A4X1, A4X1 + 0.80, 0.0, A4H, 11.50, A4.Z1, w4WallM, { cast: true, recv: true, name: "w4-wall" });
+    box(G.shell, A4X0 - 0.80, A4X1 + 0.80, 0.0, A4H, A4.Z1, A4.Z1 + 1.0, w4WallM, { cast: true, recv: true, name: "w4-wall" });
+    // wall pilasters on the side walls at the three pillar lines
+    for (const pz of A4.bays) {
+      box(G.shell, A4X0, A4X0 + 0.40, 0.03, A4H, pz - 0.45, pz + 0.45, w4WallDark, { cast: true, recv: true, name: "w4-pilaster" });
+      box(G.shell, A4X1 - 0.40, A4X1, 0.03, A4H, pz - 0.45, pz + 0.45, w4WallDark, { cast: true, recv: true, name: "w4-pilaster" });
+    }
+    // roof slab (25.0…26.0) with the five skylight openings
+    const roofHoles = A4.skylights.map(([sx0, sx1, sz0, sz1]) => ({ x0: sx0, x1: sx1, z0: sz0, z1: sz1 }));
+    slabXZ(G.shell, A4X0 - 0.80, A4X1 + 0.80, A4H, A4H + 1.0, 10.70, A4.Z1 + 1.0, roofHoles, w4RoofM, { cast: true, recv: true, name: "w4-roof" });
+
+    // ---- skylights: steel fascia, coffered waffle grid, luminous sky, volumetric light shafts ----
+    w4SkyMat = w4SkyMaterial();
+    const dustPos = [];
+    for (const [sx0, sx1, sz0, sz1] of A4.skylights) {
+      const cx = (sx0 + sx1) / 2, cz = (sz0 + sz1) / 2, dx = sx1 - sx0, dz = sz1 - sz0;
+      box(G.shell, sx0 - 0.35, sx1 + 0.35, A4H - 0.55, A4H - 0.02, sz0 - 0.35, sz0, w4Steel, { cast: true, name: "w4-skylight-frame" });
+      box(G.shell, sx0 - 0.35, sx1 + 0.35, A4H - 0.55, A4H - 0.02, sz1, sz1 + 0.35, w4Steel, { cast: true, name: "w4-skylight-frame" });
+      box(G.shell, sx0 - 0.35, sx0, A4H - 0.55, A4H - 0.02, sz0, sz1, w4Steel, { cast: true, name: "w4-skylight-frame" });
+      box(G.shell, sx1, sx1 + 0.35, A4H - 0.55, A4H - 0.02, sz0, sz1, w4Steel, { cast: true, name: "w4-skylight-frame" });
+      // luminous sky plane 1.0 m above the roof
+      planeH(G.props, sx0, sx1, sz0, sz1, A4H + 1.02, w4SkyMat, { name: "w4-skylight-sky" });
+      // coffered steel waffle grid just below the opening (two depths, never coplanar)
+      for (let zz = sz0 + 0.55; zz < sz1 - 0.2; zz += 0.82) box(G.props, sx0, sx1, 24.52, 24.94, zz - 0.05, zz + 0.05, w4Steel, { name: "w4-skylight-bar" });
+      for (let xx = sx0 + 0.55; xx < sx1 - 0.2; xx += 0.82) box(G.props, xx - 0.05, xx + 0.05, 24.44, 24.88, sz0, sz1, w4Steel, { name: "w4-skylight-bar" });
+      // light shaft — two crossed additive planes; centre stays transparent so works behind are not washed out
+      const shaftMat = w4ShaftMaterial(0xffdfb2, 0.30);
+      w4ShaftMats.push(shaftMat);
+      planeXY(G.decal, sx0 + 0.35, sx1 - 0.35, 0.5, A4H - 0.7, cz, shaftMat, { order: 4, name: "w4-shaft" });
+      const p2 = new THREE.Mesh(new THREE.PlaneGeometry(dz - 0.7, A4H - 1.2), shaftMat);
+      p2.position.set(cx, 0.5 + (A4H - 1.2) / 2, cz);
+      p2.rotation.y = PI / 2; p2.renderOrder = 4; p2.name = "w4-shaft";
+      G.decal.add(p2);
+      // pool of light on the mirror floor
+      planeH(G.decal, sx0 - 0.5, sx1 + 0.5, sz0 - 0.5, sz1 + 0.5, 0.02, glowSpotMaterial(0xffedcf, 0.085, 1.7), { up: true, order: 2, name: "decal-w4-pool" });
+      for (let i = 0; i < 44; i++) dustPos.push(cx + (rnd2() - 0.5) * (dx + 0.2), 0.4 + rnd2() * (A4H - 1.0), cz + (rnd2() - 0.5) * (dz + 0.2));
+    }
+
+    // ---- six megastructure pillars: plinth · shaft · capital · bronze reveal · roof beams ----
+    for (const [px, pz] of A4.pillars) {
+      box(G.shell, px - 0.95, px + 0.95, 0.0, 0.56, pz - 0.95, pz + 0.95, w4WallDark, { cast: true, recv: true, name: "w4-pillar-plinth" });
+      box(G.shell, px - 0.68, px + 0.68, 0.56, 23.8, pz - 0.68, pz + 0.68, w4WallDark, { cast: true, recv: true, name: "w4-pillar-shaft" });
+      box(G.shell, px - 1.10, px + 1.10, 23.8, A4H, pz - 1.10, pz + 1.10, w4WallDark, { cast: true, recv: true, name: "w4-pillar-capital" });
+      const sgn = px < 42 ? 1 : -1;
+      box(G.props, Math.min(px + sgn * 0.68, px + sgn * 0.695), Math.max(px + sgn * 0.68, px + sgn * 0.695), 1.5, 23.0, pz - 0.035, pz + 0.035, w4Brass, { name: "w4-pillar-reveal" });
+    }
+    for (const px of [33.5, 50.5]) box(G.shell, px - 0.45, px + 0.45, 24.2, 24.97, 11.62, A4.Z1 - 0.12, w4WallDark, { cast: true, name: "w4-beam" });
+    for (const pz of A4.bays) box(G.shell, 33.5, 50.5, 24.24, 24.90, pz - 0.40, pz + 0.40, w4WallDark, { cast: true, name: "w4-beam" });
+
+    // ---- cantilever archive boxes (4): mass, edge girder, underside beams, cove light, rods, label ----
+    const CANT = { e1: ["E1", 28], w1: ["W1", 28], e2: ["E2", 28], w2: ["W2", 28] };
+    for (const key of ["e1", "w1", "e2", "w2"]) {
+      const b = A4.cantilevers[key];
+      const east = b.x1 > 55;
+      const fx = east ? b.x0 : b.x1;
+      const out = east ? -1 : 1;
+      box(G.shell, b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, w4BodyM, { cast: true, recv: true, name: "w4-cantilever" });
+      box(G.shell, Math.min(fx, fx + out * 0.14), Math.max(fx, fx + out * 0.14), b.y0 - 0.18, b.y0, b.z0 - 0.06, b.z1 + 0.06, w4Steel, { cast: true, name: "w4-cantilever-girder" });
+      box(G.shell, Math.min(fx, fx + out * 0.10), Math.max(fx, fx + out * 0.10), b.y1, b.y1 + 0.12, b.z0 - 0.05, b.z1 + 0.05, w4Steel, { cast: true, name: "w4-cantilever-cornice" });
+      const ux0 = Math.min(fx + out * 0.14, east ? b.x1 : b.x0), ux1 = Math.max(fx + out * 0.14, east ? b.x1 : b.x0);
+      for (const t of [0.22, 0.5, 0.78]) {
+        const zc = b.z0 + (b.z1 - b.z0) * t;
+        box(G.shell, ux0, ux1, b.y0 - 0.30, b.y0 - 0.18, zc - 0.07, zc + 0.07, w4Steel, { cast: true, name: "w4-cantilever-beam" });
+      }
+      for (const t of [0.36, 0.64]) {
+        const zc = b.z0 + (b.z1 - b.z0) * t;
+        box(G.props, ux0 + 0.25, ux1 - 0.25, b.y0 - 0.325, b.y0 - 0.305, zc - 0.022, zc + 0.022, w4Glow, { name: "w4-cantilever-cove" });
+      }
+      for (const t of [0.25, 0.5, 0.75]) {
+        const rx = b.x0 + (b.x1 - b.x0) * t;
+        box(G.shell, rx - 0.055, rx + 0.055, b.y0 - 0.18, b.y1 + 0.12, b.z0 - 0.11, b.z0, w4Steel, { cast: true, name: "w4-cantilever-rib" });
+        box(G.shell, rx - 0.055, rx + 0.055, b.y0 - 0.18, b.y1 + 0.12, b.z1, b.z1 + 0.11, w4Steel, { cast: true, name: "w4-cantilever-rib" });
+      }
+      box(G.props, Math.min(fx + out * 0.145, fx + out * 0.165), Math.max(fx + out * 0.145, fx + out * 0.165), b.y0 - 0.15, b.y0 - 0.12, b.z0 + 0.15, b.z1 - 0.15, w4Glow, { name: "w4-cantilever-light" });
+      for (const rz of [b.z0 + 0.42, b.z1 - 0.42]) {
+        const rx = fx - out * 0.25;
+        box(G.props, rx - 0.026, rx + 0.026, b.y1 + 0.12, A4H - 0.02, rz - 0.026, rz + 0.026, w4Steel, { name: "w4-cantilever-rod" });
+      }
+      const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.90, 0.89), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture({ eyebrow: `제4관 · 캔틸레버 ${CANT[key][0]}`, ko: "전작 아카이브", en: `${CANT[key][1]} works` }), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
+      lab.position.set((b.x0 + b.x1) / 2, b.y1 - 0.42, b.z0 - 0.115);
+      lab.rotation.y = PI; lab.name = "w4-cantilever-plate";
+      G.props.add(lab);
+    }
+
+    // ---- suspended archive towers (2): monolith, shoe, glow, cap, four rods to the roof ----
+    for (const key of ["t1", "t2"]) {
+      const b = A4.towers[key];
+      box(G.shell, b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, w4BodyM, { cast: true, recv: true, name: "w4-tower" });
+      box(G.shell, b.x0 - 0.05, b.x1 + 0.05, b.y0 - 0.09, b.y0, b.z0 - 0.03, b.z1 + 0.03, w4Steel, { cast: true, name: "w4-tower-shoe" });
+      box(G.props, b.x0 + 0.14, b.x1 - 0.14, b.y0 - 0.115, b.y0 - 0.09, (b.z0 + b.z1) / 2 - 0.02, (b.z0 + b.z1) / 2 + 0.02, w4Glow, { name: "w4-tower-light" });
+      box(G.shell, b.x0 - 0.04, b.x1 + 0.04, b.y1, b.y1 + 0.07, b.z0 - 0.03, b.z1 + 0.03, w4Steel, { cast: true, name: "w4-tower-cap" });
+      for (const rx of [b.x0 + 0.18, b.x1 - 0.18]) for (const rz of [b.z0 + 0.075, b.z1 - 0.075]) {
+        box(G.props, rx - 0.025, rx + 0.025, b.y1 + 0.07, A4H - 0.02, rz - 0.025, rz + 0.025, w4Steel, { name: "w4-tower-rod" });
+      }
+    }
+
+    // ---- diagonal black steel sky bridge across the nave ----
+    {
+      const B = A4.bridge;
+      const dx = B.bx - B.ax, dz = B.bz - B.az, L = Math.hypot(dx, dz);
+      const phi = Math.atan2(B.by - B.ay, L);
+      const g = new THREE.Group(); g.name = "w4-bridge";
+      g.position.set((B.ax + B.bx) / 2, (B.ay + B.by) / 2, (B.az + B.bz) / 2);
+      g.rotation.y = -Math.atan2(dz, dx);
+      root.add(g);
+      const tilt = new THREE.Group(); tilt.rotation.z = phi; g.add(tilt);
+      const w = B.width, th = B.thick, y0 = th / 2;
+      const bb = (x0, x1, ya, yb, z0, z1, mat, nm) => box(tilt, x0, x1, ya, yb, z0, z1, mat, { name: nm });
+      bb(-L / 2, L / 2, -th / 2, th / 2, -w / 2, w / 2, w4Deck, "w4-bridge-deck");
+      bb(-L / 2, L / 2, -0.60, -0.10, -w / 2, -w / 2 + 0.10, w4Steel, "w4-bridge-girder");
+      bb(-L / 2, L / 2, -0.60, -0.10, w / 2 - 0.10, w / 2, w4Steel, "w4-bridge-girder");
+      for (let x = -L / 2 + 1.2; x < L / 2 - 0.8; x += 2.4) bb(x - 0.055, x + 0.055, -0.56, -th / 2, -w / 2 + 0.10, w / 2 - 0.10, w4Steel, "w4-bridge-rib");
+      for (const z of [-w / 2 + 0.045, w / 2 - 0.045]) {
+        bb(-L / 2, L / 2, y0 + 1.03, y0 + 1.08, z - 0.025, z + 0.025, w4Steel, "w4-bridge-rail");
+        bb(-L / 2, L / 2, y0 + 0.53, y0 + 0.57, z - 0.018, z + 0.018, w4Steel, "w4-bridge-rail");
+        for (let x = -L / 2 + 0.35; x < L / 2 - 0.2; x += 2.05) bb(x - 0.022, x + 0.022, y0 + 0.02, y0 + 1.06, z - 0.022, z + 0.022, w4Steel, "w4-bridge-post");
+      }
+      bb(-L / 2 + 0.1, L / 2 - 0.1, y0 - 0.02, y0 + 0.015, -w / 2 - 0.012, -w / 2 - 0.002, w4Glow, "w4-bridge-glow");
+      bb(-L / 2 + 0.1, L / 2 - 0.1, y0 - 0.02, y0 + 0.015, w / 2 + 0.002, w / 2 + 0.012, w4Glow, "w4-bridge-glow");
+      for (const xw of [38.0, 46.0]) {
+        const t = (xw - B.ax) / (B.bx - B.ax);
+        const zw = B.az + (B.bz - B.az) * t;
+        const yw = B.ay + (B.by - B.ay) * t + 0.72;
+        box(G.props, xw - 0.035, xw + 0.035, yw, A4H - 0.02, zw - 0.035, zw + 0.035, w4Steel, { name: "w4-bridge-hanger" });
+      }
+    }
+
+    // ---- south tower wall: the 1,632 bronze plaque + two light slits ----
+    {
+      const P = A4.plaque;
+      box(G.props, P.x0, P.x1, P.y0, P.y1, P.z - 0.12, P.z, M.bronzePlate, { cast: true, name: "w4-plaque-holder" });
+      box(G.props, P.x0 - 0.07, P.x1 + 0.07, P.y0 - 0.07, P.y0, P.z - 0.16, P.z - 0.12, w4Brass, { name: "w4-plaque-frame" });
+      box(G.props, P.x0 - 0.07, P.x1 + 0.07, P.y1, P.y1 + 0.07, P.z - 0.16, P.z - 0.12, w4Brass, { name: "w4-plaque-frame" });
+      box(G.props, P.x0 - 0.07, P.x0, P.y0, P.y1, P.z - 0.16, P.z - 0.12, w4Brass, { name: "w4-plaque-frame" });
+      box(G.props, P.x1, P.x1 + 0.07, P.y0, P.y1, P.z - 0.16, P.z - 0.12, w4Brass, { name: "w4-plaque-frame" });
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(P.x1 - P.x0, P.y1 - P.y0), new THREE.MeshBasicMaterial({ map: makeArchivePlaqueTexture(), toneMapped: true }));
+      pm.position.set((P.x0 + P.x1) / 2, (P.y0 + P.y1) / 2, P.z - 0.124);
+      pm.rotation.y = PI; pm.name = "w4-plaque";
+      G.props.add(pm);
+      for (const sx of [P.x0 - 1.6, P.x1 + 1.6]) {
+        const sl = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 5.4), w4GlowCool);
+        sl.position.set(sx, 19.4, P.z - 0.012); sl.rotation.y = PI; sl.name = "w4-plaque-slit";
+        G.props.add(sl);
+      }
+    }
+
+    // ---- wall text above the entry (north wall) + room plate beside the opening ----
+    {
+      const wt = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.3), new THREE.MeshBasicMaterial({ map: makeInventoryWallTextTexture(), transparent: true, depthWrite: false, opacity: 0.96, toneMapped: true, color: 0xe9e4d9 }));
+      wt.position.set(42.0, 6.3, 11.512); wt.renderOrder = 3; wt.name = "w4-walltext";
+      G.props.add(wt);
+      const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.169), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture({ eyebrow: "제4관 · WING IV", ko: "전작 아카이브 홀", en: "The Inventory" }), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
+      rp.position.set(39.95, 1.52, 11.512); rp.name = "w4-room-plate";
+      G.props.add(rp);
+    }
+
+    // ---- dust motes in the light shafts ----
+    {
+      const dustGeo = new THREE.BufferGeometry();
+      const dustArr = new Float32Array(dustPos);
+      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustArr, 3));
+      const dustMat = new THREE.PointsMaterial({ color: 0xffe9c8, size: 0.06, sizeAttenuation: true, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending });
+      w4Dust = new THREE.Points(dustGeo, dustMat);
+      w4Dust.frustumCulled = false; w4Dust.name = "w4-dust";
+      G.decal.add(w4Dust);
+      w4DustBase = dustPos;
+    }
+
+    // ---- Wing IV interior light (kept to 5 sources: shader cost in software GL is high) ----
+    for (const cz of [17.0, 35.0]) {
+      const S = new THREE.SpotLight(0xffefd8, 540, 62, 0.66, 0.92, 1.6);
+      S.position.set(42.0, A4H - 0.5, cz);
+      S.target.position.set(42.0, 0, cz);
+      scene.add(S); scene.add(S.target);
+      w4Spots.push(S);
+    }
+    w4PointA = new THREE.PointLight(0xffe6cc, 175, 44, 2); w4PointA.position.set(42.0, 11.0, 21.0); scene.add(w4PointA);
+    w4PointB = new THREE.PointLight(0xffe6cc, 175, 44, 2); w4PointB.position.set(42.0, 12.0, 36.5); scene.add(w4PointB);
+    w4PointC = w4PointB;   // kept as an alias for the lighting API (one atrium source per half)
+    w4ThLight = new THREE.PointLight(0xfff0dc, 5.0, 9, 2.0); w4ThLight.position.set(42.0, 3.2, 8.7); scene.add(w4ThLight);
+  }
+
+  /* Wing IV: 1,632 archive works as 7 atlas InstancedMeshes (7 draw calls) */
+  const archiveInstanced = buildArchiveInstances(atlases, atlasBlobs, renderer);
+  for (const m of archiveInstanced.list) root.add(m);
 
   /* ======================================================================
      7. WATER SURFACES + floor reflection overlay (RT targets)
@@ -1807,6 +2140,27 @@ export function buildMuseum({ scene, renderer, images }) {
     m.name = "floor-reflection";
     G.decal.add(m);
     floorOverlay = m;
+  }
+
+  // ---- Wing IV: polished black granite mirror floor (its own planar reflection RT) ----
+  const w4RT = new THREE.WebGLRenderTarget(Math.max(256, Math.round(drawSize.x * 0.5)), Math.max(256, Math.round(drawSize.y * 0.5)), rtOpt);
+  const w4TexM = new THREE.Matrix4();
+  const w4MirrorMat = mirrorFloorMaterial(w4RT.texture, w4TexM);
+  let w4MirrorMesh = null;
+  {
+    const MR = W4.mirror;
+    w4MirrorMesh = new THREE.Mesh(new THREE.PlaneGeometry(MR.x1 - MR.x0, MR.z1 - MR.z0), w4MirrorMat);
+    w4MirrorMesh.rotation.x = -PI / 2;
+    w4MirrorMesh.position.set((MR.x0 + MR.x1) / 2, MR.y, (MR.z0 + MR.z1) / 2);
+    w4MirrorMesh.renderOrder = 2;
+    w4MirrorMesh.name = "w4-mirror";
+    G.decal.add(w4MirrorMesh);
+    // brass inlay boundary around the mirror + transverse lines at the pillar bays
+    box(G.floor, MR.x0 - 0.07, MR.x0, -0.04, 0.016, MR.z0, MR.z1, M.bronzeFrame, { name: "w4-mirror-border" });
+    box(G.floor, MR.x1, MR.x1 + 0.07, -0.04, 0.016, MR.z0, MR.z1, M.bronzeFrame, { name: "w4-mirror-border" });
+    box(G.floor, MR.x0, MR.x1, -0.04, 0.015, MR.z0 - 0.05, MR.z0, M.bronzeFrame, { name: "w4-mirror-border" });
+    box(G.floor, MR.x0, MR.x1, -0.04, 0.015, MR.z1, MR.z1 + 0.05, M.bronzeFrame, { name: "w4-mirror-border" });
+    for (const pz of W4.bays) box(G.floor, MR.x0, MR.x1, -0.04, 0.0145, pz - 0.016, pz + 0.016, M.bronzeFrame, { name: "w4-mirror-border" });
   }
 
   /* ======================================================================
@@ -1850,8 +2204,8 @@ export function buildMuseum({ scene, renderer, images }) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera;
-  // widened east so Wing III (x up to 44.1) stays inside the sun's shadow map
-  sc.left = -12; sc.right = 46; sc.top = 30; sc.bottom = -18; sc.near = 5; sc.far = 140;
+  // widened east & south so Wing IV (x up to 58.8, z up to 48.5) stays inside the sun's shadow map
+  sc.left = -14; sc.right = 68; sc.top = 48; sc.bottom = -26; sc.near = 5; sc.far = 190;
   sc.updateProjectionMatrix();
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.028;
@@ -1869,10 +2223,9 @@ export function buildMuseum({ scene, renderer, images }) {
   down.target.position.set(0, 0, -1.6);
   scene.add(down); scene.add(down.target);
 
-  // warm seam light at the Wing II door
+  // warm seam light at the Wing II door (intensity 0 — kept for the lighting API, not added to the scene)
   const doorLight = new THREE.PointLight(0xffd3a4, 0.0, 2.2, 2.0);
   doorLight.position.set(4.02, 1.45, -2.7);
-  scene.add(doorLight);
   // horizon haze for the far podium (interior stays well inside the fog start)
   scene.fog = new THREE.Fog(0xd4dde6, 55, 140);
 
@@ -1907,10 +2260,9 @@ export function buildMuseum({ scene, renderer, images }) {
   const w2Room3b = new THREE.PointLight(0xf6f2e9, 12, 14, 2.0);
   w2Room3b.position.set(25.45, 3.85, -2.70);
   scene.add(w2Room3b);
-  // warm seam light at the closed Wing III door (now opened — intensity 0; the threshold has its own slit)
+  // warm seam light at the closed Wing III door (opened — intensity 0; not added to the scene)
   const door3Light = new THREE.PointLight(0xffd3a4, 0.0, 3.0, 2.0);
   door3Light.position.set(27.30, 1.30, -2.70);
-  scene.add(door3Light);
 
   // ---- Wing III interior light: dark gneiss washed from the perimeter slot, one quiet slit ----
   const w3ThLight = new THREE.PointLight(0xfff0dc, 5.0, 8, 2.0);
@@ -1960,6 +2312,36 @@ export function buildMuseum({ scene, renderer, images }) {
   const _clipF = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0 - 0.0005);
   const hideForWater = () => [...waterMeshes, floorOverlay, G.decal];
   const hideForFloor = () => [floorOverlay, G.decal, ...waterMeshes];
+  const podiumMesh = scene.getObjectByName("podium");
+  const hideForMirror = () => [G.floor, G.decal, G.water, floorOverlay, podiumMesh].filter(Boolean);
+
+  /* Wing IV mirror pass: no material clipping (avoids a second shader-program set) — the
+     floor slabs, podium and decals are hidden instead, so the virtual camera below the
+     mirror sees only what stands above the plane. */
+  function renderPlanarMirror(rt, planeY, texMatrix, hide, camera) {
+    camera.updateMatrixWorld();
+    const p = camera.position;
+    virtualCam.position.set(p.x, 2 * planeY - p.y, p.z);
+    camera.getWorldDirection(_dir);
+    const tx = p.x + _dir.x, ty = p.y + _dir.y, tz = p.z + _dir.z;
+    virtualCam.up.set(0, -1, 0);
+    virtualCam.lookAt(tx, 2 * planeY - ty, tz);
+    virtualCam.near = camera.near; virtualCam.far = camera.far;
+    virtualCam.updateMatrixWorld();
+    virtualCam.projectionMatrix.copy(camera.projectionMatrix);
+    virtualCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+    texMatrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+    texMatrix.multiply(virtualCam.projectionMatrix);
+    texMatrix.multiply(virtualCam.matrixWorldInverse);
+    const vis = hide.map((o) => o.visible);
+    hide.forEach((o) => { o.visible = false; });
+    const prevTarget = renderer.getRenderTarget();
+    renderer.setRenderTarget(rt);
+    renderer.clear();
+    renderer.render(scene, virtualCam);
+    renderer.setRenderTarget(prevTarget);
+    hide.forEach((o, i) => { o.visible = vis[i]; });
+  }
 
   function renderPlanar(rt, planeY, clipPlane, texMatrix, hide, camera) {
     camera.updateMatrixWorld();
@@ -1994,9 +2376,22 @@ export function buildMuseum({ scene, renderer, images }) {
     lastTime = time;
     waterMat.uniforms.uTime.value = time;
     floorMat.uniforms.uTime.value = time;
+    w4MirrorMat.uniforms.uTime.value = time;
+    for (const sm of w4ShaftMats) sm.uniforms.uTime.value = time;
+    if (w4Dust && w4DustBase) {
+      const arr = w4Dust.geometry.attributes.position.array;
+      for (let i = 0; i < arr.length; i += 3) {
+        const bx = w4DustBase[i], by = w4DustBase[i + 1], bz = w4DustBase[i + 2];
+        arr[i] = bx + Math.sin(time * 0.085 + by * 1.3) * 0.26;
+        arr[i + 1] = by + Math.sin(time * 0.06 + bx * 1.7) * 0.30;
+        arr[i + 2] = bz + Math.cos(time * 0.07 + bx * 1.1) * 0.26;
+      }
+      w4Dust.geometry.attributes.position.needsUpdate = true;
+    }
     if (!camera) return;
     waterMat.uniforms.uCamPos.value.copy(camera.position);
     floorMat.uniforms.uCamPos.value.copy(camera.position);
+    w4MirrorMat.uniforms.uCamPos.value.copy(camera.position);
     const pz = camera.position.z;
     const px = camera.position.x;
     if (pz > 3.15 && px < 4.3 && (zoneIsCourtVisible(camera))) {
@@ -2004,6 +2399,9 @@ export function buildMuseum({ scene, renderer, images }) {
     }
     if (pz < 4.2 && px < 4.3) {
       renderPlanar(floorRT, 0.0, _clipF, floorTexM, hideForFloor(), camera);
+    }
+    if (pz > 11.3 && pz < 48.7 && px > 24.5 && px < 59.5) {
+      renderPlanarMirror(w4RT, W4.mirror.y, w4TexM, hideForMirror(), camera);
     }
   }
   function zoneIsCourtVisible(camera) {
@@ -2016,15 +2414,131 @@ export function buildMuseum({ scene, renderer, images }) {
     const W = Math.max(256, Math.round(w * dpr * 0.5)), H = Math.max(256, Math.round(h * dpr * 0.5));
     waterRT.setSize(W, H);
     floorRT.setSize(W, H);
+    w4RT.setSize(W, H);
   }
 
   return {
-    THREE, root, groups: G, tex: T, materials: M, ticks: { skyMat, waterMat, floorMat },
+    THREE, root, groups: G, tex: T, materials: M, ticks: { skyMat, waterMat, floorMat, w4MirrorMat, w4SkyMat, w4ShaftMats },
     waterRT, floorRT, waterMat, floorMat, workMeshes: G.props, tick, setSize,
     sun, hemi, graze, down, doorLight, corrLight,
     w2VestLight, w2Room1a, w2Room1b, w2Room2a, w2Room2b, w2Room3a, w2Room3b, door3Light,
     w3ThLight, w3HallA, w3HallB, w3SilLight, w3FieldSpot, w3SilSpots,
+    w4Spots, w4PointA, w4PointB, w4PointC, w4ThLight, w4RT, w4MirrorMat, w4MirrorMesh, w4Dust,
+    archiveInstanced, archiveTextures: archiveInstanced.textures, archiveInfo: archiveInstanced.info,
     w2Model: W2_MODEL, w3Model: W3_MODEL,
     work: { pos: WORK_POS.clone(), size: WORK_SIZE, view: WORK_VIEW },
   };
+}
+
+/* ============================================================ ARCHIVE INSTANCING (Wing IV)
+   1,632 works in 7 atlas InstancedMeshes — one draw call per 4096² atlas sheet.
+   Each instance is a framed quad (dark steel frame + brass inner lip) with a
+   tiny shader that samples its 256² atlas cell; per-instance UV rect, art
+   fraction (w / framedW), and image fit (letterbox for listed sizes whose
+   aspect differs from the image file). Colours are the raw sRGB atlas values
+   (no tone mapping) so the oil pastel is never shifted.                          */
+function buildArchiveInstances(atlases, atlasBlobs, renderer) {
+  const FRAME_A = new THREE.Color(0x1a1b1f), FRAME_B = new THREE.Color(0x5a5e68);
+  const BRASS = new THREE.Color(0x9c7d4b), MATTE = new THREE.Color(0x0b0b0d);
+  const bySheet = Array.from({ length: ARCHIVE_SHEETS }, () => []);
+  for (const a of ARCHIVE) bySheet[a.atlas[0]].push(a);
+  const sheets = [];
+  const textures = [];
+  const info = { sheets: 0, drawCalls: 0, instances: 0, bySheet: [] };
+  const pos = new THREE.Vector3(), scl = new THREE.Vector3(), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), eul = new THREE.Euler();
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  for (let s = 0; s < ARCHIVE_SHEETS; s++) {
+    const list = bySheet[s];
+    if (!list.length) continue;
+    const src = atlases[s];
+    if (!src) throw new Error("atlas sheet missing: " + s);
+    let tex;
+    if (src.isTexture) {
+      tex = src;                             // already uploaded in museum.js (streamed one bitmap at a time)
+    } else {
+      tex = new THREE.Texture(src);
+      tex.flipY = false;                     // ImageBitmap was decoded with imageOrientation "flipY"
+      tex.colorSpace = THREE.NoColorSpace;
+      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = aniso;
+      tex.needsUpdate = true;
+      renderer.initTexture(tex);             // upload now …
+      if (src && typeof src.close === "function") src.close();   // … then free the decoded bitmap
+    }
+    textures.push({ tex, blob: atlasBlobs[s] });
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: tex }, uFrameA: { value: FRAME_A }, uFrameB: { value: FRAME_B },
+        uBrass: { value: BRASS }, uMatte: { value: MATTE },
+      },
+      vertexShader: `
+        attribute vec4 aUvRect;
+        attribute vec4 aParams;
+        varying vec2 vUv;
+        varying vec4 vUvRect;
+        varying vec4 vParams;
+        void main() {
+          vUv = uv; vUvRect = aUvRect; vParams = aParams;
+          gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform vec3 uFrameA, uFrameB, uBrass, uMatte;
+        varying vec2 vUv;
+        varying vec4 vUvRect;
+        varying vec4 vParams;
+        void main() {
+          vec2 p = vUv - 0.5;
+          vec2 artFrac = vParams.xy;
+          vec2 fit = vParams.zw;
+          vec2 q = p / artFrac;
+          vec3 col;
+          if (abs(q.x) < 0.5 && abs(q.y) < 0.5) {
+            vec2 r = q / fit;
+            if (abs(r.x) < 0.5 && abs(r.y) < 0.5) {
+              vec2 auv = vUvRect.xy + (r + 0.5) * vUvRect.zw;
+              col = texture2D(uMap, auv).rgb;
+            } else {
+              col = uMatte;
+            }
+          } else {
+            vec2 e = abs(p) - artFrac * 0.5;
+            vec2 fw = (1.0 - artFrac) * 0.5;
+            float t = clamp(max(e.x / fw.x, e.y / fw.y), 0.0, 1.0);
+            col = t < 0.16 ? uBrass : mix(uFrameA, uFrameB, smoothstep(0.16, 1.0, t));
+            col *= 0.88 + 0.16 * vUv.y + 0.08 * smoothstep(0.55, 1.0, t);
+          }
+          gl_FragColor = vec4(col, 1.0);
+        }`,
+      toneMapped: false, side: THREE.FrontSide,
+    });
+    const geo = new THREE.PlaneGeometry(1, 1);
+    const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+    mesh.name = "arcsheet-" + s;
+    const uvArr = new Float32Array(list.length * 4), prArr = new Float32Array(list.length * 4);
+    list.forEach((a, i) => {
+      const fwW = a.w + a.fw * 2, fwH = a.h + a.fw * 2;
+      pos.set(a.pos[0], a.pos[1], a.pos[2]);
+      eul.set(0, a.yaw, 0);
+      q.setFromEuler(eul);
+      scl.set(fwW, fwH, 1);
+      M4.compose(pos, q, scl);
+      mesh.setMatrixAt(i, M4);
+      uvArr.set(a.uv, i * 4);
+      prArr[i * 4] = a.w / fwW; prArr[i * 4 + 1] = a.h / fwH;
+      prArr[i * 4 + 2] = a.fit[0]; prArr[i * 4 + 3] = a.fit[1];
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    geo.setAttribute("aUvRect", new THREE.InstancedBufferAttribute(uvArr, 4));
+    geo.setAttribute("aParams", new THREE.InstancedBufferAttribute(prArr, 4));
+    mesh.userData.archiveIds = list.map((a) => a.id);
+    mesh.userData.sheet = s;
+    sheets.push(mesh);
+    info.sheets++; info.drawCalls++; info.instances += list.length; info.bySheet.push(list.length);
+  }
+  return { sheets, list: sheets, info, textures };
 }

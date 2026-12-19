@@ -1122,7 +1122,7 @@ export function makePortal3PlateTexture(tp, fv = null, sil = null) {
 }
 
 export function makePortal4PlateTexture() {
-  // closed Wing IV portal at the end of the Room of Silence — forthcoming
+  // Wing IV portal at the end of the Room of Silence — opened: the inventory hall is entered here
   const W = 768, H = 540;
   const c = canvas(W, H), ctx = c.getContext("2d");
   ctx.fillStyle = "#22201d";
@@ -1142,10 +1142,10 @@ export function makePortal4PlateTexture() {
   ctx.fillRect(52, 360, W - 104, 2);
   ctx.fillStyle = "rgba(236,231,217,.78)";
   ctx.font = `400 36px ${SERIF}`;
-  ctx.fillText("다음 전시  —  Forthcoming", 52, 428);
+  ctx.fillText("2020 — 2026  ·  1,632점", 52, 428);
   ctx.fillStyle = "rgba(236,231,217,.5)";
   ctx.font = `500 23px ${SANS}`;
-  spaced(ctx, "WING IV  ·  THE INVENTORY  ·  IN PREPARATION", 52, 488, 3.0);
+  spaced(ctx, "WING IV  ·  THE INVENTORY  ·  1,632 WORKS", 52, 488, 3.0);
   return toTex(c, null, { srgb: true, repeat: false });
 }
 
@@ -1373,3 +1373,81 @@ export function makeSilenceWallTextTexture(fv, sil) {
   spacedFit(ctx, "장과 공 · 실루엣 — FIELD AND VOID · SILHOUETTE  ·  WING III · ROOM OF SILENCE", x, H - 46, 2.2, W - x * 2, (s) => `500 ${s}px ${SANS}`, 21, 12);
   return toTex(c, null, { srgb: true, repeat: false });
 }
+
+/* ---- Wing IV typographic maps ---- */
+
+export function makeInventoryWallTextTexture() {
+  // wall text above the entry to the Inventory hall — Korean & English
+  const W = 1024, H = 1536;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const x = 84;
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "제4관  —  WING IV", x, 110, 5.0, W - x * 2, (s) => `500 ${s}px ${SANS}`, 30, 18);
+  ctx.fillStyle = PALE;
+  ctx.strokeStyle = "rgba(20,18,15,.55)"; ctx.lineWidth = 6;
+  let ts2 = 132;
+  for (;;) { ctx.font = `400 ${ts2}px ${SERIF}`; if (ctx.measureText("전작 아카이브 홀").width <= W - x * 2 + 12 || ts2 <= 60) break; ts2 -= 4; }
+  ctx.strokeText("전작 아카이브 홀", x - 6, 320);
+  ctx.fillText("전작 아카이브 홀", x - 6, 320);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 74px ${SERIF}`;
+  ctx.lineWidth = 4; ctx.strokeText("The Inventory", x, 430);
+  ctx.fillText("The Inventory", x, 430);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(x, 500, W - x * 2, 2);
+  ctx.fillStyle = PALE;
+  ctx.font = `400 250px ${SERIF}`;
+  ctx.lineWidth = 8; ctx.strokeText("1,632", x - 8, 790);
+  ctx.fillText("1,632", x - 8, 790);
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `500 40px ${SANS}`;
+  ctx.lineWidth = 4; ctx.strokeText("WORKS  ·  2020 — 2026", x, 880);
+  spaced(ctx, "WORKS  ·  2020 — 2026", x, 880, 5.0);
+  ctx.fillStyle = "rgba(236,231,219,.26)";
+  ctx.fillRect(x, 950, W - x * 2, 2);
+  ctx.fillStyle = PALE;
+  ctx.font = `400 46px ${SERIF}`;
+  ctx.strokeStyle = "rgba(20,18,15,.45)"; ctx.lineWidth = 4;
+  const lines = ["2020년부터 2026년까지의 전작 1,632점을", "한 공간에 세운 아카이브 홀.", "북쪽 벽에서 2020년이 시작되어", "서쪽 벽·동쪽 벽을 지나", "남쪽 타워 월의 2026년에 이른다."];
+  let y = 1070;
+  for (const l of lines) { ctx.strokeText(l, x, y); ctx.fillText(l, x, y); y += 74; }
+  ctx.fillStyle = PALE_SOFT;
+  ctx.font = `italic 400 34px ${SERIF}`;
+  const en = ["All 1,632 works of 2020–2026 raised in one hall.", "The years begin on the north wall, pass along the west and east walls,", "and reach 2026 on the south tower wall."];
+  y += 24;
+  for (const l of en) { ctx.fillText(l, x, y); y += 48; }
+  ctx.fillStyle = PALE_SOFT;
+  spacedFit(ctx, "THE INVENTORY  ·  1,632 WORKS  ·  WING IV", x, H - 60, 3.0, W - x * 2, (s) => `500 ${s}px ${SANS}`, 24, 14);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
+export function makeArchivePlaqueTexture() {
+  // the 10 × 5.7 m bronze monument above the tower wall — 1,632 total works
+  const W = 1400, H = 800;
+  const c = canvas(W, H), ctx = c.getContext("2d");
+  ctx.fillStyle = "#1d1b18";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(183,154,110,.55)"; ctx.lineWidth = 5;
+  ctx.strokeRect(16, 16, W - 32, H - 32);
+  ctx.strokeStyle = "rgba(183,154,110,.22)"; ctx.lineWidth = 2;
+  ctx.strokeRect(34, 34, W - 68, H - 68);
+  ctx.fillStyle = "#b79a6e";
+  ctx.font = `500 42px ${SANS}`;
+  spacedFit(ctx, "제4관  ·  WING IV  ·  THE INVENTORY", 90, 128, 7.0, W - 180, (s) => `500 ${s}px ${SANS}`, 42, 24);
+  ctx.fillStyle = "#ece7d9";
+  let ns = 320;
+  for (;;) { ctx.font = `400 ${ns}px ${SERIF}`; if (ctx.measureText("1,632").width <= W - 180 || ns <= 160) break; ns -= 6; }
+  ctx.fillText("1,632", 82, 452);
+  ctx.fillStyle = "rgba(236,231,217,.84)";
+  ctx.font = `400 86px ${SERIF}`;
+  ctx.fillText("전작 아카이브 홀", 96, 578);
+  ctx.fillStyle = "rgba(236,231,217,.55)";
+  ctx.font = `italic 400 54px ${SERIF}`;
+  ctx.fillText("The Inventory", 100, 654);
+  ctx.fillStyle = "rgba(183,154,110,.85)";
+  ctx.font = `500 32px ${SANS}`;
+  spacedFit(ctx, "TOTAL WORKS  ·  2020 — 2026  ·  ARCHIVE HALL", 96, 738, 5.0, W - 190, (s) => `500 ${s}px ${SANS}`, 32, 18);
+  return toTex(c, null, { srgb: true, repeat: false });
+}
+
