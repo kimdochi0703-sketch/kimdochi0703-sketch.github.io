@@ -283,23 +283,38 @@ const ELEV_CANT = new Set(["c_e1", "c_w1", "c_e2", "c_w2"]);
 const SIDE_BAY = /^[we]_b[0-3]$/;
 const elevSpots = [];
 {
-  /* viewing spots live only on the gallery decks (gal: true) — 2F galleries (tier 2) and 3F galleries + bridge (tier 3);
-     the terraces T1 / T3 (layers 1, 3) are lookouts, not work-viewing galleries */
+  /* viewing spots live only on the gallery decks (gal: true) — 2F galleries + 2F landings (layer 2 · tier 2)
+     and 3F galleries + 3F landings + the two split-level mezzanines (layer 6 / layer 4 · tier 3) · sky bridge */
   const addDeckSpots = (layer, tier) => {
     for (const d of W4_DECKS) {
       if (d.layer !== layer || !d.gal) continue;
-      const x0 = d.x0 + 0.55, x1 = d.x1 - 0.55, z0 = d.z0 + 0.55, z1 = d.z1 - 0.55;
+      const x0 = d.x0 + 0.31, x1 = d.x1 - 0.31, z0 = d.z0 + 0.31, z1 = d.z1 - 0.31;
       for (let z = z0; z <= z1 + 1e-6; z += 1.0) for (let x = x0; x <= x1 + 1e-6; x += 1.0) elevSpots.push({ x, z, y: d.y, layer, tier });
     }
   };
   addDeckSpots(2, 2);
-  addDeckSpots(4, 3);
+  addDeckSpots(4, 3);   // split-level mezzanines 8.4 (SW) / 7.8 (SE) — high lookouts for the cantilever works
+  addDeckSpots(6, 3);
   // sky bridge centre line
   const B = W4_BRIDGE;
   const ux = (B.bx - B.ax) / W4_BRIDGE_LEN, uz = (B.bz - B.az) / W4_BRIDGE_LEN;
-  for (let t = 1.2; t <= W4_BRIDGE_LEN - 1.0; t += 0.7) elevSpots.push({ x: B.ax + ux * t, z: B.az + uz * t, y: B.y, layer: B.layer, tier: 3 });
+  for (let t = 1.2; t <= W4_BRIDGE_LEN - 1.0; t += 0.7) elevSpots.push({ x: B.ax + ux * t, z: B.az + uz * t, y: B.y, layer: B.layer, tier: 3, br: true });
 }
 const elevCache = new Map();
+/* does the sight line eye → work cross the sky-bridge band (deck + balustrades)? */
+function bridgeBlocksSeg(ax, ay, az, bx, by, bz) {
+  const B = W4_BRIDGE, L = W4_BRIDGE_LEN;
+  const ux = (B.bx - B.ax) / L, uz = (B.bz - B.az) / L;
+  for (let i = 2; i < 48; i++) {
+    const t = i / 48;
+    const x = ax + (bx - ax) * t, y = ay + (by - ay) * t, z = az + (bz - az) * t;
+    if (y < 10.45 || y > 12.25) continue;
+    const px = x - B.ax, pz = z - B.az;
+    const bb = px * ux + pz * uz, s = -px * uz + pz * ux;
+    if (bb >= -0.1 && bb <= L + 0.1 && Math.abs(s) <= B.half + 0.10) return true;
+  }
+  return false;
+}
 function elevatedViewFor(a) {
   if (elevCache.has(a.id)) return elevCache.get(a.id);
   let res = null;
@@ -308,13 +323,20 @@ function elevatedViewFor(a) {
   if (cant || side) {
     const nx = Math.sin(a.yaw), nz = Math.cos(a.yaw);       // outward normal of the work plane
     const wx = a.pos[0], wy = a.pos[1], wz = a.pos[2];
-    let best = null, bd = Infinity;
+    const cands = [];
     for (const c of elevSpots) {
       if (side && c.tier !== 2) continue;
       if (cant && c.tier !== 3) continue;
+      if (cant && c.br) continue;                               // the bridge's own balustrade would cross a close cantilever view
       if ((c.x - wx) * nx + (c.z - wz) * nz < 1.25) continue;   // must stand in front of the work
       const d = Math.hypot(c.x - wx, c.z - wz, wy - (c.y + EYE));
-      if (d < bd) { bd = d; best = c; }
+      cands.push([d, c]);
+    }
+    cands.sort((p, q) => p[0] - q[0]);
+    let best = null;
+    for (const [, c] of cands) {
+      if (cant && bridgeBlocksSeg(c.x, c.y + EYE, c.z, wx, wy, wz)) continue;
+      best = c; break;
     }
     if (best) {
       const dx = wx - best.x, dz = wz - best.z, hd = Math.hypot(dx, dz);
@@ -474,19 +496,25 @@ class MinHeap {
 }
 
 function lineWalkable3D(ax, az, ay, bx, bz, by) {
+  // the line is checked with a body clearance either side (0.26 m) so a string-pulled shortcut can never
+  // graze a stair spine or a landing edge that the walker would step off
   const d = Math.hypot(bx - ax, bz - az);
   const n = Math.max(1, Math.ceil(d / 0.10));
-  let y = ay;
-  for (let i = 1; i <= n; i++) {
-    const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t, yLine = ay + (by - ay) * t;
-    let best = null;
-    if (navQuery(x, z).ok && Math.abs(yLine) <= 0.35 && Math.abs(y) <= 0.45) best = 0;
-    for (let k = 1; k < NLAYER; k++) {
-      const h = w4SurfaceAt(k, x, z);
-      if (h != null && Math.abs(h - yLine) <= 0.35 && Math.abs(h - y) <= 0.45 && (best == null || h > best)) best = h;
+  const nx = d > 1e-6 ? -(bz - az) / d : 0, nz = d > 1e-6 ? (bx - ax) / d : 0;
+  const CLR = 0.26;
+  for (const off of [0, CLR, -CLR]) {
+    let y = ay;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, x = ax + (bx - ax) * t + nx * off, z = az + (bz - az) * t + nz * off, yLine = ay + (by - ay) * t;
+      let best = null;
+      if (navQuery(x, z).ok && Math.abs(yLine) <= 0.35 && Math.abs(y) <= 0.45) best = 0;
+      for (let k = 1; k < NLAYER; k++) {
+        const h = w4SurfaceAt(k, x, z);
+        if (h != null && Math.abs(h - yLine) <= 0.35 && Math.abs(h - y) <= 0.45 && (best == null || h > best)) best = h;
+      }
+      if (best == null) return false;
+      y = best;
     }
-    if (best == null) return false;
-    y = best;
   }
   return true;
 }
@@ -715,7 +743,7 @@ const floorPick = [];
     floorPick.push(o);
   });
   // safety net: named floor meshes wherever they sit in the hierarchy (the sky-bridge deck lives in its own tilted group)
-  const extra = new Set(["floor", "w2-floor", "corr-floor", "apron", "bridge", "w3-floor", "w4-floor", "w4-th-floor", "w4-floor-nave", "w4-bridge-deck"]);
+  const extra = new Set(["floor", "w2-floor", "corr-floor", "apron", "bridge", "w3-floor", "w4-floor", "w4-th-floor", "w4-floor-nave", "w4-bridge-deck", "w4-deck", "w4-stair-tread"]);
   scene.traverse((o) => { if (o.isMesh && extra.has(o.name || "") && !floorPick.includes(o)) floorPick.push(o); });
 }
 
@@ -897,7 +925,8 @@ function setViewImmediate(v) {
 /* view jumps into Wing IV wait for the streamed atlas sheets behind the black curtain,
    so the visitor never lands in an empty archive hall */
 const needsAtlases = (name) => name === "wing4" || name === "w4threshold" || name === "w4atrium" || name === "w4tower" || name === "w4entry" ||
-  name === "w4gallery2" || name === "w4gallery2w" || name === "w4gallery2e" || name === "w4bridgeTop" || name === "w4deck3" || name === "w4deck3e";
+  name === "w4gallery2" || name === "w4gallery2w" || name === "w4gallery2e" || name === "w4bridgeTop" || name === "w4deck3" || name === "w4deck3e" ||
+  name === "w4loggia" || name === "w4loggiaE" || name === "w4mezz" || name === "w4mezzE" || name === "w4stairSW" || name === "w4stairSE";
 async function jumpViewGated(name, cb = null) {
   const v = VIEWS[name];
   if (!v) return;
@@ -1285,14 +1314,15 @@ function hideHover() {
 
 /* ============================================================ AUTO TOUR */
 
-/* A cinematic waypoint tour that walks the real navigation graph — through Wings I–IV, up the folded stair
-   and across the sky bridge — pausing at highlights to turn toward the framed view. Any manual input
+/* A cinematic waypoint tour that walks the real navigation graph — through Wings I–IV, into the entry throat,
+   up the SW perimeter stair hall (Loggia 2.3 · 2F gallery · Mezzanine 8.4 · 3F gallery) and across the sky bridge
+   — pausing at highlights to turn toward the framed view. Any manual input
    (drag, click, work click, WASD / arrows, wheel, the tour button again) stops it at once and hands control back. */
 const TOUR_GATE_LABEL = { ko: "제4관 준비 중 · 1,632점 아카이브 불러오는 중", en: "Preparing Wing IV · loading the 1,632 archive" };
 const TOUR_STOPS = [
   // ---- stage 0 · Wing I — water court · framing gallery · 《Frame》 ----
   { stage: 0, x: 0.00,  z: 19.30, y: 0,    yaw: 0.00,  pitch: 0.085, dwell: 3.2, ko: "제1관 · 수반 마당", en: "Wing I · Water Court" },
-  { stage: 0, x: 0.00,  z: 15.40, y: 0,    yaw: 1.22,  pitch: 0.055, dwell: 2.4, ko: "제1관 · 겹친 마당 벽", en: "Wing I · Nested courtyard walls" },
+  { stage: 0, x: 0.00,  z: 15.40, y: 0,    yaw: 1.35,  pitch: 0.020, dwell: 2.4, ko: "제1관 · 물 위의 수평선", en: "Wing I · Horizon over the Water" },
   { stage: 0, x: 0.00,  z: 9.55,  y: 0,    yaw: 0.00,  pitch: 0.035, dwell: 2.4, ko: "제1관 · 빛의 프레이밍 회랑", en: "Wing I · Framing Gallery" },
   { stage: 0, x: 0.00,  z: -2.50, y: 0,    yaw: 0.00,  pitch: 0.193, dwell: 4.2, ko: "제1관 · 《Frame》", en: "Wing I · Frame" },
   // ---- stage 1 · Wing II — 《위임된 의식》 ----
@@ -1306,18 +1336,20 @@ const TOUR_STOPS = [
   { stage: 2, x: 34.00, z: -2.70, y: 0,    yaw: -Math.PI / 2, pitch: 0.085, dwell: 2.4, ko: "제3관 · 《무수한 입자의 떨림》", en: "Wing III · Tremors of Countless Particles" },
   { stage: 2, x: 42.00, z: 1.30,  y: 0,    yaw: Math.PI,      pitch: 0.050, dwell: 3.0, ko: "제3관 · 침묵의 방", en: "Wing III · Room of Silence" },
   { stage: 2, x: 42.00, z: 4.60,  y: 0,    yaw: Math.PI,      pitch: 0.085, dwell: 1.0, gate: true, ko: "제4관 · 입장 준비", en: "Wing IV · Preparing" },
-  // ---- stage 3 · Wing IV — threshold · atrium · folded stair · terraces · sky bridge · tower wall ----
-  { stage: 3, x: 42.00, z: 8.60,  y: 0,    yaw: Math.PI,      pitch: 0.050, dwell: 1.6, ko: "제4관 · 문턱", en: "Wing IV · Threshold" },
-  { stage: 3, x: 42.00, z: 13.60, y: 0,    yaw: Math.PI,      pitch: 0.420, dwell: 3.0, ko: "제4관 · 전작 아카이브 홀", en: "Wing IV · The Inventory" },
-  { stage: 3, x: 42.00, z: 22.00, y: 0,    yaw: Math.PI,      pitch: 0.460, dwell: 3.0, ko: "제4관 · 25 m 아트리움", en: "Wing IV · 25 m Atrium" },
-  { stage: 3, x: 33.65, z: 33.40, y: 0,    yaw: Math.PI,      pitch: 0.140, dwell: 2.6, ko: "제4관 · 조형 계단", en: "Wing IV · The Folded Stair" },
-  { stage: 3, x: 35.20, z: 41.80, y: 2.3,  yaw: -0.35,  pitch: 0.190, dwell: 2.8, ko: "제4관 · T1 전망 테라스", en: "Wing IV · T1 Terrace" },
-  { stage: 3, x: 33.00, z: 34.00, y: 4.6,  yaw: -1.15,  pitch: 0.120, dwell: 2.4, ko: "제4관 · 2층 갤러리", en: "Wing IV · Level 2 Gallery" },
-  { stage: 3, x: 27.90, z: 30.50, y: 4.6,  yaw: Math.PI / 2,  pitch: 0.140, dwell: 2.4, ko: "제4관 · 2층 서측 아카이브", en: "Wing IV · West Archive Gallery" },
-  { stage: 3, x: 35.60, z: 42.60, y: 7.8,  yaw: Math.PI,      pitch: -0.030, dwell: 3.0, ko: "제4관 · T3 타워 월 테라스", en: "Wing IV · T3 Tower-Wall Terrace" },
-  { stage: 3, x: 28.00, z: 32.60, y: 11.0, yaw: -1.25,  pitch: 0.000, dwell: 2.6, ko: "제4관 · 3층 갤러리 전망대", en: "Wing IV · Level 3 Gallery Lookout" },
-  { stage: 3, x: 43.40, z: 23.25, y: 11.0, yaw: 3.10,  pitch: -0.120, dwell: 2.8, ko: "제4관 · 스카이 브리지", en: "Wing IV · Sky Bridge" },
-  { stage: 3, x: 55.80, z: 40.50, y: 11.0, yaw: 2.05,  pitch: -0.100, dwell: 4.0, ko: "제4관 · 1,632점 타워 월", en: "Wing IV · The 1,632 Tower Wall" },
+  // ---- stage 3 · Wing IV — threshold · entry throat · atrium release · SW stair hall (Loggia 2.3 · 2F ·
+  //      Mezzanine 8.4) · 3F gallery · sky bridge · SE 3F gallery toward the 1,632 tower wall ----
+  { stage: 3, x: 42.00, z: 8.60,  y: 0,    yaw: Math.PI,      pitch: 0.050, dwell: 1.4, ko: "제4관 · 문턱", en: "Wing IV · Threshold" },
+  { stage: 3, x: 42.00, z: 13.30, y: 0,    yaw: Math.PI,      pitch: 0.120, dwell: 1.8, ko: "제4관 · 좁은 문턱 통로", en: "Wing IV · Compressed Threshold" },
+  { stage: 3, x: 42.00, z: 19.30, y: 0,    yaw: Math.PI,      pitch: 0.420, dwell: 3.0, ko: "제4관 · 전작 아카이브 홀", en: "Wing IV · The Inventory" },
+  { stage: 3, x: 42.00, z: 24.00, y: 0,    yaw: Math.PI,      pitch: 0.460, dwell: 2.6, ko: "제4관 · 25 m 아트리움", en: "Wing IV · 25 m Atrium" },
+  { stage: 3, x: 42.00, z: 36.20, y: 0,    yaw: Math.PI,      pitch: 0.440, dwell: 2.8, ko: "제4관 · 1,632점 타워 월", en: "Wing IV · The 1,632 Tower Wall" },
+  { stage: 3, x: 29.35, z: 37.80, y: 0,    yaw: Math.PI,      pitch: 0.160, dwell: 2.2, ko: "제4관 · 외벽 계단탑", en: "Wing IV · Perimeter Stair" },
+  { stage: 3, x: 29.30, z: 46.45, y: 2.3,  yaw: -1.55,        pitch: 0.040, dwell: 2.6, ko: "제4관 · 2.3 m 로지아", en: "Wing IV · Loggia 2.3 m" },
+  { stage: 3, x: 28.00, z: 21.50, y: 4.6,  yaw: -2.30,        pitch: 0.060, dwell: 2.6, ko: "제4관 · 2층 서측 갤러리", en: "Wing IV · 2F West Gallery" },
+  { stage: 3, x: 29.30, z: 39.40, y: 8.4,  yaw: -1.00,        pitch: -0.020, dwell: 2.6, ko: "제4관 · 8.4 m 메자닌", en: "Wing IV · Split-Level Mezzanine" },
+  { stage: 3, x: 28.00, z: 31.00, y: 11.0, yaw: -2.35,        pitch: 0.100, dwell: 2.6, ko: "제4관 · 3층 갤러리 전망대", en: "Wing IV · 3F Gallery Lookout" },
+  { stage: 3, x: 40.00, z: 21.99, y: 11.0, yaw: -2.00,        pitch: -0.100, dwell: 2.6, ko: "제4관 · 스카이 브리지", en: "Wing IV · Sky Bridge" },
+  { stage: 3, x: 56.20, z: 37.20, y: 11.0, yaw: 2.05,         pitch: -0.080, dwell: 4.0, ko: "제4관 · 3층 동측 갤러리", en: "Wing IV · 3F East Gallery & Tower Wall" },
 ];
 const tour = { on: false, idx: 0, phase: "idle", t: 0, speed: 1.75, faded: false, label: null };
 
@@ -1673,6 +1705,7 @@ window.__EZY6__ = {
   tourStops: () => TOUR_STOPS.map((s) => ({ stage: s.stage, x: s.x, z: s.z, y: s.y, yaw: s.yaw, pitch: s.pitch, dwell: s.dwell, gate: !!s.gate, ko: s.ko, en: s.en })),
   tourState: () => ({ on: tour.on, idx: tour.idx, phase: tour.phase, stops: TOUR_STOPS.length, x: +state.x.toFixed(2), z: +state.z.toFixed(2), y: +state.y.toFixed(2), label: tour.label ? tour.label[lang] : null, statusText: tourStatusT ? tourStatusT.textContent : "", buttonOn: tourBtn ? tourBtn.classList.contains("is-on") : false }),
   goToWork, goToWorkNow, stepWork,
+  arcModel: (id) => { const a = arcById(id); return a ? arcModelCached(a) : null; },
   walkTo: (x, z, ty = null) => { const ok = goToPoint(x, z, null, ty); return ok; },
   openPanel, closePanel, openLightbox, closeLightbox, toggleLbZoom, setLang,
   pause: () => { state.paused = true; cancelAnimationFrame(rafId); },
@@ -1700,6 +1733,7 @@ window.__EZY6__ = {
     w3ThLight: api.w3ThLight.intensity, w3HallA: api.w3HallA.intensity, w3HallB: api.w3HallB.intensity, w3SilLight: api.w3SilLight.intensity,
     w3FieldSpot: api.w3FieldSpot.intensity, w3SilSpots: api.w3SilSpots.map((s) => s.intensity),
     w4Spots: api.w4Spots.map((s) => s.intensity), w4PointA: api.w4PointA.intensity, w4PointB: api.w4PointB.intensity, w4PointC: api.w4PointC.intensity, w4ThLight: api.w4ThLight.intensity,
+    w4StairLightA: api.w4StairLightA.intensity, w4StairLightB: api.w4StairLightB.intensity, w4ThroatLight: api.w4ThroatLight.intensity,
   }),
   setExposure: (v) => { renderer.toneMappingExposure = v; },
   setLight: (name, v) => {
@@ -1730,6 +1764,9 @@ window.__EZY6__ = {
     else if (name === "w4PointB") api.w4PointB.intensity = v;
     else if (name === "w4PointC") api.w4PointC.intensity = v;
     else if (name === "w4ThLight") api.w4ThLight.intensity = v;
+    else if (name === "w4StairLightA") api.w4StairLightA.intensity = v;
+    else if (name === "w4StairLightB") api.w4StairLightB.intensity = v;
+    else if (name === "w4ThroatLight") api.w4ThroatLight.intensity = v;
   },
 };
 

@@ -36,7 +36,7 @@ import {
 } from "./textures.js";
 import { WORKS, SERIES, TOTAL } from "./data.js";
 import { W4 } from "./layout_w4.js";
-import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_LAYERS, W4_BRIDGE_LEN } from "./walk_w4.js";
+import { W4_DECKS, W4_STAIRS, W4_BRIDGE, W4_ML, W4_LAYERS, W4_BRIDGE_LEN, W4_CORE } from "./walk_w4.js";
 import { ARCHIVE, ARCHIVE_SHEETS } from "./data_w4.js";
 
 const PI = Math.PI;
@@ -133,13 +133,13 @@ export const VIEWS = {
   w3portal4b: { pos: [40.35, EYE, 4.60], yaw: 3.02, pitch: -0.02 },        // the 제4관 plate beside the portal
   w3silCeil: { pos: [42.00, EYE, 3.60], yaw: PI, pitch: 0.95 },            // slate ceiling of the silence room
 
-  // ---- Wing IV — threshold slot → 25 m Inventory atrium → south tower wall ----
+  // ---- Wing IV — threshold slot → entry throat → 25 m Inventory atrium → south tower wall ----
   wing4:      { pos: [42.00, EYE, 8.60], yaw: PI, pitch: 0.06 },            // inside the slot, toward the hall
   w4threshold:{ pos: [42.00, EYE, 8.20], yaw: PI, pitch: 0.05 },
-  w4entry:    { pos: [42.00, EYE, 13.40], yaw: PI, pitch: 0.42 },           // first step into the atrium
-  w4atrium:   { pos: [42.00, EYE, 22.00], yaw: PI, pitch: 0.46 },           // mid-nave, the whole tower wall
+  w4entry:    { pos: [42.00, EYE, 13.30], yaw: PI, pitch: 0.12 },           // inside the entry throat — compressed frame
+  w4atrium:   { pos: [42.00, EYE, 19.30], yaw: PI, pitch: 0.42 },           // released: the whole 25 m hall + tower wall
   w4tower:    { pos: [42.00, EYE, 36.20], yaw: PI, pitch: 0.44 },           // in front of the south tower wall
-  w4north:    { pos: [42.00, EYE, 22.00], yaw: 0.0, pitch: 0.34 },          // looking back to the entry wall
+  w4north:    { pos: [42.00, EYE, 22.00], yaw: 0.0, pitch: 0.34 },          // looking back to the entry throat + north wall
   w4west:     { pos: [30.60, EYE, 19.50], yaw: PI / 2, pitch: 0.30 },       // west wall bays
   w4east:     { pos: [53.40, EYE, 19.50], yaw: -PI / 2, pitch: 0.30 },      // east wall bays
   w4cantE:    { pos: [42.60, EYE, 19.50], yaw: -PI / 2, pitch: 0.52 },      // cantilever box E1
@@ -151,13 +151,19 @@ export const VIEWS = {
   w4sky:      { pos: [42.00, EYE, 20.00], yaw: PI, pitch: 0.95 },           // coffered skylights and light shafts
   w4bridge:   { pos: [42.00, EYE, 40.00], yaw: 0.0, pitch: 0.50 },          // the black steel sky bridge crossing the nave, seen from the south
   w4plaque:   { pos: [42.00, EYE, 31.00], yaw: PI, pitch: 0.62 },           // the 1,632 plaque above the tower wall
-  // ---- Wing IV multi-level: 2F galleries · 3F galleries · sky bridge (pos[1] = floor + EYE) ----
-  w4gallery2: { pos: [28.20, 4.6 + EYE, 21.50], yaw: -2.30, pitch: 0.06 },     // 2F west gallery, across the atrium
-  w4gallery2w:{ pos: [28.05, 4.6 + EYE, 18.60], yaw: 1.50, pitch: 0.04 },      // 2F west gallery, close to the west-wall archive
+  // ---- Wing IV multi-level: corner stair halls · split-level loggias · 2F / 3F galleries · sky bridge ----
+  w4loggia:   { pos: [29.30, 2.3 + EYE, 46.45], yaw: -1.55, pitch: 0.04 },     // SW Loggia 2.3, toward the tower wall
+  w4loggiaE:  { pos: [54.70, 2.3 + EYE, 46.45], yaw: 1.55, pitch: 0.04 },      // SE Loggia 2.3, toward the tower wall
+  w4mezz:     { pos: [29.30, 8.4 + EYE, 39.40], yaw: -1.00, pitch: -0.02 },    // SW Mezzanine 8.4, across the atrium
+  w4mezzE:    { pos: [54.70, 7.8 + EYE, 39.40], yaw: 1.00, pitch: -0.02 },     // SE Mezzanine 7.8, across the atrium
+  w4stairSW:  { pos: [29.35, EYE, 37.80], yaw: PI, pitch: 0.16 },              // ground, looking into the SW stair hall
+  w4stairSE:  { pos: [54.65, EYE, 37.80], yaw: PI, pitch: 0.16 },              // ground, looking into the SE stair hall
+  w4gallery2: { pos: [28.00, 4.6 + EYE, 21.50], yaw: -2.30, pitch: 0.06 },     // 2F west gallery, across the atrium
+  w4gallery2w:{ pos: [27.80, 4.6 + EYE, 18.60], yaw: 1.50, pitch: 0.04 },      // 2F west gallery, close to the west-wall archive
   w4gallery2e:{ pos: [56.00, 4.6 + EYE, 21.50], yaw: 2.30, pitch: 0.05 },      // 2F east gallery
-  w4bridgeTop:{ pos: [40.00, 11.0 + EYE, 21.62], yaw: -2.00, pitch: -0.03 },   // 3F sky bridge, toward the east gallery
-  w4deck3:    { pos: [28.20, 11.0 + EYE, 31.00], yaw: -2.35, pitch: 0.10 },    // 3F west gallery
-  w4deck3e:   { pos: [56.05, 11.0 + EYE, 44.60], yaw: 1.90, pitch: 0.06 }      // 3F east gallery, toward the tower wall
+  w4bridgeTop:{ pos: [40.00, 11.0 + EYE, 21.99], yaw: -2.00, pitch: -0.03 },   // 3F sky bridge, toward the east gallery
+  w4deck3:    { pos: [28.00, 11.0 + EYE, 31.00], yaw: -2.35, pitch: 0.10 },    // 3F west gallery
+  w4deck3e:   { pos: [56.20, 11.0 + EYE, 37.20], yaw: 2.05, pitch: -0.06 }     // 3F east gallery, toward the tower wall
 };
 
 /* ------------------------------------------------------------- navigation */
@@ -201,11 +207,11 @@ export const NAV_BLOCKS = [
   [49.55, 51.45, 14.55, 16.45], [49.55, 51.45, 22.55, 24.45], [49.55, 51.45, 30.55, 32.45],
   [26.00, 26.40, 15.05, 15.95], [26.00, 26.40, 23.05, 23.95], [26.00, 26.40, 31.05, 31.95],
   [57.60, 58.00, 15.05, 15.95], [57.60, 58.00, 23.05, 23.95], [57.60, 58.00, 31.05, 31.95],
-  // Wing IV — the folded stair: low bodies of the two flights that touch the floor, and the low wing of T1
+  // Wing IV — the entry throat piers and the ground-level bodies of the two perimeter stair halls
   // (the stair cells stay walkable through the upper-layer surface query; only the ground path is kept out)
-  [32.35, 34.95, 35.95, 40.40],        // swa  lane E, ground → T1 (low body)
-  [51.75, 54.55, 38.40, 40.90],        // sea  east stair (low body; its foot cell at z 41.2 stays free)
-  [34.95, 37.60, 40.40, 43.40],        // T1 cantilever wing over the mirror floor (soffit + ribs hang to 1.5 m)
+  [39.85, 40.80, 11.50, 15.30], [43.20, 44.15, 11.50, 15.30],   // entry throat piers
+  [26.00, 30.55, 40.15, 47.50],        // SW stair hall body (Loggia 2.3 plinth + flights + spine)
+  [53.45, 58.00, 40.15, 47.50],        // SE stair hall body
 ];
 
 export function navQuery(x, z) {
@@ -374,8 +380,8 @@ function waterMaterial(rtTexture, textureMatrix) {
     uniforms: {
       tDiffuse: { value: rtTexture }, uTextureMatrix: { value: textureMatrix },
       uTime: { value: 0 }, uCamPos: { value: new THREE.Vector3() },
-      uDeep: { value: new THREE.Color(0.012, 0.014, 0.016) },
-      uStrength: { value: 0.93 },
+      uDeep: { value: new THREE.Color(0.012, 0.020, 0.028) },
+      uStrength: { value: 1.0 },
     },
     vertexShader: `
       uniform mat4 uTextureMatrix; varying vec4 vUv4; varying vec3 vWorld;
@@ -389,15 +395,17 @@ function waterMaterial(rtTexture, textureMatrix) {
       varying vec4 vUv4; varying vec3 vWorld;
       void main(){
         vec2 uv = vUv4.xy / vUv4.w;
-        float r1 = sin(vWorld.z * 2.6 + uTime * 0.30) * 0.55 + sin(vWorld.x * 1.9 - uTime * 0.22 + vWorld.z * 0.8) * 0.45;
-        float r2 = sin(vWorld.x * 3.1 - uTime * 0.26) * 0.5 + sin(vWorld.z * 3.6 + uTime * 0.19) * 0.5;
-        uv += vec2(r1, r2) * 0.00048;
+        float r1 = sin(vWorld.z * 2.6 + uTime * 0.34) * 0.55 + sin(vWorld.x * 1.9 - uTime * 0.25 + vWorld.z * 0.8) * 0.45;
+        float r2 = sin(vWorld.x * 3.1 - uTime * 0.29) * 0.5 + sin(vWorld.z * 3.6 + uTime * 0.21) * 0.5;
+        float r3 = sin((vWorld.x + vWorld.z) * 5.2 + uTime * 0.6) * 0.5 + 0.5;
+        uv += vec2(r1, r2) * 0.00105 + vec2(r3 - 0.5, 0.5 - r3) * 0.00035;
         vec3 refl = texture2D(tDiffuse, uv).rgb;
         vec3 V = normalize(uCamPos - vWorld);
-        float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.2);
-        float k = clamp(0.46 + 0.50 * fres, 0.0, 0.97) * uStrength;
+        float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.0);
+        float k = clamp(0.50 + 0.48 * fres, 0.0, 0.98) * uStrength;
         vec3 col = mix(uDeep, refl, k);
-        col += vec3(0.010, 0.012, 0.013) * (0.5 + 0.5 * r1);
+        col += vec3(0.012, 0.020, 0.026) * (0.5 + 0.5 * r1) * (1.0 - 0.5 * k);
+        col += vec3(0.020, 0.026, 0.030) * r3 * 0.12 * (1.0 - k);
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -1165,19 +1173,19 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
      ----------------------------------------------------------------------
      The court and the glass corridor no longer open onto an empty plane:
        · stone terrace (limestone paving) around the wing, then a basalt-gravel field
-       · a 2.6 m limestone boundary wall with granite coping, gate piers on the south approach
-       · three nested baffle-wall layers (concrete 2.54 m · limestone 3.52 m · outer wall 6.30 m with a sky slot),
-         transverse axis screens, a terminal wall with a vertical slit at the end of the approach, flanking path
-         walls and a few free-standing shadow blades — the garden is architecture, not planting
-       · three layered ridge silhouettes (62 / 88 / 118 m) fading into the fog + sky dome
-     Everything is low-poly, uses existing tiled materials or flat colour (no new textures → no VRAM).
+       · one low limestone terrace kerb (0.42 m, granite cap) traces the terrace edge — a single calm line
+       · a low 1.35 m limestone boundary wall with granite coping and gate piers on the south approach
+       · three layered ridge silhouettes fading into the fog + sky dome
+     Open ground, no baffle walls, no planting. Everything is low-poly, uses existing tiled materials
+     or flat colour (no new textures → no VRAM).
      ====================================================================== */
   {
     const matGravel = new THREE.MeshStandardMaterial({ color: 0x908c85, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.15 });
 
     // ---- basalt-gravel field (top y −0.040) and the stone terrace around the wing (top y −0.024)
-    box(G.land, -40, 40, -0.30, -0.040, -30, 52, matGravel, { recv: true, name: "land-gravel" });
-    box(G.land, -13.0, 13.0, -0.09, -0.024, -12.0, 28.0, M.paving, { recv: true, name: "land-terrace" });
+    slabXZ(G.land, -40, 40, -0.30, -0.040, -30, 52, [{ x0: -4.35, x1: 4.35, z0: -5.45, z1: 20.45 }], matGravel, { recv: true, name: "land-gravel" });
+    // terrace paving around the wing — cut open under Wing I (gallery · corridor rills · water court) so the water surfaces stay uncovered
+    slabXZ(G.land, -13.0, 13.0, -0.09, -0.024, -12.0, 28.0, [{ x0: -4.35, x1: 4.35, z0: -5.45, z1: 20.45 }], M.paving, { recv: true, name: "land-terrace" });
     // terrace edge kerb (dark granite, 60 mm) and a basalt band framing the paving
     box(G.land, -13.08, 13.08, -0.09, -0.012, 27.92, 28.08, M.granite, { recv: true, name: "land-kerb" });
     box(G.land, -13.08, -12.92, -0.09, -0.012, -12.0, 28.0, M.granite, { name: "land-kerb" });
@@ -1197,10 +1205,10 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     box(G.land, -14.05, -1.8, -0.09, -0.028, 29.0, 29.5, M.basalt, { recv: true, tile: 1.2, name: "land-gravel-band" });
     box(G.land, 1.8, 24.7, -0.09, -0.028, 29.0, 29.5, M.basalt, { recv: true, tile: 1.2, name: "land-gravel-band" });
 
-    // ---- boundary wall: 2.6 m limestone, 0.45 thick, granite coping; open gate (3.6 m) on the south axis
+    // ---- boundary wall: a low 1.35 m limestone wall, 0.45 thick, granite coping; open gate (3.6 m) on the south axis
     // The wall frames the Wing I garden (x −15.5 … 15.5 · z −13.5 … 29.8). Its east return stops at the
     // north face of Wing II and its south run meets the west wall of Wing IV, so it never crosses another wing.
-    const WY0 = -0.05, WY1 = 2.60, WT = 0.45;
+    const WY0 = -0.05, WY1 = 1.35, WT = 0.45;
     const wallZRun = (x0, x1, z) => {
       box(G.land, x0, x1, WY0, WY1, z - WT / 2, z + WT / 2, M.wall, { cast: true, recv: true, tile: 2.4, name: "land-wall" });
       box(G.land, x0 - 0.05, x1 + 0.05, WY1, WY1 + 0.07, z - WT / 2 - 0.05, z + WT / 2 + 0.05, M.granite, { cast: true, name: "land-wall-cap" });
@@ -1218,121 +1226,42 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     // south wall with the 3.6 m gate at the axis; its east end meets the wing IV west wall (x 25.2)
     wallZRun(-WX - WT / 2, -1.8, WZ_S);
     wallZRun(1.8, 25.15, WZ_S);
-    // gate piers (limestone, 0.7 × 0.7 × 3.1) with granite caps and a dark bronze reveal
+    // gate piers (limestone, 0.7 × 0.7 × 2.10) with granite caps and a dark bronze reveal
     for (const sx of [-1, 1]) {
-      box(G.land, sx * 1.8 - 0.35, sx * 1.8 + 0.35, WY0, 3.10, WZ_S - 0.35, WZ_S + 0.35, M.wall, { cast: true, recv: true, tile: 2.4, name: "land-gate-pier" });
-      box(G.land, sx * 1.8 - 0.42, sx * 1.8 + 0.42, 3.10, 3.19, WZ_S - 0.42, WZ_S + 0.42, M.granite, { cast: true, name: "land-gate-cap" });
+      box(G.land, sx * 1.8 - 0.35, sx * 1.8 + 0.35, WY0, 2.10, WZ_S - 0.35, WZ_S + 0.35, M.wall, { cast: true, recv: true, tile: 2.4, name: "land-gate-pier" });
+      box(G.land, sx * 1.8 - 0.42, sx * 1.8 + 0.42, 2.10, 2.19, WZ_S - 0.42, WZ_S + 0.42, M.granite, { cast: true, name: "land-gate-cap" });
       box(G.land, sx * 1.8 - 0.352, sx * 1.8 + 0.352, 0.0, 0.06, WZ_S - 0.352, WZ_S + 0.352, M.trimDark, { name: "land-gate-kick" });
-      box(G.land, sx * 1.8 - 0.06, sx * 1.8 + 0.06, 0.9, 2.7, WZ_S + 0.35, WZ_S + 0.37, M.bronze, { name: "land-gate-plate" });
+      box(G.land, sx * 1.8 - 0.06, sx * 1.8 + 0.06, 0.72, 1.86, WZ_S + 0.35, WZ_S + 0.37, M.bronze, { name: "land-gate-plate" });
     }
 
-    // ---- NESTED COURTYARD WALLS — three baffle layers frame the court, corridor and approach ----------------
-    //   No planting: the garden is made of overlapping walls at stepped heights, each with its own openings.
-    //   L1  board-formed concrete, top 2.54 m · x ±(8.20…8.80) · eye-level slot 1.56…1.80 · vertical slits
-    //   L2  limestone,            top 3.52 m · x ±(11.60…12.20) · upper slot 2.34…2.62 · vertical slits
-    //   L3  outer limestone,      top 6.30 m · x ±(19.00…19.60) · sky slot 5.26…5.66 carried on slit piers
-    //   plus transverse screens framing the axis between court and gate, a terminal wall with an axial slit at
-    //   the end of the approach path, two flanking pairs along that path and a few free-standing shadow blades
-    //   in the gaps between the layers. Existing tiled materials only → no new textures, no VRAM cost.
+    // ---- LOW STONE TERRACE BOUNDARY — one calm horizontal line around the garden -------------------------
+    //   The court is not walled in: the terrace edge is a single low limestone kerb (0.42 m, granite cap)
+    //   with a thin dark kick, 8 m behind the court apron. The south approach carries two flush 0.28 m
+    //   kerbs. Existing tiled materials only → no new textures, no VRAM cost.
     {
-      // board-formed concrete with tie holes — cloned only to lift the shade-side value a touch (no new texture)
-      const matConc = M.concrete.clone();
-      matConc.color = new THREE.Color(0xffffff); matConc.emissive = new THREE.Color(0x26262b); matConc.emissiveIntensity = 1.0;
-      matConc.userData = { tile: 2.4, uvOff: 0.15 };
-      const matStone = M.wall;      // limestone
-      // z-running baffle wall: x ∈ [xa, xb], z ∈ [z0, z1], base −0.05 … top h
-      //   o.slot [y0, y1] : a horizontal light slot with solid ends (o.slotEnd)
-      //   o.slits [[z0, z1], …] : full-height vertical slits that split the wall into panels
-      //   o.capProj : signed projection of the granite coping toward the court (+x / −x)
-      const wallRunZ = (xa, xb, z0, z1, h, mat, o = {}) => {
-        const Y0 = -0.05;
-        const slits = (o.slits || []).slice().sort((a, b) => a[0] - b[0]);
-        const slot = o.slot || null, endPad = o.slotEnd != null ? o.slotEnd : 1.6;
-        const segs = []; let cur = z0;
-        for (const [s0, s1] of slits) { if (s0 > cur + 0.05) segs.push([cur, s0]); cur = Math.max(cur, s1); }
-        if (cur < z1 - 0.05) segs.push([cur, z1]);
-        for (const [a, b] of segs) {
-          if (slot && (b - a) > 2 * endPad + 0.6) {
-            box(G.land, xa, xb, Y0, slot[0], a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, xa, xb, slot[1], h, a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, xa, xb, slot[0], slot[1], a, a + endPad, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, xa, xb, slot[0], slot[1], b - endPad, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
-          } else {
-            box(G.land, xa, xb, Y0, h, a, b, mat, { cast: true, recv: true, name: o.name || "baffle" });
-          }
-        }
-        box(G.land, xa - 0.012, xb + 0.012, Y0, 0.055, z0, z1, M.trimDark, { name: "baffle-kick" });
-        const cp = o.capProj || 0, ch = o.capH != null ? o.capH : 0.10, co = 0.035;
-        const cx0 = cp > 0 ? xa - co : xa - co + cp;
-        const cx1 = cp > 0 ? xb + co + cp : xb + co;
-        box(G.land, cx0, cx1, h, h + ch, z0 - co, z1 + co, M.granite, { cast: true, name: "baffle-cap" });
+      const matStone = M.wall;
+      const kerbZ = (x0, x1, z, h = 0.42, t = 0.42) => {
+        box(G.land, x0, x1, -0.05, h, z - t / 2, z + t / 2, matStone, { recv: true, cast: true, tile: 2.4, name: "terrace-kerb" });
+        box(G.land, x0 - 0.03, x1 + 0.03, h, h + 0.06, z - t / 2 - 0.03, z + t / 2 + 0.03, M.granite, { cast: true, name: "terrace-kerb-cap" });
+        box(G.land, x0, x1, -0.05, 0.05, z - t / 2 - 0.012, z + t / 2 + 0.012, M.trimDark, { name: "terrace-kerb-kick" });
       };
-      // x-running baffle wall: z ∈ [z0, z1], x ∈ [x0, x1] (slits along x, coping projection along ±z)
-      const wallRunX = (z0, z1, x0, x1, h, mat, o = {}) => {
-        const Y0 = -0.05;
-        const slits = (o.slits || []).slice().sort((a, b) => a[0] - b[0]);
-        const slot = o.slot || null, endPad = o.slotEnd != null ? o.slotEnd : 1.0;
-        const segs = []; let cur = x0;
-        for (const [s0, s1] of slits) { if (s0 > cur + 0.05) segs.push([cur, s0]); cur = Math.max(cur, s1); }
-        if (cur < x1 - 0.05) segs.push([cur, x1]);
-        for (const [a, b] of segs) {
-          if (slot && (b - a) > 2 * endPad + 0.5) {
-            box(G.land, a, b, Y0, slot[0], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, a, b, slot[1], h, z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, a, a + endPad, slot[0], slot[1], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
-            box(G.land, b - endPad, b, slot[0], slot[1], z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
-          } else {
-            box(G.land, a, b, Y0, h, z0, z1, mat, { cast: true, recv: true, name: o.name || "baffle" });
-          }
-        }
-        box(G.land, x0, x1, Y0, 0.055, z0 - 0.012, z1 + 0.012, M.trimDark, { name: "baffle-kick" });
-        const cp = o.capProj || 0, ch = o.capH != null ? o.capH : 0.10, co = 0.035;
-        const cz0 = cp > 0 ? z0 - co : z0 - co + cp;
-        const cz1 = cp > 0 ? z1 + co + cp : z1 + co;
-        box(G.land, x0 - co, x1 + co, h, h + ch, cz0, cz1, M.granite, { cast: true, name: "baffle-cap" });
+      const kerbX = (z0, z1, x, h = 0.42, t = 0.42) => {
+        box(G.land, x - t / 2, x + t / 2, -0.05, h, z0, z1, matStone, { recv: true, cast: true, tile: 2.4, name: "terrace-kerb" });
+        box(G.land, x - t / 2 - 0.03, x + t / 2 + 0.03, h, h + 0.06, z0 - 0.03, z1 + 0.03, M.granite, { cast: true, name: "terrace-kerb-cap" });
+        box(G.land, x - t / 2 - 0.012, x + t / 2 + 0.012, -0.05, 0.05, z0, z1, M.trimDark, { name: "terrace-kerb-kick" });
       };
-
-      // ---- LAYER 1 · inner court baffles — board-formed concrete, top 2.54 m, eye-level slot + slits
-      wallRunZ(-8.80, -8.20, -8.20, 24.60, 2.54, matConc, { slot: [1.56, 1.80], slotEnd: 1.35, slits: [[-3.06, -2.80], [13.90, 14.16]], capProj: 0.42, capH: 0.12, name: "baffle-l1" });
-      wallRunZ(8.20, 8.80, 1.00, 23.80, 2.54, matConc, { slot: [1.56, 1.80], slotEnd: 1.35, slits: [[8.20, 8.46], [18.60, 18.86]], capProj: -0.42, capH: 0.12, name: "baffle-l1" });
-      wallRunZ(8.20, 8.80, -7.80, -6.10, 2.54, matConc, { capProj: -0.42, capH: 0.12, name: "baffle-l1" });
-
-      // ---- LAYER 2 · middle baffles — limestone, top 3.52 m, upper slot + slits
-      wallRunZ(-12.20, -11.60, -8.80, 27.40, 3.52, matStone, { slot: [2.34, 2.62], slotEnd: 1.7, slits: [[-1.40, -1.08], [19.30, 19.62]], capProj: 0.55, capH: 0.12, name: "baffle-l2" });
-      wallRunZ(11.60, 12.20, 1.80, 26.60, 3.52, matStone, { slot: [2.34, 2.62], slotEnd: 1.7, slits: [[6.40, 6.72], [16.80, 17.12]], capProj: -0.55, capH: 0.12, name: "baffle-l2" });
-
-      // ---- LAYER 3 · outer baffle — limestone, top 6.30 m, a band of sky carried over long horizontal slots
-      wallRunZ(-19.60, -19.00, -12.00, 31.00, 6.30, matStone, { slot: [5.26, 5.66], slotEnd: 2.1, slits: [[-5.20, -4.80], [15.20, 15.60], [25.60, 26.00]], capProj: 0.24, capH: 0.12, name: "baffle-l3" });
-      wallRunZ(19.00, 19.60, 1.20, 31.00, 6.30, matStone, { slot: [5.26, 5.66], slotEnd: 2.1, slits: [[9.40, 9.80], [24.20, 24.60]], capProj: -0.24, capH: 0.12, name: "baffle-l3" });
-      wallRunZ(19.00, 19.60, -11.00, -6.20, 6.30, matStone, { slits: [[-8.80, -8.40]], capProj: -0.24, capH: 0.12, name: "baffle-l3" });
-
-      // ---- transverse screens framing the axis between the court and the gate (with links out to layer 2)
-      wallRunX(24.60, 25.10, -11.60, -8.80, 2.30, matConc, { capProj: -0.20, name: "baffle-link" });                  // west link L1 → L2
-      wallRunX(24.60, 25.10, -8.80, -2.60, 3.30, matConc, { slot: [2.10, 2.40], slotEnd: 0.85, slits: [[-5.90, -5.62]], capProj: -0.30, capH: 0.12, name: "baffle-screen" });
-      wallRunX(23.40, 23.90, 8.80, 11.60, 2.30, matConc, { capProj: -0.20, name: "baffle-link" });                   // east link L1 → L2
-      wallRunX(23.40, 23.90, 2.60, 8.80, 3.30, matConc, { slot: [2.10, 2.40], slotEnd: 0.85, slits: [[5.10, 5.38]], capProj: -0.30, capH: 0.12, name: "baffle-screen" });
-      // links L2 → L3 (staggered)
-      wallRunX(27.40, 27.85, -19.00, -12.20, 2.90, matConc, { capProj: -0.20, name: "baffle-link" });
-      wallRunX(26.60, 27.05, 12.20, 19.00, 2.90, matConc, { capProj: -0.20, name: "baffle-link" });
-
-      // ---- free-standing shadow blades standing in the gaps between layer 1 and layer 2
-      wallRunZ(-9.95, -9.65, 7.20, 12.60, 2.25, matConc, { capProj: 0.0, name: "baffle-blade" });
-      wallRunZ(-10.32, -10.00, 17.80, 22.40, 2.70, matConc, { capProj: 0.0, name: "baffle-blade" });
-      wallRunZ(9.65, 9.95, 11.00, 16.60, 2.25, matConc, { capProj: 0.0, name: "baffle-blade" });
-      wallRunZ(10.10, 10.42, 19.40, 22.60, 2.70, matConc, { capProj: 0.0, name: "baffle-blade" });
-
-      // ---- the approach: two flanking pairs along the path, closed by a terminal wall with one vertical slit on the axis
-      wallRunZ(-4.30, -3.90, 31.40, 44.80, 2.15, matStone, { slot: [1.42, 1.64], slotEnd: 1.3, slits: [[37.40, 37.70]], capProj: 0.25, name: "baffle-path" });
-      wallRunZ(3.90, 4.30, 31.80, 45.20, 2.15, matStone, { slot: [1.42, 1.64], slotEnd: 1.3, slits: [[35.20, 35.50]], capProj: -0.25, name: "baffle-path" });
-      wallRunZ(-7.70, -7.20, 32.80, 45.60, 3.05, matConc, { slot: [2.05, 2.33], slotEnd: 1.5, slits: [[39.00, 39.30]], capProj: 0.35, name: "baffle-path" });
-      wallRunZ(7.20, 7.70, 33.20, 45.60, 3.05, matConc, { slot: [2.05, 2.33], slotEnd: 1.5, slits: [[36.80, 37.10]], capProj: -0.35, name: "baffle-path" });
-      wallRunX(45.60, 46.10, -8.60, -0.42, 4.20, matConc, { slot: [2.95, 3.25], slotEnd: 1.2, slits: [[-4.40, -4.10]], capProj: -0.45, capH: 0.12, name: "baffle-terminal" });
-      wallRunX(45.60, 46.10, 0.42, 8.60, 4.20, matConc, { slot: [2.95, 3.25], slotEnd: 1.2, slits: [[3.60, 3.90]], capProj: -0.45, capH: 0.12, name: "baffle-terminal" });
-      // dark bronze reveals lining the axial slit of the terminal wall
-      for (const sx of [-1, 1]) {
-        box(G.land, sx * 0.42 - 0.02, sx * 0.42 + 0.02, -0.05, 4.20, 45.58, 45.63, M.trimDark, { name: "baffle-terminal-reveal" });
-        box(G.land, sx * 0.42 - 0.02, sx * 0.42 + 0.02, -0.05, 4.20, 46.07, 46.12, M.trimDark, { name: "baffle-terminal-reveal" });
-      }
+      // the single low terrace boundary — open at the south gate path (x ±1.8)
+      kerbX(-12.0, 28.0, -13.0);
+      kerbX(-12.0, 28.0, 13.0);
+      kerbZ(-13.0, 13.0, -12.0);
+      kerbZ(-13.0, -1.86, 28.0);
+      kerbZ(1.86, 13.0, 28.0);
+      // approach path — two low 0.26 m kerbs from the gate to the terrace
+      kerbX(28.0, 45.9, -1.86, 0.26, 0.26);
+      kerbX(28.0, 45.9, 1.86, 0.26, 0.26);
+      // a single low stone bench-plinth on the west terrace, facing the water court
+      box(G.land, -11.4, -10.9, -0.05, 0.42, 11.6, 19.0, matStone, { recv: true, cast: true, tile: 2.4, name: "terrace-kerb" });
+      box(G.land, -11.43, -10.87, 0.42, 0.48, 11.57, 19.03, M.granite, { cast: true, name: "terrace-kerb-cap" });
     }
     // ---- layered ridge silhouettes (curtain rings around the whole museum site)
     {
@@ -2100,7 +2029,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
      ====================================================================== */
   const A4 = W4;
   const A4X0 = A4.X0, A4X1 = A4.X1, A4H = A4.H;
-  let w4Spots = [], w4PointA = null, w4PointB = null, w4PointC = null, w4ThLight = null;
+  let w4Spots = [], w4PointA = null, w4PointB = null, w4PointC = null, w4ThLight = null, w4StairLightA = null, w4StairLightB = null, w4ThroatLight = null;
   let w4SkyMat = null, w4ShaftMats = [], w4Dust = null, w4DustBase = null;
   {
     // ---- Wing IV material palette (clones of the V6 procedural set) ----
@@ -2120,6 +2049,11 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     const w4GlowCool = new THREE.MeshBasicMaterial({ color: 0xffeed6, toneMapped: false });
     // gallery soffits: pale concrete with a faint self-lit bounce so the underside of a deck reads as a lit ceiling, not a black slab
     const w4SoffitM = w4BodyM.clone(); w4SoffitM.color = new THREE.Color(0xa8a8b0); w4SoffitM.emissive = new THREE.Color(0x4a4a54); w4SoffitM.emissiveIntensity = 1.0;
+    // V9 perimeter promenade palette — one family only: dark board-formed concrete · matte black steel · a bronze hairline
+    const w4ConcD = w4WallM.clone(); w4ConcD.color = new THREE.Color(0x6d6e77); w4ConcD.roughness = 1.0; w4ConcD.metalness = 0.0; w4ConcD.envMapIntensity = 0.36; w4ConcD.userData = { tile: 2.4, uvOff: 0.15 };
+    const w4DeckTop = w4FloorDark.clone(); w4DeckTop.color = new THREE.Color(0xb2b3bd); w4DeckTop.userData = { tile: 2.4 };
+    const w4BronzeLine = new THREE.MeshStandardMaterial({ color: 0x7a5c36, metalness: 0.72, roughness: 0.46, envMapIntensity: 0.8 });
+    w4BronzeLine.userData = { tile: 2.4 };
     const rnd2 = mulberry32(4242);
 
     // ---------------------------------------------------------- threshold slot
@@ -2273,8 +2207,8 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
         bb(-L / 2, L / 2, y0 + 0.53, y0 + 0.57, z - 0.018, z + 0.018, w4Steel, "w4-bridge-rail");
         for (let x = -L / 2 + 0.35; x < L / 2 - 0.2; x += 2.05) bb(x - 0.022, x + 0.022, y0 + 0.02, y0 + 1.06, z - 0.022, z + 0.022, w4Steel, "w4-bridge-post");
       }
-      bb(-L / 2 + 0.1, L / 2 - 0.1, y0 - 0.02, y0 + 0.015, -w / 2 - 0.012, -w / 2 - 0.002, w4Glow, "w4-bridge-glow");
-      bb(-L / 2 + 0.1, L / 2 - 0.1, y0 - 0.02, y0 + 0.015, w / 2 + 0.002, w / 2 + 0.012, w4Glow, "w4-bridge-glow");
+      bb(-L / 2 + 0.15, L / 2 - 0.15, y0 - 0.006, y0 + 0.010, -w / 2 - 0.012, -w / 2 - 0.002, w4BronzeLine, "w4-bridge-bronze");
+      bb(-L / 2 + 0.15, L / 2 - 0.15, y0 - 0.006, y0 + 0.010, w / 2 + 0.002, w / 2 + 0.012, w4BronzeLine, "w4-bridge-bronze");
       // hangers drop to the two deck edges (never to the middle of the walkway)
       const ux = dx / L, uz = dz / L;
       for (const xw of [38.0, 46.0]) {
@@ -2307,14 +2241,29 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
       }
     }
 
-    // ---- wall text above the entry (north wall) + room plate beside the opening ----
+    // ---- wall text above the entry (north wall) + room plate on the throat wall ----
     {
       const wt = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.3), new THREE.MeshBasicMaterial({ map: makeInventoryWallTextTexture(), transparent: true, depthWrite: false, opacity: 0.96, toneMapped: true, color: 0xe9e4d9 }));
       wt.position.set(42.0, 6.3, 11.512); wt.renderOrder = 3; wt.name = "w4-walltext";
       G.props.add(wt);
       const rp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.169), new THREE.MeshStandardMaterial({ map: makeRoomPlateTexture({ eyebrow: "제4관 · WING IV", ko: "전작 아카이브 홀", en: "The Inventory" }), roughness: 0.5, metalness: 0.35, envMapIntensity: 0.5 }));
-      rp.position.set(39.95, 1.52, 11.512); rp.name = "w4-room-plate";
+      rp.position.set(40.812, 1.52, 13.60); rp.rotation.y = PI / 2; rp.name = "w4-room-plate";
       G.props.add(rp);
+    }
+
+    // ---- ENTRY THROAT — two dark board-formed piers hold the 2.4 × 3.6 m slot for 3.80 m ----
+    //   Coming out of the threshold slot the hall is compressed into a tall narrow frame; at z 15.30
+    //   the piers stop and the 25 m volume releases. No ceiling: the vertical void is visible from the first step.
+    {
+      for (const [px0, px1] of [[39.85, 40.80], [43.20, 44.15]]) {
+        box(G.shell, px0, px1, 0.0, 9.60, 11.50, 15.30, w4ConcD, { cast: true, recv: true, name: "w4-throat-pier" });
+        box(G.shell, px0 - 0.012, px1 + 0.012, -0.05, 0.045, 11.49, 15.31, M.trimDark, { name: "w4-throat-kick" });
+        // bronze hairline datum across the pier face at the door-head height (3.60 m)
+        box(G.props, px0 - 0.004, px1 + 0.004, 3.586, 3.606, 15.296, 15.316, w4BronzeLine, { name: "w4-throat-bronze" });
+      }
+      // bronze hairlines on the two inner jambs (floor to 3.60 m)
+      box(G.props, 40.792, 40.812, 0.02, 3.60, 15.296, 15.316, w4BronzeLine, { name: "w4-throat-bronze" });
+      box(G.props, 43.188, 43.208, 0.02, 3.60, 15.296, 15.316, w4BronzeLine, { name: "w4-throat-bronze" });
     }
 
     // ---- dust motes in the light shafts ----
@@ -2330,40 +2279,46 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     }
 
     // ================================================================
-    // 6d-2. MULTI-LEVEL GALLERIES — THE FOLDED STAIR · terraces · decks · sky bridge
-    // Walk data lives in walk_w4.js (W4_DECKS / W4_STAIRS / W4_BRIDGE) — the geometry below
+    // 6d-2. PERIMETER MULTI-LEVEL PROMENADE — two carved corner stair halls · split-level loggias ·
+    //       2F / 3F wall galleries · sky bridge
+    // Walk data lives in walk_w4.js (W4_DECKS / W4_STAIRS / W4_BRIDGE / W4_CORE) — every surface below
     // is generated from exactly those rectangles so what you see is what you walk on.
-    //   west bay  x 29.45…35.25, z 32.6…43.4 : a folded concrete stair monolith — four flights
-    //             in two lanes, split by a spine blade · light slits cut in the blades · fine steel treads
-    //             with nosing lights · terraces T1 (2.3 m) and T3 (7.8 m) breaking out east to x 37.6
-    //             over the mirror floor, each an open framed lookout (T1 also carries a light slot
-    //             cut through T3 above it)
-    //   east bay  x 51.45…54.85, z 33.0…41.2 : one monolithic flight between two slitted blades
+    //   SW stair hall  x 26.20…30.55 · z 38.65…47.15 : two lanes around a spine wall, six flights
+    //       (0 → 2.3 → 4.6 → 6.5 → 8.4 → 9.7 → 11.0); landings 2.3 (S · Loggia) · 4.6 (N · 2F) ·
+    //       6.5 (S) · 8.4 (N · Mezzanine) · 9.7 (S) · 11.0 (N · 3F gallery)
+    //   SE stair hall  x 53.45…57.80 · z 38.65…47.15 : mirror plan, DIFFERENT half-levels
+    //       (0 → 2.3 → 4.6 → 6.2 → 7.8 → 9.4 → 11.0)
+    //   One palette: dark board-formed concrete (slabs · flights · spine · parapets) · matte black steel
+    //   (balustrades · bridge) · a single hairline of warm bronze (parapet caps · nosings · reveals).
+    //   No luminous strips, no pale soffits — only the shadow and the slot light the mass gives itself.
     // ================================================================
     {
       const ML = W4_ML, SL = ML.SLAB, RH = ML.RAIL_H;
-      const postRect = [], railBoxes = [], parapetBoxes = [], parapetCaps = [], treads = [], nosings = [];
-      // solid cast concrete for the terrace parapets (instanced, flat colour — no map stretch on thin members)
-      const w4ParapetM = new THREE.MeshStandardMaterial({ color: 0x8a8a92, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.3 });
-      const w4BladeM = w4WallM.clone(); w4BladeM.color = new THREE.Color(0x8f8f97); w4BladeM.roughness = 0.97; w4BladeM.userData = { tile: 2.4, uvOff: 0.15 };
+      const postRect = [], railBoxes = [], treadRects = [], nosingRects = [];
 
-      // a box in the local frame of a slope: (cx, cy, cz) is the slope centre, ang the rotation about X
-      // local +x = world x (across) · local +y = normal above the slope · local +z = along the run toward z1
-      function slopeBox(parent, mat, cx, cy, cz, ang, lx0, lx1, ly0, ly1, lz0, lz1, o = {}) {
-        const sx = lx1 - lx0, sy = ly1 - ly0, sz = lz1 - lz0;
-        const geo = new THREE.BoxGeometry(sx, sy, sz);
+      // vertical-sided prism: box with linearly sloping top and bottom along z (zA < zB)
+      function prismZY(parent, x0, x1, zA, zB, botA, botB, topA, topB, mat, o = {}) {
         const tile = o.tile || (mat.userData && mat.userData.tile) || 2.4;
-        const uv = geo.attributes.uv;
-        const dims = [[sz, sy], [sz, sy], [sx, sz], [sx, sz], [sx, sy], [sx, sy]];
-        for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
-          const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile);
-        }
-        uv.needsUpdate = true;
+        const V = [];
+        const add = (q, u, v) => V.push({ p: q, uv: [u / tile, v / tile] });
+        const quad = (a, b, c, d, uvf) => {
+          for (const q of [a, b, c, a, c, d]) { const [u, v] = uvf(q); add(q, u, v); }
+        };
+        const A0 = [x0, botA, zA], A1 = [x1, botA, zA], A2 = [x1, topA, zA], A3 = [x0, topA, zA];
+        const B0 = [x0, botB, zB], B1 = [x1, botB, zB], B2 = [x1, topB, zB], B3 = [x0, topB, zB];
+        quad(A0, B0, B3, A3, (q) => [q[2], q[1]]);      // −x face
+        quad(A1, A2, B2, B1, (q) => [q[2], q[1]]);      // +x face
+        quad(A3, B3, B2, A2, (q) => [q[2], q[0]]);      // top
+        quad(A0, A1, B1, B0, (q) => [q[2], q[0]]);      // bottom
+        quad(A0, A3, A2, A1, (q) => [q[0], q[1]]);      // zA end
+        quad(B0, B1, B2, B3, (q) => [q[0], q[1]]);      // zB end
+        const geo = new THREE.BufferGeometry();
+        const pos = new Float32Array(V.length * 3), uv = new Float32Array(V.length * 2);
+        V.forEach((q, i) => { pos[i * 3] = q.p[0]; pos[i * 3 + 1] = q.p[1]; pos[i * 3 + 2] = q.p[2]; uv[i * 2] = q.uv[0]; uv[i * 2 + 1] = q.uv[1]; });
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+        geo.computeVertexNormals();
         const m = new THREE.Mesh(geo, mat);
-        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(ang, 0, 0));
-        const p = new THREE.Vector3((lx0 + lx1) / 2, (ly0 + ly1) / 2, (lz0 + lz1) / 2).applyQuaternion(q);
-        m.position.set(cx + p.x, cy + p.y, cz + p.z);
-        m.quaternion.copy(q);
         if (o.cast) m.castShadow = true;
         if (o.recv) m.receiveShadow = true;
         if (o.name) m.name = o.name;
@@ -2371,47 +2326,92 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
         return m;
       }
 
-      // ---- deck slabs: galleries (pale soffit · steel lip · cove lights) and terraces (thick cast slab · ribs · under-glow)
+      // ---- decks: dark concrete slab + honed dark-stone finish + bronze hairline on the atrium fascia ----
       for (const d of W4_DECKS) {
-        const thick = d.terr ? 0.40 : SL;
-        box(G.floor, d.x0, d.x1, d.y - thick, d.y, d.z0, d.z1, w4FloorM, { recv: true, cast: true, name: "w4-deck" });
-        if (!d.terr) {
-          box(G.shell, d.x0 + 0.05, d.x1 - 0.05, d.y - SL - 0.16, d.y - SL, d.z0 + 0.05, d.z1 - 0.05, w4SoffitM, { cast: true, name: "w4-deck-soffit" });
-          const covX = d.x0 < 42 ? d.x0 + 0.22 : d.x1 - 0.32;
-          box(G.props, covX, covX + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
-          const covX2 = d.x0 < 42 ? d.x1 - 0.28 : d.x0 + 0.22;
-          box(G.props, covX2, covX2 + 0.06, d.y - SL - 0.185, d.y - SL - 0.16, d.z0 + 0.35, d.z1 - 0.35, w4Glow, { name: "w4-deck-cove" });
-          box(G.shell, d.x0, d.x1, d.y - 0.09, d.y - 0.03, d.z0, d.z1, w4Steel, { name: "w4-deck-edge" });
-        } else {
-          const yb = d.y - thick;
-          box(G.shell, d.x1 > 35.3 ? 35.20 : d.x0 + 0.04, d.x1 - 0.04, yb - 0.035, yb + 0.01, d.z0 + 0.03, d.z1 - 0.03, w4BladeM, { cast: true, name: "w4-terrace-soffit" });
-          if (d.x1 > 35.3) {
-            // transverse ribs under the cantilevered wing + a downstand edge beam at its tip
-            for (let z = d.z0 + 0.40; z < d.z1 - 0.18; z += 1.0) {
-              box(G.shell, 35.22, 37.40, yb - 0.36, yb - 0.02, z - 0.065, z + 0.065, w4BladeM, { cast: true, name: "w4-terrace-rib" });
-            }
-            box(G.shell, 37.36, 37.60, yb - 0.42, d.y - 0.02, d.z0 + 0.02, d.z1 - 0.02, w4BladeM, { cast: true, name: "w4-terrace-beam" });
-            box(G.props, 35.32, 37.36, yb - 0.07, yb - 0.04, d.z0 + 0.12, d.z0 + 0.17, w4Glow, { name: "w4-terrace-glow" });
-            box(G.props, 35.32, 37.36, yb - 0.07, yb - 0.04, d.z1 - 0.17, d.z1 - 0.12, w4Glow, { name: "w4-terrace-glow" });
-          } else {
-            // terrace soffit strip light on the outer edge
-            box(G.props, d.x0 + 0.12, d.x1 - 0.12, yb - 0.06, yb - 0.035, d.z0 + 0.08, d.z0 + 0.13, w4Glow, { name: "w4-terrace-glow" });
-          }
+        box(G.shell, d.x0, d.x1, d.y - SL, d.y - 0.020, d.z0, d.z1, w4ConcD, { recv: true, cast: true, name: "w4-deck-slab" });
+        box(G.shell, d.x0 + 0.004, d.x1 - 0.004, d.y - 0.020, d.y, d.z0 + 0.004, d.z1 - 0.004, w4DeckTop, { recv: true, name: "w4-deck" });
+        // bronze hairline on the atrium-side fascia
+        const west = d.x1 <= 42;
+        const ex = west ? d.x1 : d.x0;
+        box(G.props, west ? ex - 0.002 : ex - 0.008, west ? ex + 0.008 : ex + 0.002, d.y - SL * 0.5 - 0.005, d.y - SL * 0.5 + 0.005, d.z0 + 0.08, d.z1 - 0.08, w4BronzeLine, { name: "w4-deck-bronze" });
+      }
+      // solid plinth under the two lowest south landings (Loggia 2.3) — the stair halls grow out of the floor
+      for (const d of W4_DECKS) {
+        if (d.land && d.z0 > 45 && Math.abs(d.y - 2.3) < 0.01) {
+          box(G.shell, d.x0, d.x1, 0.0, d.y - SL, d.z0, d.z1, w4ConcD, { cast: true, recv: true, name: "w4-plinth" });
+          box(G.shell, d.x0 - 0.012, d.x1 + 0.012, -0.05, 0.05, d.z0 - 0.012, d.z1 + 0.012, M.trimDark, { name: "w4-plinth-kick" });
         }
       }
 
-      // ---- steel columns under the galleries (to the atrium floor) — slim 0.16 m square posts
-      {
-        const cols = [];
-        const addCol = (x, z, y0, y1) => cols.push([x - 0.08, x + 0.08, y0, y1, z - 0.08, z + 0.08]);
-        for (const z of [13.6, 19.6, 25.6, 31.4]) { addCol(29.2, z, 0, 4.6 - SL); }
-        for (const z of [13.6, 19.6, 25.6, 31.4]) { addCol(54.8, z, 0, 4.6 - SL); }
-        for (const z of [13.6, 21.0, 28.0, 35.0, 42.0]) { addCol(29.2, z, 0, 11.0 - SL); }
-        for (const z of [23.4, 30.0, 36.5, 43.5]) { addCol(54.8, z, 0, 11.0 - SL); }
-        instances(G.shell, w4Steel, cols, { cast: true, name: "w4-deck-columns" });
+      // ---- spine walls: four panels with three full-height 0.10 m light slots, bronze top hairline ----
+      for (const key of ["sw", "se"]) {
+        const C = W4_CORE[key];
+        const [sx0, sx1] = C.spine;
+        const cuts = [[C.zF0, 41.90], [42.00, 43.10], [43.20, 44.55], [44.65, C.zF1]];
+        for (const [za, zb] of cuts) box(G.shell, sx0, sx1, 0.0, 11.60, za, zb, w4ConcD, { cast: true, recv: true, name: "w4-spine" });
+        const smx = (sx0 + sx1) / 2;
+        box(G.props, smx - 0.014, smx + 0.014, 11.598, 11.606, C.zF0, C.zF1, w4BronzeLine, { name: "w4-spine-bronze" });
+        box(G.shell, sx0 - 0.010, sx1 + 0.010, -0.05, 0.05, C.zF0, C.zF1, M.trimDark, { name: "w4-spine-kick" });
       }
 
-      // ---- steel rails on the galleries (posts instanced, top / mid / kick bars)
+      // ---- stair flights: solid dark concrete steps on a concrete waist, bronze hairline nosings ----
+      for (const s of W4_STAIRS) {
+        const rise = Math.abs(s.yBot - s.yTop);
+        const lowIsZ0 = s.yBot > s.yTop;                       // height grows with z (ascends south)
+        const gz0 = lowIsZ0 ? s.z0 + ML.FOOT_EXT : s.z0;
+        const gz1 = lowIsZ0 ? s.z1 : s.z1 - ML.FOOT_EXT;
+        const run = gz1 - gz0;
+        const yAt = (z) => lowIsZ0 ? s.yTop + rise * (z - gz0) / run : s.yBot + rise * (gz1 - z) / run;
+        const n = Math.max(4, Math.round(rise / 0.165));
+        const riseStep = rise / n, runStep = run / n;
+        // waist slab (concrete soffit)
+        prismZY(G.shell, s.x0 + 0.02, s.x1 - 0.02, gz0, gz1, yAt(gz0) - 0.40, yAt(gz1) - 0.40, yAt(gz0) - 0.10, yAt(gz1) - 0.10, w4ConcD, { cast: true, recv: true, name: "w4-stair-waist" });
+        for (let i = 0; i < n; i++) {
+          let za, zb, yi;
+          if (lowIsZ0) { za = gz0 + i * runStep; zb = za + runStep; yi = s.yTop + (i + 1) * riseStep; }
+          else { zb = gz1 - i * runStep; za = zb - runStep; yi = s.yBot + (i + 1) * riseStep; }
+          treadRects.push([s.x0 + 0.012, s.x1 - 0.012, yi - 0.26, yi, za + 0.003, zb - 0.001]);
+          const nz0 = lowIsZ0 ? za + 0.006 : zb - 0.042;
+          const nz1 = lowIsZ0 ? za + 0.042 : zb - 0.006;
+          nosingRects.push([s.x0 + 0.05, s.x1 - 0.05, yi - 0.006, yi + 0.003, nz0, nz1]);
+        }
+        // inner-lane flights (odd number): atrium-side concrete parapet fin with a bronze cap
+        const idNum = parseInt(s.id.slice(2), 10);
+        if (idNum % 2 === 1) {
+          const isW = s.id.startsWith("sw");
+          const fx0 = isW ? 30.35 : 53.45, fx1 = isW ? 30.55 : 53.65;
+          prismZY(G.shell, fx0, fx1, gz0, gz1, yAt(gz0) - 0.40, yAt(gz1) - 0.40, yAt(gz0) + 1.06, yAt(gz1) + 1.06, w4ConcD, { cast: true, recv: true, name: "w4-stair-fin" });
+          const fmx = (fx0 + fx1) / 2;
+          prismZY(G.props, fmx - 0.014, fmx + 0.014, gz0, gz1, yAt(gz0) + 1.058, yAt(gz1) + 1.058, yAt(gz0) + 1.068, yAt(gz1) + 1.068, w4BronzeLine, { name: "w4-stair-fin-bronze" });
+        }
+      }
+      instances(G.shell, w4DeckTop, treadRects, { cast: true, recv: true, name: "w4-stair-tread" });
+      instances(G.props, w4BronzeLine, nosingRects, { name: "w4-stair-nosing" });
+
+      // ---- concrete parapets (flat) with bronze caps around the landings and mezzanines ----
+      function parapetBox(x0, x1, z0, z1, y) {
+        box(G.shell, x0, x1, y - SL, y + RH, z0, z1, w4ConcD, { cast: true, recv: true, name: "w4-parapet" });
+        // one hairline bronze inlay down the centre of the concrete top
+        const alongZ = (z1 - z0) >= (x1 - x0);
+        if (alongZ) { const cx = (x0 + x1) / 2; box(G.props, cx - 0.014, cx + 0.014, y + RH, y + RH + 0.006, z0, z1, w4BronzeLine, { name: "w4-parapet-bronze" }); }
+        else { const cz = (z0 + z1) / 2; box(G.props, x0, x1, y + RH, y + RH + 0.006, cz - 0.014, cz + 0.014, w4BronzeLine, { name: "w4-parapet-bronze" }); }
+      }
+      // atrium-face fins of every landing (SW east edge · SE west edge)
+      for (const d of W4_DECKS) {
+        if (!d.land) continue;
+        if (Math.abs(d.x1 - 30.35) < 1e-6) parapetBox(30.35, 30.55, d.z0, d.z1, d.y);
+        else if (Math.abs(d.x0 - 53.65) < 1e-6) parapetBox(53.45, 53.65, d.z0, d.z1, d.y);
+      }
+      // north-edge corner parapets of the 2F / 3F landings (beyond the gallery width)
+      parapetBox(29.45, 30.55, 38.65, 38.85, 4.6);
+      parapetBox(29.45, 30.55, 38.65, 38.85, 11.0);
+      parapetBox(53.45, 54.55, 38.65, 38.85, 4.6);
+      parapetBox(53.45, 54.55, 38.65, 38.85, 11.0);
+      // split-level mezzanines: full-width north parapets at 8.4 (SW) and 7.8 (SE)
+      parapetBox(26.20, 30.55, 38.65, 38.85, 8.4);
+      parapetBox(53.45, 57.80, 38.65, 38.85, 7.8);
+
+      // ---- matte black steel balustrades along the gallery edges ----
       function railRun(x0, z0, x1, z1, y) {
         const alongZ = Math.abs(z1 - z0) >= Math.abs(x1 - x0);
         const len = Math.hypot(x1 - x0, z1 - z0);
@@ -2419,144 +2419,35 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
         const n = Math.max(1, Math.round(len / 1.45));
         for (let i = 0; i <= n; i++) {
           const t = i / n, px = x0 + (x1 - x0) * t, pz = z0 + (z1 - z0) * t;
-          postRect.push([px - 0.025, px + 0.025, y, y + RH, pz - 0.025, pz + 0.025]);
+          postRect.push([px - 0.016, px + 0.016, y, y + RH, pz - 0.016, pz + 0.016]);
         }
         const xa = Math.min(x0, x1), xb = Math.max(x0, x1), za = Math.min(z0, z1), zb = Math.max(z0, z1);
         if (alongZ) {
           const cx = (x0 + x1) / 2;
-          railBoxes.push([cx - 0.035, cx + 0.035, y + RH - 0.05, y + RH, za, zb]);
-          railBoxes.push([cx - 0.016, cx + 0.016, y + 0.52, y + 0.56, za, zb]);
-          railBoxes.push([cx - 0.012, cx + 0.012, y + 0.04, y + 0.12, za, zb]);
+          railBoxes.push([cx - 0.028, cx + 0.028, y + RH - 0.032, y + RH, za, zb]);
+          railBoxes.push([cx - 0.008, cx + 0.008, y + 0.52, y + 0.536, za, zb]);
         } else {
           const cz = (z0 + z1) / 2;
-          railBoxes.push([xa, xb, y + RH - 0.05, y + RH, cz - 0.035, cz + 0.035]);
-          railBoxes.push([xa, xb, y + 0.52, y + 0.56, cz - 0.016, cz + 0.016]);
-          railBoxes.push([xa, xb, y + 0.04, y + 0.12, cz - 0.012, cz + 0.012]);
+          railBoxes.push([xa, xb, y + RH - 0.032, y + RH, cz - 0.028, cz + 0.028]);
+          railBoxes.push([xa, xb, y + 0.52, y + 0.536, cz - 0.008, cz + 0.008]);
         }
       }
-      // 2F west gallery (w2, z 12.2…35.4)
-      railRun(29.45, 12.20, 29.45, 32.60, 4.6);          // east edge, north of the 2F landing
-      railRun(26.45, 12.20, 29.45, 12.20, 4.6);          // north edge
-      railRun(26.45, 35.40, 29.45, 35.40, 4.6);          // south edge
-      // 2F east gallery + landing
-      railRun(54.55, 12.20, 54.55, 29.50, 4.6);
-      railRun(54.55, 12.20, 57.55, 12.20, 4.6);
-      railRun(54.55, 33.00, 57.55, 33.00, 4.6);
-      railRun(51.75, 29.50, 51.75, 33.00, 4.6);
-      railRun(51.75, 29.50, 54.55, 29.50, 4.6);
-      // 3F west gallery + bridge landing + head plate
-      railRun(29.45, 12.60, 29.45, 13.00, 11.0);
-      railRun(29.45, 18.90, 29.45, 32.60, 11.0);         // east edge between bridge landing and stair landing
-      railRun(29.45, 35.40, 29.45, 44.50, 11.0);
-      railRun(26.45, 12.60, 29.45, 12.60, 11.0);
-      railRun(26.45, 44.50, 29.45, 44.50, 11.0);
-      railRun(29.45, 13.00, 32.25, 13.00, 11.0);         // landing north edge
-      railRun(32.25, 13.00, 32.25, 16.70, 11.0);         // landing east edge (north of the bridge head)
-      railRun(29.45, 18.90, 32.25, 18.90, 11.0);         // landing south edge (the old straight flight is gone)
-      railRun(32.25, 16.70, 32.95, 16.70, 11.0);         // bridge head plate north edge
-      // 3F east gallery
-      railRun(54.55, 22.60, 57.55, 22.60, 11.0);
-      railRun(54.55, 22.60, 54.55, 27.55, 11.0);
-      railRun(54.55, 29.65, 54.55, 46.50, 11.0);
-      railRun(54.55, 46.50, 57.55, 46.50, 11.0);
+      // 2F west gallery
+      railRun(29.45, 15.30, 29.45, 38.65, 4.6);
+      railRun(26.20, 15.30, 29.45, 15.30, 4.6);
+      // 2F east gallery
+      railRun(54.55, 15.30, 54.55, 38.65, 4.6);
+      railRun(54.55, 15.30, 57.80, 15.30, 4.6);
+      // 3F west gallery — east edge split at the sky-bridge head (z 17.20 ± 0.95)
+      railRun(29.45, 15.30, 29.45, 16.25, 11.0);
+      railRun(29.45, 18.15, 29.45, 38.65, 11.0);
+      railRun(26.20, 15.30, 29.45, 15.30, 11.0);
+      // 3F east gallery — west edge split at the bridge arrival (z 28.60 ± 0.95)
+      railRun(54.55, 22.60, 54.55, 27.65, 11.0);
+      railRun(54.55, 29.55, 54.55, 38.65, 11.0);
+      railRun(54.55, 22.60, 57.80, 22.60, 11.0);
       instances(G.frame, w4Steel, postRect, { cast: true, name: "w4-rail-posts" });
       instances(G.frame, w4Steel, railBoxes, { name: "w4-rail-bars" });
-
-      // ---- solid concrete parapets around the terraces and stair landings (1.06 m high · 0.16 m thick · steel cap)
-      function parapetRun(x0, z0, x1, z1, y) {
-        const alongZ = Math.abs(z1 - z0) >= Math.abs(x1 - x0);
-        const xa = Math.min(x0, x1), xb = Math.max(x0, x1), za = Math.min(z0, z1), zb = Math.max(z0, z1);
-        const h = 1.06, t = 0.16;
-        if (alongZ) {
-          const cx = (xa + xb) / 2;
-          parapetBoxes.push([cx - t / 2, cx + t / 2, y - 0.10, y + h, za, zb]);
-          parapetCaps.push([cx - t / 2 - 0.025, cx + t / 2 + 0.025, y + h, y + h + 0.045, za - 0.02, zb + 0.02]);
-        } else {
-          const cz = (za + zb) / 2;
-          parapetBoxes.push([xa, xb, y - 0.10, y + h, cz - t / 2, cz + t / 2]);
-          parapetCaps.push([xa - 0.02, xb + 0.02, y + h, y + h + 0.045, cz - t / 2 - 0.025, cz + t / 2 + 0.025]);
-        }
-      }
-      // 2F landing (w2s)
-      parapetRun(29.45, 32.60, 34.95, 32.60, 4.6);
-      parapetRun(34.95, 32.60, 34.95, 35.40, 4.6);
-      // T1 terrace (y 2.3) — wing parapets + solid edges; the north edge is closed by the stair blades
-      parapetRun(29.45, 40.40, 29.45, 43.40, 2.3);
-      parapetRun(29.45, 43.40, 37.60, 43.40, 2.3);
-      parapetRun(37.60, 40.40, 37.60, 43.40, 2.3);
-      parapetRun(35.25, 40.40, 37.60, 40.40, 2.3);
-      // T3 terrace (y 7.8) — wing + slot guard (the open slot over T1 is x 29.45–32.05 · z 41.8–43.4)
-      parapetRun(35.25, 40.40, 37.60, 40.40, 7.8);
-      parapetRun(37.60, 40.40, 37.60, 43.40, 7.8);
-      parapetRun(32.35, 43.40, 37.60, 43.40, 7.8);
-      parapetRun(29.45, 40.40, 29.45, 41.80, 7.8);
-      parapetRun(29.45, 41.80, 32.27, 41.80, 7.8);
-      parapetRun(32.35, 41.80, 32.35, 43.40, 7.8);
-      // 3F stair landing (w3s)
-      parapetRun(29.45, 32.60, 34.95, 32.60, 11.0);
-      parapetRun(34.95, 32.60, 34.95, 35.40, 11.0);
-      parapetRun(32.35, 35.40, 34.95, 35.40, 11.0);
-      instances(G.shell, w4ParapetM, parapetBoxes, { cast: true, recv: true, name: "w4-parapet" });
-      instances(G.frame, w4Steel, parapetCaps, { name: "w4-parapet-cap" });
-
-      // ---- stairs: folded concrete flights (W4_STAIRS) ---------------------------------
-      //   steel treads with a warm nosing light under each leading edge · concrete flank blades 0.30 m
-      //   (vertical light slits with a luminous insert + a thin handrail line light) · dark steel cap
-      //   · concrete soffit with transverse ribs under the flight
-      W4_STAIRS.forEach((s, si) => {
-        const dy = s.yBot - s.yTop, dz = s.z1 - s.z0;
-        const rise = Math.abs(dy), len = Math.hypot(dz, dy);
-        const ang = Math.atan2(-dy, dz);
-        const cx = (s.x0 + s.x1) / 2, cy = (s.yTop + s.yBot) / 2, cz = (s.z0 + s.z1) / 2;
-        const w = s.x1 - s.x0;
-        const n = Math.round(rise / 0.17);
-        const riseStep = rise / n, runStep = dz / n;
-        const lowSouth = dy < 0;
-        for (let i = 0; i < n; i++) {
-          let za, zb, yHi;
-          if (lowSouth) { za = s.z1 - (i + 1) * runStep; zb = s.z1 - i * runStep; yHi = s.yBot + (i + 1) * riseStep; }
-          else { za = s.z0 + i * runStep; zb = s.z0 + (i + 1) * runStep; yHi = s.yTop + (i + 1) * riseStep; }
-          treads.push([s.x0 + 0.015, s.x1 - 0.015, yHi - 0.05, yHi, za + 0.004, zb - 0.004]);
-          const ez = lowSouth ? zb - 0.004 : za + 0.004;
-          nosings.push([s.x0 + 0.10, s.x1 - 0.10, yHi - 0.088, yHi - 0.050, ez - 0.016, ez + 0.016]);
-        }
-        const halfLen = len / 2;
-        // folded concrete soffit + transverse ribs
-        slopeBox(G.shell, w4SoffitM, cx, cy, cz, ang, -(w / 2 + 0.28), (w / 2 + 0.28), -0.46, -0.26, -halfLen, halfLen, { cast: true, recv: true, name: "w4-stair-soffit" });
-        for (let z = -halfLen + 0.42; z < halfLen - 0.25; z += 1.12) {
-          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, -(w / 2 + 0.26), (w / 2 + 0.26), -0.74, -0.46, z - 0.085, z + 0.085, { cast: true, name: "w4-stair-rib" });
-        }
-        // flank blades: one outside each side of the lane; thickness varies by 8 mm per flight so crossing blades never share a face
-        const bt = 0.30 - si * 0.008;
-        for (const side of [-1, 1]) {
-          const bc = side < 0 ? s.x0 - 0.15 : s.x1 + 0.15;         // blade centre line
-          const lx0 = bc - bt / 2 - cx, lx1 = bc + bt / 2 - cx;
-          const lxm = bc - cx;
-          const inner = side < 0 ? lx1 : lx0;                       // face toward the lane
-          // lower wall, upper solid band with slits, lintel band, steel cap
-          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, -0.46, 0.56, -halfLen, halfLen, { cast: true, recv: true, name: "w4-blade" });
-          slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 1.06, 1.16, -halfLen, halfLen, { cast: true, recv: true, name: "w4-blade" });
-          slopeBox(G.shell, w4Steel, cx, cy, cz, ang, lx0 - 0.025, lx1 + 0.025, 1.16, 1.205, -halfLen - 0.015, halfLen + 0.015, { cast: true, name: "w4-blade-cap" });
-          // upper band split by vertical light slits (0.16 m wide · 0.50 m tall)
-          const margin = 0.42, gapW = 0.16;
-          const nGap = Math.max(1, Math.floor((len - 2 * margin) / 1.45));
-          const first = -halfLen + margin, span = (len - 2 * margin);
-          let cur = -halfLen;
-          for (let g = 0; g < nGap; g++) {
-            const gc = first + (g + 0.5) * span / nGap;
-            if (gc - gapW / 2 > cur + 0.05) slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 0.56, 1.06, cur, gc - gapW / 2, { cast: true, recv: true, name: "w4-blade" });
-            // luminous insert inside the slit (reads as a blade of light through the concrete)
-            slopeBox(G.props, w4Glow, cx, cy, cz, ang, lxm - 0.012, lxm + 0.012, 0.585, 1.035, gc - gapW / 2 + 0.012, gc + gapW / 2 - 0.012, { name: "w4-blade-slit" });
-            cur = gc + gapW / 2;
-          }
-          if (halfLen > cur + 0.05) slopeBox(G.shell, w4BladeM, cx, cy, cz, ang, lx0, lx1, 0.56, 1.06, cur, halfLen, { cast: true, recv: true, name: "w4-blade" });
-          // thin handrail line light on the lane face, just under the cap
-          const gx0 = side < 0 ? inner - 0.005 : inner - 0.03, gx1 = side < 0 ? inner + 0.03 : inner + 0.005;
-          slopeBox(G.props, w4Glow, cx, cy, cz, ang, gx0, gx1, 1.02, 1.045, -halfLen + 0.05, halfLen - 0.05, { name: "w4-blade-line" });
-        }
-      });
-      instances(G.floor, w4Deck, treads, { cast: true, recv: true, name: "w4-stair-treads" });
-      instances(G.props, w4Glow, nosings, { name: "w4-stair-nosing" });
     }
 
     // ---- Wing IV interior light (kept to 5 sources: shader cost in software GL is high) ----
@@ -2571,6 +2462,10 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     w4PointB = new THREE.PointLight(0xffe6cc, 175, 44, 2); w4PointB.position.set(42.0, 12.0, 36.5); scene.add(w4PointB);
     w4PointC = w4PointB;   // kept as an alias for the lighting API (one atrium source per half)
     w4ThLight = new THREE.PointLight(0xfff0dc, 5.0, 9, 2.0); w4ThLight.position.set(42.0, 3.2, 8.7); scene.add(w4ThLight);
+    // V9 perimeter stair halls + entry throat — three quiet warm sources (slot-light feel, low intensity)
+    w4StairLightA = new THREE.PointLight(0xffe9d2, 34, 17, 2.0); w4StairLightA.position.set(31.1, 7.6, 42.2); scene.add(w4StairLightA);
+    w4StairLightB = new THREE.PointLight(0xffe9d2, 30, 17, 2.0); w4StairLightB.position.set(52.9, 7.4, 42.2); scene.add(w4StairLightB);
+    w4ThroatLight = new THREE.PointLight(0xffedd8, 10, 9, 2.0); w4ThroatLight.position.set(42.0, 3.0, 13.4); scene.add(w4ThroatLight);
   }
 
   /* Wing IV: 1,632 archive works as 7 atlas InstancedMeshes (7 draw calls).
@@ -2585,7 +2480,9 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
      ====================================================================== */
   const drawSize = renderer.getDrawingBufferSize(new THREE.Vector2());
   const rtOpt = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, stencilBuffer: false };
-  const waterRT = new THREE.WebGLRenderTarget(Math.max(256, Math.round(drawSize.x * 0.5)), Math.max(256, Math.round(drawSize.y * 0.5)), rtOpt);
+  // the water mirror keeps a sharper target (0.75×) so the sky and the wing read as still water
+  const WATER_RT = 0.75;
+  const waterRT = new THREE.WebGLRenderTarget(Math.max(256, Math.round(drawSize.x * WATER_RT)), Math.max(256, Math.round(drawSize.y * WATER_RT)), rtOpt);
   const floorRT = new THREE.WebGLRenderTarget(Math.max(256, Math.round(drawSize.x * 0.5)), Math.max(256, Math.round(drawSize.y * 0.5)), rtOpt);
   const waterTexM = new THREE.Matrix4();
   const floorTexM = new THREE.Matrix4();
@@ -2888,7 +2785,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
   function setSize(w, h) {
     const dpr = renderer.getPixelRatio();
     const W = Math.max(256, Math.round(w * dpr * 0.5)), H = Math.max(256, Math.round(h * dpr * 0.5));
-    waterRT.setSize(W, H);
+    waterRT.setSize(Math.max(256, Math.round(w * dpr * WATER_RT)), Math.max(256, Math.round(h * dpr * WATER_RT)));
     floorRT.setSize(W, H);
     w4RT.setSize(W, H);
   }
@@ -2899,7 +2796,7 @@ export function buildMuseum({ scene, renderer, images, atlases = [], atlasBlobs 
     sun, hemi, graze, down, doorLight, corrLight,
     w2VestLight, w2Room1a, w2Room1b, w2Room2a, w2Room2b, w2Room3a, w2Room3b, door3Light,
     w3ThLight, w3HallA, w3HallB, w3SilLight, w3FieldSpot, w3SilSpots,
-    w4Spots, w4PointA, w4PointB, w4PointC, w4ThLight, w4RT, w4MirrorMat, w4MirrorMesh, w4Dust,
+    w4Spots, w4PointA, w4PointB, w4PointC, w4ThLight, w4StairLightA, w4StairLightB, w4ThroatLight, w4RT, w4MirrorMat, w4MirrorMesh, w4Dust,
     archiveInstanced, archiveTextures: archiveInstanced.textures, archiveInfo: archiveInstanced.info,
     w2Model: W2_MODEL, w3Model: W3_MODEL,
     work: { pos: WORK_POS.clone(), size: WORK_SIZE, view: WORK_VIEW },

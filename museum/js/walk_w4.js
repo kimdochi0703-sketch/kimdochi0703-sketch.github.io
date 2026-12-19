@@ -1,84 +1,108 @@
 /* ==========================================================================
-   V8 · Wing IV — MULTI-LEVEL WALK SURFACES (shared by architecture.js and museum.js)
+   V9 · Wing IV — MULTI-LEVEL WALK SURFACES (shared by architecture.js and museum.js)
    ——————————————————————————————————————————————————————————————————————————
-   Five walkable strata (grid layer index = k):
-     layer 0   atrium floor (y = 0) — the existing navQuery ground
-     layer 1   south terrace T1       (y 2.3)  — half landing of the grand flight + cantilevered lookout
-     layer 2   2F galleries           (y 4.6)  — west gallery · 2F landing (foot of the upper stair) · east gallery · east landing
-     layer 3   upper terrace T3       (y 7.8)  — half landing between the two upper flights + cantilevered lookout
-     layer 4   3F galleries · bridge  (y 11.0) — west gallery · bridge landing + head plate · stair arrival landing · east gallery
-                                                 + the sky bridge at y 11.0
+   Seven walkable strata (grid layer index = k) — a split-level promenade carved into the
+   two southern corner bays of the hall (SW and SE), interlocked at DIFFERENT half-levels:
 
-   THE WEST STAIR — a folded concrete monolith in the south-west bay of the atrium (z 32.6…43.4):
-     footprint x 29.45…35.25  [ west blade 29.45–29.75 · lane W 29.75–32.05 · spine blade 32.05–32.35 · lane E 32.35–34.95 · east blade 34.95–35.25 ]
-     the terraces T1 / T3 break out of that footprint and cantilever east to x 37.60 over the mirror floor.
-       swa  ground → T1   lane E  z 35.4 → 40.4   (ascends south)   y 0.0 → 2.3
-       swb  T1 → 2F       lane W  z 40.9 → 35.4   (ascends north)   y 2.3 → 4.6   (foot overlaps T1 by 0.5 m → vertical A* edge)
-       swc  2F → T3       lane E  z 34.9 → 40.4   (ascends south)   y 4.6 → 7.8   (foot overlaps the 2F landing by 0.5 m)
-       swd  T3 → 3F       lane W  z 40.9 → 35.4   (ascends north)   y 7.8 → 11.0  (foot overlaps T3 by 0.5 m)
-     the east stair (sea) stays in its bay: x 51.75…54.55, z 33.0 → 41.2 (y 4.6 → 0.0), walked clear between its own blades.
+     layer 0   atrium floor (y = 0) — the existing navQuery ground
+     layer 1   split level 1 — SW / SE flight 1 (0 → 2.3) + S landing 2.3 (the low loggias)
+     layer 2   2F galleries (y = 4.6) — west gallery · west 2F landing · east gallery · east 2F landing
+                + SW / SE flight 2 (2.3 → 4.6)
+     layer 3   split level 2 — SW flight 3 (4.6 → 6.5) + S landing 6.5
+                              · SE flight 3 (4.6 → 6.2) + S landing 6.2
+     layer 4   split level 3 — SW flight 4 (6.5 → 8.4) + N landing 8.4 (Mezzanine 8.4)
+                              · SE flight 4 (6.2 → 7.8) + N landing 7.8 (Mezzanine 7.8)
+     layer 5   split level 4 — SW flight 5 (8.4 → 9.7) + S landing 9.7
+                              · SE flight 5 (7.8 → 9.4) + S landing 9.4
+     layer 6   3F galleries · sky bridge (y = 11.0) — west gallery · west 3F landing · east gallery ·
+                east 3F landing + SW / SE flight 6 (9.7 / 9.4 → 11.0)
+
+   Each corner core is one L-free rectangular stair hall attached to the outer walls:
+     SW core  x 26.20…30.35 (fin 30.35…30.55 faces the atrium) · z 38.65…47.15
+       outer lane (west, against the wall)  x 26.20…28.25
+       spine wall                            x 28.25…28.50
+       inner lane (atrium side)              x 28.50…30.35
+       north landing  z 38.65…40.15  ·  flights  z 40.15…45.65 (5.50 m run)  ·  south landing  z 45.65…47.15
+     SE core  x 53.65…57.80 (fin 53.45…53.65) · z 38.65…47.15 — the mirror of the SW core.
+
+   Flight rise per 5.50 m run (all gentle architectural stair-ramps):
+     SW  F1 0→2.30 · F2 2.30→4.60 · F3 4.60→6.50 · F4 6.50→8.40 · F5 8.40→9.70 · F6 9.70→11.00
+     SE  F1 0→2.30 · F2 2.30→4.60 · F3 4.60→6.20 · F4 6.20→7.80 · F5 7.80→9.40 · F6 9.40→11.00
+   The two towers therefore land at different heights (6.5 / 8.4 / 9.7  vs  6.2 / 7.8 / 9.4) — seen across
+   the atrium the half-levels interlock.
+
    Every surface is an axis-aligned rectangle with a linear height (decks are flat, stairs are linear in z);
    the sky bridge is a strip in its own rotated frame. Heights here are the finished walking surface (top face).
    Stairs carry yTop at z0 (north edge) and yBot at z1 (south edge) — the formula is linear, both directions work.
+   Each flight's walk rectangle is extended 0.30 m past its LOW end (clamped flat at the low height) so it
+   overlaps the landing it departs from: that overlap is the vertical A* edge between the two strata.
    ========================================================================== */
 
-export const W4_LAYERS = 5;
+export const W4_LAYERS = 7;
 
 export const W4_ML = {
-  H1: 2.3,          // T1 terrace finished floor
-  H2: 4.6,          // 2F finished floor
-  H3: 7.8,          // T3 terrace finished floor
-  H4: 11.0,         // 3F finished floor and sky-bridge deck
-  SLAB: 0.30,       // deck slab + finish thickness (visible underside at H − 0.30)
-  RAIL_H: 1.10,     // balustrade height above the walking surface
-  STEP: 0.55,       // maximum foot step between neighbouring samples
+  H1: 2.3, H2: 4.6, H3: 11.0,  // principal strata (low loggia · 2F galleries · 3F galleries + bridge)
+  SLAB: 0.34,                   // deck slab thickness (soffit visible at H − SLAB)
+  RAIL_H: 1.06,                 // balustrade / parapet height above the walking surface
+  STEP: 0.55,                   // maximum foot step between neighbouring samples
+  FOOT_EXT: 0.30,               // low-end overlap of a flight into the landing it departs from
 };
 
-/* deck flags:  gal = viewing gallery (elevated work-view spots) · terr = terrace / landing (solid parapet) */
+/* decks: gal = viewing gallery (elevated work-view spots) · land = landing / split-level loggia */
 export const W4_DECKS = [
-  // ---- layer 1 · T1 terrace (2.3 m) — cantilevered lookout over the mirror floor ----
-  { id: "t1",  layer: 1, x0: 29.45, x1: 37.60, z0: 40.40, z1: 43.40, y: 2.3, terr: true },
-  // ---- layer 2 · 2F (4.6 m) ----
-  { id: "w2",  layer: 2, x0: 26.45, x1: 29.45, z0: 12.20, z1: 35.40, y: 4.6, gal: true },   // west gallery
-  { id: "w2s", layer: 2, x0: 29.45, x1: 34.95, z0: 32.60, z1: 35.40, y: 4.6, terr: true },  // 2F landing (arrival of swb · foot of swc)
-  { id: "e2",  layer: 2, x0: 54.55, x1: 57.55, z0: 12.20, z1: 33.00, y: 4.6, gal: true },   // east gallery
-  { id: "e2l", layer: 2, x0: 51.75, x1: 54.55, z0: 29.50, z1: 33.00, y: 4.6, gal: true },   // east stair landing
-  // ---- layer 3 · T3 terrace (7.8 m) — strip landing + cantilevered lookout; open light slot over T1 at x 29.45–32.05 · z 41.8–43.4 ----
-  { id: "t3a", layer: 3, x0: 29.45, x1: 37.60, z0: 40.40, z1: 41.80, y: 7.8, terr: true },
-  { id: "t3b", layer: 3, x0: 32.35, x1: 37.60, z0: 41.80, z1: 43.40, y: 7.8, terr: true },
-  // ---- layer 4 · 3F (11.0 m) + bridge ----
-  { id: "w3",  layer: 4, x0: 26.45, x1: 29.45, z0: 12.60, z1: 44.50, y: 11.0, gal: true },  // west gallery
-  { id: "w3l", layer: 4, x0: 29.45, x1: 32.25, z0: 13.00, z1: 18.90, y: 11.0, gal: true },  // bridge landing
-  { id: "w3p", layer: 4, x0: 32.25, x1: 32.95, z0: 16.70, z1: 18.90, y: 11.0, gal: true },  // bridge head plate
-  { id: "w3s", layer: 4, x0: 29.45, x1: 34.95, z0: 32.60, z1: 35.40, y: 11.0, gal: true },  // 3F stair arrival landing
-  { id: "e3",  layer: 4, x0: 54.55, x1: 57.55, z0: 22.60, z1: 46.50, y: 11.0, gal: true },  // east gallery (bridge arrival)
+  // ---- layer 2 · 2F galleries (4.6 m) ----
+  { id: "w2",  layer: 2, x0: 26.20, x1: 29.45, z0: 15.30, z1: 38.65, y: 4.6, gal: true },
+  { id: "w2n", layer: 2, x0: 26.20, x1: 30.35, z0: 38.65, z1: 40.15, y: 4.6, gal: true, land: true },
+  { id: "e2",  layer: 2, x0: 54.55, x1: 57.80, z0: 15.30, z1: 38.65, y: 4.6, gal: true },
+  { id: "e2n", layer: 2, x0: 53.65, x1: 57.80, z0: 38.65, z1: 40.15, y: 4.6, gal: true, land: true },
+  // ---- layer 6 · 3F galleries (11.0 m) ----
+  { id: "w3",  layer: 6, x0: 26.20, x1: 29.45, z0: 15.30, z1: 38.65, y: 11.0, gal: true },
+  { id: "w3n", layer: 6, x0: 26.20, x1: 30.35, z0: 38.65, z1: 40.15, y: 11.0, gal: true, land: true },
+  { id: "e3",  layer: 6, x0: 54.55, x1: 57.80, z0: 22.60, z1: 38.65, y: 11.0, gal: true },
+  { id: "e3n", layer: 6, x0: 53.65, x1: 57.80, z0: 38.65, z1: 40.15, y: 11.0, gal: true, land: true },
+  // ---- SW split-level landings ----
+  { id: "sw_s1", layer: 1, x0: 26.20, x1: 30.35, z0: 45.65, z1: 47.15, y: 2.3, land: true },   // Loggia 2.3
+  { id: "sw_s3", layer: 3, x0: 26.20, x1: 30.35, z0: 45.65, z1: 47.15, y: 6.5, land: true },
+  { id: "sw_n4", layer: 4, x0: 26.20, x1: 30.35, z0: 38.65, z1: 40.15, y: 8.4, gal: true, land: true },  // Mezzanine 8.4
+  { id: "sw_s5", layer: 5, x0: 26.20, x1: 30.35, z0: 45.65, z1: 47.15, y: 9.7, land: true },
+  // ---- SE split-level landings ----
+  { id: "se_s1", layer: 1, x0: 53.65, x1: 57.80, z0: 45.65, z1: 47.15, y: 2.3, land: true },   // Loggia 2.3 (east)
+  { id: "se_s3", layer: 3, x0: 53.65, x1: 57.80, z0: 45.65, z1: 47.15, y: 6.2, land: true },
+  { id: "se_n4", layer: 4, x0: 53.65, x1: 57.80, z0: 38.65, z1: 40.15, y: 7.8, gal: true, land: true },  // Mezzanine 7.8
+  { id: "se_s5", layer: 5, x0: 53.65, x1: 57.80, z0: 45.65, z1: 47.15, y: 9.4, land: true },
 ];
 
-/* stairs run along z: y = yTop at z0 (north edge) → yBot at z1 (south edge). Linear both ways. */
+/* stairs run along z: y = yTop at z0 (north edge) → yBot at z1 (south edge), linear both ways.
+   z0/z1 include the 0.30 m low-end overlap; w4SurfaceAt clamps the height to [yTop, yBot] there. */
+const FE = W4_ML.FOOT_EXT;
 export const W4_STAIRS = [
-  { id: "swa", layer: 1, x0: 32.35, x1: 34.95, z0: 35.40, z1: 40.40, yTop: 0.0,  yBot: 2.3,  dir: "S" },  // ground → T1 (ascends south)
-  { id: "swb", layer: 2, x0: 29.75, x1: 32.05, z0: 35.40, z1: 40.90, yTop: 4.6,  yBot: 2.3,  dir: "N" },  // T1 → 2F landing (ascends north)
-  { id: "swc", layer: 3, x0: 32.35, x1: 34.95, z0: 34.90, z1: 40.40, yTop: 4.6,  yBot: 7.8,  dir: "S" },  // 2F landing → T3 (ascends south)
-  { id: "swd", layer: 4, x0: 29.75, x1: 32.05, z0: 35.40, z1: 40.90, yTop: 11.0, yBot: 7.8,  dir: "N" },  // T3 → 3F landing (ascends north)
-  { id: "sea", layer: 2, x0: 51.75, x1: 54.55, z0: 33.00, z1: 41.20, yTop: 4.6,  yBot: 0.0,  dir: "N" },  // ground → 2F east (ascends north)
+  // ---- SW corner stair hall (west wall side) ----
+  { id: "sw1", layer: 1, x0: 28.50, x1: 30.35, z0: 40.15 - FE, z1: 45.65,       yTop: 0.0,  yBot: 2.3  },   // ground → Loggia 2.3 (ascends south)
+  { id: "sw2", layer: 2, x0: 26.20, x1: 28.25, z0: 40.15,       z1: 45.65 + FE, yTop: 4.6,  yBot: 2.3  },   // 2.3 → 2F landing (ascends north)
+  { id: "sw3", layer: 3, x0: 28.50, x1: 30.35, z0: 40.15 - FE, z1: 45.65,       yTop: 4.6,  yBot: 6.5  },
+  { id: "sw4", layer: 4, x0: 26.20, x1: 28.25, z0: 40.15,       z1: 45.65 + FE, yTop: 8.4,  yBot: 6.5  },
+  { id: "sw5", layer: 5, x0: 28.50, x1: 30.35, z0: 40.15 - FE, z1: 45.65,       yTop: 8.4,  yBot: 9.7  },
+  { id: "sw6", layer: 6, x0: 26.20, x1: 28.25, z0: 40.15,       z1: 45.65 + FE, yTop: 11.0, yBot: 9.7  },
+  // ---- SE corner stair hall (east wall side) ----
+  { id: "se1", layer: 1, x0: 53.65, x1: 55.50, z0: 40.15 - FE, z1: 45.65,       yTop: 0.0,  yBot: 2.3  },
+  { id: "se2", layer: 2, x0: 55.75, x1: 57.80, z0: 40.15,       z1: 45.65 + FE, yTop: 4.6,  yBot: 2.3  },
+  { id: "se3", layer: 3, x0: 53.65, x1: 55.50, z0: 40.15 - FE, z1: 45.65,       yTop: 4.6,  yBot: 6.2  },
+  { id: "se4", layer: 4, x0: 55.75, x1: 57.80, z0: 40.15,       z1: 45.65 + FE, yTop: 7.8,  yBot: 6.2  },
+  { id: "se5", layer: 5, x0: 53.65, x1: 55.50, z0: 40.15 - FE, z1: 45.65,       yTop: 7.8,  yBot: 9.4  },
+  { id: "se6", layer: 6, x0: 55.75, x1: 57.80, z0: 40.15,       z1: 45.65 + FE, yTop: 11.0, yBot: 9.4  },
 ];
 
-/* solid concrete flank blades (outside the walking lanes) — drawn around the flights, never walked on */
-export const W4_BLADES = [
-  { x0: 29.45, x1: 29.75 },   // west blade
-  { x0: 32.05, x1: 32.35 },   // spine blade between the lanes
-  { x0: 34.95, x1: 35.25 },   // east blade (atrium face)
-];
-export const W4_EAST_BLADES = [
-  { x0: 51.45, x1: 51.75 },
-  { x0: 54.55, x1: 54.85 },
-];
+/* solid geometry constants of the two stair halls (used by architecture.js — kept here so walk and build agree) */
+export const W4_CORE = {
+  sw: { x0: 26.20, x1: 30.35, fin0: 30.35, fin1: 30.55, outer: [26.20, 28.25], spine: [28.25, 28.50], inner: [28.50, 30.35], zN0: 38.65, zN1: 40.15, zF0: 40.15, zF1: 45.65, zS0: 45.65, zS1: 47.15 },
+  se: { x0: 53.65, x1: 57.80, fin0: 53.45, fin1: 53.65, outer: [55.75, 57.80], spine: [55.50, 55.75], inner: [53.65, 55.50], zN0: 38.65, zN1: 40.15, zF0: 40.15, zF1: 45.65, zS0: 45.65, zS1: 47.15 },
+};
 
-/* sky bridge — straight, level, 2.0 m wide; leaves the west 3F landing plate and lands on the east 3F gallery.
-   The centre line passes between the megastructure pillars: at x 33.5 → z 18.50 (pillar cap ends 16.6) and
-   at x 50.5 → z 26.66 (between the caps at 23.5 and 31.5) — min clearance to a cap corner 0.23 m. */
+/* sky bridge — straight, level, 1.9 m wide; leaves the west 3F gallery edge and lands on the east 3F gallery edge.
+   The centre line passes between the megastructure pillars: at x 33.5 → z 19.04 and at x 50.5 → z 26.76 — clear of
+   every pillar shaft and of the suspended towers. */
 export const W4_BRIDGE = {
-  layer: 4, ax: 32.25, az: 17.90, bx: 54.55, bz: 28.60, y: 11.0, half: 0.95, tExt: 0.85,
+  layer: 6, ax: 29.45, az: 17.20, bx: 54.55, bz: 28.60, y: 11.0, half: 0.95, tExt: 0.55,
 };
 
 export const W4_BRIDGE_LEN = Math.hypot(W4_BRIDGE.bx - W4_BRIDGE.ax, W4_BRIDGE.bz - W4_BRIDGE.az);
@@ -91,7 +115,7 @@ export function w4BridgeCoords(x, z) {
   return { t: px * ux + pz * uz, s: -px * uz + pz * ux, L, ux, uz };
 }
 
-/* height of a surface on layer k (1 = T1 · 2 = 2F · 3 = T3 · 4 = 3F/bridge) at world (x, z); null when off that surface */
+/* height of a surface on layer k at world (x, z); null when off that surface */
 export function w4SurfaceAt(layer, x, z) {
   for (let i = 0; i < W4_DECKS.length; i++) {
     const d = W4_DECKS[i];
@@ -100,7 +124,9 @@ export function w4SurfaceAt(layer, x, z) {
   for (let i = 0; i < W4_STAIRS.length; i++) {
     const s = W4_STAIRS[i];
     if (s.layer === layer && x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1) {
-      return s.yTop + (s.yBot - s.yTop) * (z - s.z0) / (s.z1 - s.z0);
+      const h = s.yTop + (s.yBot - s.yTop) * (z - s.z0) / (s.z1 - s.z0);
+      const lo = Math.min(s.yTop, s.yBot), hi = Math.max(s.yTop, s.yBot);
+      return Math.max(lo, Math.min(hi, h));            // flat low-end overlap into the landing
     }
   }
   const B = W4_BRIDGE;
@@ -118,7 +144,7 @@ export function w4OnBridge(x, z) {
   return c.t > 0.35 && c.t < c.L && Math.abs(c.s) <= B.half + 0.1;
 }
 
-/* the closest upper-surface height to yCur at (x, z) (layers 1–4) — null when none */
+/* the closest upper-surface height to yCur at (x, z) (layers 1–6) — null when none */
 export function w4NearestHeight(x, z, yCur) {
   let best = null, bd = Infinity;
   for (let k = 1; k < W4_LAYERS; k++) {
