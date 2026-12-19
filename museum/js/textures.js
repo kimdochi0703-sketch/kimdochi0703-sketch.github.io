@@ -6,7 +6,7 @@
      · Court & arrival — board-formed dark concrete, honed black basalt
      · Wing I          — dark concrete + one luminous pale lime-plaster niche
      · Wing II         — rough dark lime plaster, dark honed stone floor
-     · Wing III        — Vals-like layered gneiss, charred timber, dark oak
+     · Wing III        — layered gneiss, charred timber, dark oak
    ========================================================================== */
 
 import * as THREE from "../vendor/three.module.min.js";
@@ -103,7 +103,7 @@ function surfaceTexture(renderer, o) {
     }
   }
 
-  // layered stone courses (Vals gneiss)
+  // layered stone courses (gneiss)
   if (o.strata) {
     let y = 0;
     while (y < S) {
@@ -418,10 +418,10 @@ export function makeTitleWallTexture() {
   ctx.beginPath(); ctx.moveTo(60, 300); ctx.lineTo(W - 60, 300); ctx.stroke();
 
   const rows = [
-    ["I", "FRAME · TANIGUCHI", "제1관 · 《Frame》", "1 work · 2026 — the 14° glass passage & the luminous niche"],
-    ["II", "DELEGATED CONSCIOUSNESS · KAHN + CHIPPERFIELD", "제2관 · 《위임된 의식》", "23 works · 2026 — four cycloid-vault chambers"],
-    ["III", "TREMORS · FIELD AND VOID · SILHOUETTE · ZUMTHOR", "제3관 · 물성실", "12 works · 2020–2024 — gneiss & charred timber"],
-    ["IV", "THE INVENTORY · OMA / KOOLHAAS", "제4관 · 전작 아카이브 홀", "1,632 works · 2020–2026 — floor to ceiling in a 12-sided steel hall"],
+    ["I", "FRAME", "제1관 · 《Frame》", "1 work · 2026 — the 14° glass passage & the luminous niche"],
+    ["II", "DELEGATED CONSCIOUSNESS", "제2관 · 《위임된 의식》", "23 works · 2026 — four cycloid-vault chambers"],
+    ["III", "TREMORS · FIELD AND VOID · SILHOUETTE", "제3관 · 물성실", "12 works · 2020–2024 — gneiss & charred timber"],
+    ["IV", "THE INVENTORY", "제4관 · 전작 아카이브 홀", "1,632 works · 2020–2026 — floor to ceiling in a 12-sided steel hall"],
   ];
   let y = 344;
   for (const [n, en, kr, sub] of rows) {
@@ -461,7 +461,7 @@ export function makeStatsTexture() {
 
   ctx.fillStyle = accent;
   ctx.font = `400 24px ${SANS}`;
-  spaced(ctx, "WING IV   ·   THE INVENTORY   ·   OMA / KOOLHAAS", 60, 58, 4);
+  spaced(ctx, "WING IV   ·   THE INVENTORY", 60, 58, 4);
 
   ctx.fillStyle = ink;
   ctx.font = `400 138px ${SERIF}`;
@@ -736,7 +736,7 @@ export function createTextures(renderer) {
     mottles: 110, mottleAlpha: 0.07, tiles: 2, tileColor: "rgba(0,0,0,0.26)", grain: 6,
   });
 
-  /* Vals-like layered gneiss — Wing III walls */
+  /* layered gneiss — Wing III walls */
   t.gneiss = surfaceTexture(renderer, {
     seed: 61, base: "rgb(62,60,55)", light: "132,126,112", dark: "10,10,9",
     strata: true, strataBase: 54, flecks: 420, grain: 6,
@@ -756,7 +756,7 @@ export function createTextures(renderer) {
     mottles: 80, mottleAlpha: 0.06, streaks: 80, tiles: 2, tileColor: "rgba(8,6,4,0.38)", grain: 5,
   });
 
-  /* Wing IV — OMA / KOOLHAAS · THE INVENTORY — dark steel & concrete archive hall (no brick, no terracotta) */
+  /* Wing IV — THE INVENTORY — dark steel & concrete archive hall (no brick, no terracotta) */
   t.archiveWall = surfaceTexture(renderer, {
     seed: 101, base: "rgb(70,70,74)", light: "108,108,114", dark: "30,30,33",
     mottles: 100, mottleAlpha: 0.06, seams: true, seamsPer: 3, verticalSeams: true, grain: 5,
@@ -774,7 +774,7 @@ export function createTextures(renderer) {
     mottles: 40, mottleAlpha: 0.05, streaks: 120, grain: 3,
   });
 
-  /* Chipperfield / Kahn — honed travertine (Wing II floor + plinths) */
+  /* honed travertine (Wing II floor + plinths) */
   t.travertine = surfaceTexture(renderer, {
     seed: 111, base: "rgb(150,138,118)", light: "196,182,158", dark: "96,86,72",
     mottles: 110, mottleAlpha: 0.075, streaks: 70, tiles: 1, tileColor: "rgba(40,32,24,0.16)", grain: 6,
@@ -818,7 +818,7 @@ export function createMaterials(renderer, t) {
   m.travertine = std(t.travertineBand, { roughness: 0.52, envMapIntensity: 0.35 });
   m.reflector = new THREE.MeshStandardMaterial({ color: 0xc9c4b6, roughness: 0.36, metalness: 0.58, envMapIntensity: 0.8, emissive: 0x4a4132, emissiveIntensity: 0.26, side: THREE.DoubleSide });
 
-  /* Wing IV — OMA / KOOLHAAS: dark concrete, black steel, tread steel */
+  /* Wing IV — THE INVENTORY: dark concrete, black steel, tread steel */
   m.archiveWall = std(t.archiveWall, { roughness: 0.64, metalness: 0.04, envMapIntensity: 0.22 });
   m.archiveFloor = std(t.archiveFloor, { roughness: 0.34, metalness: 0.08, envMapIntensity: 0.5 });
   m.archiveSteel = new THREE.MeshStandardMaterial({ color: 0x1b1c20, roughness: 0.38, metalness: 0.82, envMapIntensity: 0.75 });
@@ -828,7 +828,7 @@ export function createMaterials(renderer, t) {
   m.archiveGrid = new THREE.MeshStandardMaterial({ color: 0x212227, roughness: 0.42, metalness: 0.78, envMapIntensity: 0.6 });
   m.brass = new THREE.MeshStandardMaterial({ color: 0xc6a470, roughness: 0.38, metalness: 0.72, envMapIntensity: 0.8 });
 
-  /* Taniguchi — glass, steel, water */
+  /* Wing I — glass, steel, water */
   m.steel = new THREE.MeshStandardMaterial({ color: 0x26262a, roughness: 0.34, metalness: 0.82, envMapIntensity: 0.8 });
   m.glass = new THREE.MeshStandardMaterial({ color: 0xbfd0d4, roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.16, envMapIntensity: 1.0, depthWrite: false, side: THREE.DoubleSide });
   m.canopy = new THREE.MeshStandardMaterial({ color: 0x9e9b93, roughness: 0.52, metalness: 0.32, envMapIntensity: 0.3 });

@@ -5,7 +5,7 @@
    series.html):
      · 36 main works (Wings I–III) with their own pages, every string verbatim.
      · 1,632 archive works (1,603 works + 29 album artwork) in Wing IV — the
-       OMA / Koolhaas-style Inventory hall — all placed floor to ceiling.
+       Inventory hall — all placed floor to ceiling.
      · 32 works have a listed H × W cm: hang at W/100 × H/100 m exactly.
      · 1,600 works have no listed size: NO cm figure is invented; archive scale
        (long side 0.56 m), each image's own aspect kept, marked
@@ -175,11 +175,11 @@ export const SERIES = {
 export const GROUPS = {"album": {"en": "Album artwork", "ko": "앨범 아트워크"}, "bird": {"en": "Like a Bird with a Broken Leg", "ko": "다리가 부러진 새처럼"}, "frag": {"en": "Fragments", "ko": "편린"}, "short": {"en": "Short series", "ko": "소연작 모음"}};
 export const SGRP = {"fieldvoid": {"en": "Field and Void", "ko": "장과 공"}, "pigment": {"en": "Pigment of Light", "ko": "빛의 안료"}, "timeline": {"en": "Timeline I · II", "ko": "시간선 I · II"}, "support": {"en": "Support I · II", "ko": "버팀목 I · II"}, "past": {"en": "Person Living in the Past", "ko": "과거에 사는 사람"}, "cardboard": {"en": "Cardboard works", "ko": "골판지 작업"}};
 
-/* Wing I (Taniguchi) — diagonal glass passage at 14° off the west axis. */
+/* Wing I — diagonal glass passage at 14° off the west axis. */
 export const W1 = { ox: -6.7, oz: -0.5, rot: 1.32645, c: 0.241922, s: 0.970296 };
 export const w1pt = (lx, lz) => [W1.ox + lx * W1.c + lz * W1.s, W1.oz - lx * W1.s + lz * W1.c];
 
-/* Wing IV (OMA / KOOLHAAS — THE INVENTORY) · regular dodecagon archive hall.
+/* Wing IV (THE INVENTORY) · regular dodecagon archive hall.
    facet k faces m = 270° + 30°k (k = 0 north portal, 3 east, 6 south, 9 west). */
 export const W4 = {"cx": 0.0, "cz": 18.6, "n": 12, "R": 13.0, "a": 12.557, "side": 6.7293, "wallH": 12.4, "skyY": 14.6, "oculusR": 4.25, "archiveScale": 0.56, "facetM": [270, 300, 330, 360, 390, 420, 450, 480, 510, 540, 570, 600], "portal": {"halfW": 1.0, "h": 2.6}, "plaque": {"y0": 2.98, "y1": 5.6, "halfW": 2.32}, "bridge": {"z0": 17.6, "z1": 19.6, "y": 5.85, "thick": 0.16, "x0": -10.5, "x1": 10.5, "girder": 0.44}, "balcony": {"x0_out": 10.457035741757888, "x1_out": 12.557035741757888, "z0": 15.235352413667233, "z1": 21.96464758633277, "y": 5.85, "thick": 0.16}, "bridgeCols": [[5.2, 18.6], [-5.2, 18.6]], "ramp": {"s": [2.2, 7.0], "e": [11.5, 14.935352413667232], "w": 1.5, "L": 12.2254, "pitch": 0.44631, "dir": [0.760713, 0.649089]}, "blocks": [[[12.179, 14.371], [11.049, 15.695], [1.521, 7.564], [2.651, 6.241]], [[4.96, 18.36], [5.44, 18.36], [5.44, 18.84], [4.96, 18.84]], [[-5.44, 18.36], [-4.96, 18.36], [-4.96, 18.84], [-5.44, 18.84]]], "nav": [[12.457, 21.9379], [9.1192, 27.7192], [3.3379, 31.057], [-3.3379, 31.057], [-9.1192, 27.7192], [-12.457, 21.9379], [-12.457, 15.2621], [-9.1192, 9.4808], [-3.3379, 6.143], [3.3379, 6.143], [9.1192, 9.4808], [12.457, 15.2621]]};
 export const FACET_M = W4.facetM;
@@ -1941,8 +1941,8 @@ export const WINGS = {
    "ko": "제1관 · Frame"
   },
   "name": {
-   "en": "Wing I — Frame · Taniguchi",
-   "ko": "제1관 · 《Frame》 — 다니구치"
+   "en": "Wing I — Frame",
+   "ko": "제1관 · 《Frame》"
   },
   "arch": {
    "en": "Glass passage on a 14° diagonal, thin cantilever, luminous plaster niche",
@@ -1958,8 +1958,8 @@ export const WINGS = {
    "ko": "제2관 · 위임된 의식"
   },
   "name": {
-   "en": "Wing II — Delegated Consciousness · Kahn + Chipperfield",
-   "ko": "제2관 · 《위임된 의식》 — 칸 + 치퍼필드"
+   "en": "Wing II — Delegated Consciousness",
+   "ko": "제2관 · 《위임된 의식》"
   },
   "arch": {
    "en": "Four cycloid-vault chambers, crown slit + reflector, pilasters",
@@ -1975,8 +1975,8 @@ export const WINGS = {
    "ko": "제3관 · 입자의 떨림"
   },
   "name": {
-   "en": "Wing III — Tremors · Field and Void · Silhouette · Zumthor",
-   "ko": "제3관 · 《무수한 입자의 떨림》 · 《장과 공》 · 《실루엣》 — 춤토르"
+   "en": "Wing III — Tremors · Field and Void · Silhouette",
+   "ko": "제3관 · 《무수한 입자의 떨림》 · 《장과 공》 · 《실루엣》"
   },
   "arch": {
    "en": "Gneiss blocks, charred timber ribs, close dark light",
@@ -2142,8 +2142,8 @@ export const VIEWS = {
 
 export const STR = {
  "docTitle": {
-  "en": "Lee Ji Hwan — A Museum in Four Wings · Leeum (3D) · 1,632 works",
-  "ko": "이지환 — 네 개의 관 · 3D 미술관 (리움) · 전작 1,632점"
+  "en": "Lee Ji Hwan — A Museum in Four Wings · 3D · 1,632 works",
+  "ko": "이지환 — 네 개의 관 · 3D 미술관 · 전작 1,632점"
  },
  "veilLabel": {
   "en": "3D museum · Four Wings · 1,632 works · 2026",

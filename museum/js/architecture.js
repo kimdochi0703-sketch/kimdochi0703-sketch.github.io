@@ -1,23 +1,23 @@
 /* ==========================================================================
-   Lee Ji Hwan — A Museum in Four Wings · Leeum «The Four Courts» · 3D
+   Lee Ji Hwan — A Museum in Four Wings · «The Four Courts» · 3D
    architecture
 
-   Four architects' spatial grammars built around one court of still water, in
+   Four spatial grammars built around one court of still water, in
    the scale the works need (ceilings 2.9–4.3 m in the rooms, viewing distance
    1.35–2.6 m; the salon drum reaches a 7.3 m oculus):
 
      0 ARRIVAL   a straight arm + a 14° slanted arm, one knife of sky
      1 COURT     still-water court (12.8 × 9.6 m, h 5.2), two light slots over
                  the pools, the floating title wall 「네 개의 관 / 36 WORKS」
-     2 WING I    TANIGUCHI — 14° diagonal glass passage (7 m) with a thin
+     2 WING I    FRAME — 14° diagonal glass passage (7 m) with a thin
                  cantilevered canopy and water rill; Frame room 6.2 × 4.9 m,
                  h 3.2, one full-height lime-plaster niche under a light slit
-     3 WING II   KAHN + CHIPPERFIELD — four chambers (5.4/5.8 × 4.1–4.8 m,
+     3 WING II   DELEGATED CONSCIOUSNESS — four chambers (5.4/5.8 × 4.1–4.8 m,
                  spring 2.02, true cycloid vaults crown 3.74–3.87), crown slit
                  + pierced wing reflector, travertine pilasters & floor
-     4 WING III  ZUMTHOR — three gneiss rooms (5.0–6.0 × 5.2–5.4 m, h 3.3–3.5)
+     4 WING III  MATERIAL ROOMS — three gneiss rooms (5.0–6.0 × 5.2–5.4 m, h 3.3–3.5)
                  with charred-timber ribs and a warm seam at the wall head
-     5 WING IV   BOTTA-STYLE POLYGONAL DRUM — regular hexagonal brick rotunda
+     5 WING IV   POLYGONAL DRUM — regular hexagonal brick rotunda
                  (R 2.35, apothem 2.035, wall 4.3 m, faceted cone to an
                  oculus at 7.3 m): 5 facets × 2 salon tiers = all 36 works;
                  the north facet carries the portal and the 36-work statistics
@@ -378,9 +378,9 @@ function mirrorMaterial(rtTexture, textureMatrix) {
 
 /* ============================================================ NAVIGATION
    2D walkable polygons (metres, [x,z]) + opaque obstacles (blades, benches).
-   Every wing — court, diagonal arrival, Taniguchi passage & room, the four
-   Kahn/Chipperfield vault chambers, the three Zumthor gneiss rooms and the
-   hexagonal Botta-style salon — is a polygon here; museum.js samples the
+   Every wing — court, diagonal arrival, Wing I passage & room, the four
+   cycloid-vault chambers, the three gneiss rooms and the
+   hexagonal salon — is a polygon here; museum.js samples the
    body circle (r 0.30) on them for A* and collision.                         */
 
 export const NAV_POLYS = [];
@@ -510,7 +510,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   scene.background = new THREE.Color(0x050506);
 
   const root = new THREE.Group();
-  root.name = "museum-leeum";
+  root.name = "museum-four-wings";
   scene.add(root);
 
   const G = { shell: new THREE.Group(), prop: new THREE.Group(), decal: new THREE.Group(), art: new THREE.Group(), dyn: new THREE.Group() };
@@ -732,7 +732,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
     [0, 3.72, -4.6 + 0.016], 0, 3);
   textPlane(2.3, 2.3 * (320 / 1024), makePortalPlateTexture("III", "MATERIAL ROOMS", "제3관 · 《무수한 입자의 떨림》 · 《장과 공》 · 《실루엣》"),
     [6.4 - 0.016, 3.42, -0.5], -PI / 2, 3);
-  textPlane(2.6, 2.6 * (320 / 1024), makePortalPlateTexture("IV", "THE INVENTORY · OMA / KOOLHAAS", "제4관 · 전작 아카이브 홀 — 1,632점"),
+  textPlane(2.6, 2.6 * (320 / 1024), makePortalPlateTexture("IV", "THE INVENTORY", "제4관 · 전작 아카이브 홀 — 1,632점"),
     [0, 3.68, 5.0 - 0.016], PI, 3);
 
   // court light
@@ -744,7 +744,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   }
 
   /* ================================================================ 2. WING I
-     TANIGUCHI — a 14° diagonal glass passage with a thin cantilevered canopy,
+     WING I / FRAME — a 14° diagonal glass passage with a thin cantilevered canopy,
      a water rill at the walkway's level, then a dark stone room whose only
      bright thing is one full-height lime-plaster niche under a light slit.   */
   {
@@ -798,7 +798,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
       const bp = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.4), bm); bp.position.set(0, 2.1, -12.1); g.add(bp); }
     // room text: series note on the east wall, wing plate on the west wall
     textPlaneL(g, 2.1, 2.1 * (768 / 1024), makeSeriesIntroTexture("frame"), [3.1 - 0.016, 1.76, -9.85], -PI / 2, 3);
-    textPlaneL(g, 1.25, 1.25 * (256 / 1024), makeChamberPlateTexture("WING I · TANIGUCHI · 2026 · 1 WORK", "Frame — We Are Always Confined", "우리는 늘 갇혀 있다"),
+    textPlaneL(g, 1.25, 1.25 * (256 / 1024), makeChamberPlateTexture("WING I · 2026 · 1 WORK", "Frame — We Are Always Confined", "우리는 늘 갇혀 있다"),
       [-3.1 + 0.016, 1.95, -9.55], PI / 2, 3);
     // stone bench along the east wall
     boxL(g, 1.55, 2.95, 0.0, 0.44, -8.45, -7.90, M.benchStone);
@@ -824,7 +824,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   }
 
   /* ================================================================ 3. WING II
-     KAHN + CHIPPERFIELD — four chambers of cycloid vaults. A crown slit runs
+     WING II — four chambers of cycloid vaults. A crown slit runs
      the length of each vault; a pierced-metal wing reflector hangs below it
      and throws the light up onto the concrete shell. Pilasters carry the
      springing line; walls are rough lime plaster, the floor travertine.     */
@@ -933,7 +933,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
 
   // partition A | B
   archedWallZ(G.shell, -3.4, 3.4, 3.90, -9.9, -9.3, 1.7, 2.30, M.w2Wall);
-  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER I — No.01–06 · KAHN + CHIPPERFIELD", "Delegated Consciousness", "위임된 의식"),
+  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER I — No.01–06", "Delegated Consciousness", "위임된 의식"),
     [0, 3.52, -9.3 + 0.016], 0, 3);
 
   // chamber B — wider (5.8), blade + series wall on the east
@@ -955,7 +955,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
 
   // partition B | C
   archedWallZ(G.shell, -3.4, 3.4, 3.90, -14.9, -14.3, 1.7, 2.30, M.w2Wall);
-  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER II — No.07–12 · KAHN + CHIPPERFIELD", "Delegated Consciousness", "위임된 의식"),
+  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER II — No.07–12", "Delegated Consciousness", "위임된 의식"),
     [0, 3.52, -14.3 + 0.016], 0, 3);
 
   // chamber C
@@ -972,7 +972,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
 
   // partition C | D
   archedWallZ(G.shell, -3.4, 3.4, 3.90, -19.9, -19.3, 1.7, 2.30, M.w2Wall);
-  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER III — No.13–18 · KAHN + CHIPPERFIELD", "Delegated Consciousness", "위임된 의식"),
+  textPlane(1.35, 1.35 * (256 / 1024), makeChamberPlateTexture("WING II · CHAMBER III — No.13–18", "Delegated Consciousness", "위임된 의식"),
     [0, 3.52, -19.3 + 0.016], 0, 3);
 
   // chamber D — the finale (5.4 wide, 4.8 deep): No.23 on the end wall
@@ -996,7 +996,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   box(G.shell, -3.45, 3.45, 3.90, 4.12, -25.3, -5.2, M.w2Wall);
 
   /* ================================================================ 4. WING III
-     ZUMTHOR — three gneiss rooms, charred timber ribs, a thin seam of warm
+     WING III — three gneiss rooms, charred timber ribs, a thin seam of warm
      light where wall meets ceiling, and one small slot. Close, dark, quiet. */
   function timberRibs(x0, x1, z0, z1, yFloor, spacing = 0.52) {
     const n = Math.floor((z1 - z0) / spacing);
@@ -1021,7 +1021,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   planeMesh(G.prop, 5.9, 0.05, M.baseLight, { pos: [10.6, 3.39, -3.2 + 0.012], rot: [0, 0, 0], rawUv: true });
   planeMesh(G.prop, 5.9, 0.05, M.baseLight, { pos: [10.6, 3.39, 2.2 - 0.012], rot: [0, PI, 0], rawUv: true });
   floorPool(10.7, -0.5, 3.4, 3.4, 0xffd9b0, 0.14, 1.6);
-  textPlane(1.32, 1.32 * (256 / 1024), makeChamberPlateTexture("WING III · ROOM A · ZUMTHOR", "Tremors of Countless Particles", "무수한 입자의 떨림 · 《정원》 · 《채움, 비움》"),
+  textPlane(1.32, 1.32 * (256 / 1024), makeChamberPlateTexture("WING III · ROOM A", "Tremors of Countless Particles", "무수한 입자의 떨림 · 《정원》 · 《채움, 비움》"),
     [8.78, 2.02, -3.2 + 0.016], 0, 3);
   textPlane(1.5, 1.5 * (768 / 1024), makeSeriesIntroTexture("tp"), [8.56, 1.74, 2.2 - 0.016], PI, 3);
   box(G.prop, 8.20, 9.45, 0.0, 0.42, 0.55, 0.98, M.benchDark);
@@ -1041,7 +1041,7 @@ export function buildMuseum({ scene, renderer, images = {}, atlases = [], atlasB
   timberRibs(8.1, 13.1, 2.7, 7.9, 3.4);
   planeMesh(G.prop, 4.7, 0.05, M.baseLight, { pos: [10.6, 3.29, 2.7 + 0.012], rot: [0, 0, 0], rawUv: true });
   floorPool(10.6, 5.3, 3.0, 3.2, 0xffd9b0, 0.13, 1.6);
-  textPlane(1.5, 1.5 * (256 / 1024), makeChamberPlateTexture("WING III · ROOM B · ZUMTHOR", "Contemplation · Flow · Drawing In · Field and Void", "사색 · 흐름 · 끌어들임 · 장과 공"),
+  textPlane(1.5, 1.5 * (256 / 1024), makeChamberPlateTexture("WING III · ROOM B", "Contemplation · Flow · Drawing In · Field and Void", "사색 · 흐름 · 끌어들임 · 장과 공"),
     [10.6, 2.02, 7.9 - 0.016], PI, 3);
   box(G.prop, 9.25, 10.45, 0.0, 0.42, 5.36, 5.80, M.benchDark);
   ao(8.1, 5.3, 1, 0, 4.3, 0.55, 0.5); ao(13.1, 5.3, -1, 0, 4.3, 0.55, 0.5);
