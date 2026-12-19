@@ -1,14 +1,13 @@
 /* ==========================================================================
-   Lee Ji Hwan — A Museum in Four Wings · V5 «Sublime — The Inventory»
-   gallery controller
-   Renderer, camera (near 0.18 / far 90), walking (click-to-walk A* on a
-   0.22 m grid + WASD), drag-to-look, artwork hover & click, wing jump,
-   work rail, bilingual panel, high-resolution lightbox, water reflection.
+   V6 · 제1관 《Frame》 — gallery controller
+   Renderer (r169), camera (near 0.15 / far 340), click-to-walk A* (0.24 m grid,
+   body r 0.30 sampled in 9 directions), drag-to-look, WASD, hover & click on
+   the work, nav jumps, bilingual panel, 2× lightbox, planar reflections tick.
    ========================================================================== */
 
 import * as THREE from "../vendor/three.module.min.js";
-import { WORKS, WORK_BY_ID, ARCHIVE, ARCHIVE_BY_ID, WINGS, ZONES, VIEWS, STR, SERIES, EYE, ARCHIVE_TOTAL, ARCHIVE_SHEETS } from "./data.js";
-import { buildMuseum, navQuery, zoneOf } from "./architecture.js";
+import { SERIES, WORK, WORKS, WORK_BY_ID, STR } from "./data.js";
+import { buildMuseum, navQuery, zoneOf, VIEWS, EYE, WORK_VIEW, WORK_POS, WORK_SIZE } from "./architecture.js";
 
 const $ = (id) => document.getElementById(id);
 const rootEl = document.documentElement;
@@ -20,8 +19,11 @@ const panel = $("panel");
 const panelBody = $("panel-body");
 const lightbox = $("lightbox");
 const lightboxImg = $("lightbox-img");
+const lightboxCap = $("lightbox-cap");
+const lightboxHint = $("lightbox-hint");
 const hoverTip = $("hoverTip");
-const wingBtns = Array.from(document.querySelectorAll(".wing-btn"));
+const navBtns = Array.from(document.querySelectorAll(".wing-btn"));
+const langBtns = Array.from(document.querySelectorAll("[data-lang-btn]"));
 
 const params = new URLSearchParams(location.search);
 let lang = rootEl.getAttribute("data-lang") === "ko" ? "ko" : "en";
@@ -62,34 +64,27 @@ renderer.setPixelRatio(dpr);
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.98;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 
-/* Context-loss guard (attached before any texture exists): while the context is
-   lost nothing is rendered; on restore the hooks rebuild whatever is needed
-   (the atlas bitmaps) and only then rendering resumes. */
 let glLost = false;
-const restoreHooks = [];
 canvas.addEventListener("webglcontextlost", () => {
   glLost = true;
-  setTimeout(() => { if (glLost) location.reload(); }, 12000);   // never restored → start clean
+  setTimeout(() => { if (glLost) location.reload(); }, 12000);
 });
-canvas.addEventListener("webglcontextrestored", () => {
-  (async () => {
-    await new Promise((r) => setTimeout(r, 60));
-    for (const hook of restoreHooks) { try { await hook(); } catch (e) { /* ignore */ } }
-    glLost = false;
-  })();
-});
+canvas.addEventListener("webglcontextrestored", () => { glLost = false; });
 
 const scene = new THREE.Scene();
-// depth precision: near 0.18 / far 90
-const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.18, 95);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.15, 340);
 camera.rotation.order = "YXZ";
 
 function fovFor(aspect) {
-  if (aspect < 0.8) return 72;
-  if (aspect < 1.25) return 62;
-  return 55;
+  if (aspect < 0.8) return 64;
+  if (aspect < 1.25) return 57;
+  return 50;
 }
 function onResize() {
   const w = innerWidth, h = innerHeight;
@@ -98,6 +93,7 @@ function onResize() {
   camera.aspect = w / h;
   camera.fov = fovFor(camera.aspect);
   camera.updateProjectionMatrix();
+  if (api && api.setSize) api.setSize(w, h);
 }
 camera.fov = fovFor(innerWidth / innerHeight);
 camera.updateProjectionMatrix();
@@ -113,52 +109,33 @@ function loadImage(src) {
     im.src = src;
   });
 }
-
-if (veilFill) veilFill.style.width = "6%";
+if (veilFill) veilFill.style.width = "8%";
 const images = {};
-let imgsOk = 0;
-await Promise.all(WORKS.map(async (w) => {
-  try { images[w.id] = await loadImage(w.img); } catch (e) { console.warn("image preload problem", w.img, e); }
-  imgsOk++;
-  if (veilFill) veilFill.style.width = (6 + (imgsOk / WORKS.length) * 62) + "%";
-}));
+try {
+  images.frame = await loadImage("assets/works/frame.jpg");
+} catch (e) {
+  console.warn("work image could not be loaded", e);
+}
+if (veilFill) veilFill.style.width = "48%";
 
-/* Wing IV — 7 atlas sheets (4096² · 16×16 cells of 256² · all 1,632 works).
-   Decoded as ImageBitmaps (flipped so v=1 is the top of each cell) and closed right
-   after the GPU upload — keeps ~450 MB of decoded bitmaps out of memory. */
-const atlases = new Array(ARCHIVE_SHEETS);
-const atlasBlobs = new Array(ARCHIVE_SHEETS);
-let atlasOk = 0;
-await Promise.all(Array.from({ length: ARCHIVE_SHEETS }, async (_, i) => {
-  const url = "assets/atlas/atlas_" + String(i).padStart(2, "0") + ".jpg";
-  try {
-    const blob = await (await fetch(url)).blob();
-    atlasBlobs[i] = blob;
-    atlases[i] = await createImageBitmap(blob, { imageOrientation: "flipY" });
-    atlasOk++;
-    if (veilFill) veilFill.style.width = (68 + (atlasOk / ARCHIVE_SHEETS) * 26) + "%";
-  } catch (e) { console.warn("atlas preload problem", url, e); }
-}));
+/* ------------------------------------------------------------ the museum */
 
-/* ------------------------------------------------------------ the building */
+const api = buildMuseum({ scene, renderer, images });
+if (veilFill) veilFill.style.width = "92%";
 
-const api = buildMuseum({ scene, renderer, images, atlases, atlasBlobs });
-if (veilFill) veilFill.style.width = "96%";
+/* ============================================================ STATE */
 
-/* On a context restore, rebuild the atlas bitmaps (closed after their first upload)
-   from the fetched blobs and re-upload them — so Three never uploads a detached bitmap. */
-restoreHooks.push(async () => {
-  for (const rec of api.archiveTextures || []) {
-    try {
-      if (!rec.blob) continue;
-      const bmp = await createImageBitmap(rec.blob, { imageOrientation: "flipY" });
-      rec.tex.image = bmp;
-      rec.tex.needsUpdate = true;
-      renderer.initTexture(rec.tex);
-      if (bmp.close) bmp.close();
-    } catch (e) { /* ignore */ }
-  }
-});
+const state = {
+  x: VIEWS.start.pos[0], z: VIEWS.start.pos[2],
+  yaw: VIEWS.start.yaw, pitch: VIEWS.start.pitch,
+  targetYaw: null, targetPitch: null,
+  path: [], pathIdx: 0,
+  bob: 0, bobAmp: 0,
+  zone: null,
+  paused: false,
+  panelWork: null,
+  t: 0,
+};
 
 /* ============================================================ NAVIGATION */
 
@@ -167,9 +144,7 @@ const SAMPLE = [
   [0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, 0.7071], [-0.7071, -0.7071],
 ];
 const BODY_R = 0.30;
-
 function pointOk(x, z) { return navQuery(x, z).ok; }
-
 function canStand(x, z) {
   for (let i = 0; i < SAMPLE.length; i++) {
     if (!pointOk(x + SAMPLE[i][0] * BODY_R, z + SAMPLE[i][1] * BODY_R)) return false;
@@ -177,16 +152,9 @@ function canStand(x, z) {
   return true;
 }
 
-function zoneAt(x, z) { return zoneOf(x, z); }
-
-/* ------------------------------------------------------------ A* grid map */
-
-const BX0 = -20.8, BX1 = 19.6, BZ0 = -25.9, BZ1 = 39.2;
-
+const BX0 = -5.6, BX1 = 5.6, BZ0 = -6.2, BZ1 = 21.2;
 const GC = 0.24;
-const GW = Math.ceil((BX1 - BX0) / GC);
-const GH = Math.ceil((BZ1 - BZ0) / GC);
-const GN = GW * GH;
+const GW = Math.ceil((BX1 - BX0) / GC), GH = Math.ceil((BZ1 - BZ0) / GC), GN = GW * GH;
 const walkable = new Uint8Array(GN);
 for (let iz = 0; iz < GH; iz++) {
   for (let ix = 0; ix < GW; ix++) {
@@ -194,7 +162,6 @@ for (let iz = 0; iz < GH; iz++) {
     walkable[iz * GW + ix] = canStand(cx, cz) ? 1 : 0;
   }
 }
-
 const cellX = (ix) => BX0 + (ix + 0.5) * GC;
 const cellZ = (iz) => BZ0 + (iz + 0.5) * GC;
 
@@ -204,8 +171,7 @@ function cellOf(x, z) {
   const idx = iz * GW + ix;
   return walkable[idx] ? idx : -1;
 }
-
-function nearestWalkable(x, z, maxR = 24) {
+function nearestWalkable(x, z, maxR = 30) {
   const ix0 = clamp(Math.floor((x - BX0) / GC), 0, GW - 1);
   const iz0 = clamp(Math.floor((z - BZ0) / GC), 0, GH - 1);
   let best = -1, bestD = Infinity;
@@ -260,759 +226,656 @@ class MinHeap {
   }
 }
 
-const gScore = new Float32Array(GN);
-const cameFrom = new Int32Array(GN);
-const closed = new Uint8Array(GN);
-const NB = [
-  [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
-  [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142],
-];
-
 function lineWalkable(ax, az, bx, bz) {
   const d = Math.hypot(bx - ax, bz - az);
-  const steps = Math.max(1, Math.ceil(d / 0.09));
-  for (let i = 1; i <= steps; i++) {
-    const t = i / steps;
-    if (!canStand(ax + (bx - ax) * t, az + (bz - az) * t)) return false;
+  const n = Math.max(1, Math.ceil(d / 0.12));
+  for (let i = 1; i < n; i++) {
+    const t = i / n;
+    if (!pointOk(ax + (bx - ax) * t, az + (bz - az) * t)) return false;
   }
   return true;
 }
 
 function findPath(sx, sz, tx, tz) {
-  let start = cellOf(sx, sz); if (start < 0) start = nearestWalkable(sx, sz, 8);
-  let goal = cellOf(tx, tz); if (goal < 0) goal = nearestWalkable(tx, tz, 14);
-  if (start < 0 || goal < 0) return null;
-
-  gScore.fill(Infinity); cameFrom.fill(-1); closed.fill(0);
-  const gx = goal % GW, gz = (goal / GW) | 0;
-  const hfun = (idx) => {
+  let s = cellOf(sx, sz); if (s < 0) s = nearestWalkable(sx, sz);
+  let g = cellOf(tx, tz); if (g < 0) g = nearestWalkable(tx, tz);
+  if (s < 0 || g < 0) return null;
+  if (s === g) return [[tx, tz]];
+  const gIx = g % GW, gIz = (g / GW) | 0;
+  const gScore = new Float32Array(GN).fill(Infinity);
+  const came = new Int32Array(GN).fill(-1);
+  const closed = new Uint8Array(GN);
+  const heap = new MinHeap();
+  gScore[s] = 0;
+  const h = (idx) => {
     const ix = idx % GW, iz = (idx / GW) | 0;
-    const dx = Math.abs(ix - gx), dz = Math.abs(iz - gz);
-    return (Math.max(dx, dz) + 0.4142 * Math.min(dx, dz));
+    const dx = Math.abs(ix - gIx), dz = Math.abs(iz - gIz);
+    return (dx + dz) + (Math.SQRT2 - 2) * Math.min(dx, dz);
   };
-
-  const open = new MinHeap();
-  gScore[start] = 0;
-  open.push(hfun(start), start);
-  let found = false, guard = 0;
-
-  while (open.size && guard++ < 80000) {
-    const cur = open.pop();
+  heap.push(h(s), s);
+  const NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  while (heap.size) {
+    const cur = heap.pop();
     if (closed[cur]) continue;
     closed[cur] = 1;
-    if (cur === goal) { found = true; break; }
-    const ix = cur % GW, iz = (cur / GW) | 0;
-    for (let n = 0; n < 8; n++) {
-      const jx = ix + NB[n][0], jz = iz + NB[n][1];
-      if (jx < 0 || jz < 0 || jx >= GW || jz >= GH) continue;
-      const nb = jz * GW + jx;
-      if (!walkable[nb] || closed[nb]) continue;
-      if (n >= 4) {
-        if (!walkable[iz * GW + jx] || !walkable[jz * GW + ix]) continue;
+    if (cur === g) break;
+    const cix = cur % GW, ciz = (cur / GW) | 0;
+    for (const [dx, dz, cost] of NB) {
+      const nx = cix + dx, nz = ciz + dz;
+      if (nx < 0 || nz < 0 || nx >= GW || nz >= GH) continue;
+      const ni = nz * GW + nx;
+      if (!walkable[ni] || closed[ni]) continue;
+      if (dx && dz) {
+        if (!walkable[ciz * GW + nx] || !walkable[nz * GW + cix]) continue;
       }
-      const ng = gScore[cur] + NB[n][2];
-      if (ng < gScore[nb]) {
-        gScore[nb] = ng; cameFrom[nb] = cur;
-        open.push(ng + hfun(nb), nb);
+      const ng = gScore[cur] + cost;
+      if (ng < gScore[ni]) {
+        gScore[ni] = ng; came[ni] = cur;
+        heap.push(ng + h(ni) * 1.02, ni);
       }
     }
   }
-  if (!found) return null;
-
-  const pts = [];
-  let c = goal;
-  while (c >= 0) {
-    pts.push({ x: cellX(c % GW), z: cellZ((c / GW) | 0) });
-    c = cameFrom[c];
-  }
-  pts.reverse();
-
-  if (canStand(tx, tz)) {
-    const last = pts[pts.length - 1];
-    if (Math.hypot(last.x - tx, last.z - tz) > 0.05) pts.push({ x: tx, z: tz });
-  }
-
-  const raw = [{ x: sx, z: sz }, ...pts];
+  if (came[g] < 0) return null;
+  const raw = [];
+  for (let c = g; c !== -1; c = came[c]) raw.push([cellX(c % GW), cellZ((c / GW) | 0)]);
+  raw.reverse();
+  raw[raw.length - 1] = [tx, tz];
+  // string-pull (line of sight smoothing)
   const out = [];
   let i = 0;
   while (i < raw.length - 1) {
     let j = raw.length - 1;
-    for (; j > i + 1; j--) {
-      if (lineWalkable(raw[i].x, raw[i].z, raw[j].x, raw[j].z)) break;
-    }
+    while (j > i + 1 && !lineWalkable(raw[i][0], raw[i][1], raw[j][0], raw[j][1])) j--;
     out.push(raw[j]);
     i = j;
   }
-  if (out.length && Math.hypot(out[0].x - sx, out[0].z - sz) < 0.06) out.shift();
+  if (!out.length) out.push(raw[raw.length - 1]);
   return out;
 }
 
-/* ============================================================== CAMERA */
-
-const holder = {
-  pos: new THREE.Vector3(VIEWS.entry.pos[0], EYE, VIEWS.entry.pos[1]),
-  yaw: VIEWS.entry.yaw,
-  pitch: VIEWS.entry.pitch,
-};
-
-const walk = { active: false, path: [], idx: 0, speed: 2.7, pendingWork: null, align: null };
-
 function angDiff(a, b) {
-  let d = a - b;
-  while (d > Math.PI) d -= Math.PI * 2;
-  while (d < -Math.PI) d += Math.PI * 2;
+  let d = (b - a) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
   return d;
 }
-
-function easeYawTo(target, dt, rate) {
-  const d = angDiff(target, holder.yaw);
-  holder.yaw += d * (1 - Math.exp(-dt * rate));
-  if (Math.abs(d) < 0.004) { holder.yaw = target; return true; }
+function easeYawTo(target, dt, rate = 5.2) {
+  const d = angDiff(state.yaw, target);
+  if (Math.abs(d) < 0.002) { state.yaw = target; return true; }
+  state.yaw += d * Math.min(1, dt * rate);
   return false;
 }
 
-function cancelWalk() {
-  walk.active = false; walk.path = []; walk.idx = 0;
-  walk.pendingWork = null; walk.align = null;
+let onArrive = null;
+function cancelWalk() { state.path = []; state.pathIdx = 0; onArrive = null; }
+
+function updateWalk(dt) {
+  let moving = false;
+  // keyboard
+  const fwd = (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) - (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0);
+  const strafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
+  if (fwd || strafe) {
+    if (state.path.length) cancelWalk();
+    state.targetYaw = null; state.targetPitch = null;
+    const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 3.4 : 2.15) * dt;
+    const sinY = Math.sin(state.yaw), cosY = Math.cos(state.yaw);
+    // forward = (−sin yaw, −cos yaw) ; right = (cos yaw, −sin yaw)
+    let mx = (-sinY * fwd + cosY * strafe), mz = (-cosY * fwd - sinY * strafe);
+    const len = Math.hypot(mx, mz) || 1;
+    mx = mx / len * speed; mz = mz / len * speed;
+    const nx = state.x + mx, nz = state.z + mz;
+    if (canStand(nx, nz)) { state.x = nx; state.z = nz; moving = true; }
+    else if (canStand(nx, state.z)) { state.x = nx; moving = true; }
+    else if (canStand(state.x, nz)) { state.z = nz; moving = true; }
+  }
+  // path following
+  if (state.path.length) {
+    let remain = 2.25 * dt;
+    while (remain > 0 && state.pathIdx < state.path.length) {
+      const [tx, tz] = state.path[state.pathIdx];
+      const dx = tx - state.x, dz = tz - state.z;
+      const d = Math.hypot(dx, dz);
+      const stepLen = Math.min(d, remain);
+      if (d > 0.0001) {
+        state.x += dx / d * stepLen; state.z += dz / d * stepLen;
+        if (!state.targetYaw) state.yaw += angDiff(state.yaw, Math.atan2(-dx, -dz)) * Math.min(1, dt * 6.5);
+        moving = true;
+      }
+      remain -= stepLen;
+      if (d <= remain + 1e-4 || d < 0.03) { state.pathIdx++; remain -= d; }
+      else break;
+    }
+    if (state.pathIdx >= state.path.length) {
+      state.path = []; state.pathIdx = 0;
+      if (onArrive) { const cb = onArrive; onArrive = null; cb(); }
+    }
+  }
+  // ease look targets
+  if (state.targetYaw != null) {
+    const done = easeYawTo(state.targetYaw, dt, 6.0);
+    if (done) state.targetYaw = null;
+  }
+  if (state.targetPitch != null) {
+    const d = state.targetPitch - state.pitch;
+    if (Math.abs(d) < 0.003) { state.pitch = state.targetPitch; state.targetPitch = null; }
+    else state.pitch += d * Math.min(1, dt * 6.0);
+  }
+  // head bob
+  const targetAmp = moving ? 1 : 0;
+  state.bobAmp += (targetAmp - state.bobAmp) * Math.min(1, dt * 6);
+  if (moving) state.bob += dt * 7.4;
 }
 
 function applyCamera() {
-  camera.position.set(holder.pos.x, EYE, holder.pos.z);
-  camera.rotation.set(holder.pitch, holder.yaw, 0, "YXZ");
+  camera.position.set(state.x, EYE + Math.sin(state.bob) * 0.008 * state.bobAmp, state.z);
+  camera.rotation.set(state.pitch, state.yaw, 0, "YXZ");
   camera.updateMatrixWorld();
 }
 
-function updateWalk(dt) {
-  if (walk.active) {
-    let remain = walk.speed * dt;
-    let guard = 0;
-    while (remain > 0 && walk.idx < walk.path.length && guard++ < 8) {
-      const t = walk.path[walk.idx];
-      const dx = t.x - holder.pos.x, dz = t.z - holder.pos.z;
-      const dist = Math.hypot(dx, dz);
-      if (dist <= remain + 1e-4) {
-        holder.pos.x = t.x; holder.pos.z = t.z;
-        remain -= dist; walk.idx++;
-      } else {
-        holder.pos.x += (dx / dist) * remain;
-        holder.pos.z += (dz / dist) * remain;
-        if (!pointer.active) easeYawTo(Math.atan2(-dx, -dz), dt, 4.0);
-        remain = 0;
-      }
-    }
-    if (walk.idx >= walk.path.length) {
-      walk.active = false;
-      if (walk.pendingWork) {
-        const pw = walk.pendingWork;
-        const v = (pw.place === "archive" ? ARCHIVE_BY_ID[pw.id].view : WORK_BY_ID[pw.id].view);
-        walk.align = { yaw: v.yaw, pitch: v.pitch, work: pw.id, place: pw.place, t: 0 };
-        walk.pendingWork = null;
-      }
-    }
-  }
-  if (walk.align) {
-    const a = walk.align;
-    const doneY = easeYawTo(a.yaw, dt, 5.5);
-    holder.pitch += (a.pitch - holder.pitch) * (1 - Math.exp(-dt * 5.5));
-    a.t += dt;
-    if ((doneY && Math.abs(a.pitch - holder.pitch) < 0.012) || a.t > 1.2) {
-      const id = a.work, pl = a.place || "main"; walk.align = null;
-      holder.pitch = a.pitch;
-      openPanel(id, pl);
-    }
-  }
+function simulate(dt) {
+  updateWalk(dt);
+  applyCamera();
+  updateZoneUI();
 }
 
-const keys = new Set();
-function updateKeys(dt) {
-  if (pointer.active) return;
-  const k = keys;
-  const fwd = ((k.has("w") || k.has("arrowup")) ? 1 : 0) - ((k.has("s") || k.has("arrowdown")) ? 1 : 0);
-  const strafe = ((k.has("d") || k.has("arrowright")) ? 1 : 0) - ((k.has("a") || k.has("arrowleft")) ? 1 : 0);
-  const turn = (k.has("q") ? 1 : 0) - (k.has("e") ? 1 : 0);
-  if (turn) { holder.yaw += turn * 1.7 * dt; cancelWalk(); }
-  if (!fwd && !strafe) return;
-  cancelWalk(); hoverHide();
-  const speed = (k.has("shift") ? 4.3 : 2.6) * dt;
-  const sy = Math.sin(holder.yaw), cy = Math.cos(holder.yaw);
-  let dx = -sy * fwd + cy * strafe;
-  let dz = -cy * fwd - sy * strafe;
-  const len = Math.hypot(dx, dz) || 1;
-  dx = (dx / len) * speed; dz = (dz / len) * speed;
-  const x = holder.pos.x, z = holder.pos.z;
-  if (canStand(x + dx, z)) holder.pos.x = x + dx;
-  if (canStand(holder.pos.x, z + dz)) holder.pos.z = z + dz;
-}
-
-/* ============================================================== POINTER */
-
-const pointer = { active: false, id: null, x: 0, y: 0, sx: 0, sy: 0, moved: false, downT: 0, type: "mouse" };
-
-canvas.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "mouse" && e.button !== 0) return;
-  pointer.active = true; pointer.id = e.pointerId;
-  pointer.x = e.clientX; pointer.y = e.clientY;
-  pointer.sx = e.clientX; pointer.sy = e.clientY;
-  pointer.moved = false; pointer.downT = performance.now(); pointer.type = e.pointerType;
-  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-});
-
-canvas.addEventListener("pointermove", (e) => {
-  if (pointer.active && e.pointerId === pointer.id) {
-    const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y;
-    pointer.x = e.clientX; pointer.y = e.clientY;
-    if (!pointer.moved && Math.hypot(e.clientX - pointer.sx, e.clientY - pointer.sy) > 5) {
-      pointer.moved = true;
-      canvas.classList.add("is-dragging");
-      cancelWalk(); hoverHide();
-    }
-    if (pointer.moved) {
-      holder.yaw += dx * 0.0032;
-      holder.pitch = clamp(holder.pitch + dy * 0.0026, -1.05, 1.05);
-    }
-  } else {
-    hoverAt(e);
-  }
-});
-
-function endPointer(e) {
-  if (!pointer.active || e.pointerId !== pointer.id) return;
-  pointer.active = false;
-  canvas.classList.remove("is-dragging");
-  const dt = performance.now() - pointer.downT;
-  if (!pointer.moved && dt < 800) handleClick(e);
-  if (pointer.type !== "mouse") hoverHide();
-}
-canvas.addEventListener("pointerup", endPointer);
-canvas.addEventListener("pointercancel", (e) => {
-  if (pointer.id === e.pointerId) { pointer.active = false; canvas.classList.remove("is-dragging"); }
-});
-canvas.addEventListener("pointerleave", () => { if (!pointer.active) hoverHide(); });
-
-/* ------------------------------------------------------------- raycasting */
+/* ============================================================ RAYCASTING */
 
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
-const ART_LIST = api.artMeshes.map((a) => a.mesh);
-const ARC_LIST = api.archiveInstanced.list;
-const workOf = (id) => WORK_BY_ID[id] || ARCHIVE_BY_ID[id];
+let artMesh = null;
+scene.traverse((o) => { if (o.name === "work-frame") artMesh = o; });
+const floorPick = [];
+scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const n = o.name || "";
+  if (n === "floor" || n === "corr-floor" || n === "apron" || n === "bridge") floorPick.push(o);
+  else if (o.parent && o.parent.name === "floor" && o.geometry.type === "BoxGeometry" && !n.startsWith("decal")) floorPick.push(o);
+});
 
-function pick(e, list) {
+function setNdc(e) {
   const r = canvas.getBoundingClientRect();
   ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
   ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-  raycaster.setFromCamera(ndc, camera);
-  return raycaster.intersectObjects(list, false);
 }
-
 function hitWork(e) {
-  const hits = pick(e, ART_LIST);
-  if (hits.length) {
-    const nm = hits[0].object.name;
-    return { id: nm.replace("work-", ""), place: "main" };
-  }
-  /* Wing IV — the 1,632 works live in 7 InstancedMeshes; instanceId → archive work */
-  const ah = pick(e, ARC_LIST);
-  if (ah.length) {
-    const h = ah[0];
-    const id = h.object.userData.archiveIds[h.instanceId];
-    if (id) return { id, place: "archive", instanceId: h.instanceId, sheet: h.object.userData.sheet };
-  }
-  return null;
+  if (!artMesh) return null;
+  setNdc(e);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObject(artMesh, false);
+  if (!hits.length) return null;
+  if (hits[0].distance > 14) return null;
+  return { id: "frame", distance: hits[0].distance };
 }
 function hitFloor(e) {
-  const hits = pick(e, api.floorMeshes);
-  return hits.length ? hits[0] : null;
+  setNdc(e);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(floorPick, false);
+  if (!hits.length) return null;
+  const h = hits[0];
+  const q = navQuery(h.point.x, h.point.z);
+  if (q.ok) return h.point.clone();
+  // nearest walkable cell
+  const idx = nearestWalkable(h.point.x, h.point.z, 8);
+  if (idx < 0) return null;
+  return new THREE.Vector3(cellX(idx % GW), 0, cellZ((idx / GW) | 0));
 }
 
-/* ------------------------------------------------------------ actions */
+/* ============================================================ ACTIONS */
 
-let activeSeq = 0;  // index into WORKS for the rail
-let activeArchiveId = null;  // set when an archive-only work (no own page) is active
-
-function setActiveWork(seq) {
-  activeArchiveId = null;
-  activeSeq = ((seq % WORKS.length) + WORKS.length) % WORKS.length;
-  const w = WORKS[activeSeq];
-  $("work-count").textContent = w.no + " / " + String(WORKS.length).padStart(2, "0");
-  $("work-name").textContent = L(w.short || w.title);
-  document.title = L(STR.docTitle);
-}
-
-function setActiveArchive(id) {
-  const a = ARCHIVE_BY_ID[id];
-  if (!a) return;
-  activeArchiveId = id;
-  $("work-count").textContent = String(a.i + 1).padStart(4, "0") + " / " + ARCHIVE_TOTAL.toLocaleString("en-US");
-  $("work-name").textContent = L(a.title);
-  document.title = L(STR.docTitle);
-}
-
-function goToWork(id, opts = {}) {
-  const work = WORK_BY_ID[id], arc = ARCHIVE_BY_ID[id];
-  const place = opts.place === "archive" ? "archive" : "main";
-  if (place === "archive" ? !arc : !work) return;
-  const v = place === "archive" ? arc.view : work.view;
-  if (place === "archive" && !work) setActiveArchive(id); else setActiveWork(work.seq - 1);
-  if (opts.jump) { jumpToView(v, id, place); return; }
-  const dist = Math.hypot(holder.pos.x - v.pos[0], holder.pos.z - v.pos[1]);
-  if (dist < 0.35) {
-    cancelWalk(); hoverHide();
-    holder.yaw = v.yaw; holder.pitch = v.pitch; applyCamera();
-    openPanel(id, place); return;
-  }
-  const path = findPath(holder.pos.x, holder.pos.z, v.pos[0], v.pos[1]);
-  if (!path || path.length === 0) { jumpToView(v, id, place); return; }
-  closePanel(); hoverHide();
-  walk.path = path; walk.idx = 0; walk.speed = 2.75;
-  walk.active = true; walk.pendingWork = { id, place }; walk.align = null;
-}
-
-function goToPoint(tx, tz) {
-  const path = findPath(holder.pos.x, holder.pos.z, tx, tz);
-  if (!path || !path.length) return false;
-  closePanel(); hoverHide();
-  walk.path = path; walk.idx = 0; walk.speed = 2.6;
-  walk.active = true; walk.pendingWork = null; walk.align = null;
+function goToPoint(tx, tz, cb = null) {
+  const p = findPath(state.x, state.z, tx, tz);
+  if (!p || !p.length) return false;
+  state.path = p; state.pathIdx = 0;
+  state.targetYaw = null; state.targetPitch = null;
+  onArrive = cb;
   return true;
 }
 
-function jumpToView(v, workId = null, place = "main") {
-  cancelWalk(); hoverHide();
-  const apply = () => {
-    holder.pos.set(v.pos[0], EYE, v.pos[1]);
-    holder.yaw = v.yaw; holder.pitch = v.pitch;
-    applyCamera();
-    updateZoneUI(zoneAt(holder.pos.x, holder.pos.z));
-    if (workId) openPanel(workId, place); else closePanel();
-  };
-  if (reducedMotion) { apply(); return; }
-  fade.classList.add("is-on");
-  setTimeout(() => {
-    apply();
-    setTimeout(() => fade.classList.remove("is-on"), 80);
-  }, 270);
+function faceWork(pitch = 0.193) {
+  state.targetYaw = 0.0;
+  state.targetPitch = pitch;
 }
 
-function handleClick(e) {
-  if (fade.classList.contains("is-on")) return;
-  const w = hitWork(e);
-  if (w) { goToWork(w.id, { place: w.place }); return; }
-  const f = hitFloor(e);
-  if (f) goToPoint(f.point.x, f.point.z);
-}
-
-function hoverAt(e) {
-  if (pointer.active) return;
-  if (e.pointerType && e.pointerType !== "mouse") return;
-  const w = hitWork(e);
-  if (w) {
-    canvas.classList.add("is-hover");
-    showHoverTip(w.id);
-  } else {
-    canvas.classList.remove("is-hover");
-    hoverHide();
+function goToWork(opts = {}) {
+  const wantOpen = opts.open !== false;
+  const d = Math.hypot(state.x - WORK_VIEW.x, state.z - WORK_VIEW.z);
+  if (d < 0.25) {
+    faceWork();
+    if (wantOpen) setTimeout(() => openPanel("frame"), 420);
+    return;
+  }
+  const ok = goToPoint(WORK_VIEW.x, WORK_VIEW.z, () => {
+    faceWork();
+    if (wantOpen) setTimeout(() => openPanel("frame"), 420);
+  });
+  if (!ok) {
+    // cannot walk there (e.g. from outside) — fade-jump instead
+    jumpView("work");
+    if (wantOpen) setTimeout(() => openPanel("frame"), 600);
   }
 }
 
-let hoverId = null;
-function showHoverTip(id) {
-  if (hoverId === id) return;
-  hoverId = id;
-  const w = workOf(id);
+function jumpView(name) {
+  const v = VIEWS[name];
+  if (!v) return;
+  cancelWalk();
+  const doJump = () => {
+    state.x = v.pos[0]; state.z = v.pos[2];
+    state.yaw = v.yaw; state.pitch = v.pitch;
+    state.targetYaw = null; state.targetPitch = null;
+    state.bob = 0; state.bobAmp = 0;
+    applyCamera(); updateZoneUI();
+  };
+  if (reducedMotion) { doJump(); return; }
+  fade.classList.add("is-on");
+  setTimeout(() => {
+    doJump();
+    setTimeout(() => fade.classList.remove("is-on"), 40);
+  }, 240);
+}
+
+function teleport(name) {
+  // instant (used by verification)
+  const v = VIEWS[name];
+  if (!v) return false;
+  cancelWalk();
+  state.x = v.pos[0]; state.z = v.pos[2];
+  state.yaw = v.yaw; state.pitch = v.pitch;
+  state.targetYaw = null; state.targetPitch = null;
+  state.bob = 0; state.bobAmp = 0;
+  applyCamera(); updateZoneUI();
+  return true;
+}
+
+/* ============================================================ PANEL */
+
+function workPanelHTML(w) {
+  const s = SERIES.frame;
+  const ko = lang === "ko";
+  const title1 = ko ? w.title.ko : w.title.en;
+  const title2 = ko ? w.title.en : w.title.ko;
+  const note = ko ? s.text.ko.slice(2) : s.text.en.slice(2);
+  const meta = [
+    [STR.panel.year[lang], w.year],
+    [STR.panel.medium[lang], ko ? w.medium.ko : w.medium.en],
+    [STR.panel.dims[lang], w.dims[lang]],
+    [STR.panel.series[lang], `${s.name[lang]} — ${s.sub[lang]} · ${s.meta[lang]}`],
+  ];
+  return `
+    <p class="p-top">${ko ? "제1관 · Frame" : "Wing I · Frame"} &nbsp;—&nbsp; ${w.no} / 01</p>
+    <h2 class="p-title" id="panel-title">${esc(title1)}</h2>
+    <p class="p-alt">${esc(title2)}</p>
+    <figure class="p-figure" id="p-figure" role="button" tabindex="0" aria-label="${esc(STR.panel.view2x[lang])}">
+      <img id="p-img" src="${esc(w.img)}" alt="${esc(w.title[lang])}">
+    </figure>
+    <p class="p-figcap">${ko ? "이지환" : "Lee Ji Hwan"}, <i>${esc(w.title[lang])}</i>, ${w.year}. ${esc(ko ? w.medium.ko : w.medium.en)}, ${esc(w.dims[lang].split(" · ")[0])}.</p>
+    <dl class="p-meta">
+      ${meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+    </dl>
+    <p class="p-sec-label">${esc(STR.panel.note[lang])}</p>
+    <div class="p-note">${note.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+    <p class="p-sec-label p-sec-gap">${esc(STR.panel.install[lang])}</p>
+    <p class="p-install">${esc(w.install[lang])}</p>
+    <div class="p-links">
+      <button class="p-link" id="p-zoom" type="button">${esc(STR.panel.view2x[lang])} &nbsp;⤢</button>
+      <a class="p-link" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(STR.panel.workPage[lang])} ↗</a>
+      <a class="p-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(STR.panel.seriesPage[lang])} ↗</a>
+    </div>`;
+}
+
+function openPanel(id = "frame") {
+  const w = WORK_BY_ID[id];
   if (!w) return;
-  $("hoverTip-n").textContent = w.no ? w.no : w.year;
-  $("hoverTip-t").textContent = L(w.title);
-  hoverTip.classList.add("is-on");
-}
-function hoverHide() {
-  if (hoverId === null) return;
-  hoverId = null;
-  hoverTip.classList.remove("is-on");
-  canvas.classList.remove("is-hover");
-}
-
-/* ================================================================ PANEL */
-
-let panelWork = null;
-let panelPlace = "main";
-
-function wingLine(work, place) {
-  const wing = WINGS[place === "archive" ? "w4" : work.wing];
-  return lang === "ko" ? wing.name.ko : wing.name.en;
-}
-
-function buildPanelHTML(work, place = "main") {
-  const s = SERIES[work.series];
-  const primary = lang === "en" ? work.title.en : work.title.ko;
-  const other = lang === "en" ? work.title.ko : work.title.en;
-  const paras = s.text[lang].map((p) => `<p>${esc(p)}</p>`).join("");
-  const install = work.install
-    ? `<dt>${esc(L(STR.install))}</dt><dd>${esc(L(work.install))}</dd>` : "";
-  return `
-    <p class="p-top">No. ${work.no} · ${esc(wingLine(work, place))}</p>
-    <h2 class="p-title" id="panel-title">${esc(primary)}</h2>
-    <p class="p-alt">${esc(other)}</p>
-    <button type="button" class="p-figure" id="p-figure" aria-label="${esc(L(STR.viewImage))}">
-      <img src="${esc(work.img)}" alt="${esc(work.title.en)}, ${esc(work.year)}">
-    </button>
-    <p class="p-figcap">${esc(L(STR.imageHint))}</p>
-    <dl class="p-meta">
-      <dt>${esc(L(STR.year))}</dt><dd>${esc(work.year)}</dd>
-      <dt>${esc(L(STR.medium))}</dt><dd>${esc(L(work.medium))}</dd>
-      <dt>${esc(L(STR.dims))}</dt><dd>${esc(L(work.dims))}</dd>
-      <dt>${esc(L(STR.series))}</dt><dd>${esc(L(s.name))} — ${esc(L(s.sub))}</dd>
-      ${install}
-    </dl>
-    <p class="p-sec-label">${lang === "ko" ? "연작 노트" : "Series note"}</p>
-    <p class="p-series-name">${esc(L(s.name))}</p>
-    <p class="p-series-sub">${esc(L(s.sub))} · ${esc(L(s.meta))}</p>
-    <div class="p-note">${paras}</div>
-    <div class="p-links">
-      <a class="p-link" href="${esc(work.url)}" target="_blank" rel="noopener">${esc(L(STR.onSite))} <span aria-hidden="true">↗</span></a>
-      <a class="p-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(L(STR.seriesPage))}</a>
-    </div>
-    <p class="p-figcap" style="margin-top:18px">${esc(L(STR.scaleNote))}</p>
-  `;
-}
-
-function buildArchivePanelHTML(a) {
-  const primary = lang === "en" ? a.title.en : a.title.ko;
-  const other = lang === "en" ? a.title.ko : a.title.en;
-  const pos = a.surfaceText ? (lang === "ko" ? a.surfaceText.ko : a.surfaceText.en) : (lang === "ko" ? ("벽면 " + (a.facet + 1)) : ("wall " + (a.facet + 1)));
-  return `
-    <p class="p-top">${esc(L(STR.archiveIndex))} ${String(a.i + 1).padStart(4, "0")} / ${ARCHIVE_TOTAL.toLocaleString("en-US")} · ${esc(L(WINGS.w4.name))}</p>
-    <h2 class="p-title" id="panel-title">${esc(primary)}</h2>
-    <p class="p-alt">${esc(other)}</p>
-    <button type="button" class="p-figure" id="p-figure" aria-label="${esc(L(STR.viewImage))}">
-      <img src="${esc(a.img)}" alt="${esc(a.title.en)}, ${esc(a.year)}">
-    </button>
-    <p class="p-figcap">${esc(L(STR.imageHint))}</p>
-    <dl class="p-meta">
-      <dt>${esc(L(STR.year))}</dt><dd>${esc(a.year)}</dd>
-      <dt>${esc(L(STR.groupQ))}</dt><dd>${esc(L(a.group))}</dd>
-      <dt>${esc(L(STR.medium))}</dt><dd>${esc(L(a.medium))}</dd>
-      <dt>${esc(L(STR.dims))}</dt><dd>${esc(L(a.dims))}</dd>
-      <dt>${esc(L(STR.archiveIndex))}</dt><dd>${esc(L(WINGS.w4.name))} · ${esc(pos)}</dd>
-    </dl>
-    <p class="p-sec-label">${lang === "ko" ? "안내" : "Note"}</p>
-    <div class="p-note"><p>${esc(L(STR.archiveOnlyNote))}</p></div>
-    <div class="p-links">
-      <a class="p-link" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(L(STR.allWorks))}</a>
-    </div>
-    <p class="p-figcap" style="margin-top:18px">${esc(L(STR.scaleNote))}</p>
-  `;
-}
-
-function openPanel(id, place = "main") {
-  const work = WORK_BY_ID[id], arc = ARCHIVE_BY_ID[id];
-  if (!work && !arc) return;
-  panelWork = id; panelPlace = place;
-  if (place === "archive" && !work) panelBody.innerHTML = buildArchivePanelHTML(arc);
-  else panelBody.innerHTML = buildPanelHTML(work, place);
+  state.panelWork = id;
+  panelBody.innerHTML = workPanelHTML(w);
   panelBody.scrollTop = 0;
   panel.classList.add("is-open");
   panel.setAttribute("aria-hidden", "false");
   document.body.classList.add("panel-open");
-  if (place === "archive" && !work) setActiveArchive(id); else setActiveWork(work.seq - 1);
   const fig = $("p-figure");
-  if (fig) fig.addEventListener("click", () => openLightbox(id));
+  if (fig) {
+    fig.addEventListener("click", () => openLightbox(id));
+    fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(id); } });
+  }
+  const z = $("p-zoom");
+  if (z) z.addEventListener("click", () => openLightbox(id));
+  updateZoneUI();
 }
-
 function closePanel() {
-  if (!panelWork) return;
-  panelWork = null;
   panel.classList.remove("is-open");
   panel.setAttribute("aria-hidden", "true");
   document.body.classList.remove("panel-open");
-  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  state.panelWork = null;
 }
 
-/* ============================================================== LIGHTBOX */
+/* ============================================================ LIGHTBOX */
 
-let lbOpen = false;
-let lbZoom = false;
-let lbWork = null;
-
+state.lbZoom = false;
 function openLightbox(id) {
-  const work = workOf(id);
-  if (!work) return;
-  lbWork = id; lbOpen = true; lbZoom = false;
-  lightboxImg.src = work.img;
-  lightboxImg.alt = work.title.en + ", " + work.year;
-  lightbox.classList.add("is-open");
+  const w = WORK_BY_ID[id];
+  if (!w) return;
+  lightboxImg.src = w.img;
+  lightboxImg.alt = w.title[lang];
+  lightboxCap.textContent = `이지환, ${w.title[lang]}, ${w.year}. ${w.medium[lang]}, ${w.dims[lang].split(" · ")[0]}`;
+  lightboxHint.textContent = STR.panel.lightboxHint[lang];
+  lightbox.style.setProperty("--lw", ((w.nat && w.nat[0]) || 1100) + "px");
   lightbox.classList.remove("is-zoom");
+  state.lbZoom = false;
+  lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
-  lightboxImg.style.width = ""; lightboxImg.style.maxWidth = ""; lightboxImg.style.maxHeight = "";
-  $("lightbox-cap").textContent = (lang === "ko" ? work.title.ko : work.title.en) + " · " + work.year + " · " + L(work.dims);
-  $("lightbox-hint").textContent = L(STR.lightboxHint);
-  $("lightbox-zoom").textContent = "2×";
+  const sc = lightbox.querySelector(".lb__scroll");
+  sc.scrollTop = 0; sc.scrollLeft = 0;
 }
-
 function closeLightbox() {
-  if (!lbOpen) return;
-  lbOpen = false; lbZoom = false;
-  lightbox.classList.remove("is-open");
+  lightbox.classList.remove("is-open", "is-zoom");
   lightbox.setAttribute("aria-hidden", "true");
+  state.lbZoom = false;
 }
-
 function toggleLbZoom() {
-  if (!lbOpen) return;
-  lbZoom = !lbZoom;
-  if (lbZoom) {
-    const r = lightboxImg.getBoundingClientRect();
-    lightbox.style.setProperty("--lw", r.width + "px");
-    lightbox.classList.add("is-zoom");
-    lightboxImg.style.maxWidth = "none"; lightboxImg.style.maxHeight = "none";
-    lightboxImg.style.width = Math.round(r.width * 2) + "px";
-    $("lightbox-zoom").textContent = L(STR.lightboxFit);
-    const sc = $("lightbox-scroll");
-    sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2);
-    sc.scrollTop = Math.max(0, (sc.scrollHeight - sc.clientHeight) / 2);
-  } else {
-    lightbox.classList.remove("is-zoom");
-    lightbox.style.removeProperty("--lw");
-    lightboxImg.style.width = ""; lightboxImg.style.maxWidth = ""; lightboxImg.style.maxHeight = "";
-    $("lightbox-zoom").textContent = "2×";
+  state.lbZoom = !state.lbZoom;
+  lightbox.classList.toggle("is-zoom", state.lbZoom);
+  const b = $("lightbox-zoom");
+  if (b) b.textContent = state.lbZoom ? "1×" : "2×";
+  if (!state.lbZoom) { const sc = lightbox.querySelector(".lb__scroll"); sc.scrollTop = 0; sc.scrollLeft = 0; }
+  else {
+    // centre the zoomed image
+    requestAnimationFrame(() => {
+      const sc = lightbox.querySelector(".lb__scroll");
+      sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+      sc.scrollTop = (sc.scrollHeight - sc.clientHeight) / 2;
+    });
   }
 }
 
-$("lightbox-close").addEventListener("click", closeLightbox);
-$("lightbox-zoom").addEventListener("click", (e) => { e.stopPropagation(); toggleLbZoom(); });
-lightboxImg.addEventListener("click", (e) => { e.stopPropagation(); toggleLbZoom(); });
-lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target === $("lightbox-scroll")) closeLightbox(); });
-
-/* =============================================================== LANGUAGE */
+/* ============================================================ LANGUAGE & UI */
 
 function setLang(l) {
   lang = l === "ko" ? "ko" : "en";
   rootEl.setAttribute("data-lang", lang);
   rootEl.setAttribute("lang", lang);
-  document.title = L(STR.docTitle);
-  document.querySelectorAll("[data-lang-btn]").forEach((b) => {
-    b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
-  });
   try { localStorage.setItem("ezy.lang", lang); } catch (e) {}
-  updateZoneUI(currentZone);
-  setActiveWork(activeSeq);
-  if (panelWork) {
-    const id = panelWork;
-    if (panelPlace === "archive" && !WORK_BY_ID[id]) panelBody.innerHTML = buildArchivePanelHTML(ARCHIVE_BY_ID[id]);
-    else panelBody.innerHTML = buildPanelHTML(WORK_BY_ID[id], panelPlace);
-    const fig = $("p-figure");
-    if (fig) fig.addEventListener("click", () => openLightbox(id));
-  }
-  if (lbOpen && lbWork) {
-    const w = workOf(lbWork);
-    $("lightbox-cap").textContent = (lang === "ko" ? w.title.ko : w.title.en) + " · " + w.year + " · " + L(w.dims);
-    $("lightbox-hint").textContent = L(STR.lightboxHint);
-  }
-  const hd = $("hint").querySelector(".hint-d");
-  if (hd) hd.setAttribute("aria-hidden", "false");
-}
-
-document.querySelectorAll("[data-lang-btn]").forEach((b) => {
-  b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn")));
-});
-
-/* ================================================================ ZONE UI */
-
-let currentZone = "entry";
-
-function updateZoneUI(z) {
-  currentZone = z;
-  const zz = ZONES[z] || ZONES.court;
-  $("zone-en").textContent = zz.en;
-  $("zone-ko").textContent = zz.ko;
-  wingBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.wing === zz.wing));
-  const cur = WORKS[activeSeq];
-  if (cur && cur.zone !== z) {
-    const first = WORKS.find((w) => w.zone === z);
-    if (first) setActiveWork(first.seq - 1);
-  }
-}
-
-/* =============================================================== BUTTONS */
-
-panel.addEventListener("click", (e) => {
-  if (e.target.closest("#panel-close")) closePanel();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (lbOpen) closeLightbox(); else closePanel();
-  }
-});
-
-wingBtns.forEach((b) => {
-  b.addEventListener("click", () => {
-    const wing = b.dataset.wing;
-    const target = WINGS[wing].jump;
-    const v = VIEWS[target];
-    if (v) jumpToView(v, null);
-    if (wing !== "lobby") {
-      const first = WORKS.find((w) => w.wing === wing);
-      if (first) setActiveWork(first.seq - 1);
-    }
+  langBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang)));
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    const t = el.getAttribute("data-" + lang);
+    if (t != null) el.textContent = t;
   });
-});
-
-function stepArchive(delta) {
-  const cur = ARCHIVE_BY_ID[activeArchiveId];
-  if (!cur) return false;
-  const n = (cur.i + delta + ARCHIVE_TOTAL) % ARCHIVE_TOTAL;
-  goToWork(ARCHIVE[n].id, { jump: true, place: "archive" });
-  return true;
+  updateWorkChip();
+  if (state.panelWork) {
+    const sc = panelBody.scrollTop;
+    panelBody.innerHTML = workPanelHTML(WORK_BY_ID[state.panelWork]);
+    panelBody.scrollTop = sc;
+    const fig = $("p-figure");
+    if (fig) {
+      fig.addEventListener("click", () => openLightbox("frame"));
+      fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox("frame"); } });
+    }
+    const z = $("p-zoom"); if (z) z.addEventListener("click", () => openLightbox("frame"));
+  }
+  if (lightbox.classList.contains("is-open")) {
+    lightboxCap.textContent = `이지환, ${WORK.title[lang]}, ${WORK.year}. ${WORK.medium[lang]}, ${WORK.dims[lang].split(" · ")[0]}`;
+    lightboxHint.textContent = STR.panel.lightboxHint[lang];
+  }
+  updateZoneUI();
 }
-$("prev").addEventListener("click", () => { if (!stepArchive(-1)) goToWork(WORKS[(activeSeq - 1 + WORKS.length) % WORKS.length].id, { jump: true }); });
-$("next").addEventListener("click", () => { if (!stepArchive(1)) goToWork(WORKS[(activeSeq + 1) % WORKS.length].id, { jump: true }); });
-$("work-chip").addEventListener("click", () => {
-  if (activeArchiveId) {
-    if (panelWork === activeArchiveId) { closePanel(); return; }
-    goToWork(activeArchiveId, { jump: true, place: "archive" }); return;
-  }
-  const w = WORKS[activeSeq];
-  if (panelWork === w.id) { closePanel(); return; }
-  const d = Math.hypot(holder.pos.x - w.view.pos[0], holder.pos.z - w.view.pos[1]);
-  if (d < 12) goToWork(w.id); else goToWork(w.id, { jump: true });
-});
-$("brand").addEventListener("click", () => { setActiveWork(0); jumpToView(VIEWS.entry, null); });
 
-/* =============================================================== KEYBOARD */
+function updateWorkChip() {
+  const c = $("work-count"), n = $("work-name");
+  if (c) c.textContent = "01 / 01";
+  if (n) n.textContent = WORK.title[lang];
+}
 
-const KEYNAMES = new Set(["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift", "q", "e"]);
+let lastZone = null;
+function updateZoneUI() {
+  const z = zoneOf(state.x, state.z);
+  if (z === lastZone) return;
+  lastZone = z;
+  const zs = STR.zones[z] || { en: "", ko: "" };
+  $("zone-en").textContent = zs.en; $("zone-ko").textContent = zs.ko;
+  navBtns.forEach((b) => {
+    const id = b.getAttribute("data-view");
+    const active = (id === "court" && z === "court") || (id === "corridor" && (z === "framing" || z === "bridge")) || (id === "frame" && (z === "frame" || z === "portal2"));
+    b.classList.toggle("is-active", active);
+  });
+}
+
+function showHover() {
+  hoverTip.classList.add("is-on");
+  $("hoverTip-n").textContent = "01";
+  $("hoverTip-t").textContent = WORK.title[lang];
+  canvas.classList.add("is-hover");
+}
+function hideHover() {
+  hoverTip.classList.remove("is-on");
+  canvas.classList.remove("is-hover");
+}
+
+/* ============================================================ INPUT */
+
+const keys = new Set();
 addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (lbOpen) return;
-  const k = e.key.toLowerCase();
-  if (KEYNAMES.has(k)) {
-    keys.add(k);
-    if (k.startsWith("arrow")) e.preventDefault();
+  if (e.key === "Escape") {
+    if (lightbox.classList.contains("is-open")) { closeLightbox(); return; }
+    if (panel.classList.contains("is-open")) { closePanel(); return; }
+    cancelWalk();
+    return;
+  }
+  if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"].includes(e.code)) {
+    keys.add(e.code);
+    if (e.code.startsWith("Arrow") || e.code === "KeyW" || e.code === "KeyS") e.preventDefault();
   }
 });
-addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+addEventListener("keyup", (e) => { keys.delete(e.code); });
 addEventListener("blur", () => keys.clear());
 
-/* ================================================================= LOOP */
+let drag = null;
+const pointers = new Map();
+let pinch = null;
 
-let last = performance.now();
-let elapsed = 0;
-let firstFrame = true;
-let running = true;
-let rafId = 0;
-
-function simulate(dt) {
-  elapsed += dt;
-  updateWalk(dt);
-  updateKeys(dt);
-  applyCamera();
-  api.tick(elapsed, camera);
-
-  const z = zoneAt(holder.pos.x, holder.pos.z);
-  if (z !== currentZone) updateZoneUI(z);
-}
-
-function frame(now) {
-  if (!running) return;
-  rafId = requestAnimationFrame(frame);
-  const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
-  last = now;
-  if (glLost) return;
-
-  simulate(dt);
-  renderer.render(scene, camera);
-
-  if (firstFrame) {
-    firstFrame = false;
-    if (veilFill) veilFill.style.width = "100%";
-    setTimeout(reveal, 360);
+canvas.addEventListener("pointerdown", (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), fov: camera.fov };
+    drag = null;
+    return;
+  }
+  drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0, yaw: state.yaw, pitch: state.pitch };
+  canvas.classList.add("is-dragging");
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    camera.fov = clamp(pinch.fov * (pinch.d / d), 32, 76);
+    camera.updateProjectionMatrix();
+    return;
+  }
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    drag.moved += Math.abs(dx) + Math.abs(dy);
+    if (drag.moved > 5) {
+      state.yaw = drag.yaw - (e.clientX - drag.sx) * 0.0027;
+      state.pitch = clamp(drag.pitch - (e.clientY - drag.sy) * 0.0022, -0.55, 0.95);
+      state.targetYaw = null; state.targetPitch = null;
+      hideHover();
+    }
+    return;
+  }
+  if (e.pointerType === "mouse" && !e.buttons) {
+    if (hitWork(e)) showHover(); else hideHover();
+  }
+});
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pinch && pointers.size < 2) {
+    pinch = null;
+    camera.fov = fovFor(camera.aspect);
+    camera.updateProjectionMatrix();
+    drag = null;
+    return;
+  }
+  canvas.classList.remove("is-dragging");
+  if (!drag) return;
+  const wasDrag = drag; drag = null;
+  if (wasDrag.moved > 7) return;
+  // a click
+  if (lightbox.classList.contains("is-open")) return;
+  const w = hitWork(e);
+  if (w) { hideHover(); goToWork({ open: true }); return; }
+  const p = hitFloor(e);
+  if (p) {
+    const d = Math.hypot(p.x - state.x, p.z - state.z);
+    if (d > 0.12) goToPoint(p.x, p.z);
   }
 }
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("pointerleave", () => hideHover());
+canvas.addEventListener("wheel", (e) => {
+  // optional gentle zoom with the wheel (clamped)
+  e.preventDefault();
+  camera.fov = clamp(camera.fov + e.deltaY * 0.02, 32, 76);
+  camera.updateProjectionMatrix();
+}, { passive: false });
 
-function reveal() {
-  veil.classList.add("is-out");
+/* ---- DOM buttons ---- */
+document.querySelectorAll("[id]").forEach((el) => {});
+$("brand").addEventListener("click", () => jumpView("start"));
+if ($("zone")) $("zone").addEventListener("click", () => {});
+navBtns.forEach((b) => b.addEventListener("click", () => {
+  const v = b.getAttribute("data-view");
+  if (v === "court") jumpView("court");
+  else if (v === "corridor") jumpView("corridor");
+  else if (v === "frame") jumpView("work");
+}));
+langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang-btn"))));
+$("panel-close").addEventListener("click", closePanel);
+$("lightbox-close").addEventListener("click", closeLightbox);
+$("lightbox-zoom").addEventListener("click", toggleLbZoom);
+lightboxImg.addEventListener("click", toggleLbZoom);
+$("work-chip").addEventListener("click", () => goToWork({ open: true }));
+document.querySelectorAll("[data-jump]").forEach((el) => el.addEventListener("click", () => { if (el.dataset.jump) teleport(el.dataset.jump); }));
+
+// lightbox drag-to-pan while zoomed
+{
+  const sc = lightbox.querySelector(".lb__scroll");
+  let lbDrag = null;
+  sc.addEventListener("pointerdown", (e) => {
+    if (!state.lbZoom) return;
+    lbDrag = { x: e.clientX, y: e.clientY, sl: sc.scrollLeft, st: sc.scrollTop };
+    sc.setPointerCapture(e.pointerId);
+  });
+  sc.addEventListener("pointermove", (e) => {
+    if (!lbDrag) return;
+    sc.scrollLeft = lbDrag.sl - (e.clientX - lbDrag.x);
+    sc.scrollTop = lbDrag.st - (e.clientY - lbDrag.y);
+  });
+  sc.addEventListener("pointerup", () => { lbDrag = null; });
+  sc.addEventListener("pointercancel", () => { lbDrag = null; });
 }
 
-applyCamera();
-updateZoneUI(zoneAt(holder.pos.x, holder.pos.z));
+/* ============================================================ FRAME LOOP */
+
+let lastNow = 0;
+let rafId = 0;
+function frame(now) {
+  rafId = requestAnimationFrame(frame);
+  if (state.paused) return;
+  const dt = Math.min(0.05, lastNow ? (now - lastNow) / 1000 : 0.016);
+  lastNow = now;
+  state.t = now / 1000;
+  if (!glLost) {
+    simStep(dt);
+    renderFrame(state.t);
+  }
+}
+function simStep(dt) { simulate(dt); }
+function renderFrame(t) {
+  api.tick(t, camera);
+  renderer.render(scene, camera);
+}
+
+/* ============================================================ INIT */
+
 setLang(lang);
-setActiveWork(0);
+applyCamera();
+updateWorkChip();
+updateZoneUI();
+// warm-up renders (shadow map once, env, program compile)
+try {
+  api.tick(0, camera);
+  renderer.render(scene, camera);
+  renderer.shadowMap.needsUpdate = false;
+  renderer.render(scene, camera);
+} catch (e) { console.warn("warmup", e); }
 
-/* ============================================================== DEBUG API */
+requestAnimationFrame((n) => {
+  lastNow = n;
+  veil.classList.add("is-out");
+  rafId = requestAnimationFrame(frame);
+  setTimeout(() => { window.__EZY6__.ready = true; }, 60);
+});
 
-window.__EZY3D__ = {
-  ready: true,
-  THREE,
-  pause() { running = false; cancelAnimationFrame(rafId); },
-  resume() {
-    if (running) return;
-    running = true; last = performance.now();
-    rafId = requestAnimationFrame(frame);
-  },
-  step(dt = 0.5) {
-    simulate(dt);
-    if (!glLost) renderer.render(scene, camera);
-    applyCamera();
-  },
-  advance(dt = 0.1, skipVisual = false) { if (skipVisual) { elapsed += dt; updateWalk(dt); applyCamera(); } else simulate(dt); },
-  state: holder,
-  camera, renderer, scene, api, walk,
-  zone: () => currentZone,
-  teleport(name) {
-    const v = typeof name === "string" ? VIEWS[name] : name;
-    if (!v) return false;
-    cancelWalk(); hoverHide(); closePanel();
-    holder.pos.set(v.pos[0], EYE, v.pos[1]);
-    holder.yaw = v.yaw; holder.pitch = v.pitch;
-    applyCamera();
-    updateZoneUI(zoneAt(holder.pos.x, holder.pos.z));
-    return true;
-  },
-  setView(pos, yaw, pitch) {
-    cancelWalk();
-    holder.pos.set(pos[0], EYE, pos[2]);
-    holder.yaw = yaw; holder.pitch = pitch;
-    applyCamera();
-    updateZoneUI(zoneAt(holder.pos.x, holder.pos.z));
-  },
-  walkTo(x, z) { return goToPoint(x, z); },
-  goToWork(id, place = "main") { goToWork(id, { place }); },
-  openWork(id, place = "main") { goToWork(id, { jump: true, place }); },
-  openArchive(id) { goToWork(id, { jump: true, place: "archive" }); },
-  openPanel(id, place = "main") { openPanel(id, place); },
-  closePanel() { closePanel(); },
-  openLightbox(id) { openLightbox(id); },
-  closeLightbox() { closeLightbox(); },
-  setLang,
-  setActiveWork,
-  works: WORKS,
-  archive: ARCHIVE,
+/* ============================================================ VERIFY API */
+
+window.__EZY6__ = {
+  ready: false,
+  THREE, scene, camera, renderer, api,
   views: VIEWS,
-  workInfo: api.workInfo,
-  info() {
-    return {
-      zone: currentZone, pos: [holder.pos.x, holder.pos.z], yaw: holder.yaw, pitch: holder.pitch,
-      calls: renderer.info.render.calls, tris: renderer.info.render.triangles,
-      textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries,
-      walking: walk.active, panel: panelWork, panelPlace, activeArchiveId, lang,
-      near: camera.near, far: camera.far,
-    };
+  nav: { rects: NAV_RECTS_FOR_API(), blocks: NAV_BLOCKS_FOR_API(), zoneOf },
+  state: () => ({ x: state.x, z: state.z, yaw: state.yaw, pitch: state.pitch, zone: zoneOf(state.x, state.z), path: state.path.length, fov: camera.fov, panel: state.panelWork, lang }),
+  info: () => ({
+    fov: camera.fov, aspect: camera.aspect, dpr, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+    textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries,
+    workSize: WORK_SIZE, workPos: WORK_POS.toArray(), work: WORK.title,
+  }),
+  teleport,
+  setPose: (x, z, yaw = 0, pitch = 0) => { cancelWalk(); state.x = x; state.z = z; state.yaw = yaw; state.pitch = pitch; state.targetYaw = null; state.targetPitch = null; state.bob = 0; state.bobAmp = 0; applyCamera(); updateZoneUI(); },
+  jumpView,
+  goToWork,
+  openPanel, closePanel, openLightbox, closeLightbox, toggleLbZoom, setLang,
+  pause: () => { state.paused = true; cancelAnimationFrame(rafId); },
+  resume: () => { state.paused = false; lastNow = 0; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); },
+  step: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) { simStep(dt); } },
+  renderOnce: (t = 1.0) => { renderFrame(t); },
+  renderAt: (viewName) => { teleport(viewName); renderFrame(1.0); },
+  clickAt: (clientX, clientY) => { // programmatic click through the same handlers
+    const w = hitWork({ clientX, clientY });
+    if (w) { goToWork({ open: true }); return "work:" + w.id; }
+    const p = hitFloor({ clientX, clientY });
+    if (p) { const ok = goToPoint(p.x, p.z); return ok ? `floor:${p.x.toFixed(2)},${p.z.toFixed(2)}` : "floor-nopath"; }
+    return "none";
   },
-  canStand, findPath,
-  glLost: () => glLost,
-  archiveStats: api.archiveStats,
-  archiveSheets: api.archiveInstanced.list.map((m) => ({ name: m.name, count: m.count, sheet: m.userData.sheet })),
-  hitWorkAt(x, y) {
-    const r = canvas.getBoundingClientRect();
-    ndc.x = ((x - r.left) / r.width) * 2 - 1;
-    ndc.y = -((y - r.top) / r.height) * 2 + 1;
-    raycaster.setFromCamera(ndc, camera);
-    const ah = raycaster.intersectObjects(ARC_LIST, false);
-    if (!ah.length) return null;
-    const h = ah[0];
-    return { id: h.object.userData.archiveIds[h.instanceId], instanceId: h.instanceId, sheet: h.object.userData.sheet, dist: h.distance };
+  project: (x, y, z) => {
+    const v = new THREE.Vector3(x, y, z).project(camera);
+    return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight, z: v.z };
   },
+  lighting: () => ({
+    exposure: renderer.toneMappingExposure,
+    sun: api.sun.intensity, hemi: api.hemi.intensity, fill: 0, graze: api.graze.intensity, down: api.down.intensity,
+    env: scene.environmentIntensity,
+  }),
+  setExposure: (v) => { renderer.toneMappingExposure = v; },
+  setLight: (name, v) => { if (name === "hemi") api.hemi.intensity = v; else if (name === "sun") api.sun.intensity = v; else if (name === "graze") api.graze.intensity = v; else if (name === "down") api.down.intensity = v; else if (name === "exposure") renderer.toneMappingExposure = v; else if (name === "env") scene.environmentIntensity = v; else if (name === "corrLight") api.corrLight.intensity = v; else if (name === "doorLight") api.doorLight.intensity = v; },
 };
 
-if (glLost) await new Promise((res) => { const t0 = performance.now(); const iv = setInterval(() => { if (!glLost || performance.now() - t0 > 12000) { clearInterval(iv); res(); } }, 100); });
-requestAnimationFrame(frame);
+function NAV_RECTS_FOR_API() {
+  return [
+    { id: "landing", x0: -4.8, x1: 4.8, z0: 18.6, z1: 20.4 },
+    { id: "bridge", x0: -0.9, x1: 0.9, z0: 10.2, z1: 18.6 },
+    { id: "corridor", x0: -1.8, x1: 1.8, z0: 3.0, z1: 10.2 },
+    { id: "portal", x0: -1.2, x1: 1.2, z0: 2.4, z1: 3.0 },
+    { id: "gallery", x0: -3.6, x1: 3.6, z0: -4.8, z1: 2.4 },
+  ];
+}
+function NAV_BLOCKS_FOR_API() {
+  return [
+    [-1.28, 1.28, -1.17, -0.63],
+    [1.17, 2.4, 5.37, 5.43], [-2.4, -1.17, 5.37, 5.43],
+    [1.17, 2.4, 7.77, 7.83], [-2.4, -1.17, 7.77, 7.83],
+  ];
+}
