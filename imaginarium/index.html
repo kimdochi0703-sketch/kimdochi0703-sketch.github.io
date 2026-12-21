@@ -1,1788 +1,201 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imaginarium — Lee Ji Hwan (이지환)</title>
-<meta name="description" content="Imaginarium · Lab — 이지환(Lee Ji Hwan)의 고차원 공간 관측실. 4D 테서랙트, 24-셀, 5D 펜터랙트, 클리퍼드 토러스를 두 지각 모드와 W 슬라이스로 관측한다.">
+<meta name="description" content="Imaginarium — 이지환(Lee Ji Hwan)의 인터랙티브 지각 실험 아카이브. 01 · 4D–5D 고차원 공간 관측, 02 · 다중 시간·다중 시점 동시 중첩." data-en="Imaginarium — an archive of interactive perception experiments by Lee Ji Hwan (이지환): 01 · 4D–5D Spatial Observatory, 02 · Time &amp; Perspective." data-kr="Imaginarium — 이지환(Lee Ji Hwan)의 인터랙티브 지각 실험 아카이브. 01 · 4D–5D 고차원 공간 관측, 02 · 다중 시간·다중 시점 동시 중첩." id="meta-desc">
+<meta name="author" content="Lee Ji Hwan">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://studio-ezy.com/imaginarium/">
 <meta property="og:title" content="Imaginarium — Lee Ji Hwan (이지환)">
-<meta property="og:description" content="고차원 공간 관측실 — 셈법이 아니라 지각의 문제. 4D·5D 도형을 드래그하고 W 슬라이스로 가르며 본다.">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Interactive perception experiments — 01 · 4D–5D Spatial Observatory, 02 · Time &amp; Perspective.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://studio-ezy.com/imaginarium/">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://studio-ezy.com/assets/og-studio-ezy-home-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lee Ji Hwan — studio-ezy.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://studio-ezy.com/assets/og-studio-ezy-home-2026.png">
 <meta name="theme-color" content="#0A0908">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/#page","url":"https://studio-ezy.com/imaginarium/","name":"Imaginarium — Lee Ji Hwan (이지환)","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"}}</script>
+<link rel="stylesheet" href="../assets/style.css?v=13">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://studio-ezy.com/imaginarium/#page","url":"https://studio-ezy.com/imaginarium/","name":"Imaginarium — Lee Ji Hwan (이지환)","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"hasPart":[{"@type":"WebPage","url":"https://studio-ezy.com/imaginarium/4d-5d/","name":"01 · 4D–5D Spatial Observatory"},{"@type":"WebPage","url":"https://studio-ezy.com/imaginarium/time-perspective/","name":"02 · Time &amp; Perspective"}]}</script>
 <style>
-/* ══════════════════════════════════════════════════════════════════════════
-   IMAGINARIUM · LAB — 4D·5D 고차원 관측실
-   studio-ezy.com 다크 룸 미술관의 결.
-   "The dark room: one work in a dark space, wall-label captions.
-    No boxes, no glow HUD — space divides."
-   배경은 #0A0908의 어둠과 50% 44%에서 은은하게 떠오르는 공간 조명뿐.
-   UI는 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다. 1px 헤어라인
-   rgba(236,231,219,0.14)과 액티브 밑줄만 남은 갤러리 벽면 라벨(wall label).
-   고차원 도형의 선은 웜 아이보리 #ECE7DB · 문스톤 실버 #B4AEA4 ·
-   웜 브론즈 #C69D6B · 딥 슬레이트 #6A686E의 절제된 광학 스펙트럼으로 그린다.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-:root{
-  --bg:#0A0908;
-  --bg-2:#11100E;
-  --bg-3:#171512;
-  --ink:236,231,219;
-  --ink-1:rgba(var(--ink),.96);
-  --ink-2:rgba(var(--ink),.64);
-  --ink-3:rgba(var(--ink),.52);
-  --ink-4:rgba(var(--ink),.40);
-  --hair:rgba(var(--ink),.14);
-  --hair-soft:rgba(var(--ink),.08);
-  --bronze:#C69D6B;
-  --bronze-rgb:198,157,107;
-  --silver:#B4AEA4;
-  --slate:#6A686E;
-  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
-  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
-  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --ease:cubic-bezier(.19,1,.22,1);
-  --sat:env(safe-area-inset-top, 0px);
-  --sab:env(safe-area-inset-bottom, 0px);
+/* Imaginarium — experiment archive. Dark-room wall label rows on hairlines, no boxes. */
+.imag-archive{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(30px,4vw,60px)}
+.imag-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(var(--ink),.14)}
+.imag-row{border-bottom:1px solid rgba(var(--ink),.14)}
+.imag-row a{
+  display:grid;grid-template-columns:minmax(46px,auto) minmax(0,1fr) auto;
+  column-gap:clamp(18px,3vw,48px);align-items:start;
+  padding:clamp(26px,3.4vw,46px) 0;color:inherit;text-decoration:none;
 }
-
-*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html, body{
-  margin:0; padding:0; width:100%; height:100%;
-  background:var(--bg); color:rgb(var(--ink));
-  overflow:hidden; overscroll-behavior:none;
-  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
-  -webkit-font-smoothing:antialiased;
-  -webkit-user-select:none; user-select:none;
-  -webkit-touch-callout:none;
+.imag-no{
+  font-family:var(--serif);font-style:italic;font-weight:300;font-size:15px;line-height:1.6;
+  letter-spacing:.04em;color:rgba(var(--ink),.46);transition:color .45s var(--ease);
 }
-button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
-[hidden]{ display:none !important; }
-::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
-:focus{ outline:none; }
-:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
-
-#stage{
-  position:fixed; inset:0; width:100%; height:100%;
-  display:block; touch-action:none; cursor:grab;
-  background:var(--bg);
+.imag-body{display:grid;gap:0;min-width:0}
+.imag-title{
+  font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.6vw,68px);line-height:1.04;
+  letter-spacing:-.015em;color:rgba(var(--ink),.84);transition:color .45s var(--ease);text-wrap:balance;
 }
-#stage.grabbing{ cursor:grabbing; }
-
-/* ───────── top: wall label header ───────── */
-.hud-top{
-  position:fixed; z-index:12; isolation:isolate;
-  top:var(--sat); left:0; right:0;
-  padding:2px 14px 0;
-  display:flex; flex-direction:column; gap:2px;
-  pointer-events:none;
+.imag-sub{
+  margin-top:.55em;font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.55vw,20px);
+  line-height:1.4;letter-spacing:.005em;color:rgba(var(--ink),.60);
 }
-.hud-top::before{
-  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:206px;
-  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.78) 44%, rgba(10,9,8,0) 100%);
-  pointer-events:none;
+html[lang="ko"] .imag-sub{font-family:var(--kr-serif);font-style:normal;font-size:clamp(14px,1.4vw,17.5px);letter-spacing:-.01em}
+.imag-desc{
+  margin-top:clamp(12px,1.4vw,18px);max-width:44em;font-size:14px;line-height:1.86;
+  color:rgba(var(--ink),.50);text-wrap:pretty;
 }
-.hud-top > *{ pointer-events:auto; }
-
-.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
-.brand{
-  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
-  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+html[lang="ko"] .imag-desc{font-size:14.5px;line-height:1.95;letter-spacing:-.005em}
+.imag-go{
+  font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.1vw,30px);line-height:1;
+  color:rgba(var(--ink),.42);padding-top:.2em;
+  transition:transform .45s var(--ease),color .45s var(--ease);
 }
-.brand .word{
-  font-family:var(--serif); font-weight:400;
-  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
-  color:rgba(var(--ink),.95); white-space:nowrap;
+.imag-row a:hover .imag-title,.imag-row a:focus-visible .imag-title{color:rgba(var(--ink),.98)}
+.imag-row a:hover .imag-no,.imag-row a:focus-visible .imag-no{color:rgba(var(--ink),.78)}
+.imag-row a:hover .imag-go,.imag-row a:focus-visible .imag-go{color:rgba(var(--ink),.92);transform:translateX(7px)}
+.imag-footnote{
+  margin-top:clamp(30px,4vw,58px);font-family:var(--serif);font-style:italic;
+  font-size:13px;line-height:1.7;letter-spacing:.01em;color:rgba(var(--ink),.36);
 }
-.brand .sub{
-  font:500 8px/1 var(--mono); letter-spacing:.17em;
-  color:var(--ink-4); white-space:nowrap;
+html[lang="ko"] .imag-footnote{font-family:var(--kr-serif);font-style:normal;font-size:12.5px;letter-spacing:-.005em}
+@media (max-width:680px){
+  .imag-row a{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:26px 0}
+  .imag-no{grid-column:1 / -1;font-size:12.5px;line-height:1}
+  .imag-title{font-size:clamp(28px,8.4vw,42px)}
+  .imag-go{font-size:20px;padding-top:.05em}
 }
-.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
-.back{
-  font:500 8px/1 var(--mono); letter-spacing:.13em;
-  color:var(--ink-3); text-decoration:none; white-space:nowrap;
-  padding:8px 0; margin:-8px 0;
-  transition:color .3s var(--ease);
-}
-.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
-
-.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
-
-.gbtn{
-  position:relative; height:44px; min-width:44px; padding:0 4px;
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  border:0; border-radius:0; background:transparent; color:var(--ink-3);
-  font:500 12px/1 var(--sans); letter-spacing:.03em;
-  cursor:pointer; touch-action:manipulation;
-  transition:color .3s var(--ease), opacity .2s var(--ease);
-}
-.gbtn.ico{ padding:0; }
-.gbtn svg{ width:17px; height:17px; display:block; }
-.gbtn:hover{ color:rgba(var(--ink),.9); }
-.gbtn:active{ opacity:.55; }
-.gbtn.is-on{ color:rgba(var(--ink),.96); }
-.gbtn::after{
-  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
-  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
-}
-.gbtn.ico::after{ left:13px; right:13px; }
-.gbtn.is-on::after{ opacity:1; }
-
-.midbars{ width:100%; max-width:660px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
-
-/* shape names — serif wall labels on one hairline */
-.shapebar{
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
-  border-top:1px solid var(--hair-soft);
-  border-bottom:1px solid var(--hair);
-  border-radius:0; background:transparent; min-width:0;
-}
-.shape{
-  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-  background:transparent; border:0; border-radius:0;
-  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
-  transition:color .3s var(--ease);
-}
-.shape .sn{
-  font-family:var(--serif); font-weight:400; font-size:12px; line-height:1;
-  letter-spacing:.09em; white-space:nowrap;
-}
-.shape .sm{
-  font:500 8px/1 var(--mono); letter-spacing:.05em; white-space:nowrap;
-  color:var(--ink-4); transition:color .3s var(--ease);
-}
-.shape:hover{ color:var(--ink-2); }
-.shape.is-on{ color:rgba(var(--ink),.97); }
-.shape.is-on .sm{ color:var(--ink-3); }
-.shape.is-on::after{
-  content:""; position:absolute; left:16%; right:16%; bottom:-1px; height:1px;
-  background:rgba(var(--ink),.95);
-}
-
-/* mode & drag axis — quiet text toggles, active underlined */
-.modrow{ display:flex; align-items:stretch; justify-content:space-between; gap:0; min-width:0; }
-.seg{ display:flex; min-width:0; border-radius:0; background:transparent; }
-.seg button{
-  position:relative; flex:1 1 0; min-width:44px; height:44px; padding:0 4px;
-  background:transparent; border:0; border-radius:0;
-  color:var(--ink-3); font:500 11px/1 var(--sans); letter-spacing:.06em; white-space:nowrap;
-  cursor:pointer; touch-action:manipulation;
-  transition:color .3s var(--ease);
-}
-.seg button:hover{ color:var(--ink-2); }
-.seg button.is-on{ color:rgba(var(--ink),.96); }
-.seg button.is-on::after{
-  content:""; position:absolute; left:11px; right:11px; bottom:7px; height:1px;
-  background:rgba(var(--ink),.92);
-}
-.seg button:disabled{ opacity:.24; cursor:not-allowed; }
-#modeSeg{ flex:1.55 1 0; }
-#dragSeg{ flex:1 1 0; padding-left:10px; border-left:1px solid var(--hair-soft); }
-
-/* ───────── bottom: wall label caption & slice instrument ───────── */
-.dock{
-  position:fixed; z-index:12; isolation:isolate;
-  left:0; right:0; bottom:0;
-  padding:0 14px calc(6px + var(--sab));
-  pointer-events:none;
-}
-.dock::before{
-  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:252px;
-  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 42%, rgba(10,9,8,0) 100%);
-  pointer-events:none;
-}
-.dockcol{ width:100%; max-width:660px; margin:0 auto; min-width:0; }
-.dock > *{ pointer-events:auto; }
-
-.note{
-  margin:0; padding:0 0 11px;
-  border-bottom:1px solid var(--hair-soft);
-  transition:opacity .3s var(--ease);
-}
-.note p{ margin:0; }
-.note .n1{
-  font-family:var(--kr-serif); font-weight:400;
-  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
-  color:rgba(var(--ink),.93);
-}
-.note .n2{
-  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
-  color:var(--ink-2); letter-spacing:-.005em;
-}
-.note b{
-  color:rgba(var(--ink),.97); font-weight:500; font-size:12.5px;
-  font-variant-numeric:tabular-nums; padding:0 1px;
-}
-
-.dockcard{ padding:0; border-radius:0; background:transparent; }
-
-.hudline{
-  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
-  padding:9px 0 0; min-height:22px;
-  font:500 9.5px/1.5 var(--mono); letter-spacing:.14em; color:var(--ink-3);
-  white-space:nowrap;
-}
-.hudline .inter{ overflow:hidden; text-overflow:ellipsis; }
-.hudline .inter b{
-  color:rgba(var(--ink),.97); font-weight:500; font-size:10.5px;
-  padding:0 2px; font-variant-numeric:tabular-nums;
-}
-.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; }
-
-.srow{ display:flex; align-items:center; gap:10px; min-height:44px; }
-.srow .axis{
-  flex:0 0 14px; width:14px; text-align:center;
-  font:500 11px/1 var(--mono); letter-spacing:.04em; color:var(--bronze);
-}
-.srow .axis.violet{ color:var(--silver); }
-.srow .val{
-  flex:0 0 46px; width:46px; text-align:right;
-  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
-  letter-spacing:.02em;
-}
-
-.scan{
-  position:relative; flex:0 0 44px; width:44px; height:44px; padding:0;
-  display:inline-flex; align-items:center; justify-content:center;
-  border:0; border-radius:0; background:transparent; color:var(--ink-3);
-  cursor:pointer; touch-action:manipulation;
-  transition:color .3s var(--ease), opacity .2s var(--ease);
-}
-.scan svg{ width:15px; height:15px; display:block; }
-.scan:hover{ color:rgba(var(--ink),.9); }
-.scan:active{ opacity:.55; }
-.scan.is-on{ color:rgba(var(--ink),.96); }
-.scan::after{
-  content:""; position:absolute; left:13px; right:13px; bottom:5px; height:1px;
-  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
-}
-.scan.is-on::after{ opacity:1; }
-.scan .ic-pause{ display:none; }
-.scan.is-on .ic-play{ display:none; }
-.scan.is-on .ic-pause{ display:block; }
-
-/* range inputs — hairlines and a thin ivory marker, no knobs, no glow */
-.rng{
-  -webkit-appearance:none; appearance:none;
-  flex:1 1 auto; min-width:0; width:100%;
-  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
-  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
-  cursor:pointer;
-}
-.rng:focus{ outline:none; }
-.rng::-webkit-slider-runnable-track{
-  height:1px; border-radius:0;
-  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
-}
-.rng::-webkit-slider-thumb{
-  -webkit-appearance:none; appearance:none;
-  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
-  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
-}
-.rng.violet{ --c1:#B4AEA4; --c2:#ECE7DB; }
-.rng:focus-visible::-webkit-slider-thumb{
-  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
-}
-.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
-.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
-.rng::-moz-range-thumb{
-  width:22px; height:22px; border:0; border-radius:0;
-  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
-}
-
-/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
-.scrim{
-  position:fixed; inset:0; z-index:30;
-  background:rgba(6,5,4,.60);
-  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
-}
-.scrim.is-open{ opacity:1; pointer-events:auto; }
-
-.drawer{
-  position:fixed; z-index:40; left:0; right:0; bottom:0;
-  max-height:82dvh; display:flex; flex-direction:column;
-  border-radius:0; border-top:1px solid var(--hair);
-  background:rgba(17,16,14,.97);
-  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
-  transform:translateY(104%);
-  transition:transform .38s var(--ease);
-  will-change:transform;
-}
-.drawer.is-open{ transform:translateY(0); }
-.dhead{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:10px 8px 4px 18px; flex:0 0 auto;
-}
-.dhead h2{
-  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
-  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
-}
-.dbody{
-  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
-  padding:0 18px calc(22px + var(--sab));
-  overscroll-behavior:contain;
-}
-.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
-.dsec:first-child{ border-top:0; padding-top:2px; }
-.dsec h3{
-  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
-  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
-  letter-spacing:.02em; color:rgba(var(--ink),.86);
-}
-.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
-.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
-.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
-.crow .clab{
-  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
-}
-.crow .clab.cy{ color:var(--bronze); }
-.crow .clab.vi{ color:var(--silver); }
-.crow .cval{
-  flex:0 0 46px; width:46px; text-align:right;
-  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
-}
-.subhead{
-  margin:8px 0 0; padding-top:11px; border-top:1px solid var(--hair-soft);
-  font:500 10px/1.4 var(--sans); letter-spacing:.02em; color:var(--ink-3);
-}
-.tbtn{
-  margin-top:6px; height:44px; padding:0 14px;
-  border-radius:0; border:1px solid var(--hair); background:transparent;
-  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
-  cursor:pointer; touch-action:manipulation;
-  transition:color .3s var(--ease), border-color .3s var(--ease);
-}
-.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
-.dnote{
-  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
-}
-
-/* wide screens */
-@media (min-width: 820px){
-  .hud-top{ padding:4px 28px 0; gap:4px; }
-  .hud-top::before{ height:250px; }
-  .titlebar{ min-height:56px; }
-  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
-  .brand .word{ font-size:19px; letter-spacing:.2em; }
-  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
-  .brandmeta{ gap:16px; }
-  .back{ font-size:9px; letter-spacing:.14em; }
-  .acts{ gap:6px; }
-  .gbtn{ padding:0 8px; }
-  .midbars{ max-width:720px; }
-  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
-  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
-  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
-  .seg button{ font-size:12px; letter-spacing:.05em; }
-  #modeSeg{ flex:1.55 1 1; max-width:336px; }
-  #dragSeg{ flex:1 1 1; max-width:224px; }
-  .dock{ padding:0 28px calc(10px + var(--sab)); }
-  .dock::before{ height:280px; }
-  .dockcol{ max-width:760px; }
-  .note{ padding:0 0 13px; }
-  .note .n1{ font-size:15px; }
-  .note .n2{ font-size:13.5px; margin-top:4px; }
-  .note b{ font-size:13.5px; }
-  .hudline{ font-size:10px; padding-top:11px; }
-  .hudline .inter b{ font-size:11px; }
-  .srow .axis{ font-size:12px; }
-  .srow .val{ font-size:11.5px; }
-  .drawer{
-    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
-    border-top:0; border-left:1px solid var(--hair);
-    transform:translateX(101%);
-  }
-  .drawer.is-open{ transform:translateX(0); }
-  .dhead{ padding:22px 12px 8px 26px; }
-  .dhead h2{ font-size:19px; }
-  .dbody{ padding:0 26px calc(26px + var(--sab)); }
-  .dsec{ padding:16px 0 14px; }
-  .scrim{ background:rgba(6,5,4,.46); }
-}
-
-@media (max-width: 374px){
-  .brand .word{ font-size:11px; letter-spacing:.1em; }
-  .brand .sub{ font-size:7.5px; letter-spacing:.1em; }
-  .brandmeta{ gap:8px; }
-  .back{ font-size:7.5px; letter-spacing:.08em; }
-  .acts{ gap:0; }
-  .shape .sn{ font-size:11px; letter-spacing:.05em; }
-  .shape .sm{ font-size:7.5px; letter-spacing:.02em; }
-  .seg button{ font-size:9.5px; letter-spacing:.02em; padding:0 2px; }
-  #modeSeg{ flex:1 1 auto; }
-  #dragSeg{ flex:0 0 auto; padding-left:6px; }
-}
-
-@media (prefers-reduced-motion: reduce){
-  .gbtn, .scan, .shape, .seg button, .note, .drawer, .scrim, .gbtn::after, .scan::after, .shape.is-on::after, .seg button.is-on::after{ transition:none; }
+@media (prefers-reduced-motion:reduce){
+  .imag-title,.imag-no,.imag-go{transition:none}
 }
 </style>
 </head>
-<body>
-<canvas id="stage" aria-label="IMAGINARIUM LAB — 고차원 공간 관측 캔버스"></canvas>
-
-<header class="hud-top">
-  <div class="titlebar">
-    <div class="brand">
-      <span class="word">IMAGINARIUM</span>
-      <span class="brandmeta">
-        <span class="sub">LAB · 4D–5D</span>
-        <a class="back" href="../" aria-label="Back to studio-ezy.com">← studio-ezy.com</a>
-      </span>
+<body class="page page--imaginarium" data-title-en="Imaginarium — Lee Ji Hwan (이지환)" data-title-kr="Imaginarium — 이지환 (Lee Ji Hwan)">
+<a class="skip" href="#main" data-en="Skip to content" data-kr="본문으로 건너뛰기">Skip to content</a>
+<header class="site-head" id="head">
+  <a class="brand" href="../" aria-label="Lee Ji Hwan — home"><span class="mark" data-en="Lee Ji Hwan" data-kr="이지환">Lee Ji Hwan</span></a>
+  <div class="head-right">
+    <nav class="nav" aria-label="Main">
+      <a href="../works.html" data-en="Works" data-kr="작품">Works</a>
+      <a href="../series.html" data-en="Series" data-kr="연작">Series</a>
+      <a href="../museum/" data-en="3D Museum" data-kr="3D 미술관">3D Museum</a>
+      <a href="./" aria-current="page" data-en="Imaginarium" data-kr="Imaginarium">Imaginarium</a>
+      <a href="../about.html" data-en="About" data-kr="소개">About</a>
+      <a href="../inquiry.html" data-en="Contact" data-kr="문의">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <span class="sep" aria-hidden="true">/</span>
+      <button type="button" id="lang-kr" aria-pressed="false">KR</button>
     </div>
-    <div class="acts">
-      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
-      <button id="btnDrift" class="gbtn ico is-on" type="button" aria-pressed="true" aria-label="자동 회전" title="자동 회전">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19.8 12a7.8 7.8 0 1 1-2.3-5.5"/><path d="M19.8 4.6v4.2h-4.2"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
-          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
-        </svg>
-      </button>
-      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="midbars">
-    <div class="shapebar" role="tablist" aria-label="고차원 도형">
-      <button class="shape is-on" type="button" role="tab" data-shape="tesseract" aria-selected="true"><span class="sn">TESSERACT</span><span class="sm">16V · 32E</span></button>
-      <button class="shape" type="button" role="tab" data-shape="cell24" aria-selected="false"><span class="sn">24-CELL</span><span class="sm">24V · 96E</span></button>
-      <button class="shape" type="button" role="tab" data-shape="penteract" aria-selected="false"><span class="sn">PENTERACT</span><span class="sm">32V · 80E</span></button>
-      <button class="shape" type="button" role="tab" data-shape="torus" aria-selected="false"><span class="sn">TORUS</span><span class="sm">CLIFFORD · 4D</span></button>
-    </div>
-    <div class="modrow">
-      <div class="seg" id="modeSeg" role="group" aria-label="지각 모드">
-        <button type="button" data-mode="dual" class="is-on" aria-pressed="true">DUAL</button>
-        <button type="button" data-mode="flatland" aria-pressed="false">FLATLAND</button>
-        <button type="button" data-mode="trace" aria-pressed="false">TRACE</button>
-      </div>
-      <div class="seg" id="dragSeg" role="group" aria-label="드래그 회전축">
-        <button type="button" data-drag="3d" aria-pressed="false">3D</button>
-        <button type="button" data-drag="4d" class="is-on" aria-pressed="true">4D</button>
-        <button type="button" data-drag="5d" aria-pressed="false">5D</button>
-      </div>
-    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span data-en="Menu" data-kr="메뉴">Menu</span></button>
   </div>
 </header>
-
-<div class="dock">
-  <div class="dockcol">
-    <div class="note" id="note" aria-live="off">
-      <p class="n1" id="noteMain"></p>
-      <p class="n2" id="noteSub"></p>
-    </div>
-    <div class="dockcard">
-      <div class="hudline">
-        <span class="inter">INTERSECTION: <b id="interN">0</b> pts</span>
-        <span class="hint" id="dragHint">DRAG · XW / YW</span>
-      </div>
-      <div class="srow">
-        <label class="axis" for="wRange">W</label>
-        <input id="wRange" class="rng" type="range" min="-1" max="1" step="0.001" value="0.3" aria-label="W 초평면 단면 위치">
-        <output id="wVal" class="val" for="wRange">+0.30</output>
-        <button id="btnScan" class="scan is-on" type="button" aria-pressed="true" aria-label="W 슬라이스 자동 스캔" title="W 슬라이스 자동 스캔">
-          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2l11-6.6z"/></svg>
-          <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-        </button>
-      </div>
-      <div class="srow" id="vRow" hidden>
-        <label class="axis violet" for="vRange">V</label>
-        <input id="vRange" class="rng violet" type="range" min="-1" max="1" step="0.001" value="0.15" aria-label="V 초평면 단면 위치">
-        <output id="vVal" class="val" for="vRange">+0.15</output>
-      </div>
-    </div>
+<div class="menu" id="menu">
+  <nav aria-label="Mobile">
+    <a href="../" data-en="Home" data-kr="홈">Home</a>
+    <a href="../works.html" data-en="Works" data-kr="작품">Works</a>
+    <a href="../series.html" data-en="Series" data-kr="연작">Series</a>
+    <a href="../museum/" data-en="3D Museum" data-kr="3D 미술관">3D Museum</a>
+    <a href="./" aria-current="page" data-en="Imaginarium" data-kr="Imaginarium">Imaginarium</a>
+    <a href="../about.html" data-en="About" data-kr="소개">About</a>
+    <a href="../inquiry.html" data-en="Contact" data-kr="문의">Contact</a>
+  </nav>
+  <div class="m-docs">
+    <a href="../assets/pdf/LeeJiHwan_CV_Statement_EN_2026.pdf" target="_blank" rel="noopener" data-en="CV &amp; statement (PDF)" data-kr="CV · 작가 노트 (PDF)">CV &amp; statement (PDF)</a>
+    <a href="../assets/pdf/LeeJiHwan_Portfolio_EN_2026.pdf" target="_blank" rel="noopener" data-en="Portfolio (PDF, 8 MB)" data-kr="포트폴리오 (PDF, 8 MB)">Portfolio (PDF, 8 MB)</a>
+    <a href="mailto:e.zy@kakao.com?subject=Exhibition%20proposal%20%E2%80%94%20Lee%20Ji%20Hwan" data-en="Exhibition proposal · Enquiry" data-kr="전시 제안 · 문의">Exhibition proposal · Enquiry</a>
+  </div>
+  <div class="m-foot">
+    <a href="mailto:e.zy@kakao.com">e.zy@kakao.com</a>
+    <a href="https://www.instagram.com/e______zy/" target="_blank" rel="noopener">@e______zy</a>
+    <a href="https://x.com/STUDIO_EZY" target="_blank" rel="noopener">X @STUDIO_EZY</a>
   </div>
 </div>
 
-<div class="scrim" id="scrim" aria-hidden="true"></div>
+<main id="main">
+  <header class="page-head">
+    <h1 data-en="Imaginarium" data-kr="Imaginarium">Imaginarium</h1>
+    <p class="intro" data-en="A small observatory of perception. Each experiment takes one habit of seeing — holding higher dimensions, or several times and viewpoints at once — and gives it a form you can turn by hand, draw into, and listen to in the dark." data-kr="지각에 대한 작은 관측실. 고차원을 보는 일, 여러 시간과 시점을 한꺼번에 붙드는 일처럼 우리가 쓰는 지각의 습관 하나를 골라, 어둠 속에서 손으로 돌리고 그려 넣고 들을 수 있는 형식으로 옮긴 인터랙티브 실험을 모읍니다.">A small observatory of perception. Each experiment takes one habit of seeing — holding higher dimensions, or several times and viewpoints at once — and gives it a form you can turn by hand, draw into, and listen to in the dark.</p>
+  </header>
 
-<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
-  <div class="dhead">
-    <h2>정밀 제어</h2>
-    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+  <section class="imag-archive wrap" aria-label="Experiments">
+    <ol class="imag-list">
+      <li class="imag-row rv">
+        <a href="./4d-5d/">
+          <span class="imag-no" aria-hidden="true">01</span>
+          <span class="imag-body">
+            <span class="imag-title">4D · 5D</span>
+            <span class="imag-sub" data-en="4D · 5D Spatial Observatory" data-kr="4D·5D 고차원 공간 관측">4D · 5D Spatial Observatory</span>
+            <span class="imag-desc" data-en="Tesseract, 24-cell, penteract and Clifford torus in a dark room. Drag to turn them through 3D, 4D or 5D, cut them with the W–V hyperplane, and watch the cross-section appear, twist and dissolve." data-kr="테서랙트, 이십사세포체, 펜터랙트, 클리퍼드 토러스. 3D·4D·5D 축으로 드래그해 돌리고, W·V 초평면으로 가르면 단면이 허공에 나타나 비틀리다 스러집니다.">Tesseract, 24-cell, penteract and Clifford torus in a dark room. Drag to turn them through 3D, 4D or 5D, cut them with the W–V hyperplane, and watch the cross-section appear, twist and dissolve.</span>
+          </span>
+          <span class="imag-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="imag-row rv">
+        <a href="./time-perspective/">
+          <span class="imag-no" aria-hidden="true">02</span>
+          <span class="imag-body">
+            <span class="imag-title">Time &amp; Perspective</span>
+            <span class="imag-sub" data-en="Simultaneous Time &amp; Poly-Eye" data-kr="다중 시간·다중 시점 동시 중첩">Simultaneous Time &amp; Poly-Eye</span>
+            <span class="imag-desc" data-en="One gesture spreads across past, present and future layers; two to eight eyes hold a single structure at once; nodes tapped at different moments meet on resonance lines." data-kr="한 번의 손짓이 과거·현재·미래의 층으로 번지고, 둘에서 여덟 개의 시선이 하나의 구조를 동시에 봅니다. 서로 다른 시간에 찍은 노드들은 위상이 맞을 때 공명선으로 이어집니다.">One gesture spreads across past, present and future layers; two to eight eyes hold a single structure at once; nodes tapped at different moments meet on resonance lines.</span>
+          </span>
+          <span class="imag-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
+    <p class="imag-footnote" data-en="Further experiments are added here as they are made." data-kr="새로운 실험은 만들어지는 대로 이곳에 더해집니다.">Further experiments are added here as they are made.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div>
+      <p class="foot-mark"><span data-en="Lee Ji Hwan" data-kr="이지환">Lee Ji Hwan</span></p>
+      <p class="foot-note" data-en="For available works, exhibition proposals and collaborations." data-kr="작품 열람과 전시 제안, 협업 문의를 환영합니다.">For available works, exhibition proposals and collaborations.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="mailto:e.zy@kakao.com">e.zy@kakao.com</a></li>
+      <li><a class="ig" href="https://www.instagram.com/e______zy/" target="_blank" rel="noopener">@e______zy</a></li>
+      <li><a href="https://x.com/STUDIO_EZY" target="_blank" rel="noopener">X @STUDIO_EZY</a></li>
+      <li><a href="tel:+821093558374">+82 10 9355 8374</a></li>
+      <li><span data-en="Seoul, Korea" data-kr="서울, 대한민국">Seoul, Korea</span></li>
+    </ul>
+    <p class="foot-bot">
+      <span>© 2026 Lee Ji Hwan</span>
+      <span data-en="All images © Lee Ji Hwan. Reproduction by permission only." data-kr="모든 이미지의 저작권은 작가에게 있습니다.">All images © Lee Ji Hwan. Reproduction by permission only.</span>
+      <a href="../about.html"><span data-en="CV &amp; portfolio" data-kr="CV · 포트폴리오">CV &amp; portfolio</span></a>
+    </p>
   </div>
-  <div class="dbody">
-    <section class="dsec">
-      <h3>회전 속도 <span class="unit">rad / s</span><span class="sub">자동 회전 시</span></h3>
-      <div id="rot4"></div>
-      <div id="wrap5d">
-        <div class="subhead">5D 축 · PENTERACT 전용</div>
-        <div id="rot5"></div>
-      </div>
-      <button id="btnZeroVel" class="tbtn" type="button">속도 초기화</button>
-    </section>
-
-    <section class="dsec">
-      <h3>투영 깊이 <span class="unit">원근 · d</span></h3>
-      <div class="crow">
-        <span class="clab">d₄</span>
-        <input id="d4Range" class="rng" type="range" min="1.8" max="5.2" step="0.05" value="2.9" aria-label="4차원 투영 깊이 d4">
-        <span class="cval" id="d4Val">2.90</span>
-      </div>
-      <div class="crow only5d" id="d5Row">
-        <span class="clab">d₅</span>
-        <input id="d5Range" class="rng" type="range" min="2.2" max="6.0" step="0.05" value="3.3" aria-label="5차원 투영 깊이 d5">
-        <span class="cval" id="d5Val">3.30</span>
-      </div>
-    </section>
-
-    <section class="dsec">
-      <h3>슬라이스 스캔 <span class="unit">W · V</span></h3>
-      <div class="crow">
-        <span class="clab">SPEED</span>
-        <input id="scanSpeedRange" class="rng" type="range" min="0.15" max="1.3" step="0.01" value="0.55" aria-label="슬라이스 자동 스캔 속도">
-        <span class="cval" id="scanSpeedVal">0.55</span>
-      </div>
-      <p class="dnote">스캔을 켜면 W 초평면이 — 펜터랙트에서는 V 초평면까지 — 도형을 가로질러 오갑니다. 눈금을 직접 잡으면 스캔은 멈춥니다.</p>
-    </section>
-
-    <p class="dnote">어둠 속 도형을 드래그하면 고른 축으로 회전합니다. Shift 키나 두 손가락 드래그로 ZW(4D)·WV(5D) 평면이 돌아갑니다.</p>
-  </div>
-</aside>
-
+</footer>
+<script src="../assets/app.js?v=9"></script>
 <script>
-(() => {
-'use strict';
-
-/* ═══════════════ helpers ═══════════════ */
-const TAU = Math.PI * 2;
-const $ = (s, r) => (r || document).querySelector(s);
-const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
-const lerp = (a, b, t) => a + (b - a) * t;
-
-/* ═══════════════ geometry builders (object coordinates, unit circumradius) ═══════════════ */
-const TORUS_TU = 40, TORUS_TV = 24;
-const GEO = {};
-
-function buildGeometries(){
-  /* 4D Tesseract: 16 vertices, 32 edges, 24 square faces, 8 cubic cells */
-  {
-    const s = 0.5, verts = [], temp = [];
-    for (let m = 0; m < 16; m++) {
-      verts.push([(m & 1) ? s : -s, (m & 2) ? s : -s, (m & 4) ? s : -s, (m & 8) ? s : -s, 0]);
-      temp.push((m & 8) ? 1 : -1);
-    }
-    const edges = [];
-    for (let i = 0; i < 16; i++) for (let b = 0; b < 4; b++) { const j = i ^ (1 << b); if (j > i) edges.push([i, j]); }
-    GEO.tesseract = { kind: 'poly', dim: 4, verts, edges, temp };
+/* The shared app.js keys its document titles by file name and falls back to the home title
+   when the path is a folder (/imaginarium/), so set this page's title here on load and on lang toggle. */
+(function () {
+  function setT(lang) {
+    var t = lang === 'kr' ? 'Imaginarium — 이지환 (Lee Ji Hwan)' : 'Imaginarium — Lee Ji Hwan (이지환)';
+    document.title = t;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', t);
   }
-  /* 4D 24-Cell: 24 vertices, 96 edges, 96 triangular faces, 24 octahedral cells */
-  {
-    const a = Math.SQRT1_2, verts = [], temp = [];
-    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++)
-      for (const si of [1, -1]) for (const sj of [1, -1]) {
-        const v = [0, 0, 0, 0, 0]; v[i] = a * si; v[j] = a * sj;
-        verts.push(v); temp.push((v[3] / a));
-      }
-    const edges = [];
-    for (let i = 0; i < 24; i++) for (let j = i + 1; j < 24; j++) {
-      let d = 0; for (let k = 0; k < 4; k++) d += verts[i][k] * verts[j][k];
-      if (Math.abs(d - 0.5) < 1e-6) edges.push([i, j]);
-    }
-    GEO.cell24 = { kind: 'poly', dim: 4, verts, edges, temp };
-  }
-  /* 5D Penteract: 32 vertices, 80 edges, 80 square faces, 40 cubic cells, 10 tesseract facets */
-  {
-    const s = 1 / Math.sqrt(5), verts = [], temp = [];
-    for (let m = 0; m < 32; m++) {
-      const v = [0, 0, 0, 0, 0];
-      for (let k = 0; k < 5; k++) v[k] = (m >> k & 1) ? s : -s;
-      verts.push(v);
-      temp.push(0.64 * (v[3] / s) + 0.36 * (v[4] / s));
-    }
-    const edges = [];
-    for (let i = 0; i < 32; i++) for (let b = 0; b < 5; b++) { const j = i ^ (1 << b); if (j > i) edges.push([i, j]); }
-    /* 80 square 2-faces: pick free coordinate pair (i,j), fix the other three to ±s */
-    const faces = [];
-    for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) {
-      const rest = [0, 1, 2, 3, 4].filter(k => k !== i && k !== j);
-      for (let m = 0; m < 8; m++) {
-        const fixed = [];
-        for (let r = 0; r < 3; r++) fixed.push([rest[r], (m >> r & 1) ? s : -s]);
-        faces.push({ i, j, fixed });
-      }
-    }
-    GEO.penteract = { kind: 'poly', dim: 5, verts, edges, faces, temp, scale: s };
-  }
-  /* 4D Clifford Torus: (cos u, sin u, cos v, sin v)/√2 on S³ */
-  {
-    const TU = TORUS_TU, TV = TORUS_TV, inv = Math.SQRT1_2;
-    const pts = new Array(TU * TV), temp = new Array(TU * TV);
-    for (let j = 0; j < TV; j++) {
-      const b = j / TV * TAU, cb = Math.cos(b) * inv, sb = Math.sin(b) * inv;
-      for (let i = 0; i < TU; i++) {
-        const a = i / TU * TAU, idx = j * TU + i;
-        pts[idx] = [Math.cos(a) * inv, Math.sin(a) * inv, cb, sb, 0];
-        temp[idx] = Math.sin(b);
-      }
-    }
-    GEO.torus = { kind: 'torus', dim: 4, pts, temp, TU, TV };
-  }
-}
-
-const SHAPES = {
-  tesseract: {
-    dim: 4,
-    pose:   { xy:-0.24, xz:0.18, yz:0.05, xw:0.46, yw:-0.34, zw:0.24, xv:0, yv:0, wv:0 },
-    speeds: { xy:0.00, xz:0.05, yz:0.07, xw:0.30, yw: 0.20, zw:0.13, xv:0, yv:0, wv:0 }
-  },
-  cell24: {
-    dim: 4,
-    pose:   { xy:-0.30, xz:0.20, yz:0.08, xw:0.42, yw:-0.30, zw:0.20, xv:0, yv:0, wv:0 },
-    speeds: { xy:0.04, xz:0.05, yz:0.08, xw:0.26, yw: 0.18, zw:0.12, xv:0, yv:0, wv:0 }
-  },
-  penteract: {
-    dim: 5,
-    pose:   { xy:-0.22, xz:0.16, yz:0.06, xw:0.36, yw:-0.28, zw:0.18, xv:0.30, yv:0.22, wv:0.16 },
-    speeds: { xy:0.03, xz:0.04, yz:0.05, xw:0.20, yw: 0.15, zw:0.10, xv:0.22, yv:0.16, wv:0.10 }
-  },
-  torus: {
-    dim: 4,
-    pose:   { xy:-0.30, xz:0.22, yz:0.00, xw:0.52, yw:-0.36, zw:0.25, xv:0, yv:0, wv:0 },
-    speeds: { xy:0.03, xz:0.04, yz:0.06, xw:0.28, yw: 0.20, zw:0.12, xv:0, yv:0, wv:0 }
-  }
-};
-
-const AXES = [
-  { id:'xy', label:'XY' }, { id:'xz', label:'XZ' }, { id:'yz', label:'YZ' },
-  { id:'xw', label:'XW' }, { id:'yw', label:'YW' }, { id:'zw', label:'ZW' },
-  { id:'xv', label:'XV', dim5:true }, { id:'yv', label:'YV', dim5:true }, { id:'wv', label:'WV', dim5:true }
-];
-
-const DEFAULTS = { d4: 2.9, d5: 3.3, scanSpeed: 0.55, w: 0.30, v: 0.15 };
-
-/* ═══════════════ linear algebra: 5D plane rotations ═══════════════ */
-const ZERO_ANGLES5 = { xv:0, yv:0, wv:0 };
-
-function rotVec(p, a){
-  let x = p[0], y = p[1], z = p[2], w = p[3], v = p[4], c, s, t;
-  c = Math.cos(a.xy); s = Math.sin(a.xy); t = x*c - y*s; y = x*s + y*c; x = t;
-  c = Math.cos(a.xz); s = Math.sin(a.xz); t = x*c - z*s; z = x*s + z*c; x = t;
-  c = Math.cos(a.yz); s = Math.sin(a.yz); t = y*c - z*s; z = y*s + z*c; y = t;
-  c = Math.cos(a.xw); s = Math.sin(a.xw); t = x*c - w*s; w = x*s + w*c; x = t;
-  c = Math.cos(a.yw); s = Math.sin(a.yw); t = y*c - w*s; w = y*s + w*c; y = t;
-  c = Math.cos(a.zw); s = Math.sin(a.zw); t = z*c - w*s; w = z*s + w*c; z = t;
-  if (a.xv || a.yv || a.wv){
-    c = Math.cos(a.xv); s = Math.sin(a.xv); t = x*c - v*s; v = x*s + v*c; x = t;
-    c = Math.cos(a.yv); s = Math.sin(a.yv); t = y*c - v*s; v = y*s + v*c; y = t;
-    c = Math.cos(a.wv); s = Math.sin(a.wv); t = w*c - v*s; v = w*s + v*c; w = t;
-  }
-  return [x, y, z, w, v];
-}
-
-function buildR(a, dim){
-  const R = [[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
-  const aa = dim === 5 ? a : Object.assign({}, a, ZERO_ANGLES5);
-  for (let k = 0; k < 5; k++){
-    const e = [0,0,0,0,0]; e[k] = 1;
-    const q = rotVec(e, aa);
-    for (let r = 0; r < 5; r++) R[r][k] = q[r];
-  }
-  return R;
-}
-
-function applyM(R, p){
-  const p0 = p[0], p1 = p[1], p2 = p[2], p3 = p[3], p4 = p[4];
-  return [
-    R[0][0]*p0 + R[0][1]*p1 + R[0][2]*p2 + R[0][3]*p3 + R[0][4]*p4,
-    R[1][0]*p0 + R[1][1]*p1 + R[1][2]*p2 + R[1][3]*p3 + R[1][4]*p4,
-    R[2][0]*p0 + R[2][1]*p1 + R[2][2]*p2 + R[2][3]*p3 + R[2][4]*p4,
-    R[3][0]*p0 + R[3][1]*p1 + R[3][2]*p2 + R[3][3]*p3 + R[3][4]*p4,
-    R[4][0]*p0 + R[4][1]*p1 + R[4][2]*p2 + R[4][3]*p3 + R[4][4]*p4
-  ];
-}
-
-/* ═══════════════ convex hull (small point sets) → section polygons ═══════════════ */
-function buildHull(P){
-  const Q = [];
-  for (const p of P){
-    let dup = false;
-    for (const r of Q){
-      if (Math.abs(p.x - r.x) < 2e-5 && Math.abs(p.y - r.y) < 2e-5 && Math.abs(p.z - r.z) < 2e-5){ dup = true; break; }
-    }
-    if (!dup) Q.push(p);
-  }
-  const n = Q.length;
-  if (n < 3) return { P: Q, faces: [], edges: n === 2 ? [[0, 1]] : [] };
-
-  const EPS = 1e-5;
-  const faces = [];
-  const seen = new Set();
-  for (let i = 0; i < n - 2; i++) for (let j = i + 1; j < n - 1; j++) for (let k = j + 1; k < n; k++){
-    const A = Q[i], B = Q[j], C = Q[k];
-    const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z;
-    const bx = C.x - A.x, by = C.y - A.y, bz = C.z - A.z;
-    let nx = ay*bz - az*by, ny = az*bx - ax*bz, nz = ax*by - ay*bx;
-    const nl = Math.hypot(nx, ny, nz);
-    if (nl < 1e-11) continue;
-    nx /= nl; ny /= nl; nz /= nl;
-    let pos = false, neg = false;
-    const ds = new Array(n);
-    for (let m = 0; m < n; m++){
-      const d = nx*(Q[m].x - A.x) + ny*(Q[m].y - A.y) + nz*(Q[m].z - A.z);
-      ds[m] = d;
-      if (d > EPS) pos = true; else if (d < -EPS) neg = true;
-    }
-    if (pos && neg) continue;
-    const S = [];
-    for (let m = 0; m < n; m++) if (Math.abs(ds[m]) <= EPS) S.push(m);
-    if (S.length < 3) continue;
-    const key = S.join(',');
-    if (seen.has(key)) continue;
-    seen.add(key);
-
-    let ccx = 0, ccy = 0, ccz = 0;
-    for (const m of S){ ccx += Q[m].x; ccy += Q[m].y; ccz += Q[m].z; }
-    ccx /= S.length; ccy /= S.length; ccz /= S.length;
-    let ux = Q[S[0]].x - ccx, uy = Q[S[0]].y - ccy, uz = Q[S[0]].z - ccz;
-    const ul = Math.hypot(ux, uy, uz);
-    if (ul < 1e-9) continue;
-    ux /= ul; uy /= ul; uz /= ul;
-    const wx = ny*uz - nz*uy, wy = nz*ux - nx*uz, wz = nx*uy - ny*ux;
-    const ord = S.map(m => {
-      const vx = Q[m].x - ccx, vy = Q[m].y - ccy, vz = Q[m].z - ccz;
-      return [Math.atan2(vx*wx + vy*wy + vz*wz, vx*ux + vy*uy + vz*uz), m];
-    });
-    ord.sort((a, b) => a[0] - b[0]);
-    faces.push(ord.map(o => o[1]));
-  }
-  const es = new Set(), edges = [];
-  for (const f of faces){
-    for (let t = 0; t < f.length; t++){
-      const a = f[t], b = f[(t + 1) % f.length];
-      if (a === b) continue;
-      const key = a < b ? a + '_' + b : b + '_' + a;
-      if (!es.has(key)){ es.add(key); edges.push([a, b]); }
-    }
-  }
-  return { P: Q, faces, edges };
-}
-
-/* ═══════════════ hyperplane slicing ═══════════════ */
-function section4D(geo, q, cW, math){
-  const raw = [];
-  const n = q.length;
-  /* vertices exactly on the hyperplane (handles tangency → a single glowing point) */
-  for (let i = 0; i < n; i++){
-    if (Math.abs(q[i][3] - cW) < 1e-7) raw.push(q[i]);
-  }
-  /* edge × hyperplane crossings */
-  for (const e of geo.edges){
-    const a = e[0], b = e[1];
-    const A = q[a], B = q[b];
-    const da = A[3] - cW, db = B[3] - cW;
-    if (da * db < 0){
-      const t = da / (da - db);
-      raw.push([
-        A[0] + t*(B[0] - A[0]), A[1] + t*(B[1] - A[1]),
-        A[2] + t*(B[2] - A[2]), A[3] + t*(B[3] - A[3]),
-        A[4] + t*(B[4] - A[4])
-      ]);
-    }
-  }
-  const P = new Array(raw.length);
-  for (let i = 0; i < raw.length; i++){
-    const v = math.viewQ(raw[i]);
-    const sp = math.projView(v);
-    P[i] = { x: v.x, y: v.y, z: v.z, s: v.s, sx: sp[0], sy: sp[1] };
-  }
-  const hull = buildHull(P);
-  return { P: hull.P, faces: hull.faces, edges: hull.edges, count: hull.P.length };
-}
-
-function section5D(geo, R, cW, cV, math){
-  const nW = R[3], nV = R[4];
-  const s0 = geo.scale, lim = s0 + 1e-7;
-  const pts = [];
-  /* section vertices = intersections of the two hyperplanes with 2-faces (squares) of the 5-cube */
-  for (const F of geo.faces){
-    const i = F.i, j = F.j, fixed = F.fixed;
-    let bw = cW, bv = cV;
-    for (let r = 0; r < 3; r++){ const k = fixed[r][0], pk = fixed[r][1]; bw -= nW[k] * pk; bv -= nV[k] * pk; }
-    const a11 = nW[i], a12 = nW[j], a21 = nV[i], a22 = nV[j];
-    const det = a11 * a22 - a12 * a21;
-    if (Math.abs(det) < 1e-9) continue;
-    const pi = (bw * a22 - a12 * bv) / det;
-    const pj = (a11 * bv - bw * a21) / det;
-    if (pi < -lim || pi > lim || pj < -lim || pj > lim) continue;
-    const p = [0, 0, 0, 0, 0];
-    p[i] = clamp(pi, -s0, s0); p[j] = clamp(pj, -s0, s0);
-    for (let r = 0; r < 3; r++) p[fixed[r][0]] = fixed[r][1];
-    const qq = applyM(R, p);
-    const v = math.viewQ(qq);
-    const sp = math.projView(v);
-    pts.push({ x: v.x, y: v.y, z: v.z, s: v.s, sx: sp[0], sy: sp[1] });
-  }
-  const hull = buildHull(pts);
-  return { P: hull.P, faces: hull.faces, edges: hull.edges, count: hull.P.length };
-}
-
-function buildTorusContour(geo, q, cW, math){
-  const TU = geo.TU, TV = geo.TV;
-  const crossU = new Array(TU * TV), crossV = new Array(TU * TV);
-  const dots = [];
-  let count = 0;
-
-  function crossing(ia, ib){
-    const A = q[ia], B = q[ib];
-    const da = A[3] - cW, db = B[3] - cW;
-    if ((da < 0 && db > 0) || (da > 0 && db < 0)){
-      const t = da / (da - db);
-      const qq = [
-        A[0] + t*(B[0] - A[0]), A[1] + t*(B[1] - A[1]),
-        A[2] + t*(B[2] - A[2]), A[3] + t*(B[3] - A[3]),
-        A[4] + t*(B[4] - A[4])
-      ];
-      const v = math.viewQ(qq);
-      const sp = math.projView(v);
-      const out = [sp[0], sp[1], v.s];
-      dots.push(out); count++;
-      return out;
-    }
-    return null;
-  }
-
-  for (let j = 0; j < TV; j++) for (let i = 0; i < TU; i++){
-    const i1 = (i + 1) % TU, j1 = (j + 1) % TV;
-    crossU[j * TU + i] = crossing(j * TU + i, j * TU + i1);
-    crossV[j * TU + i] = crossing(j * TU + i, j1 * TU + i);
-  }
-
-  const segs = [];
-  const push = (a, b) => { if (a && b) segs.push(a[0], a[1], b[0], b[1]); };
-
-  for (let j = 0; j < TV; j++) for (let i = 0; i < TU; i++){
-    const i1 = (i + 1) % TU, j1 = (j + 1) % TV;
-    const b = crossU[j * TU + i];
-    const r = crossV[j * TU + i1];
-    const t = crossU[j1 * TU + i];
-    const l = crossV[j * TU + i];
-    const cnt = (b ? 1 : 0) + (r ? 1 : 0) + (t ? 1 : 0) + (l ? 1 : 0);
-    if (cnt === 2){
-      const arr = [b, r, t, l].filter(Boolean);
-      push(arr[0], arr[1]);
-    } else if (cnt === 4){
-      const v00 = q[j * TU + i][3] - cW, v10 = q[j * TU + i1][3] - cW;
-      const v11 = q[j1 * TU + i1][3] - cW, v01 = q[j1 * TU + i][3] - cW;
-      const ctr = (v00 + v10 + v11 + v01) / 4;
-      if ((ctr > 0) === (v00 > 0)){ push(b, r); push(t, l); }
-      else { push(b, l); push(r, t); }
-    }
-  }
-  return { segs, dots, count };
-}
-
-/* ═══════════════ palette · glow sprite ═══════════════ */
-const PALETTE = (() => {
-  /* warm museum spectrum: deep slate → moonstone silver → warm ivory → bronze */
-  const stops = [
-    [0.00, [106, 104, 110]],
-    [0.28, [180, 174, 164]],
-    [0.56, [220, 215, 204]],
-    [0.80, [236, 231, 219]],
-    [1.00, [198, 157, 107]]
-  ];
-  const out = [];
-  for (let i = 0; i < 16; i++){
-    const t = i / 15;
-    let k = 0; while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
-    const [t0, c0] = stops[k], [t1, c1] = stops[k + 1];
-    const u = clamp((t - t0) / (t1 - t0), 0, 1);
-    out.push([Math.round(lerp(c0[0], c1[0], u)), Math.round(lerp(c0[1], c1[1], u)), Math.round(lerp(c0[2], c1[2], u))]);
-  }
-  return out;
-})();
-
-let glowSprite = null;
-function colorAt(tBin, a){
-  const c = PALETTE[tBin];
-  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.min(1, a).toFixed(3) + ')';
-}
-
-function buildSprite(){
-  const c = document.createElement('canvas'); c.width = c.height = 96;
-  const x = c.getContext('2d');
-  const gr = x.createRadialGradient(48, 48, 0, 48, 48, 48);
-  gr.addColorStop(0.00, 'rgba(255,252,244,1)');
-  gr.addColorStop(0.10, 'rgba(240,234,221,0.90)');
-  gr.addColorStop(0.28, 'rgba(198,157,107,0.32)');
-  gr.addColorStop(0.58, 'rgba(198,157,107,0.08)');
-  gr.addColorStop(1.00, 'rgba(198,157,107,0)');
-  x.fillStyle = gr; x.fillRect(0, 0, 96, 96);
-  glowSprite = c;
-}
-
-/* ═══════════════ canvas / view ═══════════════ */
-const canvas = $('#stage');
-const c2d = canvas.getContext('2d', { alpha: false });
-const bgCanvas = document.createElement('canvas');
-const bgCtx = bgCanvas.getContext('2d');
-const view = { vw: 390, vh: 844, dpr: 1, cx: 195, cy: 400, Rpx: 117 };
-const CAM = 3.4, TILT = -0.30;
-
-const state = {
-  shape: 'tesseract',
-  mode: 'dual',          /* dual | flatland | trace */
-  dragMode: '4d',        /* 3d | 4d | 5d */
-  angles: Object.assign({}, SHAPES.tesseract.pose),
-  speeds: Object.assign({}, SHAPES.tesseract.speeds),
-  autoDrift: true,
-  autoScan: true,
-  scanPhase: Math.asin(0.30 / 0.995),
-  scanSpeed: DEFAULTS.scanSpeed,
-  wFrac: DEFAULTS.w,
-  vFrac: DEFAULTS.v,
-  d4: DEFAULTS.d4,
-  d5: DEFAULTS.d5,
-  noteOn: true,
-  drawerOpen: false,
-  pulse: 0,
-  time: 0,
-  traceReset: true,
-  dirtyTrace: true
-};
-
-const metrics = { inter: 0 };
-let renderCount = 0;
-
-function layout(){
-  const r = canvas.getBoundingClientRect();
-  const vw = Math.max(320, Math.round(r.width || window.innerWidth || 390));
-  const vh = Math.max(480, Math.round(r.height || window.innerHeight || 844));
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  view.vw = vw; view.vh = vh; view.dpr = dpr;
-  canvas.width = Math.round(vw * dpr);
-  canvas.height = Math.round(vh * dpr);
-  c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const wide = vw >= 820;
-  view.cx = vw * 0.5;
-  view.cy = vh * (wide ? 0.505 : 0.478);
-  const R = Math.min(vw * (wide ? 0.30 : 0.30), vh * (wide ? 0.295 : 0.29));
-  view.Rpx = Math.max(70, R);
-
-  buildBg();
-  state.traceReset = true;
-  state.dirtyTrace = true;
-  render();
-}
-
-function buildBg(){
-  const vw = view.vw, vh = view.vh, dpr = view.dpr;
-  bgCanvas.width = Math.max(1, Math.round(vw * dpr));
-  bgCanvas.height = Math.max(1, Math.round(vh * dpr));
-  const b = bgCtx;
-  b.setTransform(dpr, 0, 0, dpr, 0, 0);
-  b.globalCompositeOperation = 'source-over';
-  b.globalAlpha = 1;
-
-  /* the dark room: #0A0908, one quiet lift of light behind the work
-     (92% 74% at 50% 44% — #131211 → #0C0B09 54% → #0A0908) */
-  b.fillStyle = '#0A0908';
-  b.fillRect(0, 0, vw, vh);
-
-  const lx = vw * 0.50, ly = vh * 0.44;
-  b.save();
-  b.translate(lx, ly);
-  b.scale(vw * 0.92, vh * 0.74);
-  const g = b.createRadialGradient(0, 0, 0, 0, 0, 1);
-  g.addColorStop(0.00, '#131211');
-  g.addColorStop(0.54, '#0C0B09');
-  g.addColorStop(1.00, '#0A0908');
-  b.fillStyle = g;
-  b.fillRect(-1.2, -1.2, 2.4, 2.4);
-  b.restore();
-
-  /* the room falls quietly into darkness at its edges */
-  const v = b.createRadialGradient(lx, ly, Math.min(vw, vh) * 0.30, lx, ly, Math.max(vw, vh) * 0.80);
-  v.addColorStop(0, 'rgba(0,0,0,0)');
-  v.addColorStop(1, 'rgba(0,0,0,0.44)');
-  b.fillStyle = v; b.fillRect(0, 0, vw, vh);
-
-  /* static emulsion grain (deterministic) */
-  let seed = 9321;
-  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  b.fillStyle = 'rgba(236,231,219,0.032)';
-  const grains = Math.round((vw * vh) / 3000);
-  for (let i = 0; i < grains; i++){
-    const x = rnd() * vw, y = rnd() * vh;
-    b.fillRect(x, y, 1, 1);
-  }
-}
-
-/* ═══════════════ drawing primitives ═══════════════ */
-function addSeg(bins, tBin, dBin, x1, y1, x2, y2){
-  const k = tBin * 3 + dBin;
-  let a = bins[k];
-  if (!a){ a = bins[k] = []; }
-  a.push(x1, y1, x2, y2);
-}
-
-function drawSegBins(g, bins, o){
-  g.lineCap = 'round';
-  for (let k = 0; k < bins.length; k++){
-    const a = bins[k];
-    if (!a) continue;
-    const tBin = Math.floor(k / 3), dBin = k % 3;
-    const qn = (dBin + 0.5) / 3;
-    const path = new Path2D();
-    for (let i = 0; i < a.length; i += 4){ path.moveTo(a[i], a[i + 1]); path.lineTo(a[i + 2], a[i + 3]); }
-    g.strokeStyle = colorAt(tBin, (o.glowA0 + o.glowA1 * qn) * o.k);
-    g.lineWidth = o.glowW0 + o.glowW1 * qn;
-    g.stroke(path);
-    g.strokeStyle = colorAt(tBin, (o.coreA0 + o.coreA1 * qn) * o.k);
-    g.lineWidth = o.coreW0 + o.coreW1 * qn;
-    g.stroke(path);
-  }
-}
-
-function drawPolySkeleton(g, geo, scr, isTrace){
-  const bins = new Array(48);
-  for (const e of geo.edges){
-    const A = scr[e[0]], B = scr[e[1]];
-    const tv = (geo.temp[e[0]] + geo.temp[e[1]]) / 2;
-    const tBin = clamp(Math.round((tv + 1) / 2 * 15), 0, 15);
-    const sMid = (A.s + B.s) / 2;
-    const qn = clamp((sMid - 0.72) / 0.70, 0, 1);
-    const dBin = Math.min(2, Math.floor(qn * 3));
-    addSeg(bins, tBin, dBin, A.x, A.y, B.x, B.y);
-  }
-  drawSegBins(g, bins, {
-    k: isTrace ? 0.24 : 1,
-    coreA0: 0.15, coreA1: 0.46, coreW0: 0.55, coreW1: 1.0,
-    glowA0: 0.012, glowA1: 0.034, glowW0: 2.0, glowW1: 4.2
-  });
-  /* vertex points — quiet points of warm light */
-  for (let i = 0; i < scr.length; i++){
-    const s = scr[i];
-    const qn = clamp((s.s - 0.72) / 0.70, 0, 1);
-    const sz = 5 + 8 * qn;
-    g.globalAlpha = (0.42 + 0.32 * qn) * (isTrace ? 0.22 : 1);
-    g.drawImage(glowSprite, s.x - sz / 2, s.y - sz / 2, sz, sz);
-  }
-  g.globalAlpha = 1;
-}
-
-function drawSectionPoly(g, sec, isTrace){
-  const k = isTrace ? 0.24 : 1;
-
-  /* translucent ivory faces (dual / flatland only — trails keep just light) */
-  if (sec.faces.length && !isTrace){
-    const front = new Path2D(), back = new Path2D();
-    for (const f of sec.faces){
-      const A = sec.P[f[0]], B = sec.P[f[1]], C = sec.P[f[2]];
-      const nz = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);
-      const path = nz > 0 ? front : back;
-      path.moveTo(A.sx, A.sy);
-      for (let t = 1; t < f.length; t++){ const Pt = sec.P[f[t]]; path.lineTo(Pt.sx, Pt.sy); }
-      path.closePath();
-    }
-    g.fillStyle = 'rgba(236,231,219,' + (0.100 * k).toFixed(3) + ')';
-    g.fill(front);
-    g.fillStyle = 'rgba(180,174,164,' + (0.050 * k).toFixed(3) + ')';
-    g.fill(back);
-  }
-
-  /* section edges — crisp ivory over a warm bronze hairline */
-  if (sec.edges.length){
-    const path = new Path2D();
-    for (const e of sec.edges){
-      const A = sec.P[e[0]], B = sec.P[e[1]];
-      path.moveTo(A.sx, A.sy); path.lineTo(B.sx, B.sy);
-    }
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(198,157,107,' + (0.085 * k).toFixed(3) + ')'; g.lineWidth = 8.5; g.stroke(path);
-    g.strokeStyle = 'rgba(198,157,107,' + (0.38 * k).toFixed(3) + ')'; g.lineWidth = 3.0; g.stroke(path);
-    g.strokeStyle = 'rgba(236,231,219,' + (0.95 * k).toFixed(3) + ')'; g.lineWidth = 1.1; g.stroke(path);
-  }
-
-  /* intersection points — points of warm light */
-  for (let i = 0; i < sec.P.length; i++){
-    const Pt = sec.P[i];
-    const qn = clamp((Pt.s - 0.72) / 0.70, 0, 1);
-    const pulse = 0.86 + 0.14 * Math.sin(state.time * 3.1 + i * 1.7);
-    const sz = (13 + 13 * qn) * pulse * (sec.P.length === 1 ? 2.1 : 1);
-    g.globalAlpha = isTrace ? 0.24 : 0.86;
-    g.drawImage(glowSprite, Pt.sx - sz / 2, Pt.sy - sz / 2, sz, sz);
-    g.globalAlpha = 1;
-    g.fillStyle = isTrace ? 'rgba(236,231,219,0.30)' : 'rgba(244,239,228,0.96)';
-    g.beginPath(); g.arc(Pt.sx, Pt.sy, 1.25 + 1.1 * qn, 0, TAU); g.fill();
-  }
-  g.globalAlpha = 1;
-}
-
-function drawTorusMesh(g, geo, q, scr, isTrace){
-  const TU = geo.TU, TV = geo.TV;
-  const k = isTrace ? 0.16 : 1;
-  const fillBins = new Array(48);
-  const segBins = new Array(48);
-
-  for (let j = 0; j < TV; j++){
-    const j1 = (j + 1) % TV;
-    for (let i = 0; i < TU; i++){
-      const i1 = (i + 1) % TU;
-      const a = j * TU + i, b = j * TU + i1, c = j1 * TU + i1, d = j1 * TU + i;
-
-      /* translucent quad */
-      const tAvg = (geo.temp[a] + geo.temp[b] + geo.temp[c] + geo.temp[d]) / 4;
-      const tBin = clamp(Math.round((tAvg + 1) / 2 * 15), 0, 15);
-      const sAvg = (scr[a].s + scr[b].s + scr[c].s + scr[d].s) / 4;
-      const qn = clamp((sAvg - 0.70) / 0.75, 0, 1);
-      const dBin = Math.min(2, Math.floor(qn * 3));
-      const kb = tBin * 3 + dBin;
-      let path = fillBins[kb];
-      if (!path){ path = fillBins[kb] = new Path2D(); }
-      path.moveTo(scr[a].x, scr[a].y); path.lineTo(scr[b].x, scr[b].y);
-      path.lineTo(scr[c].x, scr[c].y); path.lineTo(scr[d].x, scr[d].y);
-      path.closePath();
-
-      /* grid segments: along u and along v */
-      addSeg(segBins, tBin, dBin, scr[a].x, scr[a].y, scr[b].x, scr[b].y);
-      const tv = (geo.temp[a] + geo.temp[d]) / 2;
-      const tb2 = clamp(Math.round((tv + 1) / 2 * 15), 0, 15);
-      const qn2 = clamp(((scr[a].s + scr[d].s) / 2 - 0.70) / 0.75, 0, 1);
-      addSeg(segBins, tb2, Math.min(2, Math.floor(qn2 * 3)), scr[a].x, scr[a].y, scr[d].x, scr[d].y);
-    }
-  }
-  if (!isTrace){
-    for (let kb = 0; kb < 48; kb++){
-      const path = fillBins[kb];
-      if (!path) continue;
-      const tBin = Math.floor(kb / 3), dBin = kb % 3, qn = (dBin + 0.5) / 3;
-      g.fillStyle = colorAt(tBin, (0.026 + 0.020 * qn) * k);
-      g.fill(path);
-    }
-  }
-  drawSegBins(g, segBins, {
-    k,
-    coreA0: 0.13, coreA1: 0.34, coreW0: 0.5, coreW1: 0.85,
-    glowA0: 0.008, glowA1: 0.024, glowW0: 2.0, glowW1: 4.0
-  });
-}
-
-function drawTorusContour(g, contour, isTrace){
-  const k = isTrace ? 0.24 : 1;
-  if (contour.segs.length){
-    const path = new Path2D();
-    for (let i = 0; i < contour.segs.length; i += 4){
-      path.moveTo(contour.segs[i], contour.segs[i + 1]);
-      path.lineTo(contour.segs[i + 2], contour.segs[i + 3]);
-    }
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(198,157,107,' + (0.10 * k).toFixed(3) + ')'; g.lineWidth = 11; g.stroke(path);
-    g.strokeStyle = 'rgba(198,157,107,' + (0.42 * k).toFixed(3) + ')'; g.lineWidth = 3.6; g.stroke(path);
-    g.strokeStyle = 'rgba(236,231,219,' + (0.95 * k).toFixed(3) + ')'; g.lineWidth = 1.1; g.stroke(path);
-  }
-  for (const d of contour.dots){
-    const qn = clamp((d[2] - 0.70) / 0.75, 0, 1);
-    const sz = 6 + 7 * qn;
-    g.globalAlpha = isTrace ? 0.18 : 0.5;
-    g.drawImage(glowSprite, d[0] - sz / 2, d[1] - sz / 2, sz, sz);
-  }
-  g.globalAlpha = 1;
-}
-
-/* ═══════════════ main render ═══════════════ */
-function render(){
-  const g = c2d;
-  const vw = view.vw, vh = view.vh;
-  renderCount++;
-
-  const geo = GEO[state.shape];
-  const is5D = geo.dim === 5;
-  const isTrace = state.mode === 'trace';
-
-  /* surface: blit chamber (static) or fade previous frame for long-exposure trails */
-  if (isTrace){
-    g.globalCompositeOperation = 'source-over';
-    if (state.traceReset){
-      g.globalAlpha = 1;
-      g.clearRect(0, 0, vw, vh);
-      g.drawImage(bgCanvas, 0, 0, vw, vh);
-      state.traceReset = false;
-    } else {
-      g.globalAlpha = 0.038;
-      g.drawImage(bgCanvas, 0, 0, vw, vh);
-      g.globalAlpha = 1;
-    }
-  } else {
-    g.globalCompositeOperation = 'source-over';
-    g.globalAlpha = 1;
-    g.drawImage(bgCanvas, 0, 0, vw, vh);
-  }
-
-  const R = buildR(state.angles, geo.dim);
-  const d4 = state.d4, d5 = state.d5;
-  const cT = Math.cos(TILT), sT = Math.sin(TILT);
-  const cx = view.cx, cy = view.cy;
-  const Rpx = view.Rpx * (is5D ? 0.84 : 1);
-
-  const math = {
-    viewQ(q){
-      let s = 1;
-      if (is5D) s *= d5 / (d5 - q[4]);
-      s *= d4 / (d4 - q[3]);
-      const x = q[0] * s, y = q[1] * s, z = q[2] * s;
-      return { x: x, y: y * cT - z * sT, z: y * sT + z * cT, s: s };
-    },
-    projView(v){
-      const p = CAM / (CAM - v.z);
-      return [cx + v.x * p * Rpx, cy - v.y * p * Rpx];
-    },
-    projQ(q){
-      const v = math.viewQ(q);
-      const sp = math.projView(v);
-      return [sp[0], sp[1], v.z, v.s];
-    }
-  };
-
-  g.globalCompositeOperation = 'lighter';
-
-  if (geo.kind === 'poly'){
-    const N = geo.verts.length;
-    const q = new Array(N), scr = new Array(N);
-    let extW = 0, extV = 0;
-    for (let i = 0; i < N; i++){
-      const qq = applyM(R, geo.verts[i]);
-      q[i] = qq;
-      const pr = math.projQ(qq);
-      scr[i] = { x: pr[0], y: pr[1], z: pr[2], s: pr[3] };
-      const aw = Math.abs(qq[3]); if (aw > extW) extW = aw;
-      if (is5D){ const av = Math.abs(qq[4]); if (av > extV) extV = av; }
-    }
-    const cW = state.wFrac * extW;
-    const cV = is5D ? state.vFrac * extV : 0;
-    const sec = is5D ? section5D(geo, R, cW, cV, math) : section4D(geo, q, cW, math);
-    metrics.inter = sec.count;
-
-    if (state.mode !== 'flatland') drawPolySkeleton(g, geo, scr, isTrace);
-    drawSectionPoly(g, sec, isTrace);
-  } else {
-    const TU = geo.TU, TV = geo.TV, N = TU * TV;
-    const q = new Array(N), scr = new Array(N);
-    let extW = 0;
-    for (let i = 0; i < N; i++){
-      const qq = applyM(R, geo.pts[i]);
-      q[i] = qq;
-      const pr = math.projQ(qq);
-      scr[i] = { x: pr[0], y: pr[1], z: pr[2], s: pr[3] };
-      const aw = Math.abs(qq[3]); if (aw > extW) extW = aw;
-    }
-    const cW = state.wFrac * (extW || 1);
-    if (state.mode !== 'flatland') drawTorusMesh(g, geo, q, scr, isTrace);
-    const contour = buildTorusContour(geo, q, cW, math);
-    metrics.inter = contour.count;
-    drawTorusContour(g, contour, isTrace);
-  }
-
-  /* switch ping */
-  if (state.pulse > 0.01 && !isTrace){
-    const pr = (1 - state.pulse) * Rpx * 1.55 + 12;
-    g.strokeStyle = 'rgba(236,231,219,' + (0.26 * state.pulse).toFixed(3) + ')';
-    g.lineWidth = 1;
-    g.beginPath(); g.arc(cx, cy, pr, 0, TAU); g.stroke();
-  }
-
-  g.globalCompositeOperation = 'source-over';
-  g.globalAlpha = 1;
-}
-
-/* ═══════════════ simulation step ═══════════════ */
-function step(dt){
-  state.time += dt;
-  let moved = false;
-  const dim = SHAPES[state.shape].dim;
-
-  if (state.autoDrift){
-    for (const ax of AXES){
-      if (ax.dim5 && dim < 5) continue;
-      const sp = state.speeds[ax.id];
-      if (Math.abs(sp) > 1e-4){ state.angles[ax.id] += sp * dt; moved = true; }
-    }
-  }
-  if (state.autoScan){
-    state.scanPhase += state.scanSpeed * dt;
-    state.wFrac = Math.sin(state.scanPhase) * 0.995;
-    if (dim === 5) state.vFrac = Math.sin(state.scanPhase * 0.61 + 1.25) * 0.995;
-    syncSliceUI();
-    moved = true;
-  }
-  if (state.pulse > 0){
-    state.pulse = Math.max(0, state.pulse - dt * 2.4);
-    moved = true;
-  }
-  const isTrace = state.mode === 'trace';
-  if (!isTrace || moved || state.dirtyTrace){
-    render();
-    state.dirtyTrace = false;
-    syncInterReadout();
-  }
-}
-
-let lastT = 0;
-function tick(now){
-  requestAnimationFrame(tick);
-  if (!lastT) lastT = now;
-  let dt = (now - lastT) / 1000;
-  lastT = now;
-  if (dt > 0.06) dt = 0.06;
-  if (dt < 0) dt = 0;
-  step(dt);
-}
-
-/* ═══════════════ DOM refs & sync ═══════════════ */
-const el = {
-  note: $('#note'), noteMain: $('#noteMain'), noteSub: $('#noteSub'),
-  interN: $('#interN'), dragHint: $('#dragHint'),
-  wRange: $('#wRange'), wVal: $('#wVal'), vRange: $('#vRange'), vVal: $('#vVal'), vRow: $('#vRow'),
-  btnScan: $('#btnScan'), btnNote: $('#btnNote'), btnDrift: $('#btnDrift'), btnDrawer: $('#btnDrawer'),
-  btnReset: $('#btnReset'), btnCloseDrawer: $('#btnCloseDrawer'), btnZeroVel: $('#btnZeroVel'),
-  scrim: $('#scrim'), drawer: $('#drawer'), wrap5d: $('#wrap5d'), d5Row: $('#d5Row'),
-  d4Range: $('#d4Range'), d4Val: $('#d4Val'), d5Range: $('#d5Range'), d5Val: $('#d5Val'),
-  scanSpeedRange: $('#scanSpeedRange'), scanSpeedVal: $('#scanSpeedVal'),
-  shapeBtns: $$('.shape'), modeBtns: $$('#modeSeg button'), dragBtns: $$('#dragSeg button')
-};
-
-const NOTE_LINE1 = {
-  tesseract: '테서랙트 — 4차원의 정육면체',
-  cell24: '이십사세포체 — 4차원에만 있는 정다포체',
-  penteract: '펜터랙트 — 5차원의 정육면체',
-  torus: '클리퍼드 토러스 — S³ 위에 놓인 편평한 토러스'
-};
-
-let lastInterShown = -1;
-
-function updateNote(){
-  const id = state.shape;
-  const n = metrics.inter;
-  el.noteMain.textContent = NOTE_LINE1[id];
-  let sub;
-  if (state.mode === 'dual'){
-    if (id === 'torus') sub = 'W 초평면에 비친 단면은 <b>' + n + '</b>개의 점을 지나는 닫힌 곡선의 고리입니다.';
-    else if (id === 'penteract') sub = 'W와 V, 두 초평면이 동시에 잘라낸 3차원 단면 — <b>' + n + '</b>개의 점이 맺혀 있습니다.';
-    else if (id === 'cell24') sub = '사면체와 팔면체가 맞물려 4차원을 채우는 정다포체. W 초평면 위에 <b>' + n + '</b>개의 점이 놓입니다.';
-    else sub = 'W 초평면이 가로지른 자리 — <b>' + n + '</b>개의 점이 3차원 단면을 이루고 있습니다.';
-  } else if (state.mode === 'flatland'){
-    if (id === 'torus') sub = '겉골격을 감추면 빛의 고리만 남습니다 — 3차원의 눈에 비친 토러스 단면.';
-    else sub = '3차원의 눈에는 초평면 단면만 남습니다. 허공에 나타나 비틀리다 스러집니다.';
-  } else {
-    sub = '잔상이 겹겹이 쌓여 고차원 회전의 시간 궤적을 그립니다.';
-  }
-  el.noteSub.innerHTML = sub;
-}
-
-function syncInterReadout(){
-  if (metrics.inter !== lastInterShown){
-    lastInterShown = metrics.inter;
-    el.interN.textContent = String(metrics.inter);
-    updateNote();
-  }
-}
-
-function fmtSigned(v){
-  return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
-}
-
-function paintRange(input){
-  const min = parseFloat(input.min), max = parseFloat(input.max), v = parseFloat(input.value);
-  const p = clamp((v - min) / (max - min), 0, 1) * 100;
-  input.style.setProperty('--p', p.toFixed(1) + '%');
-}
-
-let lastWText = '', lastVText = '';
-function syncSliceUI(){
-  const ws = state.wFrac.toFixed(3);
-  if (el.wRange.value !== ws) el.wRange.value = ws;
-  el.wRange.style.setProperty('--p', ((state.wFrac + 1) * 50).toFixed(1) + '%');
-  const wt = fmtSigned(state.wFrac);
-  if (wt !== lastWText){ lastWText = wt; el.wVal.textContent = wt; }
-
-  const vs = state.vFrac.toFixed(3);
-  if (el.vRange.value !== vs) el.vRange.value = vs;
-  el.vRange.style.setProperty('--p', ((state.vFrac + 1) * 50).toFixed(1) + '%');
-  const vt = fmtSigned(state.vFrac);
-  if (vt !== lastVText){ lastVText = vt; el.vVal.textContent = vt; }
-}
-
-function syncShapeUI(){
-  const dim = SHAPES[state.shape].dim;
-  el.shapeBtns.forEach(b => {
-    const on = b.dataset.shape === state.shape;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  /* 5D-only controls */
-  const is5D = dim === 5;
-  el.vRow.hidden = !is5D;
-  el.wrap5d.hidden = !is5D;
-  el.d5Row.hidden = !is5D;
-  const b5 = el.dragBtns.find(b => b.dataset.drag === '5d');
-  if (b5) b5.disabled = !is5D;
-  if (!is5D && state.dragMode === '5d'){ state.dragMode = '4d'; }
-  syncDragUI();
-}
-
-function syncModeUI(){
-  el.modeBtns.forEach(b => {
-    const on = b.dataset.mode === state.mode;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  updateNote();
-}
-
-function syncDragUI(){
-  el.dragBtns.forEach(b => {
-    const on = b.dataset.drag === state.dragMode;
-    b.classList.toggle('is-on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  const is5D = SHAPES[state.shape].dim === 5;
-  el.dragHint.textContent = state.dragMode === '3d' ? 'DRAG · XY / XZ'
-    : state.dragMode === '4d' ? 'DRAG · XW / YW'
-    : 'DRAG · XV / YV';
-  el.dragHint.title = state.dragMode === '3d' ? 'Shift · ZW'
-    : state.dragMode === '4d' ? 'Shift · ZW'
-    : 'Shift · WV';
-}
-
-function syncDriftUI(){
-  el.btnDrift.classList.toggle('is-on', state.autoDrift);
-  el.btnDrift.setAttribute('aria-pressed', state.autoDrift ? 'true' : 'false');
-}
-
-function syncScanUI(){
-  el.btnScan.classList.toggle('is-on', state.autoScan);
-  el.btnScan.setAttribute('aria-pressed', state.autoScan ? 'true' : 'false');
-}
-
-function syncNoteUI(){
-  el.note.hidden = !state.noteOn;
-  el.btnNote.classList.toggle('is-on', state.noteOn);
-  el.btnNote.setAttribute('aria-pressed', state.noteOn ? 'true' : 'false');
-}
-
-function syncSpeedUI(){
-  for (const ax of AXES){
-    const inp = $('input[data-speed="' + ax.id + '"]', el.drawer);
-    const v = state.speeds[ax.id] || 0;
-    if (inp){ inp.value = v.toFixed(2); paintRange(inp); }
-    const lab = $('[data-speedval="' + ax.id + '"]', el.drawer);
-    if (lab) lab.textContent = fmtSigned(v);
-  }
-  el.d4Range.value = state.d4.toFixed(2); paintRange(el.d4Range);
-  el.d4Val.textContent = state.d4.toFixed(2);
-  el.d5Range.value = state.d5.toFixed(2); paintRange(el.d5Range);
-  el.d5Val.textContent = state.d5.toFixed(2);
-  el.scanSpeedRange.value = state.scanSpeed.toFixed(2); paintRange(el.scanSpeedRange);
-  el.scanSpeedVal.textContent = state.scanSpeed.toFixed(2);
-}
-
-function syncDrawerUI(){
-  const open = state.drawerOpen;
-  el.drawer.classList.toggle('is-open', open);
-  el.drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  try { el.drawer.inert = !open; } catch (e) {}
-  el.scrim.classList.toggle('is-open', open);
-  el.scrim.setAttribute('aria-hidden', open ? 'false' : 'true');
-  el.btnDrawer.classList.toggle('is-on', open);
-  el.btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-
-function syncAll(){
-  syncShapeUI(); syncModeUI(); syncDriftUI(); syncScanUI(); syncNoteUI();
-  syncSpeedUI(); syncSliceUI(); syncDrawerUI();
-  syncInterReadout();
-}
-
-/* ═══════════════ state transitions ═══════════════ */
-function setShape(id){
-  if (!SHAPES[id] || state.shape === id) return;
-  state.shape = id;
-  state.angles = Object.assign({}, SHAPES[id].pose);
-  state.speeds = Object.assign({}, SHAPES[id].speeds);
-  state.pulse = 1;
-  state.traceReset = true; state.dirtyTrace = true;
-  syncShapeUI(); syncSpeedUI(); updateNote();
-  render();
-}
-
-function setMode(m){
-  if (state.mode === m) return;
-  state.mode = m;
-  state.pulse = 0.9;
-  state.traceReset = true; state.dirtyTrace = true;
-  syncModeUI();
-  render();
-}
-
-function setDragMode(m){
-  const is5D = SHAPES[state.shape].dim === 5;
-  if (m === '5d' && !is5D) return;
-  state.dragMode = m;
-  syncDragUI();
-}
-
-function setNoteOn(v){
-  state.noteOn = !!v;
-  syncNoteUI();
-}
-
-function setDrift(v){
-  state.autoDrift = !!v;
-  syncDriftUI();
-}
-
-function setScan(v){
-  state.autoScan = !!v;
-  if (state.autoScan){
-    state.scanPhase = Math.asin(clamp(state.wFrac / 0.995, -1, 1));
-  }
-  syncScanUI();
-}
-
-function setSliceW(v){
-  state.wFrac = clamp(v, -1, 1);
-  state.autoScan = false;
-  syncScanUI(); syncSliceUI(); state.dirtyTrace = true;
-}
-function setSliceV(v){
-  state.vFrac = clamp(v, -1, 1);
-  state.autoScan = false;
-  syncScanUI(); syncSliceUI(); state.dirtyTrace = true;
-}
-
-function setDrawer(open){
-  state.drawerOpen = !!open;
-  syncDrawerUI();
-  if (open){ try { el.btnCloseDrawer.focus({ preventScroll: true }); } catch (e) {} }
-  else { try { el.btnDrawer.focus({ preventScroll: true }); } catch (e) {} }
-}
-
-function resetView(){
-  state.angles = Object.assign({}, SHAPES[state.shape].pose);
-  state.speeds = Object.assign({}, SHAPES[state.shape].speeds);
-  state.d4 = DEFAULTS.d4; state.d5 = DEFAULTS.d5;
-  state.scanSpeed = DEFAULTS.scanSpeed;
-  state.autoDrift = true; state.autoScan = true;
-  state.scanPhase = Math.asin(DEFAULTS.w / 0.995);
-  state.wFrac = DEFAULTS.w; state.vFrac = DEFAULTS.v;
-  state.pulse = 1;
-  state.traceReset = true; state.dirtyTrace = true;
-  syncAll();
-  render();
-}
-
-/* ═══════════════ events ═══════════════ */
-function bindEvents(){
-  el.shapeBtns.forEach(b => b.addEventListener('click', () => setShape(b.dataset.shape)));
-  el.modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  el.dragBtns.forEach(b => b.addEventListener('click', () => setDragMode(b.dataset.drag)));
-
-  el.btnNote.addEventListener('click', () => setNoteOn(!state.noteOn));
-  el.btnDrift.addEventListener('click', () => setDrift(!state.autoDrift));
-  el.btnReset.addEventListener('click', resetView);
-  el.btnDrawer.addEventListener('click', () => setDrawer(!state.drawerOpen));
-  el.btnCloseDrawer.addEventListener('click', () => setDrawer(false));
-  el.scrim.addEventListener('click', () => setDrawer(false));
-  window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.drawerOpen) setDrawer(false); });
-
-  /* slice sliders */
-  el.wRange.addEventListener('input', () => setSliceW(parseFloat(el.wRange.value)));
-  el.vRange.addEventListener('input', () => setSliceV(parseFloat(el.vRange.value)));
-  el.btnScan.addEventListener('click', () => setScan(!state.autoScan));
-
-  /* drawer sliders (delegated input) */
-  el.drawer.addEventListener('input', e => {
-    const t = e.target;
-    if (!t) return;
-    if (t.dataset && t.dataset.speed){
-      const id = t.dataset.speed;
-      const v = parseFloat(t.value);
-      state.speeds[id] = v;
-      paintRange(t);
-      const lab = $('[data-speedval="' + id + '"]', el.drawer);
-      if (lab) lab.textContent = fmtSigned(v);
-      if (Math.abs(v) > 1e-4 && !state.autoDrift){ state.autoDrift = true; syncDriftUI(); }
-      state.dirtyTrace = true;
-    } else if (t === el.d4Range){
-      state.d4 = clamp(parseFloat(t.value), 1.8, 5.2);
-      paintRange(t); el.d4Val.textContent = state.d4.toFixed(2);
-      state.dirtyTrace = true;
-    } else if (t === el.d5Range){
-      state.d5 = clamp(parseFloat(t.value), 2.2, 6.0);
-      paintRange(t); el.d5Val.textContent = state.d5.toFixed(2);
-      state.dirtyTrace = true;
-    } else if (t === el.scanSpeedRange){
-      state.scanSpeed = clamp(parseFloat(t.value), 0.15, 1.3);
-      paintRange(t); el.scanSpeedVal.textContent = state.scanSpeed.toFixed(2);
-    }
-  });
-  el.btnZeroVel.addEventListener('click', () => {
-    state.speeds = Object.assign({}, SHAPES[state.shape].speeds);
-    syncSpeedUI();
-  });
-
-  /* canvas drag rotation */
-  const pointers = new Map();
-  let primaryId = null;
-
-  canvas.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (primaryId === null) primaryId = e.pointerId;
-    canvas.classList.add('grabbing');
-    e.preventDefault();
-  });
-
-  canvas.addEventListener('pointermove', e => {
-    const p = pointers.get(e.pointerId);
-    if (!p) return;
-    const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    p.x = e.clientX; p.y = e.clientY;
-    if (!dx && !dy) return;
-    const is5D = SHAPES[state.shape].dim === 5;
-    const secAxis = is5D ? 'wv' : 'zw';
-    if (pointers.size >= 2 || e.shiftKey){
-      state.angles[secAxis] += dx * 0.0055;
-    } else if (state.dragMode === '3d'){
-      state.angles.xy += dx * 0.0060;
-      state.angles.xz += dy * 0.0060;
-    } else if (state.dragMode === '4d'){
-      state.angles.xw += dx * 0.0060;
-      state.angles.yw += dy * 0.0060;
-    } else {
-      state.angles.xv += dx * 0.0060;
-      state.angles.yv += dy * 0.0060;
-    }
-    state.dirtyTrace = true;
-  });
-
-  const endPointer = e => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.delete(e.pointerId);
-    if (primaryId === e.pointerId){
-      primaryId = pointers.size ? pointers.keys().next().value : null;
-    }
-    if (!pointers.size) canvas.classList.remove('grabbing');
-  };
-  canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', endPointer);
-
-  /* mouse wheel → projection depth d4 */
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    const dir = Math.sign(e.deltaY);
-    state.d4 = clamp(Math.round((state.d4 + dir * 0.12) * 100) / 100, 1.8, 5.2);
-    el.d4Range.value = state.d4.toFixed(2); paintRange(el.d4Range);
-    el.d4Val.textContent = state.d4.toFixed(2);
-    state.dirtyTrace = true;
-  }, { passive: false });
-
-  /* slice slider keyboard nudge keeps auto-scan off (native input events cover it) */
-
-  let rsz = 0;
-  const onResize = () => {
-    cancelAnimationFrame(rsz);
-    rsz = requestAnimationFrame(() => layout());
-  };
-  window.addEventListener('resize', onResize);
-  window.addEventListener('orientationchange', onResize);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
-}
-
-/* ═══════════════ drawer slider rows ═══════════════ */
-function buildAxisRows(){
-  const r4 = $('#rot4'), r5 = $('#rot5');
-  for (const ax of AXES){
-    const row = document.createElement('div');
-    row.className = 'crow';
-    row.innerHTML =
-      '<span class="clab' + (ax.dim5 ? ' vi' : '') + '">' + ax.label + '</span>' +
-      '<input class="rng" type="range" min="-1" max="1" step="0.01" data-speed="' + ax.id + '" aria-label="' + ax.label + ' 회전 속도">' +
-      '<span class="cval" data-speedval="' + ax.id + '">+0.00</span>';
-    (ax.dim5 ? r5 : r4).appendChild(row);
-  }
-}
-
-/* ═══════════════ verification / test API ═══════════════ */
-window.HDIM = {
-  state: state,
-  getMetrics(){ return {
-    shape: state.shape, mode: state.mode, dragMode: state.dragMode,
-    wFrac: state.wFrac, vFrac: state.vFrac, d4: state.d4, d5: state.d5,
-    inter: metrics.inter, shapes: Object.assign({}, state.angles),
-    autoDrift: state.autoDrift, autoScan: state.autoScan, renderCount: renderCount,
-    noteOn: state.noteOn, drawerOpen: state.drawerOpen, pulse: state.pulse
-  }; },
-  setShape, setMode, setDragMode, setNoteOn, setDrift, setScan, setSliceW, setSliceV, setDrawer, resetView,
-  setAngles(o){ Object.assign(state.angles, o); state.dirtyTrace = true; },
-  setSpeeds(o){ Object.assign(state.speeds, o); syncSpeedUI(); },
-  setD4(v){ state.d4 = clamp(v, 1.8, 5.2); syncSpeedUI(); },
-  setD5(v){ state.d5 = clamp(v, 2.2, 6.0); syncSpeedUI(); },
-  step(dt){ step(dt); },
-  render(){ render(); syncInterReadout(); },
-  pixelStats(){
-    const w = canvas.width, h = canvas.height;
-    const d = c2d.getImageData(0, 0, w, h).data;
-    let lit = 0, sum = 0, maxL = 0;
-    const stepN = 4 * 7; /* sample every 7th pixel */
-    for (let i = 0; i < d.length; i += stepN){
-      const l = (d[i] + d[i + 1] + d[i + 2]) / 3;
-      sum += l; if (l > 40) lit++; if (l > maxL) maxL = l;
-    }
-    const total = Math.floor(d.length / stepN);
-    return { w: w, h: h, lit: lit, total: total, litFrac: lit / total, mean: sum / total, maxL: maxL };
-  },
-  sample(xFrac, yFrac){
-    const w = canvas.width, h = canvas.height;
-    const x = Math.round(xFrac * (w - 1)), y = Math.round(yFrac * (h - 1));
-    const d = c2d.getImageData(x, y, 1, 1).data;
-    return [d[0], d[1], d[2]];
-  }
-};
-
-/* ═══════════════ init ═══════════════ */
-function init(){
-  buildGeometries();
-  buildSprite();
-  buildAxisRows();
-  bindEvents();
-  syncAll();
-  layout();
-  requestAnimationFrame(tick);
-}
-
-init();
+  var cur = function () { return document.documentElement.getAttribute('data-lang') === 'kr' ? 'kr' : 'en'; };
+  setT(cur());
+  document.addEventListener('langchange', function () { setT(cur()); });
 })();
 </script>
 </body>
