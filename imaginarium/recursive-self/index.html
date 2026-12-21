@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>03 · Recursive Self — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 03 · Recursive Self — 이지환(Lee Ji Hwan)의 인터랙티브 지각 실험. 재귀적 인식을 통한 자아 유지. 자기 참조(LOOP), 관측자 역설(PARADOX), 붕괴와 임계(THRESHOLD) 세 가지 모드에서 자기 피드백과 외부 섭동으로 자아가 찢어지고 제 형태로 되돌아오는 과정을 관측한다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/recursive-self/">
+<meta property="og:title" content="03 · Recursive Self — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="재귀적 인식을 통한 자아 유지 — 외부 섭동이 자아의 껍질을 찢고, 자기 피드백이 흩어진 조각을 제 자리로 되돌린다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/recursive-self/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/recursive-self/#page","url":"https://studio-ezy.com/imaginarium/recursive-self/","name":"03 · Recursive Self — Imaginarium — Lee Ji Hwan (이지환)","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 03 — RECURSIVE SELF
+   재귀적 인식을 통한 자아 유지 (Recursive Self)
+   studio-ezy.com 다크 룸 미술관의 결. 배경은 #0A0908의 어둠과
+   50% 44%에서 은은하게 떠오르는 공간 조명뿐. 둥근 캡슐도, 유리 상자도,
+   네온 그림자도 없다. 1px 헤어라인과 액티브 밑줄만 남은 벽면 라벨.
+   자아 핵·주 관측선 #ECE7DB · 재귀 피드백 공명 #C69D6B ·
+   이전 루프의 잔상 #B4AEA4 · 외부 섭동·경계 해체 #6A686E.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:grab;
+  background:transparent;
+}
+#stage.grabbing{ cursor:grabbing; }
+body[data-mode="paradox"] #stage{ cursor:crosshair; }
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three recursion modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10.5px, 3vw, 13px); line-height:1;
+  letter-spacing:.09em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.05em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & self-feedback instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:262px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 42px; width:42px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 46px; width:46px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* auto-shock period — four quiet underlined steps in one hairline box */
+.seg4{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg4 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); font:400 13px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.seg4 button + button{ border-left:1px solid var(--hair-soft); }
+.seg4 button span{ font:400 10px/1 var(--sans); color:var(--ink-4); margin-left:2px; }
+.seg4 button:hover{ color:var(--ink-2); }
+.seg4 button.is-on{ color:rgba(var(--ink),.97); }
+.seg4 button.is-on span{ color:var(--ink-3); }
+.seg4 button.is-on::after{
+  content:""; position:absolute; left:24%; right:24%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:290px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:48px; width:48px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7.5px; letter-spacing:.05em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:10px; letter-spacing:.04em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.02em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:38px; width:38px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg4 button, .tbtn{ transition:none; }
+}
+</style>
+</head>
+<body data-mode="loop">
+<canvas id="stage" aria-label="IMAGINARIUM 03 — 재귀적 자아 유지 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">03 · RECURSIVE SELF</span>
+        <a class="back" href="../" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="재귀 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="loop" aria-selected="true"><span class="sn">LOOP</span><span class="sm">자기 참조</span></button>
+      <button class="shape" type="button" role="tab" data-mode="paradox" aria-selected="false"><span class="sn">PARADOX</span><span class="sm">관측자 역설</span></button>
+      <button class="shape" type="button" role="tab" data-mode="threshold" aria-selected="false"><span class="sn">THRESHOLD</span><span class="sm">붕괴와 임계</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol">
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" for="feedbackRange">SELF-FEEDBACK</label>
+        <input id="feedbackRange" class="rng" type="range" min="0" max="100" step="1" value="78" aria-label="SELF-FEEDBACK 자기 피드백">
+        <output id="feedbackVal" class="val" for="feedbackRange">78%</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>재귀 깊이 <span class="unit">RECURSION DEPTH</span><span class="sub">1 – 12</span></h3>
+      <div class="crow">
+        <span class="clab">DEPTH</span>
+        <input id="depthRange" class="rng" type="range" min="1" max="12" step="1" value="8" aria-label="재귀 깊이">
+        <span class="cval" id="depthVal">08</span>
+      </div>
+      <p class="dnote">자기 자신을 안팎으로 중첩해 관측하는 껍질의 수. 깊을수록 외부 충격 뒤 빨리 제 형태로 복원하고 응집도가 높아집니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>피드백 복원력 <span class="unit">RESILIENCE</span><span class="sub">PERCENT</span></h3>
+      <div class="crow">
+        <span class="clab">FDBK</span>
+        <input id="resilRange" class="rng" type="range" min="0" max="100" step="1" value="55" aria-label="피드백 복원력">
+        <span class="cval" id="resilVal">55%</span>
+      </div>
+      <p class="dnote">찢어진 껍질을 원래 자리로 끌어당기는 되먹임의 세기. 낮추면 충격의 흔들림이 오래 남습니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>외부 섭동 강도 <span class="unit">PERTURBATION</span><span class="sub">PERCENT</span></h3>
+      <div class="crow">
+        <span class="clab">FORCE</span>
+        <input id="pertRange" class="rng" type="range" min="0" max="100" step="1" value="65" aria-label="외부 섭동 강도">
+        <span class="cval" id="pertVal">65%</span>
+      </div>
+      <p class="dnote">화면을 누르거나 드래그할 때 가해지는 충격과 왜곡 벡터의 크기. 타자의 시선이 닿을 때의 흔들림에도 함께 작용합니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>자동 충격 주기 <span class="unit">AUTO SHOCK</span><span class="sub">PERIOD</span></h3>
+      <div class="seg4" id="shockSeg" role="group" aria-label="자동 충격 주기">
+        <button type="button" data-sec="0" class="is-on" aria-pressed="true">OFF</button>
+        <button type="button" data-sec="6" aria-pressed="false">6<span>초</span></button>
+        <button type="button" data-sec="3" aria-pressed="false">3<span>초</span></button>
+        <button type="button" data-sec="1.5" aria-pressed="false">1.5<span>초</span></button>
+      </div>
+      <p class="dnote">일정 주기로 무작위 방향에서 외부 섭동을 가해 자아의 복원력을 계속 시험합니다.</p>
+    </section>
+
+    <p class="dnote">화면을 누르거나 드래그하면 그 자리에 외부 섭동이 가해집니다. 깊이와 피드백을 바꾸며 찢어짐과 복원이 어떻게 달라지는지 직접 견뎌 보세요.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const frac = (x) => x - Math.floor(x);
+const pad2 = (n) => String(n).padStart(2, '0');
+
+const COL = {
+  ivory: [236, 231, 219],
+  bronze: [198, 157, 107],
+  silver: [180, 174, 164],
+  slate: [106, 104, 110]
+};
+const mixc = (a, b, t) => [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
+const css = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a <= 0 ? 0 : (a >= 1 ? 1 : Math.round(a * 1000) / 1000)) + ')';
+
+function rng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s |= 0; s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ═══════════════ state ═══════════════ */
+const NSIDE = 8;
+const RATIO = 0.79;
+const MAXD = 12;
+const CRIT = 0.35;
+
+const DEF = { depth: 8, feedback: 0.78, resil: 0.55, pert: 0.65, auto: 0 };
+const S = {
+  mode: 'loop',
+  depth: DEF.depth, feedback: DEF.feedback, resil: DEF.resil, pert: DEF.pert, auto: DEF.auto,
+  note: true,
+  T: 0, lastUser: -99, lastShock: -99, lastDragShock: -99,
+  w: 0, h: 0, dpr: 1, cx: 0, cy: 0, R0: 136,
+  coh: 0.85, disturb: 0,
+  twist: 0, gazeG: 0,
+  loops: 0, loopPhase: 0
+};
+
+/* vertex shells: 12 shells × 8 vertices. ox/oy = offset from rest, vx/vy = velocity, rx/ry = rest */
+const V = [];
+for (let i = 0; i < MAXD; i++) {
+  const sh = [];
+  for (let k = 0; k < NSIDE; k++) sh.push({ ox: 0, oy: 0, vx: 0, vy: 0, rx: 0, ry: 0 });
+  V.push(sh);
+}
+
+const gaze = { x: 0, y: 0, tx: 0, ty: 0, ptrT: -99 };
+const ripples = [];
+const bursts = [];
+const ghost = [];
+let dragAcc = 0;
+
+/* scattered fragments for THRESHOLD mode */
+const FRAG = [];
+(function () {
+  const r = rng(30303);
+  for (let i = 0; i < 112; i++) {
+    FRAG.push({
+      a: r() * TAU,
+      r0: 0.18 + Math.pow(r(), 0.75) * 1.14,
+      spd: (0.12 + r() * 0.40) * (i % 2 ? 1 : -1),
+      ph: r() * TAU,
+      rr: 0,
+      size: 0.9 + r() * 1.5,
+      shard: r() < 0.30,
+      rot: r() * TAU,
+      w: 0.5 + r() * 1.2,
+      mix: r()
+    });
+  }
+})();
+
+/* ═══════════════ canvas ═══════════════ */
+const cv = $('#stage');
+const ctx = cv.getContext('2d');
+
+function resize() {
+  const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+  S.w = w; S.h = h;
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(w * S.dpr);
+  cv.height = Math.round(h * S.dpr);
+  cv.style.width = w + 'px';
+  cv.style.height = h + 'px';
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  S.R0 = Math.min(w * 0.36, h * 0.265);
+  S.cx = w * 0.5;
+  S.cy = h * (w > h ? 0.47 : 0.443);
+  for (let i = 0; i < FRAG.length; i++) {
+    if (!FRAG[i].rr) FRAG[i].rr = S.R0 * FRAG[i].r0;
+  }
+}
+window.addEventListener('resize', () => { resize(); });
+
+/* ═══════════════ recursive geometry ═══════════════ */
+function gfOf() { return (S.depth - 1) / 11; }
+function shellRad(i) { return S.R0 * Math.pow(RATIO, i) * (1 + 0.013 * Math.sin(S.T * 0.8 - i * 0.55)); }
+function shellRot(i) {
+  const D = Math.max(1, S.depth);
+  const dir = (i % 2 === 0) ? 1 : -1;
+  const spin = S.T * 0.05 * dir * (0.55 + 0.45 * ((i % 3) === 0 ? 1 : 0.35));
+  const tw = S.twist * (1.15 - 0.55 * (i / Math.max(1, D - 1)));
+  return i * 0.215 + spin + tw;
+}
+function restAt(i, k) {
+  const r = Math.pow(RATIO, i) * (S.R0 || 1);
+  const a = k / NSIDE * TAU + i * 0.215;
+  return [S.cx + Math.cos(a) * r, S.cy + Math.sin(a) * r];
+}
+
+function resetVerts() {
+  for (let i = 0; i < MAXD; i++) {
+    const sh = V[i];
+    for (let k = 0; k < NSIDE; k++) {
+      const v = sh[k];
+      v.ox = 0; v.oy = 0; v.vx = 0; v.vy = 0;
+      const p = restAt(i, k);
+      v.rx = p[0]; v.ry = p[1];
+    }
+  }
+}
+
+/* ═══════════════ physics · recursive self-reference ═══════════════ */
+function stepPhysics(dt) {
+  const D = S.depth;
+  const gf = gfOf();
+  const fb = S.feedback;
+  const fbF = smooth(0.03, 0.45, fb);
+  const kBase = lerp(2.4, 48, Math.pow(gf, 0.85)) * lerp(0.5, 1.8, S.resil);
+  const loose = 1 - fbF;
+  const couple = 26 * fbF;
+
+  for (let i = 0; i < D; i++) {
+    const sh = V[i];
+    const innerAnchor = 1 + 0.45 * (1 - i / Math.max(1, D - 1));
+    const ki = kBase * fbF * innerAnchor;
+    const damp = 2 * Math.sqrt(Math.max(0.01, ki)) * (0.46 + 0.26 * (1 - gf));
+    const rr = shellRad(i);
+    const rot = shellRot(i);
+    for (let k = 0; k < NSIDE; k++) {
+      const v = sh[k];
+      const a = k / NSIDE * TAU + rot;
+      v.rx = S.cx + Math.cos(a) * rr;
+      v.ry = S.cy + Math.sin(a) * rr;
+
+      let ax = -ki * v.ox - damp * v.vx;
+      let ay = -ki * v.oy - damp * v.vy;
+
+      /* the observer shell feeds its deformation back into its neighbours */
+      let nx = 0, ny = 0, cnt = 0;
+      if (i > 0) { nx += V[i - 1][k].ox; ny += V[i - 1][k].oy; cnt++; }
+      if (i < D - 1) { nx += V[i + 1][k].ox; ny += V[i + 1][k].oy; cnt++; }
+      if (cnt) { nx /= cnt; ny /= cnt; ax += (nx - v.ox) * couple; ay += (ny - v.oy) * couple; }
+
+      /* ambient tremor + slow observation wave */
+      const trem = (0.9 + 9.0 * (1 - gf) * (1.5 - fb)) * (0.35 + 0.65 * fb);
+      ax += (Math.random() - 0.5) * trem * 2;
+      ay += (Math.random() - 0.5) * trem * 2;
+      const wv = Math.sin(S.T * 0.9 + i * 0.7 + k * 0.9);
+      ax += wv * 5.5 * (1 - 0.55 * gf);
+      ay += wv * 3.2 * (1 - 0.55 * gf);
+
+      /* recursion cut: everything drifts outward into loose fragments */
+      if (loose > 0.001) {
+        const dx = v.rx - S.cx, dy = v.ry - S.cy;
+        const dd = Math.hypot(dx, dy) || 1;
+        const sw = (k % 2) ? 1 : -1;
+        ax += (dx / dd) * loose * 85 + (-dy / dd) * loose * 32 * sw;
+        ay += (dy / dd) * loose * 85 + (dx / dd) * loose * 32 * sw;
+        ax += (Math.random() - 0.5) * loose * 230 - v.vx * loose * 1.5;
+        ay += (Math.random() - 0.5) * loose * 230 - v.vy * loose * 1.5;
+      }
+
+      v.vx += ax * dt; v.vy += ay * dt;
+      v.ox += v.vx * dt; v.oy += v.vy * dt;
+      const o = Math.hypot(v.ox, v.oy), lim = S.R0 * 2.5;
+      if (o > lim) { v.ox *= lim / o; v.oy *= lim / o; v.vx *= 0.4; v.vy *= 0.4; }
+    }
+  }
+}
+
+function stepFragments(dt) {
+  const conv = smooth(0.24, 0.52, S.coh);
+  for (let i = 0; i < FRAG.length; i++) {
+    const f = FRAG[i];
+    f.a += dt * f.spd * (0.35 + 1.1 * conv);
+    const inR = S.R0 * f.r0 * 0.94;
+    const outR = S.R0 * (1.30 + 0.72 * f.r0) + Math.sin(S.T * 0.6 * f.w + f.ph) * S.R0 * 0.10 * (1 - conv);
+    const target = lerp(inR, outR, 1 - conv);
+    f.rr += (target - f.rr) * clamp(dt * (conv > 0.5 ? 2.2 : 1.4), 0, 1);
+  }
+}
+
+/* ═══════════════ measurement · coherence ═══════════════ */
+function measure() {
+  const D = S.depth;
+  let so = 0, sv = 0, n = 0;
+  for (let i = 0; i < D; i++) {
+    const sh = V[i];
+    const w = 1 - 0.42 * (i / Math.max(1, D - 1));
+    for (let k = 0; k < NSIDE; k++) {
+      const v = sh[k];
+      so += (Math.hypot(v.ox, v.oy) / S.R0) * w;
+      sv += (Math.hypot(v.vx, v.vy) / S.R0) * w;
+      n += w;
+    }
+  }
+  const dm = so / n, sp = sv / n;
+  const live = clamp(1 - dm * 2.2, 0, 1);
+  const gf = gfOf();
+  const struct = smooth(0.04, 0.40, S.feedback) * (0.58 + 0.42 * gf);
+  return { coh: clamp(struct * live, 0, 1), dm: dm, sp: sp, struct: struct, live: live, gf: gf };
+}
+
+/* ═══════════════ external perturbation ═══════════════ */
+function shockAt(x, y, strength, silent) {
+  const st = (strength == null ? 1 : strength) * S.pert;
+  S.lastShock = S.T;
+  if (ripples.length > 22) ripples.shift();
+  ripples.push({ x: x, y: y, t0: S.T, s: clamp(0.4 + 0.6 * st, 0, 1.4) });
+  const D = S.depth;
+  const imp = 650 * st * (0.55 + 0.45 * clamp(S.R0 / 150, 0.7, 1.6));
+  for (let i = 0; i < D; i++) {
+    const sh = V[i];
+    for (let k = 0; k < NSIDE; k++) {
+      const v = sh[k];
+      const dx = v.rx - x, dy = v.ry - y;
+      const d = Math.hypot(dx, dy);
+      const fall = Math.exp(-d / (S.R0 * 0.72)) + 0.16;
+      const ux = d > 0.001 ? dx / d : Math.cos(k);
+      const uy = d > 0.001 ? dy / d : Math.sin(k);
+      v.vx += (ux - uy * 0.42) * imp * fall + (Math.random() - 0.5) * imp * 0.18 * fall;
+      v.vy += (uy + ux * 0.42) * imp * fall + (Math.random() - 0.5) * imp * 0.18 * fall;
+    }
+  }
+  if (!silent) SND.shock(strength == null ? 1 : strength);
+}
+
+/* ═══════════════ drawing ═══════════════ */
+function pushGhost(P) {
+  if (!P || !P.length) return;
+  const copy = (row) => row.map((p) => ({ x: p.x, y: p.y }));
+  ghost.push({ t: S.T, pts: copy(P[0]), pts2: P[1] ? copy(P[1]) : null });
+  while (ghost.length > 96 || (ghost.length > 2 && ghost[0].t < S.T - 4)) ghost.shift();
+}
+
+function drawGhost(alphaMul) {
+  if (ghost.length < 2) return;
+  const target = S.T - 0.34;
+  let g = ghost[0];
+  for (let i = ghost.length - 1; i >= 0; i--) { if (ghost[i].t <= target) { g = ghost[i]; break; } }
+  if (!g) return;
+  ctx.beginPath();
+  for (let k = 0; k < NSIDE; k++) { const p = g.pts[k]; if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
+  ctx.closePath();
+  ctx.strokeStyle = css(COL.silver, 0.30 * alphaMul);
+  ctx.lineWidth = 0.9; ctx.stroke();
+  if (g.pts2) {
+    ctx.beginPath();
+    for (let k = 0; k < NSIDE; k++) { const p = g.pts2[k]; if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
+    ctx.closePath();
+    ctx.strokeStyle = css(COL.silver, 0.16 * alphaMul);
+    ctx.lineWidth = 0.8; ctx.stroke();
+  }
+}
+
+function drawOrbit() {
+  const R = S.R0 * 1.13;
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, R, 0, TAU);
+  ctx.strokeStyle = css(COL.slate, 0.13); ctx.lineWidth = 0.7; ctx.stroke();
+  for (let k = 0; k < 8; k++) {
+    const t = k / 8 * TAU;
+    const r1 = R + 4, r2 = R + (k === 0 ? 11 : 8);
+    ctx.beginPath();
+    ctx.moveTo(S.cx + Math.cos(t) * r1, S.cy + Math.sin(t) * r1);
+    ctx.lineTo(S.cx + Math.cos(t) * r2, S.cy + Math.sin(t) * r2);
+    ctx.strokeStyle = css(COL.slate, 0.32); ctx.lineWidth = 0.8; ctx.stroke();
+  }
+  const a = S.T * 0.55;
+  const hx = S.cx + Math.cos(a) * R, hy = S.cy + Math.sin(a) * R;
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, R, a - 0.42, a);
+  ctx.strokeStyle = css(COL.bronze, 0.42); ctx.lineWidth = 1.0; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(hx, hy); ctx.lineTo(S.cx + Math.cos(a) * (R - 15), S.cy + Math.sin(a) * (R - 15));
+  ctx.strokeStyle = css(COL.bronze, 0.32); ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx, hy, 2.4, 0, TAU); ctx.fillStyle = css(COL.bronze, 0.9); ctx.fill();
+}
+
+function drawSelf() {
+  const D = S.depth;
+  const fbF = smooth(0.03, 0.42, S.feedback);
+  const coh = S.coh;
+  const edgeVis = S.mode === 'threshold' ? smooth(0.22, 0.50, coh) : (0.10 + 0.90 * fbF);
+  const lwBase = S.w > 700 ? 1.20 : 1.0;
+  const P = [];
+  for (let i = 0; i < D; i++) {
+    const row = [];
+    for (let k = 0; k < NSIDE; k++) {
+      const v = V[i][k];
+      row.push({ x: v.rx + v.ox, y: v.ry + v.oy });
+    }
+    P.push(row);
+  }
+
+  /* self-reference links — the bronze loop that re-reads the shell inside it */
+  const linkA = (S.mode === 'threshold' ? edgeVis : (0.25 + 0.75 * fbF)) * (0.10 + 0.26 * fbF);
+  ctx.lineWidth = 0.7;
+  for (let i = 0; i < D - 1; i++) {
+    for (let k = 0; k < NSIDE; k++) {
+      const wave = 0.5 + 0.5 * Math.sin(S.T * 1.7 - i * 0.72 + k * 0.785);
+      ctx.beginPath();
+      ctx.moveTo(P[i][k].x, P[i][k].y);
+      ctx.lineTo(P[i + 1][k].x, P[i + 1][k].y);
+      ctx.strokeStyle = css(COL.bronze, clamp(linkA * (0.22 + 0.78 * wave), 0, 1));
+      ctx.stroke();
+    }
+  }
+
+  /* shells, inner → outer */
+  for (let i = D - 1; i >= 0; i--) {
+    const t = D > 1 ? i / (D - 1) : 0;
+    const col = mixc(COL.ivory, COL.bronze, t * 0.88);
+    const alpha = (0.95 - 0.48 * t) * edgeVis;
+    const lw = lerp(lwBase * 1.1, lwBase * 0.72, t);
+    const sh = V[i];
+    for (let k = 0; k < NSIDE; k++) {
+      const a = P[i][k], b = P[i][(k + 1) % NSIDE];
+      const va = sh[k], vb = sh[(k + 1) % NSIDE];
+      const oa = Math.hypot(va.ox, va.oy) / S.R0, ob = Math.hypot(vb.ox, vb.oy) / S.R0;
+      const e = clamp(((oa + ob) * 0.5) / 0.26, 0, 1);
+      if (e > 0.24) {
+        const gap = ((e - 0.24) / 0.76) * 0.68;
+        const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (mx - a.x) * (1 - gap), a.y + (my - a.y) * (1 - gap));
+        ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + (mx - b.x) * (1 - gap), b.y + (my - b.y) * (1 - gap));
+        ctx.strokeStyle = css(mixc(col, COL.slate, smooth(0.24, 0.75, e)), clamp(alpha * (0.55 + 0.45 * (1 - e)), 0, 1));
+        ctx.lineWidth = lw; ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = css(col, clamp(alpha, 0, 1));
+        ctx.lineWidth = lw; ctx.stroke();
+      }
+    }
+    for (let k = 0; k < NSIDE; k++) {
+      const v = sh[k], p = P[i][k];
+      const o = Math.hypot(v.ox, v.oy) / S.R0;
+      const e2 = clamp(o / 0.30, 0, 1);
+      const r = lerp(2.2, 1.25, t) * (S.w > 700 ? 1.15 : 1) * (0.7 + 0.4 * (1 - e2));
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU);
+      ctx.fillStyle = css(mixc(col, COL.slate, smooth(0.2, 0.8, e2)), clamp((0.76 - 0.24 * t) * (0.45 + 0.55 * edgeVis), 0, 1));
+      ctx.fill();
+    }
+  }
+  return P;
+}
+
+function drawCore() {
+  const cf = smooth(0.02, 0.4, S.feedback);
+  const pulse = 1 + 0.16 * Math.sin(S.T * 2.2);
+  const cr = clamp(S.R0 * 0.032, 2.4, 7.5) * (0.5 + 0.5 * cf) * pulse;
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, cr, 0, TAU);
+  ctx.fillStyle = css(mixc(COL.ivory, COL.slate, 1 - cf), 0.35 + 0.62 * cf); ctx.fill();
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, cr * 2.5, 0, TAU);
+  ctx.strokeStyle = css(COL.ivory, 0.30 * cf); ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath();
+  for (let k = 0; k < 4; k++) {
+    const a = k / 4 * TAU + S.T * 0.25;
+    ctx.moveTo(S.cx + Math.cos(a) * cr * 3.3, S.cy + Math.sin(a) * cr * 3.3);
+    ctx.lineTo(S.cx + Math.cos(a) * cr * 4.3, S.cy + Math.sin(a) * cr * 4.3);
+  }
+  ctx.strokeStyle = css(COL.ivory, 0.42 * cf); ctx.lineWidth = 0.8; ctx.stroke();
+  /* signal ring contracting from the outer shell back into the core */
+  const period = 1.5 + 0.08 * S.depth;
+  const ph = frac(S.T / period);
+  const rr = Math.max(0.1, (1 - ph) * S.R0 * 1.04);
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, rr, 0, TAU);
+  ctx.strokeStyle = css(COL.bronze, (0.05 + 0.15 * ph) * (1 - ph * 0.3) * cf); ctx.lineWidth = 0.8; ctx.stroke();
+}
+
+function drawRipples() {
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i]; const age = S.T - rp.t0;
+    if (age < 0 || age > 1.15) { ripples.splice(i, 1); continue; }
+    const u = age / 1.15;
+    const rad = 8 + u * (S.R0 * 1.25) * (0.7 + 0.5 * rp.s);
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, rad, 0, TAU);
+    ctx.strokeStyle = css(COL.slate, (1 - u) * (1 - u) * 0.62); ctx.lineWidth = 1.0; ctx.stroke();
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, rad * 0.55, 0, TAU);
+    ctx.strokeStyle = css(COL.slate, (1 - u) * 0.26); ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const a = k / 8 * TAU + rp.s;
+      ctx.moveTo(rp.x + Math.cos(a) * (rad + 3), rp.y + Math.sin(a) * (rad + 3));
+      ctx.lineTo(rp.x + Math.cos(a) * (rad + 9), rp.y + Math.sin(a) * (rad + 9));
+    }
+    ctx.strokeStyle = css(COL.slate, (1 - u) * 0.4); ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, 2.2, 0, TAU); ctx.fillStyle = css(COL.slate, (1 - u) * 0.6); ctx.fill();
+  }
+}
+
+function drawBursts() {
+  for (let i = 0; i < bursts.length; i++) {
+    const b = bursts[i]; const age = S.T - b.t0;
+    if (age < 0 || age > 1.35) continue;
+    const u = age / 1.35;
+    const r = S.R0 * (0.5 + 0.9 * u);
+    const col = b.kind === 'gold' ? COL.bronze : COL.slate;
+    ctx.beginPath(); ctx.arc(S.cx, S.cy, r, 0, TAU);
+    ctx.strokeStyle = css(col, (1 - u) * (1 - u) * 0.55); ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  for (let i = bursts.length - 1; i >= 0; i--) { if (S.T - bursts[i].t0 > 1.4) bursts.splice(i, 1); }
+}
+
+function drawLoop() {
+  drawOrbit();
+  drawGhost(1);
+  const P = drawSelf();
+  pushGhost(P);
+  drawCore();
+  drawBursts();
+  drawRipples();
+}
+
+function drawParadox() {
+  const g = S.gazeG;
+  drawGhost(0.75);
+  const dx = gaze.x - S.cx, dy = gaze.y - S.cy;
+  const gd = Math.hypot(dx, dy) || 1;
+  const ux = dx / gd, uy = dy / gd;
+
+  /* receding mirror corridor on the far side of the self */
+  if (g > 0.015) {
+    for (let r = 2; r >= 0; r--) {
+      const sc = Math.pow(0.52, r + 1);
+      const dist = S.R0 * (1.12 + 0.46 * r);
+      const ox = S.cx - ux * dist, oy = S.cy - uy * dist;
+      ctx.save();
+      ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.translate(-S.cx, -S.cy);
+      for (let i = Math.max(0, S.depth - 3); i >= 0; i--) {
+        const rr = shellRad(i), rot = shellRot(i);
+        ctx.beginPath();
+        for (let k = 0; k <= NSIDE; k++) {
+          const a = k / NSIDE * TAU + rot;
+          const px = S.cx + Math.cos(a) * rr, py = S.cy + Math.sin(a) * rr;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = css(mixc(COL.silver, COL.bronze, r * 0.5), g * (0.36 - 0.08 * r) * (0.6 + 0.4 * (1 - Math.min(1, i / 3))));
+        ctx.lineWidth = 0.9 / sc; ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  const P = drawSelf();
+  pushGhost(P);
+
+  if (g > 0.015) {
+    /* double protective boundary raised while the gaze is close */
+    for (let b = 0; b < 2; b++) {
+      const rr = S.R0 * (b === 0 ? (1.05 + 0.05 * g) : (1.13 + 0.10 * g));
+      const rot = shellRot(0) + (b === 0 ? 0.10 : -0.12) * g * (b === 0 ? 1 : 1.6);
+      ctx.beginPath();
+      for (let k = 0; k <= NSIDE; k++) {
+        const a = k / NSIDE * TAU + rot;
+        const px = S.cx + Math.cos(a) * rr, py = S.cy + Math.sin(a) * rr;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = css(b === 0 ? COL.ivory : COL.bronze, g * (b === 0 ? 0.50 : 0.42));
+      ctx.lineWidth = b === 0 ? 1.05 : 0.85; ctx.stroke();
+    }
+    /* mirror twin of the whole recursive self across the gaze axis */
+    for (let i = S.depth - 1; i >= 0; i--) {
+      const t = S.depth > 1 ? i / (S.depth - 1) : 0;
+      ctx.beginPath();
+      for (let k = 0; k <= NSIDE; k++) {
+        const p = P[i][k % NSIDE];
+        const rx0 = p.x - S.cx, ry0 = p.y - S.cy;
+        const dot = rx0 * ux + ry0 * uy;
+        const fx = S.cx + (2 * dot * ux - rx0), fy = S.cy + (2 * dot * uy - ry0);
+        if (k === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = css(COL.silver, g * (0.46 - 0.20 * t));
+      ctx.lineWidth = lerp(1.0, 0.72, t); ctx.stroke();
+    }
+  }
+
+  drawCore();
+
+  /* the gaze itself */
+  ctx.beginPath();
+  ctx.moveTo(gaze.x, gaze.y); ctx.lineTo(S.cx, S.cy);
+  ctx.setLineDash([2, 6]);
+  ctx.strokeStyle = css(COL.slate, 0.22 + 0.34 * g); ctx.lineWidth = 0.9; ctx.stroke();
+  ctx.setLineDash([]);
+  const gr = 15 + 6 * g;
+  ctx.beginPath(); ctx.arc(gaze.x, gaze.y, gr, 0, TAU);
+  ctx.strokeStyle = css(mixc(COL.slate, COL.ivory, g * 0.7), 0.55 + 0.35 * g); ctx.lineWidth = 1.0; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(gaze.x - gr - 5, gaze.y); ctx.lineTo(gaze.x - gr + 3, gaze.y);
+  ctx.moveTo(gaze.x + gr - 3, gaze.y); ctx.lineTo(gaze.x + gr + 5, gaze.y);
+  ctx.moveTo(gaze.x, gaze.y - gr - 5); ctx.lineTo(gaze.x, gaze.y - gr + 3);
+  ctx.moveTo(gaze.x, gaze.y + gr - 3); ctx.lineTo(gaze.x, gaze.y + gr + 5);
+  ctx.strokeStyle = css(COL.slate, 0.75); ctx.lineWidth = 0.9; ctx.stroke();
+  ctx.beginPath(); ctx.arc(gaze.x, gaze.y, 1.6, 0, TAU); ctx.fillStyle = css(COL.slate, 0.85); ctx.fill();
+  ctx.font = '500 ' + (S.w > 700 ? 9 : 8) + 'px "JetBrains Mono", ui-monospace, monospace';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(10,9,8,.85)';
+  ctx.strokeText('GAZE', gaze.x + gr + 8, gaze.y - 6);
+  ctx.fillStyle = css(COL.slate, 0.88); ctx.fillText('GAZE', gaze.x + gr + 8, gaze.y - 6);
+
+  drawBursts();
+  drawRipples();
+}
+
+function drawFragments() {
+  const conv = smooth(0.24, 0.52, S.coh);
+  const colIn = mixc(COL.bronze, COL.ivory, 0.35);
+  const colOut = mixc(COL.slate, COL.silver, 0.30);
+  for (let i = 0; i < FRAG.length; i++) {
+    const f = FRAG[i];
+    const jit = (1 - conv) * 0.42 * Math.sin(S.T * (0.5 + f.w * 0.6) + f.ph);
+    const a = f.a + jit;
+    const px = S.cx + Math.cos(a) * f.rr, py = S.cy + Math.sin(a) * f.rr;
+    const col = mixc(colOut, mixc(colIn, COL.ivory, f.mix * 0.6), clamp(conv * 1.15, 0, 1));
+    const al = 0.26 + 0.66 * conv;
+    const sz = f.size * (0.72 + 0.50 * conv) * (S.w > 700 ? 1.1 : 1);
+    if (f.shard) {
+      const ta = a + Math.PI / 2 + f.rot + S.T * f.spd * 1.4;
+      const ex = Math.cos(ta) * sz * 2.4, ey = Math.sin(ta) * sz * 2.4;
+      ctx.beginPath(); ctx.moveTo(px - ex, py - ey); ctx.lineTo(px + ex, py + ey);
+      ctx.strokeStyle = css(col, al); ctx.lineWidth = Math.max(0.8, sz * 0.55); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(px, py, sz, 0, TAU);
+      ctx.fillStyle = css(col, al); ctx.fill();
+    }
+  }
+}
+
+function drawThreshold() {
+  const coh = S.coh;
+  const Rg = S.R0 * 1.30;
+
+  /* coherence gauge — outer ring of ticks, progress arc, critical 35 % mark */
+  const N = 60;
+  for (let i = 0; i < N; i++) {
+    const a = -Math.PI / 2 + i / N * TAU;
+    const big = i % 6 === 0;
+    ctx.beginPath();
+    ctx.moveTo(S.cx + Math.cos(a) * Rg, S.cy + Math.sin(a) * Rg);
+    ctx.lineTo(S.cx + Math.cos(a) * (Rg + (big ? 7 : 4)), S.cy + Math.sin(a) * (Rg + (big ? 7 : 4)));
+    ctx.strokeStyle = css(COL.slate, big ? 0.58 : 0.32); ctx.lineWidth = 0.8; ctx.stroke();
+  }
+  const Ra = Rg - 7;
+  /* faint full track so the empty gauge still reads when coherence is gone */
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, Ra, 0, TAU);
+  ctx.strokeStyle = css(COL.slate, 0.24); ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.arc(S.cx, S.cy, Ra, -Math.PI / 2, -Math.PI / 2 + Math.max(0.0005, coh) * TAU);
+  ctx.strokeStyle = css(coh >= CRIT ? COL.ivory : COL.slate, 0.90); ctx.lineWidth = 1.5; ctx.stroke();
+  const ea = -Math.PI / 2 + coh * TAU;
+  ctx.beginPath(); ctx.arc(S.cx + Math.cos(ea) * Ra, S.cy + Math.sin(ea) * Ra, 2.6, 0, TAU);
+  ctx.fillStyle = css(coh >= CRIT ? COL.ivory : COL.slate, 0.95); ctx.fill();
+  const ca = -Math.PI / 2 + CRIT * TAU;
+  ctx.beginPath();
+  ctx.moveTo(S.cx + Math.cos(ca) * (Ra - 6), S.cy + Math.sin(ca) * (Ra - 6));
+  ctx.lineTo(S.cx + Math.cos(ca) * (Rg + 12), S.cy + Math.sin(ca) * (Rg + 12));
+  ctx.strokeStyle = css(COL.bronze, 0.9); ctx.lineWidth = 1.1; ctx.stroke();
+  ctx.font = '500 ' + (S.w > 700 ? 9.5 : 8.5) + 'px "JetBrains Mono", ui-monospace, monospace';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(10,9,8,.88)';
+  const lx = S.cx + Math.cos(ca) * (Rg + 22), ly = S.cy + Math.sin(ca) * (Rg + 22);
+  ctx.strokeText('35%', lx, ly);
+  ctx.fillStyle = css(COL.bronze, 0.92); ctx.fillText('35%', lx, ly);
+
+  /* the lost silhouette the fragments still remember */
+  const conv0 = smooth(0.24, 0.52, coh);
+  if (conv0 < 0.985) {
+    for (let i = 0; i < Math.min(S.depth, 3); i++) {
+      const rr = S.R0 * Math.pow(RATIO, i) * 0.96;
+      ctx.beginPath();
+      for (let k = 0; k <= NSIDE; k++) {
+        const a = k / NSIDE * TAU + S.T * 0.04 + i * 0.215;
+        const px = S.cx + Math.cos(a) * rr, py = S.cy + Math.sin(a) * rr;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.setLineDash([2, 7]);
+      ctx.strokeStyle = css(COL.slate, (1 - conv0) * (0.34 - 0.09 * i));
+      ctx.lineWidth = 0.9; ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  drawSelf();
+  drawFragments();
+  drawCore();
+  drawBursts();
+  drawRipples();
+}
+
+/* ═══════════════ sound · recursive feedback installation (OFF by default) ═══════════════
+   Browser: Web Audio — a dark-room drone (55 / 73.5 / 82.5 Hz), a feedback delay
+   loop whose delay time shrinks with RECURSION DEPTH and whose tail is fed back
+   into itself, a clear A-minor-7 chord that rises with COHERENCE, and a tritone +
+   band-noise dissonance layer that only sounds while an external perturbation is
+   ringing through the shells. Each self-reference pulse is sent into the delay
+   loop, so every ping returns quieter and less distinct — the same figure
+   receding through depth. The iPhone mini-app screen has no AudioContext: there
+   the same cues fall back to an <audio> pool of bundled sound_*.m4a files. */
+const SND = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext || null;
+  const FILES = { ambient: 'sound_ambient.m4a', noise: 'sound_noise.m4a', chime: 'sound_chime.m4a', shift: 'sound_shift.m4a', shock: 'sound_shock.m4a' };
+  const CHORD = [220.00, 261.63, 329.63, 392.00];
+  const SHIFT_ROOT = { loop: 73.4, paradox: 82.4, threshold: 65.4, collapse: 49.0 };
+  const api = { on: false, mode: AC ? 'web' : 'file', backend: AC ? 'webaudio' : 'file', error: null, ready: false };
+  const S = { curMode: '', pulseAcc: 0, pulseN: 0, shocks: 0, chimes: 0, collapses: 0, dist: 0, coh: 0.8, updAcc: 0 };
+  let ctx = null, master = null, droneGain = null, droneOsc = [], lfo = null;
+  let loopSend = null, delayNode = null, loopLp = null, fbGain = null;
+  let chordVoices = [], disGain = null, noiseSrc = null, noiseFilter = null, noiseGain = null, noiseBuf = null;
+  let suspendTimer = 0;
+  const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+
+  /* ── <audio> fallback pool (iPhone mini-app: no AudioContext) ── */
+  const pool = { ambient: null, noise: null, chime: [], shift: [], shock: [] };
+  const poolIdx = { chime: 0, shift: 0, shock: 0 };
+  function makeEl(name, loop) {
+    const a = new Audio(FILES[name]);
+    a.preload = 'auto'; a.loop = !!loop; a.volume = 0;
+    return a;
+  }
+  function safePlay(el, vol) {
+    if (!el) return;
+    try {
+      el.volume = clamp01(vol);
+      try { el.currentTime = 0; } catch (e) {}
+      const p = el.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function fileEnable() {
+    if (!pool.ambient) {
+      pool.ambient = makeEl('ambient', true);
+      pool.noise = makeEl('noise', true);
+      for (let i = 0; i < 4; i++) pool.chime.push(makeEl('chime', false));
+      for (let i = 0; i < 3; i++) pool.shift.push(makeEl('shift', false));
+      for (let i = 0; i < 5; i++) pool.shock.push(makeEl('shock', false));
+    }
+    safePlay(pool.ambient, 0.48);
+    safePlay(pool.noise, 0);
+    api.ready = true;
+  }
+  function filePlay(kind, rate, vol, delayMs) {
+    const arr = pool[kind];
+    if (!arr || !arr.length) return;
+    const el = arr[poolIdx[kind] % arr.length]; poolIdx[kind]++;
+    const go = () => {
+      try {
+        el.pause();
+        el.preservesPitch = false;
+        if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = false;
+        el.playbackRate = clamp(rate, 0.5, 2);
+        el.volume = clamp01(vol);
+        try { el.currentTime = 0; } catch (e) {}
+        const p = el.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    };
+    if (delayMs) setTimeout(go, delayMs); else go();
+  }
+  function fileDisable() {
+    ['ambient', 'noise'].forEach((k) => { if (pool[k]) { try { pool[k].pause(); } catch (e) {} } });
+    ['chime', 'shift', 'shock'].forEach((k) => { pool[k].forEach((el) => { try { el.pause(); } catch (e) {} }); });
+  }
+
+  /* ── Web Audio graph ── */
+  function makeNoiseBuffer() {
+    const sr = ctx.sampleRate;
+    const len = Math.floor(sr * 2.5), xf = Math.floor(sr * 0.25), total = len + xf;
+    const tmp = new Float32Array(total);
+    let b = 0;
+    for (let i = 0; i < total; i++) {
+      const w = Math.random() * 2 - 1;
+      b = 0.985 * b + 0.06 * w;
+      tmp[i] = b * 3.0;
+    }
+    const buf = ctx.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+    d.set(tmp.subarray(0, len));
+    for (let i = 0; i < xf; i++) {
+      const k = i / xf;
+      d[i] = tmp[i] * k + tmp[len + i] * (1 - k);
+    }
+    return buf;
+  }
+  function build() {
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ctx.destination);
+
+    /* recursive feedback loop — a delay whose filtered tail is fed back into itself */
+    loopSend = ctx.createGain(); loopSend.gain.value = 0.85;
+    delayNode = ctx.createDelay(1.5); delayNode.delayTime.value = 0.33;
+    loopLp = ctx.createBiquadFilter(); loopLp.type = 'lowpass'; loopLp.frequency.value = 1400; loopLp.Q.value = 0.5;
+    fbGain = ctx.createGain(); fbGain.gain.value = 0.35;
+    const loopOut = ctx.createGain(); loopOut.gain.value = 0.62;
+    loopSend.connect(delayNode); delayNode.connect(loopLp); loopLp.connect(loopOut); loopOut.connect(master);
+    loopLp.connect(fbGain); fbGain.connect(delayNode);
+
+    /* dark-room drone 55 / 73.5 / 82.5 / 110 / 146.75 Hz with slow breathing */
+    const droneFilter = ctx.createBiquadFilter(); droneFilter.type = 'lowpass'; droneFilter.frequency.value = 235; droneFilter.Q.value = 0.5;
+    droneGain = ctx.createGain(); droneGain.gain.value = 0.24;
+    droneFilter.connect(droneGain); droneGain.connect(master);
+    const dsend = ctx.createGain(); dsend.gain.value = 0.26; droneGain.connect(dsend); dsend.connect(loopSend);
+    [[55, 0.44, 'sine'], [73.5, 0.27, 'sine'], [82.5, 0.25, 'sine'], [110, 0.07, 'triangle'], [146.75, 0.035, 'sine']].forEach((v) => {
+      const o = ctx.createOscillator(); o.type = v[2]; o.frequency.value = v[0];
+      const g = ctx.createGain(); g.gain.value = v[1];
+      o.connect(g); g.connect(droneFilter); o.start();
+      droneOsc.push({ o: o, base: v[0] });
+    });
+    lfo = ctx.createOscillator(); lfo.frequency.value = 0.055;
+    const lfoG = ctx.createGain(); lfoG.gain.value = 0.06;
+    lfo.connect(lfoG); lfoG.connect(droneGain.gain); lfo.start();
+
+    /* coherent self · A minor 7, detuned pairs breathing against each other */
+    chordVoices = CHORD.map((f, i) => {
+      const g = ctx.createGain(); g.gain.value = 0;
+      const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f * 0.9975;
+      const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 1.0025;
+      const g2 = ctx.createGain(); g2.gain.value = 0.5;
+      o1.connect(g); o2.connect(g2); g2.connect(g);
+      g.connect(master);
+      const cs = ctx.createGain(); cs.gain.value = 0.55; g.connect(cs); cs.connect(loopSend);
+      o1.start(); o2.start();
+      return { g: g, i: i };
+    });
+
+    /* dissonance layer — tritone pair + band noise, audible only while perturbed */
+    disGain = ctx.createGain(); disGain.gain.value = 0; disGain.connect(master);
+    const dd = ctx.createGain(); dd.gain.value = 0.35; disGain.connect(dd); dd.connect(loopSend);
+    [[311.13, 0, 'sine', 0.7], [233.08, 26, 'sawtooth', 0.22]].forEach((v) => {
+      const o = ctx.createOscillator(); o.type = v[2]; o.frequency.value = v[0]; o.detune.value = v[1];
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      const g = ctx.createGain(); g.gain.value = v[3];
+      o.connect(lp); lp.connect(g); g.connect(disGain); o.start();
+    });
+
+    noiseBuf = makeNoiseBuffer();
+    noiseSrc = ctx.createBufferSource(); noiseSrc.buffer = noiseBuf; noiseSrc.loop = true;
+    noiseFilter = ctx.createBiquadFilter(); noiseFilter.type = 'bandpass'; noiseFilter.frequency.value = 600; noiseFilter.Q.value = 0.7;
+    noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
+    noiseSrc.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(master);
+    const nsend = ctx.createGain(); nsend.gain.value = 0.5; noiseGain.connect(nsend); nsend.connect(loopSend);
+    noiseSrc.start();
+    api.ready = true;
+  }
+
+  function selfPulseWeb(f, amp) {
+    if (!ctx || !api.ready) return;
+    try {
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.0;
+      const g2 = ctx.createGain(); g2.gain.value = 0.18;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(amp, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + 1.0);
+      const dry = ctx.createGain(); dry.gain.value = 0.25;
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(loopSend); g.connect(dry); dry.connect(master);
+      o.start(t); o2.start(t); o.stop(t + 1.05); o2.stop(t + 1.05);
+    } catch (e) {}
+  }
+  function bellWeb(f, amp) {
+    if (!ctx || !api.ready) return;
+    try {
+      const t = ctx.currentTime;
+      [[1, 1.0, 1.9, 0.30], [2.0, 0.38, 1.15, 0.20], [2.756, 0.22, 0.72, 0.14], [4.07, 0.10, 0.38, 0.10]].forEach((v) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * v[0];
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(amp * v[1] * v[3], t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0004, t + v[2] * 2.2);
+        o.connect(g); g.connect(master); g.connect(loopSend);
+        o.start(t); o.stop(t + v[2] * 2.3 + 0.05);
+      });
+    } catch (e) {}
+  }
+  function shockWeb(strength) {
+    if (!ctx || !api.ready) return;
+    try {
+      const t = ctx.currentTime; const s = clamp(strength || 1, 0.15, 1.5);
+      const body = ctx.createOscillator(); body.type = 'sine';
+      body.frequency.setValueAtTime(96, t);
+      body.frequency.exponentialRampToValueAtTime(44, t + 0.24);
+      const bg = ctx.createGain();
+      bg.gain.setValueAtTime(0, t);
+      bg.gain.linearRampToValueAtTime(0.32 * s, t + 0.01);
+      bg.gain.exponentialRampToValueAtTime(0.0008, t + 0.7);
+      body.connect(bg); bg.connect(master);
+      const bs = ctx.createGain(); bs.gain.value = 0.5; bg.connect(bs); bs.connect(loopSend);
+      body.start(t); body.stop(t + 0.75);
+      [[523.0, 0.10], [787.0, 0.075], [1049.0, 0.045], [1568.0, 0.022]].forEach((v) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = v[0];
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(v[1] * s, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0004, t + 0.42);
+        o.connect(g); g.connect(master); g.connect(loopSend);
+        o.start(t); o.stop(t + 0.46);
+      });
+      const ns = ctx.createBufferSource(); ns.buffer = noiseBuf;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 760; bp.Q.value = 0.8;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.16 * s, t);
+      ng.gain.exponentialRampToValueAtTime(0.0005, t + 0.14);
+      ns.connect(bp); bp.connect(ng); ng.connect(master);
+      const ngs = ctx.createGain(); ngs.gain.value = 0.5; ng.connect(ngs); ngs.connect(loopSend);
+      ns.start(t, Math.random() * 1.5, 0.16);
+    } catch (e) {}
+  }
+  function shiftWeb(kind) {
+    if (!ctx || !api.ready) return;
+    try {
+      const t = ctx.currentTime, root = SHIFT_ROOT[kind] || 73.4;
+      const collapse = kind === 'collapse';
+      const body = ctx.createOscillator(); body.type = 'sine';
+      body.frequency.setValueAtTime(root * (collapse ? 2.6 : 1.5), t);
+      body.frequency.exponentialRampToValueAtTime(root, t + (collapse ? 0.5 : 0.24));
+      const bg = ctx.createGain();
+      bg.gain.setValueAtTime(0, t);
+      bg.gain.linearRampToValueAtTime(collapse ? 0.34 : 0.26, t + 0.014);
+      bg.gain.exponentialRampToValueAtTime(0.0008, t + (collapse ? 1.5 : 0.9));
+      body.connect(bg); bg.connect(master); bg.connect(loopSend);
+      body.start(t); body.stop(t + 1.6);
+      [[392.0, 0.07, 0.5], [587.3, 0.055, 0.4], [830.6, 0.03, 0.25]].forEach((v) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = v[0] * (collapse ? 0.86 : 1);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(v[1], t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0005, t + v[2] * 2);
+        o.connect(g); g.connect(master); g.connect(loopSend);
+        o.start(t); o.stop(t + v[2] * 2 + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  function enable() {
+    if (api.on) return;
+    api.on = true;
+    clearTimeout(suspendTimer);
+    if (api.mode === 'web') {
+      try {
+        if (!ctx) build();
+        if (ctx.state === 'suspended') { const p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0.55, t + 1.2);
+        S.curMode = ''; S.pulseAcc = 0; S.updAcc = 1;
+      } catch (e) { api.error = String((e && e.message) || e); api.ready = false; }
+    } else if (api.mode === 'file') {
+      fileEnable();
+    }
+    paint();
+  }
+  function disable() {
+    if (!api.on) return;
+    api.on = false;
+    if (api.mode === 'web' && ctx) {
+      try {
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0, t + 0.35);
+        clearTimeout(suspendTimer);
+        suspendTimer = setTimeout(() => {
+          if (!api.on && ctx && ctx.state === 'running') { const p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); }
+        }, 450);
+      } catch (e) {}
+    } else if (api.mode === 'file') {
+      fileDisable();
+    }
+    paint();
+  }
+  function paint() {
+    const b = document.getElementById('btnSound');
+    if (!b) return;
+    b.classList.toggle('is-on', api.on);
+    b.setAttribute('aria-pressed', api.on ? 'true' : 'false');
+    b.setAttribute('data-sound', api.mode);
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() {
+    if (api.mode === 'web' && ctx && api.on && ctx.state === 'suspended') {
+      const p = ctx.resume(); if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  function shock(strength) {
+    if (!api.on) return;
+    S.shocks++;
+    if (api.mode === 'web') shockWeb(strength);
+    else if (api.mode === 'file') filePlay('shock', 1, clamp01(0.35 + 0.35 * (strength || 1)), 0);
+  }
+  function chime() {
+    if (!api.on) return;
+    S.chimes++;
+    if (api.mode === 'web') bellWeb(220.0, 0.125);
+    else if (api.mode === 'file') filePlay('chime', 1, 0.55, 0);
+  }
+  function collapse() {
+    if (!api.on) return;
+    S.collapses++;
+    if (api.mode === 'web') shiftWeb('collapse');
+    else if (api.mode === 'file') filePlay('shift', 0.82, 0.55, 0);
+  }
+  function shift(kind) {
+    if (!api.on) return;
+    if (api.mode === 'web') shiftWeb(kind);
+    else if (api.mode === 'file') filePlay('shift', kind === 'paradox' ? 1.19 : (kind === 'threshold' ? 0.9 : 1.0), 0.5, 0);
+  }
+
+  function frame(dt, info) {
+    if (!api.on) return;
+    dt = dt || 0.016; info = info || {};
+    S.curMode = info.mode || S.curMode;
+    S.updAcc += dt;
+    const depth = clamp(info.depth || 8, 1, 12);
+    const fb = clamp(info.feedback == null ? 0.78 : info.feedback, 0, 1);
+    const coh = clamp(info.coherence == null ? 0.8 : info.coherence, 0, 1);
+    const dist = clamp(info.disturb == null ? 0 : info.disturb, 0, 1);
+    S.dist = dist; S.coh = coh;
+
+    /* self-reference pulses fed into the loop; deeper self → faster recursion */
+    S.pulseAcc += dt * (0.35 + 0.09 * depth + 0.30 * fb);
+    if (S.pulseAcc > 1) {
+      S.pulseAcc -= Math.floor(S.pulseAcc);
+      S.pulseN++;
+      if (api.mode === 'web') {
+        selfPulseWeb(S.pulseN % 2 ? 146.83 : 220.0, 0.05 * smooth(0.06, 0.5, fb) * (0.5 + 0.5 * coh));
+      }
+    }
+
+    if (api.mode === 'web' && ctx && api.ready) {
+      if (S.updAcc < 0.09) return;
+      S.updAcc = 0;
+      const t = ctx.currentTime;
+      delayNode.delayTime.setTargetAtTime(clamp(0.62 - 0.036 * depth, 0.18, 0.60), t, 0.25);
+      fbGain.gain.setTargetAtTime(clamp((0.14 + 0.58 * fb) * (0.55 + 0.45 * coh), 0, 0.82), t, 0.3);
+      loopLp.frequency.setTargetAtTime(420 + 2600 * coh * (1 - 0.5 * dist), t, 0.25);
+      const cg = 0.042 * smooth(0.18, 0.86, coh) * (0.30 + 0.70 * fb);
+      for (let i = 0; i < chordVoices.length; i++) chordVoices[i].g.gain.setTargetAtTime(cg / (1 + 0.25 * i), t, 0.35);
+      disGain.gain.setTargetAtTime(0.10 * dist * (0.35 + 0.65 * fb), t, 0.08);
+      noiseGain.gain.setTargetAtTime(0.13 * dist * (0.30 + 0.70 * fb), t, 0.08);
+      noiseFilter.frequency.setTargetAtTime(520 + 1500 * dist + 380 * (1 - coh), t, 0.1);
+      droneGain.gain.setTargetAtTime(0.20 + 0.10 * (1 - coh) * (1 - 0.5 * fb), t, 0.4);
+    } else if (api.mode === 'file') {
+      if (pool.ambient) { try { pool.ambient.volume = clamp01(0.34 + 0.22 * coh); } catch (e) {} }
+      if (pool.noise) { try { pool.noise.volume = clamp01(dist * 0.62); } catch (e) {} }
+    }
+  }
+
+  function describe() {
+    return {
+      on: api.on, mode: api.mode, ready: api.ready, error: api.error,
+      ctxState: ctx ? ctx.state : null, curMode: S.curMode, pulseN: S.pulseN,
+      shocks: S.shocks, chimes: S.chimes, collapses: S.collapses, dist: S.dist, coh: S.coh,
+      pool: api.mode === 'file' ? {
+        ambient: pool.ambient ? { paused: pool.ambient.paused, t: pool.ambient.currentTime, vol: pool.ambient.volume } : null,
+        noise: pool.noise ? { paused: pool.noise.paused, vol: pool.noise.volume } : null,
+        chime: pool.chime.length, shift: pool.shift.length, shock: pool.shock.length
+      } : null
+    };
+  }
+  api.toggle = toggle; api.enable = enable; api.disable = disable; api.unlock = unlock;
+  api.shock = shock; api.chime = chime; api.collapse = collapse; api.shift = shift;
+  api.frame = frame; api.describe = describe;
+  return api;
+})();
+
+/* ═══════════════ UI ═══════════════ */
+const tabs = $$('.shape');
+const feedbackRange = $('#feedbackRange'), feedbackVal = $('#feedbackVal');
+const depthRange = $('#depthRange'), depthVal = $('#depthVal');
+const resilRange = $('#resilRange'), resilVal = $('#resilVal');
+const pertRange = $('#pertRange'), pertVal = $('#pertVal');
+const shockBtns = $$('#shockSeg button');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnDrawer = $('#btnDrawer'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnNote = $('#btnNote'), btnReset = $('#btnReset'), btnSound = $('#btnSound');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+
+function setRangeFill(el) {
+  const min = +el.min, max = +el.max, v = +el.value;
+  el.style.setProperty('--p', (((v - min) / (max - min)) * 100).toFixed(2) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  let a, b;
+  if (S.mode === 'loop') {
+    if (S.feedback < 0.12) {
+      a = '재귀 고리가 끊어지자 자아가 파편으로 풀려난다.';
+      b = 'SELF-FEEDBACK을 다시 올리면 끊어진 고리가 이어지며 흩어진 조각들이 제 형태로 되돌아온다.';
+    } else if (S.coh < 0.42) {
+      a = '외부 섭동에 껍질이 찢어졌다. 루프가 나를 다시 입력으로 불러낸다.';
+      b = '찢어진 모서리는 잠시 회색으로 식었다가, 재귀 피드백이 한 프레임씩 자신을 재참조하며 원래의 다각형 질서로 되돌린다.';
+    } else {
+      a = '내가 나를 관측하고, 그 관측을 다시 나로 되먹인다.';
+      b = '화면을 누르거나 드래그하면 그 자리에 외부 섭동이 가해져 껍질이 찢어지고 흔들린다. 재귀 루프가 매 프레임 자신을 다시 참조해 서서히 원래의 형태로 되돌린다. RECURSION DEPTH가 깊을수록 복원이 빠르고 응집이 강하다.';
+    }
+  } else if (S.mode === 'paradox') {
+    if (S.gazeG > 0.5) {
+      a = '타자의 시선이 가까이 들자, 나를 보는 내가 각도를 비튼다.';
+      b = '관측자의 시선을 축으로 자기 상이 거울처럼 대칭을 이루고, 경계선이 이중으로 겹쳐 나가며 끝없는 반사의 복도가 열린다.';
+    } else {
+      a = '시선이 닿는 순간, 관측당하는 나와 관측하는 내가 갈라진다.';
+      b = '포인터를 구조 가까이 가져가 보라. 타자의 시선이 가까워질수록 안쪽의 내가 관측 각도를 비틀고 경계를 이중으로 세워 스스로를 다시 편성한다.';
+    }
+  } else {
+    if (S.coh < CRIT) {
+      a = '임계 아래 — 재귀가 끊어져 자아가 점과 파편으로 해체된다.';
+      b = 'SELF-FEEDBACK을 임계 35% 위로 다시 올리면 흩어졌던 파편들이 하나의 응집된 핵으로 수렴하며 맑은 공명을 낸다.';
+    } else {
+      a = '임계를 넘으면 파편들이 다시 하나의 자아 핵으로 수렴한다.';
+      b = '하단 슬라이더를 0에 가깝게 내리면 재귀가 끊어져 자아가 점과 파편으로 풀려난다. 임계 35% 위로 올리면 파편들이 고리를 잇고 하나의 응집된 핵으로 모여든다.';
+    }
+  }
+  const key = a + '|' + b;
+  if (capCache !== key) {
+    capCache = key;
+    noteMain.textContent = a;
+    noteSub.textContent = b;
+  }
+}
+
+let hudCache = '';
+function refreshHud() {
+  const main = 'DEPTH <b>' + pad2(S.depth) + '</b> · COHERENCE <b>' + Math.round(S.coh * 100) + '%</b> · LOOP <b>' + String(S.loops % 1000).padStart(3, '0') + '</b>';
+  const hint = S.mode === 'loop' ? 'DRAG · SHOCK' : (S.mode === 'paradox' ? 'HOVER · GAZE' : 'SLIDE · THRESHOLD');
+  const key = main + '|' + hint;
+  if (key !== hudCache) {
+    hudCache = key;
+    hudInter.innerHTML = main;
+    hudHint.textContent = hint;
+  }
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  feedbackRange.value = Math.round(S.feedback * 100);
+  feedbackVal.textContent = Math.round(S.feedback * 100) + '%';
+  setRangeFill(feedbackRange);
+  depthRange.value = S.depth; depthVal.textContent = pad2(S.depth); setRangeFill(depthRange);
+  resilRange.value = Math.round(S.resil * 100); resilVal.textContent = Math.round(S.resil * 100) + '%'; setRangeFill(resilRange);
+  pertRange.value = Math.round(S.pert * 100); pertVal.textContent = Math.round(S.pert * 100) + '%'; setRangeFill(pertRange);
+  shockBtns.forEach((b) => {
+    const on = +b.dataset.sec === S.auto;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m) return;
+  S.mode = m;
+  syncUI();
+  SND.shift(m);
+}
+
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+
+function resetAll() {
+  S.depth = DEF.depth; S.feedback = DEF.feedback; S.resil = DEF.resil; S.pert = DEF.pert; S.auto = DEF.auto;
+  resetVerts();
+  ripples.length = 0; bursts.length = 0; ghost.length = 0;
+  S.loops = 0; S.loopPhase = 0; S.lastShock = S.T; S.lastDragShock = -99; S.twist = 0; S.coh = 0.85;
+  gaze.ptrT = -99;
+  syncUI();
+  SND.shift('loop');
+}
+
+/* ── events: tabs & controls ── */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+feedbackRange.addEventListener('input', () => {
+  S.feedback = clamp(+feedbackRange.value / 100, 0, 1);
+  feedbackVal.textContent = Math.round(S.feedback * 100) + '%';
+  setRangeFill(feedbackRange);
+  capCache = ''; refreshCaption();
+});
+depthRange.addEventListener('input', () => {
+  const nd = clamp(Math.round(+depthRange.value), 1, 12);
+  if (nd < S.depth) {
+    for (let i = nd; i < MAXD; i++) {
+      const sh = V[i];
+      for (let k = 0; k < NSIDE; k++) { const v = sh[k]; v.ox = 0; v.oy = 0; v.vx = 0; v.vy = 0; }
+    }
+  }
+  S.depth = nd;
+  depthVal.textContent = pad2(S.depth);
+  setRangeFill(depthRange);
+  capCache = ''; refreshCaption();
+});
+resilRange.addEventListener('input', () => {
+  S.resil = clamp(+resilRange.value / 100, 0, 1);
+  resilVal.textContent = Math.round(S.resil * 100) + '%';
+  setRangeFill(resilRange);
+});
+pertRange.addEventListener('input', () => {
+  S.pert = clamp(+pertRange.value / 100, 0, 1);
+  pertVal.textContent = Math.round(S.pert * 100) + '%';
+  setRangeFill(pertRange);
+});
+shockBtns.forEach((b) => b.addEventListener('click', () => {
+  S.auto = +b.dataset.sec;
+  S.lastShock = S.T;
+  shockBtns.forEach((x) => { const on = +x.dataset.sec === S.auto; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}));
+
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => SND.toggle());
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetAll);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') openDrawer(false); });
+
+/* ── events: pointer on canvas — every touch is an external perturbation ── */
+const ptr = { down: false, id: null, lx: 0, ly: 0 };
+function evPos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+window.addEventListener('pointermove', (e) => {
+  gaze.tx = e.clientX; gaze.ty = e.clientY; gaze.ptrT = S.T;
+}, { passive: true });
+
+cv.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  SND.unlock();
+  e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  const pos = evPos(e);
+  ptr.down = true; ptr.id = e.pointerId; ptr.lx = pos.x; ptr.ly = pos.y;
+  S.lastUser = S.T;
+  cv.classList.add('grabbing');
+  gaze.tx = pos.x; gaze.ty = pos.y; gaze.ptrT = S.T;
+  shockAt(pos.x, pos.y, S.mode === 'paradox' ? 0.5 : 1.0, false);
+});
+
+cv.addEventListener('pointermove', (e) => {
+  if (!ptr.down || e.pointerId !== ptr.id) return;
+  const pos = evPos(e);
+  const d = Math.hypot(pos.x - ptr.lx, pos.y - ptr.ly);
+  if (d < 1) return;
+  ptr.lx = pos.x; ptr.ly = pos.y;
+  S.lastUser = S.T;
+  dragAcc += d;
+  if (dragAcc > 26 && S.T - S.lastDragShock > 0.055) {
+    dragAcc = 0; S.lastDragShock = S.T;
+    shockAt(pos.x, pos.y, S.mode === 'paradox' ? 0.22 : 0.34, true);
+    SND.shock(0.35);
+  }
+});
+
+function endPtr(e) {
+  if (e.pointerId !== ptr.id) return;
+  ptr.down = false; ptr.id = null;
+  cv.classList.remove('grabbing');
+}
+cv.addEventListener('pointerup', endPtr);
+cv.addEventListener('pointercancel', endPtr);
+cv.addEventListener('pointerleave', (e) => {
+  if (e.pointerType === 'mouse' && !ptr.down) gaze.ptrT = Math.min(gaze.ptrT, S.T - 1.4);
+});
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame() {
+  requestAnimationFrame(frame);
+  const now = performance.now();
+  let dt = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(dt) || dt < 0) dt = 0;
+  dt = Math.min(dt, 0.05);
+  S.T += dt;
+
+  /* the other's gaze — pointer when it is here, otherwise a slow wandering eye */
+  const autoNow = gaze.ptrT < 0 || (S.T - gaze.ptrT > 2.6);
+  let gtx, gty;
+  if (autoNow) {
+    gtx = S.cx + Math.cos(S.T * 0.31) * S.R0 * 1.46;
+    gty = S.cy + Math.sin(S.T * 0.43 + 1.1) * S.R0 * 1.08;
+  } else { gtx = gaze.tx; gty = gaze.ty; }
+  if (gaze.x === 0 && gaze.y === 0) { gaze.x = gtx; gaze.y = gty; }
+  const gk = 1 - Math.exp(-dt * 8);
+  gaze.x += (gtx - gaze.x) * gk; gaze.y += (gty - gaze.y) * gk;
+  const gd = Math.hypot(gaze.x - S.cx, gaze.y - S.cy);
+  S.gazeG = clamp(1 - (gd - S.R0 * 0.55) / (S.R0 * 1.25), 0, 1);
+  const twistT = S.mode === 'paradox' ? S.gazeG * 0.95 * clamp((gaze.x - S.cx) / (S.R0 * 0.85), -1, 1) : 0;
+  S.twist += (twistT - S.twist) * (1 - Math.exp(-dt * 4.5));
+
+  stepPhysics(dt);
+  stepFragments(dt);
+
+  /* periodic external shock */
+  if (S.auto > 0 && S.T - S.lastShock > S.auto) {
+    const ang = Math.random() * TAU;
+    const rr = S.R0 * (0.28 + Math.random() * 0.85);
+    shockAt(S.cx + Math.cos(ang) * rr, S.cy + Math.sin(ang) * rr, 0.72 + Math.random() * 0.35, false);
+  }
+
+  const m = measure();
+  const prevCoh = S.coh;
+  S.coh += (m.coh - S.coh) * clamp(dt * (m.coh < S.coh ? 14 : 7), 0, 1);
+  S.disturb += (clamp(m.sp * 0.5 + m.dm * 1.7, 0, 1) - S.disturb) * clamp(dt * 5, 0, 1);
+
+  /* threshold crossings — collapse and re-convergence are heard */
+  if (S.feedback > 0.04) {
+    if (prevCoh < CRIT && S.coh >= CRIT) { bursts.push({ t0: S.T, kind: 'gold' }); SND.chime(); }
+    if (prevCoh >= CRIT && S.coh < CRIT) { bursts.push({ t0: S.T, kind: 'slate' }); SND.collapse(); }
+  }
+
+  /* loop counter — how many times the self has completed a feedback cycle */
+  S.loopPhase += dt * (0.45 + 0.10 * S.depth + 0.55 * S.feedback) * (S.mode === 'threshold' ? (0.35 + 0.95 * S.coh) : 1);
+  if (S.loopPhase >= 1) { const n = Math.floor(S.loopPhase); S.loopPhase -= n; S.loops += n; }
+
+  ctx.clearRect(0, 0, S.w, S.h);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+
+  if (S.mode === 'loop') drawLoop();
+  else if (S.mode === 'paradox') drawParadox();
+  else drawThreshold();
+
+  SND.frame(dt, { mode: S.mode, depth: S.depth, feedback: S.feedback, coherence: S.coh, disturb: S.disturb });
+  frameN++;
+  if (frameN % 6 === 0) { refreshHud(); refreshCaption(); }
+}
+
+/* ═══════════════ init ═══════════════ */
+resize();
+resetVerts();
+syncUI();
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* quiet debug handle for verification */
+window.__RECURSIVE = { S, V, gaze, FRAG, setMode, resetAll, shockAt, measure, openDrawer, shellRad, shellRot, sound: SND, ctx };
+})();
+</script>
+</body>
+</html>
