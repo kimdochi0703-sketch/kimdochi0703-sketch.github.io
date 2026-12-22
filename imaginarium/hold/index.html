@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>놓기 전까지 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="누르고 있는 동안에만 빛의 생명체가 자라는, 한 번만 볼 수 있는 인터랙티브 아트.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/hold/">
+<meta property="og:title" content="놓기 전까지 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="누르고 있는 동안에만 빛의 생명체가 자라는, 한 번만 볼 수 있는 인터랙티브 아트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/hold/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+p{position:fixed;left:0;right:0;bottom:12%;margin:0;color:#999;font:15px sans-serif;text-align:center;pointer-events:none;transition:opacity 3s}
+</style></head><body>
+<canvas id="c"></canvas><p id="t">누르고 있는 동안만 있습니다</p>
+<script>
+const x=c.getContext('2d'),KEY='held-once';
+let w,h,state=0,finger=null,id,pos,start,left,tips=[],n=0,k=5,hue=Math.random()*360,turn=0;
+function seen(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+if(location.hash!=='#again'&&seen()){state=3;t.textContent='이미 놓았습니다'}
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);
+  w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+}
+function release(){
+  if(state!==1)return;
+  if(performance.now()-start<1000){state=0;tips=[];t.style.opacity=1;return}
+  state=2;left=performance.now();mark();
+}
+c.onpointerdown=e=>{
+  if(state)return;
+  state=1;id=e.pointerId;start=performance.now();t.style.opacity=0;
+  finger={x:e.clientX,y:e.clientY};pos={...finger};
+  c.setPointerCapture(id);
+};
+c.onpointermove=e=>{if(state===1&&e.pointerId===id)finger={x:e.clientX,y:e.clientY}};
+c.onpointerup=c.onpointercancel=e=>{if(e.pointerId===id)release()};
+c.oncontextmenu=e=>e.preventDefault();
+addEventListener('pagehide',release);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+function grow(age){
+  if(n%420===0){k=3+(Math.random()*9|0);turn=Math.random()*6.28}
+  if(n%5===0&&tips.length<90)tips.push({
+    r:4,a:turn+Math.random()*.5,da:(Math.random()-.5)*.06,v:.5+Math.random()*1.3,
+    life:90+Math.random()*(120+age*6),hue:hue+age*7+Math.random()*30});
+  n++;
+}
+function draw(now){
+  requestAnimationFrame(draw);
+  if(state===3)return;
+  const age=state?(now-start)/1000:0;
+  x.globalCompositeOperation='source-over';
+  x.fillStyle=state===2?'rgba(0,0,0,.035)':'rgba(0,0,0,.018)';
+  x.fillRect(0,0,w,h);
+  if(!state)return;
+  if(state===2&&now-left>8000){state=3;x.fillStyle='#000';x.fillRect(0,0,w,h);return}
+  if(state===1){
+    pos.x+=(finger.x-pos.x)*.05;pos.y+=(finger.y-pos.y)*.05;
+    grow(age);
+  }
+  x.globalCompositeOperation='lighter';x.lineCap='round';
+  for(let i=tips.length-1;i>=0;i--){
+    const p=tips[i],r=p.r,a=p.a;
+    p.da+=(Math.random()-.5)*.012+Math.sin(p.r*.045)*.0025;p.da*=.985;
+    p.a+=p.da;p.r+=state===2?p.v*1.8:p.v;
+    if(--p.life<0){tips.splice(i,1);continue}
+    if(state===1&&tips.length<160&&Math.random()<.006)tips.push({...p,da:-p.da+.03,life:p.life*.7,hue:p.hue+45});
+    x.strokeStyle=`hsla(${p.hue},85%,62%,${Math.min(.5,p.life/120)})`;
+    x.lineWidth=Math.min(2.2,p.life/70);
+    x.beginPath();
+    for(let j=0;j<k;j++)for(const m of [1,-1]){
+      const o=j*6.2832/k;
+      x.moveTo(pos.x+Math.cos(o+a*m)*r,pos.y+Math.sin(o+a*m)*r);
+      x.lineTo(pos.x+Math.cos(o+p.a*m)*p.r,pos.y+Math.sin(o+p.a*m)*p.r);
+    }
+    x.stroke();
+  }
+  if(state===1){
+    const beat=Math.pow(Math.max(0,Math.sin(age*6.28)),6);
+    const g=x.createRadialGradient(pos.x,pos.y,0,pos.x,pos.y,40+beat*30);
+    g.addColorStop(0,'rgba(255,245,230,'+(.08+beat*.12)+')');g.addColorStop(1,'rgba(255,245,230,0)');
+    x.fillStyle=g;x.fillRect(pos.x-80,pos.y-80,160,160);
+  }
+}
+size();addEventListener('resize',()=>{if(innerWidth!==w)size()});requestAnimationFrame(draw);
+</script></body></html>

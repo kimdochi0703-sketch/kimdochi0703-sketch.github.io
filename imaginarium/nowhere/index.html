@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어느 순간에도 없는 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="흑백 노이즈로 된 인터랙티브 아트. 화면에 그은 흔적이 잠시 뒤 움직임으로만 되돌아온다. 정지 화면에는 아무 형상도 없다.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/nowhere/">
+<meta property="og:title" content="어느 순간에도 없는 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="흑백 노이즈로 된 인터랙티브 아트. 화면에 그은 흔적이 잠시 뒤 움직임으로만 되돌아온다. 정지 화면에는 아무 형상도 없다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/nowhere/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+p{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:14px 20px;background:#000;color:#fff;font:15px/1.8 sans-serif;text-align:center;white-space:nowrap;pointer-events:none;transition:opacity 1.5s}
+</style></head><body>
+<canvas id="c"></canvas>
+<p id="t">천천히 무언가를 그리고<br>손을 뗀 뒤, 기다리세요</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),t=document.getElementById('t');
+const S=3,R=9,DELAY=3000,LOOP=9000;
+let w,h,g,m,img,px,pts=[],down=false,last=null,prev=0;
+const bit=()=>Math.random()<.5?0:1;
+function size(){
+  w=c.width=Math.ceil(innerWidth/S);h=c.height=Math.ceil(innerHeight/S);
+  g=Uint8Array.from({length:w*h},bit);m=new Uint8Array(w*h);
+  img=x.createImageData(w,h);px=new Uint32Array(img.data.buffer);pts=[];
+}
+function add(e){
+  const r=c.getBoundingClientRect();
+  const p={x:(e.clientX-r.left)/r.width*w,y:(e.clientY-r.top)/r.height*h,t:performance.now()};
+  if(last){
+    const n=Math.ceil(Math.hypot(p.x-last.x,p.y-last.y)/4)||1;
+    for(let i=1;i<=n;i++)pts.push({x:last.x+(p.x-last.x)*i/n,y:last.y+(p.y-last.y)*i/n,t:last.t+(p.t-last.t)*i/n});
+  }else pts.push(p);
+  last=p;
+  if(pts.length>4000)pts.splice(0,pts.length-4000);
+}
+c.onpointerdown=e=>{down=true;last=null;t.style.opacity=0;add(e)};
+c.onpointermove=e=>{if(down)add(e)};
+onpointerup=onpointercancel=()=>{down=false;last=null};
+function frame(now){
+  requestAnimationFrame(frame);
+  if(now-prev<33)return;prev=now;
+  m.fill(0);
+  for(const p of pts){
+    const age=now-p.t-DELAY;
+    if(age<0||age%LOOP>1600)continue;
+    const cx=p.x|0,cy=p.y|0;
+    for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){
+      const X=cx+dx,Y=cy+dy;
+      if(dx*dx+dy*dy<=R*R&&X>=0&&Y>=0&&X<w&&Y<h)m[Y*w+X]=1;
+    }
+  }
+  for(let y=h-1;y>=0;y--)for(let X=0;X<w;X++){
+    const i=y*w+X;
+    if(m[i])g[i]=(y&&m[i-w])?g[i-w]:bit();
+    px[i]=g[i]?0xffe8e8e8:0xff0a0a0a;
+  }
+  x.putImageData(img,0,0);
+}
+size();addEventListener('resize',size);requestAnimationFrame(frame);
+</script></body></html>

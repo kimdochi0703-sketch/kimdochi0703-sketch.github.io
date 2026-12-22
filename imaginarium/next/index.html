@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다음 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="손가락의 움직임 버릇을 배워 0.5초 뒤의 경로를 여러 갈래의 빛으로 먼저 그리는 인터랙티브 아트.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/next/">
+<meta property="og:title" content="다음 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="손가락의 움직임 버릇을 배워 0.5초 뒤의 경로를 여러 갈래의 빛으로 먼저 그리는 인터랙티브 아트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/next/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+const x=c.getContext('2d'),K=8,H=18,TOP=24;
+let hist=[],trail=[],paths=[],best=[],marks=[],wait=[],cur=null,last=null,id=0,tick=0,prev=0,moved=0;
+function size(){
+  const d=devicePixelRatio||1;
+  c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);
+}
+function input(e){cur={x:e.clientX,y:e.clientY};moved=performance.now()}
+c.onpointerdown=e=>{id++;last=null;input(e)};
+c.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)input(e)};
+c.onpointerup=c.onpointercancel=e=>{if(e.pointerType!=='mouse'){cur=null;stop()}};
+function stop(){last=null;paths=[];best=[];wait=[];id++}
+const rot=(v,a)=>[v.x*Math.cos(a)-v.y*Math.sin(a),v.x*Math.sin(a)+v.y*Math.cos(a)];
+function predict(){
+  const n=hist.length-1,now=hist[n];
+  if(!now||n<K||hist[n-K+1].s!==now.s){paths=[];best=[];return}
+  const me=[];
+  for(let k=0;k<K;k++)me.push(rot(hist[n-k],-now.a));
+  const found=[];
+  for(let i=K-1;i<n-H;i++){
+    const h=hist[i];
+    if(hist[i-K+1].s!==h.s||hist[i+H].s!==h.s)continue;
+    let d=0;
+    for(let k=0;k<K;k++){
+      const r=rot(hist[i-k],-h.a);
+      d+=((r[0]-me[k][0])**2+(r[1]-me[k][1])**2)/(1+k*.4);
+    }
+    found.push([d,i]);
+  }
+  found.sort((a,b)=>a[0]-b[0]);
+  const near=found.slice(0,TOP);
+  if(near.length<5){
+    let turn=now.a-hist[n-1].a;
+    turn=Math.atan2(Math.sin(turn),Math.cos(turn));
+    let px=cur.x,py=cur.y;
+    best=[[px,py]];paths=[];
+    for(let j=1;j<=H;j++){
+      const v=rot(now,turn*j*.6);
+      px+=v[0];py+=v[1];best.push([px,py]);
+    }
+  }else{
+    paths=near.map(([d,i])=>{
+      let px=cur.x,py=cur.y;
+      const p=[[px,py]];
+      for(let j=1;j<=H;j++){
+        const v=rot(hist[i+j],now.a-hist[i].a);
+        px+=v[0];py+=v[1];p.push([px,py]);
+      }
+      p.w=1/(d+20);
+      return p;
+    });
+    const sum=paths.reduce((s,p)=>s+p.w,0);
+    best=paths[0].map((_,j)=>[0,1].map(q=>paths.reduce((s,p)=>s+p[j][q]*p.w,0)/sum));
+  }
+}
+function sample(now){
+  if(!cur)return;
+  if(last){
+    const vx=cur.x-last.x,vy=cur.y-last.y;
+    if(Math.hypot(vx,vy)<1){
+      if(now-moved>200){paths=[];best=[];wait=[];id++;last=null}
+      return;
+    }
+    hist.push({x:vx,y:vy,a:Math.atan2(vy,vx),s:id});
+    if(hist.length>3000)hist.shift();
+    tick++;
+    trail.push({x:cur.x,y:cur.y,s:id,t:now});
+    while(wait.length&&wait[0].at<=tick){
+      const w=wait.shift();
+      if(Math.hypot(w.x-cur.x,w.y-cur.y)<30)marks.push([cur.x,cur.y]);
+    }
+    if(marks.length>700)marks.shift();
+    predict();
+    if(best.length)wait.push({at:tick+12,x:best[12][0],y:best[12][1]});
+  }
+  last={x:cur.x,y:cur.y};
+}
+function line(p,style,width){
+  x.strokeStyle=style;x.lineWidth=width;x.beginPath();
+  p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));
+  x.stroke();
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(now-prev>=32){prev=now;sample(now)}
+  x.globalCompositeOperation='source-over';
+  x.fillStyle='#000';x.fillRect(0,0,innerWidth,innerHeight);
+  x.globalCompositeOperation='lighter';
+  x.lineCap='round';
+  x.fillStyle='rgba(255,180,60,.35)';
+  for(const m of marks){x.beginPath();x.arc(m[0],m[1],3,0,7);x.fill()}
+  trail=trail.filter(p=>now-p.t<2500);
+  for(let i=1;i<trail.length;i++){
+    const a=trail[i-1],b=trail[i];
+    if(a.s===b.s)line([[a.x,a.y],[b.x,b.y]],'rgba(255,255,255,'+(1-(now-b.t)/2500)+')',2);
+  }
+  paths.forEach((p,i)=>line(p,'hsla('+(190+i*5)+',90%,60%,.18)',2));
+  if(best.length){line(best,'rgba(80,220,255,.25)',12);line(best,'#8ff',2.5)}
+  if(!tick){
+    x.fillStyle='#777';x.font='15px sans-serif';x.textAlign='center';
+    x.fillText('움직이세요',innerWidth/2,innerHeight/2);
+  }
+}
+size();addEventListener('resize',size);requestAnimationFrame(frame);
+</script></body></html>

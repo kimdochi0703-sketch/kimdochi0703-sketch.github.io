@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그림의 법칙 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="그림 사진을 불러오면 색의 배치가 인력과 척력이 되어 그림이 스스로 움직이는 인터랙티브 아트. 손가락으로 휘저을 수 있다.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/painting/">
+<meta property="og:title" content="그림의 법칙 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="그림 사진을 불러오면 색의 배치가 인력과 척력이 되어 그림이 스스로 움직이는 인터랙티브 아트. 손가락으로 휘저을 수 있다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/painting/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none}
+label{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:#aaa;border:1px solid #555;background:#000;padding:10px 16px;font:14px sans-serif;white-space:nowrap}
+input{display:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<label>그림 불러오기<input id="f" type="file" accept="image/*"></label>
+<script>
+const x=c.getContext('2d'),C=8,K=6;
+let W,H,gw,gh,P=[],M,D,F,age,source,finger=null;
+function kind(r,g,b){
+  const hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+  if(hi-lo<40)return hi<80?0:hi<170?1:2;
+  return r===hi?3:g===hi?4:5;
+}
+function load(im){
+  source=im;
+  W=c.width=innerWidth;H=c.height=innerHeight;gw=Math.ceil(W/C);gh=Math.ceil(H/C);
+  const s=Math.min(W*.92/im.width,H*.8/im.height),w=im.width*s|0,h=im.height*s|0;
+  const step=Math.max(2,Math.sqrt(w*h/13000)),nx=w/step|0,ny=h/step|0;
+  const o=document.createElement('canvas');o.width=nx;o.height=ny;
+  const ox=o.getContext('2d');ox.drawImage(im,0,0,nx,ny);
+  const d=ox.getImageData(0,0,nx,ny).data,k=[];
+  P=[];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const p=(j*nx+i)*4,r=d[p],g=d[p+1],b=d[p+2],t=kind(r,g,b);
+    k.push(t);
+    P.push({x:(W-w)/2+i*step,y:(H-h)/2+j*step,u:0,v:0,t,col:`rgb(${r&240},${g&240},${b&240})`});
+  }
+  const n=Array(K).fill(0),obs=[...Array(K)].map(()=>Array(K).fill(0));
+  k.forEach((t,i)=>{
+    n[t]++;
+    if(i%nx<nx-2)obs[t][k[i+2]]++;
+    if(i+2*nx<k.length)obs[t][k[i+2*nx]]++;
+  });
+  const rate=obs.map((row,a)=>row.map((v,b)=>n[a]&&n[b]?v/(n[a]*n[b]):0));
+  let sum=0,num=0;
+  for(let a=0;a<K;a++)for(let b=0;b<K;b++)if(a!==b&&n[a]&&n[b]){sum+=rate[a][b];num++}
+  const mean=sum/(num||1)||1e-9;
+  M=rate.map((row,a)=>row.map((v,b)=>a===b?.6:Math.max(-1,Math.min(1,v/mean-1))));
+  P.sort((a,b)=>a.col<b.col?-1:1);
+  D=[...Array(K+1)].map(()=>new Float32Array(gw*gh));
+  F=[...Array(K)].map(()=>new Float32Array(gw*gh));
+  age=0;x.fillStyle='#000';x.fillRect(0,0,W,H);
+}
+const cell=p=>Math.max(1,Math.min(gh-2,p.y/C|0))*gw+Math.max(1,Math.min(gw-2,p.x/C|0));
+function move(){
+  D.forEach(a=>a.fill(0));
+  for(const p of P){const i=cell(p);D[p.t][i]++;D[K][i]++}
+  F.forEach(a=>a.fill(0));
+  for(let b=0;b<=K;b++){
+    const q=D[b];
+    for(let i=gw;i<gw*(gh-1);i++){
+      const v=(2*q[i]+q[i-1]+q[i+1]+q[i-gw]+q[i+gw])/6;
+      if(v)for(let a=0;a<K;a++)F[a][i]+=v*(b<K?M[a][b]:-.8);
+    }
+  }
+  for(const p of P){
+    const i=cell(p),f=F[p.t];
+    p.u=p.u*.9+(f[i+1]-f[i-1])*.03+(Math.random()-.5)*.08;
+    p.v=p.v*.9+(f[i+gw]-f[i-gw])*.03+(Math.random()-.5)*.08;
+    if(finger){
+      const near=1-Math.hypot(p.x-finger.x,p.y-finger.y)/70;
+      if(near>0){p.u+=finger.u*near*.3;p.v+=finger.v*near*.3}
+    }
+    const sp=Math.hypot(p.u,p.v);
+    if(sp>3){p.u*=3/sp;p.v*=3/sp}
+    p.x+=p.u;p.y+=p.v;
+    if(p.x<0||p.x>W){p.u*=-1;p.x=Math.max(0,Math.min(W,p.x))}
+    if(p.y<0||p.y>H){p.v*=-1;p.y=Math.max(0,Math.min(H,p.y))}
+  }
+  if(finger){finger.u*=.8;finger.v*=.8}
+}
+function frame(){
+  requestAnimationFrame(frame);
+  if(++age>120){move();x.fillStyle='rgba(0,0,0,.06)';x.fillRect(0,0,W,H)}
+  let col;
+  for(const p of P){
+    if(p.col!==col)x.fillStyle=col=p.col;
+    x.fillRect(p.x,p.y,3,3);
+  }
+}
+c.onpointerdown=e=>finger={x:e.clientX,y:e.clientY,u:0,v:0};
+c.onpointermove=e=>{if(finger)finger={x:e.clientX,y:e.clientY,u:e.clientX-finger.x,v:e.clientY-finger.y}};
+onpointerup=onpointercancel=()=>finger=null;
+f.onchange=()=>{
+  if(!f.files[0])return;
+  const im=new Image();
+  im.onload=()=>load(im);im.src=URL.createObjectURL(f.files[0]);
+};
+function demo(){
+  const o=document.createElement('canvas');o.width=300;o.height=400;
+  const q=o.getContext('2d');q.fillStyle='#ddd8cc';q.fillRect(0,0,300,400);
+  for(let i=0;i<40;i++){
+    q.strokeStyle=['#c1361f','#1d4e89','#111','#d9a520','#2f7d5b'][i%5];
+    q.lineWidth=8+Math.random()*40;q.beginPath();
+    q.moveTo(Math.random()*300,Math.random()*400);
+    q.quadraticCurveTo(Math.random()*300,Math.random()*400,Math.random()*300,Math.random()*400);
+    q.stroke();
+  }
+  return o;
+}
+load(demo());frame();
+addEventListener('resize',()=>{if(innerWidth!==W)load(source)});
+</script></body></html>

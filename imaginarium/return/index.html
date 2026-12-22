@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사라진 적 없는 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="검은 화면에 그은 손짓이 파동으로 흩어졌다가, 시간이 거꾸로 흘러 정확히 되돌아오는 인터랙티브 아트.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/return/">
+<meta property="og:title" content="사라진 적 없는 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="검은 화면에 그은 손짓이 파동으로 흩어졌다가, 시간이 거꾸로 흘러 정확히 되돌아오는 인터랙티브 아트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/return/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+p{position:fixed;left:0;right:0;bottom:12%;margin:0;color:#fff;font:15px sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 8px #000}
+</style></head><body>
+<canvas id="c"></canvas><p id="t">무언가를 그려 보세요</p>
+<script>
+const x=c.getContext('2d'),SPREAD=420;
+let w,h,a,b,img,src,n,dir,end,down,pos;
+function reset(msg){
+  a=new Int32Array(w*h);b=new Int32Array(w*h);
+  src=[];n=0;dir=0;end=0;down=false;t.textContent=msg;
+}
+function size(){
+  w=c.width=Math.ceil(innerWidth/4);h=c.height=Math.ceil(innerHeight/4);
+  img=x.createImageData(w,h);reset('무언가를 그려 보세요');
+}
+function at(e){
+  const X=Math.max(2,Math.min(w-3,e.clientX/innerWidth*w|0));
+  const Y=Math.max(2,Math.min(h-3,e.clientY/innerHeight*h|0));
+  pos=Y*w+X;
+}
+c.onpointerdown=e=>{
+  if(dir<0||end)return;
+  down=true;dir=1;at(e);t.textContent='';
+};
+c.onpointermove=e=>{if(down)at(e)};
+onpointerup=onpointercancel=()=>{if(down){down=false;end=n+SPREAD}};
+const F=(u,i)=>(u[i-1]+u[i+1]+u[i-w]+u[i+w])>>1;
+function add(u,s,k){
+  if(s)for(const o of [0,1,-1,w,-w])u[s[0]+o]+=k*s[1];
+}
+function step(){
+  if(dir>0){
+    if(down)src[n]=[pos,Math.round(Math.sin(n*.5)*30000)];
+    for(let y=1;y<h-1;y++)for(let i=y*w+1,e=i+w-2;i<e;i++)a[i]=F(b,i)-a[i];
+    add(a,src[n],1);[a,b]=[b,a];n++;
+    if(down&&n>500){down=false;end=n+SPREAD}
+    if(end&&n>=end){dir=-1;t.textContent='시간이 거꾸로 흐릅니다'}
+  }else if(dir<0){
+    n--;add(b,src[n],-1);
+    for(let y=1;y<h-1;y++)for(let i=y*w+1,e=i+w-2;i<e;i++)b[i]=F(a,i)-b[i];
+    [a,b]=[b,a];
+    if(!n){reset('하나도 사라지지 않았습니다');end=1;setTimeout(()=>end=0,4000)}
+  }
+}
+function frame(){
+  step();step();
+  const d=img.data;
+  for(let i=0;i<w*h;i++){
+    const v=Math.min(255,Math.sqrt(Math.abs(b[i]))*3);
+    d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255;
+  }
+  x.putImageData(img,0,0);
+  requestAnimationFrame(frame);
+}
+size();addEventListener('resize',()=>{if(!dir)size()});frame();
+</script></body></html>

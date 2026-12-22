@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가운데 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="손으로 그은 선이 화면 안의 화면으로 한 박자씩 늦게 이어지는 재귀적 인터랙티브 아트. 지금의 손짓은 보이지 않는다.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/center/">
+<meta property="og:title" content="가운데 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="손으로 그은 선이 화면 안의 화면으로 한 박자씩 늦게 이어지는 재귀적 인터랙티브 아트. 지금의 손짓은 보이지 않는다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/center/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+p{position:fixed;left:0;right:0;bottom:10%;margin:0;color:#aaa;font:15px sans-serif;text-align:center;pointer-events:none;transition:opacity 2s}
+</style></head><body>
+<canvas id="c"></canvas><p id="t">그려 보세요</p>
+<script>
+const x=c.getContext('2d'),N=18,LAG=450,TAIL=1800,Q=.82;
+let w,h,down=false,fresh=true,pts=[];
+function size(){
+  const d=devicePixelRatio||1;
+  c.width=innerWidth*d;c.height=innerHeight*d;
+  w=innerWidth;h=innerHeight;x.setTransform(d,0,0,d,0,0);
+}
+function add(e){
+  pts.push({x:e.clientX-w/2,y:e.clientY-h/2,t:performance.now(),fresh});
+  fresh=false;
+}
+c.onpointerdown=e=>{down=true;fresh=true;t.style.opacity=0;add(e)};
+c.onpointermove=e=>{if(down)add(e)};
+onpointerup=onpointercancel=()=>{down=false};
+function frame(now){
+  requestAnimationFrame(frame);
+  x.fillStyle='#000';x.fillRect(0,0,w,h);
+  while(pts.length&&now-pts[0].t>N*LAG+TAIL)pts.shift();
+  x.lineCap=x.lineJoin='round';
+  for(let k=1;k<=N;k++){
+    const s=Math.pow(Q,k-1),a=1-(k-1)/N;
+    x.save();x.translate(w/2,h/2);x.scale(s,s);
+    x.strokeStyle='rgba(255,255,255,'+a*.12+')';x.lineWidth=1/s;
+    x.strokeRect(-w/2*Q,-h/2*Q,w*Q,h*Q);
+    x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=5;
+    x.beginPath();
+    let open=false;
+    for(const p of pts){
+      const age=now-p.t-k*LAG;
+      if(age<0||age>TAIL){open=false;continue}
+      if(!open||p.fresh){x.moveTo(p.x,p.y);x.lineTo(p.x+.1,p.y);open=true}
+      else x.lineTo(p.x,p.y);
+    }
+    x.stroke();x.restore();
+  }
+}
+size();addEventListener('resize',size);requestAnimationFrame(frame);
+</script></body></html>

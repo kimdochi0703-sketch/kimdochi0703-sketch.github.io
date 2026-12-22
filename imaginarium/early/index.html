@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미 — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="검은 화면의 원을 보며 일정하게 두드리는 인터랙티브 아트. 두드릴 때마다 빛이 켜지며, 손과 빛의 순서를 느껴 보게 한다.">
+<meta name="author" content="Lee Ji Hwan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/early/">
+<meta property="og:title" content="이미 — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="검은 화면의 원을 보며 일정하게 두드리는 인터랙티브 아트. 두드릴 때마다 빛이 켜지며, 손과 빛의 순서를 느껴 보게 한다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/early/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+div{position:fixed;left:50%;top:45%;width:30vmin;height:30vmin;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #333}
+div.on{background:#fff}
+p{position:fixed;left:24px;right:24px;bottom:12%;margin:0;color:#aaa;font:15px/1.8 sans-serif;text-align:center;word-break:keep-all}
+</style></head><body>
+<div id="o"></div>
+<p id="t">원을 보면서, 화면 아무 곳이나<br>1초에 한 번쯤 두드리세요</p>
+<script>
+const DELAY=160,ADAPT=40,PROBES=6;
+let n,probe,done,busy,end;
+const gap=()=>6+Math.random()*5|0;
+function reset(){
+  n=0;done=0;busy=false;end=0;probe=ADAPT+gap();
+}
+function flash(){
+  o.className='on';
+  setTimeout(()=>{o.className=''},50);
+}
+function tap(){
+  const now=performance.now();
+  if(end){
+    if(now-end>5000){reset();t.textContent='다시, 두드리세요'}
+    return;
+  }
+  if(busy)return;
+  busy=true;
+  setTimeout(()=>{busy=false},600);
+  n++;
+  if(n>1)t.textContent='';
+  if(n===probe){
+    done++;
+    probe=n+gap();
+    flash();
+  }else setTimeout(flash,DELAY);
+  if(done===PROBES){
+    end=now;
+    setTimeout(()=>{t.textContent='빛은 한 번도 당신의 손보다 먼저 켜지지 않았습니다.'},3000);
+  }
+}
+onpointerdown=tap;
+onkeydown=e=>{if(!e.repeat&&e.code==='Space'){e.preventDefault();tap()}};
+reset();
+</script></body></html>
