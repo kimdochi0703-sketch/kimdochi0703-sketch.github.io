@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>11 · Phase Weave — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 11 · Phase Weave — 이지환(Lee Ji Hwan)의 시간 위상 직조 인터랙티브 실험. 서로 다른 주기의 선들이 직조되며 보이지 않던 공간의 결을 만든다.">
+<style>
+:root{--bg:#0A0908;--ink:236,231,219;--ink-1:rgba(var(--ink),.94);--ink-2:rgba(var(--ink),.68);--ink-3:rgba(var(--ink),.46);--bronze:#C69D6B;--serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#0A0908;color:rgb(var(--ink));overflow:hidden;font-family:var(--sans);}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;}
+.hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.title-wrap{pointer-events:auto;}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px;}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,3vw,28px);letter-spacing:.02em;color:var(--ink-1);}
+.sub{font-size:12px;color:var(--ink-2);margin-top:2px;}
+.controls{pointer-events:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+button{background:none;border:0;color:var(--ink-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 2px;border-bottom:1px solid transparent;cursor:pointer;}
+button.active{color:var(--ink-1);border-bottom-color:var(--bronze);}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);}
+@media (max-width:640px){.top{flex-direction:column;gap:10px;}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="top">
+    <div class="title-wrap">
+      <div class="eyebrow">IMAGINARIUM · 11 / LEE JI HWAN</div>
+      <h1>Phase Weave · 위상의 직조</h1>
+      <div class="sub">다른 속도의 시간들이 교차할 때 비로소 나타나는 면</div>
+    </div>
+    <div class="controls">
+      <button class="mode active" data-mode="loom">LOOM</button>
+      <button class="mode" data-mode="braid">BRAID</button>
+      <button class="mode" data-mode="drift">DRIFT</button>
+      <button id="soundBtn">SOUND: OFF</button>
+    </div>
+  </div>
+  <div class="bottom">
+    <span id="statPhase">RATIO 1.00 : 1.50</span>
+    <span>DRAG TO SHIFT PHASE</span>
+  </div>
+</div>
+<script>
+(()=>{
+  const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+  let W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),px=0.5,py=0.5,tx=0.5,ty=0.5,mode='loom',soundOn=false,ac=null,g=null,o=null;
+  function resize(){W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
+  window.addEventListener('resize',resize);resize();
+  canvas.addEventListener('pointermove',e=>{tx=e.clientX/W;ty=e.clientY/H;});
+  canvas.addEventListener('pointerdown',e=>{tx=e.clientX/W;ty=e.clientY/H;});
+  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;}));
+  document.getElementById('soundBtn').addEventListener('click',e=>{
+    soundOn=!soundOn;
+    if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();o=ac.createOscillator();g=ac.createGain();o.type='sine';o.frequency.value=146.83;g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();}}
+    if(ac&&ac.state==='suspended') ac.resume();
+    if(g) g.gain.setTargetAtTime(soundOn?0.07:0,ac.currentTime,0.1);
+    e.target.textContent='SOUND: '+(soundOn?'ON':'OFF');e.target.classList.toggle('active',soundOn);
+  });
+  const stat=document.getElementById('statPhase');
+  function frame(t){
+    px+=(tx-px)*0.06;py+=(ty-py)*0.06;
+    if(soundOn&&ac&&o) o.frequency.setTargetAtTime(110+px*110,ac.currentTime,0.08);
+    ctx.fillStyle='rgba(10,9,8,0.22)';ctx.fillRect(0,0,W,H);
+    const strands=28,ratio=1+px*1.5,amp=(mode==='drift'?0.28:0.18)*Math.min(W,H);
+    for(let i=0;i<strands;i++){
+      const p=i/(strands-1);
+      ctx.beginPath();
+      for(let s=0;s<=60;s++){
+        const u=s/60;
+        const x=u*W;
+        const y=H*(0.15+p*0.7)+Math.sin(u*Math.PI*(2+ratio)+t*0.001*(1+p*0.4)+py*6)*amp*(mode==='braid'?Math.sin(u*Math.PI):1)*0.22;
+        s===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=(i===14)?'rgba(198,157,107,0.52)':`rgba(236,231,219,${0.08+0.16*Math.sin(p*Math.PI)})`;
+      ctx.lineWidth=(i===14)?1.2:0.75;ctx.stroke();
+    }
+    stat.textContent=`RATIO 1.00 : ${ratio.toFixed(2)}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>06 · Force Field — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 06 · Force Field — 이지환(Lee Ji Hwan)의 인터랙티브 미디어 아트. 보이지 않는 힘이 수만 개의 모노크롬 입자로 드러난다. 극과 극이 만드는 장(FIELD), 빛도 붙잡히는 중력 우물(SINGULARITY), 판의 마디에 입자가 앉는 정지파(RESONANCE) 세 개의 방.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/force-field/">
+<meta property="og:title" content="06 · Force Field — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="보이지 않는 힘이 수만 개의 모노크롬 입자로 드러난다. 극의 장, 중력 우물, 정지파의 세 방.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/force-field/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/force-field/#page","url":"https://studio-ezy.com/imaginarium/force-field/","name":"06 · Force Field — Imaginarium — Lee Ji Hwan (이지환)","description":"Imaginarium 06 · Force Field — invisible force made visible by tens of thousands of monochrome particles: a field of poles, a gravitational well, and the nodal lines of a vibrating plate.","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"about":{"@id":"https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 06 — FORCE FIELD (역장 / 力場)
+   보이지 않는 힘(극, 중력, 정지파)이 수만 개의 모노크롬 입자로 드러난다.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908과 50% 44%의 공간 조명뿐.
+   둥근 캡슐도, 유리 상자도, 네온 그림자도 없다. 1px 헤어라인과 밑줄 토글.
+   입자 #ECE7DB · 뜨거운 입자·중력 우물 #C69D6B · 식은 입자 #B4AEA4 ·
+   어둠의 유리 #6A686E.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text","Times New Roman",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+.vignette{
+  position:fixed; inset:0; z-index:2; pointer-events:none;
+  background:radial-gradient(78% 68% at 50% 46%, rgba(0,0,0,0) 42%, rgba(0,0,0,.38) 100%);
+}
+.grain{
+  position:fixed; inset:0; z-index:3; pointer-events:none;
+  background-repeat:repeat; background-size:128px 128px;
+  opacity:.055; mix-blend-mode:overlay;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(9.5px, 2.7vw, 13px); line-height:1;
+  letter-spacing:.06em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 62px; width:62px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+.seg2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent; }
+.seg2 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 11.5px/1 var(--serif); letter-spacing:.04em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); }
+.seg2 button:hover{ color:var(--ink-2); }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:66px; width:66px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 620px){
+  .hudline .hint{ display:none; }
+  .hudline{ justify-content:flex-start; letter-spacing:.05em; }
+  .note .n1{ font-size:13px; line-height:1.5; }
+  .note .n2{ font-size:12px; line-height:1.58; margin-top:2px; }
+  .dock::before{ height:300px; }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7.5px; letter-spacing:.05em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.08em; }
+  .brand .sub{ font-size:7px; letter-spacing:.06em; }
+  .shape .sn{ font-size:9px; letter-spacing:.02em; }
+  .shape .sm{ font-size:7px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:54px; width:54px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.03em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg2 button, .tbtn{ transition:none; }
+}
+</style>
+</head>
+<body data-mode="field">
+<canvas id="stage" aria-label="IMAGINARIUM 06 — Force Field 캔버스"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" id="grain" aria-hidden="true"></div>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">06 · FORCE FIELD</span>
+        <a class="back" href="../" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="field" aria-selected="true"><span class="sn">FIELD</span><span class="sm">극의 장</span></button>
+      <button class="shape" type="button" role="tab" data-mode="singularity" aria-selected="false"><span class="sn">SINGULARITY</span><span class="sm">중력 우물</span></button>
+      <button class="shape" type="button" role="tab" data-mode="resonance" aria-selected="false"><span class="sn">RESONANCE</span><span class="sm">정지파</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="hudline">
+      <span class="inter" id="hudInter"></span>
+      <span class="hint" id="hudHint"></span>
+    </div>
+    <div class="srow">
+      <label class="slab" id="mainSlab" for="mainRange">FLOW</label>
+      <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="52" aria-label="FLOW 흐름">
+      <output id="mainVal" class="val" for="mainRange">52%</output>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>손의 극 <span class="unit">POLE</span><span class="sub">2 SIGNS</span></h3>
+      <div class="seg2" id="poleSeg" role="group" aria-label="손의 극">
+        <button type="button" data-pole="attract" class="is-on" aria-pressed="true">ATTRACT<span>끌어당김</span></button>
+        <button type="button" data-pole="repel" aria-pressed="false">REPEL<span>밀어냄</span></button>
+      </div>
+      <p class="dnote">FIELD에서 손가락이 만드는 극의 부호입니다. 두 손가락을 쓰면 두 번째 손가락은 반대 부호를 가집니다. SINGULARITY에서는 중력의 방향이 뒤집힙니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>밀도 <span class="unit">DENSITY</span><span class="sub">20 – 100 %</span></h3>
+      <div class="crow">
+        <span class="clab">DENS</span>
+        <input id="densRange" class="rng" type="range" min="20" max="100" step="1" value="70" aria-label="밀도">
+        <span class="cval" id="densVal">70%</span>
+      </div>
+      <p class="dnote">이 기기의 성능에 맞춘 최대 입자 수에 대한 비율입니다. 줄이면 화면이 가벼워지고, 늘리면 선이 촘촘해집니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>감쇠 <span class="unit">DAMPING</span><span class="sub">0 – 100</span></h3>
+      <div class="crow">
+        <span class="clab">DAMP</span>
+        <input id="dampRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="감쇠">
+        <span class="cval" id="dampVal">50%</span>
+      </div>
+      <p class="dnote">입자가 받은 힘을 얼마나 빨리 잊는지. 낮추면 흐름이 오래 남아 미끄러지고, 높이면 곧 멈춰 제자리에 앉습니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>템포 <span class="unit">TEMPO</span><span class="sub">36 – 84 BPM</span></h3>
+      <div class="crow">
+        <span class="clab">BPM</span>
+        <input id="tempoRange" class="rng" type="range" min="36" max="84" step="1" value="54" aria-label="템포">
+        <span class="cval" id="tempoVal">54</span>
+      </div>
+      <p class="dnote">화면의 숨이 이 박자에 맞춥니다. 극의 세기, 어둠의 무게, 판이 울리는 간격이 함께 느려지거나 빨라집니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>잔향 <span class="unit">REVERB</span><span class="sub">0 – 100</span></h3>
+      <div class="crow">
+        <span class="clab">VERB</span>
+        <input id="verbRange" class="rng cool" type="range" min="0" max="100" step="1" value="40" aria-label="잔향">
+        <span class="cval" id="verbVal">40%</span>
+      </div>
+      <p class="dnote">소리가 머무는 공간의 크기. 높이면 먼 홀에서 울리듯 길게 남고, 낮으면 가까이서 마릅니다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">흐름·질량·진동수·밀도·감쇠·템포·잔향을 처음 값으로 되돌립니다.</p>
+    </section>
+
+    <p class="dnote">화면을 누르거나 드래그해 보세요. 첫 터치나 아래의 TAP TO LISTEN으로 소리가 켜지며, SOUND 버튼으로 언제든 끌 수 있습니다. 소리를 꺼 두어도 입자는 같은 박자로 계속 움직입니다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const pad2 = (n) => String(n).padStart(2, '0');
+const rnd = (a, b) => a + Math.random() * (b - a);
+const MONO = 'ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace';
+const COL = { ivory: [236, 231, 219], bronze: [198, 157, 107], silver: [180, 174, 164], slate: [106, 104, 110] };
+const css = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a <= 0 ? 0 : (a >= 1 ? 1 : Math.round(a * 1000) / 1000)) + ')';
+
+/* value noise — the invisible field that carries the particles */
+function hash2(i, j) {
+  let h = (i | 0) * 374761393 + (j | 0) * 668265263;
+  h = (h ^ (h >> 13)) * 1274126177;
+  return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+}
+function vnoise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+}
+
+/* ═══════════════ state ═══════════════ */
+const DEF = { flow: 0.52, mass: 0.46, node: 3.0, density: 0.7, damp: 0.5, tempo: 54, reverb: 0.40, pole: 'attract', note: true };
+const S = {
+  mode: 'field',
+  flow: DEF.flow, mass: DEF.mass, node: DEF.node,
+  density: DEF.density, damp: DEF.damp, tempo: DEF.tempo, reverb: DEF.reverb,
+  pole: DEF.pole, note: DEF.note,
+  T: 0, beatPos: 0, beatIdx: -1, pulse: 0, fade: 0,
+  w: 0, h: 0, dpr: 1, qmax: 1, q: 1, frameMs: 16,
+  ui: { top: 120, bot: 640 },
+  ptr: { down: false, x: 0, y: 0, active: false, touches: 0 }
+};
+const E = { ready: false };
+const MAXP = () => {
+  const area = S.w * S.h;
+  if (S.w < 700) return 9000;
+  return area > 1.15e6 ? 22000 : 18000;
+};
+const activeN = () => Math.round(S.qmax * S.density * S.q);
+const lengthScale = () => clamp(Math.sqrt(Math.max(1, S.w * S.h)) / 1138, 0.45, 1.15);
+
+/* particles — one pool, re-seeded by each room */
+const P = {
+  max: 0, n: 0,
+  x: null, y: null, ox: null, oy: null, vx: null, vy: null, z: null, ph: null, sp: null, hp: null
+};
+function allocParticles() {
+  const m = MAXP();
+  P.max = m;
+  P.x = new Float32Array(m); P.y = new Float32Array(m);
+  P.ox = new Float32Array(m); P.oy = new Float32Array(m);
+  P.vx = new Float32Array(m); P.vy = new Float32Array(m);
+  P.z = new Float32Array(m); P.ph = new Float32Array(m);
+  P.sp = new Float32Array(m); P.hp = new Float32Array(m);
+}
+function setCount(n) {
+  n = Math.min(P.max, Math.max(200, n));
+  if (n > P.n) {
+    for (let i = P.n; i < n; i++) P.ph[i] = Math.random() * TAU, P.z[i] = 0.34 + Math.random() * 0.66, P.hp[i] = 0;
+  }
+  P.n = n;
+}
+
+/* render buckets — quantised alpha/size so the frame costs a handful of fills */
+const BK = { n: 9, idx: [], cnt: new Int32Array(10) };
+for (let i = 0; i < 10; i++) BK.idx.push(new Int32Array(22000));
+const BUCKETS = [
+  [0.050, 1.0], [0.075, 1.2], [0.105, 1.4], [0.145, 1.6], [0.200, 1.9],
+  [0.270, 2.2], [0.360, 2.5], [0.480, 2.9], [0.660, 3.4]
+];
+
+/* ═══════════════ canvas ═══════════════ */
+let cv = document.getElementById('stage');
+let ctx = cv.getContext('2d');
+
+/* ═══════════════ SOUND — one graph, re-aimed per room ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'file', backend: AC ? 'webaudio' : 'file', error: null, ready: false };
+
+  let ctxA = null, master = null, comp = null, analyser = null, revIn = null, revOut = null;
+  let freqData = null, timeData = null, noiseBuf = null;
+  let drone = [], droneGain = null, droneLP = null, sub = null, subGain = null;
+  let windSrc = null, windBP = null, windGain = null, windQ = null;
+  let timer = 0, nextBeat = 0, schedBeat = 0;
+
+  /* fallback for browsers without Web Audio: a generated wind loop played by <audio> */
+  let fbEl = null, fbUrl = null;
+
+  function buildFallbackAudio(seconds) {
+    const sr = 11025, n = Math.floor(sr * seconds);
+    const buf = new ArrayBuffer(44 + n * 2), view = new DataView(buf);
+    const wr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+    wr(0, 'RIFF'); view.setUint32(4, 36 + n * 2, true); wr(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, sr, true); view.setUint32(28, sr * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); wr(36, 'data'); view.setUint32(40, n * 2, true);
+    let b = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const w = Math.random() * 2 - 1;
+      b = 0.985 * b + 0.05 * w;
+      const env = 0.5 + 0.5 * Math.sin(t * 0.7);
+      const v = clamp(b * 3.2 + Math.sin(TAU * 55 * t) * 0.16 * env, -1, 1);
+      view.setInt16(44 + i * 2, Math.round(v * 18000), true);
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  function fileEnable() {
+    if (!fbUrl) fbUrl = buildFallbackAudio(4);
+    if (!fbEl) { fbEl = new Audio(fbUrl); fbEl.loop = true; fbEl.volume = 0.28; }
+    try { const p = fbEl.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    api.ready = true;
+  }
+  function fileDisable() { if (fbEl) { try { fbEl.pause(); } catch (e) {} } }
+
+  function makeNoise() {
+    const sr = ctxA.sampleRate, len = Math.floor(sr * 3), xf = Math.floor(sr * 0.3), total = len + xf;
+    const tmp = new Float32Array(total);
+    let b = 0;
+    for (let i = 0; i < total; i++) { const w = Math.random() * 2 - 1; b = 0.986 * b + 0.055 * w; tmp[i] = b * 3.1; }
+    const buf = ctxA.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    d.set(tmp.subarray(0, len));
+    for (let i = 0; i < xf; i++) { const k = i / xf; d[i] = tmp[i] * k + tmp[len + i] * (1 - k); }
+    return buf;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ctxA.sampleRate, len = Math.floor(rate * sec);
+    const buf = ctxA.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, pow);
+    }
+    return buf;
+  }
+  function build() {
+    ctxA = new AC();
+    master = ctxA.createGain(); master.gain.value = 0;
+    comp = ctxA.createDynamicsCompressor();
+    comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3;
+    comp.attack.value = 0.03; comp.release.value = 0.4;
+    analyser = ctxA.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.80;
+    master.connect(comp); comp.connect(analyser); analyser.connect(ctxA.destination);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    timeData = new Uint8Array(analyser.fftSize);
+    noiseBuf = makeNoise();
+
+    revIn = ctxA.createGain(); revIn.gain.value = 1;
+    const conv = ctxA.createConvolver(); conv.buffer = makeImpulse(3.4, 2.6);
+    revOut = ctxA.createGain(); revOut.gain.value = 0.5;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+
+    droneLP = ctxA.createBiquadFilter(); droneLP.type = 'lowpass';
+    droneLP.frequency.value = 900; droneLP.Q.value = 0.7;
+    droneGain = ctxA.createGain(); droneGain.gain.value = 1;
+    droneLP.connect(droneGain); droneGain.connect(master);
+    const rs = ctxA.createGain(); rs.gain.value = 0.45; droneGain.connect(rs); rs.connect(revIn);
+
+    const levels = [0.16, 0.10, 0.075, 0.05, 0.032];
+    const types = ['sine', 'sine', 'triangle', 'sine', 'sine'];
+    for (let i = 0; i < 5; i++) {
+      const o = ctxA.createOscillator(); o.type = types[i]; o.frequency.value = 73.4;
+      const g = ctxA.createGain(); g.gain.value = levels[i];
+      o.connect(g); g.connect(droneLP); o.start();
+      drone.push({ o: o, g: g, base: levels[i] });
+    }
+    sub = ctxA.createOscillator(); sub.type = 'sine'; sub.frequency.value = 36.7;
+    subGain = ctxA.createGain(); subGain.gain.value = 0.14;
+    sub.connect(subGain); subGain.connect(master); sub.start();
+
+    windSrc = ctxA.createBufferSource(); windSrc.buffer = noiseBuf; windSrc.loop = true;
+    windBP = ctxA.createBiquadFilter(); windBP.type = 'bandpass'; windBP.frequency.value = 700; windBP.Q.value = 1.2;
+    windQ = windBP.Q;
+    windGain = ctxA.createGain(); windGain.gain.value = 0;
+    windSrc.connect(windBP); windBP.connect(windGain); windGain.connect(master);
+    const ws = ctxA.createGain(); ws.gain.value = 0.3; windGain.connect(ws); ws.connect(revIn);
+    windSrc.start();
+
+    api.ready = true;
+  }
+
+  function pluck(t, freq, amp, dur, pan) {
+    if (!ctxA || !api.ready) return;
+    try {
+      const o1 = ctxA.createOscillator(); o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, t);
+      const o2 = ctxA.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2.006, t);
+      const o3 = ctxA.createOscillator(); o3.type = 'sine'; o3.frequency.setValueAtTime(freq * 3.02, t);
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(amp, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + dur);
+      const g2 = ctxA.createGain(); g2.gain.setValueAtTime(0.22, t); g2.gain.exponentialRampToValueAtTime(0.01, t + dur * 0.5);
+      const g3 = ctxA.createGain(); g3.gain.setValueAtTime(0.06, t); g3.gain.exponentialRampToValueAtTime(0.006, t + dur * 0.3);
+      const lp = ctxA.createBiquadFilter(); lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(Math.min(11000, 2200 + 7000 * S.flow), t);
+      lp.frequency.exponentialRampToValueAtTime(420, t + Math.min(0.9, dur));
+      lp.Q.value = 0.5 + 1.8 * S.damp;
+      o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+      g.connect(lp);
+      let out = lp;
+      if (ctxA.createStereoPanner) {
+        const pn = ctxA.createStereoPanner(); pn.pan.value = clamp(pan || 0, -1, 1);
+        lp.connect(pn); out = pn;
+      }
+      out.connect(master);
+      const send = ctxA.createGain(); send.gain.value = 0.5 + 0.5 * S.reverb;
+      out.connect(send); send.connect(revIn);
+      const end = t + dur + 0.05;
+      o1.start(t); o2.start(t); o3.start(t); o1.stop(end); o2.stop(end); o3.stop(end);
+    } catch (e) {}
+  }
+  function boom(t, amp) {
+    if (!ctxA || !api.ready) return;
+    try {
+      const o = ctxA.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(96, t);
+      o.frequency.exponentialRampToValueAtTime(28, t + 1.6);
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(amp, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0004, t + 2.2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 2.3);
+      const send = ctxA.createGain(); send.gain.value = 0.8; g.connect(send); send.connect(revIn);
+    } catch (e) {}
+  }
+  function strikeSound(x, y) {
+    if (!api.on) return;
+    const pan = clamp((x / Math.max(1, S.w) - 0.5) * 1.4, -1, 1);
+    if (api.mode === 'web' && ctxA) {
+      const t0 = ctxA.currentTime + 0.01;
+      const f = modalHz(x, y);
+      pluck(t0, f, 0.12, 1.5, pan);
+      pluck(t0 + 0.045, f * 1.503, 0.055, 1.7, -pan * 0.6);
+    }
+  }
+
+  const MIX = { freqs: [55, 82.4, 110, 164.8, 220], lv: [1, 1, 1, 1, 1], lp: 900, wind: 0.05, windF: 700, windQ: 1.2, sub: 0.14, subF: 36.7 };
+  function applyMix() {
+    if (!(api.on && api.mode === 'web' && ctxA)) return;
+    const t = ctxA.currentTime, m = S.mode;
+    const set = (p, v, tc) => { try { p.setTargetAtTime(v, t, tc || 0.25); } catch (e) {} };
+    if (m === 'field') {
+      MIX.freqs = [55, 82.41, 110, 164.81, 220];
+      MIX.lv = [1.0, 0.62, 0.5, 0.26, 0.14];
+      MIX.lp = 620 + 900 * S.flow + 400 * SPEC.mid;
+      MIX.wind = 0.035 + 0.09 * SPEC.mid + 0.05 * clamp01(meanSpeed / 120);
+      MIX.windF = 420 + 1500 * clamp01(meanSpeed / 140);
+      MIX.sub = 0.15;
+    } else if (m === 'singularity') {
+      MIX.freqs = [36.71, 55, 73.42, 110, 146.83];
+      MIX.lv = [1.0, 0.72, 0.45, 0.22, 0.08];
+      MIX.lp = 240 + 420 * (1 - S.mass) + 260 * SPEC.low;
+      MIX.wind = 0.02 + 0.05 * SPEC.low + 0.06 * clamp01(massNow);
+      MIX.windF = 180 + 320 * clamp01(massNow);
+      MIX.sub = 0.20 + 0.12 * clamp01(massNow);
+    } else {
+      MIX.freqs = [58 + (nNow - 1) * 6.4, (58 + (nNow - 1) * 6.4) * 1.502, (58 + (nNow - 1) * 6.4) * 2.01, (58 + (nNow - 1) * 6.4) * 3.0, (58 + (mNow - 1) * 5.1)];
+      MIX.lv = [1.0, 0.55, 0.3, 0.14, 0.34];
+      MIX.lp = 1200 + 1400 * S.node / 8;
+      MIX.wind = 0.012 + 0.03 * SPEC.high;
+      MIX.windF = 1500;
+      MIX.sub = 0.09;
+    }
+    for (let i = 0; i < drone.length; i++) {
+      set(drone[i].o.frequency, MIX.freqs[i], 0.45);
+      set(drone[i].g.gain, drone[i].base * MIX.lv[i], 0.45);
+    }
+    set(droneLP.frequency, MIX.lp, 0.4);
+    set(windGain.gain, MIX.wind, 0.4);
+    set(windBP.frequency, MIX.windF, 0.4);
+    set(windQ, m === 'resonance' ? 2.6 : (0.8 + 3.2 * S.damp), 0.4);
+    set(subGain.gain, MIX.sub, 0.4);
+    set(sub.frequency, m === 'singularity' ? 24.5 : 36.71, 0.5);
+    try { revOut.gain.setTargetAtTime(0.18 + 0.62 * S.reverb, t, 0.3); } catch (e) {}
+  }
+
+  function tick() {
+    if (!(ctxA && api.on && api.mode === 'web')) return;
+    try {
+      const now = ctxA.currentTime;
+      if (nextBeat < now - 0.5) nextBeat = now + 0.06;
+      const beat = 60 / clamp(S.tempo, 36, 96);
+      let guard = 0;
+      while (nextBeat < now + 0.14 && guard < 4) {
+        schedBeat++;
+        const t = nextBeat;
+        if (S.mode === 'field') {
+          if (schedBeat % 4 === 0) pluck(t, 146.8 + (schedBeat % 8) * 3.2, 0.03, 2.4, -0.4);
+          if (schedBeat % 8 === 6) pluck(t, 220, 0.024, 2.8, 0.5);
+        } else if (S.mode === 'singularity') {
+          if (schedBeat % 8 === 0) boom(t, 0.16);
+        } else {
+          const beatAmp = 0.05 + 0.05 * clamp01(S.q);
+          if (schedBeat % 4 === 0) pluck(t, modalHz(S.w * 0.32, S.h * 0.4) * 2, beatAmp, 3.2, -0.3);
+          if (schedBeat % 4 === 2) pluck(t, modalHz(S.w * 0.7, S.h * 0.62) * 2, beatAmp * 0.8, 3.2, 0.3);
+        }
+        nextBeat += beat;
+        guard++;
+      }
+    } catch (e) {}
+  }
+
+  function enable() {
+    if (api.on) return;
+    api.on = true;
+    if (api.mode === 'web') {
+      try {
+        if (!ctxA) build();
+        if (ctxA.state === 'suspended') { const p = ctxA.resume(); if (p && p.catch) p.catch(function () {}); }
+        const t = ctxA.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0.5, t + 1.4);
+        nextBeat = t + 0.1;
+        clearInterval(timer); timer = setInterval(tick, 25);
+        api.ready = true;
+        applyMix();
+      } catch (e) {
+        api.error = String((e && e.message) || e);
+        api.mode = 'file'; api.backend = 'file-fallback';
+        try { ctxA = null; } catch (e2) {}
+        fileEnable();
+      }
+    } else fileEnable();
+  }
+  function disable() {
+    if (!api.on) return;
+    api.on = false;
+    clearInterval(timer);
+    if (api.mode === 'web' && ctxA) {
+      try {
+        const t = ctxA.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0, t + 0.4);
+        setTimeout(() => { if (!api.on && ctxA && ctxA.state === 'running') { const p = ctxA.suspend(); if (p && p.catch) p.catch(function () {}); } }, 500);
+      } catch (e) {}
+    } else if (api.mode === 'file') fileDisable();
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() {
+    if (api.mode === 'web' && ctxA && api.on && ctxA.state === 'suspended') {
+      const p = ctxA.resume(); if (p && p.catch) p.catch(function () {});
+    }
+  }
+  function measure() {
+    if (!(api.on && api.mode === 'web' && analyser)) return false;
+    try {
+      analyser.getByteFrequencyData(freqData);
+      analyser.getByteTimeDomainData(timeData);
+      const bc = freqData.length, sr = ctxA.sampleRate || 44100, hz = (sr / 2) / bc;
+      const band = (f0, f1) => {
+        const a = Math.max(0, Math.floor(f0 / hz)), b = Math.min(bc - 1, Math.ceil(f1 / hz));
+        let s = 0; for (let i = a; i <= b; i++) s += freqData[i];
+        return (b >= a ? s / (b - a + 1) : 0) / 255;
+      };
+      SPEC.tLow = band(30, 160); SPEC.tMid = band(160, 1400); SPEC.tHigh = band(1400, 8000);
+      let rms = 0, cnt = 0;
+      for (let i = 0; i < timeData.length; i += 2) { const v = (timeData[i] - 128) / 128; rms += v * v; cnt++; }
+      SPEC.tLevel = Math.sqrt(rms / Math.max(1, cnt));
+      return true;
+    } catch (e) { return false; }
+  }
+  function frame(dt) {
+    if (!api.on) return;
+    if (api.mode === 'web') { mixAcc += dt; if (mixAcc > 0.1) { mixAcc = 0; applyMix(); } }
+  }
+  let mixAcc = 0;
+  function describe() {
+    return { on: api.on, mode: api.mode, backend: api.backend, ready: api.ready, error: api.error || null, ctxState: ctxA ? ctxA.state : null };
+  }
+  api.toggle = toggle; api.enable = enable; api.disable = disable; api.unlock = unlock;
+  api.measure = measure; api.frame = frame; api.describe = describe;
+  api.pluck = pluck; api.boom = boom; api.strike = strikeSound; api.applyMix = applyMix;
+  return api;
+})();
+
+/* ═══════════════ spectrum envelope (live, or a simulated one when silent) ═══════════════ */
+const SPEC = { low: 0, mid: 0, high: 0, level: 0, tl: 0, tm: 0, th: 0, tLevel: 0 };
+let meanSpeed = 0, massNow = DEF.mass, nNow = 3, mNow = 5;
+
+function updateSpec(dt, live) {
+  const k = Math.min(1, dt * (live ? 12 : 6));
+  if (live) {
+    SPEC.tl = clamp01(SPEC.tLow * 1.1); SPEC.tm = clamp01(SPEC.tMid * 1.3);
+    SPEC.th = clamp01(SPEC.tHigh * 2.1); SPEC.tLevel = clamp01(SPEC.tLevel * 2.2);
+  } else {
+    const bp = S.beatPos - Math.floor(S.beatPos);
+    const kick = Math.exp(-bp * 5.5);
+    const m = S.mode;
+    SPEC.tl = clamp01(0.22 + 0.42 * kick + 0.05 * Math.sin(S.T * 0.55) + (m === 'singularity' ? 0.12 : 0));
+    SPEC.tm = clamp01(0.20 + 0.06 * Math.sin(S.T * 0.73) + 0.22 * S.pulse + (m === 'resonance' ? 0.08 : 0));
+    SPEC.th = clamp01(0.11 + 0.05 * Math.sin(S.T * 2.9) * Math.sin(S.T * 1.3) + 0.16 * S.pulse);
+    SPEC.tLevel = clamp01(SPEC.tm * 0.7 + SPEC.tl * 0.4);
+  }
+  SPEC.low += (SPEC.tl - SPEC.low) * k;
+  SPEC.mid += (SPEC.tm - SPEC.mid) * k;
+  SPEC.high += (SPEC.th - SPEC.high) * k;
+  SPEC.level += (SPEC.tLevel - SPEC.level) * k;
+}
+
+/* ═══════════════ FIELD — poles and the lines between them ═══════════════ */
+const FLD = {
+  poles: [], wells: [], rings: [],
+  gx: 0, gy: 0, gvx: null, gvy: null, gs: 1
+};
+function fieldPoles() {
+  const a = S.T * 0.055;
+  const rx = S.w * 0.155, ry = S.h * 0.115;
+  const cx = S.w * 0.5, cy = S.h * 0.46;
+  const p = FLD.poles;
+  p[0] = p[0] || {};
+  p[1] = p[1] || {};
+  p[0].x = cx + Math.cos(a) * rx; p[0].y = cy + Math.sin(a) * ry;
+  p[1].x = cx - Math.cos(a) * rx; p[1].y = cy - Math.sin(a) * ry;
+  p[0].q = 1 + 0.42 * S.pulse * (0.6 + 0.8 * S.flow);
+  p[1].q = -0.52 - 0.22 * S.pulse * (0.6 + 0.8 * S.flow);
+}
+function buildFieldGrid() {
+  FLD.gx = S.w < 700 ? 48 : 68;
+  FLD.gy = Math.max(24, Math.round(FLD.gx * S.h / Math.max(1, S.w)));
+  const w = FLD.gx + 2, h = FLD.gy + 2;
+  FLD.psi = new Float32Array(w * h);
+  FLD.gvx = new Float32Array(FLD.gx * FLD.gy);
+  FLD.gvy = new Float32Array(FLD.gx * FLD.gy);
+  FLD.tick = 0;
+}
+/* one stream function per frame, and the flow is its curl: closed lines, no sources */
+function fieldGridStep(dt) {
+  const gx = FLD.gx, gy = FLD.gy, st = gx + 2;
+  const psi = FLD.psi, vx = FLD.gvx, vy = FLD.gvy;
+  const t = S.T * 0.085;
+  for (let j = 0; j < gy + 2; j++) {
+    const py = (j - 1) / gy;
+    for (let i = 0; i < gx + 2; i++) {
+      const px = (i - 1) / gx;
+      psi[j * st + i] = vnoise(px * 2.7 + t, py * 3.0 - t * 0.62) * 1.0
+                      + vnoise(px * 5.6 - t * 1.25, py * 6.1 + t * 0.9) * 0.42;
+    }
+  }
+  const amp = (300 + 760 * S.flow) * (0.85 + 0.3 * SPEC.mid);
+  for (let j = 0; j < gy; j++) {
+    for (let i = 0; i < gx; i++) {
+      const k = (j + 1) * st + (i + 1);
+      vx[j * gx + i] = (psi[k + st] - psi[k - st]) * amp;
+      vy[j * gx + i] = -(psi[k + 1] - psi[k - 1]) * amp;
+    }
+  }
+}
+function fieldSeed() {
+  setCount(activeN());
+  for (let i = 0; i < P.n; i++) {
+    P.x[i] = Math.random() * S.w;
+    P.y[i] = Math.random() * S.h;
+    P.vx[i] = rnd(-8, 8); P.vy[i] = rnd(-8, 8);
+    P.z[i] = 0.34 + Math.random() * 0.66;
+    P.ph[i] = Math.random() * TAU;
+    P.hp[i] = 0;
+  }
+  FLD.wells.length = 0; FLD.rings.length = 0;
+}
+function addWell(x, y, sign) {
+  const w = { x: x, y: y, tx: x, ty: y, sign: sign, s: 0, ss: 0, held: false };
+  FLD.wells.push(w);
+  if (FLD.wells.length > 3) FLD.wells.shift();
+  return w;
+}
+function fieldStep(dt) {
+  const n = P.n, W = S.w, H = S.h;
+  const x = P.x, y = P.y, vx = P.vx, vy = P.vy, z = P.z, ph = P.ph;
+  fieldPoles();
+  if ((FLD.tick++ & 1) === 0) fieldGridStep(dt);
+
+  const gx = FLD.gx, gy = FLD.gy, gvx = FLD.gvx, gvy = FLD.gvy;
+  const sx = gx / W, sy = gy / H;
+  const kBase = -(17000 + 26000 * S.flow) * (0.75 + 0.5 * SPEC.low) * lengthScale();
+  const inertia = Math.min(1, dt * (2.2 + 5.5 * (1 - S.damp)));
+  const dampF = Math.exp(-dt * (0.35 + 2.2 * S.damp));
+  const p0 = FLD.poles[0], p1 = FLD.poles[1];
+  const wells = FLD.wells;
+  const nW = wells.length;
+  let sumSp = 0;
+
+  for (let i = 0; i < nW; i++) {
+    const w = wells[i];
+    w.x += (w.tx - w.x) * Math.min(1, dt * 14);
+    w.y += (w.ty - w.y) * Math.min(1, dt * 14);
+  }
+
+  for (let i = 0; i < n; i++) {
+    const zi = z[i];
+    const px = x[i], py = y[i];
+    /* the stream field */
+    let gix = px * sx, giy = py * sy;
+    let i0 = gix | 0, j0 = giy | 0;
+    if (i0 < 0) i0 = 0; if (i0 > gx - 2) i0 = gx - 2;
+    if (j0 < 0) j0 = 0; if (j0 > gy - 2) j0 = gy - 2;
+    const fx = gix - i0, fy = giy - j0, gk = j0 * gx + i0;
+    const fvx = gvx[gk] * (1 - fx) * (1 - fy) + gvx[gk + 1] * fx * (1 - fy) + gvx[gk + gx] * (1 - fx) * fy + gvx[gk + gx + 1] * fx * fy;
+    const fvy = gvy[gk] * (1 - fx) * (1 - fy) + gvy[gk + 1] * fx * (1 - fy) + gvy[gk + gx] * (1 - fx) * fy + gvy[gk + gx + 1] * fx * fy;
+
+    /* the two poles of the room */
+    let ax = fvx, ay = fvy;
+    let dx = px - p0.x, dy = py - p0.y;
+    let r2 = dx * dx + dy * dy + 2600;
+    let f = kBase * p0.q / r2;
+    ax += dx * f; ay += dy * f;
+    dx = px - p1.x; dy = py - p1.y;
+    r2 = dx * dx + dy * dy + 2600;
+    f = kBase * p1.q / r2;
+    ax += dx * f; ay += dy * f;
+
+    /* the fingers add poles of their own */
+    let cap = false;
+    for (let w = 0; w < nW; w++) {
+      const wl = wells[w];
+      wl.s += ((wl.ss || 0) - wl.s) * Math.min(1, dt * 6);
+      if (wl.s < 0.008) continue;
+      dx = px - wl.x + Math.sin(S.T * 0.8 + i) * 0.6;
+      dy = py - wl.y + Math.cos(S.T * 0.7 + i * 1.3) * 0.6;
+      const d2w = dx * dx + dy * dy;
+      if (wl.sign > 0 && d2w < 900) cap = true;
+      r2 = d2w + 12000;
+      f = kBase * 0.85 * wl.sign * wl.s / r2;
+      ax += dx * f; ay += dy * f;
+    }
+
+    /* integration: the arrow of the field, then inertia */
+    const sp = 0.55 + 0.45 * zi;
+    let tvx = ax * sp, tvy = ay * sp;
+    const mag = Math.sqrt(tvx * tvx + tvy * tvy);
+    if (mag > 230) { const s = 230 / mag; tvx *= s; tvy *= s; }
+    let nvx = (vx[i] + (tvx - vx[i]) * inertia) * dampF;
+    let nvy = (vy[i] + (tvy - vy[i]) * inertia) * dampF;
+    let nx = px + nvx * dt, ny = py + nvy * dt;
+
+    if (nx < -30) nx += W + 60, ny = Math.random() * H, nvx = 0, nvy = 0;
+    else if (nx > W + 30) nx -= W + 60, ny = Math.random() * H, nvx = 0, nvy = 0;
+    if (ny < -30) ny += H + 60, nx = Math.random() * W, nvx = 0, nvy = 0;
+    else if (ny > H + 30) ny -= H + 60, nx = Math.random() * W, nvx = 0, nvy = 0;
+
+    /* what falls into a sinking pole leaves again from the other one */
+    const sdx = nx - p0.x, sdy = ny - p0.y;
+    if (cap || sdx * sdx + sdy * sdy < 760) {
+      const a2 = Math.random() * TAU, rr = 16 + Math.random() * 74;
+      nx = p1.x + Math.cos(a2) * rr;
+      ny = p1.y + Math.sin(a2) * rr;
+      const v0 = rnd(70, 150);
+      nvx = Math.cos(a2) * v0;
+      nvy = Math.sin(a2) * v0;
+    }
+
+    x[i] = nx; y[i] = ny; vx[i] = nvx; vy[i] = nvy;
+    const s2 = Math.sqrt(nvx * nvx + nvy * nvy);
+    P.sp[i] = s2;
+    sumSp += s2;
+  }
+  meanSpeed = n ? sumSp / n : 0;
+
+  for (let i = 0; i < wells.length; i++) if (wells[i].s < 0.004 && !wells[i].held) { wells.splice(i, 1); i--; }
+  if (FLD.rings.length) {
+    for (let i = FLD.rings.length - 1; i >= 0; i--) {
+      const r = FLD.rings[i];
+      r.r += r.sp * dt;
+      if (r.r > r.max) FLD.rings.splice(i, 1);
+    }
+  }
+}
+
+/* ═══════════════ SINGULARITY — the well that bends the orbits ═══════════════ */
+const SNG = { x: 0, y: 0, tx: 0, ty: 0, m: 0.5, ring: [], absorbed: 0, jet: 0, held: false, second: null };
+function singSeed() {
+  setCount(activeN());
+  SNG.x = S.w * 0.5; SNG.y = S.h * 0.46; SNG.tx = SNG.x; SNG.ty = SNG.y;
+  SNG.ring.length = 0; SNG.absorbed = 0;
+  massNow = S.mass;
+  const cx = SNG.x, cy = SNG.y, GM = 2.6e6;
+  const rMin = horizon() * 1.35, rMax = Math.sqrt(S.w * S.w + S.h * S.h) * 0.55;
+  for (let i = 0; i < P.n; i++) {
+    const r = rMin + Math.pow(Math.random(), 0.62) * (rMax - rMin);
+    const a = Math.random() * TAU;
+    P.x[i] = cx + Math.cos(a) * r;
+    P.y[i] = cy + Math.sin(a) * r * 0.98;
+    const sp = Math.sqrt(GM / Math.max(40, r)) * rnd(0.86, 1.14);
+    P.vx[i] = -Math.sin(a) * sp;
+    P.vy[i] = Math.cos(a) * sp;
+    P.z[i] = 0.4 + 0.6 * clamp01(1 - r / rMax);
+    P.ph[i] = Math.random() * TAU;
+    P.hp[i] = 0;
+  }
+}
+function horizon() { return 16 + 62 * (0.35 + 0.65 * clamp01(massVis())); }
+function massVis() { return Math.min(1, massNow * (1 + 0.03 * S.pulse)); }
+function singStep(dt) {
+  const n = P.n, W = S.w, H = S.h;
+  const x = P.x, y = P.y, vx = P.vx, vy = P.vy, z = P.z;
+  /* pressing deepens the well; letting go lets it rise back */
+  const mTarget = clamp(S.mass + (SNG.held ? 0.52 : 0), 0.06, 1);
+  massNow += (mTarget - massNow) * Math.min(1, dt * (SNG.held ? 1.15 : 0.42));
+
+  /* the well follows the finger with a heavy weight */
+  if (SNG.held) { SNG.x += (SNG.tx - SNG.x) * Math.min(1, dt * 3.4); SNG.y += (SNG.ty - SNG.y) * Math.min(1, dt * 3.4); }
+  else {
+    SNG.x += (W * 0.5 - SNG.x) * Math.min(1, dt * 0.32);
+    SNG.y += (H * 0.46 - SNG.y) * Math.min(1, dt * 0.32);
+  }
+  const cx = SNG.x, cy = SNG.y;
+  const sign = S.pole === 'attract' ? 1 : -1;
+  const GM = (1.5e6 + 5.2e6 * massNow) * sign * lengthScale();
+  const rh = horizon();
+  const rh2 = rh * rh;
+  const soft = 900;
+  const bodies = SNG.second && SNG.second.s > 0.02 ? [0, 1] : [0];
+  const b2 = SNG.second;
+  let sumSp = 0;
+
+  for (let i = 0; i < n; i++) {
+    const px = x[i], py = y[i];
+    let ax = 0, ay = 0;
+    let dx = cx - px, dy = cy - py;
+    let r2 = dx * dx + dy * dy + soft;
+    let inv = 1 / Math.sqrt(r2);
+    let a = GM / r2;
+    ax += dx * inv * a; ay += dy * inv * a;
+    if (b2 && b2.s > 0.02) {
+      dx = b2.x - px; dy = b2.y - py;
+      r2 = dx * dx + dy * dy + soft;
+      inv = 1 / Math.sqrt(r2);
+      a = GM * 0.42 * b2.s / r2;
+      ax += dx * inv * a; ay += dy * inv * a;
+    }
+    /* a whisper of motion so perfect orbits never freeze */
+    ax += Math.cos(S.T * 0.31 + i * 1.7) * 1.4;
+    ay += Math.sin(S.T * 0.27 + i * 2.3) * 1.4;
+
+    let nvx = vx[i] + ax * dt, nvy = vy[i] + ay * dt;
+    const sp2 = nvx * nvx + nvy * nvy;
+    const cap = 760;
+    if (sp2 > cap * cap) { const s = cap / Math.sqrt(sp2); nvx *= s; nvy *= s; }
+    const nx = px + nvx * dt, ny = py + nvy * dt;
+    x[i] = nx; y[i] = ny; vx[i] = nvx; vy[i] = nvy;
+    const spd = Math.sqrt(nvx * nvx + nvy * nvy);
+    P.sp[i] = spd; sumSp += spd;
+
+    const ddx = nx - cx, ddy = ny - cy;
+    const d = ddx * ddx + ddy * ddy;
+
+    if (sign > 0 && d < rh2) {
+      /* swallowed: it comes back from the poles of the well */
+      SNG.absorbed++;
+      if (SNG.absorbed % 3 === 0) {
+        SNG.ring.push({ r: rh * 1.02, sp: 210 + 260 * massNow, a: 0.5, max: Math.max(W, H) * 0.85 });
+        if (SNG.ring.length > 8) SNG.ring.shift();
+        if (SND.on && Math.random() < 0.5) SND.pluck(0, 58 + Math.random() * 40, 0.05, 2.4, rnd(-0.6, 0.6));
+      }
+      const up = Math.random() < 0.5 ? -1 : 1;
+      const rOut = Math.sqrt(W * W + H * H) * 0.52;
+      const ang = rnd(-0.35, 0.35) + (up < 0 ? -Math.PI / 2 : Math.PI / 2);
+      P.x[i] = cx + Math.cos(ang) * rOut * 0.35;
+      P.y[i] = cy + Math.sin(ang) * rOut;
+      P.vx[i] = Math.cos(ang) * 18 + rnd(-8, 8);
+      P.vy[i] = Math.sin(ang) * 18;
+      P.hp[i] = 1;
+    } else if (d > 4.2e6 || nx < -60 || nx > W + 60 || ny < -60 || ny > H + 60) {
+      /* drifted away: rejoin the disc from outside */
+      const ang = Math.random() * TAU;
+      const rOut = Math.sqrt(W * W + H * H) * 0.56;
+      P.x[i] = cx + Math.cos(ang) * rOut;
+      P.y[i] = cy + Math.sin(ang) * rOut;
+      const s0 = Math.sqrt(Math.abs(GM) / rOut) * rnd(0.9, 1.1);
+      P.vx[i] = -Math.sin(ang) * s0;
+      P.vy[i] = Math.cos(ang) * s0;
+    }
+    if (P.hp[i] > 0) P.hp[i] = Math.max(0, P.hp[i] - dt * 1.6);
+  }
+  if (b2) { b2.x += (b2.tx - b2.x) * Math.min(1, dt * 6); b2.y += (b2.ty - b2.y) * Math.min(1, dt * 6); }
+  meanSpeed = n ? sumSp / n : 0;
+  for (let i = SNG.ring.length - 1; i >= 0; i--) {
+    const r = SNG.ring[i];
+    r.r += r.sp * dt; r.a *= Math.exp(-dt * 1.1);
+    if (r.r > r.max) SNG.ring.splice(i, 1);
+  }
+}
+
+/* ═══════════════ RESONANCE — the plate and its nodal lines ═══════════════ */
+const RES = { waves: [], nodes: 0, n: 3, m: 5, flash: 0 };
+function modalHz(px, py) {
+  const n = 1 + 7 * clamp01(px / Math.max(1, S.w));
+  const m = 1 + 7 * clamp01(py / Math.max(1, S.h));
+  const f0 = 58 + (n - 1) * 6.4;
+  return f0 * (1.6 + 0.4 * (m - 1) / 7) * 2;
+}
+function resSeed() {
+  setCount(activeN());
+  for (let i = 0; i < P.n; i++) {
+    P.x[i] = Math.random() * S.w;
+    P.y[i] = Math.random() * S.h;
+    P.vx[i] = rnd(-6, 6); P.vy[i] = rnd(-6, 6);
+    P.z[i] = 0.42 + Math.random() * 0.58;
+    P.ph[i] = Math.random() * TAU;
+    P.hp[i] = 0;
+  }
+  RES.waves.length = 0;
+  RES.flash = 0;
+}
+function resNode(px, py) {
+  const X = px / S.w, Y = py / S.h;
+  const n = RES.n, m = RES.m;
+  const a = Math.PI * n, b = Math.PI * m;
+  return Math.sin(a * X) * Math.sin(b * Y) - Math.sin(b * X) * Math.sin(a * Y);
+}
+function resStep(dt) {
+  const n = P.n, W = S.w, H = S.h;
+  const x = P.x, y = P.y, vx = P.vx, vy = P.vy, z = P.z;
+  RES.n = nNow = clamp(S.node + Math.sin(S.T * 0.07) * 0.06, 1, 8);
+  RES.m = mNow = clamp(RES.m, 1, 8);
+  const eps = 1.6;
+  const k = (4600 + 12000 * (1 - S.damp)) * 1.0;
+  const along = 26 + 36 * S.damp;
+  const damp = Math.exp(-dt * (0.55 + 2.4 * S.damp));
+  const hit = RES.waves.length ? RES.waves[0] : null;
+  let sumSp = 0;
+
+  for (let i = 0; i < n; i++) {
+    const px = x[i], py = y[i];
+    const f = resNode(px, py);
+    const gx = (resNode(px + eps, py) - resNode(px - eps, py)) / (2 * eps);
+    const gy = (resNode(px, py + eps) - resNode(px, py - eps)) / (2 * eps);
+    const gm = Math.sqrt(gx * gx + gy * gy) + 1e-6;
+    /* pull onto the line where the plate stands still */
+    let ax = -f * gx * k * 60;
+    let ay = -f * gy * k * 60;
+    /* and let the particle travel along that line */
+    ax += (-gy / gm) * along * (0.35 + 0.65 * Math.abs(f));
+    ay += (gx / gm) * along * (0.35 + 0.65 * Math.abs(f));
+    /* a struck plate throws everything outward for a moment */
+    if (hit) {
+      const dx = px - hit.x, dy = py - hit.y;
+      const d = Math.sqrt(dx * dx + dy * dy) + 0.001;
+      const ring = Math.abs(d - hit.r);
+      if (ring < 46) {
+        const amp = 900 * hit.a * (1 - ring / 46);
+        ax += dx / d * amp; ay += dy / d * amp;
+      }
+    }
+    /* the silence of the nodes keeps them there, with the grain's own tremor */
+    const jit = 7 + 18 * (1 - S.damp);
+    const nvx = (vx[i] + ax * dt + (Math.random() - 0.5) * jit) * damp;
+    const nvy = (vy[i] + ay * dt + (Math.random() - 0.5) * jit) * damp;
+    let nx = px + nvx * dt, ny = py + nvy * dt;
+    if (nx < -12) { nx = -12; P.vx[i] = 0; } else if (nx > W + 12) { nx = W + 12; P.vx[i] = 0; }
+    if (ny < -12) { ny = -12; P.vy[i] = 0; } else if (ny > H + 12) { ny = H + 12; P.vy[i] = 0; }
+    x[i] = nx; y[i] = ny; vx[i] = nvx; vy[i] = nvy;
+    const s = Math.sqrt(nvx * nvx + nvy * nvy);
+    P.sp[i] = s; sumSp += s;
+  }
+  meanSpeed = n ? sumSp / n : 0;
+  for (let i = RES.waves.length - 1; i >= 0; i--) {
+    const w = RES.waves[i];
+    w.r += w.sp * dt; w.a *= Math.exp(-dt * 0.9);
+    if (w.r > w.max || w.a < 0.01) RES.waves.splice(i, 1);
+  }
+  RES.flash *= Math.exp(-dt * 2.4);
+}
+function resStrike(px, py) {
+  RES.waves.push({ x: px, y: py, r: 0, sp: 520, a: 1, max: Math.max(S.w, S.h) * 1.1 });
+  if (RES.waves.length > 4) RES.waves.shift();
+  RES.flash = 1;
+  RES.m = 1 + 7 * clamp01(py / Math.max(1, S.h));
+  S.node = clamp(1 + 7 * clamp01(px / Math.max(1, S.w)), 1, 8);
+  syncUI();
+  SND.strike(px, py);
+}
+
+/* ═══════════════ drawing ═══════════════ */
+function fadeLayer(a) {
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0,0,0,' + a + ')';
+  ctx.fillRect(0, 0, S.w, S.h);
+  ctx.globalCompositeOperation = 'source-over';
+}
+function clearLayer() {
+  ctx.clearRect(0, 0, S.w, S.h);
+}
+function pointsPass(bucketOf, sizeScale, useSeg) {
+  const cnt = BK.cnt, idx = BK.idx;
+  const scale = sizeScale || 1;
+  cnt.fill(0);
+  const n = P.n;
+  for (let i = 0; i < n; i++) {
+    let b = bucketOf(i);
+    if (b < 0) b = 0; else if (b > 8) b = 8;
+    idx[b][cnt[b]++] = i;
+  }
+  const x = P.x, y = P.y, vx = P.vx, vy = P.vy, sp = P.sp;
+  /* slow particles are stippled dots; the fast ones are drawn as the stretch they just travelled */
+  const segFrom = useSeg ? 3 : 99;
+  for (let pass = 0; pass < 2; pass++) {
+    const isSeg = pass === 1;
+    for (let b = 0; b < 9; b++) {
+      if (isSeg ? b < segFrom : b >= segFrom) continue;
+      const c = cnt[b];
+      if (!c) continue;
+      const d = BUCKETS[b];
+      const arr = idx[b];
+      const w = Math.max(1, Math.round(d[1] * scale));
+      if (isSeg) {
+        ctx.strokeStyle = 'rgba(236,231,219,' + d[0] + ')';
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        for (let q = 0; q < c; q++) {
+          const i = arr[q];
+          const s = sp[i];
+          const L = 1.5 + s * 0.055;
+          const inv = 1 / (s + 0.0001);
+          ctx.moveTo(x[i] - vx[i] * inv * L, y[i] - vy[i] * inv * L);
+          ctx.lineTo(x[i] + 0.4, y[i] + 0.4);
+        }
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(236,231,219,' + d[0] + ')';
+        const half = w >> 1;
+        ctx.beginPath();
+        for (let q = 0; q < c; q++) {
+          const i = arr[q];
+          ctx.rect(((x[i] + 0.5) | 0) - half, ((y[i] + 0.5) | 0) - half, w, w);
+        }
+        ctx.fill();
+      }
+    }
+  }
+}
+function glowPass(maxAlpha) {
+  /* a second, additive pass for the few particles at the crest of the field */
+  const n = P.n, x = P.x, y = P.y, sp = P.sp;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.beginPath();
+  let c = 0;
+  for (let i = 0; i < n; i++) {
+    if (sp[i] > 150 || P.hp[i] > 0.2) {
+      ctx.rect(x[i] - 1.5, y[i] - 1.5, 3, 3);
+      if (++c > 900) break;
+    }
+  }
+  ctx.fillStyle = 'rgba(236,231,219,' + maxAlpha + ')';
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+function drawField(dt) {
+  fadeLayer(0.032);
+  const W = S.w, H = S.h;
+  fieldPoles();
+
+  /* the invisible geometry: a faint ring and a crosshair at each pole */
+  ctx.lineWidth = 1;
+  for (let p = 0; p < 2; p++) {
+    const po = FLD.poles[p];
+    if (!po) continue;
+    for (let k = 1; k <= 2; k++) {
+      const r = k * (74 + 34 * S.flow);
+      ctx.strokeStyle = css(COL.ivory, 0.030 * (1 - 0.24 * k));
+      ctx.beginPath();
+      ctx.arc(po.x, po.y, r, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = css(COL.ivory, 0.26);
+    ctx.beginPath();
+    ctx.moveTo(po.x - 12, po.y); ctx.lineTo(po.x - 5, po.y);
+    ctx.moveTo(po.x + 5, po.y); ctx.lineTo(po.x + 12, po.y);
+    ctx.moveTo(po.x, po.y - 12); ctx.lineTo(po.x, po.y - 5);
+    ctx.moveTo(po.x, po.y + 5); ctx.lineTo(po.x, po.y + 12);
+    ctx.stroke();
+    ctx.fillStyle = css(COL.ivory, po.q > 0 ? 0.62 : 0.4);
+    ctx.beginPath(); ctx.arc(po.x, po.y, 1.4, 0, TAU); ctx.fill();
+  }
+
+  pointsPass((i) => {
+    const s = P.sp[i];
+    const t = 0.16 + clamp01(s / 170) * 0.5 + P.z[i] * 0.34 + P.hp[i] * 0.8;
+    return (t * 9) | 0;
+  }, 1, true);
+  glowPass(0.10);
+
+  /* the finger's poles */
+  for (let i = 0; i < FLD.wells.length; i++) {
+    const w = FLD.wells[i];
+    if (w.s < 0.02) continue;
+    const a = 0.42 * w.s;
+    const rr = 13 + 5 * Math.sin(S.T * 2 + i) + 10 * w.s;
+    ctx.strokeStyle = css(w.sign > 0 ? COL.ivory : COL.bronze, a * 0.55);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(w.x, w.y, rr, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(w.x, w.y, 2.4, 0, TAU);
+    ctx.fillStyle = css(w.sign > 0 ? COL.ivory : COL.bronze, a); ctx.fill();
+    ctx.beginPath();
+    if (w.sign > 0) { ctx.arc(w.x, w.y, rr + 5, 0, TAU); ctx.strokeStyle = css(COL.ivory, a * 0.16); ctx.stroke(); }
+    else {
+      ctx.moveTo(w.x - rr - 6, w.y); ctx.lineTo(w.x - rr - 1, w.y);
+      ctx.moveTo(w.x + rr + 1, w.y); ctx.lineTo(w.x + rr + 6, w.y);
+      ctx.moveTo(w.x, w.y - rr - 6); ctx.lineTo(w.x, w.y - rr - 1);
+      ctx.moveTo(w.x, w.y + rr + 1); ctx.lineTo(w.x, w.y + rr + 6);
+      ctx.strokeStyle = css(COL.bronze, a * 0.5); ctx.stroke();
+    }
+  }
+  for (let i = 0; i < FLD.rings.length; i++) {
+    const r = FLD.rings[i];
+    ctx.strokeStyle = css(COL.ivory, 0.16 * (1 - r.r / r.max));
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke();
+  }
+}
+function drawSingularity(dt) {
+  fadeLayer(0.13);
+  const W = S.w, H = S.h;
+  const cx = SNG.x, cy = SNG.y;
+  const rh = horizon();
+  const m = clamp01(massVis());
+
+  /* the light that gathers before it disappears */
+  const gl = ctx.createRadialGradient(cx, cy, rh * 0.62, cx, cy, rh * 5.2);
+  gl.addColorStop(0, css(COL.ivory, 0.10 + 0.11 * m));
+  gl.addColorStop(0.22, css(COL.bronze, 0.11 + 0.10 * m));
+  gl.addColorStop(0.55, css(COL.bronze, 0.035 + 0.04 * m));
+  gl.addColorStop(1, css(COL.bronze, 0));
+  ctx.fillStyle = gl;
+  ctx.beginPath(); ctx.arc(cx, cy, rh * 5.2, 0, TAU); ctx.fill();
+
+  /* orbit guides */
+  ctx.lineWidth = 1;
+  for (let k = 0; k < 3; k++) {
+    const rr = rh * (1.9 + k * 1.25) + 8 * Math.sin(S.T * 0.3 + k);
+    ctx.strokeStyle = css(COL.ivory, 0.030 + 0.012 * SPEC.low);
+    ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.985, 0, 0, TAU); ctx.stroke();
+  }
+
+  pointsPass((i) => {
+    const s = P.sp[i];
+    const hot = P.hp[i];
+    const t = 0.12 + clamp01(s / 260) * 0.42 + P.z[i] * 0.3 + hot * 0.9;
+    return (t * 9) | 0;
+  }, 1, true);
+  glowPass(0.12);
+
+  /* rings of what has fallen in */
+  for (let i = 0; i < SNG.ring.length; i++) {
+    const r = SNG.ring[i];
+    ctx.strokeStyle = css(COL.bronze, 0.30 * r.a);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, r.r, 0, TAU); ctx.stroke();
+  }
+
+  /* the horizon: a black disc with a single ring of light */
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#0A0908';
+  ctx.beginPath(); ctx.arc(cx, cy, rh, 0, TAU); ctx.fill();
+  ctx.strokeStyle = css(COL.ivory, 0.62 + 0.2 * S.pulse);
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, rh, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = css(COL.ivory, 0.22);
+  ctx.beginPath(); ctx.arc(cx, cy, rh * 1.045, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = css(COL.bronze, 0.34);
+  ctx.beginPath(); ctx.arc(cx, cy, rh * 1.22, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = css(COL.ivory, 0.14);
+  ctx.beginPath(); ctx.arc(cx, cy, rh * 1.06, 0, TAU); ctx.stroke();
+
+  /* a crosshair of the observation */
+  ctx.strokeStyle = css(COL.ivory, 0.10);
+  ctx.beginPath();
+  ctx.moveTo(cx - rh * 2.4, cy); ctx.lineTo(cx - rh * 1.32, cy);
+  ctx.moveTo(cx + rh * 1.32, cy); ctx.lineTo(cx + rh * 2.4, cy);
+  ctx.moveTo(cx, cy - rh * 2.4); ctx.lineTo(cx, cy - rh * 1.32);
+  ctx.moveTo(cx, cy + rh * 1.32); ctx.lineTo(cx, cy + rh * 2.4);
+  ctx.stroke();
+
+  /* the second body of a binary */
+  if (SNG.second && SNG.second.s > 0.02) {
+    const b = SNG.second;
+    const br = 8 + 14 * b.s;
+    ctx.fillStyle = '#0A0908';
+    ctx.beginPath(); ctx.arc(b.x, b.y, br, 0, TAU); ctx.fill();
+    ctx.strokeStyle = css(COL.ivory, 0.5 * b.s);
+    ctx.beginPath(); ctx.arc(b.x, b.y, br, 0, TAU); ctx.stroke();
+  }
+}
+function drawResonance(dt) {
+  fadeLayer(0.30);
+  const W = S.w, H = S.h;
+
+  /* the plate */
+  const pad = S.w < 700 ? 12 : 26;
+  ctx.strokeStyle = css(COL.ivory, 0.10);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad + 0.5, pad + 0.5, W - pad * 2 - 1, H - pad * 2 - 1);
+  ctx.strokeStyle = css(COL.ivory, 0.22);
+  const tk = 9;
+  ctx.beginPath();
+  ctx.moveTo(pad, pad + tk); ctx.lineTo(pad, pad); ctx.lineTo(pad + tk, pad);
+  ctx.moveTo(W - pad - tk, pad); ctx.lineTo(W - pad, pad); ctx.lineTo(W - pad, pad + tk);
+  ctx.moveTo(pad, H - pad - tk); ctx.lineTo(pad, H - pad); ctx.lineTo(pad + tk, H - pad);
+  ctx.moveTo(W - pad - tk, H - pad); ctx.lineTo(W - pad, H - pad); ctx.lineTo(W - pad, H - pad - tk);
+  ctx.stroke();
+
+  pointsPass((i) => {
+    const f = Math.abs(resNode(P.x[i], P.y[i]));
+    const onNode = 1 - clamp01(f * 3.0);
+    const t = 0.055 + onNode * 0.62 + P.z[i] * 0.18 + RES.flash * 0.14;
+    return (t * 9) | 0;
+  }, 1.0);
+
+  /* struck rings */
+  for (let i = 0; i < RES.waves.length; i++) {
+    const w = RES.waves[i];
+    ctx.strokeStyle = css(COL.bronze, 0.26 * w.a);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, TAU); ctx.stroke();
+  }
+}
+
+/* ═══════════════ wall captions, HUD, controls ═══════════════ */
+const CAPS = {
+  field: {
+    a: '보이지 않는 힘은 입자가 지나간 자리로만 드러난다.',
+    b: '두 극이 화면을 천천히 돌며 수만 개의 입자를 끌고 간다. 손가락을 대면 그 자리에 또 하나의 극이 생기고, 두 손가락으로 끌면 반대 극이 마주 서서 철가루 같은 선이 손끝 사이를 잇는다.'
+  },
+  singularity: {
+    a: '빛조차 빠져나오지 못하는 자리에서 입자는 궤도를 그린다.',
+    b: '어둠이 무거워질수록 입자는 더 가까이, 더 빠르게 돌다가 안으로 사라진다. 누르고 있으면 어둠이 깊어지고, 눌러 옮기면 궤도가 통째로 기운다.'
+  },
+  resonance: {
+    a: '같은 진동수에 놓인 입자만이 마디 위에 남는다.',
+    b: '판이 울리면 입자는 흩어졌다가 멈춰 선 자리, 곧 마디 위로 모여든다. 손가락으로 판을 쓸면 진동수가 바뀌어 다른 문양으로 다시 앉는다.'
+  }
+};
+const tabs = $$('#modeTabs .shape');
+const poleBtns = $$('#poleSeg button');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const densRange = $('#densRange'), densVal = $('#densVal');
+const dampRange = $('#dampRange'), dampVal = $('#dampVal');
+const tempoRange = $('#tempoRange'), tempoVal = $('#tempoVal');
+const verbRange = $('#verbRange'), verbVal = $('#verbVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetAll = $('#btnResetAll'), listenCue = $('#listenCue');
+
+function setRangeFill(el) {
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+let capCache = '', hudCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+const fmtNum = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+function refreshHud() {
+  let main = '', hint = '';
+  if (S.mode === 'field') {
+    main = 'POLES <b>' + pad2(FLD.poles.length + FLD.wells.length) + '</b> · PARTICLES <b>' + fmtNum(P.n) + '</b> · FLOW <b>' + S.flow.toFixed(2) + '</b>';
+    hint = 'DRAG TO ADD A POLE';
+  } else if (S.mode === 'singularity') {
+    main = 'MASS <b>' + massNow.toFixed(2) + '</b> · HORIZON <b>' + Math.round(horizon()) + 'px</b> · ABSORBED <b>' + fmtNum(SNG.absorbed) + '</b>';
+    hint = 'HOLD TO DEEPEN';
+  } else {
+    main = 'n <b>' + RES.n.toFixed(1) + '</b> · m <b>' + RES.m.toFixed(1) + '</b> · f0 <b>' + (58 + (RES.n - 1) * 6.4).toFixed(1) + ' Hz</b>';
+    hint = 'DRAG TO SWEEP THE PLATE';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+function configureMainSlider() {
+  if (S.mode === 'field') {
+    mainSlab.textContent = 'FLOW';
+    mainRange.min = 0; mainRange.max = 100; mainRange.step = 1;
+    mainRange.value = Math.round(S.flow * 100);
+    mainRange.setAttribute('aria-label', 'FLOW 흐름');
+    mainVal.textContent = Math.round(S.flow * 100) + '%';
+  } else if (S.mode === 'singularity') {
+    mainSlab.textContent = 'MASS';
+    mainRange.min = 0; mainRange.max = 100; mainRange.step = 1;
+    mainRange.value = Math.round(S.mass * 100);
+    mainRange.setAttribute('aria-label', 'MASS 질량');
+    mainVal.textContent = S.mass.toFixed(2);
+  } else {
+    mainSlab.textContent = 'NODE n';
+    mainRange.min = 1; mainRange.max = 8; mainRange.step = 0.1;
+    mainRange.value = S.node;
+    mainRange.setAttribute('aria-label', 'NODE n 진동수');
+    mainVal.textContent = 'n ' + S.node.toFixed(1);
+  }
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  poleBtns.forEach((b) => {
+    const on = b.dataset.pole === S.pole;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  densRange.value = Math.round(S.density * 100); densVal.textContent = Math.round(S.density * 100) + '%'; setRangeFill(densRange);
+  dampRange.value = Math.round(S.damp * 100); dampVal.textContent = Math.round(S.damp * 100) + '%'; setRangeFill(dampRange);
+  tempoRange.value = S.tempo; tempoVal.textContent = String(S.tempo); setRangeFill(tempoRange);
+  verbRange.value = Math.round(S.reverb * 100); verbVal.textContent = Math.round(S.reverb * 100) + '%'; setRangeFill(verbRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+function seedMode() {
+  if (S.mode === 'field') fieldSeed();
+  else if (S.mode === 'singularity') singSeed();
+  else resSeed();
+}
+function setMode(m) {
+  if (!m || S.mode === m) return;
+  S.mode = m;
+  clearPulse();
+  seedMode();
+  S.fade = 1;
+  clearLayer();
+  syncUI();
+  if (SND.on) SND.applyMix();
+}
+function clearPulse() {
+  FLD.wells.forEach((w) => { w.held = false; w.ss = 0; });
+  FLD.wells.length = 0;
+  WMAP.clear();
+  SNG.held = false;
+  SNG.second = null;
+  S.ptr.down = false; S.ptr.active = false; S.ptr.touches = 0;
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetAll() {
+  S.flow = DEF.flow; S.mass = DEF.mass; S.node = DEF.node;
+  S.density = DEF.density; S.damp = DEF.damp; S.tempo = DEF.tempo;
+  S.reverb = DEF.reverb; S.pole = DEF.pole;
+  clearPulse();
+  seedMode();
+  clearLayer();
+  syncUI();
+  if (SND.on) SND.applyMix();
+}
+
+/* ── events: tabs & controls ── */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+poleBtns.forEach((b) => b.addEventListener('click', () => {
+  S.pole = b.dataset.pole;
+  syncUI();
+}));
+mainRange.addEventListener('input', () => {
+  const v = +mainRange.value;
+  if (S.mode === 'field') { S.flow = clamp(v / 100, 0, 1); mainVal.textContent = v + '%'; }
+  else if (S.mode === 'singularity') { S.mass = clamp(v / 100, 0, 1); mainVal.textContent = S.mass.toFixed(2); }
+  else { S.node = clamp(v, 1, 8); mainVal.textContent = 'n ' + S.node.toFixed(1); }
+  setRangeFill(mainRange);
+  hudCache = '';
+});
+densRange.addEventListener('input', () => {
+  S.density = clamp(+densRange.value / 100, 0.2, 1);
+  densVal.textContent = Math.round(S.density * 100) + '%';
+  setRangeFill(densRange);
+  setCount(activeN());
+  hudCache = '';
+});
+dampRange.addEventListener('input', () => {
+  S.damp = clamp(+dampRange.value / 100, 0, 1);
+  dampVal.textContent = Math.round(S.damp * 100) + '%';
+  setRangeFill(dampRange);
+});
+tempoRange.addEventListener('input', () => {
+  S.tempo = clamp(+tempoRange.value, 36, 96);
+  tempoVal.textContent = String(S.tempo);
+  setRangeFill(tempoRange);
+});
+verbRange.addEventListener('input', () => {
+  S.reverb = clamp(+verbRange.value / 100, 0, 1);
+  verbVal.textContent = Math.round(S.reverb * 100) + '%';
+  setRangeFill(verbRange);
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetAll);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  if (e.key === '1') setMode('field');
+  if (e.key === '2') setMode('singularity');
+  if (e.key === '3') setMode('resonance');
+});
+
+/* ── events: pointers on the canvas — up to three fingers, each its own force ── */
+const activePtr = new Map();
+const WMAP = new Map();
+let ptrSeq = 0;
+function evPos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+function pointerDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  if (!SND.on) { SND.enable(); paintSoundUI(); }
+  SND.unlock();
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  const pos = evPos(e);
+  const id = ++ptrSeq;
+  activePtr.set(e.pointerId, { id: id, x: pos.x, y: pos.y, lx: pos.x, ly: pos.y, t0: S.T, moved: false });
+  S.ptr.down = true; S.ptr.active = true; S.ptr.x = pos.x; S.ptr.y = pos.y;
+  S.ptr.touches = activePtr.size;
+
+  if (S.mode === 'field') {
+    let sign = S.pole === 'attract' ? 1 : -1;
+    if (WMAP.size > 0) {
+      const first = WMAP.values().next().value;
+      if (first) sign = -first.sign;
+    }
+    const w = addWell(pos.x, pos.y, sign);
+    w.ss = 0.9; w.held = true;
+    WMAP.set(e.pointerId, w);
+    FLD.rings.push({ x: pos.x, y: pos.y, r: 4, sp: 190, max: Math.max(S.w, S.h) * 0.5 });
+    if (SND.on) SND.pluck(0, 120 + Math.random() * 80, 0.045, 2.2, clamp((pos.x / S.w - 0.5) * 1.4, -1, 1));
+  } else if (S.mode === 'singularity') {
+    if (activePtr.size === 1) {
+      SNG.held = true; SNG.tx = pos.x; SNG.ty = pos.y;
+      if (SND.on) SND.boom(0, 0.10);
+    } else {
+      SNG.second = SNG.second || { x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, s: 0 };
+      SNG.second.tx = pos.x; SNG.second.ty = pos.y; SNG.second.s = 1;
+    }
+  } else {
+    resStrike(pos.x, pos.y);
+  }
+}
+function pointerMove(e) {
+  const pos = evPos(e);
+  if (!activePtr.has(e.pointerId)) {
+    if (e.pointerType === 'mouse') { S.ptr.active = true; S.ptr.x = pos.x; S.ptr.y = pos.y; }
+    return;
+  }
+  const p = activePtr.get(e.pointerId);
+  p.x = pos.x; p.y = pos.y;
+  p.moved = p.moved || Math.hypot(pos.x - p.lx, pos.y - p.ly) > 3;
+  S.ptr.x = pos.x; S.ptr.y = pos.y;
+
+  if (S.mode === 'field') {
+    /* the pole follows the finger, and the field is stirred by its wake */
+    const w = WMAP.get(e.pointerId);
+    if (w) { w.tx = pos.x; w.ty = pos.y; w.ss = 0.9; w.held = true; }
+    if (p.moved) {
+      for (let i = 0; i < P.n; i += 7) {
+        const dx = pos.x - P.x[i], dy = pos.y - P.y[i];
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 16000) {
+          const f = (1 - d2 / 16000) * 34;
+          P.vx[i] += dx * f * 0.006; P.vy[i] += dy * f * 0.006;
+        }
+      }
+    }
+  } else if (S.mode === 'singularity') {
+    if (SNG.held && activePtr.size === 1) { SNG.tx = pos.x; SNG.ty = pos.y; }
+    else if (SNG.second && activePtr.size > 1) { SNG.second.tx = pos.x; SNG.second.ty = pos.y; }
+  } else if (p.moved) {
+    /* sweeping the plate retunes it continuously */
+    const nn = clamp(1 + 7 * clamp01(pos.x / Math.max(1, S.w)), 1, 8);
+    const mm = clamp(1 + 7 * clamp01(pos.y / Math.max(1, S.h)), 1, 8);
+    if (Math.abs(nn - RES.n) > 0.06 || Math.abs(mm - RES.m) > 0.06) {
+      RES.n = nn; RES.m = mm;
+      RES.waves.push({ x: pos.x, y: pos.y, r: 0, sp: 240, a: 0.5, max: Math.max(S.w, S.h) * 0.6 });
+      if (RES.waves.length > 4) RES.waves.shift();
+      hudCache = '';
+    }
+  }
+}
+function pointerUp(e) {
+  if (!activePtr.has(e.pointerId)) return;
+  activePtr.delete(e.pointerId);
+  S.ptr.touches = activePtr.size;
+  if (S.mode === 'field') {
+    const w = WMAP.get(e.pointerId);
+    if (w) { w.held = false; w.ss = 0; WMAP.delete(e.pointerId); }
+  } else if (S.mode === 'singularity') {
+    if (activePtr.size === 0) { SNG.held = false; if (SNG.second) { SNG.second.s = 0; SNG.second = null; } }
+  }
+  if (activePtr.size === 0) { S.ptr.down = false; }
+}
+cv.addEventListener('pointerdown', pointerDown);
+cv.addEventListener('pointermove', pointerMove);
+cv.addEventListener('pointerup', pointerUp);
+cv.addEventListener('pointercancel', pointerUp);
+cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !activePtr.size) S.ptr.active = false; });
+cv.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const d = (e.deltaY > 0 ? -1 : 1) * (S.mode === 'resonance' ? 0.2 : 2);
+  const v = clamp((+mainRange.value) + d, +mainRange.min, +mainRange.max);
+  mainRange.value = v;
+  mainRange.dispatchEvent(new Event('input'));
+}, { passive: false });
+
+/* ═══════════════ beat — the room's slow breath ═══════════════ */
+function onBeat(b) {
+  S.pulse = 1;
+  if (S.mode === 'resonance' && b % 4 === 0) {
+    const x = S.w * (0.28 + 0.44 * Math.abs(Math.sin(b * 1.7)));
+    const y = S.h * (0.3 + 0.4 * Math.abs(Math.cos(b * 1.3)));
+    RES.waves.push({ x: x, y: y, r: 0, sp: 300, a: 0.35, max: Math.max(S.w, S.h) * 0.7 });
+    if (RES.waves.length > 4) RES.waves.shift();
+    RES.flash = Math.max(RES.flash, 0.4);
+  }
+}
+
+/* ═══════════════ measure UI + main loop ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  if (!tabsEl || !dc) return;
+  const tr = tabsEl.getBoundingClientRect(), dr = dc.getBoundingClientRect();
+  if (tr.bottom > 0) S.ui.top = tr.bottom;
+  if (dr.top > 0) S.ui.bot = dr.top;
+}
+let lastNow = performance.now(), frameN = 0, qualityAcc = 0, qualityN = 0;
+function frame() {
+  requestAnimationFrame(frame);
+  const now = performance.now();
+  let dt = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(dt) || dt < 0) dt = 0;
+  dt = Math.min(dt, 0.05);
+  S.T += dt;
+  S.pulse *= Math.exp(-dt * 4.2);
+  S.beatPos += dt * clamp(S.tempo, 36, 96) / 60;
+  const bi = Math.floor(S.beatPos);
+  if (bi !== S.beatIdx) { S.beatIdx = bi; onBeat(bi); }
+
+  const live = SND.measure();
+  updateSpec(dt, live);
+
+  if (S.mode === 'field') { fieldStep(dt); drawField(dt); }
+  else if (S.mode === 'singularity') { singStep(dt); drawSingularity(dt); }
+  else { resStep(dt); drawResonance(dt); }
+
+  if (S.fade > 0.01) {
+    ctx.fillStyle = 'rgba(10,9,8,' + (S.fade * 0.92).toFixed(3) + ')';
+    ctx.fillRect(0, 0, S.w, S.h);
+    S.fade *= Math.exp(-dt * 6);
+  } else S.fade = 0;
+
+  SND.frame(dt);
+  frameN++;
+  if (frameN % 6 === 0) refreshHud();
+  if (frameN % 20 === 0) paintSoundUI();
+
+  /* adaptive quality: the piece keeps its frame rate before it keeps its count */
+  if (document.visibilityState === 'visible') { qualityAcc += dt; qualityN++; }
+  if (qualityN >= 45) {
+    S.frameMs = (qualityAcc / qualityN) * 1000;
+    if (S.frameMs > 25 && S.q > 0.42) { S.q = Math.max(0.42, S.q - 0.1); setCount(activeN()); if (P.n < 400) setCount(400); }
+    else if (S.frameMs < 15.5 && S.q < 1) { S.q = Math.min(1, S.q + 0.1); setCount(activeN()); }
+    qualityAcc = 0; qualityN = 0;
+  }
+}
+
+/* ═══════════════ init ═══════════════ */
+function makeGrain() {
+  const g = document.getElementById('grain');
+  if (!g) return;
+  try {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const gx = c.getContext('2d');
+    const im = gx.createImageData(128, 128);
+    const d = im.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = 120 + Math.random() * 135;
+      d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+    }
+    gx.putImageData(im, 0, 0);
+    g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  } catch (e) {}
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, S.w < 700 ? 2 : 1.5);
+  cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr);
+  cv.style.width = S.w + 'px'; cv.style.height = S.h + 'px';
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const wasMax = P.max;
+  if (!wasMax) { allocParticles(); S.qmax = P.max; }
+  else if (MAXP() > wasMax) { allocParticles(); S.qmax = P.max; }
+  buildFieldGrid();
+  seedMode();
+  clearLayer();
+  measureUI();
+  hudCache = ''; capCache = '';
+  refreshHud(); refreshCaption();
+}
+
+makeGrain();
+resize();
+syncUI();
+measureUI();
+requestAnimationFrame(measureUI);
+window.addEventListener('resize', () => { resize(); qualityAcc = 0; qualityN = 0; });
+document.addEventListener('visibilitychange', () => { qualityAcc = 0; qualityN = 0; lastNow = performance.now(); });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* quiet debug handle for verification */
+function getState() {
+  return {
+    mode: S.mode, particles: P.n, q: S.q, frameMs: +S.frameMs.toFixed(2),
+    flow: S.flow, mass: S.mass, node: S.node, pole: S.pole, density: S.density,
+    damp: S.damp, tempo: S.tempo, reverb: S.reverb,
+    field: { poles: FLD.poles.length, wells: FLD.wells.length, rings: FLD.rings.length, meanSpeed: +meanSpeed.toFixed(2) },
+    singularity: { x: Math.round(SNG.x), y: Math.round(SNG.y), horizon: Math.round(horizon()), absorbed: SNG.absorbed, binary: !!SNG.second },
+    resonance: { n: +RES.n.toFixed(2), m: +RES.m.toFixed(2), waves: RES.waves.length, hz: Math.round(modalHz(S.w * 0.5, S.h * 0.5)) },
+    sound: SND.describe(), dpr: S.dpr, size: { w: S.w, h: S.h }
+  };
+}
+window.__FIELD = {
+  S: S, P: P, FLD: FLD, SNG: SNG, RES: RES, SND: SND, SPEC: SPEC,
+  setMode: setMode, resetAll: resetAll, getState: getState,
+  strike: resStrike, addWell: addWell, horizon: horizon, modalHz: modalHz, resNode: resNode
+};
+})();
+</script>
+</body>
+</html>
