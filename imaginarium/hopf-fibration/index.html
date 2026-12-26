@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>13 · Hopf Fibration — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 13 · Hopf Fibration — 이지환(Lee Ji Hwan)의 실시간 WebGL 인터랙티브. 4차원 구면 S³의 모든 점을 3차원 구면 S² 위의 한 점으로 보내는 호프 올다발(Hopf Fibration)을 입체 사영으로 펼쳐, 서로 얽히고 감기는 빛의 고리 다발로 구현한다. 4차원 초평면 회전(FIBRATION), w = const 초평면 단면(SECTION), 기저 구면 S²를 따라 순정률 배음으로 발광하는 공명(RESONANCE) 세 모드.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/hopf-fibration/">
+<meta property="og:title" content="13 · Hopf Fibration — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="Imaginarium 13 · Hopf Fibration — 이지환(Lee Ji Hwan)의 실시간 WebGL 인터랙티브. 호프 올다발 S³ → S²: 4D 회전(FIBRATION), 초평면 단면(SECTION), 기저 구면의 공명(RESONANCE).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/hopf-fibration/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/hopf-fibration/#page","url":"https://studio-ezy.com/imaginarium/hopf-fibration/","name":"13 · Hopf Fibration — Imaginarium — Lee Ji Hwan (이지환)","description":"Imaginarium 13 · Hopf Fibration — a real-time WebGL interactive work by Lee Ji Hwan. Every point of the 4-sphere S³ is sent to a point of the 2-sphere S² by the Hopf fibration and unfolded through stereographic projection into hundreds of interlocked rings of light: FIBRATION (4D hyperplane rotation, XY XZ YZ XW YW ZW), SECTION (the hyperplane slice w = const, rings cut into circles, points and paired arcs), RESONANCE (pure overtone light along the base sphere S²).","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"about":{"@id":"https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 13 — HOPF FIBRATION (호프 올다발)
+   S³ → S². 4차원 구면의 모든 점이 3차원 구면의 한 점 위로 감기는 빛의 고리.
+   WebGL2: 인스턴스 리본(고리 다발) · 구면 단면 셸 · 관통점 · HDR 블룸.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg4, .seg2{
+  display:grid; border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg4 button, .seg2 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 11.5px/1 var(--serif); letter-spacing:.04em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg4 button + button, .seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg4 button span, .seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); }
+.seg4 button:hover, .seg2 button:hover{ color:var(--ink-2); }
+.seg4 button.is-on, .seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg4 button.is-on span, .seg2 button.is-on span{ color:var(--ink-3); }
+.seg4 button.is-on::after, .seg2 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7.5px; letter-spacing:.05em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg4 button, .seg2 button, .tbtn{ transition:none; }
+}
+
+/* ───────── 13 — base sphere S² instrument (small wall globe, bottom-left) ───────── */
+.globe-wrap{
+  position:fixed; z-index:11; left:14px; bottom:calc(var(--sab) + 248px);
+  width:96px; padding:0; margin:0;
+  pointer-events:auto; touch-action:none; cursor:crosshair;
+  -webkit-user-select:none; user-select:none;
+}
+.globe-wrap canvas{ display:block; width:96px; height:96px; touch-action:none; }
+.globe-lab{
+  display:block; margin-top:3px; font:500 7.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.globe-lab i{ font-style:normal; color:rgba(var(--ink),.78); letter-spacing:.06em; }
+.globe-val{ margin-top:2px; color:var(--ink-3); letter-spacing:.10em; font-variant-numeric:tabular-nums; }
+@media (min-width: 820px){
+  .globe-wrap{ left:28px; width:132px; }
+  .globe-wrap canvas{ width:132px; height:132px; }
+  .globe-lab{ font-size:8.5px; letter-spacing:.17em; }
+}
+@media (max-height: 620px){
+  .globe-wrap{ width:76px; }
+  .globe-wrap canvas{ width:76px; height:76px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .globe-wrap{ transition:none; }
+}
+
+</style>
+</head>
+<body data-mode="fibration">
+<canvas id="stage" aria-label="IMAGINARIUM 13 — Hopf Fibration 캔버스"></canvas>
+
+<div class="globe-wrap" id="globeWrap" role="application" tabindex="0" aria-label="기저 구면 S² — 손가락이나 방향키로 옮겨 고리를 깨운다">
+  <canvas id="globe" width="264" height="264" aria-hidden="true"></canvas>
+  <span class="globe-lab"><i>S²</i>&nbsp;BASE SPHERE</span>
+  <span class="globe-lab globe-val" id="globeLab">θ 00° φ 000°</span>
+</div>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">13 · HOPF FIBRATION</span>
+        <a class="back" href="../" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="fibration" aria-selected="true"><span class="sn">FIBRATION</span><span class="sm">다발 · 4D</span></button>
+      <button class="shape" type="button" role="tab" data-mode="section" aria-selected="false"><span class="sn">SECTION</span><span class="sm">단면 · 절단</span></button>
+      <button class="shape" type="button" role="tab" data-mode="resonance" aria-selected="false"><span class="sn">RESONANCE</span><span class="sm">공명 · 배음</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">TURN</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="40" aria-label="TURN 4D 회전">
+        <output id="mainVal" class="val" for="mainRange">40</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>4차원 회전 <span class="unit">4D ROTATION</span><span class="sub">SIX PLANES</span></h3>
+      <div class="crow"><span class="clab">XY</span><input id="rotXY" class="rng cool" type="range" min="0" max="360" step="1" value="0" aria-label="XY 평면 회전"><span class="cval" id="rotXYv">0°</span></div>
+      <div class="crow"><span class="clab">XZ</span><input id="rotXZ" class="rng cool" type="range" min="0" max="360" step="1" value="0" aria-label="XZ 평면 회전"><span class="cval" id="rotXZv">0°</span></div>
+      <div class="crow"><span class="clab">YZ</span><input id="rotYZ" class="rng cool" type="range" min="0" max="360" step="1" value="0" aria-label="YZ 평면 회전"><span class="cval" id="rotYZv">0°</span></div>
+      <div class="crow"><span class="clab">XW</span><input id="rotXW" class="rng" type="range" min="0" max="360" step="1" value="0" aria-label="XW 평면 회전"><span class="cval" id="rotXWv">0°</span></div>
+      <div class="crow"><span class="clab">YW</span><input id="rotYW" class="rng" type="range" min="0" max="360" step="1" value="0" aria-label="YW 평면 회전"><span class="cval" id="rotYWv">0°</span></div>
+      <div class="crow"><span class="clab">ZW</span><input id="rotZW" class="rng" type="range" min="0" max="360" step="1" value="0" aria-label="ZW 평면 회전"><span class="cval" id="rotZWv">0°</span></div>
+      <p class="dnote">여섯 좌표 평면의 회전. XY·XZ·YZ는 3차원 공간을 돌리고, W가 들어간 XW·YW·ZW는 보이지 않던 4번째 축을 기울여 고리들이 풀리고 다시 엮이게 한다. 화면을 드래그해도 XW·YW가 함께 돈다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>사영 <span class="unit">PROJECTION</span><span class="sub">×0.55 – ×1.90</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="55" max="190" step="1" value="100" aria-label="사영 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">북극점에서 S³를 3차원으로 내려 쏟는 입체 사영의 배율. 키우면 극점 가까이의 고리가 화면 밖으로 길게 뻗고, 줄이면 고리 다발이 한데 모인다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">SLOW – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote">시간의 흐름 속도. 모든 장면과 사운드의 호흡이 함께 느려지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 여섯 회전과 사영을 처음 값으로 되돌립니다. 전체 초기화는 표류까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote">FIBRATION에서는 화면을 드래그해 4차원에서 돌리고, SECTION에서는 아래 SLICE 슬라이더로 초평면 w = const를 옮긴다. 어느 모드에서든 좌하단의 S² 기저 구면을 만지면 그 아래 고리들이 끌려와 깨어난다. 첫 터치나 TAP TO LISTEN으로 소리가 켜지며, SOUND 버튼으로 언제든 끌 수 있다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const frac = (x) => x - Math.floor(x);
+const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['fibration', 'section', 'resonance'];
+const PLANES = ['xy', 'xz', 'yz', 'xw', 'yw', 'zw'];
+const DEF = { turn: 0.40, slice: 0.0, band: 26, zoom: 1.0, drift: 0.5, note: true, rot: { xy: 0, xz: 0, yz: 0, xw: 0, yw: 0, zw: 0 } };
+const NTRAIL = 12;
+
+const S = {
+  mode: 'fibration',
+  turn: DEF.turn, slice: DEF.slice, band: DEF.band, zoom: DEF.zoom, drift: DEF.drift, note: DEF.note,
+  rot: { xy: 0, xz: 0, yz: 0, xw: 0, yw: 0, zw: 0 },   // user angles (rad)
+  vel: { xw: 0, yw: 0 },                                 // drag inertia (rad/s)
+  T: 0, fade: 1, ready: false,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, cx: 0.5, cy: 0.5, rad: 300 },
+  /* base sphere S² pointer state */
+  base: { tx: 0.0, ty: 0.30, x: 0.0, y: 0.30, z: 0.954, active: false, down: false, id: null, touch: false, live: 0, last: -99, src: 'none', over: 6, overF: 6 },
+  trail: new Float32Array(NTRAIL * 4),
+  trailT: 0,
+  auto: { t: 0, on: true, nextPush: 0, nextStrike: 0 },
+  hist: new Float32Array(12),
+  res: { energy: 0, count: 0, mean: 0 },
+  phaseAgg: 0,
+  /* pointer on the canvas (drag = 4D rotation in fibration/section; base disc in resonance) */
+  ptr: { tx: 0.5, ty: 0.5, active: false, down: false, id: null, touch: false, lastX: 0, lastY: 0, moved: 0 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, ema: 16, n: 0 },
+  dbgW: 0.92,
+  cfg: { rings: 11, perRing: 40, segs: 112, fibers: 0 }
+};
+
+/* ═══════════════ measured / simulated spectrum ═══════════════ */
+const SPEC = { low: 0, mid: 0, high: 0, level: 0, tLow: 0, tMid: 0, tHigh: 0, tLevel: 0, rLow: 0, rMid: 0, rHigh: 0, rLevel: 0 };
+function updateSpec(dt, live) {
+  if (live) {
+    SPEC.tLow = clamp01(SPEC.rLow * 0.95); SPEC.tMid = clamp01(SPEC.rMid * 1.25);
+    SPEC.tHigh = clamp01(SPEC.rHigh * 2.0); SPEC.tLevel = clamp01(SPEC.rLevel * 2.4);
+  } else {
+    const sw = 0.5 + 0.5 * Math.sin(S.T * 0.7);
+    SPEC.tLow = 0.20 + 0.24 * sw; SPEC.tMid = 0.16 + 0.26 * (0.5 + 0.5 * Math.sin(S.T * 0.93 + 1.3));
+    SPEC.tHigh = 0.08 + 0.18 * Math.pow(0.5 + 0.5 * Math.sin(S.T * 1.37 + 0.4), 3.0);
+    SPEC.tLevel = 0.26 + 0.16 * sw;
+  }
+  const k = Math.min(1, dt * (live ? 14 : 6));
+  SPEC.low += (clamp01(SPEC.tLow) - SPEC.low) * k;
+  SPEC.mid += (clamp01(SPEC.tMid) - SPEC.mid) * k;
+  SPEC.high += (clamp01(SPEC.tHigh) - SPEC.high) * k;
+  SPEC.level += (clamp01(SPEC.tLevel) - SPEC.level) * k;
+}
+
+/* ═══════════════ SOUND — Web Audio synthesis + <audio> fallback pool ═══════════════
+   · 12 just-intonation partials over 55 Hz — one partial per W-depth band of the 4D fibers,
+     their gains driven in real time by the measured histogram of the fibers' W coordinates.
+   · phase-angle chorus (detune), curvature / projection → lowpass & air.
+   · a struck glass/string resonance on touch (pure overtones chosen by the base point).
+   · a bowed-glass overtone voice that sings in RESONANCE while the base sphere is touched.
+   · iOS mini-app fallback: sound_ambient.m4a + sound_chime.m4a through <audio>.            */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const FILES = { ambient: 'sound_ambient.m4a', chime: 'sound_chime.m4a' };
+  const api = { on: false, mode: AC ? 'web' : 'file', backend: AC ? 'webaudio' : 'file', error: null, ready: false };
+  const stats = { strikes: 0, shifts: 0, notes: 0, mixes: 0 };
+
+  let ac = null, master = null, comp = null, analyser = null, revIn = null;
+  let freqData = null, timeData = null, noiseBuf = null;
+  let subOsc = [], subGain = null, subLP = null;
+  const NP = 12;
+  let pOsc = [], pGain = [], pPan = [];
+  let bankLP = null, bankGain = null;
+  let airSrc = null, airBP = null, airGain = null;
+  let resOsc = [], resGain = null, resLP = null;
+  let updAcc = 0, suspendTimer = 0;
+  const MIX = { sub: 0, bank: 0, air: 0, lp: 600, res: 0, resHz: 0 };
+  const F0 = 55.0;
+  const JUST = [1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 15 / 8, 2, 9 / 4, 5 / 2, 3, 4];
+  const OVERTONES = [2, 9 / 4, 5 / 2, 3, 15 / 4, 4, 5, 6, 8, 10, 12, 16]; /* × 55 Hz → 110 … 880 Hz */
+
+  /* ── <audio> fallback pool (no AudioContext) ── */
+  const pool = { drone: null, chime: [], ci: 0 };
+  const fvol = { drone: 0 };
+  function makeEl(name, loop) {
+    const a = new Audio(FILES[name]);
+    a.preload = 'auto'; a.loop = !!loop; a.volume = 0;
+    return a;
+  }
+  function safePlay(el, vol, rate) {
+    if (!el) return;
+    try {
+      el.volume = clamp01(vol);
+      if (rate) el.playbackRate = clamp(rate, 0.5, 2);
+      try { el.currentTime = 0; } catch (e) {}
+      const p = el.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function fileEnable() {
+    if (!pool.drone) {
+      pool.drone = makeEl('ambient', true);
+      for (let i = 0; i < 3; i++) pool.chime.push(makeEl('chime', false));
+    }
+    fvol.drone = 0.34;
+    safePlay(pool.drone, 0.34);
+    api.ready = true;
+  }
+  function fileDisable() {
+    if (pool.drone) { try { pool.drone.pause(); } catch (e) {} }
+    pool.chime.forEach((el) => { try { el.pause(); } catch (e) {} });
+  }
+  function filePlayChime(rate, vol) {
+    if (!pool.chime.length) return;
+    const el = pool.chime[pool.ci++ % pool.chime.length];
+    try { el.pause(); } catch (e) {}
+    safePlay(el, vol, rate);
+  }
+  function applyFile(dt) {
+    if (!(api.on && api.mode === 'file')) return;
+    const k = Math.min(1, dt * 3);
+    fvol.drone += (0.34 - fvol.drone) * k;
+    if (pool.drone) {
+      try {
+        pool.drone.volume = clamp01(fvol.drone);
+        pool.drone.playbackRate = clamp(0.88 + 0.26 * S.drift + 0.06 * (S.zoom - 1), 0.6, 1.5);
+      } catch (e) {}
+    }
+  }
+
+  /* ── Web Audio graph ── */
+  function makeNoiseBuffer() {
+    const sr = ac.sampleRate;
+    const len = Math.floor(sr * 2.5), xf = Math.floor(sr * 0.25), total = len + xf;
+    const tmp = new Float32Array(total);
+    let b = 0;
+    for (let i = 0; i < total; i++) { const w = Math.random() * 2 - 1; b = 0.985 * b + 0.06 * w; tmp[i] = b * 3.0; }
+    const buf = ac.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+    d.set(tmp.subarray(0, len));
+    for (let i = 0; i < xf; i++) { const k = i / xf; d[i] = tmp[i] * k + tmp[len + i] * (1 - k); }
+    return buf;
+  }
+  function makeImpulse(sec, decayPow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, decayPow); }
+    }
+    return buf;
+  }
+  function mkPan(v) {
+    try {
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = v; return p; }
+    } catch (e) {}
+    return null;
+  }
+
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    analyser = ac.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.80;
+    master.connect(comp); comp.connect(analyser); analyser.connect(ac.destination);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    timeData = new Uint8Array(analyser.fftSize);
+    noiseBuf = makeNoiseBuffer();
+
+    /* reverb send — a long, dark resonance hall */
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.6, 2.2);
+    const revOut = ac.createGain(); revOut.gain.value = 0.52;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+
+    /* sub — the floor of the space (27.5 Hz + 55 Hz) */
+    subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 120; subLP.Q.value = 0.6;
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    subLP.connect(subGain); subGain.connect(master);
+    [27.5, 55.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.42 : 0.58;
+      o.connect(g); g.connect(subLP); o.start(); subOsc.push(o);
+    });
+
+    /* the twelve W-depth partials — just intonation over 55 Hz */
+    bankLP = ac.createBiquadFilter(); bankLP.type = 'lowpass'; bankLP.frequency.value = 620; bankLP.Q.value = 0.7;
+    bankGain = ac.createGain(); bankGain.gain.value = 0;
+    bankLP.connect(bankGain); bankGain.connect(master);
+    const revSend = ac.createGain(); revSend.gain.value = 0.55; bankGain.connect(revSend); revSend.connect(revIn);
+    for (let k = 0; k < NP; k++) {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = F0 * JUST[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      const pan = mkPan((-1 + 2 * ((k * 5) % NP) / (NP - 1)) * 0.62);
+      o.connect(g);
+      if (pan) { g.connect(pan); pan.connect(bankLP); } else g.connect(bankLP);
+      o.start();
+      pOsc.push(o); pGain.push(g); pPan.push(pan);
+    }
+
+    /* air — band-passed noise, colour follows curvature / projection */
+    airSrc = ac.createBufferSource(); airSrc.buffer = noiseBuf; airSrc.loop = true;
+    airBP = ac.createBiquadFilter(); airBP.type = 'bandpass'; airBP.frequency.value = 900; airBP.Q.value = 1.2;
+    airGain = ac.createGain(); airGain.gain.value = 0;
+    airSrc.connect(airBP); airBP.connect(airGain); airGain.connect(master); airSrc.start();
+
+    /* the overtone voice — bowed glass (1 : 2 : 3), sings in RESONANCE */
+    resLP = ac.createBiquadFilter(); resLP.type = 'lowpass'; resLP.frequency.value = 2200; resLP.Q.value = 0.8;
+    resGain = ac.createGain(); resGain.gain.value = 0;
+    resLP.connect(resGain); resGain.connect(master);
+    const rsend = ac.createGain(); rsend.gain.value = 0.85; resGain.connect(rsend); rsend.connect(revIn);
+    [1, 2, 3, 1.5].forEach((r, i) => {
+      const o = ac.createOscillator(); o.type = i === 0 ? 'sine' : (i === 3 ? 'triangle' : 'sine');
+      o.frequency.value = 110 * r;
+      const g = ac.createGain(); g.gain.value = [1.0, 0.34, 0.16, 0.20][i];
+      o.connect(g); g.connect(resLP); o.start(); resOsc.push(o);
+    });
+
+    api.ready = true;
+  }
+
+  function applyMix() {
+    if (!(api.on && api.mode === 'web' && ac)) return;
+    const t = ac.currentTime;
+    const H = S.hist;
+    const ph = S.phaseAgg;
+    /* per-partial: the W-depth histogram — 1:1 with the 4D fibers on screen */
+    let bankSum = 0;
+    for (let k = 0; k < NP; k++) {
+      const h = H[k];
+      const g = 0.030 + 1.05 * Math.pow(h, 0.92);
+      bankSum += g * h;
+      try {
+        pGain[k].gain.setTargetAtTime(g * 0.42, t, 0.16);
+        /* phase-angle chorus: each partial leans its detune by the 4D phase */
+        pOsc[k].detune.setTargetAtTime(5.5 * Math.sin(ph + k * 0.66) + 3.0 * Math.sin(ph * 0.37 - k), t, 0.2);
+      } catch (e) {}
+    }
+    const curv = clamp01((S.zoom - 0.55) / 1.35);
+    const hc = clamp01(0.5 + 0.5 * Math.cos(S.phaseAgg));
+    const bank = 0.30 + 0.30 * curv;
+    const lp = 240 + 1500 * curv + 700 * SPEC.high + 500 * S.res.energy;
+    const air = 0.012 + 0.05 * SPEC.high + 0.030 * curv;
+    const airF = 500 + 1700 * curv + 600 * S.res.energy;
+    const sub = 0.20 + 0.06 * SPEC.low;
+    const resHz = F0 * OVERTONES[clamp(S.base.over, 0, 11)];
+    const res = S.mode === 'resonance' ? (0.028 + 0.115 * clamp01(S.res.energy)) : (0.008 * clamp01(S.res.energy));
+    MIX.sub = sub; MIX.bank = bank; MIX.air = air; MIX.lp = lp; MIX.res = res; MIX.resHz = resHz;
+    try {
+      subGain.gain.setTargetAtTime(sub, t, 0.2);
+      bankGain.gain.setTargetAtTime(bank, t, 0.14);
+      bankLP.frequency.setTargetAtTime(lp, t, 0.14);
+      airGain.gain.setTargetAtTime(air, t, 0.18);
+      airBP.frequency.setTargetAtTime(airF, t, 0.14);
+      resGain.gain.setTargetAtTime(res, t, 0.09);
+      resLP.frequency.setTargetAtTime(1200 + 3200 * hc + 1800 * S.res.energy, t, 0.12);
+      for (let i = 0; i < resOsc.length; i++) {
+        const r = [1, 2, 3, 1.5][i];
+        resOsc[i].frequency.setTargetAtTime(resHz * r, t, 0.045);
+      }
+    } catch (e) {}
+    stats.mixes++;
+  }
+
+  function enable() {
+    if (api.on) return;
+    api.on = true;
+    clearTimeout(suspendTimer);
+    if (api.mode === 'web') {
+      try {
+        if (!ac) build();
+        if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0.6, t + 1.1);
+        updAcc = 1;
+        api.ready = true;
+      } catch (e) {
+        api.error = String((e && e.message) || e);
+        api.mode = 'file'; api.backend = 'file-fallback'; api.ready = false;
+        try { ac = null; } catch (e2) {}
+        fileEnable();
+      }
+    } else fileEnable();
+  }
+  function disable() {
+    if (!api.on) return;
+    api.on = false;
+    if (api.mode === 'web' && ac) {
+      try {
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0, t + 0.4);
+        clearTimeout(suspendTimer);
+        suspendTimer = setTimeout(() => {
+          if (!api.on && ac && ac.state === 'running') { const p = ac.suspend(); if (p && p.catch) p.catch(function () {}); }
+        }, 520);
+      } catch (e) {}
+    } else if (api.mode === 'file') fileDisable();
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() {
+    if (api.mode === 'web' && ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+  }
+
+  /* one-shot: a glass / string resonance struck when a base point is touched */
+  function strike(amp, overIdx) {
+    stats.strikes++;
+    const idx = clamp(overIdx == null ? S.base.over : overIdx, 0, 11);
+    const f = F0 * OVERTONES[idx];
+    if (!api.on) return;
+    if (api.mode === 'web' && ac) {
+      try {
+        const t0 = ac.currentTime + 0.008;
+        const a = clamp(amp == null ? 0.5 : amp, 0, 1.2);
+        /* glass partials (inharmonic) + string harmonics (just) */
+        const parts = [[1.0, 1.00, 2.7, 'sine'], [2.76, 0.40, 1.7, 'sine'], [5.40, 0.18, 1.0, 'sine'], [8.93, 0.07, 0.6, 'sine'],
+                       [2.0, 0.24, 2.1, 'sine'], [3.0, 0.13, 1.5, 'triangle'], [1.5, 0.20, 2.4, 'sine'], [4.0, 0.06, 1.1, 'sine']];
+        for (let i = 0; i < parts.length; i++) {
+          const [r, g0, dec, ty] = parts[i];
+          const fr = f * r;
+          if (fr > 15000) continue;
+          const o = ac.createOscillator(); o.type = ty;
+          o.frequency.setValueAtTime(fr * 1.002, t0);
+          o.frequency.exponentialRampToValueAtTime(fr, t0 + 0.35);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(a * 0.30 * g0, t0 + 0.010);
+          g.gain.exponentialRampToValueAtTime(0.0004, t0 + dec * 1.45 + 0.6);
+          o.connect(g);
+          const dry = ac.createGain(); dry.gain.value = 0.62; g.connect(dry); dry.connect(master);
+          const wet = ac.createGain(); wet.gain.value = 0.95; g.connect(wet); wet.connect(revIn);
+          o.start(t0); o.stop(t0 + dec * 1.6 + 0.8);
+        }
+        /* airy strike */
+        const ns = ac.createBufferSource(); ns.buffer = noiseBuf;
+        const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = Math.min(6000, f * 3.2); nf.Q.value = 2.4;
+        const ng = ac.createGain();
+        ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(a * 0.10, t0 + 0.006);
+        ng.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.22);
+        ns.connect(nf); nf.connect(ng); ng.connect(master);
+        ns.start(t0); ns.stop(t0 + 0.4);
+        stats.notes++;
+      } catch (e) {}
+    } else if (api.mode === 'file') {
+      filePlayChime(clamp(f / 440, 0.5, 2), 0.46 * clamp(amp == null ? 0.5 : amp, 0.3, 1));
+    }
+  }
+  /* a swell when the mode changes */
+  function shift() {
+    stats.shifts++;
+    if (!api.on) return;
+    if (api.mode === 'web' && ac) {
+      try {
+        const t0 = ac.currentTime + 0.01;
+        const base = S.mode === 'section' ? 82.41 : (S.mode === 'resonance' ? 110.0 : 146.83);
+        [1.0, 1.5, 2.0].forEach((r, i) => {
+          const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(base * r, t0);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.07 / (1 + i * 0.7), t0 + 0.05 + i * 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0004, t0 + 1.8 + i * 0.3);
+          o.connect(g); g.connect(master);
+          const rs = ac.createGain(); rs.gain.value = 0.7; g.connect(rs); rs.connect(revIn);
+          o.start(t0); o.stop(t0 + 2.8);
+        });
+      } catch (e) {}
+    } else if (api.mode === 'file') filePlayChime(1, 0.4);
+  }
+  function measure() {
+    if (!(api.on && api.mode === 'web' && analyser)) return false;
+    try {
+      analyser.getByteFrequencyData(freqData);
+      analyser.getByteTimeDomainData(timeData);
+      const bc = freqData.length, sr = ac.sampleRate || 44100, hz = (sr / 2) / bc;
+      const band = (f0, f1) => {
+        const a = Math.max(0, Math.floor(f0 / hz)), b = Math.min(bc - 1, Math.ceil(f1 / hz));
+        let s = 0; for (let i = a; i <= b; i++) s += freqData[i];
+        return (b >= a ? s / (b - a + 1) : 0) / 255;
+      };
+      SPEC.rLow = band(28, 160); SPEC.rMid = band(160, 1500); SPEC.rHigh = band(1500, 7500);
+      let rms = 0, cnt = 0;
+      for (let i = 0; i < timeData.length; i += 2) { const v = (timeData[i] - 128) / 128; rms += v * v; cnt++; }
+      SPEC.rLevel = Math.sqrt(rms / Math.max(1, cnt));
+      return true;
+    } catch (e) { return false; }
+  }
+  function frame(dt) {
+    if (!api.on) return;
+    if (api.mode === 'web') { updAcc += dt; if (updAcc >= 0.10) { updAcc = 0; applyMix(); } }
+    else if (api.mode === 'file') applyFile(dt);
+  }
+  function describe() {
+    return {
+      on: api.on, mode: api.mode, backend: api.backend, ready: api.ready, error: api.error,
+      ctxState: ac ? ac.state : null, stats: Object.assign({}, stats), mix: Object.assign({}, MIX),
+      pool: api.mode === 'file' ? {
+        drone: pool.drone ? { paused: pool.drone.paused, t: pool.drone.currentTime, vol: pool.drone.volume } : null,
+        chimes: pool.chime.length
+      } : null
+    };
+  }
+  api.toggle = toggle; api.enable = enable; api.disable = disable; api.unlock = unlock;
+  api.strike = strike; api.shift = shift; api.measure = measure; api.frame = frame; api.describe = describe;
+  return api;
+})();
+
+/* ═══════════════ 4D rotation algebra (row-major 4×4: M[r*4+c]) ═══════════════ */
+function m4id() { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; }
+function m4plane(i, j, a) {
+  const M = m4id(); const c = Math.cos(a), s = Math.sin(a);
+  M[i * 4 + i] = c; M[i * 4 + j] = -s; M[j * 4 + i] = s; M[j * 4 + j] = c;
+  return M;
+}
+function m4mul(A, B) { /* C = A·B — B is applied first */
+  const C = new Array(16);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    let s = 0; for (let k = 0; k < 4; k++) s += A[r * 4 + k] * B[k * 4 + c];
+    C[r * 4 + c] = s;
+  }
+  return C;
+}
+const R4 = { row: m4id(), col: new Float32Array(16) };
+function rot4Compose() {
+  const r = S.rot;
+  let M = m4plane(0, 1, r.xy);
+  M = m4mul(m4plane(0, 2, r.xz), M);
+  M = m4mul(m4plane(1, 2, r.yz), M);
+  M = m4mul(m4plane(0, 3, r.xw), M);
+  M = m4mul(m4plane(1, 3, r.yw), M);
+  M = m4mul(m4plane(2, 3, r.zw), M);
+  /* the automatic precession lives in the display frame: A = R_zw · R_xw */
+  let A = m4plane(2, 3, S.autoZw);
+  A = m4mul(m4plane(0, 3, S.autoXw), A);
+  M = m4mul(A, M);
+  R4.row = M;
+  for (let rr = 0; rr < 4; rr++) for (let cc = 0; cc < 4; cc++) R4.col[cc * 4 + rr] = M[rr * 4 + cc];
+  return M;
+}
+S.autoZw = 0; S.autoXw = 0;
+
+/* ═══════════════ 3D camera ═══════════════ */
+function v3dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function v3cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function v3norm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+function mat4MulCM(a, b) { /* column-major a·b */
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+    o[c * 4 + r] = s;
+  }
+  return o;
+}
+const CAM = { eye: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], fwd: [0, 0, -1], vp: new Float32Array(16), basis: new Float32Array(9), tan: 0.3, aspect: 1, fov: 34 };
+function cameraUpdate() {
+  const T = S.T;
+  const az = 0.62 + 0.10 * Math.sin(T * 0.045);
+  const el = 0.32 + 0.05 * Math.sin(T * 0.035 + 1.1);
+  const d = 5.0, ce = Math.cos(el), se = Math.sin(el);
+  const eye = [d * ce * Math.cos(az), d * ce * Math.sin(az), d * se];
+  const f = v3norm([-eye[0], -eye[1], -eye[2]]);
+  const right = v3norm(v3cross(f, [0, 0, 1]));
+  const up = v3cross(right, f);
+  const V = new Float32Array(16);
+  V[0] = right[0]; V[4] = right[1]; V[8] = right[2]; V[12] = -v3dot(right, eye);
+  V[1] = up[0]; V[5] = up[1]; V[9] = up[2]; V[13] = -v3dot(up, eye);
+  V[2] = -f[0]; V[6] = -f[1]; V[10] = -f[2]; V[14] = v3dot(f, eye);
+  V[3] = 0; V[7] = 0; V[11] = 0; V[15] = 1;
+  const aspect = S.w / Math.max(1, S.h);
+  let tanV = Math.tan(CAM.fov * Math.PI / 360);
+  if (aspect < 1) { const wantH = 0.24; if (tanV * aspect < wantH) tanV = wantH / aspect; }
+  const ft = 1 / tanV;
+  const near = 0.05, far = 240;
+  const P = new Float32Array(16);
+  P[0] = ft / aspect; P[5] = ft; P[10] = (far + near) / (near - far); P[11] = -1; P[14] = 2 * far * near / (near - far);
+  CAM.eye = eye; CAM.right = right; CAM.up = up; CAM.fwd = f;
+  CAM.vp = mat4MulCM(P, V); CAM.tan = tanV; CAM.aspect = aspect;
+  CAM.basis.set([right[0], right[1], right[2], up[0], up[1], up[2], f[0], f[1], f[2]]);
+}
+
+/* ═══════════════ fiber bundle generation ═══════════════ */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const FIB = { list: [], n: 0, K: 0, inst: null, vao: null, pin: null, vaoP: null, samples: null, quad: null };
+
+function genFibers() {
+  const rnd = mulberry32(1313);
+  const J = S.cfg.rings, perRing = S.cfg.perRing;
+  const list = [];
+  list.push({ b: [0, 0, 1], seed: rnd(), core: 1 });           /* fibre over the north pole: the unit circle */
+  for (let j = 0; j < J; j++) {
+    const th = Math.PI * (0.075 + 0.85 * (j + 0.5) / J);
+    const z = Math.cos(th), r = Math.sin(th);
+    const n = Math.max(5, Math.round(perRing * Math.sin(th)));
+    const off = (j % 2) * 0.5 + rnd() * 0.15;
+    for (let k = 0; k < n; k++) {
+      const ph = (k + off) * TAU / n;
+      list.push({ b: [r * Math.cos(ph), r * Math.sin(ph), z], seed: rnd(), core: 0 });
+    }
+  }
+  list.push({ b: [0, 0, -1], seed: rnd(), core: 1 });          /* fibre over the south pole: the axis line */
+  return list;
+}
+
+function bridgeSamples() {
+  /* 16 sample points per fibre — the W-depth histogram that drives the sound */
+  const F = FIB.n, NS = 16;
+  const s = new Float32Array(F * NS * 4);
+  let p = 0;
+  for (let f = 0; f < F; f++) {
+    const b = FIB.list[f].b;
+    const eta = 0.5 * Math.acos(clamp(b[2], -1, 1));
+    const ce = Math.cos(eta), se = Math.sin(eta), phi = Math.atan2(b[1], b[0]);
+    for (let k = 0; k < NS; k++) {
+      const psi = (k + 0.5) * TAU / NS;
+      s[p++] = ce * Math.cos(psi); s[p++] = ce * Math.sin(psi);
+      s[p++] = se * Math.cos(psi - phi); s[p++] = se * Math.sin(psi - phi);
+    }
+  }
+  FIB.samples = s;
+}
+function computeHist() {
+  const s = FIB.samples; if (!s) return;
+  const M = R4.row;
+  const m0 = M[12], m1 = M[13], m2 = M[14], m3 = M[15];
+  const H = S.hist; H.fill(0);
+  const n = FIB.n * 16;
+  for (let i = 0; i < n; i++) {
+    const ww = m0 * s[i * 4] + m1 * s[i * 4 + 1] + m2 * s[i * 4 + 2] + m3 * s[i * 4 + 3];
+    const k = clamp(Math.floor(Math.abs(ww) * 12), 0, 11);
+    H[k] += 1;
+  }
+  let tot = 0; for (let k = 0; k < 12; k++) tot += H[k];
+  if (tot > 0) for (let k = 0; k < 12; k++) H[k] /= tot;
+}
+
+/* ═══════════════ shaders ═══════════════ */
+const VS_FS_QUAD = `#version 300 es
+layout(location=0) in vec2 aPos;
+out vec2 vNdc;
+void main(){ vNdc = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+const VS_FIBER = `#version 300 es
+precision highp float;
+layout(location=0) in vec2 aCorner;   /* x: side (-1|+1), y: t (0|1) */
+layout(location=1) in vec4 aBase;     /* xyz: base point on S², w: seed */
+layout(location=2) in float aPsi;     /* psi at the start of this segment */
+uniform mat4 uRot;
+uniform mat4 uViewProj;
+uniform vec2 uRes;
+uniform float uDpsi, uZoom, uHalfW, uT, uSlice, uMode, uBandOut, uBandIn, uPull, uBoost, uBaseB, uDim;
+uniform vec4 uTrail[12];
+out float vSide; out float vGlow; out float vWarm; out float vRes;
+
+vec4 hopfAt(vec3 b, float psi){
+  float eta = 0.5 * acos(clamp(b.z, -1.0, 1.0));
+  float ce = cos(eta), se = sin(eta);
+  float phi = atan(b.y, b.x);
+  return vec4(ce * cos(psi), ce * sin(psi), se * cos(psi - phi), se * sin(psi - phi));
+}
+float gainOf(vec4 P, float bead, float res, vec3 b){
+  float base = uBaseB * uDim * (0.46 + 0.54 * (0.5 + 0.5 * b.z));
+  if (abs(b.z) > 0.999) base += 0.10 * uDim;
+  float keep = 1.0;
+  if (uMode > 0.5 && uMode < 1.5) keep = mix(0.040, 1.0, step(P.w, uSlice));
+  return (base + res * uBoost) * keep * (1.0 + 0.85 * bead * (0.30 + 0.70 * keep));
+}
+void main(){
+  vec3 b = aBase.xyz; float seed = aBase.w;
+  float res = 0.0, pw = 0.0; vec3 pullV = vec3(0.0);
+  for (int k = 0; k < 12; k++){
+    float st = uTrail[k].w;
+    if (st > 0.0005){
+      vec3 pk = uTrail[k].xyz;
+      float r = smoothstep(uBandOut, uBandIn, dot(b, pk)) * st;
+      pullV += pk * r; pw += r; res = max(res, r);
+    }
+  }
+  if (pw > 1e-4) b = normalize(mix(b, pullV / pw, clamp(uPull * res, 0.0, 0.82)));
+
+  vec4 P0 = uRot * hopfAt(b, aPsi);
+  vec4 P1 = uRot * hopfAt(b, aPsi + uDpsi);
+  float d0 = 1.0 - P0.w, d1 = 1.0 - P1.w;
+  vec3 q0 = P0.xyz * uZoom / max(d0, 0.0035);
+  vec3 q1 = P1.xyz * uZoom / max(d1, 0.0035);
+  vec4 c0 = uViewProj * vec4(q0, 1.0);
+  vec4 c1 = uViewProj * vec4(q1, 1.0);
+  float ok = step(0.08, min(c0.w, c1.w)) * smoothstep(0.004, 0.045, min(d0, d1));
+  vec2 n0 = c0.xy / max(c0.w, 1e-4);
+  vec2 n1 = c1.xy / max(c1.w, 1e-4);
+  vec2 dv = (n1 - n0) * 0.5 * uRes;
+  float dl = length(dv);
+  vec2 perp = dl > 1e-4 ? vec2(-dv.y, dv.x) / dl : vec2(0.0);
+
+  float t = aCorner.y;
+  float psi = mix(aPsi, aPsi + uDpsi, t);
+  float bead = pow(0.5 + 0.5 * cos(psi * 2.0 - uT * 0.9 + seed * 6.2831853), 48.0);
+  float g0 = gainOf(P0, pow(0.5 + 0.5 * cos(aPsi * 2.0 - uT * 0.9 + seed * 6.2831853), 48.0), res, aBase.xyz);
+  float g1 = gainOf(P1, pow(0.5 + 0.5 * cos((aPsi + uDpsi) * 2.0 - uT * 0.9 + seed * 6.2831853), 48.0), res, aBase.xyz);
+  float glow = mix(g0, g1, t) * ok;
+
+  vec2 ndc = mix(n0, n1, t);
+  float cw = mix(c0.w, c1.w, t);
+  float cz = mix(c0.z, c1.z, t);
+  float hw = uHalfW * (1.0 + 1.15 * res + 0.30 * bead) * (0.45 + 0.55 * min(1.0, dl / 2.5));
+  ndc += perp * aCorner.x * hw * 2.0 / uRes;
+
+  vSide = aCorner.x;
+  vGlow = glow;
+  float warm0 = smoothstep(0.30, 0.97, 1.0 - abs(aBase.z)) * 0.72 + res * (uMode > 1.5 ? 0.9 : 0.55);
+  vWarm = clamp(warm0, 0.0, 1.0);
+  vRes = res;
+  bool good = ok > 0.5;
+  gl_Position = good ? vec4(ndc * cw, cz, cw) : vec4(2.0, 2.0, 2.0, 1.0);
+}
+`;
+
+const FS_FIBER = `#version 300 es
+precision highp float;
+in float vSide; in float vGlow; in float vWarm; in float vRes;
+out vec4 outColor;
+void main(){
+  float s = vSide;
+  float edge = exp(-s * s * 3.4);
+  float core = exp(-s * s * 15.0);
+  vec3 cI = vec3(0.9255, 0.9059, 0.8588);
+  vec3 cB = vec3(0.7765, 0.6157, 0.4196);
+  vec3 cS = vec3(0.7059, 0.6824, 0.6431);
+  vec3 col = mix(mix(cS, cI, 0.62), cB, vWarm);
+  col = mix(col, vec3(1.0, 0.86, 0.68), clamp(vRes * 0.42, 0.0, 1.0));
+  float a = vGlow * (0.42 * edge + 0.95 * core);
+  outColor = vec4(col * a, a);
+}
+`;
+
+const VS_PIERCE = `#version 300 es
+precision highp float;
+layout(location=0) in vec2 aCorner;
+layout(location=1) in vec4 aBase;
+layout(location=2) in float aSign;
+uniform mat4 uRot, uViewProj;
+uniform vec2 uRes; uniform float uZoom, uSlice, uBandOut, uBandIn, uPull, uPx;
+uniform vec4 uTrail[12];
+out vec2 vC; out float vI; out float vTang;
+
+vec4 hopfAt(vec3 b, float psi){
+  float eta = 0.5 * acos(clamp(b.z, -1.0, 1.0));
+  float ce = cos(eta), se = sin(eta);
+  float phi = atan(b.y, b.x);
+  return vec4(ce * cos(psi), ce * sin(psi), se * cos(psi - phi), se * sin(psi - phi));
+}
+void main(){
+  vec3 b = aBase.xyz;
+  float res = 0.0, pw = 0.0; vec3 pullV = vec3(0.0);
+  for (int k = 0; k < 12; k++){
+    float st = uTrail[k].w;
+    if (st > 0.0005){
+      vec3 pk = uTrail[k].xyz;
+      float r = smoothstep(uBandOut, uBandIn, dot(b, pk)) * st;
+      pullV += pk * r; pw += r; res = max(res, r);
+    }
+  }
+  if (pw > 1e-4) b = normalize(mix(b, pullV / pw, clamp(uPull * res, 0.0, 0.82)));
+  vec4 n = vec4(uRot[0][3], uRot[1][3], uRot[2][3], uRot[3][3]);
+  float eta = 0.5 * acos(clamp(b.z, -1.0, 1.0));
+  float ce = cos(eta), se = sin(eta), phi = atan(b.y, b.x);
+  float A = n.x * ce + se * (n.z * cos(phi) - n.w * sin(phi));
+  float B = n.y * ce + se * (n.z * sin(phi) + n.w * cos(phi));
+  float Rm = length(vec2(A, B));
+  float gap = Rm - abs(uSlice);
+  vC = aCorner; vI = 0.0; vTang = 0.0;
+  if (gap <= 0.0002){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  float ang = acos(clamp(uSlice / max(Rm, 1e-4), -1.0, 1.0));
+  float psi = atan(B, A) + aSign * ang;
+  vec4 P = uRot * hopfAt(b, psi);
+  float den = 1.0 - P.w;
+  float f = smoothstep(0.005, 0.045, den);
+  vec3 q = P.xyz * uZoom / max(den, 0.0035);
+  vec4 c = uViewProj * vec4(q, 1.0);
+  if (c.w < 0.08){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec2 ndc = c.xy / c.w;
+  float tang = 1.0 - smoothstep(0.0, 0.030, gap);
+  float size = mix(7.5, 24.0, tang) * (0.85 + 0.55 * res) * uPx;
+  ndc += aCorner * 2.0 * size / uRes;
+  gl_Position = vec4(ndc * c.w, c.z, c.w);
+  vI = f * (0.62 + 1.0 * tang) * (1.0 + 1.3 * res);
+  vTang = tang;
+}
+`;
+
+const FS_PIERCE = `#version 300 es
+precision highp float;
+in vec2 vC; in float vI; in float vTang;
+out vec4 outColor;
+void main(){
+  float r = length(vC);
+  float glow = exp(-r * r * 3.4);
+  float core = exp(-r * r * 21.0);
+  vec3 cI = vec3(0.9255, 0.9059, 0.8588);
+  vec3 cB = vec3(0.7765, 0.6157, 0.4196);
+  vec3 col = mix(cI, cB, vTang * 0.9);
+  float a = vI * (glow * 0.50 + core * 1.15) * smoothstep(1.0, 0.70, r);
+  outColor = vec4(col * a, a);
+}
+`;
+
+const FS_SHELL = `#version 300 es
+precision highp float;
+in vec2 vNdc;
+uniform vec3 uCam; uniform mat3 uBasis; uniform float uTanFov, uAspect, uRad, uFade2;
+out vec4 outColor;
+#define PI 3.14159265359
+void main(){
+  vec3 rd = normalize(uBasis * vec3(vNdc.x * uTanFov * uAspect, vNdc.y * uTanFov, 1.0));
+  float b = dot(uCam, rd);
+  float cc = dot(uCam, uCam) - uRad * uRad;
+  float h = b * b - cc;
+  if (h < 0.0) discard;
+  float sq = sqrt(h);
+  bool inside = cc < 0.0;
+  float t = inside ? (-b + sq) : (-b - sq);
+  if (t < 0.0) discard;
+  vec3 pos = uCam + rd * t;
+  vec3 N = pos / uRad;
+  float mu = abs(dot(N, rd));
+  float rim = pow(1.0 - mu, 2.8);
+  float lat = asin(clamp(N.z, -1.0, 1.0));
+  float ang = atan(N.y, N.x);
+  float u = ang / (PI / 9.0);
+  float v = lat / (PI / 12.0);
+  float du = fwidth(u), dv = fwidth(v);
+  float lu = 1.0 - smoothstep(0.0, max(du * 1.5, 1e-5), abs(fract(u + 0.5) - 0.5));
+  float lv = 1.0 - smoothstep(0.0, max(dv * 1.5, 1e-5), abs(fract(v + 0.5) - 0.5));
+  float poles = smoothstep(0.03, 0.22, 1.0 - abs(N.z));
+  float grid = max(lu * poles, lv);
+  vec3 cSil = vec3(0.7059, 0.6824, 0.6431);
+  vec3 cIv = vec3(0.9255, 0.9059, 0.8588);
+  float a = (0.020 + 0.135 * rim + 0.105 * grid) * (inside ? 0.52 : 1.0);
+  a += rim * rim * 0.20;
+  vec3 col = mix(cSil, cIv, clamp(rim * 0.8 + grid * 0.25, 0.0, 1.0));
+  a *= uFade2;
+  outColor = vec4(col * a, a);
+}
+`;
+
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vNdc; out vec4 outColor;
+uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh, uKnee;
+void main(){
+  vec2 uv = vNdc * 0.5 + 0.5;
+  vec2 e = uTexel * 0.5;
+  vec3 c = texture(uTex, uv + vec2(-e.x, -e.y)).rgb + texture(uTex, uv + vec2(e.x, -e.y)).rgb
+         + texture(uTex, uv + vec2(-e.x, e.y)).rgb + texture(uTex, uv + vec2(e.x, e.y)).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float w = smoothstep(uThresh, uThresh + uKnee, br);
+  outColor = vec4(c * w, 1.0);
+}
+`;
+
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vNdc; out vec4 outColor;
+uniform sampler2D uTex; uniform vec2 uStep;
+void main(){
+  vec2 uv = vNdc * 0.5 + 0.5;
+  vec3 c = texture(uTex, uv).rgb * 0.2270;
+  c += (texture(uTex, uv + uStep * 1.3846).rgb + texture(uTex, uv - uStep * 1.3846).rgb) * 0.3162;
+  c += (texture(uTex, uv + uStep * 3.2308).rgb + texture(uTex, uv - uStep * 3.2308).rgb) * 0.0703;
+  outColor = vec4(c, 1.0);
+}
+`;
+
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vNdc; out vec4 outColor;
+uniform sampler2D uScene, uB0, uB1, uB2;
+uniform vec2 uRes; uniform float uExpo, uBloom, uFade, uT;
+vec3 aces(vec3 x){ x = max(x, 0.0); return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+void main(){
+  vec2 uv = vNdc * 0.5 + 0.5;
+  vec3 col = texture(uScene, uv).rgb;
+  vec3 b = texture(uB0, uv).rgb * 0.58 + texture(uB1, uv).rgb * 0.52 + texture(uB2, uv).rgb * 0.46;
+  col += b * uBloom;
+  col *= uExpo;
+  col = aces(col);
+  vec2 q = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  float vig = 1.0 - 0.42 * smoothstep(0.42, 1.30, length(q * vec2(0.92, 1.08)));
+  col *= vig;
+  col = pow(col, vec3(1.0 / 2.2));
+  float g = hash12(gl_FragCoord.xy + floor(fract(uT * 0.37) * 91.0)) - 0.5;
+  col += g * 0.018;
+  vec3 bg = vec3(0.0392, 0.0353, 0.0314);
+  col = mix(bg, col, uFade);
+  outColor = vec4(col, 1.0);
+}
+`;
+
+/* ═══════════════ WebGL2 renderer ═══════════════ */
+let cv = document.getElementById('stage');
+const G = { kind: 'none', gl: null, lost: false, err: null, hdr: false, prog: {}, rt: { scene: null, lv: [null, null, null] }, quadVao: null, pxScale: 1 };
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const msg = String(gl.getShaderInfoLog(sh) || 'compile').slice(0, 400);
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    gl.deleteShader(sh); return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc); if (!vs) return null;
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc); if (!fs) { gl.deleteShader(vs); return null; }
+  const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+  gl.bindAttribLocation(p, 0, 'aPos');
+  gl.linkProgram(p); gl.deleteShader(vs); gl.deleteShader(fs);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    G.err = (G.err ? G.err + ' | ' : '') + String(gl.getProgramInfoLog(p) || 'link').slice(0, 300);
+    gl.deleteProgram(p); return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+
+function makeRT(w, h, kind) {
+  /* kind: 0 = RGBA8 (LDR), 1 = RGBA16F, 2 = R11F_G11F_B10F (packed HDR, half the memory — scene target) */
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (kind === 2) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R11F_G11F_B10F, w, h, 0, gl.RGB, gl.UNSIGNED_INT_10F_11F_11F_REV, null);
+  else if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let ok = false;
+  try { ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; } catch (e) { ok = false; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null;
+  G.prog = {};
+  G.prog.fiber = glProgram(VS_FIBER, FS_FIBER, 'fiber');
+  G.prog.pierce = glProgram(VS_PIERCE, FS_PIERCE, 'pierce');
+  G.prog.shell = glProgram(VS_FS_QUAD, FS_SHELL, 'shell');
+  G.prog.pre = glProgram(VS_FS_QUAD, FS_PRE, 'pre');
+  G.prog.blur = glProgram(VS_FS_QUAD, FS_BLUR, 'blur');
+  G.prog.comp = glProgram(VS_FS_QUAD, FS_COMP, 'comp');
+  if (!G.prog.fiber || !G.prog.pierce || !G.prog.shell || !G.prog.pre || !G.prog.blur || !G.prog.comp) return false;
+
+  /* fullscreen triangle */
+  G.quadVao = gl.createVertexArray();
+  gl.bindVertexArray(G.quadVao);
+  const qb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, qb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  buildFiberVAOs();
+  G.rt = { scene: null, lv: [null, null, null] };
+  resizeRT();
+  /* warm a first draw so the first visible frame is complete */
+  try { drawGL(); } catch (e) { G.err = String(e && e.message || e); }
+  return true;
+}
+
+function initGL() {
+  let gl = null;
+  try {
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+  } catch (e) { gl = null; }
+  if (!gl) { start2D(); return; }
+  G.gl = gl;
+  let hdrOk = false;
+  try {
+    const ef = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+    hdrOk = !!ef;
+    if (hdrOk) gl.getExtension('OES_texture_float_linear');
+  } catch (e) { hdrOk = false; }
+  G.hdr = hdrOk;
+
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); G.lost = true; }, false);
+  cv.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    try { initGLResources(); } catch (e) { G.err = String(e && e.message || e); }
+  }, false);
+
+  G.kind = 'webgl2';
+  if (!initGLResources()) { try { G.gl = null; } catch (e) {} G.kind = 'none'; start2D(); return; }
+}
+
+function prepareFibers() {
+  FIB.list = genFibers();
+  FIB.n = FIB.list.length;
+  FIB.K = S.cfg.segs;
+  S.cfg.fibers = FIB.n;
+  bridgeSamples();
+}
+
+function buildFiberVAOs() {
+  const gl = G.gl;
+  prepareFibers();
+  const F = FIB.n, K = FIB.K;
+
+  /* one quad, two triangles: corners (side, t) */
+  const quadData = new Float32Array([-1, 0, 1, 0, -1, 1, 1, 0, 1, 1, -1, 1]);
+  FIB.quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.quad);
+  gl.bufferData(gl.ARRAY_BUFFER, quadData, gl.STATIC_DRAW);
+
+  /* fiber ribbons: one instance per (fibre, segment) → [bx,by,bz,seed,psi0] */
+  const inst = new Float32Array(F * K * 5);
+  let p = 0;
+  for (let f = 0; f < F; f++) {
+    const b = FIB.list[f].b, seed = FIB.list[f].seed;
+    for (let k = 0; k < K; k++) {
+      inst[p++] = b[0]; inst[p++] = b[1]; inst[p++] = b[2]; inst[p++] = seed; inst[p++] = (k / K) * TAU;
+    }
+  }
+  FIB.inst = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.inst);
+  gl.bufferData(gl.ARRAY_BUFFER, inst, gl.STATIC_DRAW);
+  FIB.vao = gl.createVertexArray();
+  gl.bindVertexArray(FIB.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.quad);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.inst);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribDivisor(1, 1);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 20, 16); gl.vertexAttribDivisor(2, 1);
+  gl.bindVertexArray(null);
+
+  /* piercing points: two instances per fibre (+ / − branch), [bx,by,bz,seed,sign] */
+  const pin = new Float32Array(F * 2 * 5);
+  p = 0;
+  for (let f = 0; f < F; f++) {
+    const b = FIB.list[f].b, seed = FIB.list[f].seed;
+    pin[p++] = b[0]; pin[p++] = b[1]; pin[p++] = b[2]; pin[p++] = seed; pin[p++] = -1;
+    pin[p++] = b[0]; pin[p++] = b[1]; pin[p++] = b[2]; pin[p++] = seed; pin[p++] = 1;
+  }
+  FIB.pin = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.pin);
+  gl.bufferData(gl.ARRAY_BUFFER, pin, gl.STATIC_DRAW);
+  FIB.vaoP = gl.createVertexArray();
+  gl.bindVertexArray(FIB.vaoP);
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.quad);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, FIB.pin);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribDivisor(1, 1);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 20, 16); gl.vertexAttribDivisor(2, 1);
+  gl.bindVertexArray(null);
+}
+
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl) return;
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  G.rtLog = G.rtLog || []; G.rtLog.push([bw, bh, +S.T.toFixed(1), G.hdr ? 1 : 0]);
+  /* free the previous targets first */
+  if (G.rt && G.rt.scene) freeRT(G.rt.scene);
+  if (G.rt && G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 2 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (const lv of t.lv) { freeRT(lv.a); freeRT(lv.b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    /* the HDR targets could not be completed (low memory / driver) → quiet LDR fallback */
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrFallbackT = +S.T.toFixed(1); G.hdrFallbackSize = bw + 'x' + bh; res = build(false);
+  }
+  G.rt = { scene: res.scene, lv: res.lv };
+  G.pxScale = bw / Math.max(1, S.w);
+  if (!res.ok && !G.err) G.err = 'rt incomplete';
+}
+
+function bandCos() {
+  const b = S.band * Math.PI / 180;
+  return { out: Math.cos(b), in: Math.cos(b * 0.28) };
+}
+
+function drawShell(gl) {
+  const pr = G.prog.shell;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.quadVao);
+  const c = clamp(S.slice, -0.985, 0.985);
+  const rad = (S.zoom * 0.60) * Math.sqrt((1 + c) / (1 - c));
+  gl.uniform3f(pr.loc('uCam'), CAM.eye[0], CAM.eye[1], CAM.eye[2]);
+  gl.uniformMatrix3fv(pr.loc('uBasis'), false, CAM.basis);
+  gl.uniform1f(pr.loc('uTanFov'), CAM.tan);
+  gl.uniform1f(pr.loc('uAspect'), CAM.aspect);
+  gl.uniform1f(pr.loc('uRad'), rad);
+  gl.uniform1f(pr.loc('uFade2'), clamp01(1 - S.fade));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+}
+
+function drawFibers(gl) {
+  const pr = G.prog.fiber;
+  const sc = G.rt.scene;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(FIB.vao);
+  const bc = bandCos();
+  const res = S.mode === 'resonance';
+  gl.uniformMatrix4fv(pr.loc('uRot'), false, R4.col);
+  gl.uniformMatrix4fv(pr.loc('uViewProj'), false, CAM.vp);
+  gl.uniform2f(pr.loc('uRes'), sc.w, sc.h);
+  gl.uniform1f(pr.loc('uDpsi'), TAU / FIB.K);
+  gl.uniform1f(pr.loc('uZoom'), S.zoom * 0.60);
+  gl.uniform1f(pr.loc('uHalfW'), S.dbgW * G.pxScale);
+  gl.uniform1f(pr.loc('uT'), S.T);
+  gl.uniform1f(pr.loc('uSlice'), S.slice);
+  gl.uniform1f(pr.loc('uMode'), S.mode === 'fibration' ? 0 : (S.mode === 'section' ? 1 : 2));
+  gl.uniform1f(pr.loc('uBandOut'), bc.out);
+  gl.uniform1f(pr.loc('uBandIn'), bc.in);
+  gl.uniform1f(pr.loc('uPull'), res ? 0.26 : 0.30);
+  gl.uniform1f(pr.loc('uBoost'), res ? 1.35 : 0.52);
+  gl.uniform1f(pr.loc('uDim'), res ? 0.52 : 1.0);
+  gl.uniform1f(pr.loc('uBaseB'), 0.24);
+  gl.uniform4fv(pr.loc('uTrail[0]'), S.trail);
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, FIB.n * FIB.K);
+  gl.bindVertexArray(null);
+}
+
+function drawPierce(gl) {
+  const pr = G.prog.pierce;
+  if (!pr) return;
+  const sc = G.rt.scene;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(FIB.vaoP);
+  const bc = bandCos();
+  gl.uniformMatrix4fv(pr.loc('uRot'), false, R4.col);
+  gl.uniformMatrix4fv(pr.loc('uViewProj'), false, CAM.vp);
+  gl.uniform2f(pr.loc('uRes'), sc.w, sc.h);
+  gl.uniform1f(pr.loc('uZoom'), S.zoom * 0.60);
+  gl.uniform1f(pr.loc('uSlice'), S.slice);
+  gl.uniform1f(pr.loc('uBandOut'), bc.out);
+  gl.uniform1f(pr.loc('uBandIn'), bc.in);
+  gl.uniform1f(pr.loc('uPull'), 0.30);
+  gl.uniform1f(pr.loc('uPx'), G.pxScale);
+  gl.uniform4fv(pr.loc('uTrail[0]'), S.trail);
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, FIB.n * 2);
+  gl.bindVertexArray(null);
+}
+
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.uniform1i(loc, unit);
+}
+
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || !G.rt.scene) return;
+  cameraUpdate(); rot4Compose();
+  const sc = G.rt.scene;
+
+  /* ── 1 · scene: the fibres, the slice sphere, the piercing points ── */
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  if (S.mode === 'section') drawShell(gl);
+  drawFibers(gl);
+  if (S.mode === 'section') drawPierce(gl);
+  gl.disable(gl.BLEND);
+
+  /* ── 2 · bloom: threshold → 3 blurred mips ── */
+  const L = G.rt.lv;
+  const pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.bindVertexArray(G.quadVao);
+
+  gl.useProgram(pPre.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.26); gl.uniform1f(pPre.loc('uKnee'), 0.34);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k];
+    const spread = 0.6 + 0.55 * k;
+    /* H: a → b */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* V: b → a */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* downsample into the next level */
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+
+  /* ── 3 · composite to the wall ── */
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.0 : 0.55);
+  gl.uniform1f(pC.loc('uBloom'), 0.72 + 0.20 * SPEC.level);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+
+/* ═══════════════ Canvas2D fallback — field-guide resolution ═══════════════ */
+const FB = { c: null, x: null, w: 0, h: 0, samples: null };
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage';
+  c2.setAttribute('aria-label', 'IMAGINARIUM 13 — Hopf Fibration 캔버스');
+  cv.replaceWith(c2); cv = c2;
+  G.kind = 'canvas2d'; G.gl = null;
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d'); } catch (e) { FB.x = null; }
+  if (!FIB.n) prepareFibers();
+  size2D();
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+}
+function projPoint(x, y, z) {
+  const m = CAM.vp;
+  const cx = m[0] * x + m[4] * y + m[8] * z + m[12];
+  const cy = m[1] * x + m[5] * y + m[9] * z + m[13];
+  const cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+  return [cx, cy, cw];
+}
+function draw2D() {
+  const c = FB.x; if (!c) return;
+  const W = FB.w, H = FB.h;
+  cameraUpdate(); rot4Compose();
+  const M = R4.row;
+  c.globalCompositeOperation = 'source-over';
+  c.fillStyle = '#0A0908'; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'lighter';
+  const ZS = S.zoom * 0.60;
+  const bc = bandCos();
+  const trail = S.trail;
+  const fade = clamp01(1 - S.fade);
+  const K2 = 40;
+  for (let f = 0; f < FIB.n; f++) {
+    const b = FIB.list[f].b;
+    let bx = b[0], by = b[1], bz = b[2];
+    let res = 0, pw = 0, px = 0, py = 0, pz = 0;
+    for (let k = 0; k < NTRAIL; k++) {
+      const st = trail[k * 4 + 3]; if (st < 0.001) continue;
+      const tx = trail[k * 4], ty = trail[k * 4 + 1], tz = trail[k * 4 + 2];
+      const d = bx * tx + by * ty + bz * tz;
+      const r = smoothstep(bc.out, bc.in, d) * st;
+      if (r > 0) { px += tx * r; py += ty * r; pz += tz * r; pw += r; if (r > res) res = r; }
+    }
+    if (pw > 1e-4) {
+      const pull = clamp((S.mode === 'resonance' ? 0.5 : 0.3) * res, 0, 0.82);
+      bx += (px / pw - bx) * pull; by += (py / pw - by) * pull; bz += (pz / pw - bz) * pull;
+      const l = Math.hypot(bx, by, bz) || 1; bx /= l; by /= l; bz /= l;
+    }
+    const eta = 0.5 * Math.acos(clamp(bz, -1, 1)), ce = Math.cos(eta), se = Math.sin(eta), phi = Math.atan2(by, bx);
+    const bright = (0.30 + 0.30 * (0.5 + 0.5 * bz) + res * (S.mode === 'resonance' ? 1.5 : 0.3)) * fade;
+    c.beginPath();
+    let pen = false, prevW = 0;
+    for (let k = 0; k <= K2; k++) {
+      const psi = k / K2 * TAU;
+      const x4 = ce * Math.cos(psi), y4 = ce * Math.sin(psi), z4 = se * Math.cos(psi - phi), w4 = se * Math.sin(psi - phi);
+      const X = M[0] * x4 + M[1] * y4 + M[2] * z4 + M[3] * w4;
+      const Y = M[4] * x4 + M[5] * y4 + M[6] * z4 + M[7] * w4;
+      const Z = M[8] * x4 + M[9] * y4 + M[10] * z4 + M[11] * w4;
+      const Wv = M[12] * x4 + M[13] * y4 + M[14] * z4 + M[15] * w4;
+      const den = 1 - Wv;
+      let keep = 1;
+      if (S.mode === 'section') keep = Wv <= S.slice ? 1 : 0.04;
+      if (den < 0.03) { pen = false; continue; }
+      const q = ZS / den;
+      const p = projPoint(X * q, Y * q, Z * q);
+      if (p[2] < 0.05) { pen = false; continue; }
+      const sx = (p[0] / p[2] * 0.5 + 0.5) * W, sy = (0.5 - p[1] / p[2] * 0.5) * H;
+      if (k === 0) { c.moveTo(sx, sy); pen = true; prevW = keep; } else if (pen) c.lineTo(sx, sy); else { c.moveTo(sx, sy); pen = true; }
+    }
+    c.strokeStyle = 'rgba(' + Math.round(236 * 1) + ',' + Math.round(231) + ',' + Math.round(219) + ',' + clamp01(bright).toFixed(3) + ')';
+    c.lineWidth = (res > 0.2 ? 1.5 : 0.9) * Math.min(1.5, (W / Math.max(1, S.w)));
+    c.stroke();
+  }
+  c.globalCompositeOperation = 'source-over';
+}
+
+/* ═══════════════ base sphere S² widget (tilted orthographic globe) ═══════════════ */
+const globeCv = document.getElementById('globe');
+const glx = globeCv ? globeCv.getContext('2d') : null;
+const GLB = { ct: Math.cos(0.42), st: Math.sin(0.42) };
+S.fiberRes = new Float32Array(0);
+S.pierce = { inside: 0, ghost: 0, pierced: 0, tangent: 0 };
+S.wmean = 0;
+
+function globeView(p) { return [p[0], p[1] * GLB.ct + p[2] * GLB.st, -p[1] * GLB.st + p[2] * GLB.ct]; }
+function baseOfDisc(sx, sy) {
+  const r2 = sx * sx + sy * sy;
+  let vx = sx, vy = sy, vz;
+  if (r2 >= 0.998) { const l = Math.sqrt(r2) || 1; vx = sx * 0.998 / l; vy = sy * 0.998 / l; vz = 0; }
+  else vz = Math.sqrt(1 - r2);
+  return [vx, GLB.ct * vy - GLB.st * vz, GLB.st * vy + GLB.ct * vz];
+}
+function setBaseXY(x, y) {
+  const r = Math.hypot(x, y);
+  if (r > 0.985) { x *= 0.985 / r; y *= 0.985 / r; }
+  S.base.tx = x; S.base.ty = y;
+}
+function stageDisc() {
+  const top = S.ui.top || 90, bot = S.ui.bot || (S.h - 200);
+  const cy = (top + bot) / 2, cx = S.w / 2;
+  const rad = Math.max(40, Math.min(S.w * 0.47, reps((bot - top) * 0.5 * 0.97)));
+  return { cx: cx, cy: cy, rad: rad };
+}
+function reps(v) { return v; }
+function baseFromStage(cx, cy) {
+  const d = stageDisc();
+  setBaseXY((cx - d.cx) / d.rad, -(cy - d.cy) / d.rad);
+}
+function globeRect() { const r = globeCv.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, r: Math.max(8, r.width * 0.46) }; }
+function baseFromGlobe(cx, cy) {
+  const g = globeRect();
+  setBaseXY((cx - g.cx) / g.r, -(cy - g.cy) / g.r);
+}
+
+/* ═══════════════ resonance & trail ═══════════════ */
+function bandCos() {
+  const b = S.band * Math.PI / 180;
+  return { out: Math.cos(b), in: Math.cos(b * 0.28) };
+}
+function computeRes() {
+  const tr = S.trail, bc = bandCos(), fr = S.fiberRes, n = FIB.n;
+  let cnt = 0, sum = 0, peak = 0;
+  for (let k = 0; k < NTRAIL; k++) { const st = tr[k * 4 + 3]; if (st > peak) peak = st; }
+  for (let f = 0; f < n; f++) {
+    const b = FIB.list[f].b;
+    let res = 0;
+    for (let k = 0; k < NTRAIL; k++) {
+      const st = tr[k * 4 + 3]; if (st < 0.001) continue;
+      const d = b[0] * tr[k * 4] + b[1] * tr[k * 4 + 1] + b[2] * tr[k * 4 + 2];
+      const r = smoothstep(bc.out, bc.in, d) * st;
+      if (r > res) res = r;
+    }
+    fr[f] = res;
+    if (res > 0.22) cnt++;
+    sum += res;
+  }
+  S.res.count = cnt; S.res.mean = sum / Math.max(1, n); S.res.energy = clamp01(peak);
+}
+function pushTrail(s) {
+  const tr = S.trail;
+  for (let i = NTRAIL - 1; i >= 2; i--) {
+    tr[i * 4] = tr[(i - 1) * 4]; tr[i * 4 + 1] = tr[(i - 1) * 4 + 1];
+    tr[i * 4 + 2] = tr[(i - 1) * 4 + 2]; tr[i * 4 + 3] = tr[(i - 1) * 4 + 3];
+  }
+  tr[4] = S.base.bx; tr[5] = S.base.by; tr[6] = S.base.bz; tr[7] = (s == null ? 0.92 : s);
+  S.trailT = 0;
+}
+function strikeAtBase(amp) {
+  const idx = clamp(Math.floor((S.base.bz + 1) * 0.5 * 12), 0, 11);
+  S.base.over = idx;
+  SND.strike(amp, idx);
+}
+function pierceStats() {
+  const M = R4.row, nx = M[12], ny = M[13], nz = M[14], nw = M[15];
+  let inside = 0, ghost = 0, pierced = 0, tangent = 0;
+  const c = S.slice;
+  for (let f = 0; f < FIB.n; f++) {
+    const b = FIB.list[f].b;
+    const eta = 0.5 * Math.acos(clamp(b[2], -1, 1)), ce = Math.cos(eta), se = Math.sin(eta), phi = Math.atan2(b[1], b[0]);
+    const A = nx * ce + se * (nz * Math.cos(phi) - nw * Math.sin(phi));
+    const B = ny * ce + se * (nz * Math.sin(phi) + nw * Math.cos(phi));
+    const Rm = Math.hypot(A, B);
+    if (Rm <= c) inside++;
+    else if (-Rm >= c) ghost++;
+    else { pierced++; if (Rm - Math.abs(c) < 0.03) tangent++; }
+  }
+  return { inside: inside, ghost: ghost, pierced: pierced, tangent: tangent };
+}
+
+/* ═══════════════ per-frame state update ═══════════════ */
+function updateBase(dt) {
+  const B = S.base;
+  const idle = S.T - B.last > 2.2;
+  B.auto = (S.mode === 'resonance' && idle && !B.active);
+  if (B.auto) {
+    S.auto.t += dt * (0.55 + 0.55 * S.drift);
+    const t = S.auto.t;
+    setBaseXY(0.55 * Math.sin(t * 0.52) + 0.15 * Math.sin(t * 1.27 + 1.0), 0.46 * Math.cos(t * 0.43 + 0.7) + 0.15 * Math.sin(t * 0.97));
+    if (S.T > S.auto.nextPush) { pushTrail(0.9); S.auto.nextPush = S.T + 0.85; }
+    if (S.T > S.auto.nextStrike) { S.auto.nextStrike = S.T + 1.9; strikeAtBase(0.42); }
+  }
+  const ke = 1 - Math.exp(-dt * 9);
+  B.x += (B.tx - B.x) * ke; B.y += (B.ty - B.y) * ke;
+  const rr = Math.hypot(B.x, B.y); if (rr > 0.985) { B.x *= 0.985 / rr; B.y *= 0.985 / rr; }
+  const b = baseOfDisc(B.x, B.y);
+  B.bx = b[0]; B.by = b[1]; B.bz = b[2];
+  const liveTgt = (B.active ? 1.0 : (B.auto ? 0.9 : 0));
+  if (liveTgt > 0) B.live += (liveTgt - B.live) * Math.min(1, dt * 10);
+  else B.live *= Math.exp(-dt * 0.75);
+  if (B.live < 0.002) B.live = 0;
+  const idx = clamp(Math.floor((B.bz + 1) * 0.5 * 12), 0, 11);
+  if (idx !== B.over) {
+    B.over = idx;
+    if (S.mode === 'resonance' && !B.auto && S.T - (S.overT || 0) > 0.30) { S.overT = S.T; strikeAtBase(0.46); }
+  }
+}
+function updateTrail(dt) {
+  const tr = S.trail, B = S.base;
+  tr[0] = B.bx; tr[1] = B.by; tr[2] = B.bz; tr[3] = B.live;
+  const dec = Math.exp(-dt * 0.30);
+  for (let i = 1; i < NTRAIL; i++) tr[i * 4 + 3] *= dec;
+  S.trailT += dt;
+  if (B.active && B.down && S.trailT > 0.22) pushTrail(0.8);
+}
+
+/* ═══════════════ UI elements ═══════════════ */
+const CAPS = {
+  fibration: {
+    a: '4차원 구면 S³의 모든 점이, 3차원 구면 S² 위의 한 점을 가리키는 빛의 고리에 매달려 있다.',
+    b: '호프 올다발(S³ → S²). S³ 위의 모든 점이 3차원 공간에 서로 얽히고 감기는 고리 다발로 펼쳐진다. 4차원에서 한 번 돌면 고리들은 서로를 뚫고 지나가며 다시 엮인다. 화면을 드래그해 4차원에서 돌리고, 좌하단 S² 기저 구면을 만지면 그 점 아래 고리들이 손끝으로 끌려온다.'
+  },
+  section: {
+    a: '4차원 구면을 초평면 w = const로 잘라 본다. 고리는 원으로, 스치는 순간 점으로, 다시 두 갈래 원으로 갈라진다.',
+    b: '단면은 3차원 공간 안의 구가 되어 자란다. 고리가 그 구를 뚫는 자리마다 빛의 점이 맺히고, 스쳐 지나가는(한 점에서 만나는) 고리는 점 하나로 번쩍인다. 슬라이더로 w를 옮기면 단면의 구가 자라고 줄어들며 고리가 잘리고 다시 이어진다.'
+  },
+  resonance: {
+    a: 'S² 기저 구면의 한 점이 고리 하나를 깨운다. 그 점 아래 고리들만 순정률 배음으로 빛나고, 손끝이 지나간 자리에 잔향이 남는다.',
+    b: '화면이나 좌하단 S² 구면을 손가락으로 더듬으면, 기저의 그 점에 매달린 고리들만 금빛으로 끌려와 공명한다. 남겨진 잔향은 천천히 식으며 공간을 채운다. 소리를 켜면 기저의 높이가 배음 하나를 골라 유리와 현의 소리로 울린다.'
+  }
+};
+const OVERTONE_TXT = ['2/1', '9/4', '5/2', '3/1', '15/4', '4/1', '5/1', '6/1', '8/1', '10/1', '12/1', '16/1'];
+
+const tabs = $$('#modeTabs .shape');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const rotEls = {}, rotVals = {}, rotHeld = { xy: false, xz: false, yz: false, xw: false, yw: false, zw: false };
+PLANES.forEach((pl) => { rotEls[pl] = $('#rot' + pl.toUpperCase()); rotVals[pl] = $('#rot' + pl.toUpperCase() + 'v'); });
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const globeWrap = $('#globeWrap'), globeLab = $('#globeLab');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  let main = '', hint = '';
+  const B = S.base;
+  const compact = S.w < 600;
+  if (S.mode === 'fibration') {
+    const zw = (((S.autoZw % TAU) + TAU) % TAU) * 180 / Math.PI;
+    if (compact) {
+      main = 'S³ → S² · FIBERS <b>' + FIB.n + '</b> · ZW <b>' + Math.round(zw) + '&deg;</b> · W-DEPTH <b>' + S.wmean.toFixed(2) + '</b>';
+      hint = 'DRAG · 4D';
+    } else {
+      main = 'S³ → S² · FIBERS <b>' + FIB.n + '</b> · RINGS <b>' + S.cfg.rings + '</b> · ZW <b>' + Math.round(zw) + '&deg;</b> · W-DEPTH <b>' + S.wmean.toFixed(2) + '</b>';
+      hint = 'DRAG · 4D ROTATE';
+    }
+  } else if (S.mode === 'section') {
+    const ps = S.pierce;
+    if (compact) {
+      main = 'w = <b>' + (S.slice >= 0 ? '+' : '') + S.slice.toFixed(2) + '</b> · IN <b>' + ps.inside + '</b> · PIERCE <b>' + ps.pierced + '</b> · TAN <b>' + ps.tangent + '</b>';
+      hint = 'SLIDE · CUT';
+    } else {
+      main = 'SLICE w = <b>' + (S.slice >= 0 ? '+' : '') + S.slice.toFixed(2) + '</b> · INSIDE <b>' + ps.inside + '</b> · PIERCE <b>' + ps.pierced + '</b> · TANGENT <b>' + ps.tangent + '</b>';
+      hint = 'SLIDE · CUT S³';
+    }
+  } else {
+    const th = Math.acos(clamp(B.bz, -1, 1)) * 180 / Math.PI;
+    let ph = Math.atan2(B.by, B.bx) * 180 / Math.PI; if (ph < 0) ph += 360;
+    if (compact) {
+      main = 'θ <b>' + Math.round(th) + '&deg;</b> φ <b>' + Math.round(ph) + '&deg;</b> · RES <b>' + S.res.count + '</b> · OVERTONE <b>' + OVERTONE_TXT[B.over] + '</b>';
+      hint = 'TOUCH';
+    } else {
+      main = 'BASE θ <b>' + Math.round(th) + '&deg;</b> φ <b>' + Math.round(ph) + '&deg;</b> · RESONANT <b>' + S.res.count + '</b> · OVERTONE <b>' + OVERTONE_TXT[B.over] + '</b>';
+      hint = 'TOUCH · STRIKE A FIBRE';
+    }
+  }
+  /* keep the XW / YW sliders in step with the 4D drag */
+  for (let i = 0; i < PLANES.length; i++) {
+    const pl = PLANES[i], el = rotEls[pl]; if (!el || rotHeld[pl]) continue;
+    const deg = ((Math.round(S.rot[pl] * 180 / Math.PI) % 360) + 360) % 360;
+    if (+el.value !== deg) { el.value = deg; rotVals[pl].textContent = deg + '°'; setRangeFill(el); }
+  }
+  if (globeLab) {
+    const th = Math.acos(clamp(B.bz, -1, 1)) * 180 / Math.PI;
+    let ph = Math.atan2(B.by, B.bx) * 180 / Math.PI; if (ph < 0) ph += 360;
+    const gtxt = 'θ ' + String(Math.round(th)).padStart(2, '0') + '° φ ' + String(Math.round(ph)).padStart(3, '0') + '°';
+    if (globeLab.textContent !== gtxt) globeLab.textContent = gtxt;
+    if (globeWrap) globeWrap.setAttribute('aria-valuetext', 'θ ' + Math.round(th) + '° φ ' + Math.round(ph) + '°');
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btnSound.setAttribute('data-sound', SND.mode);
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+function configureMainSlider() {
+  if (S.mode === 'fibration') {
+    mainSlab.textContent = 'TURN';
+    mainRange.min = 0; mainRange.max = 100; mainRange.step = 1; mainRange.value = Math.round(S.turn * 100);
+    mainRange.setAttribute('aria-label', 'TURN 4D 초평면 자동 회전');
+    mainVal.textContent = String(Math.round(S.turn * 100));
+  } else if (S.mode === 'section') {
+    mainSlab.textContent = 'SLICE w';
+    mainRange.min = -95; mainRange.max = 95; mainRange.step = 1; mainRange.value = Math.round(S.slice * 100);
+    mainRange.setAttribute('aria-label', 'SLICE 초평면 w');
+    mainVal.textContent = (S.slice >= 0 ? '+' : '') + S.slice.toFixed(2);
+  } else {
+    mainSlab.textContent = 'BAND';
+    mainRange.min = 6; mainRange.max = 70; mainRange.step = 1; mainRange.value = Math.round(S.band);
+    mainRange.setAttribute('aria-label', 'BAND 공명대 각반경');
+    mainVal.textContent = Math.round(S.band) + '°';
+  }
+  setRangeFill(mainRange);
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  PLANES.forEach((pl) => {
+    const el = rotEls[pl]; if (!el) return;
+    const deg = ((Math.round(S.rot[pl] * 180 / Math.PI) % 360) + 360) % 360;
+    el.value = deg; rotVals[pl].textContent = deg + '°'; setRangeFill(el);
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.35);
+  S.base.active = false; S.base.down = false; S.base.id = null; S.base.src = 'none'; S.base.last = S.T;
+  S.ptr.down = false; S.ptr.id = null;
+  if (m === 'resonance') { S.auto.t = 0; S.auto.nextPush = S.T + 0.35; S.auto.nextStrike = S.T + 0.9; }
+  SND.shift();
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  PLANES.forEach((pl) => { S.rot[pl] = 0; });
+  S.vel.xw = 0; S.vel.yw = 0;
+  S.autoZw = 0; S.autoXw = 0;
+  S.zoom = DEF.zoom; S.slice = DEF.slice; S.band = DEF.band;
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  resetScene();
+  S.drift = DEF.drift; S.turn = DEF.turn; S.note = DEF.note;
+  setBaseXY(0, 0.30);
+  syncUI();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+mainRange.addEventListener('input', () => {
+  const v = +mainRange.value;
+  if (S.mode === 'fibration') { S.turn = clamp01(v / 100); mainVal.textContent = String(v); }
+  else if (S.mode === 'section') { S.slice = clamp(v / 100, -0.95, 0.95); mainVal.textContent = (S.slice >= 0 ? '+' : '') + S.slice.toFixed(2); }
+  else { S.band = clamp(v, 6, 70); mainVal.textContent = Math.round(S.band) + '°'; }
+  setRangeFill(mainRange);
+  hudCache = '';
+});
+PLANES.forEach((pl) => {
+  const el = rotEls[pl], lab = rotVals[pl];
+  el.addEventListener('pointerdown', () => { rotHeld[pl] = true; });
+  el.addEventListener('input', () => {
+    S.rot[pl] = (+el.value) * Math.PI / 180;
+    lab.textContent = el.value + '°'; setRangeFill(el);
+  });
+});
+window.addEventListener('pointerup', () => { PLANES.forEach((pl) => { rotHeld[pl] = false; }); });
+window.addEventListener('pointercancel', () => { PLANES.forEach((pl) => { rotHeld[pl] = false; }); });
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.55, 1.90);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  hudCache = '';
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+});
+
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('fibration');
+  else if (e.key === '2') setMode('section');
+  else if (e.key === '3') setMode('resonance');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+});
+
+/* ── pointer on the canvas: drag = 4D rotation (FIBRATION · SECTION); pointer = base point S² (RESONANCE) ── */
+const ptr = S.ptr;
+function attachCanvasPointer(el) {
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }   /* the first touch on the work wakes its sound */
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    ptr.down = true; ptr.id = e.pointerId; ptr.touch = e.pointerType === 'touch';
+    ptr.lastX = e.clientX; ptr.lastY = e.clientY;
+    if (S.mode === 'resonance') {
+      S.base.last = S.T; S.base.src = 'stage';
+      baseFromStage(e.clientX, e.clientY);
+      S.base.active = true; S.base.down = true; S.base.id = e.pointerId;
+      S.base.x = S.base.tx; S.base.y = S.base.ty;
+      const bb = baseOfDisc(S.base.x, S.base.y); S.base.bx = bb[0]; S.base.by = bb[1]; S.base.bz = bb[2];
+      pushTrail(0.95); strikeAtBase(0.9);
+    }
+  });
+  el.addEventListener('pointermove', (e) => {
+    const isMouse = e.pointerType === 'mouse';
+    if (S.mode === 'resonance') {
+      /* the canvas itself is the base-sphere disc: hover (mouse) or drag (touch) plays the S² point */
+      if (isMouse || (ptr.down && e.pointerId === ptr.id)) {
+        S.base.last = S.T; S.base.src = 'stage';
+        baseFromStage(e.clientX, e.clientY);
+        S.base.active = true;
+      }
+    } else if (ptr.down && e.pointerId === ptr.id) {
+      const dx = e.clientX - ptr.lastX, dy = e.clientY - ptr.lastY;
+      ptr.lastX = e.clientX; ptr.lastY = e.clientY;
+      /* screen drag → angular velocity in the XW / YW planes (the 4th axis leans toward the cursor) */
+      S.vel.xw += dx * 0.0090;
+      S.vel.yw += -dy * 0.0090;
+    }
+  });
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !ptr.down && S.mode === 'resonance' && S.base.src === 'stage') S.base.active = false;
+  });
+}
+function endPtr(e) {
+  if (e.pointerId !== ptr.id) return;
+  ptr.down = false; ptr.id = null;
+  if (S.mode === 'resonance') {
+    S.base.down = false;
+    if (e.pointerType === 'touch' || ptr.touch) { S.base.active = false; S.base.last = S.T; }
+  }
+}
+window.addEventListener('blur', () => { ptr.down = false; ptr.id = null; S.base.down = false; });
+
+/* ── pointer on the S² globe widget: always the base point ── */
+let gDown = false, gId = null, gTouch = false;
+function globeDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault(); e.stopPropagation();
+  if (!SND.on) { SND.enable(); paintSoundUI(); }
+  SND.unlock();
+  try { globeCv.setPointerCapture(e.pointerId); } catch (err) {}
+  gDown = true; gId = e.pointerId; gTouch = e.pointerType === 'touch';
+  baseFromGlobe(e.clientX, e.clientY);
+  S.base.last = S.T; S.base.src = 'globe'; S.base.active = true; S.base.down = true; S.base.id = e.pointerId;
+  S.base.x = S.base.tx; S.base.y = S.base.ty;
+  const bb = baseOfDisc(S.base.x, S.base.y); S.base.bx = bb[0]; S.base.by = bb[1]; S.base.bz = bb[2];
+  pushTrail(0.95); strikeAtBase(0.9);
+}
+function globeMove(e) {
+  const mine = gDown && e.pointerId === gId;
+  if (e.pointerType === 'mouse' || mine) {
+    baseFromGlobe(e.clientX, e.clientY);
+    S.base.last = S.T; S.base.src = 'globe'; S.base.active = true;
+  }
+}
+function globeUp(e) {
+  if (e.pointerId !== gId) return;
+  gDown = false; gId = null; S.base.down = false;
+  if (gTouch) S.base.active = false;
+}
+if (globeWrap) {
+  globeWrap.addEventListener('pointerdown', globeDown);
+  globeWrap.addEventListener('pointermove', globeMove);
+  globeWrap.addEventListener('pointerup', globeUp);
+  globeWrap.addEventListener('pointercancel', globeUp);
+  globeWrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !gDown) S.base.active = false; });
+  globeWrap.addEventListener('keydown', (e) => {
+    const st = 0.08; const B = S.base;
+    let hx = B.tx, hy = B.ty, moved = false;
+    if (e.key === 'ArrowLeft') { hx -= st; moved = true; }
+    else if (e.key === 'ArrowRight') { hx += st; moved = true; }
+    else if (e.key === 'ArrowUp') { hy += st; moved = true; }
+    else if (e.key === 'ArrowDown') { hy -= st; moved = true; }
+    if (moved) { e.preventDefault(); setBaseXY(hx, hy); S.base.last = S.T; S.base.src = 'globe'; S.base.active = true; }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pushTrail(0.95); strikeAtBase(0.8); }
+  });
+}
+
+/* ═══════════════ globe drawing ═══════════════ */
+function drawGlobe() {
+  const c = glx; if (!c) return;
+  const W = globeCv.width, H = globeCv.height; if (!W) return;
+  const R = W * 0.46, cx = W / 2, cy = H / 2;
+  const lw = Math.max(1, W / 132);
+  const B = S.base;
+  c.clearRect(0, 0, W, H);
+  /* disc */
+  const g = c.createRadialGradient(cx - R * 0.30, cy - R * 0.34, R * 0.06, cx, cy, R * 1.03);
+  g.addColorStop(0, 'rgba(42,38,34,0.88)');
+  g.addColorStop(0.68, 'rgba(21,20,18,0.88)');
+  g.addColorStop(1, 'rgba(11,10,9,0.92)');
+  c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fillStyle = g; c.fill();
+
+  /* graticule — tilted orthographic, front face only */
+  c.lineWidth = lw; c.strokeStyle = 'rgba(236,231,219,0.13)';
+  for (let li = 0; li < 4; li++) {
+    const la = (-30 + li * 30) * Math.PI / 180, z = Math.sin(la), rho = Math.cos(la);
+    c.beginPath(); let pen = false;
+    for (let i = 0; i <= 48; i++) {
+      const th = i / 48 * TAU, v = globeView([rho * Math.cos(th), rho * Math.sin(th), z]);
+      if (v[2] < -0.002) { pen = false; continue; }
+      const px = cx + R * v[0], py = cy - R * v[1];
+      if (!pen) { c.moveTo(px, py); pen = true; } else c.lineTo(px, py);
+    }
+    c.stroke();
+  }
+  for (let k = 0; k < 6; k++) {
+    const ph = k * Math.PI / 6;
+    c.beginPath(); let pen = false;
+    for (let i = 0; i <= 48; i++) {
+      const la = -Math.PI / 2 + i / 48 * Math.PI, v = globeView([Math.cos(la) * Math.cos(ph), Math.cos(la) * Math.sin(ph), Math.sin(la)]);
+      if (v[2] < -0.002) { pen = false; continue; }
+      const px = cx + R * v[0], py = cy - R * v[1];
+      if (!pen) { c.moveTo(px, py); pen = true; } else c.lineTo(px, py);
+    }
+    c.stroke();
+  }
+  /* silhouette */
+  c.strokeStyle = 'rgba(236,231,219,0.36)'; c.lineWidth = lw;
+  c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.stroke();
+
+  /* fibres' base points on S² — bronze where resonance reaches them */
+  const fr = S.fiberRes;
+  for (let f = 0; f < FIB.n; f++) {
+    const bb = FIB.list[f].b, v = globeView(bb);
+    if (v[2] < 0.02) continue;
+    const px = cx + R * v[0], py = cy - R * v[1];
+    const r = fr[f] || 0;
+    if (r > 0.12) { c.fillStyle = 'rgba(255,198,124,' + clamp01(0.35 + 0.6 * r).toFixed(2) + ')'; }
+    else c.fillStyle = 'rgba(236,231,219,0.24)';
+    c.beginPath(); c.arc(px, py, W * (0.0050 + 0.0075 * r), 0, TAU); c.fill();
+  }
+
+  /* resonance band — the spherical cap boundary around the current base point */
+  {
+    const b0 = [B.bx, B.by, B.bz];
+    const beta = S.band * Math.PI / 180;
+    let ax = [0, 0, 1]; if (Math.abs(b0[2]) > 0.9) ax = [1, 0, 0];
+    let u = v3norm(v3cross(ax, b0)); let w = v3cross(b0, u);
+    const cb = Math.cos(beta), sb = Math.sin(beta);
+    c.beginPath(); let pen = false;
+    for (let i = 0; i <= 64; i++) {
+      const th = i / 64 * TAU, ct = Math.cos(th) * sb, stt = Math.sin(th) * sb;
+      const p = [b0[0] * cb + u[0] * ct + w[0] * stt, b0[1] * cb + u[1] * ct + w[1] * stt, b0[2] * cb + u[2] * ct + w[2] * stt];
+      const v = globeView(p);
+      if (v[2] < -0.01) { pen = false; continue; }
+      const px = cx + R * v[0], py = cy - R * v[1];
+      if (!pen) { c.moveTo(px, py); pen = true; } else c.lineTo(px, py);
+    }
+    c.strokeStyle = 'rgba(198,157,107,0.80)'; c.lineWidth = 1.35 * lw; c.stroke();
+  }
+
+  /* afterglow — the lingering trails */
+  const tr = S.trail;
+  for (let i = 1; i < NTRAIL; i++) {
+    const st = tr[i * 4 + 3]; if (st < 0.03) continue;
+    const v = globeView([tr[i * 4], tr[i * 4 + 1], tr[i * 4 + 2]]);
+    if (v[2] < 0.0) continue;
+    const px = cx + R * v[0], py = cy - R * v[1];
+    c.fillStyle = 'rgba(198,157,107,' + clamp01(0.16 + st * 0.55).toFixed(2) + ')';
+    c.beginPath(); c.arc(px, py, W * 0.011, 0, TAU); c.fill();
+  }
+
+  /* the pointer / auto base point */
+  {
+    const px = cx + R * B.x, py = cy - R * B.y;
+    const glow = c.createRadialGradient(px, py, 0, px, py, W * 0.075);
+    glow.addColorStop(0, 'rgba(236,231,219,' + (0.40 * (0.35 + 0.65 * B.live)).toFixed(2) + ')');
+    glow.addColorStop(0.4, 'rgba(198,157,107,' + (0.20 * B.live).toFixed(2) + ')');
+    glow.addColorStop(1, 'rgba(198,157,107,0)');
+    c.fillStyle = glow; c.beginPath(); c.arc(px, py, W * 0.075, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(244,240,230,0.95)';
+    c.beginPath(); c.arc(px, py, W * 0.015, 0, TAU); c.fill();
+  }
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 760000 : 1150000;
+  return clamp(Math.sqrt(budget / (S.w * S.h * S.dpr * S.dpr)), 0.36, 1.0);
+}
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q;
+  const sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc));
+  const bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function resizeGlobe() {
+  if (!globeCv) return;
+  const r = globeCv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(40, Math.round(r.width * dpr));
+  if (globeCv.width !== w) { globeCv.width = w; globeCv.height = w; }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) S.ui.top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) S.ui.bot = dr.top; }
+  const d = stageDisc(); S.ui.cx = d.cx; S.ui.cy = d.cy; S.ui.rad = d.rad;
+  if (globeWrap) globeWrap.style.bottom = Math.max(8, Math.round(window.innerHeight - S.ui.bot + 8)) + 'px';
+  resizeGlobe();
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh;
+    if (S.q.fixed == null) S.q.scale = S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh;
+    if (!S.q.scale) S.q.scale = fresh;
+    applyScale();
+  } else if (G.kind === 'canvas2d') size2D();
+  measureUI();
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  const ts = 0.35 + 1.30 * S.drift;
+  S.T += dt * ts;
+
+  /* automatic 4D precession — the TURN slider sets its speed */
+  const wTurn = 0.015 + 0.16 * S.turn;
+  S.autoZw += dt * ts * wTurn;
+  S.autoXw = 0.30 * Math.sin(S.T * 0.043);
+
+  /* drag inertia in XW / YW */
+  S.rot.xw = frac(S.rot.xw + S.vel.xw * dt / TAU + 1) * TAU;
+  S.rot.yw = frac(S.rot.yw + S.vel.yw * dt / TAU + 1) * TAU;
+  const kd = Math.exp(-dt / 0.85);
+  S.vel.xw *= kd; S.vel.yw *= kd;
+
+  updateBase(dt);
+  updateTrail(dt);
+
+  cameraUpdate(); rot4Compose();
+  computeRes();
+  if (frameN % 6 === 0) { computeHist(); let wm = 0; for (let k = 0; k < 12; k++) wm += ((k + 0.5) / 12) * S.hist[k]; S.wmean = wm; }
+
+  const live = SND.measure();
+  updateSpec(dt, live);
+
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  /* adaptive resolution — trade pixels for frames on slow devices */
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    q.ema += (Math.min(raw, 0.5) * 1000 - q.ema) * 0.20;
+    q.n++;
+    if (q.n >= 10) {
+      q.n = 0;
+      if (q.ema > 46) { if (q.scale > 0.34) { q.scale = Math.max(0.34, q.scale * 0.68); applyScale(); } }
+      else if (q.ema < 26 && q.scale < q.ideal) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+    }
+  }
+
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') draw2D();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 6 === 0) { S.pierce = pierceStats(); refreshHud(); }
+  if (frameN % 20 === 0) paintSoundUI();
+  if (frameN % 2 === 0) drawGlobe();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('turn')) S.turn = clamp01(+qs.get('turn'));
+    if (qs.has('slice')) S.slice = clamp(+qs.get('slice'), -0.95, 0.95);
+    if (qs.has('band')) S.band = clamp(+qs.get('band'), 6, 70);
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.55, 1.90);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.has('segs')) S.cfg.segs = clamp(Math.round(+qs.get('segs')), 16, 400);
+    if (qs.has('rings')) S.cfg.rings = clamp(Math.round(+qs.get('rings')), 2, 30);
+    if (qs.has('perRing')) S.cfg.perRing = clamp(Math.round(+qs.get('perRing')), 4, 120);
+    if (qs.has('w')) S.dbgW = clamp(+qs.get('w'), 0.1, 6);
+    if (qs.has('rot')) {
+      qs.get('rot').split(',').forEach((kv) => { const [k, v] = kv.split(':'); if (S.rot[k] !== undefined) S.rot[k] = (+v || 0) * Math.PI / 180; });
+    }
+  } catch (e) {}
+}
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+const MOBILE_CFG = S.w < 820 || (navigator.maxTouchPoints > 0 && Math.min(S.w, S.h) < 560);
+if (!S.cfg.rings || S.cfg.rings === 11) S.cfg.rings = MOBILE_CFG ? 8 : 11;
+if (!S.cfg.perRing || S.cfg.perRing === 40) S.cfg.perRing = MOBILE_CFG ? 22 : 40;
+if (!S.cfg.segs || S.cfg.segs === 112) S.cfg.segs = MOBILE_CFG ? 64 : 112;
+S.q.ideal = computeIdeal(); S.q.scale = S.q.ideal;
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* quiet debug handle for verification */
+function getState() {
+  return {
+    mode: S.mode, turn: S.turn, slice: S.slice, band: S.band, zoom: S.zoom, drift: S.drift, note: S.note,
+    rot: { xy: S.rot.xy, xz: S.rot.xz, yz: S.rot.yz, xw: S.rot.xw, yw: S.rot.yw, zw: S.rot.zw },
+    vel: { xw: S.vel.xw, yw: S.vel.yw }, autoZw: S.autoZw, autoXw: S.autoXw,
+    T: S.T, fade: S.fade, ready: S.ready, wmean: S.wmean,
+    base: { tx: S.base.tx, ty: S.base.ty, bx: S.base.bx, by: S.base.by, bz: S.base.bz, active: S.base.active, auto: S.base.auto, live: S.base.live, over: S.base.over },
+    trail: Array.from(S.trail).map((v) => +v.toFixed(3)),
+    res: { energy: S.res.energy, count: S.res.count, mean: S.res.mean },
+    hist: Array.from(S.hist).map((v) => +v.toFixed(3)),
+    renderer: {
+      kind: G.kind, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrFallbackT: G.hdrFallbackT || 0, hdrFallbackSize: G.hdrFallbackSize || '', rtLog: (G.rtLog || []).slice(-12), programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, fixed: S.q.fixed, ema: S.q.ema,
+      glRenderer: (G.gl && (function () { try { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); return d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : G.gl.getParameter(G.gl.RENDERER); } catch (e) { return null; } })()) || null
+    },
+    fibers: FIB.n, segs: FIB.K, core: FIB.count, pierce: Object.assign({}, S.pierce),
+    sound: SND.describe(), ui: Object.assign({}, S.ui), aspect: S.aspect, cfg: Object.assign({}, S.cfg)
+  };
+}
+window.__HOPF = {
+  S: S, SPEC: SPEC, SND: SND, G: G, FIB: FIB, CAM: CAM, R4: R4,
+  setMode: setMode, resetScene: resetScene, resetAll: resetAll, getState: getState,
+  pierceStats: pierceStats, computeHist: computeHist,
+  setSlice: function (v) { S.slice = clamp(+v, -0.95, 0.95); if (S.mode === 'section') configureMainSlider(); hudCache = ''; },
+  setBand: function (v) { S.band = clamp(+v, 6, 70); if (S.mode === 'resonance') configureMainSlider(); hudCache = ''; },
+  setTurn: function (v) { S.turn = clamp01(+v); if (S.mode === 'fibration') configureMainSlider(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.55, 1.90); zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange); },
+  setRot: function (plane, deg) { if (S.rot[plane] !== undefined) { S.rot[plane] = ((+deg % 360 + 360) % 360) * Math.PI / 180; syncUI(); } },
+  setBase: function (x, y) { setBaseXY(+x, +y); S.base.last = S.T; S.base.active = true; S.base.src = 'api';
+    S.base.x = S.base.tx; S.base.y = S.base.ty; const bb = baseOfDisc(S.base.x, S.base.y); S.base.bx = bb[0]; S.base.by = bb[1]; S.base.bz = bb[2]; },
+  pushTrail: pushTrail, strike: strikeAtBase,
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; } return S.q.auto; }
+};
+})();
+</script>
+</body>
+</html>
