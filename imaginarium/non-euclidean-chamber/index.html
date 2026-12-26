@@ -1,78 +1,1498 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0908">
 <title>12 · Non-Euclidean Chamber — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 12 · Non-Euclidean Chamber — 이지환(Lee Ji Hwan)의 인터랙티브 미디어 아트. 스물여섯 겹의 프레임이 회랑처럼 앞뒤로 겹쳐지고, 안으로 한 걸음 들어갈 때마다 벽이 멀어지는 대신 방이 더 깊어진다. 드래그하면 시선이 돌고 탭하면 안으로 걸어 들어가는 세 개의 방(HYPERBOLIC · INVERT · PORTAL).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/non-euclidean-chamber/">
+<meta property="og:title" content="12 · Non-Euclidean Chamber — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="걸어 들어갈수록 안쪽이 바깥보다 넓어지는 건축적 공간. 스물여섯 겹의 프레임이 회랑처럼 겹쳐지는 세 개의 방 — HYPERBOLIC · INVERT · PORTAL.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/non-euclidean-chamber/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="12 · Non-Euclidean Chamber — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="걸어 들어갈수록 안쪽이 바깥보다 넓어지는 건축적 공간. 스물여섯 겹의 프레임이 회랑처럼 겹쳐지는 세 개의 방 — HYPERBOLIC · INVERT · PORTAL.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/non-euclidean-chamber/#page", "url": "https://studio-ezy.com/imaginarium/non-euclidean-chamber/", "name": "12 · Non-Euclidean Chamber — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 12 · Non-Euclidean Chamber — an interactive work by Lee Ji Hwan. Twenty-six frames recede around you like a corridor, and each step inward opens a deeper room instead of a farther wall. Drag to turn your view and tap to step in — in HYPERBOLIC the frames narrow with depth, in INVERT they turn outward from a vanishing point, and in PORTAL each frame rotates a little more.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
 <style>
-:root{--bg:#0A0908;--ink:236,231,219;--ink-1:rgba(var(--ink),.94);--ink-2:rgba(var(--ink),.68);--ink-3:rgba(var(--ink),.46);--bronze:#C69D6B;--serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
-html,body{margin:0;padding:0;width:100%;height:100%;background:#0A0908;color:rgb(var(--ink));overflow:hidden;font-family:var(--sans);}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;}
-.hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
-.title-wrap{pointer-events:auto;}
-.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px;}
-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,3vw,28px);color:var(--ink-1);}
-.sub{font-size:12px;color:var(--ink-2);margin-top:2px;}
-.controls{pointer-events:auto;display:flex;gap:14px;align-items:center;}
-button{background:none;border:0;color:var(--ink-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;padding:6px 2px;border-bottom:1px solid transparent;cursor:pointer;}
-button.active{color:var(--ink-1);border-bottom-color:var(--bronze);}
-.bottom{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);}
-@media (max-width:640px){.top{flex-direction:column;gap:10px;}}
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 07 — PHASE HORIZON (위상 지평선)
+   비유클리드 공간의 위상 전이, 다차원 파동 간섭, 빛의 굴절과 시공간 지평선.
+   WebGL2 GLSL 프래그먼트 셰이더(간섭장·측지선·되접힘 레이마칭)로 그리는 실시간 작품.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908과 50% 44%의 공간 조명뿐.
+   둥근 캡슐도, 유리 상자도, 네온 그림자도 없다. 1px 헤어라인과 밑줄 토글.
+   상아 #ECE7DB · 청동 #C69D6B · 은회 #B4AEA4 · 슬레이트 #6A686E.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg4, .seg2{
+  display:grid; border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg4 button, .seg2 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 11.5px/1 var(--serif); letter-spacing:.04em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg4 button + button, .seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg4 button span, .seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); }
+.seg4 button:hover, .seg2 button:hover{ color:var(--ink-2); }
+.seg4 button.is-on, .seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg4 button.is-on span, .seg2 button.is-on span{ color:var(--ink-3); }
+.seg4 button.is-on::after, .seg2 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7.5px; letter-spacing:.05em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg4 button, .seg2 button, .tbtn{ transition:none; }
+}
+
+.crow .clab{ flex-basis:54px; width:54px; }
 </style>
 </head>
-<body>
-<canvas id="c"></canvas>
-<div class="hud">
-  <div class="top">
-    <div class="title-wrap">
-      <div class="eyebrow">IMAGINARIUM · 12 / LEE JI HWAN</div>
-      <h1>Non-Euclidean Chamber · 비유클리드 방</h1>
-      <div class="sub">걸어 들어갈수록 안쪽이 바깥보다 넓어지는 건축적 공간</div>
+<body data-mode="hyper">
+<canvas id="stage" aria-label="IMAGINARIUM 12 — Non-Euclidean Chamber 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">12 · NON-EUCLIDEAN CHAMBER</span>
+        <a class="back" href="/imaginarium/" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
     </div>
-    <div class="controls">
-      <button class="mode active" data-mode="hyper">HYPERBOLIC</button>
-      <button class="mode" data-mode="invert">INVERT</button>
-      <button class="mode" data-mode="portal">PORTAL</button>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
     </div>
   </div>
-  <div class="bottom">
-    <span id="statDepth">DEPTH 1.00</span>
-    <span>DRAG TO TURN · TAP TO STEP</span>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="hyper" aria-selected="true"><span class="sn">HYPERBOLIC</span><span class="sm">쌍곡 · 깊어짐</span></button>
+      <button class="shape" type="button" role="tab" data-mode="invert" aria-selected="false"><span class="sn">INVERT</span><span class="sm">반전 · 바깥으로</span></button>
+      <button class="shape" type="button" role="tab" data-mode="portal" aria-selected="false"><span class="sn">PORTAL</span><span class="sm">회전 · 문</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">CURVATURE</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="55" aria-label="CURVATURE 곡률">
+        <output id="mainVal" class="val" for="mainRange">55%</output>
+      </div>
+    </div>
   </div>
 </div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>곡률 <span class="unit">CURVATURE</span><span class="sub">0 – 100%</span></h3>
+      <div class="crow">
+        <span class="clab">CURV</span>
+        <input id="c_curv" class="rng" type="range" min="0" max="100" step="1" value="55" aria-label="곡률 CURVATURE">
+        <span class="cval" id="v_curv">55%</span>
+      </div>
+      <p class="dnote">쌍곡 공간의 휘어짐. 높이면 프레임이 깊이에 따라 급격히 좁아져, 한 걸음 안으로 갈수록 방이 훨씬 깊어 보입니다.</p>
+    </section>
+    <section class="dsec">
+      <h3>개구 <span class="unit">APERTURE</span><span class="sub">40 – 100%</span></h3>
+      <div class="crow">
+        <span class="clab">APERT</span>
+        <input id="c_aperture" class="rng" type="range" min="40" max="100" step="1" value="70" aria-label="개구 APERTURE">
+        <span class="cval" id="v_aperture">70%</span>
+      </div>
+      <p class="dnote">문의 폭과 높이. 좁히면 깊고 좁은 복도가, 넓히면 넓은 방들이 겹칩니다.</p>
+    </section>
+    <section class="dsec">
+      <h3>회전 <span class="unit">ROTATION</span><span class="sub">0 – 100%</span></h3>
+      <div class="crow">
+        <span class="clab">ROT</span>
+        <input id="c_spin" class="rng" type="range" min="0" max="100" step="1" value="55" aria-label="회전 ROTATION">
+        <span class="cval" id="v_spin">55%</span>
+      </div>
+      <p class="dnote">PORTAL에서 겹마다 더해지는 회전 각도. 높이면 문들이 나선처럼 비틀려 돌고, INVERT에서는 바깥으로 뒤집히는 각도가 됩니다.</p>
+    </section>
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">0 – 100%</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="c_drift" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="표류 DRIFT">
+        <span class="cval" id="v_drift">50%</span>
+      </div>
+      <p class="dnote">걸음의 리듬과 시간의 흐름 속도. 모든 장면과 사운드의 흐름이 함께 느려지거나 빨라집니다.</p>
+    </section>
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 곡률·개구·회전을 처음 값으로 되돌리고 회랑을 입구에서 다시 걷기 시작합니다. 전체 초기화는 표류와 시선까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote">탭하면 안으로 한 걸음 들어가고, 드래그하면 회랑이 시선을 따라 돕니다. 첫 터치나 아래의 TAP TO LISTEN으로 소리가 켜지며, SOUND 버튼으로 언제든 끌 수 있습니다. 소리를 꺼 두어도 장면은 같은 호흡으로 계속 흐릅니다.</p>
+  </div>
+</aside>
+
 <script>
-(()=>{
-  const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
-  let W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),rx=0.5,ry=0.5,tx=0.5,ty=0.5,depth=0,mode='hyper';
-  function resize(){W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
-  window.addEventListener('resize',resize);resize();
-  canvas.addEventListener('pointermove',e=>{tx=e.clientX/W;ty=e.clientY/H;});
-  canvas.addEventListener('pointerdown',()=>{depth+=0.35;});
-  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;}));
-  const stat=document.getElementById('statDepth');
-  function frame(t){
-    rx+=(tx-rx)*0.06;ry+=(ty-ry)*0.06;depth+=0.004;
-    ctx.fillStyle='#0A0908';ctx.fillRect(0,0,W,H);
-    const cx=W*0.5+(rx-0.5)*140,cy=H*0.5+(ry-0.5)*110;
-    const frames=26;
-    for(let i=0;i<frames;i++){
-      const z=((i/frames)+(depth%1))%1;
-      const scale=mode==='invert'?(1/(0.15+z*1.6))*0.45:Math.pow(z,1.85);
-      const w=W*0.85*scale,h=H*0.85*scale;
-      const rot=(mode==='portal'?z*0.9:0)+(rx-0.5)*0.4*(1-z);
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
-      ctx.strokeStyle=(i%5===0)?`rgba(198,157,107,${0.5*z})`:`rgba(236,231,219,${0.32*z})`;
-      ctx.lineWidth=0.7+z*0.8;
-      ctx.strokeRect(-w/2,-h/2,w,h);
-      ctx.restore();
-    }
-    stat.textContent=`DEPTH ${depth.toFixed(2)} · MODE ${mode.toUpperCase()}`;
-    requestAnimationFrame(frame);
+(() => {
+'use strict';
+const CTRL = [
+  { key:"curv", label:"CURVATURE", min:0, max:100, step:1, def:55, main:true, fmt:v => Math.round(v) + '%' },
+  { key:"aperture", label:"APERTURE", min:40, max:100, step:1, def:70, main:false, fmt:v => Math.round(v) + '%' },
+  { key:"spin", label:"ROTATION", min:0, max:100, step:1, def:55, main:false, fmt:v => Math.round(v) + '%' },
+  { key:"drift", label:"DRIFT", min:0, max:100, step:1, def:50, main:false, fmt:v => Math.round(v) + '%' }
+];
+
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const frac = (x) => x - Math.floor(x);
+const pad2 = (n) => String(n).padStart(2, '0');
+const midiHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const hash1 = (n) => frac(Math.sin(n * 127.1 + 311.7) * 43758.5453);
+/* palette — the wall label of the dark room */
+const COL = { ivory: [236, 231, 219], bronze: [198, 157, 107], silver: [180, 174, 164], slate: [106, 104, 110] };
+const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+
+/* glow sprites — radial falloff drawn with drawImage, cheap on phones */
+function makeGlow(c) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const x = cv.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, rgba(c, 1)); g.addColorStop(0.18, rgba(c, 0.62)); g.addColorStop(0.46, rgba(c, 0.16)); g.addColorStop(1, rgba(c, 0));
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return cv;
+}
+const GLOW_IVORY = makeGlow(COL.ivory), GLOW_BRONZE = makeGlow(COL.bronze), GLOW_SILVER = makeGlow(COL.silver);
+function glow(ctx, sprite, x, y, radius, alpha) {
+  if (alpha <= 0.003 || radius <= 0.2) return;
+  const prevA = ctx.globalAlpha, prevC = ctx.globalCompositeOperation;
+  ctx.globalAlpha = alpha; ctx.globalCompositeOperation = 'lighter';
+  ctx.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+  ctx.globalAlpha = prevA; ctx.globalCompositeOperation = prevC;
+}
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ["hyper", "invert", "portal"];
+const DEF = {"curv": 55, "aperture": 70, "spin": 55, "drift": 50};
+const MAIN_KEY = "curv";
+const CAPS = {"hyper": {"a": "안으로 걸어갈수록 벽이 멀어지는 대신 방이 깊어진다.", "b": "스물여섯 겹의 프레임이 회랑처럼 앞뒤로 겹칩니다. 드래그하면 시선이 회랑을 돌고, 탭하면 안으로 한 걸음 들어갑니다 — 프레임은 깊이에 따라 점점 좁아지며 끝내 한 점의 빛으로 모입니다."}, "invert": {"a": "사라지는 점에서 바깥으로 프레임이 뒤집힌다.", "b": "INVERT에서는 프레임의 차례가 거꾸로 흐릅니다. 작은 문이 소실점에서 태어나 화면 가장자리로 부풀어 나오고, 시선의 방향도 반대로 꺾입니다."}, "portal": {"a": "겹마다 조금씩 더 돌아가는 문.", "b": "PORTAL에서는 프레임마다 회전이 조금씩 더해져 회랑 자체가 나선처럼 비틀립니다. 모서리를 잇는 네 개의 선도 함께 감깁니다."}};
+const S = Object.assign({}, DEF, {
+  mode: "hyper",
+  T: 0, dt: 0.016, fade: 1, ready: false,
+  w: 1, h: 1, dpr: 1,
+  ptr: { tx: 0.5, ty: 0.5, nx: 0.5, ny: 0.5, sx: 0, sy: 0, down: false, id: null, active: false, touch: false, moved: false },
+  down: 0, charge: 0, pulse: 0,
+  note: true,
+  ui: { top: 120, bot: 640 }
+});
+const ptr = S.ptr;
+
+/* ═══════════════ measured / simulated spectrum ═══════════════ */
+const SPEC = { low: 0, mid: 0, high: 0, level: 0, rLow: 0, rMid: 0, rHigh: 0, rLevel: 0, tLow: 0, tMid: 0, tHigh: 0, tLevel: 0 };
+function updateSpec(dt, live) {
+  if (live) {
+    SPEC.tLow = clamp01(SPEC.rLow * 0.95); SPEC.tMid = clamp01(SPEC.rMid * 1.25);
+    SPEC.tHigh = clamp01(SPEC.rHigh * 2.0); SPEC.tLevel = clamp01(SPEC.rLevel * 2.4);
+  } else {
+    /* silent simulation — the piece breathes on its own clock with sound off */
+    const env = S.pulse;
+    SPEC.tLow = 0.22 + 0.40 * env + 0.10 * Math.sin(S.T * 0.7);
+    SPEC.tMid = 0.16 + 0.24 * Math.pow(0.5 + 0.5 * Math.sin(S.T * 0.93 + 1.3), 2.0) + 0.20 * env;
+    SPEC.tHigh = 0.08 + 0.16 * Math.pow(0.5 + 0.5 * Math.sin(S.T * 1.37 + 0.4), 3.0) + 0.18 * env;
+    SPEC.tLevel = 0.3 + 0.25 * env;
   }
+  const k = Math.min(1, dt * (live ? 14 : 6));
+  SPEC.low += (clamp01(SPEC.tLow) - SPEC.low) * k;
+  SPEC.mid += (clamp01(SPEC.tMid) - SPEC.mid) * k;
+  SPEC.high += (clamp01(SPEC.tHigh) - SPEC.high) * k;
+  SPEC.level += (clamp01(SPEC.tLevel) - SPEC.level) * k;
+}
+
+/* ═══════════════ SOUND — Web Audio synthesis + <audio> fallback pool ═══════════════ */
+const SND_CFG = {
+  files: {"drone": "sound_drone.m4a", "pulse": "sound_pulse.m4a", "chime": "sound_chime.m4a"}, sub: [36.71, 55.0], shim: [523.25, 784.99, 1046.5], rev: [4.8, 2.0, 0.55], echo: false, shiftBase: {"hyper": 73.42, "invert": 82.41, "portal": 65.41},
+  voicing: {"hyper": [[36.71, "sine", 0.4], [55.0, "sine", 0.28], [73.42, "triangle", 0.22], [110.0, "sine", 0.12], [73.42, "sine", 0.14], [220.0, "sine", 0.04]], "invert": [[41.2, "sine", 0.36], [61.74, "triangle", 0.24], [82.41, "sine", 0.2], [123.47, "sine", 0.12], [82.41, "sine", 0.12], [246.94, "sine", 0.04]], "portal": [[32.7, "sine", 0.42], [49.0, "triangle", 0.26], [65.41, "sine", 0.2], [98.0, "sine", 0.12], [65.41, "sine", 0.12], [196.0, "triangle", 0.04]]},
+  mix: function (S, SPEC) {
+    const cv = S.curv / 100, ap = S.aperture / 100, c = S.charge;
+    const yw = S.ptr ? (S.ptr.nx - 0.5) * 2 : 0;
+    return {
+      sub: 0.20 + 0.06 * SPEC.low,
+      drone: 0.085 + 0.025 * SPEC.mid,
+      lp: 200 + 1100 * cv + 900 * c + 500 * ap,
+      air: 0.03 + 0.05 * SPEC.mid, airF: 300 + 900 * ap + 250 * c, airQ: 1.5,
+      beatHz: 0.30 + 1.5 * cv + 1.2 * c,
+      glide: -22 * yw,
+      shim: 0.006 + 0.020 * c,
+      shimF: 523.25,
+      charge: c,
+      trem: 0.88 + 0.12 * Math.sin(S.T * 0.6)
+    };
+  }
+};
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const CFG = SND_CFG;
+  const FILES = CFG.files;
+  const api = { on: false, mode: AC ? 'web' : 'file', backend: AC ? 'webaudio' : 'file', error: null, ready: false };
+  const stats = { hits: 0, shifts: 0, notes: 0, ticks: 0 };
+
+  let ac = null, master = null, comp = null, analyser = null, revIn = null;
+  let echoIn = null, echoDelay = null, echoFb = null, echoWet = null;
+  let freqData = null, timeData = null, noiseBuf = null;
+  let subOsc = [], subGain = null, subLP = null;
+  let droneOsc = [], dGain = [], droneGain = null, droneLP = null;
+  let airSrc = null, airBP = null, airGain = null;
+  let chargeOsc = null, chargeBP = null, chargeGain = null;
+  let shimOsc = [], shimGain = null;
+  let updAcc = 0, suspendTimer = 0, lastFileHit = 0;
+  const MIX = { sub: 0.16, drone: 0.08, air: 0, lp: 560, airF: 900, airQ: 1.2, beat: 1, glide: 0, trem: 1, charge: 0, shim: 0, echoTime: 0.32, echoFb: 0.4, echoWet: 0.5 };
+  const VOICING = CFG.voicing;
+  const SUBF = CFG.sub || [36.71, 55.0];
+  const SHIMF = CFG.shim || [880, 1318.5, 1760];
+
+  /* ── <audio> fallback pool (no AudioContext) ── */
+  const pool = { drone: null, pulse: [], chime: [], pi: 0, ci: 0 };
+  const fvol = { drone: 0 };
+  function makeEl(src, loop) {
+    const a = new Audio(src);
+    a.preload = 'auto'; a.loop = !!loop; a.volume = 0;
+    return a;
+  }
+  function safePlay(el, vol, rate) {
+    if (!el) return;
+    try {
+      el.volume = clamp01(vol);
+      if (rate) el.playbackRate = clamp(rate, 0.5, 2);
+      try { el.currentTime = 0; } catch (e) {}
+      const p = el.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function fileEnable() {
+    if (!pool.drone) {
+      pool.drone = makeEl(FILES.drone, true);
+      for (let i = 0; i < 3; i++) pool.pulse.push(makeEl(FILES.pulse, false));
+      for (let i = 0; i < 2; i++) pool.chime.push(makeEl(FILES.chime, false));
+    }
+    fvol.drone = 0.34;
+    safePlay(pool.drone, 0.34);
+    api.ready = true;
+  }
+  function fileDisable() {
+    if (pool.drone) { try { pool.drone.pause(); } catch (e) {} }
+    pool.pulse.forEach((el) => { try { el.pause(); } catch (e) {} });
+    pool.chime.forEach((el) => { try { el.pause(); } catch (e) {} });
+  }
+  function filePlay(kind, rate, vol) {
+    let el = null;
+    if (kind === 'pulse' && pool.pulse.length) el = pool.pulse[pool.pi++ % pool.pulse.length];
+    else if (kind === 'chime' && pool.chime.length) el = pool.chime[pool.ci++ % pool.chime.length];
+    if (!el) return;
+    try { el.pause(); } catch (e) {}
+    safePlay(el, vol, rate);
+  }
+  function applyFile(dt) {
+    if (!(api.on && api.mode === 'file')) return;
+    const k = Math.min(1, dt * 3);
+    fvol.drone += (0.32 - fvol.drone) * k;
+    if (pool.drone) {
+      try {
+        pool.drone.volume = clamp01(fvol.drone);
+        pool.drone.playbackRate = clamp(0.86 + 0.30 * ((S.drift == null ? 50 : S.drift) / 100) + 0.10 * S.charge, 0.6, 1.5);
+      } catch (e) {}
+    }
+  }
+
+  /* ── Web Audio graph ── */
+  function makeNoiseBuffer() {
+    const sr = ac.sampleRate;
+    const len = Math.floor(sr * 2.5), xf = Math.floor(sr * 0.25), total = len + xf;
+    const tmp = new Float32Array(total);
+    let b = 0;
+    for (let i = 0; i < total; i++) { const w = Math.random() * 2 - 1; b = 0.985 * b + 0.06 * w; tmp[i] = b * 3.0; }
+    const buf = ac.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+    d.set(tmp.subarray(0, len));
+    for (let i = 0; i < xf; i++) { const k = i / xf; d[i] = tmp[i] * k + tmp[len + i] * (1 - k); }
+    return buf;
+  }
+  function makeImpulse(sec, decayPow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, decayPow); }
+    }
+    return buf;
+  }
+  function applyVoicing(mode, instant) {
+    if (!ac) return;
+    const v = VOICING[mode];
+    for (let i = 0; i < 6; i++) {
+      const f = v[i][0], ty = v[i][1], g = v[i][2];
+      const o = droneOsc[i], gn = dGain[i];
+      try { o.type = ty; } catch (e) {}
+      try { if (instant) o.frequency.value = f; else o.frequency.setTargetAtTime(f, ac.currentTime, 0.30); } catch (e) {}
+      try { if (instant) gn.gain.value = g; else gn.gain.setTargetAtTime(g, ac.currentTime, 0.45); } catch (e) {}
+      try { o.detune.setTargetAtTime(0, ac.currentTime, 0.05); } catch (e) {}
+    }
+    try { subOsc[0].frequency.setTargetAtTime(SUBF[0], ac.currentTime, 0.3); } catch (e) {}
+    try { subOsc[1].frequency.setTargetAtTime(SUBF[1], ac.currentTime, 0.3); } catch (e) {}
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    analyser = ac.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.80;
+    master.connect(comp); comp.connect(analyser); analyser.connect(ac.destination);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    timeData = new Uint8Array(analyser.fftSize);
+    noiseBuf = makeNoiseBuffer();
+
+    /* reverb send — a long dark hall */
+    const RV = CFG.rev || [3.4, 2.5, 0.48];
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(RV[0], RV[1]);
+    const revOut = ac.createGain(); revOut.gain.value = RV[2];
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+
+    /* echo bus — a feedback delay line (Causal Echo) */
+    if (CFG.echo) {
+      echoIn = ac.createGain(); echoIn.gain.value = 1;
+      echoDelay = ac.createDelay(1.5); echoDelay.delayTime.value = 0.32;
+      echoFb = ac.createGain(); echoFb.gain.value = 0.4;
+      echoWet = ac.createGain(); echoWet.gain.value = 0.5;
+      echoIn.connect(echoDelay);
+      echoDelay.connect(echoFb); echoFb.connect(echoDelay);
+      echoDelay.connect(echoWet); echoWet.connect(master);
+    }
+
+    /* sub — the floor of the space */
+    subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 130; subLP.Q.value = 0.6;
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    subLP.connect(subGain); subGain.connect(master);
+    SUBF.forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.35 : 0.62;
+      o.connect(g); g.connect(subLP); o.start(); subOsc.push(o);
+    });
+
+    /* drone bank — six partials re-voiced for each mode */
+    droneLP = ac.createBiquadFilter(); droneLP.type = 'lowpass'; droneLP.frequency.value = 560; droneLP.Q.value = 0.8;
+    droneGain = ac.createGain(); droneGain.gain.value = 0;
+    droneLP.connect(droneGain); droneGain.connect(master);
+    for (let i = 0; i < 6; i++) {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = 110; o.detune.value = 0;
+      const g = ac.createGain(); g.gain.value = 0;
+      o.connect(g); g.connect(droneLP); o.start();
+      droneOsc.push(o); dGain.push(g);
+    }
+
+    /* air — band-passed noise */
+    airSrc = ac.createBufferSource(); airSrc.buffer = noiseBuf; airSrc.loop = true;
+    airBP = ac.createBiquadFilter(); airBP.type = 'bandpass'; airBP.frequency.value = 900; airBP.Q.value = 1.2;
+    airGain = ac.createGain(); airGain.gain.value = 0;
+    airSrc.connect(airBP); airBP.connect(airGain); airGain.connect(master); airSrc.start();
+
+    /* charge voice — tension while the finger rests on the work */
+    chargeOsc = ac.createOscillator(); chargeOsc.type = 'sawtooth'; chargeOsc.frequency.value = 52;
+    chargeBP = ac.createBiquadFilter(); chargeBP.type = 'bandpass'; chargeBP.frequency.value = 280; chargeBP.Q.value = 3.2;
+    chargeGain = ac.createGain(); chargeGain.gain.value = 0;
+    chargeOsc.connect(chargeBP); chargeBP.connect(chargeGain); chargeGain.connect(master); chargeOsc.start();
+
+    /* shimmer cluster — quiet high partials above the drone */
+    shimGain = ac.createGain(); shimGain.gain.value = 0;
+    for (let i = 0; i < SHIMF.length; i++) {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = SHIMF[i];
+      const g = ac.createGain(); g.gain.value = i ? 0.4 : 0.7;
+      o.connect(g); g.connect(shimGain); o.start(); shimOsc.push(o);
+    }
+    shimGain.connect(master);
+    const shRev = ac.createGain(); shRev.gain.value = 0.7; shimGain.connect(shRev); shRev.connect(revIn);
+
+    applyVoicing(S.mode, true);
+    api.ready = true;
+  }
+
+  function applyMix() {
+    if (!(api.on && api.mode === 'web' && ac)) return;
+    const t = ac.currentTime;
+    let o = {};
+    try { o = CFG.mix(S, SPEC) || {}; } catch (e) { o = {}; }
+    const sub = o.sub == null ? 0.16 : o.sub, drone = o.drone == null ? 0.08 : o.drone, lp = o.lp == null ? 560 : o.lp;
+    const air = o.air == null ? 0 : o.air, airF = o.airF == null ? 900 : o.airF, airQ = o.airQ == null ? 1.2 : o.airQ;
+    const beatHz = o.beatHz == null ? 1.0 : o.beatHz, glide = o.glide == null ? 0 : o.glide, trem = o.trem == null ? 1 : o.trem;
+    const cg = o.charge == null ? 0 : o.charge, shim = o.shim == null ? 0 : o.shim;
+    MIX.sub = sub; MIX.drone = drone; MIX.lp = lp; MIX.air = air; MIX.airF = airF; MIX.airQ = airQ;
+    MIX.beat = beatHz; MIX.glide = glide; MIX.trem = trem; MIX.charge = cg; MIX.shim = shim;
+    MIX.echoTime = o.echoTime == null ? MIX.echoTime : o.echoTime;
+    MIX.echoFb = o.echoFb == null ? MIX.echoFb : o.echoFb;
+    MIX.echoWet = o.echoWet == null ? MIX.echoWet : o.echoWet;
+    try {
+      subGain.gain.setTargetAtTime(sub, t, 0.15);
+      droneGain.gain.setTargetAtTime(drone * trem, t, 0.12);
+      droneLP.frequency.setTargetAtTime(lp, t, 0.12);
+      airGain.gain.setTargetAtTime(air, t, 0.15);
+      airBP.frequency.setTargetAtTime(airF, t, 0.12);
+      airBP.Q.setTargetAtTime(airQ, t, 0.12);
+      const base = VOICING[S.mode][2][0];
+      const cents = 1200 * Math.log2((base + Math.max(0.05, beatHz)) / base);
+      if (droneOsc[4]) droneOsc[4].detune.setTargetAtTime(cents, t, 0.10);
+      for (let i = 0; i < 6; i++) if (i !== 4 && droneOsc[i]) droneOsc[i].detune.setTargetAtTime(glide, t, 0.25);
+      chargeGain.gain.setTargetAtTime(0.028 * S.down + 0.085 * cg, t, 0.07);
+      chargeBP.frequency.setTargetAtTime(240 + 900 * cg + 380 * S.down, t, 0.07);
+      chargeOsc.frequency.setTargetAtTime(50 + 120 * cg, t, 0.07);
+      shimGain.gain.setTargetAtTime(shim, t, 0.2);
+      if (o.shimF) for (let i = 0; i < shimOsc.length; i++) shimOsc[i].frequency.setTargetAtTime(o.shimF * (i === 0 ? 1 : (i === 1 ? 1.5 : 2.0)), t, 0.2);
+      if (echoDelay) {
+        echoDelay.delayTime.setTargetAtTime(clamp(MIX.echoTime, 0.05, 1.4), t, 0.18);
+        echoFb.gain.setTargetAtTime(clamp(MIX.echoFb, 0, 0.78), t, 0.18);
+        echoWet.gain.setTargetAtTime(clamp(MIX.echoWet, 0, 1), t, 0.18);
+      }
+    } catch (e) {}
+  }
+
+  function enable() {
+    if (api.on) return;
+    api.on = true;
+    clearTimeout(suspendTimer);
+    if (api.mode === 'web') {
+      try {
+        if (!ac) build();
+        if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0.55, t + 1.1);
+        applyVoicing(S.mode, false);
+        updAcc = 1;
+        api.ready = true;
+      } catch (e) {
+        api.error = String((e && e.message) || e);
+        api.mode = 'file'; api.backend = 'file-fallback'; api.ready = false;
+        try { ac = null; } catch (e2) {}
+        fileEnable();
+      }
+    } else fileEnable();
+  }
+  function disable() {
+    if (!api.on) return;
+    api.on = false;
+    if (api.mode === 'web' && ac) {
+      try {
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0, t + 0.4);
+        clearTimeout(suspendTimer);
+        suspendTimer = setTimeout(() => {
+          if (!api.on && ac && ac.state === 'running') { const p = ac.suspend(); if (p && p.catch) p.catch(function () {}); }
+        }, 520);
+      } catch (e) {}
+    } else if (api.mode === 'file') fileDisable();
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() {
+    if (api.mode === 'web' && ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+  }
+
+  /* one-shot voices: bell · pluck · thump · chime · tick · step */
+  function hit(kind, freq, amp) {
+    stats.hits++;
+    if (!api.on) return;
+    amp = amp == null ? 0.4 : amp;
+    freq = freq || 220;
+    if (api.mode === 'file') {
+      const nowT = performance.now();
+      if (nowT - lastFileHit < 70) return;
+      lastFileHit = nowT;
+      filePlay('pulse', 0.55 + 0.45 * Math.random(), Math.min(0.9, amp * 1.4));
+      return;
+    }
+    if (!ac) return;
+    try {
+      const t0 = ac.currentTime + 0.006;
+      if (kind === 'bell') {
+        const o = ac.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(freq * 1.6, t0); o.frequency.exponentialRampToValueAtTime(freq * 0.5, t0 + 0.40);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp * 0.9, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 1.3);
+        o.connect(g); g.connect(master);
+        const rs0 = ac.createGain(); rs0.gain.value = 0.5; g.connect(rs0); rs0.connect(revIn);
+        if (echoIn) { const es = ac.createGain(); es.gain.value = 0.9; g.connect(es); es.connect(echoIn); }
+        o.start(t0); o.stop(t0 + 1.4);
+        const ratios = [1.0, 2.0, 2.76, 4.07], amps = [0.42, 0.26, 0.16, 0.08];
+        for (let i = 0; i < 4; i++) {
+          const oo = ac.createOscillator(); oo.type = i % 2 ? 'sine' : 'triangle';
+          oo.frequency.setValueAtTime(freq * ratios[i], t0);
+          const gg = ac.createGain();
+          gg.gain.setValueAtTime(0.0001, t0); gg.gain.linearRampToValueAtTime(amp * amps[i], t0 + 0.006); gg.gain.exponentialRampToValueAtTime(0.0003, t0 + 1.9 + i * 0.55);
+          oo.connect(gg); gg.connect(master);
+          const rs = ac.createGain(); rs.gain.value = 0.65; gg.connect(rs); rs.connect(revIn);
+          if (echoIn) { const es = ac.createGain(); es.gain.value = 0.55; gg.connect(es); es.connect(echoIn); }
+          oo.start(t0); oo.stop(t0 + 3.4);
+        }
+        stats.notes++;
+      } else if (kind === 'pluck') {
+        const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(freq, t0);
+        const lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.value = 1.2;
+        lp2.frequency.setValueAtTime(Math.min(6000, freq * 7), t0); lp2.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.4), t0 + 0.35);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 1.0);
+        o.connect(lp2); lp2.connect(g); g.connect(master);
+        const rs = ac.createGain(); rs.gain.value = 0.55; g.connect(rs); rs.connect(revIn);
+        o.start(t0); o.stop(t0 + 1.1); stats.notes++;
+      } else if (kind === 'thump') {
+        const o = ac.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(freq * 1.7, t0); o.frequency.exponentialRampToValueAtTime(freq * 0.55, t0 + 0.32);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 1.1);
+        o.connect(g); g.connect(master);
+        const rs = ac.createGain(); rs.gain.value = 0.35; g.connect(rs); rs.connect(revIn);
+        o.start(t0); o.stop(t0 + 1.2);
+        if (noiseBuf) {
+          const ns = ac.createBufferSource(); ns.buffer = noiseBuf;
+          const nf = ac.createBiquadFilter(); nf.type = 'lowpass';
+          nf.frequency.setValueAtTime(420, t0); nf.frequency.exponentialRampToValueAtTime(90, t0 + 0.25);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(amp * 0.5, t0); ng.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.4);
+          ns.connect(nf); nf.connect(ng); ng.connect(master);
+          ns.start(t0, Math.random() * 1.5, 0.5);
+        }
+        stats.notes++;
+      } else if (kind === 'chime') {
+        [1, 2, 3].forEach((r, i) => {
+          const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq * r, t0);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp / (1 + i * 1.2), t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 1.8 - i * 0.3);
+          o.connect(g); g.connect(master);
+          const rs = ac.createGain(); rs.gain.value = 0.6; g.connect(rs); rs.connect(revIn);
+          o.start(t0); o.stop(t0 + 2.2);
+        });
+        stats.notes++;
+      } else if (kind === 'tick') {
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq, t0);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.16);
+        o.connect(g); g.connect(master);
+        const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+        o.start(t0); o.stop(t0 + 0.2); stats.ticks++;
+      } else if (kind === 'step') {
+        const o = ac.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(freq * 1.5, t0); o.frequency.exponentialRampToValueAtTime(freq * 0.6, t0 + 0.22);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(amp, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.7);
+        o.connect(g); g.connect(master);
+        const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+        o.start(t0); o.stop(t0 + 0.8);
+        if (noiseBuf) {
+          const ns = ac.createBufferSource(); ns.buffer = noiseBuf;
+          const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.setValueAtTime(900, t0); nf.Q.value = 1.4;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(amp * 0.35, t0); ng.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.18);
+          ns.connect(nf); nf.connect(ng); ng.connect(master);
+          const rs2 = ac.createGain(); rs2.gain.value = 0.6; ng.connect(rs2); rs2.connect(revIn);
+          ns.start(t0, Math.random() * 1.5, 0.25);
+        }
+        stats.notes++;
+      }
+    } catch (e) {}
+  }
+
+  /* a swell when the mode changes */
+  function shift() {
+    stats.shifts++;
+    if (!api.on) return;
+    if (api.mode === 'web' && ac) {
+      try {
+        const t0 = ac.currentTime + 0.01;
+        const base = CFG.shiftBase[S.mode] || 110.0;
+        [1.0, 1.5, 2.0].forEach((r, i) => {
+          const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(base * r, t0);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.07 / (1 + i * 0.7), t0 + 0.05 + i * 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0004, t0 + 1.8 + i * 0.3);
+          o.connect(g); g.connect(master);
+          const rs = ac.createGain(); rs.gain.value = 0.7; g.connect(rs); rs.connect(revIn);
+          o.start(t0); o.stop(t0 + 2.8);
+        });
+      } catch (e) {}
+    } else if (api.mode === 'file') filePlay('chime', 1, 0.42);
+  }
+  function measure() {
+    if (!(api.on && api.mode === 'web' && analyser)) return false;
+    try {
+      analyser.getByteFrequencyData(freqData);
+      analyser.getByteTimeDomainData(timeData);
+      const bc = freqData.length, sr = ac.sampleRate || 44100, hz = (sr / 2) / bc;
+      const band = (f0, f1) => {
+        const a = Math.max(0, Math.floor(f0 / hz)), b = Math.min(bc - 1, Math.ceil(f1 / hz));
+        let s = 0; for (let i = a; i <= b; i++) s += freqData[i];
+        return (b >= a ? s / (b - a + 1) : 0) / 255;
+      };
+      SPEC.rLow = band(28, 160); SPEC.rMid = band(160, 1500); SPEC.rHigh = band(1500, 7500);
+      let rms = 0, cnt = 0;
+      for (let i = 0; i < timeData.length; i += 2) { const v = (timeData[i] - 128) / 128; rms += v * v; cnt++; }
+      SPEC.rLevel = Math.sqrt(rms / Math.max(1, cnt));
+      return true;
+    } catch (e) { return false; }
+  }
+  function frame(dt) {
+    if (!api.on) return;
+    if (api.mode === 'web') { updAcc += dt; if (updAcc >= 0.10) { updAcc = 0; applyMix(); } }
+    else if (api.mode === 'file') applyFile(dt);
+  }
+  function describe() {
+    return {
+      on: api.on, mode: api.mode, backend: api.backend, ready: api.ready, error: api.error,
+      ctxState: ac ? ac.state : null, stats: Object.assign({}, stats), mix: Object.assign({}, MIX),
+      pool: api.mode === 'file' ? {
+        drone: pool.drone ? { paused: pool.drone.paused, t: pool.drone.currentTime, vol: pool.drone.volume } : null,
+        pulses: pool.pulse.length, chimes: pool.chime.length
+      } : null
+    };
+  }
+  api.toggle = toggle; api.enable = enable; api.disable = disable; api.unlock = unlock;
+  api.hit = hit; api.shift = shift; api.measure = measure; api.frame = frame; api.describe = describe;
+  return api;
+})();
+
+/* ═══════════════ canvas ═══════════════ */
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+let W = 1, H = 1, DPR = 1;
+function resize() {
+  W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  S.w = W; S.h = H; S.dpr = DPR;
+  if (PM.onResize) PM.onResize(W, H);
+}
+window.addEventListener('resize', () => { resize(); resumeLoop(); });
+window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+
+/* ═══════════════ the work ═══════════════ */
+
+const PM = (() => {
+  const N = 26;
+  const dust = [];
+  for (let i = 0; i < 70; i++) dust.push({ u: hash1(i * 2.7 + 1.3), v: hash1(i * 5.9 + 2.2), p: hash1(i * 1.3 + 7.7) });
+  let depth = 0, stepImp = 0, steps = 0;
+  let yaw = 0, pitch = 0;
+  let lastK = 3.0;
+
+  function draw(dt, T) {
+    const w = S.w, h = S.h, mode = S.mode;
+    const drift01 = (S.drift == null ? 50 : S.drift) / 100;
+    const curv01 = S.curv / 100, ap01 = S.aperture / 100, spin01 = S.spin / 100;
+
+    /* walk: a slow continuous tread, plus the impulse of each tapped step */
+    stepImp *= Math.exp(-dt * 3.6);
+    depth += (0.20 + 0.52 * drift01 + stepImp * 5.5) * dt;
+
+    /* looking around: the corridor turns under the finger */
+    const yawT = (ptr.nx - 0.5) * 2 * (mode === 'invert' ? -0.85 : 0.85);
+    const pitchT = (ptr.ny - 0.5) * 2 * 0.42;
+    const ke = Math.min(1, dt * 4);
+    yaw += (yawT - yaw) * ke; pitch += (pitchT - pitch) * ke;
+
+    const cx = w * 0.5 - yaw * w * 0.30;
+    const cy = h * 0.46 + pitch * h * 0.30;
+
+    const ph = frac(depth / N);
+    const bright = 0.9 + 0.25 * S.fade + 0.5 * S.pulse + 0.4 * S.charge;
+    const baseW = w * 0.41 * (0.45 + 0.55 * ap01);
+    const baseH = h * 0.47 * (0.55 + 0.45 * ap01);
+    const k = 1.0 + 4.4 * curv01;
+    lastK = k;
+
+    /* 26 frames, from the far end of the corridor to right in front of the eye */
+    const frames = [];
+    for (let i = 0; i < N; i++) {
+      const u = frac((i + ph) / N);              /* 0 = at the eye … 1 = at the vanishing point */
+      let sc;
+      if (mode === 'invert') sc = 0.035 + Math.pow(u, 1.75) * 0.965;
+      else sc = Math.exp(-k * u);
+      frames.push({ u: u, sc: sc, i: i });
+    }
+    frames.sort((a, b) => a.sc - b.sc);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    /* the light of the room that waits beyond */
+    const glowR = Math.min(w, h) * (mode === 'invert' ? 0.16 + 0.22 * ap01 : 0.085 + 0.10 * ap01 + 0.05 * S.charge);
+    glow(ctx, GLOW_IVORY, cx, cy, glowR * 2.4, (0.10 + 0.25 * S.charge + 0.16 * S.pulse) * (mode === 'invert' ? 1.7 : 1));
+    glow(ctx, GLOW_BRONZE, cx, cy, glowR * 1.15, 0.15 + 0.30 * S.charge + 0.22 * S.pulse);
+
+    /* dust catching the far light */
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i];
+      const x = frac(d.u + 0.014 * Math.sin(T * 0.28 + d.p * 9.1)) * w;
+      const y = frac(d.v + 0.012 * Math.cos(T * 0.22 + d.p * 7.3)) * h;
+      const tw = 0.5 + 0.5 * Math.sin(T * 0.9 + d.p * TAU);
+      const al = (0.07 + 0.18 * d.p) * (0.45 + 0.55 * tw) * bright;
+      ctx.fillStyle = 'rgba(236,231,219,' + al.toFixed(3) + ')';
+      ctx.fillRect(x - 0.7, y - 0.7, 1.4, 1.4);
+    }
+
+    /* the frames themselves */
+    const cornerSets = [];
+    for (let fi = 0; fi < frames.length; fi++) {
+      const f = frames[fi];
+      const u = f.u, sc = f.sc;
+      const hw = baseW * sc, hh = baseH * sc;
+      let rot = 0;
+      if (mode === 'portal') rot = u * (0.8 + 4.8 * spin01) + yaw * 0.6;
+      else if (mode === 'invert') rot = (1 - u) * 0.40 * spin01;
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      const cs = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map((q) => ({ x: cx + q[0] * cr - q[1] * sr, y: cy + q[0] * sr + q[1] * cr }));
+      cornerSets.push(cs);
+
+      const br = (f.i % 5 === 0);
+      const a0 = (mode === 'invert' ? (0.10 + 0.30 * u) : (0.10 + 0.32 * Math.pow(1 - u, 1.25))) * bright;
+      ctx.strokeStyle = br ? 'rgba(198,157,107,' + Math.min(0.92, a0 * 1.55).toFixed(3) + ')' : 'rgba(236,231,219,' + Math.min(0.8, a0).toFixed(3) + ')';
+      ctx.lineWidth = 0.9 + 1.5 * (mode === 'invert' ? u : (1 - u));
+      ctx.beginPath();
+      ctx.moveTo(cs[0].x, cs[0].y);
+      for (let c = 1; c < 4; c++) ctx.lineTo(cs[c].x, cs[c].y);
+      ctx.closePath(); ctx.stroke();
+
+      /* an inner lintel — the thickness of the doorway */
+      if (sc > 0.15 && sc < 0.96) {
+        const s2 = 0.88;
+        ctx.strokeStyle = 'rgba(236,231,219,' + (a0 * 0.35).toFixed(3) + ')';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        for (let c = 0; c < 4; c++) {
+          const px = cx + (cs[c].x - cx) * s2, py = cy + (cs[c].y - cy) * s2;
+          if (c === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.stroke();
+      }
+    }
+
+    /* the four rails that join frame to frame — walls, floor, ceiling */
+    for (let fi = 0; fi + 1 < cornerSets.length; fi++) {
+      const A = cornerSets[fi], B = cornerSets[fi + 1];
+      const ua = frames[fi].u;
+      const a1 = (mode === 'invert' ? (0.045 + 0.12 * (1 - ua)) : (0.045 + 0.15 * Math.pow(1 - ua, 1.3))) * bright;
+      ctx.strokeStyle = 'rgba(236,231,219,' + a1.toFixed(3) + ')';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (let c = 0; c < 4; c++) { ctx.moveTo(A[c].x, A[c].y); ctx.lineTo(B[c].x, B[c].y); }
+      ctx.stroke();
+    }
+
+    /* held: the room at the end opens a little wider */
+    if (S.charge > 0.02) {
+      ctx.strokeStyle = 'rgba(198,157,107,' + (0.10 + 0.35 * S.charge).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, glowR * (0.9 + 0.5 * S.charge), 0, TAU); ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function onDown(x, y) { stepImp = Math.min(2.2, stepImp + 1.0); steps++; }
+  function reset(all) { depth = 0; stepImp = 0; steps = 0; yaw = 0; pitch = 0; }
+  function readout() {
+    return {
+      main: 'DEPTH <b>' + depth.toFixed(1) + '</b> · STEP <b>' + pad2(steps % 1000) + '</b> · YAW <b>' + (yaw >= 0 ? '+' : '') + Math.round(yaw * 180 / Math.PI) + '&deg;</b> · FRAMES <b>' + N + '</b>',
+      hint: 'DRAG TO TURN · TAP TO STEP'
+    };
+  }
+  function state() { return { depth: depth, steps: steps, yaw: yaw, pitch: pitch, frames: N, k: lastK }; }
+
+  return {
+    draw: draw, onDown: onDown, reset: reset, readout: readout, state: state,
+    tapKind: 'step', tapFreq: () => 66.0
+  };
+})();
+
+
+/* ═══════════════ UI wiring ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const mainCtrl = CTRL.find((c) => c.main) || CTRL[0];
+const ctrlEls = {};
+CTRL.forEach((c) => {
+  const el = document.getElementById('c_' + c.key), out = document.getElementById('v_' + c.key);
+  ctrlEls[c.key] = { el: el, out: out, c: c };
+});
+
+function setRangeFill(el) {
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const r = PM.readout ? PM.readout() : { main: '', hint: '' };
+  const key = r.main + '|' + r.hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = r.main;
+  hudHint.textContent = r.hint;
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btnSound.setAttribute('data-sound', SND.mode);
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  CTRL.forEach((c) => {
+    const ce = ctrlEls[c.key];
+    if (!ce.el) return;
+    ce.el.value = S[c.key];
+    if (ce.out) ce.out.textContent = c.fmt(S[c.key]);
+    setRangeFill(ce.el);
+  });
+  mainSlab.textContent = mainCtrl.label;
+  mainRange.value = S[mainCtrl.key];
+  mainVal.textContent = mainCtrl.fmt(S[mainCtrl.key]);
+  setRangeFill(mainRange);
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = 1; S.pulse = Math.max(S.pulse, 0.55);
+  if (PM.onMode) PM.onMode(m);
+  syncUI();
+  SND.shift();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  CTRL.forEach((c) => { if (c.key !== 'drift') S[c.key] = c.def; });
+  S.charge = 0; S.pulse = 0; ptr.tx = 0.5; ptr.ty = 0.5;
+  if (PM.reset) PM.reset(false);
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  CTRL.forEach((c) => { S[c.key] = c.def; });
+  S.charge = 0; S.pulse = 0; ptr.tx = 0.5; ptr.ty = 0.5;
+  if (PM.reset) PM.reset(true);
+  syncUI();
+  SND.shift();
+}
+
+/* ── events: tabs & controls ── */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+mainRange.addEventListener('input', () => {
+  S[mainCtrl.key] = +mainRange.value;
+  mainVal.textContent = mainCtrl.fmt(S[mainCtrl.key]);
+  setRangeFill(mainRange);
+  const ce = ctrlEls[mainCtrl.key];
+  if (ce && ce.el) { ce.el.value = S[mainCtrl.key]; if (ce.out) ce.out.textContent = mainCtrl.fmt(S[mainCtrl.key]); setRangeFill(ce.el); }
+  hudCache = '';
+});
+CTRL.forEach((c) => {
+  const ce = ctrlEls[c.key];
+  if (!ce.el) return;
+  ce.el.addEventListener('input', () => {
+    S[c.key] = +ce.el.value;
+    if (ce.out) ce.out.textContent = c.fmt(S[c.key]);
+    setRangeFill(ce.el);
+    if (c.main) { mainRange.value = S[c.key]; mainVal.textContent = c.fmt(S[c.key]); setRangeFill(mainRange); }
+    hudCache = '';
+  });
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode(MODES[0]);
+  else if (e.key === '2') setMode(MODES[1]);
+  else if (e.key === '3') setMode(MODES[2]);
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'r' || e.key === 'R') resetScene();
+});
+
+/* ── events: pointer on the canvas ── */
+function evPos(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function setPtrPos(x, y) {
+  ptr.tx = clamp01(x / S.w); ptr.ty = clamp01(y / S.h);
+}
+cv.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  /* the first touch on the work is also the gesture that wakes its sound */
+  if (!SND.on) { SND.enable(); paintSoundUI(); }
+  SND.unlock();
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  const pos = evPos(e);
+  ptr.down = true; ptr.id = e.pointerId; ptr.touch = e.pointerType === 'touch'; ptr.active = true; ptr.moved = true;
+  setPtrPos(pos.x, pos.y);
+  S.pulse = 1;
+  const kind = PM.tapKind || 'chime';
+  const fq = PM.tapFreq ? PM.tapFreq(ptr.tx, ptr.ty) : 220;
+  SND.hit(kind, fq, 0.40 + 0.2 * S.charge);
+  if (PM.onDown) PM.onDown(pos.x, pos.y, e);
+});
+cv.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' && !ptr.down && e.clientX === 0 && e.clientY === 0) return;
+  const pos = evPos(e);
+  if (e.pointerType === 'mouse') { ptr.active = true; ptr.moved = true; setPtrPos(pos.x, pos.y); if (PM.onHover) PM.onHover(pos.x, pos.y, e); }
+  else if (ptr.down && e.pointerId === ptr.id) { setPtrPos(pos.x, pos.y); }
+  if (ptr.down && e.pointerId === ptr.id) { if (PM.onMove) PM.onMove(pos.x, pos.y, e); }
+});
+function endPtr(e) {
+  if (ptr.id !== null && e.pointerId !== ptr.id) return;
+  ptr.down = false; ptr.id = null;
+  if (PM.onUp) PM.onUp(e);
+}
+cv.addEventListener('pointerup', endPtr);
+cv.addEventListener('pointercancel', endPtr);
+cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { ptr.moved = false; if (PM.onLeave) PM.onLeave(e); } });
+window.addEventListener('blur', () => { ptr.down = false; ptr.id = null; if (PM.onUp) PM.onUp(null); });
+
+/* ═══════════════ main loop ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  if (!tabsEl || !dc) return;
+  const tr = tabsEl.getBoundingClientRect(), dr = dc.getBoundingClientRect();
+  if (tr.bottom > 0) S.ui.top = tr.bottom;
+  if (dr.top > 0) S.ui.bot = dr.top;
+}
+let lastNow = performance.now(), frameN = 0;
+function resumeLoop() { lastNow = performance.now(); }
+function frame(now) {
   requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  const driftSpeed = 0.35 + 1.30 * ((S.drift == null ? 50 : S.drift) / 100);
+  S.T += dt * driftSpeed;
+
+  const ke = Math.min(1, dt * 9);
+  ptr.nx += (ptr.tx - ptr.nx) * ke; ptr.ny += (ptr.ty - ptr.ny) * ke;
+  ptr.sx = (ptr.nx - 0.5) * 2; ptr.sy = (0.5 - ptr.ny) * 2;
+  S.down += ((ptr.down ? 1 : 0) - S.down) * Math.min(1, dt * 7);
+  if (ptr.down) S.charge = Math.min(1, S.charge + dt * (0.55 + 0.15 * S.down));
+  else S.charge = Math.max(0, S.charge - dt * (0.35 + 0.9 * S.charge));
+  S.pulse *= Math.exp(-dt * 2.6); if (S.pulse < 0.002) S.pulse = 0;
+
+  const live = SND.measure();
+  updateSpec(dt, live);
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, W, H);
+  PM.draw(dt, S.T);
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 6 === 0) refreshHud();
+  if (frameN % 20 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    CTRL.forEach((c) => { if (qs.has(c.key)) { const v = +qs.get(c.key); if (isFinite(v)) S[c.key] = clamp(v, c.min, c.max); } });
+  } catch (e) {}
+}
+readQuery();
+resize();
+if (PM.init) PM.init();
+syncUI();
+measureUI();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { capCache = ''; hudCache = ''; });
+requestAnimationFrame(frame);
+
+/* quiet debug handle for verification */
+function getState() {
+  const o = {
+    mode: S.mode, T: S.T, charge: S.charge, pulse: S.pulse, down: S.down, fade: S.fade, ready: S.ready,
+    ptr: { tx: ptr.tx, ty: ptr.ty, nx: ptr.nx, ny: ptr.ny, sx: ptr.sx, sy: ptr.sy, down: ptr.down },
+    spec: { low: SPEC.low, mid: SPEC.mid, high: SPEC.high, level: SPEC.level },
+    sound: SND.describe(), ui: Object.assign({}, S.ui), w: S.w, h: S.h, dpr: S.dpr
+  };
+  CTRL.forEach((c) => { o[c.key] = S[c.key]; });
+  if (PM.state) { try { o.piece = PM.state(); } catch (e) { o.piece = { err: String(e) }; } }
+  return o;
+}
+window.__CHAMBER = {
+  S: S, SPEC: SPEC, SND: SND, PM: PM,
+  setMode: setMode, resetScene: resetScene, resetAll: resetAll, getState: getState
+};
 })();
 </script>
 </body>
