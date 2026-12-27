@@ -1,0 +1,3189 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>22 · 부딪혀 섞이는 빛 · Caustic Billiards — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 22 · 부딪혀 섞이는 빛 (Caustic Billiards) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 타원 거울에 부딪혀 두 초점을 오가는 광선 다발과 카우스틱, 부니모비치 스타디움에서 지수적으로 갈라지는 두 광선 다발과 바운싱 볼 궤도, 볼록 원형 기둥이 세워진 사각 거울 방의 에르고딕 산란과 비르호프 포앙카레 단면. ELLIPSE · STADIUM · SINAI 세 모드의 인터랙티브.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/caustic-billiards/">
+<meta property="og:title" content="22 · 부딪혀 섞이는 빛 · Caustic Billiards — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="타원 거울의 초점 약속과 카우스틱, 부니모비치 스타디움에서 갈라지는 두 광선 다발과 바운싱 볼 궤도, 볼록 거울 기둥이 있는 사각 방의 에르고딕 산란과 포앙카레 단면 — ELLIPSE · STADIUM · SINAI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/caustic-billiards/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="22 · 부딪혀 섞이는 빛 · Caustic Billiards — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="타원 거울의 초점 약속과 카우스틱, 부니모비치 스타디움에서 갈라지는 두 광선 다발과 바운싱 볼 궤도, 볼록 거울 기둥이 있는 사각 방의 에르고딕 산란과 포앙카레 단면 — ELLIPSE · STADIUM · SINAI.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/caustic-billiards/#page", "url": "https://studio-ezy.com/imaginarium/caustic-billiards/", "name": "22 · 부딪혀 섞이는 빛 · Caustic Billiards — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 22 · Caustic Billiards — an interactive work by Lee Ji Hwan. ELLIPSE: a movable lamp inside an elliptical mirror throws 240 rays; the envelope (caustic) of the reflected family is traced in real time, and when the lamp sits on a focus the light gathers on the other focus (the promise of the two points). ECCENTRICITY e reshapes the ellipse, tap moves the lamp, drag aims the fan. STADIUM: the Bunimovich stadium — two ray bundles leaving the same point with a tiny angle difference δ diverge exponentially; the log plot of their separation against bounce number gives the Lyapunov exponent λ, while a vertical aim snaps to the bouncing-ball periodic orbit. ASPECT L/R sets the straight section. SINAI: a square mirror room with a convex circular pillar; 20-ray bunches bounce and every outer-wall hit is plotted on the Birkhoff Poincare section (s, sin theta), whose invariant measure fills the rectangle uniformly. PILLAR R sets the pillar radius. Slider, precision drawer, drift, synthesized glass/string sound.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/*
+   IMAGINARIUM · 22 — 부딪혀 섞이는 빛 / CAUSTIC BILLIARDS
+   타원 거울에 부딪혀 두 초점을 오가는 광선 다발과 카우스틱, 부니모비치 스타디움에서 지수적으로
+   갈라지는 두 광선 다발과 바운싱 볼 궤도, 볼록 원형 기둥이 세워진 사각 거울 방의 에르고딕 산란과
+   비르크호프 포앙카레 단면.
+   ELLIPSE(초점 · 두 점의 약속) · STADIUM(부니모비치 · 질서의 파편) · SINAI(산란 · 흩어지는 거울 기둥).
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+</style>
+</head>
+
+<body data-mode="ellipse">
+<canvas id="stage" aria-label="IMAGINARIUM 22 — 부딪혀 섞이는 빛 · Caustic Billiards 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">22 · 부딪혀 섞이는 빛 · CAUSTIC BILLIARDS</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="ellipse" aria-selected="true"><span class="sn">ELLIPSE</span><span class="sm">초점 · 두 점의 약속</span></button>
+      <button class="shape" type="button" role="tab" data-mode="stadium" aria-selected="false"><span class="sn">STADIUM</span><span class="sm">부니모비치 · 질서의 파편</span></button>
+      <button class="shape" type="button" role="tab" data-mode="sinai" aria-selected="false"><span class="sn">SINAI</span><span class="sm">산란 · 흩어지는 거울 기둥</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">ECCENTRICITY e</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="75" aria-label="타원 이심률 e">
+        <output id="mainVal" class="val" for="mainRange">e 0.720</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">작품 안에서 흐르는 시간(τ)의 배율이다. 광선의 머리가 벽을 오가는 속도, 카우스틱의 표류, 스파크의 흐름이 모두 이 시간을 따라 함께 늦어지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>시야 <span class="unit">VIEW</span><span class="sub">×0.70 – ×1.40</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="70" max="140" step="1" value="100" aria-label="시야 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">타원 거울과 카우스틱, 스타디움과 갈라지는 두 다발, 시나이 방과 기둥에 다가가거나 물러난다.</p>
+    </section>
+
+    <section class="dsec" id="secDialSec">
+      <h3><span id="secTitle">발사 방향</span> <span class="unit" id="secUnit">AIM</span><span class="sub" id="secSub">0° – 360°</span></h3>
+      <div class="crow">
+        <span class="clab" id="secLab">AIM</span>
+        <input id="secRange" class="rng cool" type="range" min="0" max="100" step="1" value="0" aria-label="발사 방향">
+        <span class="cval" id="secVal">0°</span>
+      </div>
+      <p class="dnote" id="secNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">STILL – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="자동 표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote">손을 떼고 있으면 장면이 스스로 움직인다. ELLIPSE에서는 발사 방향이 천천히 흔들리며 카우스틱이 살아 숨 쉬고, STADIUM에서는 조준각이 천천히 오르내리며 두 다발이 갈라졌다 되돌아오는 장면을 계속 새로 그리고(수직에 맞추면 표류가 멈춰 그 자리를 지킨다), SINAI에서는 방 안을 떠도는 자리에서 광선 뭉치가 몇 초마다 저절로 발사되어 단면을 채운다. 0으로 내리면 이 자동 표류가 멎는다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 끌어 옮긴 시선·시야 배율과 흐른 표류를 처음 자리로 되돌리고, 지금 모드의 장면을 처음 상태(광원 −0.44의 타원 거울, 왼쪽 아래에서 출발하는 두 다발, 기본 기둥의 시나이 방)로 되돌립니다. 전체 초기화는 표류와 슬라이더 값, 시간 배율, 해설까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote"><b>ELLIPSE</b> — 타원 거울 안에서 반사되는 240개의 광선 다발. 타원의 두 초점 사이에는 약속이 있다. 한 초점에서 나간 빛은 어느 벽에 부딪히든 반드시 다른 초점을 지난다. 광원이 초점에 가까우면 빛은 반대쪽 초점에 모여 타오르고, 약속에서 벗어나면 반사된 광선들이 제 포락선 곡선(카우스틱)을 태운다. 슬라이더 ECCENTRICITY e로 타원의 찌그러짐을, 정밀 제어의 AIM이나 무대 끌기로 발사 방향을 바꾼다. 무대를 누르면 광원이 그 자리로 옮겨 간다. 오른쪽(모바일에서는 위)의 그래프는 거울 둘레의 반사 밀도이고, 넓은 화면의 아래 선은 카우스틱 집중도의 기록이다. <b>STADIUM</b> — 직선 벽 두 개와 반원 두 개로 이어진 부니모비치 스타디움 당구. 슬라이더 ASPECT L/R은 직선 구간의 길이를 반지름에 대한 비로 정한다(0이면 원, 커질수록 카오스가 깊어진다). 무대를 누르면 그 자리에서 두 광선 다발이 발사되고, 끌면 조준각이 돌아간다. 두 다발은 정밀 제어의 Δθ₀만큼만 다른 각도로 출발하는데, 반원 벽에 부딪히기 시작하면 그 차이는 반사할 때마다 지수적으로 벌어진다. 오른쪽(모바일에서는 위)의 그래프는 두 다발 중심 사이 거리를 반사 횟수에 대해 로그로 그린 것이고, 청동 직선이 그 기울기(λ)다. 조준각을 정확히 수직으로 맞추면 두 다발이 하나로 겹쳐, 직선 벽 사이를 영원히 오르내리는 바운싱 볼 궤도라는 질서의 파편이 남는다. <b>SINAI</b> — 정사각 거울 방 한가운데 볼록 원형 기둥을 세운 시나이 당구. 슬라이더 PILLAR R로 기둥의 반지름을 바꾼다. 무대를 누르면 그 자리에서 방 한가운데를 향해 광선 뭉치가 발사되고, 각 광선의 머리가 벽과 기둥에 부딪히며 궤적을 남긴다. 광선이 바깥 벽에 부딪힐 때마다 그 지점의 둘레 좌표 s와 입사각의 사인 sin θ가 오른쪽(모바일에서는 위)의 비르크호프 포앙카레 단면에 점으로 찍힌다. 기둥이 없으면 점들은 수평선 위에만 머물지만, 기둥이 커질수록 단면은 사각형 전체를 고르게 채워 간다 — 넓은 화면 아래 패널의 히스토그램이 sin θ에 대해 평평해지는지가 그 증거다. 방향키로 슬라이더를, Shift+방향키로 두 번째 값을, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const wrapPi = (a) => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['ellipse', 'stadium', 'sinai'];
+const DEF = {
+  mode: 'ellipse', ecc: 0.75, lr: 0.50, pillar: 0.45,
+  aimE: 0.0, delta: 0.26, aimSd: 0.172, spread: 0.38,
+  zoom: 1.0, drift: 0.5, timeScale: 1.0, note: true
+};
+const NTAP = 6;
+const TAP_LIFE = 6;
+const TAP_LIFE_BY = { ellipse: 1.5, stadium: 1.4, sinai: 1.5 };
+
+/* the three main dials
+   · ELLIPSE   ECCENTRICITY e   p 0..1 → 0.12 … 0.92
+   · STADIUM   ASPECT L/R       p 0..1 → 0.00 … 2.40   (straight length / radius)
+   · SINAI     PILLAR R         p 0..1 → 0.06 … 0.46   (pillar radius / half side) */
+const ECCLO = 0.12, ECCHI = 0.92;
+const ASPLO = 0.0, ASPHI = 2.40;
+const PILLLO = 0.06, PILLHI = 0.46;
+/* second dials
+   · ELLIPSE   AIM      p 0..1 → 0 … 2π
+   · STADIUM   Δθ₀      p 0..1 → 0.002 … 0.040 rad
+   · SINAI     SPREAD   p 0..1 → ±0.15 … ±1.20 rad */
+const DLOTO = 0.002, DHITO = 0.040;
+const SPLO = 0.15, SPHI = 1.20;
+const paramE = (p) => ECCLO + (ECCHI - ECCLO) * p;
+const paramEp = (e) => clamp01((e - ECCLO) / (ECCHI - ECCLO));
+const paramAspect = (p) => ASPLO + (ASPHI - ASPLO) * p;
+const paramAspectp = (v) => clamp01((v - ASPLO) / (ASPHI - ASPLO));
+const paramPillar = (p) => PILLLO + (PILLHI - PILLLO) * p;
+const paramPillarp = (r) => clamp01((r - PILLLO) / (PILLHI - PILLLO));
+const paramDelta = (p) => DLOTO + (DHITO - DLOTO) * p;
+const paramDeltap = (d) => clamp01((d - DLOTO) / (DHITO - DLOTO));
+const paramSpread = (p) => SPLO + (SPHI - SPLO) * p;
+const paramSpreadp = (s) => clamp01((s - SPLO) / (SPHI - SPLO));
+
+const S = {
+  mode: DEF.mode, ecc: DEF.ecc, lr: DEF.lr, pillar: DEF.pillar,
+  aimE: DEF.aimE, delta: DEF.delta, aimSd: DEF.aimSd, spread: DEF.spread,
+  zoom: DEF.zoom, drift: DEF.drift, timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, A: 0.72, wide: false },
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0, vx: 0, vy: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastU: -1, lastW: -1, touchSticky: false,
+  taps: [], tapN: 0, lastTapT: -99, lastAct: -99,
+  read: { conc: 0.3, dens: 0.4, act: 0, lam: 0, chaos: 0, gap: 0, uni: 0, hits: 0, rate: 0 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  warn: null
+};
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  ellipse: {
+    a: '타원 거울의 두 초점은 서로를 약속한다. 한 초점에서 뻗은 빛은 어느 벽에 부딪히든 반드시 다른 초점을 지난다. 출발점이 그 약속에서 벗어나는 순간, 빛은 제 접힌 자리 — 카우스틱 — 을 태우기 시작한다.',
+    b: '타원 경계 안에서 반사되는 240개의 광선 다발이다. 슬라이더 ECCENTRICITY e로 타원의 찌그러짐을 바꾸고, 빈 곳을 누르면 광원이 그 자리로 옮겨가며, 끌면 광원에서 손끝 방향으로 발사 각도가 조준된다. 광원이 초점에 가까울수록 빛은 반대쪽 초점에 모여 타오르고, 벗어날수록 반사된 광선들의 포락선(카우스틱)이 뾰족한 곡선으로 피어오른다. 오른쪽(모바일에서는 위)의 막대는 거울 둘레의 반사 밀도이고, 넓은 화면의 아래 선은 카우스틱 집중도의 기록이다.'
+  },
+  stadium: {
+    a: '부니모비치의 경기장 안에서는 거의 모든 궤도가 카오스다. 같은 점에서 단 0.01라디안의 차이로 떠난 두 다발은 몇 번의 반사 만에 완전히 남남이 된다. 오직 벽을 정확히 직각으로 오가는 바운싱 볼 궤도만이 질서의 파편으로 남는다.',
+    b: '직선 벽과 반원이 이어진 스타디움 당구다. 슬라이더 ASPECT L/R로 직선 구간의 길이를 바꾼다. 무대를 누르면 그 자리에서 두 광선 다발이 발사되고, 끌면 조준각이 돌아간다. 정밀 제어의 Δθ₀는 두 다발의 미세한 초기 각도 차이다. 오른쪽(모바일은 위)의 그래프는 두 다발 중심의 거리를 반사 횟수에 대해 로그로 그린 것으로, 직선이면 지수적 발산이고 그 기울기가 λ다. 조준각을 위아래 수직에 맞추면 두 다발이 하나로 겹쳐, 직선 구간을 영원히 오르내리는 바운싱 볼 궤도가 된다.'
+  },
+  sinai: {
+    a: '정사각 거울 방 한가운데 산란 기둥 하나. 빛은 벽과 기둥 사이를 끝없이 흩어지며, 벽에 닿는 매 순간의 (s, sin θ)가 위상 공간을 고르게 채워 간다. 카오스는 어디에도 치우치지 않고 모든 곳을 한 번씩 지난다.',
+    b: '사각 거울 방 가운데 볼록 원형 기둥을 세운 시나이 당구다. 슬라이더 PILLAR R로 기둥의 크기를 바꾼다. 무대를 누르면 그 자리에서 방 한가운데를 향한 광선 뭉치가 새로 발사된다(정밀 제어의 SPREAD는 뭉치의 부챗각). 광선 머리가 바깥 벽에 부딪힐 때마다 오른쪽(모바일은 위) 포앙카레 단면의 (s, sin θ)에 점이 하나씩 찍히고, 넓은 화면 아래 패널은 sin θ의 분포가 고른 균등 분포로 차오르는지 보여준다.'
+  }
+};
+const NOTE_LABEL = { ellipse: 'ECCENTRICITY e', stadium: 'ASPECT L/R', sinai: 'PILLAR R' };
+const NOTE_ARIA = { ellipse: '타원 이심률 e', stadium: '스타디움 직선부 길이비 L/R', sinai: '기둥 반지름 R' };
+const SEC_HEAD = {
+  ellipse: ['발사 방향', 'AIM', '0° – 360°', 'AIM'],
+  stadium: ['초기 각도차', 'Δ ANGLE', '0.002 – 0.040 rad', 'δ'],
+  sinai: ['부챗각', 'SPREAD', '±0.15 – ±1.20 rad', 'SPR']
+};
+const SEC_NOTE = {
+  ellipse: '광원에서 뻗는 240개 광선 다발의 중심 방향이다. 무대를 끌어도 같은 각도가 조준된다. 각도를 돌리면 다발이 타원 벽에 닿는 자리가 달라지며 카우스틱의 곡선도 함께 흔들린다.',
+  stadium: '같은 점에서 떠나는 두 광선 다발(아이보리 A · 청동 B)의 중심 각도 차이다. 작게 둘수록 더 오래 같은 길을 가다가, 반원 벽에 부딪히는 순간부터 지수적으로 갈라진다. 수직(90°) 가까이 조준하면 두 다발이 겹쳐 바운싱 볼 궤도가 된다.',
+  sinai: '탭할 때 발사되는 광선 뭉치의 부챗각이다. 넓게 벌리면 뭉치가 기둥의 여러 높이를 동시에 스치며 위상 공간을 더 넓게 채운다.'
+};
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════
+   ribbons: polylines with width in CSS px; dots: (x, y, radius in device px, palette index, alpha). */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 4600, MAXP = 76000, MAXD = 7600;
+const DL = {
+  nR: 0, nP: 0, nD: 0,
+  P: new Float32Array(MAXP * 2),
+  off: new Int32Array(MAXR), len: new Int32Array(MAXR), wid: new Float32Array(MAXR), pal: new Uint8Array(MAXR), alp: new Float32Array(MAXR),
+  fl: new Uint8Array(MAXR),
+  D: new Float32Array(MAXD * 5)
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a, glowOff) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  DL.fl[i] = glowOff || 0;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.len[i] >= 5000 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 2; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  const o = DL.nP * 2; DL.P[o] = x0; DL.P[o + 1] = y0; DL.P[o + 2] = x1; DL.P[o + 3] = y1; DL.nP += 2;
+}
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return -1;
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * (k / segs); rbPt(i, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); }
+  return i;
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+
+/* shared panel chrome */
+function boxFrame(x, y, w, h, d, a) {
+  a = a == null ? 0.26 : a;
+  rbLine(0.85, 3, a, x, y, x + w, y);
+  rbLine(0.85, 3, a, x, y + h, x + w, y + h);
+  rbLine(0.85, 3, a * 0.7, x, y, x, y + h);
+  rbLine(0.85, 3, a * 0.7, x + w, y, x + w, y + h);
+}
+function drawBars(x, y, w, h, d, bins, n, hmax, hiPal, marks) {
+  const bw = w / n;
+  for (let i = 0; i < n; i++) {
+    const v = bins[i] / (hmax || 1); if (v <= 0.001) continue;
+    const bx = x + (i + 0.5) * bw, top = y + h * (1 - Math.min(1, v));
+    const pal = v > 0.55 ? (hiPal == null ? 1 : hiPal) : 2;
+    rbLine(Math.max(1.2, bw * 0.5), pal, 0.12 + 0.60 * Math.min(1, v), bx, y + h, bx, top);
+  }
+  const rid = rbStart(1.3, 0, 0.66);
+  for (let i = 0; i < n; i++) {
+    const a0 = bins[(i - 1 + n) % n], a1 = bins[i], a2 = bins[(i + 1) % n];
+    const v = (a0 + 2 * a1 + a2) / (4 * (hmax || 1));
+    rbPt(rid, x + (i + 0.5) * bw, y + h * (1 - Math.min(1, v)));
+  }
+  for (let t = 0; t <= 4; t++) { const tx = x + (t / 4) * w; rbLine(0.85, 3, 0.34, tx, y + h, tx, y + h + 4 * d); }
+  if (marks) for (let k = 0; k < marks.length; k++) {
+    const mx = x + marks[k] * w;
+    rbLine(0.95, 1, 0.55, mx, y + h, mx, y + h + 6 * d);
+    rbLine(0.8, 3, 0.10, mx, y, mx, y + h);
+  }
+}
+function drawSparkBox(x, y, w, h, d, hist, head, fill, hi, pal, ref) {
+  boxFrame(x, y, w, h, d, 0.26);
+  rbLine(0.85, 3, 0.10, x, y + h * 0.5, x + w, y + h * 0.5);
+  for (let t = 1; t <= 3; t++) rbLine(0.8, 3, 0.07, x, y + h * (1 - t / 4), x + w, y + h * (1 - t / 4));
+  if (ref != null && ref > 0) { const ry = y + h * (1 - clamp01(ref)); rbLine(0.9, 1, 0.5, x, ry, x + w, ry); }
+  const n = hist.length; if (fill < 2) return;
+  const rid = rbStart(1.45, pal == null ? 0 : pal, 0.86);
+  for (let k = 0; k < fill; k++) {
+    const idx = (head - fill + k + n * 2) % n;
+    const v = clamp01(hist[idx] / (hi || 1));
+    rbPt(rid, x + w - ((fill - 1 - k) / (n - 1)) * w, y + h * (1 - v));
+  }
+}
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+/* shared tap ripples — stored in CSS px of the viewport, drawn in device px */
+function tapRingDraw() {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let k = 0; k < tp.length; k++) {
+    const t = tp[k], age = S.tau - t.t0;
+    if (age < 0 || age > life) continue;
+    const r = (8 + 190 * age) * VW.dpr;
+    const al = t.amp * Math.exp(-age * 2.0) * 0.62;
+    if (al < 0.012) continue;
+    const cx = t.sx * VW.dpr, cy = t.sy * VW.dpr;
+    rbArc(cx, cy, r, r, 0, TAU, 40, 1.35, t.pal == null ? 1 : t.pal, al);
+    rbArc(cx, cy, r * 0.62, r * 0.62, 0, TAU, 28, 0.95, 0, al * 0.5);
+  }
+}
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   Two families of sound, both born from struck / bowed glass and wire:
+     · GLASS — an inharmonic stack of sine partials (1, 2.32, 3.86, 5.46) like a glass bowl rim;
+       it sings when the light is focused (a caustic that burns, a bouncing-ball orbit that stays one tone)
+       and fades when the light scatters.
+     · STRING — two detuned sawtooth wires through a low-pass: it widens and brightens with disorder
+       (scattered rays, the chaotic gap, an ergodic phase space filling up).
+   Every reflection, launch and tap rings a short glass bell; in SINAI each wall hit leaves a tiny tick. */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null, subGain = null;
+  let noiseSrc = null, noiseBP = null, noiseGain = null, clickNoise = null;
+  const GR = [1, 2.32, 3.86, 5.46];
+  const glass = [];
+  let s1 = null, s2 = null, strLP = null, strG = null, vib = null;
+  let lastTickT = 0, lastPingT = 0;
+
+  function mkPan(v) { try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = v; return p; } } catch (e) {} return null; }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeNoise() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 2), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = 0.96 * last + 0.08 * w; d[i] = last * 1.8; }
+    return b;
+  }
+  function makeClick() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 0.12), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, 2.6); }
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(3.4, 2.2);
+    revOut = ac.createGain(); revOut.gain.value = 0.46;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    const subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 150; subLP.Q.value = 0.6;
+    subLP.connect(subGain); subGain.connect(master);
+    [36.71, 49.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.36 : 0.5;
+      o.connect(g); g.connect(subLP); o.start();
+    });
+    for (let k = 0; k < GR.length; k++) {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = 146.83 * GR[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      const pan = mkPan([-0.3, 0.18, -0.46, 0.4][k]);
+      o.connect(g);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.6; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start();
+      glass.push({ o: o, g: g });
+    }
+    s1 = ac.createOscillator(); s1.type = 'sawtooth'; s1.frequency.value = 73.42;
+    s2 = ac.createOscillator(); s2.type = 'sawtooth'; s2.frequency.value = 110;
+    strLP = ac.createBiquadFilter(); strLP.type = 'lowpass'; strLP.frequency.value = 900; strLP.Q.value = 1.1;
+    strG = ac.createGain(); strG.gain.value = 0;
+    s1.connect(strLP); s2.connect(strLP); strLP.connect(strG);
+    strG.connect(master); const rs = ac.createGain(); rs.gain.value = 0.5; strG.connect(rs); rs.connect(revIn);
+    /* slow shimmer — the strings breathe slightly out of tune with one another */
+    vib = ac.createOscillator(); vib.type = 'sine'; vib.frequency.value = 0.11;
+    const vg = ac.createGain(); vg.gain.value = 4.5;
+    vib.connect(vg); vg.connect(s2.detune); vib.start();
+    s1.start(); s2.start();
+    noiseSrc = ac.createBufferSource(); noiseSrc.buffer = makeNoise(); noiseSrc.loop = true;
+    noiseBP = ac.createBiquadFilter(); noiseBP.type = 'bandpass'; noiseBP.frequency.value = 1400; noiseBP.Q.value = 0.9;
+    noiseGain = ac.createGain(); noiseGain.gain.value = 0;
+    noiseSrc.connect(noiseBP); noiseBP.connect(noiseGain); noiseGain.connect(master); noiseSrc.start();
+    clickNoise = makeClick();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  /* struck glass — three inharmonic partials, short attack, long exponential tail; delay in seconds */
+  function ping(freq, vol, panv, decay, delay) {
+    if (!api.on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), dur = decay || 1.6, v = vol == null ? 0.2 : vol;
+      const parts = [[1, 0.55, 1.0], [2.32, 0.22, 0.62], [3.86, 0.10, 0.34]];
+      const out = ac.createGain(); out.gain.value = 1;
+      const pan = mkPan(panv == null ? 0 : panv);
+      if (pan) { out.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.72; pan.connect(rs); rs.connect(revIn); }
+      else { out.connect(master); out.connect(revIn); }
+      for (let k = 0; k < parts.length; k++) {
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq * parts[k][0];
+        const g = ac.createGain(); g.gain.value = 0;
+        const d = Math.max(0.14, dur * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0006, t0 + d);
+        o.connect(g); g.connect(out);
+        o.start(t0); o.stop(t0 + d + 0.06);
+      }
+    } catch (e) {}
+  }
+  /* a small rolled chord when a new bundle is launched */
+  function chime(vol, panv) {
+    if (!api.on || !ac) return;
+    const R = S.mode === 'ellipse' ? 146.83 : (S.mode === 'stadium' ? 174.61 : 130.81);
+    const seq = [1, 1.5, 2.0];
+    for (let k = 0; k < seq.length; k++) ping(R * seq[k] * 2, (vol == null ? 0.16 : vol) * (0.8 - 0.15 * k), panv == null ? 0 : panv, 1.5, k * 0.055);
+  }
+  /* a single wall impact — a tiny bright tick */
+  function tick(freq, vol, panv) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, now = performance.now();
+      if (now - lastTickT < 55) return; lastTickT = now;
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq || 1900;
+      const g = ac.createGain(); g.gain.value = 0;
+      const v = vol == null ? 0.05 : vol;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0004, t + 0.11);
+      const pan = mkPan(panv == null ? 0 : panv);
+      if (pan) { o.connect(g); g.connect(pan); pan.connect(master); } else { o.connect(g); g.connect(master); }
+      g.connect(revIn);
+      o.start(t); o.stop(t + 0.16);
+    } catch (e) {}
+  }
+  /* a soft glass-dust sweep on a mode change or a dragged pillar */
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, d = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = clickNoise; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 700, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2600, t + d);
+      const g = ac.createGain(); g.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.13 : vol, t + d * 0.35); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+      ns.connect(bp); bp.connect(g); g.connect(master); g.connect(revIn);
+      ns.start(t, Math.random() * 0.03); ns.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read, mode = S.mode;
+      let conc, spread, energy, base;
+      if (mode === 'ellipse') {
+        conc = clamp01(R.conc == null ? 0.35 : R.conc); spread = 1 - conc; energy = clamp01(R.dens == null ? 0.4 : R.dens); base = 146.83;
+      } else if (mode === 'stadium') {
+        const chaos = clamp01(R.chaos == null ? 0.3 : R.chaos); spread = chaos; conc = 1 - chaos; energy = clamp01(R.gap == null ? 0.2 : R.gap); base = 174.61;
+      } else {
+        const uni = clamp01(R.uni == null ? 0.15 : R.uni); spread = uni; conc = 1 - uni; energy = clamp01(R.rate == null ? 0.3 : R.rate); base = 130.81;
+      }
+      const act = clamp01(R.act || 0);
+      const f0 = base * Math.pow(2, 0.06 * energy + 0.09 * conc + 0.04 * act);
+      for (let k = 0; k < GR.length; k++) {
+        glass[k].o.frequency.setTargetAtTime(f0 * GR[k], t, 0.22);
+        const g = k === 0 ? (0.075 + 0.17 * conc + 0.05 * energy) : (0.30 * Math.pow(conc, 1.5) / (k + 0.6));
+        glass[k].g.gain.setTargetAtTime(g, t, 0.25);
+      }
+      const sGain = 0.028 + 0.12 * spread + 0.075 * energy;
+      strG.gain.setTargetAtTime(sGain, t, 0.25);
+      strLP.frequency.setTargetAtTime(480 + 2300 * (0.40 * spread + 0.42 * energy + 0.18 * conc), t, 0.3);
+      s1.frequency.setTargetAtTime(f0 * 0.5, t, 0.25);
+      s2.frequency.setTargetAtTime(f0 * 0.75, t, 0.25);
+      subGain.gain.setTargetAtTime(0.055 + 0.055 * conc + 0.02 * energy, t, 0.3);
+      noiseGain.gain.setTargetAtTime(0.0025 + 0.05 * energy * (0.45 + 0.55 * spread) + 0.018 * act + 0.02 * spread * conc, t, 0.22);
+      noiseBP.frequency.setTargetAtTime(1100 + 3400 * (0.35 * spread + 0.65 * energy), t, 0.3);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; for (let k = 0; k < glass.length; k++) glass[k].g.gain.setTargetAtTime(0, t, 0.05); strG.gain.setTargetAtTime(0, t, 0.05); } } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock, ping: ping, chime: chime, tick: tick, whoosh: whoosh, frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ LAYOUT PLANS (CSS px) ═══════════════ */
+function planStage() { return { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) }; }
+const ELLAY = { valid: false, wide: false, stage: null, cx: 0, cy: 0, A: 0, B: 0, e: 0,
+  prof: { x: 0, y: 0, w: 0, h: 0 }, hist: { x: 0, y: 0, w: 0, h: 0 }, strip: { x: 0, y: 0, w: 0, h: 0 } };
+const SDLAY = { valid: false, wide: false, stage: null, cx: 0, cy: 0, Rp: 0, L: 1.2,
+  sep: { x: 0, y: 0, w: 0, h: 0 }, census: { x: 0, y: 0, w: 0, h: 0 }, strip: { x: 0, y: 0, w: 0, h: 0 } };
+const SNLAY = { valid: false, wide: false, stage: null, cx: 0, cy: 0, H: 0,
+  sect: { x: 0, y: 0, w: 0, h: 0 }, hist: { x: 0, y: 0, w: 0, h: 0 }, strip: { x: 0, y: 0, w: 0, h: 0 } };
+
+function planEllipse() {
+  const st = planStage(), Z = S.zoom, e = paramE(S.ecc), q = Math.sqrt(Math.max(0.0001, 1 - e * e));
+  if (st.h < 56 || st.w < 56) { ELLAY.valid = false; return null; }
+  const wide = st.w > st.h * 1.22;
+  ELLAY.wide = wide; ELLAY.stage = st; ELLAY.e = e;
+  if (wide) {
+    const Amax = Math.min(st.h * 0.455, st.w * 0.29);
+    const A = clamp(Amax * Z * 0.97, 26, Amax);
+    ELLAY.cx = st.w * 0.315; ELLAY.cy = st.y + st.h * 0.5; ELLAY.A = A; ELLAY.B = A * q;
+    const px = st.w * 0.60, pw = st.w * 0.355;
+    const ph1 = st.h * 0.40, ph2 = st.h * 0.26, py = st.y + st.h * 0.09;
+    ELLAY.prof = { x: px, y: py, w: pw, h: ph1 };
+    ELLAY.hist = { x: px, y: py + ph1 + st.h * 0.10, w: pw, h: ph2 };
+    ELLAY.strip = { x: 0, y: 0, w: 0, h: 0 };
+  } else {
+    const stripH = clamp(st.h * 0.072, 24, 42);
+    ELLAY.strip = { x: 16, y: st.y + 4, w: st.w - 32, h: stripH };
+    const areaY = st.y + stripH + 16, areaH = st.h - stripH - 20;
+    const Amax = Math.min(st.w * 0.5 - 16, (areaH * 0.5 - 4) / Math.max(0.25, q));
+    const A = clamp(Amax * Z * 0.98, 18, Amax);
+    ELLAY.cx = st.w * 0.5; ELLAY.cy = areaY + areaH * 0.5; ELLAY.A = A; ELLAY.B = A * q;
+    ELLAY.prof = { x: 0, y: 0, w: 0, h: 0 }; ELLAY.hist = { x: 0, y: 0, w: 0, h: 0 };
+  }
+  ELLAY.valid = true;
+  return ELLAY;
+}
+function planStadium() {
+  const st = planStage(), Z = S.zoom, L = paramAspect(S.lr), totW = L + 2;
+  if (st.h < 56 || st.w < 56) { SDLAY.valid = false; return null; }
+  const wide = st.w > st.h * 1.22;
+  SDLAY.wide = wide; SDLAY.stage = st; SDLAY.L = L;
+  if (wide) {
+    const RpMax = Math.min(st.h * 0.43, (st.w * 0.57) / totW);
+    const Rp = clamp(RpMax * Z * 0.97, 16, RpMax);
+    SDLAY.cx = st.w * 0.30; SDLAY.cy = st.y + st.h * 0.5; SDLAY.Rp = Rp;
+    const px = st.w * 0.60, pw = st.w * 0.355;
+    const ph1 = st.h * 0.42, ph2 = st.h * 0.27, py = st.y + st.h * 0.085;
+    SDLAY.sep = { x: px, y: py, w: pw, h: ph1 };
+    SDLAY.census = { x: px, y: py + ph1 + st.h * 0.095, w: pw, h: ph2 };
+    SDLAY.strip = { x: 0, y: 0, w: 0, h: 0 };
+  } else {
+    const stripH = clamp(st.h * 0.10, 34, 62);
+    SDLAY.strip = { x: 16, y: st.y + 2, w: st.w - 32, h: stripH };
+    const areaY = st.y + stripH + 14, areaH = st.h - stripH - 18;
+    const RpMax = Math.min((st.w * 0.5 - 16) / (totW / 2), (areaH * 0.5 - 6));
+    const Rp = clamp(RpMax * Z * 0.98, 11, RpMax);
+    SDLAY.cx = st.w * 0.5; SDLAY.cy = areaY + areaH * 0.5; SDLAY.Rp = Rp;
+    SDLAY.sep = { x: 0, y: 0, w: 0, h: 0 }; SDLAY.census = { x: 0, y: 0, w: 0, h: 0 };
+  }
+  SDLAY.valid = true;
+  return SDLAY;
+}
+function planSinai() {
+  const st = planStage(), Z = S.zoom;
+  if (st.h < 56 || st.w < 56) { SNLAY.valid = false; return null; }
+  const wide = st.w > st.h * 1.22;
+  SNLAY.wide = wide; SNLAY.stage = st;
+  if (wide) {
+    const Hmax = Math.min(st.h * 0.44, st.w * 0.27);
+    const H = clamp(Hmax * Z * 0.97, 18, Hmax);
+    SNLAY.cx = st.w * 0.30; SNLAY.cy = st.y + st.h * 0.5; SNLAY.H = H;
+    const px = st.w * 0.585, pw = st.w * 0.375;
+    SNLAY.sect = { x: px, y: st.y + st.h * 0.085, w: pw, h: st.h * 0.42 };
+    SNLAY.hist = { x: px, y: st.y + st.h * 0.585, w: pw, h: st.h * 0.26 };
+    SNLAY.strip = { x: 0, y: 0, w: 0, h: 0 };
+  } else {
+    const stripH = clamp(st.h * 0.115, 40, 72);
+    SNLAY.strip = { x: 16, y: st.y + 2, w: st.w - 32, h: stripH };
+    const areaY = st.y + stripH + 16, areaH = st.h - stripH - 20;
+    const Hmax = Math.min(st.w * 0.5 - 16, areaH * 0.5 - 4);
+    const H = clamp(Hmax * Z * 0.98, 16, Hmax);
+    SNLAY.cx = st.w * 0.5; SNLAY.cy = areaY + areaH * 0.5; SNLAY.H = H;
+    SNLAY.sect = { x: 0, y: 0, w: 0, h: 0 }; SNLAY.hist = { x: 0, y: 0, w: 0, h: 0 };
+  }
+  SNLAY.valid = true;
+  return SNLAY;
+}
+
+/* ═══════════════ MODE 1 · ELLIPSE — focal promise and the burning caustic ═══════════════
+   Ellipse x²/a² + y²/b² = 1 (a = 1, b = √(1 − e²), foci at ±e).
+   A fan of N = 240 rays departs a movable source S inside the mirror with half-angle HALF around the aim.
+   Each ray is traced through BOUNCES specular reflections   p' = p + t d,   d' = d − 2 (d·n) n,   n ∝ (x, y/b²).
+   · The envelope (caustic) of generation g is the tangency locus of the family of reflected lines
+     L_i(t) = P_i + t D_i :   t_i = −cross(P_i', D_i) / cross(D_i', D_i)   (finite differences over the fan index).
+     When the source sits on a focus every reflected line passes through the other focus, the envelope collapses
+     to that point and the caustic is a single blazing focus — the promise of the two points kept.
+   · Impact density: histogram of boundary hits over the eccentric anomaly; its peak/mean ratio feeds the sound.
+   · Caustic concentration: the tightest waist of the post-reflection beam (minimum RMS spread of the bundle at
+     equal arc distance d from each bounce point); a collapsed waist means focused light. */
+const EL = {
+  N: 240, BOUNCES: 4, HALF: 1.38, HB: 120,
+  defX: -0.44, defY: 0,
+  e: 0.72, b: 0.69, src: { x: -0.44, y: 0 }, srcSet: { x: -0.44, y: 0 },
+  aimSet: 0, off: 0, offPrev: 0, driftPhase: 0, driftAmp: 0, dirty: true, t: 0,
+  px: new Float32Array(240 * 5), py: new Float32Array(240 * 5), dx: new Float32Array(240 * 5), dy: new Float32Array(240 * 5),
+  cum: new Float32Array(240 * 5), total: new Float32Array(240),
+  env1x: new Float32Array(240), env1y: new Float32Array(240), env1v: new Uint8Array(240), env1n: 0,
+  env2x: new Float32Array(240), env2y: new Float32Array(240), env2v: new Uint8Array(240), env2n: 0,
+  hits: new Int32Array(120), hMax: 1, peak: 1, dens: 0, conc: 0.3, res: 0.2, focusX: 0, focusY: 0,
+  hist: new Float32Array(200), hHead: 0, hFill: 0, hAcc: 0
+};
+
+function elEnv(gen, outX, outY, outV) {
+  const N = EL.N, B = EL.BOUNCES, b = EL.b;
+  const px = EL.px, py = EL.py, dx = EL.dx, dy = EL.dy;
+  for (let i = 0; i < N; i++) outV[i] = 0;
+  let n = 0;
+  for (let i = 2; i < N - 2; i++) {
+    const r0 = i - 2, r1 = i + 2;
+    const b0 = r0 * (B + 1) + gen, b1 = r1 * (B + 1) + gen, bc = i * (B + 1) + gen;
+    const ppx = (px[b1] - px[b0]) * 0.25, ppy = (py[b1] - py[b0]) * 0.25;
+    const dpx = (dx[b1] - dx[b0]) * 0.25, dpy = (dy[b1] - dy[b0]) * 0.25;
+    const Dx = dx[bc], Dy = dy[bc];
+    const cr = dpx * Dy - dpy * Dx;
+    if (Math.abs(cr) < 0.02 * Math.hypot(ppx, ppy) + 1e-7) continue;
+    const tt = -(ppx * Dy - ppy * Dx) / cr;
+    if (!isFinite(tt) || Math.abs(tt) > 4) continue;
+    const X = px[bc] + tt * Dx, Y = py[bc] + tt * Dy;
+    if (X * X + (Y / b) * (Y / b) > 0.985) continue;
+    outX[i] = X; outY[i] = Y; outV[i] = 1; n++;
+  }
+  return n;
+}
+function elFocus() {
+  /* least-squares point closest to the whole first-generation reflected family:
+     the tighter the family closes on one point, the higher the caustic concentration (FOCUS). */
+  const N = EL.N, B = EL.BOUNCES;
+  let a11 = 0, a12 = 0, a22 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < N; i++) {
+    const idx = i * (B + 1) + 1;
+    const dx = EL.dx[idx], dy = EL.dy[idx];
+    const nx = -dy, ny = dx;
+    const d = nx * EL.px[idx] + ny * EL.py[idx];
+    a11 += nx * nx; a12 += nx * ny; a22 += ny * ny; b1 += nx * d; b2 += ny * d;
+  }
+  const det = a11 * a22 - a12 * a12;
+  if (Math.abs(det) < 1e-9) { EL.res = 1; EL.focusX = 0; EL.focusY = 0; EL.conc = 0; return; }
+  const fx = (b1 * a22 - b2 * a12) / det, fy = (a11 * b2 - a12 * b1) / det;
+  let s2 = 0;
+  for (let i = 0; i < N; i++) {
+    const idx = i * (B + 1) + 1;
+    const dx = EL.dx[idx], dy = EL.dy[idx];
+    const nx = -dy, ny = dx;
+    const dd = nx * (fx - EL.px[idx]) + ny * (fy - EL.py[idx]);
+    s2 += dd * dd;
+  }
+  const res = Math.sqrt(s2 / N);
+  EL.res = res; EL.focusX = fx; EL.focusY = fy;
+  EL.conc = clamp01(1 - res / 0.32);
+}
+function elTrace() {
+  const e = paramE(S.ecc), b = Math.sqrt(Math.max(1e-4, 1 - e * e));
+  EL.e = e; EL.b = b;
+  const N = EL.N, B = EL.BOUNCES, HB = EL.HB;
+  let sx = EL.srcSet.x, sy = EL.srcSet.y;
+  const rn = Math.hypot(sx, sy / b), lim = 0.84;
+  if (rn > lim) { const k = lim / rn; sx *= k; sy *= k; }
+  EL.src.x = sx; EL.src.y = sy;
+  EL.hits.fill(0);
+  const P = EL.px, Q = EL.py, DX = EL.dx, DY = EL.dy, CUM = EL.cum, TOT = EL.total;
+  for (let i = 0; i < N; i++) {
+    const ang = EL.aimSet + EL.off + EL.HALF * (2 * i / (N - 1) - 1);
+    let x = sx, y = sy, dx = Math.cos(ang), dy = Math.sin(ang);
+    const base = i * (B + 1);
+    P[base] = x; Q[base] = y; CUM[base] = 0; DX[base] = dx; DY[base] = dy;
+    let acc = 0;
+    for (let k = 0; k < B; k++) {
+      const Aq = dx * dx + dy * dy / (b * b);
+      const Bq = 2 * (x * dx + y * dy / (b * b));
+      const Cq = x * x + y * y / (b * b) - 1;
+      let disc = Bq * Bq - 4 * Aq * Cq; if (disc < 0) disc = 0;
+      const tt = (-Bq + Math.sqrt(disc)) / (2 * Aq);
+      x += tt * dx; y += tt * dy; acc += tt;
+      P[base + k + 1] = x; Q[base + k + 1] = y; CUM[base + k + 1] = acc;
+      let nx = x, ny = y / (b * b); const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      const dot = dx * nx + dy * ny;
+      dx -= 2 * dot * nx; dy -= 2 * dot * ny;
+      DX[base + k + 1] = dx; DY[base + k + 1] = dy;
+      let th = Math.atan2(y / b, x); if (th < 0) th += TAU;
+      let bi = Math.floor(th / TAU * HB); if (bi >= HB) bi = HB - 1; if (bi < 0) bi = 0;
+      EL.hits[bi]++;
+    }
+    TOT[i] = acc;
+  }
+  let mx = 0, sum = 0;
+  for (let k = 0; k < HB; k++) { const v = EL.hits[k]; sum += v; if (v > mx) mx = v; }
+  EL.hMax = mx || 1;
+  const mean = sum / HB;
+  EL.peak = mean > 0 ? mx / mean : 1;
+  EL.dens = clamp01(Math.log(Math.max(1, EL.peak)) / Math.log(16));
+  EL.env1n = elEnv(1, EL.env1x, EL.env1y, EL.env1v);
+  EL.env2n = elEnv(2, EL.env2x, EL.env2y, EL.env2v);
+  elFocus();
+  const R = S.read; R.conc = EL.conc; R.dens = EL.dens; R.peak = EL.peak;
+}
+function elInit(seed) {
+  EL.driftPhase = 0; EL.driftAmp = 0; EL.off = 0; EL.offPrev = 0;
+  if (seed) { EL.srcSet.x = EL.defX; EL.srcSet.y = EL.defY; EL.hist.fill(0); EL.hHead = 0; EL.hFill = 0; EL.hAcc = 0; EL.t = 0; }
+  EL.aimSet = S.aimE * TAU;
+  EL.dirty = true;
+  elTrace();
+  if (seed) { EL.hist.fill(EL.conc); EL.hHead = 0; EL.hFill = EL.hist.length; }
+  S.fade = Math.max(S.fade, 0.42);
+  S.read.act = 0;
+}
+function elStep(dtNat) {
+  const tgt = S.drift > 0.0005 ? S.drift : 0;
+  if (Math.abs(EL.driftAmp - tgt) > 1e-5) EL.driftAmp += (tgt - EL.driftAmp) * Math.min(1, dtNat * 2.4);
+  else EL.driftAmp = tgt;
+  if (EL.driftAmp > 0.0005) EL.driftPhase += dtNat * 0.52;
+  const off = Math.sin(EL.driftPhase) * 0.36 * EL.driftAmp;
+  if (Math.abs(off - EL.offPrev) > 2e-4 || EL.dirty) { EL.offPrev = off; EL.off = off; EL.dirty = false; elTrace(); }
+  EL.t += dtNat;
+  EL.hAcc += dtNat;
+  if (EL.hAcc >= 0.09) {
+    EL.hAcc -= 0.09;
+    EL.hist[EL.hHead] = EL.conc; EL.hHead = (EL.hHead + 1) % EL.hist.length; if (EL.hFill < EL.hist.length) EL.hFill++;
+  }
+  if (S.read.act > 0.0008) S.read.act *= Math.exp(-dtNat * 1.9); else S.read.act = 0;
+}
+function elTap(sxCss, syCss) {
+  const L = planEllipse(); if (!L) return false;
+  if (syCss < S.ui.top - 4 || syCss > S.ui.bot + 4) return false;
+  let u = (sxCss - L.cx) / L.A, v = (L.cy - syCss) / L.A;
+  const b = EL.b;
+  let rn = Math.hypot(u, v / b);
+  if (rn > 1.5) return false;
+  if (rn > 0.84) { const k = 0.84 / rn; u *= k; v *= k; }
+  EL.srcSet.x = u; EL.srcSet.y = v;
+  EL.dirty = true;
+  const pan = clamp((sxCss / Math.max(1, S.w) - 0.5) * 1.2, -0.7, 0.7);
+  SND.ping(293.66 * Math.pow(2, 0.5 * (u * 0.5 + 0.5) + 0.25 * (1 - v)), 0.2, pan, 1.5);
+  SND.whoosh(0.05, 900, 2400, 0.3);
+  return true;
+}
+function elDrag(sxCss, syCss) {
+  const L = planEllipse(); if (!L) return;
+  const ux = (sxCss - L.cx) / L.A, uy = (L.cy - syCss) / L.A;
+  const dx = ux - EL.src.x, dy = uy - EL.src.y;
+  if (dx * dx + dy * dy < 0.0009) return;
+  const aim = Math.atan2(dy, dx);
+  EL.aimSet = aim; S.aimE = ((aim % TAU) + TAU) % TAU / TAU;
+  EL.driftPhase = 0; EL.off = 0; EL.dirty = true;
+  paintSecUI();
+  S.lastMove = true;
+}
+
+/* ═══════════════ MODE 2 · STADIUM — Bunimovich stadium, exponential divergence of two bundles ═══════════════
+   Stadium: rectangle |x| ≤ L/2, |y| ≤ 1 capped by two unit semicircles at (±L/2, 0). Radius R = 1, L = ASPECT.
+   Boundary: two straight mirrors (|x| ≤ L/2, y = ±1) and two defocusing circular mirrors.
+   Two bundles A (aim) and B (aim + δ) depart the same point, each a thin fan of RAYS rays (half-angle FAN).
+   Separation D_n = |centroid_A(n) − centroid_B(n)| after n reflections; a line fit of ln D_n against n gives
+   the per-bounce Lyapunov exponent λ. Exactly vertical aim (|aim − π/2| < SNAP, inside the straight corridor)
+   snaps δ → 0: both bundles become the periodic bouncing-ball orbit — the fragment of order (λ = 0, no cap hit). */
+const SD = {
+  RAYS: 11, MID: 5, BOUNCES: 26, FAN: 0.0075, SNAP: 0.045, maxPairs: 4, NB: 96,
+  pairs: [], seq: 0, driftPhase: 0, driftAmp: 0, off: 0, offPrev: 0, t: 0,
+  census: new Int32Array(96), censusMax: 1, defX: -0.45, defY: -0.55
+};
+function sdInside(L, u, v) {
+  if (Math.abs(v) > 0.992) return false;
+  if (Math.abs(u) <= L / 2) return true;
+  const cx = u > 0 ? L / 2 : -L / 2;
+  const dx = u - cx;
+  return dx * dx + v * v <= 0.985;
+}
+function sdRay(L, x0, y0, ang, ax, ay, base, cums, kinds) {
+  const B = SD.BOUNCES;
+  let x = x0, y = y0, dx = Math.cos(ang), dy = Math.sin(ang);
+  let acc = 0;
+  ax[base] = x; ay[base] = y; cums[base] = 0; kinds[base] = 0;
+  for (let k = 1; k <= B; k++) {
+    let best = 1e9, nx = 0, ny = 1, kd = 0;
+    if (dy > 1e-13) { const t = (1 - y) / dy; if (t > 1e-9 && t < best) { const xh = x + t * dx; if (Math.abs(xh) <= L / 2 + 1e-9) { best = t; nx = 0; ny = 1; kd = 1; } } }
+    if (dy < -1e-13) { const t = (-1 - y) / dy; if (t > 1e-9 && t < best) { const xh = x + t * dx; if (Math.abs(xh) <= L / 2 + 1e-9) { best = t; nx = 0; ny = -1; kd = 1; } } }
+    for (let sgn = -1; sgn <= 1; sgn += 2) {
+      const cx0 = sgn * L / 2, ox = x - cx0, oy = y;
+      const bq = ox * dx + oy * dy, cq = ox * ox + oy * oy - 1;
+      const disc = bq * bq - cq;
+      if (disc < 0) continue;
+      const t = -bq + Math.sqrt(disc);
+      if (t <= 1e-9 || t >= best) continue;
+      const xh = x + t * dx;
+      if (sgn * (xh - cx0) >= -1e-7) { best = t; nx = xh - cx0; ny = y + t * dy; kd = 2; }
+    }
+    if (best > 1e8) { ax[base + k] = x; ay[base + k] = y; cums[base + k] = acc; kinds[base + k] = 0; continue; }
+    x += best * dx; y += best * dy; acc += best;
+    ax[base + k] = x; ay[base + k] = y; cums[base + k] = acc; kinds[base + k] = kd;
+    const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    const dot = dx * nx + dy * ny;
+    dx -= 2 * dot * nx; dy -= 2 * dot * ny;
+  }
+}
+function sdCensusBin(L, kind, xh, yh, nb) {
+  const total = 2 * L + 2 * Math.PI;
+  let s;
+  if (kind === 1) {
+    if (yh < 0) s = xh + L / 2;
+    else s = L + Math.PI + (L / 2 - xh);
+  } else if (xh >= 0) {
+    const phi = Math.atan2(yh, xh - L / 2);
+    s = L + (phi + Math.PI / 2);
+  } else {
+    let phi = Math.atan2(yh, xh + L / 2); if (phi < 0) phi += TAU;
+    s = 2 * L + Math.PI + (phi - Math.PI / 2);
+  }
+  let bi = Math.floor(s / total * nb); if (bi >= nb) bi = nb - 1; if (bi < 0) bi = 0;
+  return bi;
+}
+function sdTracePair(p, withDrift, doCensus) {
+  const L = paramAspect(S.lr), B = SD.BOUNCES, RAYS = SD.RAYS, MID = SD.MID;
+  const delta = paramDelta(S.delta);
+  p.L = L;
+  let aim = p.aim + (withDrift ? SD.off : 0);
+  let ball = false, dEff = delta;
+  if (L > 0.08 && Math.abs(p.x0) <= L / 2 - 0.02) {
+    if (Math.abs(wrapPi(aim - Math.PI / 2)) < SD.SNAP) { aim = Math.PI / 2; dEff = 0; ball = true; }
+    else if (Math.abs(wrapPi(aim + Math.PI / 2)) < SD.SNAP) { aim = -Math.PI / 2; dEff = 0; ball = true; }
+  }
+  p.aimEff = aim; p.deltaEff = dEff; p.ball = ball;
+  const n = RAYS * (B + 1);
+  if (!p.ax || p.ax.length !== n) {
+    p.ax = new Float32Array(n); p.ay = new Float32Array(n); p.bx = new Float32Array(n); p.by = new Float32Array(n);
+    p.ca = new Float32Array(n); p.cb = new Float32Array(n);
+    p.ka = new Uint8Array(n); p.kb = new Uint8Array(n);
+    p.D = new Float32Array(B + 1);
+  }
+  if (doCensus) SD.census.fill(0);
+  const FAN = SD.FAN;
+  for (let i = 0; i < RAYS; i++) {
+    const fa = FAN * (2 * i / (RAYS - 1) - 1);
+    sdRay(L, p.x0, p.y0, aim + fa, p.ax, p.ay, i * (B + 1), p.ca, p.ka);
+    sdRay(L, p.x0, p.y0, aim + dEff + fa, p.bx, p.by, i * (B + 1), p.cb, p.kb);
+  }
+  if (doCensus) {
+    for (let i = 0; i < RAYS; i++) {
+      const base = i * (B + 1);
+      for (let k = 1; k <= B; k++) {
+        if (p.ka[base + k]) SD.census[sdCensusBin(L, p.ka[base + k], p.ax[base + k], p.ay[base + k], SD.NB)]++;
+        if (p.kb[base + k]) SD.census[sdCensusBin(L, p.kb[base + k], p.bx[base + k], p.by[base + k], SD.NB)]++;
+      }
+    }
+  }
+  /* separation of the bundle-centre rays (the middle ray is the centre of the fan) */
+  const D = p.D; D[0] = 0;
+  const cbA = MID * (B + 1), cbB = MID * (B + 1);
+  for (let k = 1; k <= B; k++) D[k] = Math.hypot(p.ax[cbA + k] - p.bx[cbB + k], p.ay[cbA + k] - p.by[cbB + k]);
+  /* the exponential regime ends when the gap reaches the size of the room: fit up to the first crossing of 0.9 */
+  let last = B;
+  if (!ball) { for (let k = 1; k <= B; k++) { if (D[k] >= 0.9) { last = k; break; } } }
+  /* least-squares slope of ln D over the pre-saturation prefix */
+  let cnt = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  if (!ball) {
+    for (let k = 1; k <= last; k++) {
+      if (D[k] <= 1e-5) continue;
+      const yv = Math.log(D[k]);
+      cnt++; sx += k; sy += yv; sxx += k * k; sxy += k * yv;
+    }
+  }
+  let lam = 0;
+  if (cnt >= 4) {
+    const den = cnt * sxx - sx * sx;
+    if (den > 1e-9) lam = (cnt * sxy - sx * sy) / den;
+    if (lam < 0) lam = 0;
+  }
+  p.lam = ball ? 0 : lam; p.fitN = cnt; p.fitEnd = last;
+  p.fitA = cnt > 0 ? (sy - lam * sx) / cnt : 0;
+  /* did the centre ray ever touch a cap? (bouncing-ball check) */
+  let capHit = 0;
+  for (let k = 1; k <= B; k++) {
+    const x = p.ax[cbA + k];
+    if (Math.abs(x) > L / 2 + 1e-7) capHit++;
+  }
+  p.capHit = capHit;
+  if (doCensus) { let mx = 1; for (let k = 0; k < SD.NB; k++) if (SD.census[k] > mx) mx = SD.census[k]; SD.censusMax = mx; }
+  return p;
+}
+function sdInit() {
+  SD.pairs.length = 0; SD.seq = 0; SD.driftPhase = 0; SD.driftAmp = 0; SD.off = 0; SD.offPrev = 0; SD.t = 0;
+  SD.census.fill(0); SD.censusMax = 1;
+  sdLaunch(SD.defX, SD.defY, true);
+  S.fade = Math.max(S.fade, 0.40);
+  S.read.act = 0;
+}
+function sdTraceAll(census) {
+  const last = SD.pairs[SD.pairs.length - 1];
+  for (let i = 0; i < SD.pairs.length; i++) sdTracePair(SD.pairs[i], SD.pairs[i] === last, census !== false && SD.pairs[i] === last);
+}
+function sdLaunch(x0, y0, silent) {
+  const p = { x0: x0, y0: y0, aim: S.aimSd * TAU, t0: S.tau, id: ++SD.seq };
+  SD.driftPhase = 0;
+  sdTracePair(p, false, true);
+  SD.pairs.push(p);
+  if (SD.pairs.length > SD.maxPairs) SD.pairs.shift();
+  if (!silent) {
+    const pan = clamp((x0 / (p.L / 2 + 1)) * 0.6, -0.7, 0.7);
+    SND.chime(0.16, pan);
+    S.read.act = Math.min(1, (S.read.act || 0) + 0.35);
+  }
+  return p;
+}
+function sdStep(dtNat) {
+  const tgt = S.drift > 0.0005 ? S.drift : 0;
+  if (Math.abs(SD.driftAmp - tgt) > 1e-5) SD.driftAmp += (tgt - SD.driftAmp) * Math.min(1, dtNat * 2.4);
+  else SD.driftAmp = tgt;
+  if (SD.driftAmp > 0.0005) SD.driftPhase += dtNat * 0.52;
+  const latest = SD.pairs[SD.pairs.length - 1];
+  /* drift never pulls the aim off a vertical (bouncing-ball) setting — the periodic orbit is held still */
+  let held = false;
+  if (latest) {
+    const Lh = paramAspect(S.lr);
+    if (Lh > 0.08 && Math.abs(latest.x0) <= Lh / 2 - 0.02 &&
+        (Math.abs(wrapPi(latest.aim - Math.PI / 2)) < 0.30 || Math.abs(wrapPi(latest.aim + Math.PI / 2)) < 0.30)) held = true;
+  }
+  if (held) SD.driftPhase = 0;
+  SD.off = held ? 0 : Math.sin(SD.driftPhase) * 0.55 * SD.driftAmp;
+  if (latest && (Math.abs(SD.off - SD.offPrev) > 2e-4 || latest.dirty)) {
+    SD.offPrev = SD.off; latest.dirty = false;
+    sdTracePair(latest, true, true);
+  }
+  SD.t += dtNat;
+  const R = S.read;
+  if (latest) {
+    R.lam = latest.lam; R.Dn = latest.D[SD.BOUNCES]; R.ball = latest.ball;
+    R.chaos = latest.ball ? 0 : clamp01(latest.lam / 0.55);
+    R.gap = clamp01(latest.D[SD.BOUNCES] / 1.4);
+  }
+  if (R.act > 0.0008) R.act *= Math.exp(-dtNat * 1.9); else R.act = 0;
+}
+function sdTap(sxCss, syCss) {
+  const L = planStadium(); if (!L) return false;
+  if (syCss < S.ui.top - 4 || syCss > S.ui.bot + 4) return false;
+  let u = (sxCss - L.cx) / L.Rp, v = (L.cy - syCss) / L.Rp;
+  if (Math.abs(u) > 1.7 + L.L / 2 || Math.abs(v) > 1.6) return false;
+  for (let it = 0; it < 26 && !sdInside(L.L, u, v); it++) { u *= 0.94; v *= 0.94; }
+  if (!sdInside(L.L, u, v)) return false;
+  sdLaunch(u, v, false);
+  return true;
+}
+function sdDrag(sxCss, syCss) {
+  const L = planStadium(); if (!L) return;
+  const latest = SD.pairs[SD.pairs.length - 1]; if (!latest) return;
+  const u = (sxCss - L.cx) / L.Rp, v = (L.cy - syCss) / L.Rp;
+  const dx = u - latest.x0, dy = v - latest.y0;
+  if (dx * dx + dy * dy < 0.0016) return;
+  const aim = Math.atan2(dy, dx);
+  latest.aim = aim; S.aimSd = ((aim % TAU) + TAU) % TAU / TAU;
+  SD.driftPhase = 0; SD.off = 0; SD.offPrev = 0;
+  sdTracePair(latest, true, true);
+}
+
+/* ═══════════════ MODE 3 · SINAI — square mirror room with a convex mirror pillar, Birkhoff section ═══════════════
+   Room [−1, 1]², pillar |p| = r. A bunch of RAYS rays leaves the tap point aimed at the centre within ±SPREAD.
+   Each ray's head advances RATE collisions per natural second, tracing BOUNCES collisions against the four walls
+   and the pillar (specular: d' = d − 2 (d·n) n).
+   Every hit on an OUTER wall is recorded on the Birkhoff section (s, sin θ): s is the perimeter coordinate
+   (0..8, bottom → right → top → left) and sin θ the tangential momentum of the outgoing direction. The invariant
+   measure of the billiard is cos θ ds dθ = ds d(sin θ), so an ergodic section fills a UNIFORM rectangle in
+   (s, sin θ) — the histogram of sin θ flattened toward uniform is the visible proof. */
+const SN = {
+  RAYS: 20, BOUNCES: 34, RATE: 6.5, TAIL: 7, MAXB: 5, CAP: 1500, NB: 28,
+  bunches: [], buf: new Float32Array(1500 * 2), bhead: new Uint8Array(1500),
+  head: 0, fill: 0, bins: new Int32Array(28), uni: 0, hits: 0, seq: 0,
+  autoT: 0, driftPhase: 1.7, r: 0.24, t: 0
+};
+function snTraceBunch(b) {
+  const r = SN.r, RAYS = SN.RAYS, B = SN.BOUNCES;
+  b.rays = [];
+  const n = RAYS * (B + 1);
+  b.pts = new Float32Array(n * 2);
+  b.wall = new Uint8Array(n);
+  b.ss = new Float32Array(n);
+  b.pp = new Float32Array(n);
+  for (let i = 0; i < RAYS; i++) {
+    const ang = b.ang + b.spread * (2 * i / (RAYS - 1) - 1);
+    let x = b.x0, y = b.y0, dx = Math.cos(ang), dy = Math.sin(ang);
+    const base = i * (B + 1);
+    b.pts[base * 2] = x; b.pts[base * 2 + 1] = y;
+    for (let k = 1; k <= B; k++) {
+      let best = 1e9, kind = 0, nx = 0, ny = 0, sv = 0, pv = 0;
+      if (dx > 1e-13) { const t = (1 - x) / dx; if (t > 1e-9 && t < best) { const yh = y + t * dy; if (Math.abs(yh) <= 1 + 1e-9) { best = t; kind = 2; nx = -1; ny = 0; sv = 2 + (yh + 1); pv = dy; } } }
+      if (dx < -1e-13) { const t = (-1 - x) / dx; if (t > 1e-9 && t < best) { const yh = y + t * dy; if (Math.abs(yh) <= 1 + 1e-9) { best = t; kind = 2; nx = 1; ny = 0; sv = 6 + (1 - yh); pv = -dy; } } }
+      if (dy > 1e-13) { const t = (1 - y) / dy; if (t > 1e-9 && t < best) { const xh = x + t * dx; if (Math.abs(xh) <= 1 + 1e-9) { best = t; kind = 2; nx = 0; ny = -1; sv = 4 + (1 - xh); pv = -dx; } } }
+      if (dy < -1e-13) { const t = (-1 - y) / dy; if (t > 1e-9 && t < best) { const xh = x + t * dx; if (Math.abs(xh) <= 1 + 1e-9) { best = t; kind = 2; nx = 0; ny = 1; sv = xh + 1; pv = dx; } } }
+      const bq = x * dx + y * dy, cq = x * x + y * y - r * r;
+      if (bq < 0) {
+        const disc = bq * bq - cq;
+        if (disc >= 0) {
+          const t = -bq - Math.sqrt(disc);
+          if (t > 1e-9 && t < best) { best = t; kind = 1; nx = (x + t * dx) / r; ny = (y + t * dy) / r; }
+        }
+      }
+      if (best > 1e8) { b.pts[(base + k) * 2] = x; b.pts[(base + k) * 2 + 1] = y; continue; }
+      x += best * dx; y += best * dy;
+      b.pts[(base + k) * 2] = x; b.pts[(base + k) * 2 + 1] = y;
+      if (kind === 2) { b.wall[base + k] = 1; b.ss[base + k] = sv; b.pp[base + k] = clamp(pv, -1, 1); }
+      const dot = dx * nx + dy * ny;
+      dx -= 2 * dot * nx; dy -= 2 * dot * ny;
+    }
+  }
+  b.h = 0; b.emitted = 0; b.done = false;
+}
+function snPush(s, p) {
+  const cap = SN.CAP, h = SN.head;
+  if (SN.fill >= cap) SN.bins[SN.bhead[h]]--;
+  else SN.fill++;
+  SN.buf[h * 2] = s; SN.buf[h * 2 + 1] = p;
+  let bi = Math.floor((p + 1) * 0.5 * SN.NB); if (bi >= SN.NB) bi = SN.NB - 1; if (bi < 0) bi = 0;
+  SN.bhead[h] = bi; SN.bins[bi]++;
+  SN.head = (h + 1) % cap; SN.hits++;
+}
+function snUni() {
+  const fill = SN.fill; if (fill < 30) { SN.uni = 0; return; }
+  const u = fill / SN.NB;
+  let dev = 0; for (let i = 0; i < SN.NB; i++) dev += Math.abs(SN.bins[i] - u);
+  SN.uni = clamp01(1 - dev / (2 * fill * (1 - 1 / SN.NB)));
+}
+function snLaunch(x0, y0, silent) {
+  const r = SN.r;
+  x0 = clamp(x0, -0.94, 0.94); y0 = clamp(y0, -0.94, 0.94);
+  const rr = Math.hypot(x0, y0);
+  if (rr < r + 0.06) { const k = (r + 0.09) / Math.max(1e-4, rr); x0 *= k; y0 *= k; x0 = clamp(x0, -0.94, 0.94); y0 = clamp(y0, -0.94, 0.94); }
+  const ang = Math.atan2(-y0, -x0);
+  const b = { x0: x0, y0: y0, ang: ang, spread: paramSpread(S.spread), pal: (SN.seq % 2) ? 1 : 0, t0: S.tau, id: ++SN.seq, h: 0, emitted: 0, done: false };
+  snTraceBunch(b);
+  SN.bunches.push(b);
+  if (SN.bunches.length > SN.MAXB) SN.bunches.shift();
+  if (!silent) {
+    const pan = clamp(x0 * 0.7, -0.7, 0.7);
+    SND.chime(0.15, pan);
+    S.read.act = Math.min(1, (S.read.act || 0) + 0.3);
+  }
+  return b;
+}
+function snReset() {
+  SN.r = paramPillar(S.pillar);
+  SN.bunches.length = 0;
+  SN.head = 0; SN.fill = 0; SN.hits = 0; SN.bins.fill(0); SN.uni = 0;
+  SN.driftPhase = 1.7; SN.autoT = 3.6; SN.seq = 0; SN.t = 0;
+  snLaunch(-0.60, -0.46, true);
+  S.fade = Math.max(S.fade, 0.40);
+}
+function snRetraceAll() {
+  for (let i = 0; i < SN.bunches.length; i++) { const b = SN.bunches[i]; b.spread = paramSpread(S.spread); snTraceBunch(b); }
+  SN.head = 0; SN.fill = 0; SN.hits = 0; SN.bins.fill(0); SN.uni = 0;
+}
+function snStep(dtNat) {
+  const drift = S.drift;
+  SN.t += dtNat;
+  if (drift > 0.0005) {
+    SN.driftPhase += dtNat * (0.22 + 0.20 * drift);
+    SN.autoT -= dtNat * (0.55 + 0.9 * drift);
+    if (SN.autoT <= 0) {
+      SN.autoT = 4.2;
+      const phi = SN.driftPhase * 2.1 + 0.6;
+      const rad = 0.52 + 0.16 * Math.sin(phi * 0.63 + 1.1);
+      snLaunch(Math.cos(phi) * rad, Math.sin(phi) * rad, false);
+    }
+  }
+  let active = 0;
+  const stepH = dtNat * SN.RATE;
+  for (let bi = 0; bi < SN.bunches.length; bi++) {
+    const b = SN.bunches[bi];
+    if (b.done) continue;
+    b.h = Math.min(SN.BOUNCES, b.h + stepH);
+    const mNow = Math.floor(b.h + 1e-6);
+    if (mNow > b.emitted) {
+      for (let m = b.emitted + 1; m <= mNow; m++) {
+        for (let i = 0; i < SN.RAYS; i++) {
+          const idx = i * (SN.BOUNCES + 1) + m;
+          if (b.wall[idx]) snPush(b.ss[idx], b.pp[idx]);
+        }
+      }
+      /* a soft tick on the newest wall hits of the newest bunch */
+      if (bi === SN.bunches.length - 1) {
+        const m = mNow, i0 = Math.floor(Math.random() * SN.RAYS);
+        const idx = i0 * (SN.BOUNCES + 1) + m;
+        if (b.wall[idx]) SND.tick(1500 + 900 * b.ss[idx] / 8, 0.035, clamp((b.pts[idx * 2]) * 0.6, -0.6, 0.6));
+      }
+      b.emitted = mNow;
+    }
+    if (b.h >= SN.BOUNCES) b.done = true; else active++;
+  }
+  snUni();
+  const R = S.read;
+  R.uni = SN.uni; R.hits = SN.hits; R.rate = clamp01(active / 2);
+  if (R.act > 0.0008) R.act *= Math.exp(-dtNat * 1.9); else R.act = 0;
+}
+function snTap(sxCss, syCss) {
+  const L = planSinai(); if (!L) return false;
+  if (syCss < S.ui.top - 4 || syCss > S.ui.bot + 4) return false;
+  const u = (sxCss - L.cx) / L.H, v = (L.cy - syCss) / L.H;
+  if (Math.abs(u) > 1.2 || Math.abs(v) > 1.2) return false;
+  snLaunch(u, v, false);
+  return true;
+}
+
+/* ═══════════════ BUILDERS — turn simulation state into the display list (device px) ═══════════════ */
+function buildEllipse() {
+  const d = VW.dpr, L = planEllipse(); if (!L) return;
+  const cx = L.cx * d, cy = L.cy * d, A = L.A * d, B = L.B * d;
+  const e = EL.e, b = EL.b, N = EL.N, BN = EL.BOUNCES;
+  const X = (u) => cx + u * A, Y = (v) => cy - v * A;
+
+  /* degree ticks around the mirror, outside the wall */
+  for (let t = 0; t < 24; t++) {
+    const phi = t * TAU / 24, c = Math.cos(phi), s = Math.sin(phi);
+    const px = cx + c * A, py = cy - s * B;
+    let nx = c / A, ny = -s / B; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    const len = (t % 6 === 0 ? 11 : 6) * d;
+    rbLine(0.85, 3, t % 6 === 0 ? 0.34 : 0.20, px + nx * 6 * d, py + ny * 6 * d, px + nx * (6 * d + len), py + ny * (6 * d + len));
+  }
+  /* mirror wall — bright inner ellipse and a subtle outer twin */
+  rbArc(cx, cy, A, B, 0, TAU, 144, 1.25, 0, 0.84);
+  rbArc(cx, cy, A + 4.5 * d, B + 4.5 * d, 0, TAU, 144, 0.85, 3, 0.20);
+  /* major axis hairline */
+  rbLine(0.8, 3, 0.10, cx - A * 0.94, cy, cx + A * 0.94, cy);
+  /* foci */
+  const fx = A * e;
+  for (let k = -1; k <= 1; k += 2) {
+    const fxp = cx + k * fx, fyp = cy;
+    const rr = 5.2 * d;
+    rbLine(1.1, 1, 0.75, fxp - rr, fyp - rr, fxp, fyp - rr * 1.6); rbLine(1.1, 1, 0.75, fxp, fyp - rr * 1.6, fxp + rr, fyp - rr);
+    rbLine(1.1, 1, 0.75, fxp + rr, fyp + rr, fxp, fyp + rr * 1.6); rbLine(1.1, 1, 0.75, fxp, fyp + rr * 1.6, fxp - rr, fyp + rr);
+    rbLine(1.1, 1, 0.75, fxp - rr, fyp + rr, fxp - rr, fyp - rr); rbLine(1.1, 1, 0.75, fxp + rr, fyp - rr, fxp + rr, fyp + rr);
+    dlDot(fxp, fyp, 1.7 * d, 1, 0.92);
+  }
+  /* the ray fan */
+  const P = EL.px, Q = EL.py;
+  for (let i = 0; i < N; i++) {
+    const base = i * (BN + 1);
+    const rid = rbStart(0.5, 0, 0.2, (i % 3) !== 0 ? 1 : 2);
+    if (rid < 0) break;
+    for (let k = 0; k <= BN; k++) rbPt(rid, X(P[base + k]), Y(Q[base + k]));
+  }
+  /* caustic envelopes (1st and 2nd generation) */
+  for (let gen = 0; gen < 2; gen++) {
+    const ex = gen === 0 ? EL.env1x : EL.env2x, ey = gen === 0 ? EL.env1y : EL.env2y, ev = gen === 0 ? EL.env1v : EL.env2v;
+    const w = gen === 0 ? 1.9 : 1.1, pal = gen === 0 ? 1 : 4, al = gen === 0 ? 0.92 : 0.38;
+    let rid = -1, lx = 0, ly = 0;
+    for (let i = 0; i < N; i++) {
+      if (!ev[i]) { rid = -1; continue; }
+      const x = X(ex[i]), y = Y(ey[i]);
+      if (rid < 0 || Math.hypot(x - lx, y - ly) > A * 0.16) { rid = rbStart(w, pal, al); if (rid < 0) break; }
+      rbPt(rid, x, y);
+      lx = x; ly = y;
+      if (gen === 0 && (i % 3 === 0)) dlDot(x, y, 1.3 * d, 4, 0.52);
+    }
+  }
+  /* aim fan edges */
+  {
+    const a0 = EL.aimSet + EL.off - EL.HALF, a1 = EL.aimSet + EL.off + EL.HALF;
+    const sx = EL.src.x, sy = EL.src.y;
+    rbLine(0.85, 1, 0.26, X(sx), Y(sy), X(P[BN + 1]), Y(Q[BN + 1]));
+    rbLine(0.85, 1, 0.26, X(sx), Y(sy), X(P[(N - 1) * (BN + 1) + 1]), Y(Q[(N - 1) * (BN + 1) + 1]));
+    rbLine(1.0, 1, 0.30, X(sx), Y(sy), X(sx + Math.cos(EL.aimSet + EL.off) * 0.12), Y(sy + Math.sin(EL.aimSet + EL.off) * 0.12));
+    void a0; void a1;
+  }
+  /* source star */
+  {
+    const sx = X(EL.src.x), sy = Y(EL.src.y);
+    rbArc(sx, sy, 12 * d, 12 * d, 0, TAU, 24, 0.85, 0, 0.24);
+    rbArc(sx, sy, 6.6 * d, 6.6 * d, 0, TAU, 20, 1.15, 1, 0.72);
+    dlDot(sx, sy, 3.2 * d, 0, 0.98);
+  }
+  /* burning ember — where the reflected family closes tightest */
+  if (EL.conc > 0.14) {
+    const bx = X(EL.focusX), by = Y(EL.focusY);
+    dlDot(bx, by, 1.7 * d, 4, 0.30 + 0.5 * EL.conc);
+    rbArc(bx, by, (7 + 5 * EL.conc) * d, (7 + 5 * EL.conc) * d, 0, TAU, 20, 1.0, 1, 0.18 + 0.32 * EL.conc);
+  }
+  /* photons running along every ray */
+  {
+    const t = EL.t * 0.85;
+    for (let i = 0; i < N; i++) {
+      const base = i * (BN + 1), tot = EL.total[i];
+      const u = (t + i * 0.113) % (tot + 0.35);
+      if (u >= tot) continue;
+      let k = 0; while (k < BN - 1 && EL.cum[base + k + 1] < u) k++;
+      const c0 = EL.cum[base + k], c1 = EL.cum[base + k + 1];
+      const fr = c1 > c0 ? (u - c0) / (c1 - c0) : 0;
+      const x = lerp(P[base + k], P[base + k + 1], fr), y = lerp(Q[base + k], Q[base + k + 1], fr);
+      dlDot(X(x), Y(y), 1.15 * d, 4, 0.55);
+    }
+  }
+  tapRingDraw();
+
+  /* panels */
+  if (L.wide) {
+    const Pf = L.prof, hx = Pf.x * d, hy = Pf.y * d, hw = Pf.w * d, hh = Pf.h * d;
+    boxFrame(hx, hy, hw, hh, d, 0.26);
+    rbLine(0.8, 3, 0.08, hx, hy + hh * 0.5, hx + hw, hy + hh * 0.5);
+    drawBars(hx, hy, hw, hh, d, EL.hits, EL.HB, EL.hMax, 1, null);
+    const Hs = L.hist, sx = Hs.x * d, sy = Hs.y * d, sw = Hs.w * d, sh = Hs.h * d;
+    drawSparkBox(sx, sy, sw, sh, d, EL.hist, EL.hHead, EL.hFill, 1, 0, null);
+  } else {
+    const Ps = L.strip, sx = Ps.x * d, sy = Ps.y * d, sw = Ps.w * d, sh = Ps.h * d;
+    boxFrame(sx, sy, sw, sh, d, 0.26);
+    drawBars(sx, sy, sw, sh, d, EL.hits, EL.HB, EL.hMax, 1, null);
+  }
+}
+
+function sdBoundaryPath(X, Y, L) {
+  /* one closed ribbon around the stadium: bottom → right cap → top → left cap */
+  const rid = rbStart(1.2, 0, 0.82);
+  const nW = 10, nC = 30, h = L / 2;
+  rbPt(rid, X(-h), Y(-1));
+  for (let k = 1; k <= nW; k++) rbPt(rid, X(-h + L * k / nW), Y(-1));
+  for (let k = 1; k <= nC; k++) { const a = -Math.PI / 2 + Math.PI * k / nC; rbPt(rid, X(h + Math.cos(a)), Y(Math.sin(a))); }
+  for (let k = 1; k <= nW; k++) rbPt(rid, X(h - L * k / nW), Y(1));
+  for (let k = 1; k <= nC; k++) { const a = Math.PI / 2 + Math.PI * k / nC; rbPt(rid, X(-h + Math.cos(a)), Y(Math.sin(a))); }
+}
+function sdBoundaryGhost(X, Y, L, grow, alpha) {
+  const rid = rbStart(0.85, 3, alpha);
+  const nW = 10, nC = 30, h = L / 2;
+  rbPt(rid, X(-h - grow), Y(-1 - grow));
+  for (let k = 1; k <= nW; k++) rbPt(rid, X(-h - grow + (L + 2 * grow) * k / nW), Y(-1 - grow));
+  for (let k = 1; k <= nC; k++) { const a = -Math.PI / 2 + Math.PI * k / nC; rbPt(rid, X(h + Math.cos(a) * (1 + grow)), Y(Math.sin(a) * (1 + grow))); }
+  for (let k = 1; k <= nW; k++) rbPt(rid, X(h + grow - (L + 2 * grow) * k / nW), Y(1 + grow));
+  for (let k = 1; k <= nC; k++) { const a = Math.PI / 2 + Math.PI * k / nC; rbPt(rid, X(-h + Math.cos(a) * (1 + grow)), Y(Math.sin(a) * (1 + grow))); }
+}
+function buildStadium() {
+  const d = VW.dpr, L = planStadium(); if (!L) return;
+  const cx = L.cx * d, cy = L.cy * d, Rp = L.Rp * d, La = L.L;
+  const X = (u) => cx + u * Rp, Y = (v) => cy - v * Rp;
+  const BN = SD.BOUNCES, RAYS = SD.RAYS, MID = SD.MID;
+
+  sdBoundaryGhost(X, Y, La, 4.5 * d / Rp, 0.20);
+  sdBoundaryPath(X, Y, La);
+  /* junctions where the straight walls meet the caps */
+  for (let sx = -1; sx <= 1; sx += 2) for (let sy = -1; sy <= 1; sy += 2) {
+    rbLine(1.0, 1, 0.5, X(sx * La / 2), Y(sy), X(sx * (La / 2 - 0.05)), Y(sy));
+    dlDot(X(sx * La / 2), Y(sy), 1.7 * d, 1, 0.8);
+  }
+  /* the bouncing-ball orbit ghost: vertical through the middle of the straight corridor */
+  if (La > 0.08) {
+    const dashN = 13;
+    for (let k = 0; k < dashN; k++) {
+      const v0 = -1 + (2 / dashN) * k + 0.02, v1 = v0 + (2 / dashN) * 0.52;
+      rbLine(1.0, 1, 0.26, X(0), Y(v0), X(0), Y(v1));
+    }
+    dlDot(X(0), Y(-1), 1.6 * d, 1, 0.66); dlDot(X(0), Y(1), 1.6 * d, 1, 0.66);
+  }
+
+  const np = SD.pairs.length;
+  for (let pi = 0; pi < np; pi++) {
+    const p = SD.pairs[pi], isLast = pi === np - 1;
+    const age = np - 1 - pi;
+    const fade = isLast ? 1 : (age === 1 ? 0.62 : (age === 2 ? 0.42 : 0.28));
+    /* bundle fans */
+    for (let i = 0; i < RAYS; i++) {
+      const base = i * (BN + 1), mid = i === MID;
+      for (let side = 0; side < 2; side++) {
+        const ax = side === 0 ? p.ax : p.bx, ay = side === 0 ? p.ay : p.by;
+        const pal = side === 0 ? 0 : 1;
+        const rid = rbStart(mid ? 1.9 : 0.85, mid ? pal : 0, mid ? (side === 0 ? 0.60 : 0.84) * fade : (side === 0 ? 0.11 : 0.13) * fade, mid ? 2 : ((i & 1) ? 1 : 2));
+        if (rid < 0) break;
+        for (let k = 0; k <= BN; k++) rbPt(rid, X(ax[base + k]), Y(ay[base + k]));
+      }
+      if (mid) {
+        for (let k = 1; k <= BN; k++) {
+          dlDot(X(p.ax[base + k]), Y(p.ay[base + k]), 1.25 * d, 0, 0.5 * fade);
+          dlDot(X(p.bx[base + k]), Y(p.by[base + k]), 1.35 * d, 1, 0.62 * fade);
+        }
+      }
+    }
+    /* divergence rungs between the two centre rays (latest pair only) */
+    if (isLast) {
+      for (let k = 1; k <= BN; k++) {
+        if (p.D[k] < 0.02) continue;
+        rbLine(0.8, 1, 0.22, X(p.ax[MID * (BN + 1) + k]), Y(p.ay[MID * (BN + 1) + k]), X(p.bx[MID * (BN + 1) + k]), Y(p.by[MID * (BN + 1) + k]));
+      }
+    }
+    /* launch marker */
+    const lr = isLast ? 6.2 : 4.2;
+    rbArc(X(p.x0), Y(p.y0), lr * d, lr * d, 0, TAU, 20, 1.1, 1, 0.55 * fade);
+    dlDot(X(p.x0), Y(p.y0), (isLast ? 2.5 : 1.8) * d, 0, 0.95 * fade);
+  }
+  /* photons running along the newest pair */
+  if (np > 0) {
+    const p = SD.pairs[np - 1];
+    const sp = SD.t * 1.5;
+    for (let i = 0; i < RAYS; i++) {
+      const base = i * (BN + 1);
+      for (let side = 0; side < 2; side++) {
+        const ax = side === 0 ? p.ax : p.bx, ay = side === 0 ? p.ay : p.by, cm = side === 0 ? p.ca : p.cb;
+        const tot = cm[base + BN]; if (!(tot > 0)) continue;
+        const u = (sp + i * 0.21 + side * 0.63) % (tot + 0.45);
+        if (u >= tot) continue;
+        let k = 0; while (k < BN - 1 && cm[base + k + 1] < u) k++;
+        const c0 = cm[base + k], c1 = cm[base + k + 1];
+        const fr = c1 > c0 ? (u - c0) / (c1 - c0) : 0;
+        dlDot(X(lerp(ax[base + k], ax[base + k + 1], fr)), Y(lerp(ay[base + k], ay[base + k + 1], fr)), 1.15 * d, side === 0 ? 4 : 1, 0.6);
+      }
+    }
+  }
+  tapRingDraw();
+
+  /* separation log plot */
+  const drawSep = (bx, by, bw, bh) => {
+    boxFrame(bx, by, bw, bh, d, 0.26);
+    const yMin = Math.log10(0.003), yMax = Math.log10(2.6);
+    const Yp = (v) => by + bh * (1 - clamp01((Math.log10(Math.max(0.003, v)) - yMin) / (yMax - yMin)));
+    for (let g = -2; g <= 0; g++) {
+      const gy = by + bh * (1 - ((g - yMin) / (yMax - yMin)));
+      rbLine(0.8, 3, g === 0 ? 0.22 : 0.10, bx, gy, bx + bw, gy);
+      rbLine(0.85, 3, 0.30, bx - 4 * d, gy, bx, gy);
+    }
+    for (let t = 1; t < 8; t++) { const tx = bx + (t / 8) * bw; rbLine(0.8, 3, 0.08, tx, by, tx, by + bh); rbLine(0.85, 3, 0.28, tx, by + bh, tx, by + bh + 3.5 * d); }
+    if (np > 0) {
+      const p = SD.pairs[np - 1];
+      if (p.fitN >= 4 && p.lam > 0.01) {
+        const x0 = bx + (1 / BN) * bw, x1 = bx + (p.fitEnd / BN) * bw;
+        const d0 = Math.exp(p.fitA + p.lam * 1), d1 = Math.exp(p.fitA + p.lam * p.fitEnd);
+        rbLine(1.2, 1, 0.62, x0, Yp(d0), x1, Yp(d1));
+      }
+      const rid = rbStart(1.55, 0, 0.86);
+      let prevOk = true;
+      for (let k = 1; k <= BN; k++) {
+        const x = bx + (k / BN) * bw, y = Yp(p.D[k]);
+        if (prevOk) rbPt(rid, x, y); else { rbPt(rid, x, y); }
+        dlDot(x, y, (k === BN ? 2.6 : 1.5) * d, k === BN ? 1 : 0, k === BN ? 0.95 : 0.72);
+      }
+      if (p.ball) rbLine(1.4, 1, 0.55, bx, by + bh - 1.5 * d, bx + bw, by + bh - 1.5 * d);
+    }
+  };
+  if (L.wide) {
+    const Sx = L.sep;
+    drawSep(Sx.x * d, Sx.y * d, Sx.w * d, Sx.h * d);
+    const Cx = L.census, px = Cx.x * d, py = Cx.y * d, pw = Cx.w * d, ph = Cx.h * d;
+    boxFrame(px, py, pw, ph, d, 0.26);
+    const total = 2 * La + 2 * Math.PI;
+    const marks = [La / total, (La + Math.PI) / total, (2 * La + Math.PI) / total];
+    drawBars(px, py, pw, ph, d, SD.census, SD.NB, SD.censusMax, 1, marks);
+  } else {
+    const Sx = L.strip;
+    drawSep(Sx.x * d, Sx.y * d, Sx.w * d, Sx.h * d);
+  }
+}
+
+function snSectionPoint(s, p) { return [s, p]; }
+function drawSection(bx, by, bw, bh, d, compact) {
+  boxFrame(bx, by, bw, bh, d, 0.26);
+  rbLine(0.85, 3, 0.16, bx, by + bh * 0.5, bx + bw, by + bh * 0.5);
+  if (!compact) {
+    rbLine(0.8, 3, 0.07, bx, by + bh * 0.25, bx + bw, by + bh * 0.25);
+    rbLine(0.8, 3, 0.07, bx, by + bh * 0.75, bx + bw, by + bh * 0.75);
+  }
+  for (let k = 1; k <= 3; k++) {
+    const tx = bx + (k / 4) * bw;
+    rbLine(0.8, 3, 0.09, tx, by, tx, by + bh);
+    rbLine(0.85, 3, 0.30, tx, by + bh, tx, by + bh + (compact ? 3 : 4) * d);
+  }
+  rbLine(0.85, 3, 0.30, bx, by + bh, bx, by + bh + (compact ? 3 : 4) * d);
+  rbLine(0.85, 3, 0.30, bx + bw, by + bh, bx + bw, by + bh + (compact ? 3 : 4) * d);
+  const fill = SN.fill, head = SN.head, cap = SN.CAP;
+  const maxDots = compact ? 1000 : 1500;
+  const nShow = Math.min(fill, maxDots);
+  for (let k = 0; k < nShow; k++) {
+    const idx = (head - 1 - k + cap * 2) % cap;
+    const s = SN.buf[idx * 2], p = SN.buf[idx * 2 + 1];
+    const x = bx + (s / 8) * bw, y = by + (1 - (p + 1) * 0.5) * bh;
+    const t = 1 - k / Math.max(1, nShow);
+    const a = 0.16 + 0.80 * Math.pow(t, 1.4);
+    const pal = k < fill * 0.14 ? 4 : (k < fill * 0.5 ? 1 : 2);
+    dlDot(x, y, (0.95 + 0.55 * t) * d, pal, a);
+  }
+}
+function buildSinai() {
+  const d = VW.dpr, L = planSinai(); if (!L) return;
+  const cx = L.cx * d, cy = L.cy * d, H = L.H * d, r = SN.r;
+  const X = (u) => cx + u * H, Y = (v) => cy - v * H;
+
+  /* square mirror room: bright wall + outer twin */
+  rbLine(1.25, 0, 0.84, cx - H, cy - H, cx + H, cy - H);
+  rbLine(1.25, 0, 0.84, cx - H, cy + H, cx + H, cy + H);
+  rbLine(1.25, 0, 0.84, cx - H, cy - H, cx - H, cy + H);
+  rbLine(1.25, 0, 0.84, cx + H, cy - H, cx + H, cy + H);
+  const o = H + 4.5 * d;
+  rbLine(0.85, 3, 0.20, cx - o, cy - o, cx + o, cy - o);
+  rbLine(0.85, 3, 0.20, cx - o, cy + o, cx + o, cy + o);
+  rbLine(0.85, 3, 0.20, cx - o, cy - o, cx - o, cy + o);
+  rbLine(0.85, 3, 0.20, cx + o, cy - o, cx + o, cy + o);
+  /* corner brackets */
+  for (let su = -1; su <= 1; su += 2) for (let sv = -1; sv <= 1; sv += 2) {
+    const px = X(su), py = Y(sv);
+    rbLine(1.0, 1, 0.55, px, py, px - su * 9 * d, py);
+    rbLine(1.0, 1, 0.55, px, py, px, py - sv * 9 * d);
+    dlDot(px, py, 1.8 * d, 1, 0.85);
+  }
+  /* convex mirror pillar — bronze ring, inner rings, graduation ticks, a specular glint */
+  const pr = r * H;
+  rbArc(cx, cy, pr, pr, 0, TAU, 80, 1.4, 1, 0.88);
+  rbArc(cx, cy, pr * 0.80, pr * 0.80, 0, TAU, 56, 0.8, 1, 0.22);
+  rbArc(cx, cy, pr * 0.54, pr * 0.54, 0, TAU, 40, 0.8, 1, 0.12);
+  for (let t = 0; t < 16; t++) {
+    const a = t * TAU / 16;
+    rbLine(0.85, 1, 0.24, cx + Math.cos(a) * pr * 0.84, cy + Math.sin(a) * pr * 0.84, cx + Math.cos(a) * pr * 0.96, cy + Math.sin(a) * pr * 0.96);
+  }
+  rbArc(cx, cy, pr * 0.94, pr * 0.94, Math.PI * 1.06, Math.PI * 1.42, 16, 1.9, 0, 0.55);
+
+  /* bunches */
+  const nb = SN.bunches.length, BN = SN.BOUNCES, RAYS = SN.RAYS;
+  for (let bi = 0; bi < nb; bi++) {
+    const b = SN.bunches[bi], isLast = bi === nb - 1;
+    const age = nb - 1 - bi;
+    const dim = age === 0 ? 1 : (age === 1 ? 0.66 : (age === 2 ? 0.45 : 0.30));
+    const pal = b.pal, pts = b.pts;
+    for (let i = 0; i < RAYS; i++) {
+      const base = i * (BN + 1);
+      if (b.done) {
+        const rid = rbStart(0.85, pal, (isLast ? 0.17 : 0.12) * dim, (i % 3) !== 0 ? 1 : 2);
+        for (let k = 0; k <= BN; k++) rbPt(rid, X(pts[(base + k) * 2]), Y(pts[(base + k) * 2 + 1]));
+      } else {
+        const h = b.h;
+        let k = Math.floor(h); if (k > BN - 1) k = BN - 1;
+        const frac = h - k;
+        const k0 = Math.max(0, k - SN.TAIL);
+        const hx = lerp(pts[(base + k) * 2], pts[(base + k + 1) * 2], frac);
+        const hy = lerp(pts[(base + k) * 2 + 1], pts[(base + k + 1) * 2 + 1], frac);
+        const rid = rbStart(1.15, pal, (0.40 + (isLast ? 0.12 : 0)) * dim, 2);
+        for (let m = k0; m <= k; m++) rbPt(rid, X(pts[(base + m) * 2]), Y(pts[(base + m) * 2 + 1]));
+        rbPt(rid, X(hx), Y(hy));
+        if (k0 > 0) {
+          const rid0 = rbStart(0.8, pal, 0.10 * dim, 2);
+          for (let m = 0; m <= k0; m += 1) rbPt(rid0, X(pts[(base + m) * 2]), Y(pts[(base + m) * 2 + 1]));
+        }
+        dlDot(X(hx), Y(hy), 1.9 * d, pal === 1 ? 4 : 0, 0.95 * dim);
+        for (let m = Math.max(1, k - 2); m <= k; m++) dlDot(X(pts[(base + m) * 2]), Y(pts[(base + m) * 2 + 1]), 1.4 * d, 1, 0.5 * dim);
+      }
+    }
+    if (isLast) {
+      const rx = X(b.x0), ry = Y(b.y0);
+      rbArc(rx, ry, 6.4 * d, 6.4 * d, 0, TAU, 20, 1.1, 1, 0.55);
+      dlDot(rx, ry, 2.4 * d, 0, 0.95);
+    }
+  }
+  tapRingDraw();
+
+  /* panels */
+  if (L.wide) {
+    const Se = L.sect;
+    drawSection(Se.x * d, Se.y * d, Se.w * d, Se.h * d, d, false);
+    const Hh = L.hist, hx = Hh.x * d, hy = Hh.y * d, hw = Hh.w * d, hh = Hh.h * d;
+    boxFrame(hx, hy, hw, hh, d, 0.26);
+    const NB = SN.NB;
+    let mx = 1; for (let i = 0; i < NB; i++) if (SN.bins[i] > mx) mx = SN.bins[i];
+    const bw = hw / NB, barW = Math.max(1.5, bw * 0.52);
+    for (let i = 0; i < NB; i++) {
+      const v = SN.bins[i] / mx; if (v <= 0.001) continue;
+      const bx = hx + (i + 0.5) * bw, top = hy + hh * (1 - v);
+      const pal = v > 0.55 ? 1 : 2;
+      rbLine(barW, pal, 0.14 + 0.60 * v, bx, hy + hh, bx, top);
+    }
+    if (SN.fill >= 30) {
+      const lu = (SN.fill / NB) / mx;
+      rbLine(1.1, 1, 0.72, hx, hy + hh * (1 - clamp01(lu)), hx + hw, hy + hh * (1 - clamp01(lu)));
+    }
+    for (let t = 0; t <= 4; t++) { const tx = hx + (t / 4) * hw; rbLine(0.85, 3, 0.30, tx, hy + hh, tx, hy + hh + 4 * d); }
+  } else {
+    const St = L.strip;
+    drawSection(St.x * d, St.y * d, St.w * d, St.h * d, d, true);
+  }
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 22 — 부딪혀 섞이는 빛 · Caustic Billiards 캔버스';
+const DIAG = { key: 'cb_diag', probeKey: 'cb_probe', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three rooms, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · a ⅓-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame with 'lighter' beside a 1/9-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0, bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0
+};
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 4;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+const DOT_ORDER = new Int32Array(MAXD);
+const DOT_CNT = new Int32Array(5 * 32);
+const DOT_POS = new Int32Array(5 * 32);
+function drawList(ctx, wMul, aMul, dotMul, dotGrow, glowSkip) {
+  const d = VW.dpr, P = DL.P;
+  const FL = DL.fl;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    if (glowSkip && FL && FL[i] === 1) continue;
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul * (!glowSkip && FL && FL[i] ? 0.55 : 1));
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  /* dots — batched by palette and alpha bucket so thousands of embers cost a handful of fills */
+  const nD = DL.nD; if (nD <= 0) return;
+  DOT_CNT.fill(0);
+  const D = DL.D;
+  for (let i = 0; i < nD; i++) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    DOT_CNT[(D[o + 3] | 0) * 32 + q]++;
+  }
+  let acc = 0;
+  for (let b = 0; b < 160; b++) { DOT_POS[b] = acc; acc += DOT_CNT[b]; }
+  if (acc === 0) return;
+  DOT_CNT.fill(0);
+  for (let i = 0; i < nD; i++) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    const b = (D[o + 3] | 0) * 32 + q;
+    DOT_ORDER[DOT_POS[b] + DOT_CNT[b]] = i; DOT_CNT[b]++;
+  }
+  for (let b = 0; b < 160; b++) {
+    const cnt = DOT_CNT[b]; if (!cnt) continue;
+    const pal = b >> 5, q = b & 31;
+    const a = (q + 0.5) / 32 * (aMul > 0 ? 1 : 1);
+    ctx.fillStyle = 'rgba(' + PALCSS[pal] + ',' + Math.min(1, a).toFixed(3) + ')';
+    ctx.beginPath();
+    const base = DOT_POS[b];
+    for (let k = 0; k < cnt; k++) {
+      const o = DOT_ORDER[base + k] * 5;
+      const rad = Math.max(0.6, D[o + 2] * dotMul + (dotGrow || 0));
+      const x = D[o], y = D[o + 1];
+      ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, TAU);
+    }
+    ctx.fill();
+  }
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  /* bloom pass: thick + dim in the 1/3 glow canvas, then 1/9 halo */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.13, 1.7, 0.8, true);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.48; x.drawImage(FB.glow, 0, 0, W, H);
+    x.globalAlpha = 0.26; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+  }
+  /* crisp pass at full device resolution, clipped to the stage rect */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  drawList(x, 1.0, 0.44, 0.64, 0.35);
+  x.restore();
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    /* ribbon: vUV.x = across (−1..1), vUV.y = true half-width in device px → 1 px analytic coverage */
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  /* geometry VAO: aPos(2) aCol(3) aUV(2) aKind(1) — stride 32 */
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && pre && blur && comp) {
+    G.prog = { geo: geo, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(170000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 170000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[DL.D[o + 3] | 0], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const L = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.25 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.52);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (the proven 15–19 pattern) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+
+
+
+/* ═══════════════ DOM ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const secTitle = $('#secTitle'), secUnit = $('#secUnit'), secSub = $('#secSub'), secLab = $('#secLab'), secRange = $('#secRange'), secVal = $('#secVal'), secNote = $('#secNote');
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'ellipse') {
+    const f = Math.round(EL.conc * 100), im = Math.round(EL.dens * 100);
+    if (compact) main = 'e <b>' + EL.e.toFixed(3) + '</b> · focus <b>' + f + '%</b> · impact <b>' + im + '%</b>';
+    else main = 'ELLIPSE · 240 rays · e <b>' + EL.e.toFixed(3) + '</b> · focus <b>' + f + '%</b> · impact <b>' + im + '%</b>';
+    hint = compact ? 'TAP · DRAG AIM' : 'TAP · MOVE SOURCE · DRAG · AIM';
+  } else if (S.mode === 'stadium') {
+    const p = SD.pairs[SD.pairs.length - 1];
+    if (p && p.ball) {
+      main = compact ? 'BALL · λ <b>0.00</b>' : 'BOUNCING-BALL · L/R <b>' + paramAspect(S.lr).toFixed(2) + '</b> · λ <b>0.00</b> · order';
+    } else if (p) {
+      const dn = p.D[SD.BOUNCES];
+      if (compact) main = 'L/R <b>' + paramAspect(S.lr).toFixed(2) + '</b> · λ <b>' + p.lam.toFixed(2) + '</b> · D <b>' + dn.toFixed(2) + '</b>';
+      else main = 'STADIUM · L/R <b>' + paramAspect(S.lr).toFixed(2) + '</b> · δ <b>' + paramDelta(S.delta).toFixed(3) + '</b> · λ <b>' + p.lam.toFixed(2) + '</b> · D<sub>26</sub> <b>' + dn.toFixed(2) + '</b>';
+    } else main = 'STADIUM · L/R <b>' + paramAspect(S.lr).toFixed(2) + '</b>';
+    hint = compact ? 'TAP · DRAG AIM' : 'TAP · LAUNCH · DRAG · AIM';
+  } else {
+    const u = Math.round(SN.uni * 100);
+    if (compact) main = 'r <b>' + SN.r.toFixed(3) + '</b> · pts <b>' + SN.fill + '</b> · uni <b>' + u + '%</b>';
+    else main = 'SINAI · r <b>' + SN.r.toFixed(3) + '</b> · hits <b>' + SN.fill + '</b> · uniform <b>' + u + '%</b>';
+    hint = compact ? 'TAP · LAUNCH' : 'TAP · LAUNCH BUNCH';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+/* main dial per mode */
+function modeParam() { return S.mode === 'ellipse' ? S.ecc : (S.mode === 'stadium' ? S.lr : S.pillar); }
+function setModeParam(v) { v = clamp01(v); if (S.mode === 'ellipse') S.ecc = v; else if (S.mode === 'stadium') S.lr = v; else S.pillar = v; }
+function modeValText() {
+  if (S.mode === 'ellipse') return 'e ' + paramE(S.ecc).toFixed(3);
+  if (S.mode === 'stadium') return 'L/R ' + paramAspect(S.lr).toFixed(2);
+  return 'r ' + paramPillar(S.pillar).toFixed(3);
+}
+/* second dial per mode */
+function modeParam2() { return S.mode === 'ellipse' ? S.aimE : (S.mode === 'stadium' ? S.delta : S.spread); }
+function setModeParam2(v) { v = clamp01(v); if (S.mode === 'ellipse') S.aimE = v; else if (S.mode === 'stadium') S.delta = v; else S.spread = v; }
+function modeValText2() {
+  if (S.mode === 'ellipse') return Math.round(S.aimE * 360) + '°';
+  if (S.mode === 'stadium') return 'δ ' + paramDelta(S.delta).toFixed(3);
+  return '±' + paramSpread(S.spread).toFixed(2);
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.value = Math.round(modeParam() * 100);
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  const hd = SEC_HEAD[S.mode];
+  secTitle.textContent = hd[0]; secUnit.textContent = hd[1]; secSub.textContent = hd[2]; secLab.textContent = hd[3];
+  secNote.textContent = SEC_NOTE[S.mode];
+  secRange.value = Math.round(modeParam2() * 100);
+  secRange.setAttribute('aria-label', hd[0]);
+  secVal.textContent = modeValText2();
+  setRangeFill(secRange);
+}
+function paintSecUI() {
+  secRange.value = Math.round(modeParam2() * 100);
+  secVal.textContent = modeValText2();
+  setRangeFill(secRange);
+}
+function paintDialUI() {
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  secRange.value = Math.round(modeParam2() * 100);
+  secVal.textContent = modeValText2();
+  setRangeFill(secRange);
+  hudCache = '';
+}
+
+function reseedMode() {
+  if (S.mode === 'ellipse') {
+    EL.aimSet = S.aimE * TAU; EL.dirty = true;
+    SND.whoosh(0.035, 1200, 2600, 0.28);
+  } else if (S.mode === 'stadium') {
+    sdTraceAll(true);
+  } else {
+    snReset();
+    SND.whoosh(0.08, 700, 2400, 0.42);
+  }
+  hudCache = '';
+  S.lastAct = performance.now();
+}
+function reseedMode2() {
+  if (S.mode === 'ellipse') {
+    EL.aimSet = S.aimE * TAU; EL.driftPhase = 0; EL.off = 0; EL.offPrev = 0; EL.dirty = true;
+  } else if (S.mode === 'stadium') {
+    sdTraceAll(true);
+  } else {
+    snRetraceAll();
+  }
+  hudCache = '';
+  S.lastAct = performance.now();
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function initModeState(m) {
+  if (m === 'ellipse') elInit(true);
+  else if (m === 'stadium') sdInit();
+  else snReset();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.34);
+  S.drag.down = false; S.drag.id = null;
+  S.taps.length = 0;
+  S.lastAct = performance.now();
+  initModeState(m);
+  SND.shift();
+  SND.whoosh(0.10, 600, 2200, 0.5);
+  syncUI();
+  measureUI();
+}
+
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  S.zoom = DEF.zoom;
+  S.taps.length = 0; S.lastTapT = -99;
+  S.fade = Math.max(S.fade, 0.45);
+  initModeState(S.mode);
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  S.ecc = DEF.ecc; S.lr = DEF.lr; S.pillar = DEF.pillar;
+  S.aimE = DEF.aimE; S.delta = DEF.delta; S.aimSd = DEF.aimSd; S.spread = DEF.spread;
+  S.drift = DEF.drift; S.note = DEF.note; S.timeScale = DEF.timeScale;
+  resetScene();
+  syncUI();
+}
+
+/* ═══════════════ pointer & taps ═══════════════ */
+function screenToStage(sx, sy) {
+  return [sx / Math.max(1, S.w), (sy - S.ui.top) / Math.max(1, S.ui.stageH)];
+}
+function addTap(sx, sy, amp, pal) {
+  const a = amp == null ? 1 : amp;
+  S.taps.unshift({ sx: sx, sy: sy, t0: S.tau, amp: a, pal: pal == null ? 1 : pal });
+  if (S.taps.length > NTAP) S.taps.length = NTAP;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+}
+function doTap(sx, sy) {
+  const stg = screenToStage(sx, sy);
+  if (stg[1] < -0.05 || stg[1] > 1.05) return false;
+  if (S.mode === 'ellipse') {
+    const ok = elTap(sx, sy);
+    if (ok) addTap(sx, sy, 1, 4);
+    hudCache = '';
+    return ok;
+  }
+  if (S.mode === 'stadium') {
+    const ok = sdTap(sx, sy);
+    if (ok) addTap(sx, sy, 1, 1);
+    hudCache = '';
+    return ok;
+  }
+  const ok = snTap(sx, sy);
+  if (ok) addTap(sx, sy, 1, 0);
+  hudCache = '';
+  return ok;
+}
+
+const ptr = S.ptr, DR = S.drag;
+function attachCanvasPointer(el) {
+  if (!el || el.__cbPtr) return;
+  el.__cbPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0; DR.vx = 0; DR.vy = 0; DR.lt = DR.t0;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    S.lastAct = DR.t0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const nowR = performance.now();
+      const dtt = Math.max(0.008, (nowR - DR.lt) / 1000); DR.lt = nowR;
+      DR.vx = lerp(DR.vx, dx / dtt, 0.55); DR.vy = lerp(DR.vy, dy / dtt, 0.55);
+      if (DR.moved > 8) {
+        if (S.mode === 'ellipse') elDrag(e.clientX, e.clientY);
+        else if (S.mode === 'stadium') sdDrag(e.clientX, e.clientY);
+        S.lastAct = nowR;
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR; S.lastAct = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const sinceMove = (performance.now() - (DR.lastMoveReal || DR.t0)) / 1000;
+    if (sinceMove > 0.14) { DR.vx = 0; DR.vy = 0; }
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; });
+
+function nudgeMain(delta) {
+  setModeParam(clamp01(modeParam() + delta));
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+}
+function nudgeSec(delta) {
+  setModeParam2(clamp01(modeParam2() + delta));
+  paintSecUI();
+  reseedMode2();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  setModeParam(v);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+});
+secRange.addEventListener('input', () => {
+  const v = clamp(+secRange.value, 0, 100) / 100;
+  setModeParam2(v);
+  secVal.textContent = modeValText2();
+  setRangeFill(secRange);
+  reseedMode2();
+});
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.70, 1.40);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  S.lastAct = performance.now();
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+    S.zoom = clamp(S.zoom * Math.pow(0.94, dir), 0.70, 1.40);
+    zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  } else {
+    nudgeMain(-dir * 0.05);
+  }
+  S.lastAct = performance.now();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('ellipse');
+  else if (e.key === '2') setMode('stadium');
+  else if (e.key === '3') setMode('sinai');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) nudgeSec(up ? stp : -stp);
+    else nudgeMain(up ? stp : -stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  const dtNat = dt * S.timeScale;
+  dlBegin();
+  if (S.mode === 'ellipse') { elStep(dtNat); buildEllipse(); }
+  else if (S.mode === 'stadium') { sdStep(dtNat); buildStadium(); }
+  else { snStep(dtNat); buildSinai(); }
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) refreshHud();
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('ecc')) S.ecc = clamp01(+qs.get('ecc'));
+    if (qs.has('aspect')) S.lr = clamp01(+qs.get('aspect'));
+    if (qs.has('lr')) S.lr = clamp01(+qs.get('lr'));
+    if (qs.has('pillar')) S.pillar = clamp01(+qs.get('pillar'));
+    if (qs.has('aim')) S.aimE = clamp01(+qs.get('aim'));
+    if (qs.has('delta')) S.delta = clamp01(+qs.get('delta'));
+    if (qs.has('spread')) S.spread = clamp01(+qs.get('spread'));
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.70, 1.40);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
+measureUI();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+initModeState(S.mode);
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  const cut = (arr, k) => arr.slice(-k);
+  const lk = SD.pairs[SD.pairs.length - 1];
+  return {
+    mode: S.mode, ecc: S.ecc, lr: S.lr, pillar: S.pillar, aimE: S.aimE, delta: S.delta, aimSd: S.aimSd, spread: S.spread,
+    zoom: S.zoom, drift: S.drift, timeScale: S.timeScale, note: S.note,
+    tau: +S.tau.toFixed(3), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready,
+    ui: Object.assign({}, S.ui),
+    read: Object.assign({}, S.read),
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    taps: S.taps.map((t) => ({ sx: Math.round(t.sx), sy: Math.round(t.sy), t0: +t.t0.toFixed(2), amp: t.amp })),
+    tapN: S.tapN,
+    ellipse: {
+      N: EL.N, e: +EL.e.toFixed(4), b: +EL.b.toFixed(4), conc: +EL.conc.toFixed(4), dens: +EL.dens.toFixed(4), peak: +EL.peak.toFixed(3),
+      res: +EL.res.toFixed(4), focusX: +EL.focusX.toFixed(4), focusY: +EL.focusY.toFixed(4), srcX: +EL.src.x.toFixed(4), srcY: +EL.src.y.toFixed(4), aimSet: +EL.aimSet.toFixed(4), off: +EL.off.toFixed(4),
+      env1n: EL.env1n, env2n: EL.env2n, hFill: EL.hFill, hMax: EL.hMax,
+      hitsMax: EL.hMax, hitsAt0: EL.hits[0]
+    },
+    stadium: {
+      pairs: SD.pairs.length, RAYS: SD.RAYS, BOUNCES: SD.BOUNCES, off: +SD.off.toFixed(4), censusMax: SD.censusMax,
+      latest: lk ? {
+        x0: +lk.x0.toFixed(4), y0: +lk.y0.toFixed(4), aim: +lk.aim.toFixed(4), aimEff: +lk.aimEff.toFixed(4), deltaEff: +lk.deltaEff.toFixed(4),
+        ball: lk.ball, lam: +lk.lam.toFixed(4), fitN: lk.fitN, fitEnd: lk.fitEnd, capHit: lk.capHit, L: +lk.L.toFixed(3),
+        D: Array.from(lk.D).map((v) => +v.toFixed(4)), DN: +lk.D[SD.BOUNCES].toFixed(4)
+      } : null
+    },
+    sinai: {
+      r: +SN.r.toFixed(4), fill: SN.fill, hits: SN.hits, uni: +SN.uni.toFixed(4), head: SN.head,
+      bunches: SN.bunches.length, autoT: +SN.autoT.toFixed(2),
+      list: SN.bunches.map((b) => ({ x0: +b.x0.toFixed(3), y0: +b.y0.toFixed(3), h: +b.h.toFixed(2), done: b.done, emitted: b.emitted, pal: b.pal })),
+      binsMax: Math.max.apply(null, Array.from(SN.bins))
+    },
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    sound: SND.describe(), aspect: S.aspect,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    dl: { ribbons: DL.nR, points: DL.nP, dots: DL.nD, verts: gvbN },
+    layout: {
+      el: { valid: ELLAY.valid, wide: ELLAY.wide, cx: ELLAY.cx, cy: ELLAY.cy, A: ELLAY.A, B: ELLAY.B, prof: ELLAY.prof, hist: ELLAY.hist, strip: ELLAY.strip },
+      sd: { valid: SDLAY.valid, wide: SDLAY.wide, cx: SDLAY.cx, cy: SDLAY.cy, Rp: SDLAY.Rp, L: SDLAY.L, sep: SDLAY.sep, census: SDLAY.census, strip: SDLAY.strip },
+      sn: { valid: SNLAY.valid, wide: SNLAY.wide, cx: SNLAY.cx, cy: SNLAY.cy, H: SNLAY.H, sect: SNLAY.sect, hist: SNLAY.hist, strip: SNLAY.strip }
+    }
+  };
+}
+window.__CB = {
+  S: S, DL: DL, EL: EL, SD: SD, SN: SN, ELLAY: ELLAY, SDLAY: SDLAY, SNLAY: SNLAY, G: G, SND: SND, FB: FB, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, elTap: elTap, sdTap: sdTap, snTap: snTap, elDrag: elDrag, sdDrag: sdDrag,
+  paramE: paramE, paramEp: paramEp, paramAspect: paramAspect, paramAspectp: paramAspectp, paramPillar: paramPillar, paramPillarp: paramPillarp,
+  paramDelta: paramDelta, paramDeltap: paramDeltap, paramSpread: paramSpread, paramSpreadp: paramSpreadp,
+  reseed: reseedMode, paintDialUI: paintDialUI,
+  setParam: function (v) { setModeParam(v); syncUI(); reseedMode(); },
+  setParam2: function (v) { setModeParam2(v); syncUI(); reseedMode2(); },
+  setE: function (e) { S.ecc = paramEp(e); syncUI(); reseedMode(); },
+  setLR: function (v) { S.lr = paramAspectp(v); syncUI(); reseedMode(); },
+  setPillar: function (r) { S.pillar = paramPillarp(r); syncUI(); reseedMode(); },
+  setAim: function (rad) { S.aimE = ((rad % TAU) + TAU) % TAU / TAU; syncUI(); reseedMode2(); },
+  setAimStadium: function (rad) { const p = SD.pairs[SD.pairs.length - 1]; if (!p) return; p.aim = rad; S.aimSd = ((rad % TAU) + TAU) % TAU / TAU; SD.driftPhase = 0; SD.off = 0; SD.offPrev = 0; sdTracePair(p, true, true); hudCache = ''; },
+  setDelta: function (d) { S.delta = paramDeltap(d); syncUI(); reseedMode2(); },
+  setSpread: function (s) { S.spread = paramSpreadp(s); syncUI(); reseedMode2(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.70, 1.40); syncUI(); },
+  setDrift: function (v) { S.drift = clamp01(+v); syncUI(); },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+
+</script>
+</body>
+</html>
