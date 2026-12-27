@@ -2116,8 +2116,43 @@ function initGL() {
   return false;
 }
 
-/* ═══════════════ Canvas2D fallback — the same three rooms, sampled on a coarse grid ═══════════════ */
-const FB = { c: null, x: null, w: 0, h: 0, dpr: 1.5, off: null, ox: null, img: null, bw: 0, bh: 0, block: 6, minBlock: 2, maxBlock: 12, ms: 16, acc: 0, n: 0 };
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView can refuse WebGL2 outright (getContext('webgl2') returns null on some devices), so this is
+   no longer a placeholder: it is a second renderer for the same three rooms, drawn as real vector paths.
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone); block down-sampling
+       is gone for good (`FB.block === 0`);
+     · a ⅓-resolution glow canvas (FB.glow) holds thick, low-alpha strokes, arcs and washes drawn with
+       'lighter'; it is upscaled once per frame with 'lighter' (plus a 1/9-resolution soft halo) — the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes (hairlines, rings, contour paths) are drawn
+       on the main canvas at full resolution.
+   Every room reads the same live state as the GL path: S.bend/phase/decay, S.shift/lean, S.zoom, S.taps,
+   S.ptr, SPEC.s32 (32-band spectrum), TUNINGS[S.tune].A (the five time-axis ratios).                    */
+const C2 = { ivory: '236,231,219', bronze: '198,157,107', silver: '180,174,164', slate: '106,104,110', ember: '224,186,138' };
+const c2a = (name, a) => 'rgba(' + C2[name] + ',' + (a <= 0 ? 0 : (a >= 1 ? 1 : a)).toFixed(3) + ')';
+
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2,
+  glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0,
+  fld: null, fx: null, fw: 0, fh: 0, fimg: null,     /* grid-resolution field image → soft antinode blooms */
+  bg: null, bgx: null, bgKey: '', bgZoom: -1, bands: null,
+  hx: null, hy: null, hn: 0, hstep: 0.001, hx0: 0, meanSp: 0.3,
+  ms: 16, ema: 16, n: 0, frames: 0,
+  block: 0,                                          /* 0 = no down-sampling: the canvas is full resolution */
+  lastMode: '', lastW: 0, lastH: 0
+};
+
+/* per-frame scratch shared between a room's glow pass and its crisp pass */
+const FR = { paths: null, rings: null, threads: null, pMain: null, pGnd: null, pSky: null, pNodal: null, yH0: 0, refl: 0.9 };
+
+/* contour extraction scratch (PHASE / ECHO) */
+const CT = {
+  V: new Float32Array(0), nx: 0, ny: 0,
+  ex: new Int32Array(0), px: new Float32Array(0), py: new Float32Array(0),
+  sa: new Int32Array(0), sb: new Int32Array(0),
+  adj1: new Int32Array(0), adj2: new Int32Array(0), vis: new Uint8Array(0),
+  chain: new Int32Array(0), fwd: new Int32Array(0), bwd: new Int32Array(0)
+};
 
 function start2D() {
   if (G.kind === 'canvas2d') return;
@@ -2129,32 +2164,99 @@ function start2D() {
   cv = c2;
   G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
   FB.c = c2;
-  try { FB.x = c2.getContext('2d'); } catch (e) { FB.x = null; }
-  FB.off = document.createElement('canvas');
-  FB.ox = FB.off.getContext('2d');
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  FB.fld = document.createElement('canvas'); FB.fx = FB.fld.getContext('2d');
+  FB.bg = document.createElement('canvas'); FB.bgx = FB.bg.getContext('2d');
   if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
   size2D();
 }
 function size2D() {
   if (!FB.c) return;
-  /* render at real device resolution (up to 2×) — the old 1.5 cap threw away every third device pixel */
+  /* render at real device resolution (dpr ≤ 2) — every device pixel is drawn; nothing is down-sampled */
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   FB.dpr = dpr;
   FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
   FB.c.width = FB.w; FB.c.height = FB.h;
-  /* sample budget: ~36k blocks on phones (≈3 CSS px at start), ~60k on wide screens; draw2D refines it every 8 frames */
-  const budget = S.w < 820 ? 36000 : 60000;
-  FB.block = Math.max(2, Math.round(Math.sqrt(FB.w * FB.h / budget)));
-  FB.minBlock = Math.max(2, Math.round(dpr));            /* 1 CSS px — never coarser-blocked than that when fast */
-  FB.maxBlock = Math.max(8, Math.round(8 * dpr));
-  FB.ms = 16; FB.n = 0;
-  layout2D();
+  /* bloom buffers: 1/3 for the glow, 1/9 for the soft halo */
+  FB.gsc = 3;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.ms = 16; FB.ema = 16; FB.n = 0; FB.frames = 0;
+  FB.lastMode = ''; FB.lastW = 0; FB.lastH = 0; FB.bgZoom = -1; FB.bgKey = '';
+  buildBackdrop(true);
 }
-function layout2D() {
-  FB.bw = Math.max(2, Math.ceil(FB.w / FB.block)); FB.bh = Math.max(2, Math.ceil(FB.h / FB.block));
-  FB.off.width = FB.bw; FB.off.height = FB.bh;
-  FB.img = FB.ox.createImageData(FB.bw, FB.bh);
+
+/* cached night backdrop + stage-edge fade bands (rebuilt on resize or zoom change) */
+function buildBackdrop(force) {
+  if (!FB.bg || !FB.bgx) return;
+  const st = S.ui, W = FB.w, H = FB.h;
+  const key = [S.w, S.h, Math.round(st.top), Math.round(st.bot)].join('|');
+  if (!force && key === FB.bgKey && Math.abs(S.zoom - FB.bgZoom) < 0.015) return;
+  FB.bgKey = key; FB.bgZoom = S.zoom;
+  FB.bg.width = W; FB.bg.height = H;
+  const bx = FB.bgx, sca = W / Math.max(1, S.w);
+  const cx = st.cx * sca, cy = st.cy * sca;
+  /* night gradient — a warm breath at the horizon, a cold floor below it */
+  const g = bx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgb(6,5,4)');
+  g.addColorStop(0.30, 'rgb(7,6,5)');
+  g.addColorStop(clamp01(cy / H - 0.04), 'rgb(10,8,6)');
+  g.addColorStop(clamp01(cy / H + 0.18), 'rgb(6,5,4)');
+  g.addColorStop(1, 'rgb(4,3,3)');
+  bx.fillStyle = g; bx.fillRect(0, 0, W, H);
+  /* warm centre wash */
+  const rr = Math.max(W, H) * 0.58;
+  const rg = bx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+  rg.addColorStop(0, 'rgba(74,44,22,0.10)');
+  rg.addColorStop(0.28, 'rgba(56,33,16,0.05)');
+  rg.addColorStop(0.60, 'rgba(30,18,9,0.02)');
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  bx.fillStyle = rg; bx.fillRect(0, 0, W, H);
+  /* vignette */
+  const vr = Math.hypot(W, H) * 0.60;
+  const vg = bx.createRadialGradient(W / 2, H / 2, vr * 0.55, W / 2, H / 2, vr);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+  bx.fillStyle = vg; bx.fillRect(0, 0, W, H);
+  /* stage-edge fade — the shader's vy = 1 - smoothstep(0.455, 0.56, |q.y|), drawn over the content */
+  FB.bands = [];
+  const K = Math.max(8, st.stageH) * sca * S.zoom;
+  const yA = 0.455 * K, yB = 0.56 * K;
+  const topA = Math.max(0, cy - yB), topB = Math.min(H, cy - yA);
+  const botA = Math.max(0, cy + yA), botB = Math.min(H, cy + yB);
+  const x = FB.x;
+  if (x) {
+    if (topB > topA + 0.5) {
+      if (topA > 0.5) FB.bands.push(['rgb(8,7,6)', 0, 0, W, topA]);
+      const tg = x.createLinearGradient(0, topA, 0, topB);
+      tg.addColorStop(0, 'rgba(8,7,6,1)'); tg.addColorStop(1, 'rgba(8,7,6,0)');
+      FB.bands.push([tg, 0, topA, W, topB - topA]);
+    } else if (topB > 0.5) {
+      FB.bands.push(['rgb(8,7,6)', 0, 0, W, Math.max(1, topA)]);
+    }
+    if (botB > botA + 0.5) {
+      if (botB < H - 0.5) FB.bands.push(['rgb(8,7,6)', 0, botB, W, H - botB]);
+      const bg2 = x.createLinearGradient(0, botA, 0, botB);
+      bg2.addColorStop(0, 'rgba(8,7,6,0)'); bg2.addColorStop(1, 'rgba(8,7,6,1)');
+      FB.bands.push([bg2, 0, botA, W, botB - botA]);
+    } else if (botA < H - 0.5) {
+      FB.bands.push(['rgb(8,7,6)', 0, Math.min(H - 1, botA), W, H - botA]);
+    }
+  }
 }
+
+/* q-space view — the same coordinate frame as the fragment shader: q = (frag − centre) / (stageH·zoom), y up */
+function view2D() {
+  const st = S.ui, zoom = S.zoom;
+  const sca = FB.w / Math.max(1, S.w);
+  const K = Math.max(8, st.stageH) * sca * zoom;      /* device px per q unit */
+  return { st: st, zoom: zoom, sca: sca, K: K, px: 1 / K, cx: st.cx * sca, cy: st.cy * sca, hw: (st.A * 0.5) / zoom };
+}
+
 function specAt2(xn) {
   const f = clamp(xn * 0.5 + 0.5, 0, 0.9999) * 31;
   const i = Math.floor(f), fr = f - i;
@@ -2179,205 +2281,819 @@ function horizonLine2(x, zoom) {
   }
   return y;
 }
-const P2 = (a, n) => Math.pow(Math.max(a, 0), n);
-function shade2D(sxCss, syCss) {
-  const zoom = S.zoom, st = S.ui;
-  const qx = (sxCss - st.cx) / (st.stageH * zoom), qy = -(syCss - st.cy) / (st.stageH * zoom);
-  const pix = 1 / (st.stageH * zoom);
-  const sm = pix * Math.max(2, FB.block * (S.w / Math.max(1, FB.w)));   /* one sample block in world units */
-  const tau = S.tau;
-  let r = 0, g = 0, b = 0;
-  const add = (cr, cg, cb, k) => { r += cr * k; g += cg * k; b += cb * k; };
 
-  if (S.mode === 'horizon') {
-    const halfW = st.A * 0.5;
-    const xn = qx / halfW;
-    const sp = specAt2(xn + S.shift * 0.85);
-    const yH = horizonLine2(qx, zoom);
-    const yH0 = horizonLine2(0, zoom);
-    const h = qy - yH;
-    const w = Math.max(pix * 1.15, 0.0016);
-    const hpos = Math.max(h, 0);
-    const skyGate = smoothstep(-0.002, 0.006, h);
-    const glow = Math.exp(-hpos / (0.032 + 0.050 * S.bend));
-    add(0.62, 0.36, 0.16, glow * (0.045 + 0.095 * SPEC.level + 0.085 * sp) * 0.55 * skyGate);
-    add(0.95, 0.86, 0.71, Math.exp(-hpos / 0.008) * 0.06 * skyGate);
-    const rc = Math.hypot(qx, qy - yH0);
-    const skyFade = 1 - smoothstep(0.55, 1.5, pix * 44);
-    const skyRing = P2(0.5 + 0.5 * Math.cos(rc * 44 - tau * 3.4), 30) * skyFade;
-    if (h > 0) add(0.74, 0.54, 0.35, skyRing * Math.exp(-rc * 3.4) * smoothstep(0, 0.02, h) * (0.06 + 0.13 * SPEC.level));
-    if (h < 0.004) {
-      const d = Math.max(-h, 0);
-      const dm = d + 0.022;
-      const K = 2.9;
-      const aS = qx / dm;
-      const la = aS * K;
-      const dA = ((la / TAU + 0.5) - Math.floor(la / TAU + 0.5) - 0.5) * TAU;
-      const pxA = pix * (K / dm) * Math.sqrt(1 + aS * aS);
-      const wA = Math.max(pxA * 1.2, sm * 1.15, 1e-4);
-      const fA = 1 - smoothstep(0.45, 0.85, pxA);
-      const lines = Math.exp(-Math.pow(dA / wA, 2)) * fA;
-      const cR = 18.0;
-      const ringPh = cR * Math.log(dm) + tau * 1.45;
-      const dR = ((ringPh / TAU + 0.5) - Math.floor(ringPh / TAU + 0.5) - 0.5) * TAU;
-      const pxR = pix * cR / dm;
-      const wR = Math.max(pxR * 1.2, sm * 1.15, 1e-4);
-      const fR = 1 - smoothstep(0.45, 0.85, pxR);
-      const rings = Math.exp(-Math.pow(dR / wR, 2)) * fR;
-      const bands = (0.5 + 0.5 * Math.cos(ringPh * 0.25 + 0.9)) * fR;
-      const att = Math.exp(-d * 1.9) * 0.78 + 0.22;
-      const refl = 0.50 + 0.72 * sp;
-      add(0.95, 0.86, 0.71, lines * att * (0.42 + 0.58 * refl) * 0.20);
-      add(0.76, 0.58, 0.40, rings * att * (0.45 + 0.55 * refl) * 0.34);
-      add(0.62, 0.36, 0.16, bands * att * 0.022);
-      add(0.62, 0.36, 0.16, Math.exp(-d / 0.034) * (0.050 + 0.10 * sp));
-    }
-    add(0.95, 0.86, 0.71, Math.exp(-Math.pow(h / w, 2)) * (0.72 + 0.28 * SPEC.level));
-    add(0.62, 0.36, 0.16, Math.exp(-Math.abs(h) / 0.012) * 0.10);
-    add(0.95, 0.86, 0.71, sp * sp * Math.exp(-Math.abs(h) / 0.024) * 0.18);
-    for (let k = 0; k < S.taps.length; k++) {
-      const tp = S.taps[k], age = tau - tp.t0;
-      if (age < 0 || age > tapLife()) continue;
-      const rr = Math.hypot(qx - tp.x * zoom, qy - tp.y * zoom);
-      const front = rr - 0.30 * age;
-      const wv = 0.010 + 0.0045 * age;
-      const env = tp.amp * Math.exp(-age * 0.50) * Math.exp(-Math.pow(front / 0.85, 2));
-      const ring = Math.exp(-Math.pow(front / wv, 2)) + 0.55 * Math.exp(-Math.pow((front + 0.050) / wv, 2)) + 0.30 * Math.exp(-Math.pow((front + 0.105) / wv, 2));
-      add(0.95 * 0.46 + 0.62 * 0.20, 0.86 * 0.46 + 0.36 * 0.20, 0.71 * 0.46 + 0.16 * 0.20, ring * env);
-      add(0.62, 0.36, 0.16, Math.exp(-rr * rr / (0.0009 + 0.0008 * age)) * Math.exp(-age * 1.1) * tp.amp * 0.30);
-    }
-    const dp = Math.hypot(qx - S.ptr.wx * zoom, qy - S.ptr.wy * zoom);
-    add(0.62 * 0.13 + 0.95 * 0.045, 0.36 * 0.13 + 0.86 * 0.045, 0.16 * 0.13 + 0.71 * 0.045, S.ptr.lit * Math.exp(-dp * dp / 0.0045));
-  } else if (S.mode === 'phase') {
-    const dp = Math.hypot(qx - S.ptr.wx * zoom, qy - S.ptr.wy * zoom);
-    const lens = S.ptr.lit * Math.exp(-Math.pow(dp / 0.17, 2)) * 2.3;
-    const phiRot = S.shift * 2.4 + 0.12 * tau * S.drift;
-    const det = 0.25 + 1.6 * S.phase;
-    const kk = TAU * (1.55 + 0.60 * S.lean);
-    const rr = Math.hypot(qx, qy), th = Math.atan2(qy, qx);
-    const RA = (TUNINGS[S.tune] || TUNINGS.just7).A;
-    const w0 = 0.50 + 0.90 * specAt2(-0.80), w1 = 0.50 + 0.90 * specAt2(-0.40), w2 = 0.50 + 0.90 * specAt2(0.00), w3 = 0.50 + 0.90 * specAt2(0.40), w4 = 0.50 + 0.90 * specAt2(0.80);
-    const a0 = phiRot + 0.35 * Math.sin(tau * 0.13), a1 = phiRot + 1.25663706 + 0.35 * Math.sin(tau * 0.13 + 1.9), a2 = phiRot + 2.51327412 + 0.35 * Math.sin(tau * 0.13 + 3.8);
-    let f = 0;
-    f += w0 * Math.cos((kk / 0.46) * (Math.cos(a0) * qx + Math.sin(a0) * qy) - (1.35 * Math.pow(RA[0], det) + 0.20) * tau + lens);
-    f += w1 * Math.cos((kk / 0.385) * (Math.cos(a1) * qx + Math.sin(a1) * qy) + (1.35 * Math.pow(RA[1], det) + 0.20) * tau + 1.7 - lens);
-    f += w2 * Math.cos((kk / 0.315) * (Math.cos(a2) * qx + Math.sin(a2) * qy) - (1.35 * Math.pow(RA[2], det) + 0.20) * tau + 3.4 + lens);
-    f += w3 * 0.90 * Math.cos((kk / 0.40) * rr - (1.35 * Math.pow(RA[3], det) + 0.20) * tau + 0.8 + lens);
-    f += w4 * 0.80 * Math.cos((kk / 0.285) * rr + (1.35 * Math.pow(RA[4], det) + 0.20) * tau + 2.3 - lens);
-    const wsum = w0 + w1 + w2 + 0.90 * w3 + 0.80 * w4;
-    for (let k = 0; k < S.taps.length; k++) {
-      const tp = S.taps[k], age = tau - tp.t0;
-      if (age < 0 || age > tapLife()) continue;
-      const dist = Math.hypot(qx - tp.x * zoom, qy - tp.y * zoom);
-      const front = dist - 0.26 * age, wv = 0.030 + 0.016 * age;
-      f += 2.2 * tp.amp * Math.exp(-age * 0.42) * Math.exp(-Math.pow(front / 0.85, 2)) * Math.exp(-Math.pow(front / wv, 2)) * Math.cos(front * 52);
-    }
-    f /= Math.max(1, wsum * 0.42);
-    const s2 = Math.abs(f);
-    const g2 = Math.max(0.052 + 0.065 * (1 - S.phase), sm * 0.70);
-    const nodal = Math.exp(-Math.pow(f / g2, 2));
-    const antin = P2(clamp(s2 / 1.60, 0, 1), 10);
-    const envQ = 1 / (1 + 0.85 * (qx * qx + qy * qy));
-    add(0.95, 0.86, 0.71, nodal * envQ * (0.50 + 0.26 * SPEC.level));
-    add(0.62, 0.36, 0.16, antin * envQ * (0.24 + 0.16 * SPEC.level));
-    add(0.34, 0.38, 0.45, 0.13 * P2(clamp(s2 - 0.55, 0, 1), 3) * envQ);
-    const r0 = 0.225, wR = Math.max(pix * 1.25, 0.0019);
-    const ringD = Math.exp(-Math.pow((rr - r0) / wR, 2));
-    const tick = P2(0.5 + 0.5 * Math.cos(th * 12 + phiRot * 2), 42) * Math.exp(-Math.pow((rr - r0) / 0.011, 2));
-    const inner = Math.exp(-Math.pow((rr - r0 * 0.52) / wR, 2)) * 0.45;
-    add(0.95, 0.86, 0.71, ringD * 0.50 + tick * 0.55 + inner * 0.26);
-    add(0.62, 0.36, 0.16, Math.exp(-Math.abs(rr - r0) / 0.014) * 0.10);
-    add(0.62 * 0.12 + 0.95 * 0.04, 0.36 * 0.12 + 0.86 * 0.04, 0.16 * 0.12 + 0.71 * 0.04, S.ptr.lit * Math.exp(-dp * dp / 0.02));
-  } else {
-    const R0 = 0.315;
-    const rr = Math.hypot(qx, qy), th = Math.atan2(qy, qx);
-    const dp = Math.hypot(qx - S.ptr.wx * zoom, qy - S.ptr.wy * zoom);
-    const jlike = (kr, m) => Math.cos(kr - m * 1.5707963 - 0.7853982) / Math.sqrt(Math.max(kr, 0.5));
-    const a0 = 0.62 + 0.80 * specAt2(-0.90), a1 = 0.52 + 0.85 * specAt2(-0.55), a2 = 0.46 + 0.85 * specAt2(-0.20), a3 = 0.42 + 0.85 * specAt2(0.15), a4 = 0.36 + 0.85 * specAt2(0.50), a5 = 0.30 + 0.85 * specAt2(0.85);
-    const rot = 0.10 * tau * S.drift + S.shift * 1.8;
-    const lean = 1.0 + 0.35 * S.lean;
-    let f = 0;
-    f += a0 * 1.15 * jlike(58.0 * rr * lean, 0.0) * Math.cos(tau * 0.92);
-    f += a1 * Math.cos(1.0 * (th - rot) + 0.4) * jlike(30.0 * rr * lean, 1.0) * Math.cos(tau * 1.10 + 0.6);
-    f += a2 * Math.cos(2.0 * (th - rot * 0.7) + 1.3) * jlike(40.0 * rr * lean, 2.0) * Math.cos(tau * 1.48 + 1.4);
-    f += a3 * Math.cos(3.0 * (th + rot * 0.5) + 2.6) * jlike(52.0 * rr * lean, 3.0) * Math.cos(tau * 1.92 + 2.2);
-    f += a4 * Math.cos(5.0 * (th - rot * 0.4) + 0.8) * jlike(66.0 * rr * lean, 5.0) * Math.cos(tau * 2.41 + 3.0);
-    f += a5 * Math.cos(8.0 * (th + rot * 0.3) + 3.1) * jlike(82.0 * rr * lean, 8.0) * Math.cos(tau * 2.93 + 3.8);
-    f += S.ptr.lit * 1.7 * Math.exp(-Math.pow(dp / 0.10, 2));
-    let halo = 0, tapRing = 0;
-    for (let k = 0; k < S.taps.length; k++) {
-      const tp = S.taps[k], age = tau - tp.t0;
-      if (age < 0 || age > tapLife()) continue;
-      const rt = Math.hypot(qx - tp.x * zoom, qy - tp.y * zoom);
-      const front = rt - 0.26 * age, wv = 0.011 + 0.0045 * age;
-      const env = tp.amp * Math.exp(-age * 0.55) * Math.exp(-Math.pow(front / 0.75, 2));
-      f += 2.4 * env * Math.exp(-Math.pow(front / wv, 2)) * Math.cos(front * 46);
-      tapRing += env * (Math.exp(-Math.pow(front / wv, 2)) + 0.45 * Math.exp(-Math.pow((front + 0.055) / wv, 2)));
-      halo += env * Math.exp(-rt * rt / (0.0014 + 0.0011 * age)) * 0.35;
-    }
-    const mIn = smoothstep(R0 + 0.003, R0 - 0.006, rr);
-    const g2 = Math.max(0.058 + 0.062 * (1 - S.decay), sm * 0.70);
-    const nodal = Math.exp(-Math.pow(f / g2, 2));
-    const antin = P2(clamp(Math.abs(f) / 2.8, 0, 1), 9);
-    const mc = 0.55 + 0.45 * smoothstep(0, R0, rr);
-    const kq = 0.24 * nodal + (0.20 + 0.12 * SPEC.level) * antin;
-    r += (0.95 * kq + 0.08 * 0.34 * antin) * mc * mIn + ((0.95 * 0.36 + 0.62 * 0.22) * tapRing * 0.55 + 0.62 * halo * 0.30) * mIn;
-    g += (0.86 * kq + 0.38 * 0.08 * antin) * mc * mIn + ((0.86 * 0.36 + 0.36 * 0.22) * tapRing * 0.55 + 0.36 * halo * 0.30) * mIn;
-    b += (0.71 * kq + 0.45 * 0.08 * antin) * mc * mIn + ((0.71 * 0.36 + 0.16 * 0.22) * tapRing * 0.55 + 0.16 * halo * 0.30) * mIn;
-    const wH = Math.max(pix * 1.25, 0.0018);
-    add(0.95, 0.86, 0.71, Math.exp(-Math.pow((rr - R0) / wH, 2)) * (0.58 + 0.24 * SPEC.level));
-    add(0.62, 0.36, 0.16, Math.exp(-Math.abs(rr - R0) / 0.014) * 0.13);
-    if (rr > R0) {
-      const outM = smoothstep(R0, R0 + 0.010, rr);
-      const outFade = 1 - smoothstep(0.55, 1.5, pix * 60);
-      const outRing = P2(0.5 + 0.5 * Math.cos((rr - R0) * 60 - tau * 4.2), 30) * outFade;
-      add(0.73, 0.52, 0.33, outRing * outM * Math.exp(-(rr - R0) * 7.0) * (0.11 + 0.15 * SPEC.level));
-      add(0.95, 0.86, 0.71, tapRing * outM * Math.exp(-(rr - R0) * 3.0) * 0.45);
-    }
-    add(0.62 * 0.12 + 0.95 * 0.045, 0.36 * 0.12 + 0.86 * 0.045, 0.16 * 0.12 + 0.71 * 0.045, S.ptr.lit * Math.exp(-dp * dp / 0.005));
+/* ── contour extraction (marching squares → chained polylines → one smoothed Path2D) ── */
+function ctEnsure(nx, ny) {
+  const nV = (nx + 1) * (ny + 1);
+  const nP = Math.max(128, nV * 2 + 16);
+  if (CT.V.length < nV) CT.V = new Float32Array(nV);
+  if (CT.ex.length < nP) {
+    CT.ex = new Int32Array(nP);
+    CT.px = new Float32Array(nP); CT.py = new Float32Array(nP);
+    CT.sa = new Int32Array(nP); CT.sb = new Int32Array(nP);
+    CT.adj1 = new Int32Array(nP); CT.adj2 = new Int32Array(nP);
+    CT.vis = new Uint8Array(nP);
+    CT.chain = new Int32Array(nP); CT.fwd = new Int32Array(nP); CT.bwd = new Int32Array(nP);
   }
-
-  /* stage vertical fade, spectrum lift, intro fade */
-  const vy = 1 - smoothstep(0.455, 0.56, Math.abs(qy));
-  const k = vy * (1 + 0.28 * SPEC.level) * clamp01(1 - S.fade);
-  r *= k; g *= k; b *= k;
-
-  /* ACES-ish tone + gamma + grain-ish dither */
-  const tm = (x) => { x = Math.max(0, x * 0.95); const y = Math.min(1, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)); return Math.pow(y, 1 / 2.2); };
-  const fade = clamp01(1 - S.fade);
-  const bgR = 0.0392, bgG = 0.0353, bgB = 0.0314;
-  return [
-    Math.round(255 * (bgR + (tm(r) - bgR) * fade)),
-    Math.round(255 * (bgG + (tm(g) - bgG) * fade)),
-    Math.round(255 * (bgB + (tm(b) - bgB) * fade))
-  ];
+  CT.nx = nx; CT.ny = ny;
+}
+function traceContours(V, nx, ny, x0, y0, dx, dy) {
+  ctEnsure(nx, ny);
+  const W1 = nx + 1, nV = W1 * (ny + 1), hN = nx * (ny + 1), exLen = hN + W1 * ny;
+  const ex = CT.ex, PX = CT.px, PY = CT.py, SA = CT.sa, SB = CT.sb;
+  ex.fill(-1, 0, exLen);
+  let np = 0, ns = 0;
+  function ept(id, ax, ay, av, bx, by, bv) {
+    let p = ex[id];
+    if (p < 0) {
+      p = np++;
+      const t = av / (av - bv);
+      PX[p] = ax + (bx - ax) * t; PY[p] = ay + (by - ay) * t;
+      ex[id] = p;
+    }
+    return p;
+  }
+  for (let j = 0; j < ny; j++) {
+    const r0 = j * W1, r1 = r0 + W1;
+    const ya = y0 + j * dy, yb = ya + dy;
+    const hB = j * nx, hT = (j + 1) * nx, vR = hN + j * W1;
+    for (let i = 0; i < nx; i++) {
+      const v00 = V[r0 + i], v10 = V[r0 + i + 1], v11 = V[r1 + i + 1], v01 = V[r1 + i];
+      const b00 = v00 > 0, b10 = v10 > 0, b11 = v11 > 0, b01 = v01 > 0;
+      const idx = (b00 ? 1 : 0) | (b10 ? 2 : 0) | (b11 ? 4 : 0) | (b01 ? 8 : 0);
+      if (idx === 0 || idx === 15) continue;
+      const xa = x0 + i * dx, xb = xa + dx;
+      const cB = b00 !== b10, cR = b10 !== b11, cT = b01 !== b11, cL = b00 !== b01;
+      const cnt = (cB ? 1 : 0) + (cR ? 1 : 0) + (cT ? 1 : 0) + (cL ? 1 : 0);
+      if (cnt === 2) {
+        let a = -1, b = -1;
+        if (cB) a = ept(hB + i, xa, ya, v00, xb, ya, v10);
+        if (cR) { const p = ept(vR + i + 1, xb, ya, v10, xb, yb, v11); if (a < 0) a = p; else b = p; }
+        if (cT) { const p = ept(hT + i, xa, yb, v01, xb, yb, v11); if (a < 0) a = p; else b = p; }
+        if (cL) { const p = ept(vR + i, xa, ya, v00, xa, yb, v01); if (a < 0) a = p; else b = p; }
+        SA[ns] = a; SB[ns] = b; ns++;
+      } else if (cnt === 4) {
+        const pB = ept(hB + i, xa, ya, v00, xb, ya, v10);
+        const pR = ept(vR + i + 1, xb, ya, v10, xb, yb, v11);
+        const pT = ept(hT + i, xa, yb, v01, xb, yb, v11);
+        const pL = ept(vR + i, xa, ya, v00, xa, yb, v01);
+        if (((v00 + v10 + v11 + v01) > 0) === b00) { SA[ns] = pB; SB[ns] = pL; ns++; SA[ns] = pT; SB[ns] = pR; ns++; }
+        else { SA[ns] = pB; SB[ns] = pR; ns++; SA[ns] = pT; SB[ns] = pL; ns++; }
+      }
+    }
+  }
+  const AD1 = CT.adj1, AD2 = CT.adj2, VIS = CT.vis;
+  AD1.fill(-1, 0, np); AD2.fill(-1, 0, np);
+  for (let s = 0; s < ns; s++) {
+    const a = SA[s], b = SB[s];
+    if (AD1[a] < 0) AD1[a] = s; else AD2[a] = s;
+    if (AD1[b] < 0) AD1[b] = s; else AD2[b] = s;
+  }
+  VIS.fill(0, 0, ns);
+  const chain = CT.chain, fwd = CT.fwd, bwd = CT.bwd;
+  const path = new Path2D();
+  for (let s0 = 0; s0 < ns; s0++) {
+    if (VIS[s0]) continue;
+    VIS[s0] = 1;
+    const a0 = SA[s0], b0 = SB[s0];
+    let nf = 0, nb = 0, cur = s0, pt = b0;
+    for (;;) {
+      const k1 = AD1[pt] === cur ? AD2[pt] : AD1[pt];
+      if (k1 < 0 || VIS[k1]) break;
+      VIS[k1] = 1;
+      const nxt = SA[k1] === pt ? SB[k1] : SA[k1];
+      fwd[nf++] = nxt; cur = k1; pt = nxt;
+    }
+    cur = s0; pt = a0;
+    for (;;) {
+      const k1 = AD1[pt] === cur ? AD2[pt] : AD1[pt];
+      if (k1 < 0 || VIS[k1]) break;
+      VIS[k1] = 1;
+      const nxt = SA[k1] === pt ? SB[k1] : SA[k1];
+      bwd[nb++] = nxt; cur = k1; pt = nxt;
+    }
+    const total = nb + 2 + nf;
+    if (total < 2) continue;
+    let m = 0;
+    for (let q = nb - 1; q >= 0; q--) chain[m++] = bwd[q];
+    chain[m++] = a0; chain[m++] = b0;
+    for (let q = 0; q < nf; q++) chain[m++] = fwd[q];
+    path.moveTo(PX[chain[0]], PY[chain[0]]);
+    if (total === 2) { path.lineTo(PX[chain[1]], PY[chain[1]]); continue; }
+    for (let q = 1; q < total - 1; q++) {
+      const c0 = chain[q], c1 = chain[q + 1];
+      path.quadraticCurveTo(PX[c0], PY[c0], (PX[c0] + PX[c1]) * 0.5, (PY[c0] + PY[c1]) * 0.5);
+    }
+    const cl = chain[total - 1];
+    path.lineTo(PX[cl], PY[cl]);
+  }
+  return path;
 }
 
-function draw2D() {
-  const x = FB.x; if (!x || !FB.img) return;
-  const t0 = performance.now();
-  const H = S.h, blk = FB.block;
-  const d = FB.img.data;
-  let p = 0;
-  for (let by = 0; by < FB.bh; by++) {
-    const sy = (by + 0.5) * blk * (H / FB.h);
-    for (let bx = 0; bx < FB.bw; bx++) {
-      const sx = (bx + 0.5) * blk * (S.w / FB.w);
-      const c = shade2D(sx, sy);
-      d[p++] = c[0]; d[p++] = c[1]; d[p++] = c[2]; d[p++] = 255;
+/* ═══════════════ HORIZON — night sky, horizon curve, isochrone ground, tap ripples ═══════════════ */
+function buildHorizon(v) {
+  const N = clamp(Math.round(S.w / 2.4), 96, 256);
+  if (!FB.hx || FB.hx.length < N + 1) { FB.hx = new Float32Array(N + 1); FB.hy = new Float32Array(N + 1); }
+  const maxX = v.hw * 1.03, step = (2 * maxX) / N;
+  const halfW = v.st.A * 0.5, sh = S.shift * 0.85;
+  let ms = 0;
+  for (let i = 0; i <= N; i++) {
+    const xi = -maxX + i * step;
+    FB.hx[i] = xi; FB.hy[i] = horizonLine2(xi, v.zoom);
+    ms += specAt2(xi / halfW + sh);
+  }
+  FB.hn = N; FB.hstep = step; FB.hx0 = -maxX; FB.meanSp = ms / (N + 1);
+}
+function hyAt(x) {
+  const f = (x - FB.hx0) / FB.hstep;
+  if (f <= 0) return FB.hy[0];
+  if (f >= FB.hn) return FB.hy[FB.hn];
+  const i = f | 0;
+  return FB.hy[i] + (FB.hy[i + 1] - FB.hy[i]) * (f - i);
+}
+function horizonPath(dy) {
+  const p = new Path2D(), N = FB.hn, d = dy || 0;
+  p.moveTo(FB.hx[0], FB.hy[0] + d);
+  for (let i = 1; i <= N; i++) p.lineTo(FB.hx[i], FB.hy[i] + d);
+  return p;
+}
+function horizonRegion(below) {
+  const p = new Path2D(), N = FB.hn, big = 2.4;
+  p.moveTo(FB.hx[0], FB.hy[0]);
+  for (let i = 1; i <= N; i++) p.lineTo(FB.hx[i], FB.hy[i]);
+  p.lineTo(FB.hx[N], below ? -big : big);
+  p.lineTo(FB.hx[0], below ? -big : big);
+  p.closePath();
+  return p;
+}
+function sampleTaps(v) {
+  /* active taps with their precomputed envelopes — shared by the three rooms */
+  const out = [], tau = S.tau, zoom = v.zoom, life = tapLife();
+  for (let k = 0; k < S.taps.length && out.length < NTAP; k++) {
+    const tp = S.taps[k], age = tau - tp.t0;
+    if (!(tp.amp > 0.001) || !(age >= 0 && age < life)) continue;
+    out.push({ x: tp.x * zoom, y: tp.y * zoom, age: age, amp: tp.amp });
+  }
+  return out;
+}
+
+function drawHorizon2(x, gx, v, part) {
+  const tau = S.tau, lv = SPEC.level, px = v.px, zoom = v.zoom, hw = v.hw;
+  if (part === 0) buildHorizon(v);
+  const N = FB.hn, hy = FB.hy, meanSp = FB.meanSp;
+  const yH0 = hyAt(0);
+  const refl = 0.5 + 0.72 * meanSp;
+  const taps = sampleTaps(v);
+  const K0 = 2.9;
+
+  if (part === 0) {
+    /* ────────── glow layer (1/3 resolution, additive) ────────── */
+    const pMain = horizonPath(0), pGnd = horizonRegion(true), pSky = horizonRegion(false);
+    FR.pMain = pMain; FR.pGnd = pGnd; FR.pSky = pSky; FR.yH0 = yH0; FR.refl = refl; FR.taps = taps;
+
+    /* the horizon's warm breath — stacked widths give a smooth gaussian-like falloff from the line.
+       sky side: a short breath; ground side: the deeper reflection the shader's ground wash gives. */
+    gx.save(); gx.clip(pSky);
+    gx.strokeStyle = c2a('bronze', 0.045 + 0.045 * lv); gx.lineWidth = 62 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('bronze', 0.056 + 0.050 * lv); gx.lineWidth = 34 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ember', 0.062 + 0.048 * lv); gx.lineWidth = 18 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ember', 0.070 + 0.048 * lv); gx.lineWidth = 9 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ivory', 0.16); gx.lineWidth = 5 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ivory', 0.30); gx.lineWidth = 2.6 * px; gx.stroke(pMain);
+    gx.restore();
+    gx.save(); gx.clip(pGnd);
+    gx.strokeStyle = c2a('bronze', 0.034 + 0.038 * lv); gx.lineWidth = 124 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('bronze', 0.046 + 0.044 * lv); gx.lineWidth = 78 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ember', 0.056 + 0.045 * lv); gx.lineWidth = 46 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ember', 0.060 + 0.046 * lv); gx.lineWidth = 24 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ember', 0.075 + 0.050 * lv); gx.lineWidth = 11 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ivory', 0.18); gx.lineWidth = 5 * px; gx.stroke(pMain);
+    gx.strokeStyle = c2a('ivory', 0.32); gx.lineWidth = 2.6 * px; gx.stroke(pMain);
+    gx.restore();
+
+    /* sky rings — acoustic rings rising from the middle of the horizon */
+    const rp = tau * 3.4;
+    const kS = Math.ceil(-rp / TAU);
+    gx.save(); gx.clip(pSky);
+    for (let k = kS; k < kS + 16; k++) {
+      const r = (rp + TAU * k) / 44;
+      if (r > 1.12) break;
+      if (r < 0.004) continue;
+      const a = Math.exp(-r * 3.4);
+      if (a < 0.02) continue;
+      gx.beginPath(); gx.arc(0, yH0, r, 0, TAU);
+      gx.strokeStyle = c2a('ember', a * (0.085 + 0.15 * lv)); gx.lineWidth = 15 * px; gx.stroke();
+      gx.strokeStyle = c2a('ember', a * (0.065 + 0.10 * lv)); gx.lineWidth = 6 * px; gx.stroke();
+    }
+    gx.restore();
+
+    /* ground isochrone rings (sinking into the horizon, log-depth) — paths kept for the crisp pass */
+    const qBot = -0.5 / zoom;
+    const dmMin = Math.max(0.026, 34 / v.K);
+    const dmMax = Math.max(dmMin * 1.25, yH0 - qBot + 0.04);
+    const k0 = Math.ceil((18 * Math.log(dmMin) + tau * 1.45) / TAU);
+    const k1 = Math.floor((18 * Math.log(dmMax) + tau * 1.45) / TAU);
+    const rings = [];
+    gx.save(); gx.clip(pGnd);
+    for (let k = k0; k <= k1; k++) {
+      const dm = Math.exp((TAU * k - tau * 1.45) / 18);
+      const d = dm - 0.022; if (d <= 0) continue;
+      const grad = 18 / (v.K * dm);
+      const fade = 1 - smoothstep(0.45, 0.85, grad);
+      if (fade < 0.04) continue;
+      const att = Math.exp(-d * 1.30) * 0.72 + 0.28;
+      const bands = 0.5 + 0.5 * Math.cos(TAU * k * 0.25 + 0.9);
+      const path = horizonPath(-d);
+      rings.push({ path: path, d: d, fade: fade, att: att, bands: bands });
+      gx.strokeStyle = c2a('ember', fade * att * (0.05 + 0.07 * bands)); gx.lineWidth = 11 * px; gx.stroke(path);
+    }
+    gx.restore();
+    FR.rings = rings;
+
+    /* converging time threads from the vanishing point (straight rays fanning below the horizon) */
+    const Cq = TAU / K0;
+    const threads = [];
+    for (let n = -11; n <= 11; n++) {
+      const C = Cq * n;                              /* qx = C · dm  → slope a = C */
+      const s1 = Math.sqrt(1 + C * C);
+      const dmStart = Math.max(0.0045, (K0 * s1) / (0.40 * v.K));
+      const pts = [];
+      let dmEnd = dmStart;
+      const STEPS = 30;
+      for (let s = 0; s <= STEPS; s++) {
+        const dm = dmStart + (dmMax - dmStart) * (s / STEPS);
+        const qx = C * dm;
+        if (Math.abs(qx) > hw * 1.06) break;
+        const qy = hyAt(qx) - dm + 0.022;
+        pts.push(qx, qy, dm);
+        dmEnd = dm;
+        if (qy < qBot - 0.02) break;
+      }
+      if (pts.length < 12) continue;
+      threads.push({ C: C, pts: pts, s1: s1, dmStart: dmStart, dmEnd: dmEnd, n: n });
+    }
+    FR.threads = threads;
+    /* glow for the threads is subtle: none (the rings and the line carry the bloom) */
+
+    /* tap echoes — expanding triple rings + strike halo */
+    gx.save();
+    for (let tk = 0; tk < taps.length; tk++) {
+      const tp = taps[tk], age = tp.age;
+      const front = 0.30 * age, wv = 0.010 + 0.0045 * age;
+      const env = tp.amp * Math.exp(-age * 0.50) * Math.exp(-Math.pow(front / 0.85, 2));
+      if (env < 0.012 || front > 1.6) continue;
+      gx.beginPath(); gx.arc(tp.x, tp.y, Math.max(front, 0.002), 0, TAU);
+      gx.strokeStyle = c2a('ember', 0.34 * env); gx.lineWidth = 7 * px; gx.stroke();
+      const hr = 0.05 + 0.09 * Math.sqrt(age + 0.05);
+      const hg = gx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, hr);
+      const ha = tp.amp * Math.exp(-age * 1.1) * 0.42;
+      hg.addColorStop(0, c2a('bronze', ha)); hg.addColorStop(0.5, c2a('bronze', ha * 0.35)); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      gx.fillStyle = hg; gx.beginPath(); gx.arc(tp.x, tp.y, hr, 0, TAU); gx.fill();
+    }
+    gx.restore();
+
+    /* pointer lantern */
+    if (S.ptr.lit > 0.01) {
+      const lx = S.ptr.wx * zoom, ly = S.ptr.wy * zoom, lr = 0.085;
+      const lg = gx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+      const la = S.ptr.lit;
+      lg.addColorStop(0, c2a('bronze', 0.34 * la)); lg.addColorStop(0.45, c2a('bronze', 0.12 * la)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      gx.fillStyle = lg; gx.beginPath(); gx.arc(lx, ly, lr, 0, TAU); gx.fill();
+    }
+    return;
+  }
+
+  /* ────────── crisp vector pass (full resolution) ────────── */
+  const pMain = FR.pMain, pGnd = FR.pGnd, pSky = FR.pSky, rings = FR.rings, threads = FR.threads;
+  x.lineCap = 'round'; x.lineJoin = 'round';
+
+  /* sky rings — hairlines */
+  const rp = tau * 3.4;
+  const kS = Math.ceil(-rp / TAU);
+  x.save(); x.clip(pSky);
+  for (let k = kS; k < kS + 16; k++) {
+    const r = (rp + TAU * k) / 44;
+    if (r > 1.12) break;
+    if (r < 0.006) continue;
+    const a = Math.exp(-r * 3.4);
+    if (a < 0.02) continue;
+    x.beginPath(); x.arc(0, yH0, r, 0, TAU);
+    x.strokeStyle = c2a('ember', a * (0.030 + 0.055 * lv)); x.lineWidth = 1.0 * px; x.stroke();
+  }
+  x.restore();
+
+  /* ground: isochrone rings + converging time threads */
+  x.save(); x.clip(pGnd);
+  for (let i = 0; i < rings.length; i++) {
+    const rg = rings[i];
+    const a = Math.min(0.95, rg.fade * rg.att * (0.45 + 0.55 * refl) * (0.72 + 0.30 * rg.bands));
+    x.strokeStyle = c2a('ember', a); x.lineWidth = (1.05 + 0.40 * rg.att) * px; x.stroke(rg.path);
+  }
+  for (let i = 0; i < threads.length; i++) {
+    const th = threads[i], pts = th.pts, m = pts.length / 3;
+    if (m < 2) continue;
+    /* gradient along the ray: fades near the vanishing point (phase gradient) and with depth (attenuation) */
+    const x1 = pts[0], y1 = pts[1], xe = pts[(m - 1) * 3], ye = pts[(m - 1) * 3 + 1];
+    const g = x.createLinearGradient(x1, y1, xe, ye);
+    const base = (0.42 + 0.58 * refl) * 0.94;
+    for (let s = 0; s < 6; s++) {
+      const t = s / 5;
+      const dm = th.dmStart + (th.dmEnd - th.dmStart) * t;
+      const d = dm - 0.022;
+      const gradDev = (K0 * th.s1) / (dm * v.K);
+      const fd = 1 - smoothstep(0.45, 0.85, gradDev);
+      const att = Math.exp(-Math.max(d, 0) * 1.30) * 0.72 + 0.28;
+      g.addColorStop(t, c2a('ivory', Math.min(0.95, base * fd * att)));
+    }
+    x.beginPath(); x.moveTo(pts[0], pts[1]);
+    for (let s = 1; s < m; s++) x.lineTo(pts[s * 3], pts[s * 3 + 1]);
+    x.strokeStyle = g; x.lineWidth = 1.05 * px; x.stroke();
+  }
+  /* the horizon line: a spectral crest (thickness follows the live spectrum) + the ivory hairline + two companions */
+  {
+    const xnOff = S.shift * 0.85, halfW = v.st.A * 0.5;
+    const cg = x.createLinearGradient(-hw, 0, hw, 0);
+    for (let s = 0; s <= 30; s++) {
+      const xn = -1 + (2 * s) / 30;
+      const sp = specAt2(xn / zoom + xnOff);
+      cg.addColorStop(s / 30, c2a('ivory', 0.05 + 0.50 * sp * sp));
+    }
+    x.strokeStyle = cg; x.lineWidth = 3.4 * px; x.stroke(pMain);
+  }
+  x.strokeStyle = c2a('ivory', 0.30); x.lineWidth = 0.75 * px; x.stroke(horizonPath(1.9 * px));
+  x.strokeStyle = c2a('ember', 0.30); x.lineWidth = 0.75 * px; x.stroke(horizonPath(-2.3 * px));
+  x.strokeStyle = c2a('ivory', 0.97); x.lineWidth = 1.55 * px; x.stroke(pMain);
+
+  /* tap echoes — crisp triple rings */
+  for (let tk = 0; tk < taps.length; tk++) {
+    const tp = taps[tk], age = tp.age;
+    const front = 0.30 * age, wv = 0.010 + 0.0045 * age;
+    const env = tp.amp * Math.exp(-age * 0.50) * Math.exp(-Math.pow(front / 0.85, 2));
+    if (env < 0.012) continue;
+    if (front > 0.004) {
+      x.beginPath(); x.arc(tp.x, tp.y, front, 0, TAU);
+      x.strokeStyle = c2a('ivory', 0.85 * env); x.lineWidth = 1.5 * px; x.stroke();
+    }
+    if (front + 0.050 > 0.004) {
+      x.beginPath(); x.arc(tp.x, tp.y, front + 0.050, 0, TAU);
+      x.strokeStyle = c2a('ivory', 0.48 * env); x.lineWidth = 1.2 * px; x.stroke();
+    }
+    if (front + 0.105 > 0.004) {
+      x.beginPath(); x.arc(tp.x, tp.y, front + 0.105, 0, TAU);
+      x.strokeStyle = c2a('ember', 0.28 * env); x.lineWidth = 1.0 * px; x.stroke();
     }
   }
-  FB.ox.putImageData(FB.img, 0, 0);
-  x.imageSmoothingEnabled = true;
-  x.imageSmoothingQuality = 'high';
-  x.drawImage(FB.off, 0, 0, FB.bw, FB.bh, 0, 0, FB.w, FB.h);
-  const ms = performance.now() - t0;
-  FB.ms = FB.ms * 0.8 + ms * 0.2; FB.n++;
-  if (FB.n >= 8) {
-    FB.n = 0;
-    if (FB.ms > 34 && FB.block < FB.maxBlock) { FB.block += 1; layout2D(); }
-    else if (FB.ms < 15 && FB.block > FB.minBlock) { FB.block -= 1; layout2D(); }
+  x.restore();
+
+  /* pointer: a small ivory lantern core */
+  if (S.ptr.lit > 0.02) {
+    const lx = S.ptr.wx * zoom, ly = S.ptr.wy * zoom;
+    const lg = x.createRadialGradient(lx, ly, 0, lx, ly, 0.035);
+    lg.addColorStop(0, c2a('ivory', 0.34 * S.ptr.lit)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = lg; x.beginPath(); x.arc(lx, ly, 0.035, 0, TAU); x.fill();
   }
+}
+
+/* ═══════════════ PHASE — phase·interference field contours, dial ring, 5 ratio rings ═══════════════ */
+function drawPhase2(x, gx, v, part) {
+  const tau = S.tau, lv = SPEC.level, px = v.px, zoom = v.zoom;
+  const A5 = (TUNINGS[S.tune] || TUNINGS.just7).A;
+  const phiRot = S.shift * 2.4 + 0.12 * tau * S.drift;
+  const det = 0.25 + 1.6 * S.phase;
+  const kk = TAU * (1.55 + 0.60 * S.lean);
+  const w0 = 0.50 + 0.90 * specAt2(-0.80), w1 = 0.50 + 0.90 * specAt2(-0.40), w2 = 0.50 + 0.90 * specAt2(0),
+        w3 = 0.50 + 0.90 * specAt2(0.40), w4 = 0.50 + 0.90 * specAt2(0.80);
+  const ang = tau * 0.13;
+  const a0 = phiRot + 0.35 * Math.sin(ang), a1 = phiRot + 1.25663706 + 0.35 * Math.sin(ang + 1.9), a2 = phiRot + 2.51327412 + 0.35 * Math.sin(ang + 3.8);
+  const k0 = kk / 0.46, k1 = kk / 0.385, k2 = kk / 0.315, k3 = kk / 0.40, k4 = kk / 0.285;
+  const c0x = k0 * Math.cos(a0), c0y = k0 * Math.sin(a0);
+  const c1x = k1 * Math.cos(a1), c1y = k1 * Math.sin(a1);
+  const c2x = k2 * Math.cos(a2), c2y = k2 * Math.sin(a2);
+  const om = [0, 0, 0, 0, 0];
+  for (let i = 0; i < 5; i++) om[i] = (1.35 * Math.pow(A5[i], det) + 0.20) * tau;
+  const invW = 1 / Math.max(1, (w0 + w1 + w2 + 0.90 * w3 + 0.80 * w4) * 0.42);
+  const plx = S.ptr.wx * zoom, ply = S.ptr.wy * zoom, lensS = S.ptr.lit * 2.3;
+  const taps = sampleTaps(v);
+  const nTap = taps.length;
+
+  const r0 = 0.225;
+  if (part === 0) {
+    /* ── field on a grid (≈6 CSS px cells) ── */
+    const cell = 6;
+    const nx = clamp(Math.round(S.w / cell), 24, 110);
+    const ny = clamp(Math.round(S.ui.stageH / cell), 24, 150);
+    const x0 = -v.hw, dx = (2 * v.hw) / nx, y0 = -0.5 / zoom, dy = (1 / zoom) / ny;
+    ctEnsure(nx, ny);
+    const V = CT.V, W1 = nx + 1;
+    for (let j = 0; j <= ny; j++) {
+      const y = y0 + j * dy, y2 = y * y, row = j * W1;
+      for (let i = 0; i <= nx; i++) {
+        const xx = x0 + i * dx;
+        const ddx = xx - plx, ddy = y - ply;
+        const lens = lensS * Math.exp(-(ddx * ddx + ddy * ddy) / 0.0289);
+        const rr = Math.sqrt(xx * xx + y2);
+        let f = w0 * Math.cos(c0x * xx + c0y * y - om[0] + lens)
+              + w1 * Math.cos(c1x * xx + c1y * y + om[1] + 1.7 - lens)
+              + w2 * Math.cos(c2x * xx + c2y * y - om[2] + 3.4 + lens)
+              + w3 * 0.90 * Math.cos(k3 * rr - om[3] + 0.8 + lens)
+              + w4 * 0.80 * Math.cos(k4 * rr + om[4] + 2.3 - lens);
+        for (let t = 0; t < nTap; t++) {
+          const tp = taps[t], age = tp.age;
+          const fx = xx - tp.x, fy = y - tp.y;
+          const front = Math.sqrt(fx * fx + fy * fy) - 0.26 * age;
+          const q1 = front / 0.85;
+          if (q1 > 3 || q1 < -3) continue;
+          const q2 = front / (0.030 + 0.016 * age);
+          f += 2.2 * tp.amp * Math.exp(-age * 0.42) * Math.exp(-q1 * q1) * Math.exp(-q2 * q2) * Math.cos(front * 52);
+        }
+        V[row + i] = f * invW;
+      }
+    }
+    /* soft antinode blooms: the same field baked to a grid-resolution image and blitted to the glow canvas */
+    const fw = W1, fh = ny + 1;
+    if (FB.fw !== fw || FB.fh !== fh || !FB.fimg) { FB.fld.width = fw; FB.fld.height = fh; FB.fw = fw; FB.fh = fh; FB.fimg = FB.fx.createImageData(fw, fh); }
+    const im = FB.fimg.data;
+    const bb = 0.36 + 0.20 * lv, ss = 0.15;
+    for (let j = 0; j <= ny; j++) {
+      const row = j * W1, orow = (ny - j) * fw, y = y0 + j * dy;
+      for (let i = 0; i <= nx; i++) {
+        const o = (orow + i) * 4, f = V[row + i], s = Math.abs(f);
+        if (s < 0.5) { im[o + 3] = 0; continue; }
+        const xx = x0 + i * dx;
+        const envQ = 1 / (1 + 0.85 * (xx * xx + y * y));
+        const s1 = s / 1.55, antin = s1 >= 1 ? 1 : Math.pow(s1, 6);
+        const s2 = Math.min(1, s - 0.55), aB = antin * envQ * bb, aS = Math.pow(s2, 3) * envQ * ss;
+        const a = aB + aS;
+        im[o] = (198 * aB + 180 * aS) / a; im[o + 1] = (157 * aB + 174 * aS) / a; im[o + 2] = (107 * aB + 164 * aS) / a;
+        im[o + 3] = 255 * Math.min(1, a);
+      }
+    }
+    FB.fx.putImageData(FB.fimg, 0, 0);
+    gx.save();
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.globalCompositeOperation = 'lighter';
+    gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
+    const Kg = v.K / FB.gsc, cxg = v.cx / FB.gsc, cyg = v.cy / FB.gsc;
+    const gxL = cxg + x0 * Kg, gxR = cxg + (x0 + nx * dx) * Kg;
+    const gyT = cyg - (y0 + ny * dy) * Kg, gyB = cyg - y0 * Kg;
+    gx.drawImage(FB.fld, 0, 0, fw, fh, gxL, gyT, gxR - gxL, gyB - gyT);
+    gx.restore();
+
+    /* contour of the field (nodal lines) */
+    const pNodal = traceContours(V, nx, ny, x0, y0, dx, dy);
+    FR.pNodal = pNodal;
+    gx.lineCap = 'round'; gx.lineJoin = 'round';
+    gx.strokeStyle = c2a('ivory', 0.035 + 0.02 * lv); gx.lineWidth = 44 * px; gx.stroke(pNodal);
+    gx.strokeStyle = c2a('ivory', 0.085 + 0.04 * lv); gx.lineWidth = 22 * px; gx.stroke(pNodal);
+    gx.strokeStyle = c2a('ivory', 0.19 + 0.08 * lv); gx.lineWidth = 10 * px; gx.stroke(pNodal);
+    gx.strokeStyle = c2a('ivory', 0.22); gx.lineWidth = 3.6 * px; gx.stroke(pNodal);
+
+    /* dial ring glow */
+    gx.beginPath(); gx.arc(0, 0, r0, 0, TAU); gx.strokeStyle = c2a('bronze', 0.17 + 0.05 * lv); gx.lineWidth = 13 * px; gx.stroke();
+    /* tap ring glows */
+    for (let t = 0; t < nTap; t++) {
+      const tp = taps[t], age = tp.age, front = 0.26 * age;
+      const env = tp.amp * Math.exp(-age * 0.42) * Math.exp(-Math.pow(front / 0.85, 2));
+      if (env < 0.02) continue;
+      gx.beginPath(); gx.arc(tp.x, tp.y, Math.max(front, 0.002), 0, TAU);
+      gx.strokeStyle = c2a('ember', 0.34 * env); gx.lineWidth = 8 * px; gx.stroke();
+    }
+    /* pointer lantern */
+    if (S.ptr.lit > 0.01) {
+      const lr = 0.32;
+      const lg = gx.createRadialGradient(plx, ply, 0, plx, ply, lr);
+      const la = S.ptr.lit;
+      lg.addColorStop(0, c2a('bronze', 0.26 * la)); lg.addColorStop(0.45, c2a('bronze', 0.08 * la)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      gx.fillStyle = lg; gx.beginPath(); gx.arc(plx, ply, lr, 0, TAU); gx.fill();
+    }
+    return;
+  }
+
+  /* ────────── crisp pass ────────── */
+  const pNodal = FR.pNodal;
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  /* nodal contours — bright ivory at the centre, falling off with distance (envQ) */
+  {
+    const gN = x.createRadialGradient(0, 0, 0, 0, 0, 1.05);
+    gN.addColorStop(0, c2a('ivory', 0.92 + 0.06 * lv));
+    gN.addColorStop(0.30, c2a('ivory', 0.84 + 0.06 * lv));
+    gN.addColorStop(0.60, c2a('ivory', 0.66 + 0.05 * lv));
+    gN.addColorStop(0.80, c2a('ivory', 0.52 + 0.05 * lv));
+    gN.addColorStop(1, c2a('ivory', 0.40 + 0.05 * lv));
+    x.strokeStyle = gN; x.lineWidth = 1.45 * px; x.stroke(pNodal);
+  }
+  /* the phase dial — chronometer ring, 12 ticks, inner ring */
+  x.beginPath(); x.arc(0, 0, r0, 0, TAU);
+  x.strokeStyle = c2a('ivory', 0.52 + 0.16 * lv); x.lineWidth = 1.3 * px; x.stroke();
+  x.beginPath(); x.arc(0, 0, r0 * 0.52, 0, TAU);
+  x.strokeStyle = c2a('ivory', 0.26); x.lineWidth = 1.1 * px; x.stroke();
+  x.beginPath();
+  for (let t = 0; t < 12; t++) {
+    const th = (TAU * t - 2 * phiRot) / 12, c = Math.cos(th), s = Math.sin(th);
+    x.moveTo(c * (r0 - 0.011), s * (r0 - 0.011)); x.lineTo(c * (r0 + 0.011), s * (r0 + 0.011));
+  }
+  x.strokeStyle = c2a('ivory', 0.82); x.lineWidth = 1.35 * px; x.stroke();
+  /* five resonance rings — one per time axis, pulsing at that axis's just-intonation phase */
+  {
+    const A6 = [w0, w1, w2, w3, w4], cols = ['ivory', 'ember', 'ember', 'ember', 'ember'];
+    for (let i = 0; i < 5; i++) {
+      const ri = r0 * (1.10 + 0.085 * i);
+      const ph = 0.5 + 0.5 * Math.cos(om[i] + i * 1.3);
+      const a = (0.07 + 0.28 * ph * (0.5 + 0.5 * A6[i])) * (0.72 + 0.5 * lv);
+      x.beginPath(); x.arc(0, 0, ri, 0, TAU);
+      x.strokeStyle = c2a(cols[i], a); x.lineWidth = 0.9 * px; x.stroke();
+    }
+  }
+  /* tap rings — crisp */
+  for (let t = 0; t < nTap; t++) {
+    const tp = taps[t], age = tp.age, front = 0.26 * age;
+    const env = tp.amp * Math.exp(-age * 0.42) * Math.exp(-Math.pow(front / 0.85, 2));
+    if (env < 0.02) continue;
+    x.beginPath(); x.arc(tp.x, tp.y, Math.max(front, 0.002), 0, TAU);
+    x.strokeStyle = c2a('ivory', 0.72 * env); x.lineWidth = 1.4 * px; x.stroke();
+    if (front > 0.05) {
+      x.beginPath(); x.arc(tp.x, tp.y, front - 0.045, 0, TAU);
+      x.strokeStyle = c2a('ivory', 0.34 * env); x.lineWidth = 1.1 * px; x.stroke();
+    }
+  }
+  /* pointer lantern core */
+  if (S.ptr.lit > 0.02) {
+    const lg = x.createRadialGradient(plx, ply, 0, plx, ply, 0.05);
+    lg.addColorStop(0, c2a('ivory', 0.30 * S.ptr.lit)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = lg; x.beginPath(); x.arc(plx, ply, 0.05, 0, TAU); x.fill();
+  }
+}
+
+/* ═══════════════ ECHO — resonant circular membrane (contours), rim ring, radiated rings, afterimage ═══════════════ */
+function jlike2(kr, m) { return Math.cos(kr - m * 1.5707963 - 0.7853982) / Math.sqrt(Math.max(kr, 0.5)); }
+function drawEcho2(x, gx, v, part) {
+  const tau = S.tau, lv = SPEC.level, px = v.px, zoom = v.zoom;
+  const R0 = 0.315;
+  const a0 = 0.62 + 0.80 * specAt2(-0.90), a1 = 0.52 + 0.85 * specAt2(-0.55), a2 = 0.46 + 0.85 * specAt2(-0.20),
+        a3 = 0.42 + 0.85 * specAt2(0.15), a4 = 0.36 + 0.85 * specAt2(0.50), a5 = 0.30 + 0.85 * specAt2(0.85);
+  const rot = 0.10 * tau * S.drift + S.shift * 1.8;
+  const lnL = 1.0 + 0.35 * S.lean;
+  const ct0 = Math.cos(tau * 0.92), ct1 = Math.cos(tau * 1.10 + 0.6), ct2 = Math.cos(tau * 1.48 + 1.4),
+        ct3 = Math.cos(tau * 1.92 + 2.2), ct4 = Math.cos(tau * 2.41 + 3.0), ct5 = Math.cos(tau * 2.93 + 3.8);
+  const plx = S.ptr.wx * zoom, ply = S.ptr.wy * zoom, plit = S.ptr.lit;
+  const taps = sampleTaps(v);
+  const nTap = taps.length;
+
+  if (part === 0) {
+    const n = clamp(Math.round(0.63 * v.st.stageH * zoom / 6), 30, 78);
+    const nx = n, ny = n;
+    const x0 = -R0, y0 = -R0, dx = (2 * R0) / nx, dy = (2 * R0) / ny;
+    ctEnsure(nx, ny);
+    const V = CT.V, W1 = nx + 1;
+    for (let j = 0; j <= ny; j++) {
+      const y = y0 + j * dy, row = j * W1;
+      for (let i = 0; i <= nx; i++) {
+        const xx = x0 + i * dx;
+        const rr = Math.sqrt(xx * xx + y * y), th = Math.atan2(y, xx);
+        const kr = rr * lnL;
+        let f = a0 * 1.15 * jlike2(58.0 * kr, 0.0) * ct0
+              + a1 * Math.cos(1.0 * (th - rot) + 0.4) * jlike2(30.0 * kr, 1.0) * ct1
+              + a2 * Math.cos(2.0 * (th - rot * 0.7) + 1.3) * jlike2(40.0 * kr, 2.0) * ct2
+              + a3 * Math.cos(3.0 * (th + rot * 0.5) + 2.6) * jlike2(52.0 * kr, 3.0) * ct3
+              + a4 * Math.cos(5.0 * (th - rot * 0.4) + 0.8) * jlike2(66.0 * kr, 5.0) * ct4
+              + a5 * Math.cos(8.0 * (th + rot * 0.3) + 3.1) * jlike2(82.0 * kr, 8.0) * ct5;
+        if (plit > 0.01) {
+          const dpx = xx - plx, dpy = y - ply;
+          f += plit * 1.7 * Math.exp(-(dpx * dpx + dpy * dpy) / 0.01);
+        }
+        for (let t = 0; t < nTap; t++) {
+          const tp = taps[t], age = tp.age;
+          const fx = xx - tp.x, fy = y - tp.y;
+          const front = Math.sqrt(fx * fx + fy * fy) - 0.26 * age;
+          const q1 = front / 0.75;
+          if (q1 > 3 || q1 < -3) continue;
+          const wv = 0.011 + 0.0045 * age, q2 = front / wv;
+          f += 2.4 * tp.amp * Math.exp(-age * 0.55) * Math.exp(-q1 * q1) * Math.exp(-q2 * q2) * Math.cos(front * 46);
+        }
+        V[row + i] = f;
+      }
+    }
+    /* antinode blooms inside the membrane → grid image → glow */
+    const fw = W1, fh = ny + 1;
+    if (FB.fw !== fw || FB.fh !== fh || !FB.fimg) { FB.fld.width = fw; FB.fld.height = fh; FB.fw = fw; FB.fh = fh; FB.fimg = FB.fx.createImageData(fw, fh); }
+    const im = FB.fimg.data, bb = 0.20 + 0.12 * lv, ss = 0.07;
+    for (let j = 0; j <= ny; j++) {
+      const row = j * W1, orow = (ny - j) * fw, y = y0 + j * dy;
+      for (let i = 0; i <= nx; i++) {
+        const o = (orow + i) * 4, xx = x0 + i * dx;
+        const rr = Math.sqrt(xx * xx + y * y);
+        const s = Math.abs(V[row + i]);
+        if (rr > R0 - 0.004 || s < 0.35) { im[o + 3] = 0; continue; }
+        const s1 = s / 1.55, antin = s1 >= 1 ? 1 : Math.pow(s1, 2.5);
+        const mc = 0.55 + 0.45 * smoothstep(0, R0, rr);
+        const aB = antin * mc * bb, aS = antin * mc * ss;
+        const a = aB + aS;
+        if (a < 0.004) { im[o + 3] = 0; continue; }
+        im[o] = (198 * aB + 180 * aS) / a; im[o + 1] = (157 * aB + 174 * aS) / a; im[o + 2] = (107 * aB + 164 * aS) / a;
+        im[o + 3] = 255 * Math.min(1, a);
+      }
+    }
+    FB.fx.putImageData(FB.fimg, 0, 0);
+    gx.save();
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.globalCompositeOperation = 'lighter';
+    gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high';
+    const Kg = v.K / FB.gsc, cxg = v.cx / FB.gsc, cyg = v.cy / FB.gsc;
+    gx.drawImage(FB.fld, 0, 0, fw, fh, cxg - R0 * Kg, cyg - R0 * Kg, 2 * R0 * Kg, 2 * R0 * Kg);
+    gx.restore();
+
+    const pNodal = traceContours(V, nx, ny, x0, y0, dx, dy);
+    FR.pNodal = pNodal;
+
+    /* membrane filaments (glow) — clipped to the disc */
+    const pDisc = new Path2D(); pDisc.arc(0, 0, R0, 0, TAU);
+    gx.lineCap = 'round'; gx.lineJoin = 'round';
+    gx.save(); gx.clip(pDisc);
+    gx.strokeStyle = c2a('ivory', 0.17 + 0.06 * lv); gx.lineWidth = 24 * px; gx.stroke(pNodal);
+    gx.strokeStyle = c2a('ivory', 0.30 + 0.10 * lv); gx.lineWidth = 11 * px; gx.stroke(pNodal);
+    gx.strokeStyle = c2a('ivory', 0.26); gx.lineWidth = 4 * px; gx.stroke(pNodal);
+    gx.restore();
+
+    /* rim ring — the horizon of the membrane */
+    gx.beginPath(); gx.arc(0, 0, R0, 0, TAU);
+    gx.strokeStyle = c2a('bronze', 0.032 + 0.040 * lv); gx.lineWidth = 120 * px; gx.stroke();
+    gx.strokeStyle = c2a('bronze', 0.042 + 0.045 * lv); gx.lineWidth = 64 * px; gx.stroke();
+    gx.strokeStyle = c2a('ember', 0.052 + 0.050 * lv); gx.lineWidth = 30 * px; gx.stroke();
+    gx.strokeStyle = c2a('ember', 0.075 + 0.048 * lv); gx.lineWidth = 12 * px; gx.stroke();
+    gx.strokeStyle = c2a('ivory', 0.30); gx.lineWidth = 4 * px; gx.stroke();
+
+    /* radiated rings escaping the horizon */
+    const ph = tau * 4.2;
+    const kr0 = Math.ceil((ph + 60 * 0.012) / TAU);
+    for (let k = kr0; k < kr0 + 14; k++) {
+      const out = (TAU * k - ph) / 60;          /* rr - R0 */
+      if (out < 0.012) continue;
+      if (out > 0.95) break;
+      const a = Math.exp(-out * 7.0) * (0.11 + 0.15 * lv);
+      if (a < 0.008) continue;
+      gx.beginPath(); gx.arc(0, 0, R0 + out, 0, TAU);
+      gx.strokeStyle = c2a('ember', a * 2.4); gx.lineWidth = 12 * px; gx.stroke();
+      gx.strokeStyle = c2a('ember', a * 1.3); gx.lineWidth = 4 * px; gx.stroke();
+    }
+
+    /* tap halos + ring glow */
+    for (let t = 0; t < nTap; t++) {
+      const tp = taps[t], age = tp.age, front = 0.26 * age;
+      const env = tp.amp * Math.exp(-age * 0.55) * Math.exp(-Math.pow(front / 0.75, 2));
+      if (env < 0.02) continue;
+      gx.beginPath(); gx.arc(tp.x, tp.y, Math.max(front, 0.002), 0, TAU);
+      gx.strokeStyle = c2a('ember', 0.34 * env); gx.lineWidth = 8 * px; gx.stroke();
+      const hr = 0.05 + 0.10 * Math.sqrt(age + 0.05);
+      const hg = gx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, hr);
+      const ha = tp.amp * Math.exp(-age * 0.9) * 0.40;
+      hg.addColorStop(0, c2a('bronze', ha)); hg.addColorStop(0.5, c2a('bronze', ha * 0.35)); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      gx.fillStyle = hg; gx.beginPath(); gx.arc(tp.x, tp.y, hr, 0, TAU); gx.fill();
+    }
+
+    /* pointer lantern */
+    if (plit > 0.01) {
+      const lr = 0.16;
+      const lg = gx.createRadialGradient(plx, ply, 0, plx, ply, lr);
+      lg.addColorStop(0, c2a('bronze', 0.30 * plit)); lg.addColorStop(0.45, c2a('bronze', 0.10 * plit)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      gx.fillStyle = lg; gx.beginPath(); gx.arc(plx, ply, lr, 0, TAU); gx.fill();
+    }
+    return;
+  }
+
+  /* ────────── crisp pass ────────── */
+  const pNodal = FR.pNodal;
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  /* membrane filaments — brighter toward the rim (the shader's 0.55 + 0.45·smoothstep(0, R0, r)) */
+  {
+    const gD = x.createRadialGradient(0, 0, 0, 0, 0, R0);
+    gD.addColorStop(0, c2a('ivory', 0.20 + 0.05 * lv));
+    gD.addColorStop(0.4, c2a('ivory', 0.24 + 0.05 * lv));
+    gD.addColorStop(0.8, c2a('ivory', 0.28 + 0.05 * lv));
+    gD.addColorStop(1, c2a('ivory', 0.32 + 0.05 * lv));
+    const pDisc = new Path2D(); pDisc.arc(0, 0, R0, 0, TAU);
+    x.save(); x.clip(pDisc);
+    x.strokeStyle = gD; x.lineWidth = 1.25 * px; x.stroke(pNodal);
+    x.restore();
+  }
+  /* rim ring — crisp double hairline */
+  x.beginPath(); x.arc(0, 0, R0, 0, TAU);
+  x.strokeStyle = c2a('ivory', 0.97); x.lineWidth = 1.55 * px; x.stroke();
+  x.beginPath(); x.arc(0, 0, R0 + 2.2 * px, 0, TAU);
+  x.strokeStyle = c2a('ember', 0.28); x.lineWidth = 0.75 * px; x.stroke();
+  x.beginPath(); x.arc(0, 0, R0 - 2.4 * px, 0, TAU);
+  x.strokeStyle = c2a('ember', 0.20); x.lineWidth = 0.75 * px; x.stroke();
+  /* radiated rings — crisp hairlines */
+  {
+    const ph = tau * 4.2;
+    const kr0 = Math.ceil((ph + 60 * 0.012) / TAU);
+    for (let k = kr0; k < kr0 + 14; k++) {
+      const out = (TAU * k - ph) / 60;
+      if (out < 0.012) continue;
+      if (out > 0.95) break;
+      const a = Math.exp(-out * 7.0) * (0.11 + 0.15 * lv);
+      if (a < 0.006) continue;
+      x.beginPath(); x.arc(0, 0, R0 + out, 0, TAU);
+      x.strokeStyle = c2a('ember', Math.min(0.75, a * 1.3)); x.lineWidth = 0.9 * px; x.stroke();
+    }
+  }
+  /* tap rings — crisp trail */
+  for (let t = 0; t < nTap; t++) {
+    const tp = taps[t], age = tp.age, front = 0.26 * age;
+    const env = tp.amp * Math.exp(-age * 0.55) * Math.exp(-Math.pow(front / 0.75, 2));
+    if (env < 0.02) continue;
+    x.beginPath(); x.arc(tp.x, tp.y, Math.max(front, 0.002), 0, TAU);
+    x.strokeStyle = c2a('ivory', 0.72 * env); x.lineWidth = 1.4 * px; x.stroke();
+    x.beginPath(); x.arc(tp.x, tp.y, Math.max(0.002, front + 0.055), 0, TAU);
+    x.strokeStyle = c2a('ivory', 0.34 * env); x.lineWidth = 1.1 * px; x.stroke();
+  }
+  /* pointer lantern core */
+  if (plit > 0.02) {
+    const lg = x.createRadialGradient(plx, ply, 0, plx, ply, 0.04);
+    lg.addColorStop(0, c2a('ivory', 0.26 * plit)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = lg; x.beginPath(); x.arc(plx, ply, 0.04, 0, TAU); x.fill();
+  }
+}
+
+/* ═══════════════ Canvas2D frame ═══════════════ */
+function draw2D() {
+  const x = FB.x; if (!x) return;
+  const t0 = performance.now();
+  const v = view2D();
+  const echoMode = S.mode === 'echo';
+  buildBackdrop(false);
+
+  /* backdrop / ECHO afterimage fade */
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  if (echoMode) {
+    const fresh = FB.lastMode !== 'echo' || FB.lastW !== FB.w || FB.lastH !== FB.h;
+    if (fresh) x.drawImage(FB.bg, 0, 0);
+    else {
+      x.fillStyle = 'rgba(6,5,4,' + clamp01(1 - G.decayNow).toFixed(4) + ')';
+      x.fillRect(0, 0, FB.w, FB.h);
+    }
+  } else {
+    x.drawImage(FB.bg, 0, 0);
+  }
+
+  /* glow layer on the 1/3 canvas (q-space transform, additive) */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.globalCompositeOperation = 'lighter';
+    gx.lineCap = 'round'; gx.lineJoin = 'round';
+    const Kg = v.K / FB.gsc;
+    gx.setTransform(Kg, 0, 0, -Kg, v.cx / FB.gsc, v.cy / FB.gsc);
+  }
+  if (S.mode === 'phase') drawPhase2(x, gx, v, 0);
+  else if (echoMode) drawEcho2(x, gx, v, 0);
+  else drawHorizon2(x, gx, v, 0);
+
+  /* composite the bloom additively (ECHO: folded into the decay so the trail settles at the same brightness).
+     The 1/9-res soft halo is folded back into the ⅓ glow canvas first (small canvas, ~free), so the costly
+     full-resolution upscale happens once — with the cheaper resampler, since 'high' costs ~3× on a CPU raster. */
+  if (gx && sx) {
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.globalAlpha = 1;
+    sx.clearRect(0, 0, FB.sw, FB.sh);
+    sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'low';
+    sx.drawImage(FB.glow, 0, 0, FB.gw, FB.gh, 0, 0, FB.sw, FB.sh);
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.globalCompositeOperation = 'lighter'; gx.globalAlpha = 0.62;
+    gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'low';
+    gx.drawImage(FB.soft, 0, 0, FB.sw, FB.sh, 0, 0, FB.gw, FB.gh);
+    gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
+    const gain = echoMode ? clamp(1 - G.decayNow, 0.03, 1) : 1;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.globalCompositeOperation = 'lighter';
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'medium';
+    x.globalAlpha = 0.94 * gain;
+    x.drawImage(FB.glow, 0, 0, FB.gw, FB.gh, 0, 0, FB.w, FB.h);
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+
+  /* crisp vector pass on the full-resolution canvas */
+  x.setTransform(v.K, 0, 0, -v.K, v.cx, v.cy);
+  if (S.mode === 'phase') drawPhase2(x, gx, v, 1);
+  else if (echoMode) drawEcho2(x, gx, v, 1);
+  else drawHorizon2(x, gx, v, 1);
+
+  /* stage-edge fade bands + intro fade (identity transform) */
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  if (FB.bands) {
+    for (let i = 0; i < FB.bands.length; i++) {
+      const b = FB.bands[i];
+      x.fillStyle = b[0]; x.fillRect(b[1], b[2], b[3], b[4]);
+    }
+  }
+  if (S.fade > 0.004) {
+    x.fillStyle = 'rgba(10,9,8,' + clamp01(S.fade).toFixed(3) + ')';
+    x.fillRect(0, 0, FB.w, FB.h);
+  }
+  FB.lastMode = S.mode; FB.lastW = FB.w; FB.lastH = FB.h;
+
+  const ms = performance.now() - t0;
+  FB.ms = FB.ms * 0.8 + ms * 0.2; FB.ema = FB.ema * 0.9 + ms * 0.1; FB.n++; FB.frames++;
 }
 
 /* ═══════════════ captions ═══════════════ */
@@ -2979,7 +3695,7 @@ function rendererDiag(extra) {
     attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
     w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
     scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost, rtFail: (G.rtFails || []).slice(-4),
-    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.bw, bh: FB.bh, ms: +(FB.ms || 0).toFixed(1) } : null,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, ms: +(FB.ms || 0).toFixed(1), ema: +(FB.ema || 0).toFixed(1) } : null,
     gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
   };
   if (extra) Object.assign(o, extra);
@@ -2988,7 +3704,7 @@ function rendererDiag(extra) {
 function writeDiag(force) {
   try {
     const o = rendererDiag();
-    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.hdrFallback, o.bw, o.bh, o.attemptN, o.lost, o.fb ? o.fb.block : ''].join('|');
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.hdrFallback, o.bw, o.bh, o.attemptN, o.lost, o.fb ? o.fb.block : '', o.fb ? o.fb.gw : ''].join('|');
     if (!force && sig === DIAG.sig) return;
     DIAG.sig = sig;
     localStorage.setItem(DIAG.key, JSON.stringify(o));
@@ -3056,7 +3772,7 @@ function getState() {
       glRenderer: (G.gl && (function () { try { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); return d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : G.gl.getParameter(G.gl.RENDERER); } catch (e) { return null; } })()) || null
     },
     sound: SND.describe(), aspect: S.aspect,
-    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.bw, bh: FB.bh, ms: +FB.ms.toFixed(1) } : null
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, ms: +FB.ms.toFixed(1), ema: +FB.ema.toFixed(1) } : null
   };
 }
 window.__CAH = {
