@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>19 · 뚫고 지나가는 고립파 · Soliton Crossing — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 19 · 뚫고 지나가는 고립파 (Soliton Crossing) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 부딪히면 흩어지는 보통의 파동과 달리, 사인-고든 방정식의 고립파는 서로를 뚫고 지나간 뒤에도 모양을 잃지 않고 오직 위상 이동만 남긴다. COLLISION(마주 오는 Kink +2π와 Antikink −2π의 교차), BREATHER(갇힌 짝이 한자리에서 숨 쉬는 호흡자), CHAIN(결합된 진자 사슬을 타고 번지는 2π 비틀림) 세 모드. 손가락으로 새 고립파를 쏘고, 끌어서 위상 장을 밀고, 사슬의 시점을 돌린다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/soliton-crossing/">
+<meta property="og:title" content="19 · 뚫고 지나가는 고립파 · Soliton Crossing — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="Imaginarium 19 · 뚫고 지나가는 고립파 (Soliton Crossing) — 부딪혀도 흩어지지 않는다. 사인-고든의 고립파는 서로를 뚫고 지나가며 위상 이동만 남긴다. COLLISION · BREATHER · CHAIN 세 모드의 인터랙티브.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/soliton-crossing/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="19 · 뚫고 지나가는 고립파 · Soliton Crossing — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="서로를 뚫고 지나간 파동은 모양을 잃지 않고 오직 도달 시간만 달라진다 — COLLISION · BREATHER · CHAIN.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/soliton-crossing/#page","url":"https://studio-ezy.com/imaginarium/soliton-crossing/","name":"19 · 뚫고 지나가는 고립파 · Soliton Crossing — Imaginarium — Lee Ji Hwan (이지환)","description":"Imaginarium 19 · Soliton Crossing (뚫고 지나가는 고립파) — an interactive work by Lee Ji Hwan. Ordinary waves scatter when they meet; the solitons of the sine-Gordon equation do not. A kink (+2π) and an antikink (−2π) run into each other, pass straight through, and come out with their shape intact — only their arrival time is shifted, by Δx = 2√(1−v²)·ln(1/v). In COLLISION the sine-Gordon field is integrated live on a ring: a twisted phase ribbon, the energy density of the passing lumps, and the worldlines they leave behind; tap to fire a new kink–antikink pair, drag to push the field. In BREATHER a bound kink–antikink pair, the breather, breathes in place as a standing localised solution, the field swinging through zero at its own frequency ω; tap to ignite a new breather, drag to push it out of its orbit. In CHAIN a one-dimensional lattice of coupled pendulums — the discrete sine-Gordon equation — passes a 2π twist from pendulum to pendulum like dominoes in a 3D perspective ribbon; drag to orbit the camera, tap to inject a twist pulse.","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"about":{"@id":"https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 19 — 뚫고 지나가는 고립파 / SOLITON CROSSING
+   비선형 파동 방정식 사인-고든(φ_tt = φ_xx − sin φ)의 고립파.
+   부딪히면 흩어지는 보통의 파동과 달리, 고립파는 서로를 뚫고 지나간 뒤에도
+   모양을 잃지 않고 오직 도달 시간(위상 이동)만 남긴다.
+   COLLISION(Kink +2π와 Antikink −2π의 교차) · BREATHER(갇힌 짝의 호흡) ·
+   CHAIN(결합 진자 사슬을 타고 번지는 2π 비틀림).
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+</style>
+</head>
+<body data-mode="collision">
+<canvas id="stage" aria-label="IMAGINARIUM 19 — 뚫고 지나가는 고립파 · Soliton Crossing 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">19 · 뚫고 지나가는 고립파 · SOLITON CROSSING</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="collision" aria-selected="true"><span class="sn">COLLISION</span><span class="sm">교차 · 뚫고 가는 파동</span></button>
+      <button class="shape" type="button" role="tab" data-mode="breather" aria-selected="false"><span class="sn">BREATHER</span><span class="sm">호흡 · 갇힌 짝</span></button>
+      <button class="shape" type="button" role="tab" data-mode="chain" aria-selected="false"><span class="sn">CHAIN</span><span class="sm">사슬 · 격자의 도미노</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">VELOCITY</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="42" aria-label="두 고립파의 속도">
+        <output id="mainVal" class="val" for="mainRange">0.40 c</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">작품 안에서 흐르는 시간(τ)의 배율이다. 사인-고든 장의 적분, 고립파의 이동, 호흡자의 맥동, 진자 사슬이 넘어지는 속도가 모두 이 시간을 따라 함께 늦어지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>시야 <span class="unit">VIEW</span><span class="sub">×0.70 – ×1.40</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="70" max="140" step="1" value="100" aria-label="시야 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">위상 리본과 에너지 언덕, 사슬의 격자에 다가가거나 물러난다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">STILL – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="자동 표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote">손을 떼고 있으면 위상 장의 무대가 천천히 흘러 고립파와 호흡자가 제자리를 떠나 미끄러지고, 사슬은 시점이 스스로 천천히 돌아간다. 0으로 내리면 이 자동 표류가 멎는다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 끌어 옮긴 시선·시야 배율과 흐른 표류를 처음 자리로 되돌리고, 장을 처음 상태(다시 마주 오는 Kink와 Antikink, 다시 점화된 호흡자, 다시 비틀린 사슬)로 채웁니다. 전체 초기화는 표류와 슬라이더 값, 시간 배율, 해설까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote"><b>COLLISION</b> — 사인-고든 장 위에서 Kink(+2π)와 Antikink(−2π)가 마주 달려와 서로를 뚫고 지나간다. 두 고립파가 겹치는 순간 위상 리본의 반대쪽 비틀림이 풀렸다가 다시 뒤틀리고, 지나간 뒤 각자는 충돌 전 궤적보다 2√(1−v²)·ln(1/v) 만큼 앞서 도착한다. 누르면 손가락 자리에서 새 Kink–Antikink 짝이 양쪽으로 출발하고, 끌면 손길을 따라 위상 장이 밀리며 고립파의 속도가 바뀐다. 슬라이더는 두 고립파의 처음 속도이고, 바꾸면 그 속도로 다시 출발한다. <b>BREATHER</b> — 서로를 놓지 못한 Kink–Antikink 짝이 제자리에서 숨 쉰다. 슬라이더는 호흡의 주파수 ω(η²+ω²=1)이고, ω가 낮을수록 깊고 느리게, 높을수록 얕고 빠르게 맥동한다. 슬라이더를 움직이면 호흡자가 그 주파수로 다시 맞춰진다. 누르면 손가락 자리에서 새 호흡자가 점화되고, 끌면 호흡자가 궤도를 벗어나 걷기 시작한다. <b>CHAIN</b> — 결합된 진자 사슬(이산 사인-고든 격자)을 2π의 비틀림이 한 칸씩 넘어가며 전체를 넘어뜨린다. 끝에 닿은 비틀림은 되돌아오며 한 바퀴를 되돌린다. 끌면 시점을 돌려 볼 수 있고, 누르면 누른 진자 자리에서 비틀림 펄스가 주입된다. 슬라이더는 이웃 진자 사이의 결합 κ이고, 사슬에는 실시간으로 작용한다. 좌우 방향키로도 조절할 수 있고, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const wrapPi = (a) => a - TAU * Math.round(a / TAU);   /* any angle → (−π, π] */
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['collision', 'breather', 'chain'];
+const DEF = { mode: 'collision', velocity: 0.42, freq: 0.42, couple: 0.50, zoom: 1.0, drift: 0.5, timeScale: 1.0, note: true };
+const NTAP = 6;
+const TAP_LIFE = 6;
+const TAP_LIFE_BY = { collision: 3.0, breather: 3.2, chain: 3.0 };
+
+/* the three dials — each mode has one
+   · COLLISION  v = 고립파의 속도 (광속 대비 0.15 → 0.75 c)
+   · BREATHER   ω = 호흡의 주파수 (0.30 → 0.92 rad/τ), η = √(1 − ω²)
+   · CHAIN      κ = 이웃 진자 사이의 결합 (1.0 → 2.6)                              */
+const paramVel = (p) => 0.15 + 0.60 * p;
+const paramFreq = (p) => 0.30 + 0.62 * p;
+const paramCouple = (p) => 1.00 + 1.60 * p;
+const etaOf = (om) => Math.sqrt(Math.max(0.0001, 1 - om * om));
+/* the phase shift a kink collects when it passes through an antikink: Δx = 2√(1−v²)·ln(1/v) */
+const shiftTheory = (v) => 2 * Math.sqrt(1 - v * v) * Math.log(1 / clamp(v, 0.05, 0.99));
+
+const S = {
+  mode: DEF.mode, velocity: DEF.velocity, freq: DEF.freq, couple: DEF.couple, zoom: DEF.zoom, drift: DEF.drift,
+  timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, A: 0.72 },
+  shift: 0, lean: 0, shiftT: 0, leanT: 0, shV: 0, leV: 0,
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastU: -1, lastW: -1, touchSticky: false,
+  taps: [], tapN: 0, lastTapT: -99, lastAct: -99,
+  pan: 0,                                                   /* drift: the window slides along the ring (world units) */
+  read: {
+    energy: 0, kinks: 0, antis: 0, kx: 0, ax: 3, sep: 0, tension: 0, hits: 0, delta: 0, deltaTheory: 0,
+    omega: 0.56, eta: 0.83, amp: 0, ampMax: 0.6, breath: 0, breathers: 1,
+    kappa: 1.8, twistN: 0, turns: 0, flips: 0, maxW: 0, front: -1, yawdeg: 0, pitchdeg: 0
+  },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  warn: null
+};
+
+/* deterministic randomness — resetScene reseeds it so a scene can be replayed exactly */
+let RNG = 0x501170;
+function seedRng(s) { RNG = (s >>> 0) || 1; }
+function rnd() { RNG = (RNG * 1664525 + 1013904223) >>> 0; return RNG / 4294967296; }
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  collision: {
+    a: '스치고 지나가도 흩어지지 않는다. 두 파동은 서로를 뚫고 지나간 뒤, 오직 도달 시간만 조금 달라진 채 도착한다.',
+    b: '사인-고든의 고립파 Kink(+2π)와 Antikink(−2π)가 마주 달려와 서로를 뚫고 지나간다. 겹치는 순간 리본의 반대쪽 비틀림이 부딪혀 잠시 풀렸다가 다시 뒤틀리고, 지나간 고립파는 궤적보다 2√(1−v²)·ln(1/v) 만큼 앞서 도착한다. 위 실타래는 지나온 궤적, 아래 봉우리는 에너지 밀도다. 누르면 새 짝이 출발하고, 끌면 장이 밀려 속도가 바뀐다. 슬라이더는 처음 속도.'
+  },
+  breather: {
+    a: '서로를 놓지 못한 한 쌍은 흩어지지도, 부딪히지도 못한 채 제자리에서 숨을 쉰다.',
+    b: 'Kink와 Antikink가 붙어 있는 호흡자는 η²+ω²=1의 주파수로 장이 양과 음을 오가며 맥동하는 정상 국소해다. 위상 리본은 뒤틀렸다 풀리기를 되풀이하고, 에너지 봉우리는 제자리에서 부풀었다 가라앉는다. 위 곡선은 호흡하는 진폭을 시간에 따라 그린 것이다. 누르면 새 호흡자가 점화되고, 끌면 장이 밀려 호흡자가 걷기 시작한다. 슬라이더는 주파수 ω.'
+  },
+  chain: {
+    a: '한 개비가 넘어지면 옆 개비가 따라 넘어진다. 2π의 비틀림은 사슬을 타고 끝까지 번진다.',
+    b: '결합된 진자 사슬은 이산 사인-고든 격자다. 한 진자가 한 바퀴 돌면 2π의 뒤틀림이 이웃으로 번져 사슬 전체를 차례로 넘어뜨린다. 끝에 닿은 비틀림은 되돌아오며 한 바퀴를 되돌린다. 진자의 막대가 위상이고, 진자들을 꿰는 리본이 격자의 비틀림이다. 끌어서 시점을 돌리고, 누르면 그 자리에서 비틀림 펄스가 주입된다. 슬라이더는 결합 κ.'
+  }
+};
+const NOTE_LABEL = { collision: 'VELOCITY', breather: 'FREQUENCY', chain: 'COUPLING' };
+const NOTE_ARIA = { collision: '두 고립파의 속도 (광속 대비)', breather: '호흡자 주파수 ω', chain: '진자 사이의 결합 κ' };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   · four pad voices + a sub floor + band-passed air + a dark hall (convolver).
+   · COLLISION: as the kink and antikink close on each other the chord tightens upward and the air opens;
+     at the crossing a glass ping rings out over a low thump, then the chord settles — the phase shift left behind.
+   · BREATHER: the chord itself breathes at the breather's own frequency — its gains and air follow the field
+     swinging through zero; higher ω opens the chord brighter.
+   · CHAIN: a low drone under the lattice; every time a pendulum passes over the top it plucks one note of a
+     rising two-octave pentatonic run, so the 2π twist travelling down the chain sounds like falling dominoes. */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null, subGain = null;
+  let noiseSrc = null, noiseBP = null, noiseGain = null;
+  const VN = 4, voices = [];
+
+  function mkPan(v) { try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = v; return p; } } catch (e) {} return null; }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeNoise() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 2), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = 0.98 * last + 0.05 * w; d[i] = last * 2.2; }
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(3.0, 2.4);
+    revOut = ac.createGain(); revOut.gain.value = 0.40;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    const subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 150; subLP.Q.value = 0.6;
+    subLP.connect(subGain); subGain.connect(master);
+    [41.2, 61.74].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.35 : 0.5;
+      o.connect(g); g.connect(subLP); o.start();
+    });
+    for (let k = 0; k < VN; k++) {
+      const o = ac.createOscillator(); o.type = k === 0 ? 'triangle' : 'sine'; o.frequency.value = 110;
+      const g = ac.createGain(); g.gain.value = 0;
+      const pan = mkPan([-0.40, 0.36, -0.14, 0.22][k]);
+      o.connect(g);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.5; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    noiseSrc = ac.createBufferSource(); noiseSrc.buffer = makeNoise(); noiseSrc.loop = true;
+    noiseBP = ac.createBiquadFilter(); noiseBP.type = 'bandpass'; noiseBP.frequency.value = 900; noiseBP.Q.value = 0.9;
+    noiseGain = ac.createGain(); noiseGain.gain.value = 0;
+    noiseSrc.connect(noiseBP); noiseBP.connect(noiseGain); noiseGain.connect(master); noiseSrc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.78, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ping(freq, vol, panv, decay) {
+    if (!api.on || !ac) return;
+    try {
+      const t = ac.currentTime, dur = decay || 1.6;
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.004;
+      const g = ac.createGain(); g.gain.value = 0;
+      const g2 = ac.createGain(); g2.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.55, t + 0.010); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(vol * 0.16, t + 0.007); g2.gain.exponentialRampToValueAtTime(0.0004, t + Math.max(0.12, dur * 0.6));
+      o.connect(g); o2.connect(g2); g2.connect(g);
+      const pan = mkPan(panv == null ? 0 : panv);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.7; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start(t); o2.start(t); o.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
+    } catch (e) {}
+  }
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read;
+      if (S.mode === 'collision') {
+        const ten = clamp01(R.tension || 0);
+        const f0 = 82.41 * (1 + 0.04 * ten);
+        const fr = [f0, f0 * 1.5 * (1 + 0.045 * ten), f0 * 2 * (1 + 0.11 * ten), f0 * 3 * (1 + 0.17 * ten)];
+        const gs = [0.30, 0.18 + 0.04 * ten, 0.09 + 0.11 * ten, 0.03 + 0.14 * ten];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.08); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.10); }
+        subGain.gain.setTargetAtTime(0.11 + 0.11 * ten, t, 0.18);
+        noiseGain.gain.setTargetAtTime(0.010 + 0.080 * ten, t, 0.22);
+        noiseBP.frequency.setTargetAtTime(430 + 1950 * ten, t, 0.25);
+      } else if (S.mode === 'breather') {
+        const om = R.omega || 0.56;
+        const inhale = 0.5 + 0.5 * clamp(R.breath || 0, -1, 1);
+        const f0 = 92 * (0.78 + 0.42 * om);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 2.5];
+        const gs = [0.24 + 0.08 * inhale, 0.08 + 0.17 * inhale, 0.04 + 0.13 * inhale, 0.02 + 0.10 * inhale];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k] * (1 + 0.004 * (k + 1) * (inhale - 0.5)), t, 0.12); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.08); }
+        subGain.gain.setTargetAtTime(0.08 + 0.10 * inhale, t, 0.12);
+        noiseGain.gain.setTargetAtTime(0.008 + 0.062 * inhale, t, 0.14);
+        noiseBP.frequency.setTargetAtTime(360 + 1250 * inhale, t, 0.16);
+      } else {
+        const kap = R.kappa || 1.8;
+        const act = clamp01((R.maxW || 0) / 5.0);
+        const f0 = 55 * (0.88 + 0.15 * kap);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 3];
+        const gs = [0.30, 0.15 + 0.07 * act, 0.06 + 0.07 * act, 0.02 + 0.08 * act];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.12); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.12); }
+        subGain.gain.setTargetAtTime(0.13 + 0.02 * act, t, 0.2);
+        noiseGain.gain.setTargetAtTime(0.008 + 0.022 * act, t, 0.22);
+        noiseBP.frequency.setTargetAtTime(480 + 620 * act, t, 0.25);
+      }
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; for (let k = 0; k < VN; k++) voices[k].g.gain.setTargetAtTime(0, t, 0.05); } } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock, ping: ping, frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error }; }
+  };
+})();
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════ */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 3600, MAXP = 70000, MAXD = 1600;
+const DL = {
+  nR: 0, nP: 0, nD: 0,
+  P: new Float32Array(MAXP * 2),
+  off: new Int32Array(MAXR), len: new Int32Array(MAXR), wid: new Float32Array(MAXR), pal: new Uint8Array(MAXR), alp: new Float32Array(MAXR),
+  D: new Float32Array(MAXD * 5)
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.len[i] >= 5000 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1) {
+  const i = rbStart(w, pal, a); if (i < 0) return;
+  rbPt(i, x0, y0); rbPt(i, x1, y1);
+}
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return;
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * (k / segs); rbPt(i, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); }
+}
+function rbQuad(w, pal, alpha, x0, y0, cx, cy, x1, y1, segs) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return;
+  for (let k = 0; k <= segs; k++) {
+    const t = k / segs, u = 1 - t;
+    rbPt(i, u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1);
+  }
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+const DS = (csspx) => csspx * VW.dpr;
+function stageCx() { return VW.w * 0.5; }
+function stageCy() { return VW.y0 + VW.h * 0.5; }
+
+/* shared tap ripples — stored in CSS px of the viewport, drawn in device px */
+function tapRingDraw() {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let k = 0; k < tp.length; k++) {
+    const t = tp[k], age = S.tau - t.t0;
+    if (age < 0 || age > life) continue;
+    const r = (8 + 250 * age) * VW.dpr;
+    const al = t.amp * Math.exp(-age * 1.45) * 0.62;
+    if (al < 0.012) continue;
+    const cx = t.sx * VW.dpr, cy = t.sy * VW.dpr;
+    rbArc(cx, cy, r, r, 0, TAU, 44, 1.35, 1, al);
+    rbArc(cx, cy, r * 0.62, r * 0.62, 0, TAU, 32, 0.95, 0, al * 0.5);
+  }
+}
+
+/* ═══════════════ SINE-GORDON FIELD — φ_tt = φ_xx − sin φ, a compact (mod 2π) field on a ring ═══════════════
+   φ is an angle: the field lives on a circle, so "0" and "2π" are the same vacuum, and a kink (a +2π step) or
+   an antikink (a −2π step) is read as a twist of the phase ribbon that wraps all the way round. The grid holds N
+   points on a ring of length L (in units where the kink width is 1 and the light speed is c = 1).
+   Symplectic kick-drift integration; every difference is wrapped to (−π, π] so a kink can cross the ring seam
+   without ever touching a discontinuity. RATE natural time units pass per second of wall clock at ×1.          */
+const SG = {
+  N: 512, L: 32, dx: 32 / 512, DT: 0.02, RATE: 6.0,
+  phi: new Float32Array(512), vel: new Float32Array(512), qbuf: new Float32Array(512),
+  acc: 0, t: 0, subN: 0, E: 0, E0: 1,
+  kinks: [], antis: [], sep: 99, tension: 0, peaks: [],
+  TR: { X: null, x0: 8.0, base: 0, freeRaw: 0, preFree: 0, pending: false, hits: 0, sepPrev: 99, valid: true, v: 0.402 },
+  trailK: [], trailA: [], trailAcc: 0, trailDt: 0.10, trailMax: 200,
+  resp: new Float32Array(240), respHead: 0, respLen: 240, respAcc: 0,
+  ampSigned: 0, ampMax: 1.0, breath: 0, breathN: 1,
+  brPhase: 0, brOmega: 0.56
+};
+
+function sgEnergy() {
+  const N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel;
+  let e = 0;
+  for (let i = 0; i < N; i++) {
+    const ip = i === N - 1 ? 0 : i + 1;
+    const d = wrapPi(phi[ip] - phi[i]) / dx;
+    e += 0.5 * vel[i] * vel[i] + 0.5 * d * d + (1 - Math.cos(phi[i]));
+  }
+  return e * dx;
+}
+const wrapRing = (d) => d - SG.L * Math.round(d / SG.L);   /* a distance along the ring of length L */
+
+function sgClearTrails() {
+  SG.trailK.length = 0; SG.trailA.length = 0; SG.trailAcc = 0;
+  SG.TR.X = null; SG.TR.base = 0; SG.TR.freeRaw = 0; SG.TR.preFree = 0; SG.TR.pending = false;
+  SG.TR.hits = 0; SG.TR.sepPrev = 99; SG.TR.valid = true;
+}
+
+/* COLLISION — one kink at x = 8 running right at +v, one antikink at x = 24 running left at −v, on a ring of 32.
+   φ_kink = 4 arctan(e^{γ(x−x_k)}),  φ_anti = 4 arctan(e^{−γ(x−x_a)}) (wrapped together, the plateau between
+   them is a single 2π loop of the circle).                                                                    */
+function sgInitCollision(v) {
+  const N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel;
+  const g = 1 / Math.sqrt(1 - v * v);
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * dx;
+    const uk = g * (x - 8.0), ua = -g * (x - 24.0);
+    phi[i] = wrapPi(4 * Math.atan(Math.exp(uk)) + 4 * Math.atan(Math.exp(ua)) - TAU);
+    vel[i] = -2 * v * g / Math.cosh(uk) - 2 * v * g / Math.cosh(ua);
+  }
+  SG.t = 0; SG.acc = 0; SG.E = sgEnergy(); SG.E0 = SG.E;
+  sgClearTrails();
+  SG.TR.x0 = 8.0; SG.TR.v = v;
+  SG.kinks = []; SG.antis = [];
+  sgMeasure();
+  S.read.delta = 0; S.read.hits = 0;
+}
+
+/* BREATHER — the exact bound kink–antikink pair, φ = 4 arctan[(η/ω)·sin(ω t)/cosh(η x)], η² + ω² = 1.
+   At t = 0 the field is zero everywhere and its time derivative is the sech pulse 4η·sech(η x).               */
+function sgInitBreather(omega, phase) {
+  const N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel;
+  const eta = etaOf(omega), x0 = 16.0, ph = phase || 0;
+  const sn = Math.sin(ph), cs = Math.cos(ph);
+  SG.brOmega = omega; SG.brPhase = ph;
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * dx;
+    let d = x - x0; if (d > SG.L * 0.5) d -= SG.L; else if (d < -SG.L * 0.5) d += SG.L;
+    const ch = Math.cosh(eta * d);
+    phi[i] = wrapPi(4 * Math.atan((eta / omega) * sn / ch));
+    vel[i] = 4 * eta * cs / ch;
+  }
+  SG.t = 0; SG.acc = 0; SG.E = sgEnergy(); SG.E0 = SG.E;
+  sgClearTrails();
+  SG.kinks = []; SG.antis = [];
+  SG.resp.fill(0); SG.respHead = 0; SG.respAcc = 0;
+  SG.ampSigned = 0; SG.breath = 0; SG.ampMax = 4 * Math.atan(eta / omega);
+  sgMeasure();
+}
+
+function sgSubstep() {
+  const N = SG.N, dx = SG.dx, DT = SG.DT, phi = SG.phi, vel = SG.vel;
+  const c = 1 / (dx * dx);
+  for (let i = 0; i < N; i++) {
+    const ip = i === N - 1 ? 0 : i + 1, im = i === 0 ? N - 1 : i - 1;
+    const d1 = wrapPi(phi[ip] - phi[i]), d0 = wrapPi(phi[i] - phi[im]);
+    vel[i] += DT * (c * (d1 - d0) - Math.sin(phi[i]));
+  }
+  for (let i = 0; i < N; i++) phi[i] = wrapPi(phi[i] + DT * vel[i]);
+}
+
+function sgStep(dtNat) {
+  SG.acc += dtNat;
+  let n = 0;
+  while (SG.acc >= SG.DT && n < 30) { sgSubstep(); SG.acc -= SG.DT; n++; SG.t += SG.DT; }
+  if (SG.acc > SG.DT * 8) SG.acc = 0;
+  SG.subN = n;
+  if (n === 0) return;
+  if (S.mode === 'breather') SG.brPhase += SG.brOmega * (n * SG.DT);
+  /* respiration trace (BREATHER): one sample per frame-ish of natural time */
+  SG.respAcc += dtNat;
+  if (SG.respAcc >= 0.085) {
+    SG.respAcc = 0;
+    SG.resp[SG.respHead] = clamp(SG.breath, -1.15, 1.15);
+    SG.respHead = (SG.respHead + 1) % SG.respLen;
+  }
+  SG.trailAcc += dtNat;
+  if (SG.trailAcc >= SG.trailDt) {
+    SG.trailAcc -= SG.trailDt;
+    if (SG.kinks.length === 1 && SG.antis.length === 1) {
+      SG.trailK.push({ x: SG.kinks[0].x, t: SG.t });
+      SG.trailA.push({ x: SG.antis[0].x, t: SG.t });
+      while (SG.trailK.length > SG.trailMax) SG.trailK.shift();
+      while (SG.trailA.length > SG.trailMax) SG.trailA.shift();
+    }
+  }
+}
+
+/* ── charge clusters: q = φ_x / 2π is +1 over a kink, −1 over an antikink; the lump of q is the soliton ── */
+const QTH = 0.11, QMIN = 0.30;
+function sgClusters() {
+  const N = SG.N, dx = SG.dx, phi = SG.phi, q = SG.qbuf;
+  for (let i = 0; i < N; i++) {
+    const ip = i === N - 1 ? 0 : i + 1;
+    q[i] = wrapPi(phi[ip] - phi[i]) / (dx * TAU);
+  }
+  const runs = [];
+  let i = 0;
+  while (i < N) {
+    const s = q[i] > QTH ? 1 : (q[i] < -QTH ? -1 : 0);
+    if (s === 0) { i++; continue; }
+    let j = i, sum = 0, sx = 0;
+    const x0 = (i + 1) * dx;
+    while (j < N) {
+      const sj = q[j] > QTH ? 1 : (q[j] < -QTH ? -1 : 0);
+      if (sj !== s) break;
+      const w = q[j] * dx;
+      sum += w; sx += w * ((j - i) * dx);
+      j++;
+    }
+    runs.push({ s: s, q: sum, x: x0 + (sum !== 0 ? sx / sum : 0) });
+    i = j;
+  }
+  if (runs.length > 1 && runs[0].s === runs[runs.length - 1].s) {
+    const a = runs[runs.length - 1], b = runs[0];
+    const qs = a.q + b.q;
+    if (Math.abs(qs) > 1e-6) {
+      let xs = a.q * a.x + b.q * (b.x + SG.L);
+      runs.pop(); runs.shift();
+      runs.push({ s: a.s, q: qs, x: ((xs / qs) % SG.L + SG.L) % SG.L });
+    }
+  }
+  const kinks = [], antis = [];
+  for (let k = 0; k < runs.length; k++) {
+    const r = runs[k];
+    if (r.s > 0 && r.q > QMIN) kinks.push(r);
+    else if (r.s < 0 && r.q < -QMIN) antis.push(r);
+  }
+  kinks.sort((a, b) => b.q - a.q); antis.sort((a, b) => a.q - b.q);
+  return { kinks: kinks, antis: antis };
+}
+
+function sgMeasure() {
+  const R = S.read, c = sgClusters();
+  SG.kinks = c.kinks; SG.antis = c.antis;
+  R.kinks = c.kinks.length; R.antis = c.antis.length;
+  if (c.kinks.length) R.kx = c.kinks[0].x;
+  if (c.antis.length) R.ax = c.antis[0].x;
+  let sep = 99;
+  for (let i = 0; i < c.kinks.length; i++) for (let j = 0; j < c.antis.length; j++) {
+    const d = Math.abs(wrapRing(c.kinks[i].x - c.antis[j].x));
+    if (d < sep) sep = d;
+  }
+  SG.sep = sep; R.sep = sep < 90 ? sep : 0;
+  SG.tension = sep < 90 ? smoothstep(4.2, 0.7, sep) : 0;
+  R.tension = SG.tension;
+  SG.E = sgEnergy();
+  R.energy = SG.E;
+
+  /* phase shift: the primary kink's distance ahead of its free trajectory, measured afresh after every crossing */
+  if (S.mode === 'collision') {
+    const TR = SG.TR;
+    R.deltaTheory = shiftTheory(TR.v);
+    if (c.kinks.length >= 1) {
+      const last0 = TR.X == null ? c.kinks[0].x : (((TR.X % SG.L) + SG.L) % SG.L);
+      let kk = c.kinks[0], bd = 1e9, psep = 99;
+      for (let i = 0; i < c.kinks.length; i++) {
+        const d = Math.abs(wrapRing(c.kinks[i].x - last0));
+        if (d < bd) { bd = d; kk = c.kinks[i]; }
+      }
+      for (let j = 0; j < c.antis.length; j++) {
+        const d = Math.abs(wrapRing(kk.x - c.antis[j].x));
+        if (d < psep) psep = d;
+      }
+      if (TR.X == null) TR.X = kk.x;
+      else TR.X += wrapRing(kk.x - last0);
+      const raw = (TR.X - TR.x0) - TR.v * SG.t;
+      if (psep > 8.0) {
+        if (TR.pending) { S.read.delta = raw - TR.preFree; TR.pending = false; }
+        TR.freeRaw = raw;
+      } else if (psep < 1.25 && !TR.pending && TR.sepPrev >= 1.25) {
+        TR.pending = true; TR.preFree = TR.freeRaw;
+        TR.hits++;
+        const pan = clamp((TR.X / SG.L) * 2 - 1, -0.8, 0.8) * 0.6;
+        SND.ping(659.25, 0.34, pan, 1.9);
+        SND.ping(82.41, 0.46, pan, 2.6);
+      }
+      TR.sepPrev = psep;
+      S.read.hits = TR.hits;
+    } else if (c.kinks.length >= 1 || c.antis.length >= 1) {
+      TR.sepPrev = 99;
+    } else if (!TR.pending && TR.sepPrev < 8.0) {
+      /* kink and antikink overlapped so closely that their charges cancelled and both clusters vanished: a crossing */
+      TR.pending = true; TR.preFree = TR.freeRaw;
+      TR.hits++;
+      SND.ping(659.25, 0.34, 0, 1.9);
+      SND.ping(82.41, 0.46, 0, 2.6);
+      TR.sepPrev = 0;
+      S.read.hits = TR.hits;
+    }
+  }
+  if (S.mode === 'breather') {
+    const om = SG.brOmega, eta = etaOf(om);
+    R.omega = om; R.eta = eta;
+    R.ampMax = 4 * Math.atan(eta / om);
+  }
+}
+
+/* ── drag: the Lorentz boost about the pointer — δφ = −δ·d·φ_t, δφ_t = −δ·(φ_x + d·φ_tt) around x_p ── */
+function sgBoost(xp, delta, sig) {
+  const N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel;
+  const s2 = 2 * (sig || 1.6) * (sig || 1.6);
+  const dphi = new Float32Array(N), dvel = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * dx;
+    let d = x - xp; d -= SG.L * Math.round(d / SG.L);
+    const w = Math.exp(-d * d / s2);
+    if (w < 0.002) continue;
+    const ip = i === N - 1 ? 0 : i + 1, im = i === 0 ? N - 1 : i - 1;
+    const phix = wrapPi(phi[ip] - phi[im]) / (2 * dx);
+    const phixx = (wrapPi(phi[ip] - phi[i]) - wrapPi(phi[i] - phi[im])) / (dx * dx);
+    const phitt = phixx - Math.sin(phi[i]);
+    dphi[i] = -delta * d * vel[i] * w;
+    dvel[i] = -delta * (phix + d * phitt) * w;
+  }
+  for (let i = 0; i < N; i++) {
+    if (dphi[i] !== 0) phi[i] = wrapPi(phi[i] + dphi[i]);
+    if (dvel[i] !== 0) vel[i] = clamp(vel[i] + dvel[i], -5.5, 5.5);
+  }
+}
+
+/* ── tap injections ── */
+function sgInjectPair(x0, u) {
+  /* a kink at x0 − d0 moving left and an antikink at x0 + d0 moving right, both at speed u */
+  const N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel, d0 = 2.2;
+  const g = 1 / Math.sqrt(1 - u * u);
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * dx;
+    let dk = x - (x0 - d0); dk -= SG.L * Math.round(dk / SG.L);
+    let da = x - (x0 + d0); da -= SG.L * Math.round(da / SG.L);
+    if (Math.abs(dk) > 9 && Math.abs(da) > 9) continue;
+    const uk = g * dk, ua = -g * da;
+    phi[i] = wrapPi(phi[i] + 4 * Math.atan(Math.exp(uk)) + 4 * Math.atan(Math.exp(ua)));
+    vel[i] = clamp(vel[i] + 2 * u * g / Math.cosh(uk) + 2 * u * g / Math.cosh(ua), -5.5, 5.5);
+  }
+}
+function sgIgniteBreather(x0, omega) {
+  const N = SG.N, dx = SG.dx, vel = SG.vel;
+  const eta = etaOf(omega);
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * dx;
+    let d = x - x0; d -= SG.L * Math.round(d / SG.L);
+    if (Math.abs(d) > 7) continue;
+    vel[i] = clamp(vel[i] + 4 * eta / Math.cosh(eta * d), -5.5, 5.5);
+  }
+}
+
+/* ═══════════════ planar scene layout & sampling ═══════════════ */
+const PLOT = { xL: 0, xR: 0, w: 0, yR: 0, A: 0, yE: 0, eA: 0, yT: 0, tH: 0, M: 200, elev: 0.30, Href: 4.6 };
+const SMP = { M: 0, phi: new Float32Array(300), H: new Float32Array(300), vel: new Float32Array(300), hgt: new Float32Array(300), hE: new Float32Array(300), xs: new Float32Array(300) };
+
+function planLayout() {
+  const w = VW.w, h = VW.h, y0 = VW.y0;
+  const pad = Math.max(14 * VW.dpr, w * 0.032);
+  PLOT.xL = VW.x0 + pad; PLOT.xR = VW.x0 + w - pad; PLOT.w = PLOT.xR - PLOT.xL;
+  PLOT.yR = y0 + h * 0.575;
+  PLOT.A = h * 0.105;
+  PLOT.yE = y0 + h * 0.965;
+  PLOT.eA = h * 0.30;
+  PLOT.yT = y0 + h * 0.055;
+  PLOT.tB = y0 + h * 0.395;
+  PLOT.tH = PLOT.tB - PLOT.yT;
+  PLOT.M = w > 900 ? 216 : 176;
+}
+
+function sampleField() {
+  const M = PLOT.M, N = SG.N, dx = SG.dx, phi = SG.phi, vel = SG.vel, L = SG.L;
+  const pan = S.pan;
+  let lift = 0, prev = 0;
+  SMP.M = M;
+  for (let j = 0; j < M; j++) {
+    const u = j / (M - 1);
+    let xa = u * L + pan; xa -= L * Math.floor(xa / L);
+    const f = xa / dx - 0.5;
+    let i0 = Math.floor(f); const t = f - i0;
+    i0 = ((i0 % N) + N) % N;
+    const i1 = i0 === N - 1 ? 0 : i0 + 1;
+    const p0 = phi[i0], p1 = p0 + wrapPi(phi[i1] - p0);
+    const ph = p0 + (p1 - p0) * t;
+    const vv = vel[i0] + (vel[i1] - vel[i0]) * t;
+    if (j === 0) lift = ph; else lift += wrapPi(ph - prev);
+    prev = ph;
+    const phx = wrapPi(phi[i1] - phi[i0]) / dx;
+    SMP.phi[j] = lift;
+    SMP.vel[j] = vv;
+    SMP.H[j] = 0.5 * vv * vv + 0.5 * phx * phx + (1 - Math.cos(ph));
+    SMP.xs[j] = PLOT.xL + u * PLOT.w;
+  }
+}
+
+function fieldToScreenX(xArr) {
+  let u = (xArr - S.pan) / SG.L; u -= Math.floor(u);
+  return PLOT.xL + u * PLOT.w;
+}
+
+/* ribbon strands + ribs from the sampled field: the ribbon cross-section is turned by ψ = φ/2 about the x axis;
+   seen from an elevation e its half-height is A·cos(ψ − e); its visible face is the front when cos ψ > 0.      */
+function drawPhaseRibbon() {
+  const M = SMP.M, A = PLOT.A, e = PLOT.elev, yR = PLOT.yR, d = VW.dpr;
+  const xs = SMP.xs, hg = SMP.hgt;
+  for (let j = 0; j < M; j++) {
+    const psi = SMP.phi[j] * 0.5;
+    hg[j] = A * Math.cos(psi - e);
+  }
+  /* surface — dense faint ribs and a stronger rib every fourth sample, tinted by the face toward the viewer */
+  for (let j = 0; j < M; j++) {
+    const h = hg[j]; if (Math.abs(h) < 0.8 * d) continue;
+    const front = Math.cos(SMP.phi[j] * 0.5) > 0;
+    rbLine(1.0, front ? 0 : 1, front ? 0.060 : 0.055, xs[j], yR - h, xs[j], yR + h);
+    if ((j & 3) === 0) rbLine(1.0, front ? 0 : 1, front ? 0.22 : 0.18, xs[j], yR - h, xs[j], yR + h);
+  }
+  /* strands — seven threads along the ribbon; the outer two are its bright edges, the inner five softer */
+  const SN = 7, CHK = 14, per = Math.ceil((M - 1) / CHK);
+  for (let k = 0; k < SN; k++) {
+    const s = -1 + (2 * k) / (SN - 1), edge = (k === 0 || k === SN - 1);
+    for (let c = 0; c < CHK; c++) {
+      const a0 = c * per, a1 = Math.min(M - 1, (c + 1) * per + (c < CHK - 1 ? 1 : 0));
+      if (a1 <= a0) continue;
+      const mid = (a0 + a1) >> 1;
+      const front = Math.cos(SMP.phi[mid] * 0.5) > 0;
+      const pal = edge ? 0 : (front ? 0 : 1);
+      const al = edge ? 0.88 : (front ? 0.44 : 0.38) * (1 - 0.4 * Math.abs(s));
+      const rid = rbStart(edge ? 1.6 : 1.05, pal, al);
+      if (rid < 0) break;
+      for (let j = a0; j <= a1; j++) rbPt(rid, xs[j], yR + s * hg[j]);
+    }
+  }
+  /* two faint rules at the widest extent of the ribbon zone */
+  const yT0 = yR - A * 1.02, yB0 = yR + A * 1.02;
+  rbLine(0.8, 3, 0.20, PLOT.xL, yT0, PLOT.xR, yT0);
+  rbLine(0.8, 3, 0.20, PLOT.xL, yB0, PLOT.xR, yB0);
+}
+
+function drawEnergyHills() {
+  const M = SMP.M, xs = SMP.xs, yE = PLOT.yE, eA = PLOT.eA, d = VW.dpr;
+  rbLine(0.9, 3, 0.36, PLOT.xL, yE, PLOT.xR, yE);
+  for (let j = 0; j < M; j++) {
+    let he = eA * (SMP.H[j] / PLOT.Href);
+    if (he > eA * 1.12) he = eA * 1.12;
+    SMP.hE[j] = he;
+    if (he < 1.0 * d) continue;
+    if ((j & 1) === 0) rbLine(1.0, 1, 0.15, xs[j], yE, xs[j], yE - he);
+  }
+  const rid = rbStart(1.85, 0, 0.94);
+  for (let j = 0; j < M; j++) rbPt(rid, xs[j], yE - SMP.hE[j]);
+}
+
+function drawSolitonMarkers() {
+  const d = VW.dpr, yR = PLOT.yR;
+  const K = SG.kinks, An = SG.antis;
+  for (let i = 0; i < K.length; i++) {
+    const sx = fieldToScreenX(K[i].x);
+    rbArc(sx, yR, 6.2 * d, 6.2 * d, 0, TAU, 14, 1.25, 4, 0.92);
+    dlDot(sx, yR, 2.1 * d, 4, 0.95);
+  }
+  for (let i = 0; i < An.length; i++) {
+    const sx = fieldToScreenX(An[i].x);
+    rbArc(sx, yR, 6.2 * d, 6.2 * d, 0, TAU, 14, 1.25, 2, 0.92);
+    dlDot(sx, yR, 2.1 * d, 2, 0.95);
+  }
+  /* peak dots on the energy hills */
+  for (let i = 0; i < K.length; i++) {
+    const j = sampleIndexAt(K[i].x); if (j < 0) continue;
+    dlDot(SMP.xs[j], PLOT.yE - SMP.hE[j], 2.0 * d, 4, 0.9);
+  }
+  for (let i = 0; i < An.length; i++) {
+    const j = sampleIndexAt(An[i].x); if (j < 0) continue;
+    dlDot(SMP.xs[j], PLOT.yE - SMP.hE[j], 2.0 * d, 2, 0.9);
+  }
+}
+function sampleIndexAt(xArr) {
+  let u = (xArr - S.pan) / SG.L; u -= Math.floor(u);
+  const j = Math.round(u * (SMP.M - 1));
+  return (j >= 0 && j < SMP.M) ? j : -1;
+}
+
+/* worldline trails — the x-position each soliton has held over the last trailMax·trailDt of natural time, drawn
+   rising into the past above the current slice; the lateral offset left after the crossing is the phase shift */
+function drawTrails() {
+  const span = SG.trailMax * SG.trailDt, d = VW.dpr;
+  const drawOne = (arr, pal) => {
+    const n = arr.length; if (n < 2) return;
+    const CH = 8, per = Math.max(1, Math.ceil((n - 1) / CH));
+    for (let c = 0; c < CH; c++) {
+      const a0 = Math.max(0, n - 1 - (c + 1) * per), a1 = n - 1 - c * per;
+      if (a1 <= a0) continue;
+      let rid = -1, px = 0, py = 0;
+      for (let k = a0; k <= a1; k++) {
+        const s = arr[k], age = SG.t - s.t;
+        if (age < 0 || age > span) { rid = -1; continue; }
+        const sx = fieldToScreenX(s.x);
+        const sy = PLOT.tB - Math.pow(age / span, 0.92) * PLOT.tH;
+        if (rid < 0 || Math.abs(sx - px) > PLOT.w * 0.25) {
+          rid = rbStart(1.35, pal, 0.12 + 0.62 * Math.pow(1 - age / span, 1.5));
+          if (rid < 0) break;
+          rbPt(rid, sx, sy);
+        } else rbPt(rid, sx, sy);
+        px = sx; py = sy;
+      }
+    }
+  };
+  drawOne(SG.trailK, 4);
+  drawOne(SG.trailA, 2);
+  /* base hairline of the trail zone */
+  rbLine(0.8, 3, 0.20, PLOT.xL, PLOT.tB, PLOT.xR, PLOT.tB);
+}
+
+/* BREATHER: the respiration curve — sin(φ_center/2) over the last frames, scrolling left → right across the top */
+function drawRespiration() {
+  const n = SG.respLen, head = SG.respHead, d = VW.dpr;
+  const yMid = PLOT.yT + PLOT.tH * 0.54, amp = PLOT.tH * 0.42;
+  rbLine(0.8, 3, 0.24, PLOT.xL, yMid, PLOT.xR, yMid);
+  const rid = rbStart(1.6, 0, 0.86);
+  if (rid < 0) return;
+  for (let k = 0; k < n; k++) {
+    const idx = (head + k) % n;
+    const v = SG.resp[idx];
+    rbPt(rid, PLOT.xL + (k / (n - 1)) * PLOT.w, yMid - v * amp);
+  }
+  /* the newest sample sits at the right edge and breathes as a dot */
+  const last = SG.resp[(head - 1 + n) % n];
+  dlDot(PLOT.xR, yMid - last * amp, 2.2 * d, 4, 0.95);
+}
+
+function drawBreatherHalo() {
+  const M = SMP.M, d = VW.dpr, yR = PLOT.yR;
+  let best = 0, bj = 0;
+  for (let j = 0; j < M; j++) { const v = Math.abs(SMP.phi[j] - SMP.phi[0]); if (v > best) { best = v; bj = j; } }
+  const sx = SMP.xs[bj];
+  const ab = Math.min(1, Math.abs(SG.breath));
+  const r = (0.030 + 0.115 * ab) * VW.h;
+  rbArc(sx, yR, r, r, 0, TAU, 40, 1.15, 1, 0.16 + 0.30 * ab);
+  rbArc(sx, yR, r * 0.66, r * 0.66, 0, TAU, 30, 0.95, 4, 0.10 + 0.26 * ab);
+  dlDot(sx, yR, (2.6 + 2.4 * ab) * d, 0, 0.88);
+}
+
+function countBreathers() {
+  const M = SMP.M, H = SMP.H;
+  let n = 0, run = 0, gap = 0;
+  for (let j = 0; j < M; j++) {
+    if (H[j] > 0.9) { run++; gap = 0; }
+    else if (run > 0) { gap++; if (gap > 8) { if (run >= 5) n++; run = 0; gap = 0; } }
+  }
+  if (run >= 5) n++;
+  SG.breathN = Math.max(1, n);
+  return SG.breathN;
+}
+
+function buildCollision(dtNat) {
+  planLayout();
+  sgStep(dtNat);
+  sgMeasure();
+  sampleField();
+  drawTrails();
+  drawPhaseRibbon();
+  drawEnergyHills();
+  drawSolitonMarkers();
+  tapRingDraw();
+}
+
+function buildBreather(dtNat) {
+  planLayout();
+  sgStep(dtNat);
+  sgMeasure();
+  sampleField();
+  /* respiration amplitude: greatest excursion of the lifted φ away from the flat far field */
+  const M = SMP.M;
+  let best = 0, bj = 0;
+  for (let j = 0; j < M; j++) { const v = SMP.phi[j] - SMP.phi[0]; if (Math.abs(v) > Math.abs(best)) { best = v; bj = j; } }
+  SG.ampSigned = best;
+  const omB = SG.brOmega, etaB = etaOf(omB);
+  /* the breather's own amplitude coordinate is tan(φ/4) — an exact sinusoid in time, so it never clips */
+  SG.breath = clamp(Math.tan(clamp(best * 0.25, -1.45, 1.45)) * (omB / etaB), -1.2, 1.2);
+  S.read.amp = Math.abs(best);
+  S.read.ampMax = 4 * Math.atan(etaB / omB);
+  S.read.breath = SG.breath;
+  S.read.breathers = countBreathers();
+  drawRespiration();
+  drawPhaseRibbon();
+  drawEnergyHills();
+  drawBreatherHalo();
+  tapRingDraw();
+}
+
+/* ═══════════════ MODE 3 · CHAIN — a lattice of coupled pendulums, the discrete sine-Gordon equation ═══════════════
+   φ_i'' = κ (φ_{i+1} − 2φ_i + φ_{i−1}) − sin φ_i, free ends, N = 24. When one pendulum makes a full turn the 2π twist
+   it carries pulls its neighbour over the top too, then the next: a kink travels down the chain like falling
+   dominoes, reflects at the free end and sweeps back with one more turn, for ever. The pendulum rods are each
+   site's phase; a ribbon threaded through the pivots twists by φ_i/2 and is the lattice's phase field in space.  */
+const CH = {
+  N: 24, DT: 0.008, RATE: 6.0, acc: 0, t: 0, C: 1.8,
+  phi: new Float32Array(24), w: new Float32Array(24),
+  pivX: new Float32Array(24), pivY: new Float32Array(24),
+  bobX: new Float32Array(24), bobY: new Float32Array(24), bobS: new Float32Array(24),
+  half: new Int32Array(24), flips: 0, twistN: 0, turns: 0, maxW: 0, front: -1,
+  A: 4.05, len: 0.95, r: 0.40, floorY: -1.46, D: 10.0, yOff: 0.26,
+  yaw0: -0.62, pitch0: 0.40,
+  cyaw: 1, syaw: 0, cp: 1, sp: 0, F: 1, cx: 0, cy: 0, refS: 1,
+  PX: 0, PY: 0, PS: 1, UX: 0, UY: 0, UD: 1
+};
+const CHAIN_PENT = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
+function chainNote(i) { return 130.81 * Math.pow(2, (CHAIN_PENT[i % 12] + 12 * Math.floor(i / 12)) / 12); }
+function chainX(i) { return -CH.A + (2 * CH.A) * (i / (CH.N - 1)); }
+
+function chProjectRaw(x, y, z) {
+  const yv = y + CH.yOff;
+  const x1 = x * CH.cyaw - z * CH.syaw;
+  const z1 = x * CH.syaw + z * CH.cyaw;
+  const y2 = yv * CH.cp + z1 * CH.sp;
+  const z2 = -yv * CH.sp + z1 * CH.cp;
+  const dep = Math.max(0.5, CH.D + z2);
+  CH.UX = x1 / dep; CH.UY = y2 / dep; CH.UD = dep;
+}
+function chProject(x, y, z) {
+  chProjectRaw(x, y, z);
+  CH.PS = CH.F / CH.UD;
+  CH.PX = CH.cx + CH.UX * CH.F;
+  CH.PY = CH.cy - CH.UY * CH.F;
+  return CH.UD;
+}
+
+/* the static lattice kink of the discrete sine-Gordon equation: φ_i = 4 arctan(e^{κ (i − k)}), its tail decay
+   κ = arcosh(1 + 1/(2κ_coupling)) — softer than the continuum √κ because the lattice spacing is one site.      */
+function chainKappa() { const c = CH.C; return Math.acosh(1 + 1 / (2 * c)); }
+
+function chInject(k, vk) {
+  k = clamp(k, 3, CH.N - 4);
+  const N = CH.N, s = chainKappa();
+  for (let i = 0; i < N; i++) {
+    const u = clamp(s * (i - k), -30, 30);
+    CH.phi[i] += 4 * Math.atan(Math.exp(u));
+    CH.w[i] = clamp(CH.w[i] - vk * 2 * s / Math.cosh(u), -14, 14);
+  }
+  for (let i = 0; i < N; i++) CH.half[i] = Math.floor((CH.phi[i] + Math.PI) / TAU);
+}
+
+function chInit() {
+  CH.C = paramCouple(S.couple);
+  CH.phi.fill(0); CH.w.fill(0);
+  CH.t = 0; CH.acc = 0; CH.flips = 0; CH.twistN = 0; CH.turns = 0; CH.maxW = 0;
+  for (let i = 0; i < CH.N; i++) CH.half[i] = 0;
+  chInject(4, 0.42);
+  chMeasure();
+}
+
+function chSubstep() {
+  const N = CH.N, C = CH.C, DT = CH.DT, phi = CH.phi, w = CH.w;
+  for (let i = 0; i < N; i++) {
+    const ip = i === N - 1 ? i : i + 1, im = i === 0 ? i : i - 1;
+    const lap = (phi[ip] - phi[i]) - (phi[i] - phi[im]);
+    w[i] += DT * (C * lap - Math.sin(phi[i]));
+  }
+  for (let i = 0; i < N; i++) phi[i] += DT * w[i];
+}
+
+function chStep(dtNat) {
+  CH.acc += dtNat;
+  let n = 0;
+  while (CH.acc >= CH.DT && n < 60) {
+    chSubstep(); CH.acc -= CH.DT; n++; CH.t += CH.DT;
+    if ((n & 1) === 0) {
+      for (let i = 0; i < CH.N; i++) {
+        const h = Math.floor((CH.phi[i] + Math.PI) / TAU);
+        if (h !== CH.half[i]) {
+          CH.half[i] = h; CH.flips++;
+          const pan = clamp(chainX(i) / CH.A, -0.8, 0.8) * 0.7;
+          SND.ping(chainNote(i), 0.20, pan, 0.72);
+        }
+      }
+    }
+  }
+  if (CH.acc > CH.DT * 12) CH.acc = 0;
+}
+
+function chMeasure() {
+  const N = CH.N, phi = CH.phi, w = CH.w;
+  let tw = 0, turns = 0, maxW = 0, inRun = false;
+  for (let i = 0; i < N; i++) {
+    if (Math.abs(w[i]) > maxW) maxW = Math.abs(w[i]);
+    turns += phi[i];
+    const big = (i < N - 1) && Math.abs(wrapPi(phi[i + 1] - phi[i])) > 0.82;
+    if (big && !inRun) tw++;
+    inRun = big;
+  }
+  CH.twistN = tw; CH.turns = turns / TAU; CH.maxW = maxW;
+  const R = S.read;
+  R.kappa = CH.C; R.twistN = tw; R.turns = CH.turns; R.flips = CH.flips; R.maxW = maxW;
+}
+
+function chCamSetup() {
+  const yaw = CH.yaw0 + S.shift * 1.35 + S.drift * (0.26 * Math.sin(0.10 * S.tau + 0.5) + 0.10 * Math.sin(0.27 * S.tau + 2.1));
+  const pitch = clamp(CH.pitch0 + S.lean * 0.55 + 0.05 * S.drift * Math.sin(0.13 * S.tau + 1.4), 0.08, 1.15);
+  CH.cyaw = Math.cos(yaw); CH.syaw = Math.sin(yaw);
+  CH.cp = Math.cos(pitch); CH.sp = Math.sin(pitch);
+  CH.D = 10.0; CH.yOff = 0.26;
+  const bx = CH.A + 0.16, bylo = CH.floorY - 0.06, byhi = CH.len + 0.26, bz = CH.len + 0.26;
+  let xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
+  for (let i = 0; i < 8; i++) {
+    const x = (i & 1) ? bx : -bx, y = (i & 2) ? byhi : bylo, z = (i & 4) ? bz : -bz;
+    chProjectRaw(x, y, z);
+    if (CH.UX < xmin) xmin = CH.UX; if (CH.UX > xmax) xmax = CH.UX;
+    if (CH.UY < ymin) ymin = CH.UY; if (CH.UY > ymax) ymax = CH.UY;
+  }
+  const fw = (VW.w * 0.95) / Math.max(1e-6, xmax - xmin), fh = (VW.h * 0.93) / Math.max(1e-6, ymax - ymin);
+  CH.F = Math.min(fw, fh) * S.zoom;
+  CH.cx = VW.w * 0.5 - (xmin + xmax) * 0.5 * CH.F;
+  CH.cy = VW.y0 + VW.h * 0.5 + 0.02 * VW.h + (ymin + ymax) * 0.5 * CH.F;
+  CH.refS = CH.F / CH.D;
+  S.read.yawdeg = ((yaw * 180 / Math.PI) % 360 + 360) % 360;
+  S.read.pitchdeg = pitch * 180 / Math.PI;
+}
+
+function chFloor() {
+  const y = CH.floorY, A = CH.A + 0.16, Z = 0.80, d = VW.dpr;
+  const L = [[-A, -Z], [A, -Z], [A, Z], [-A, Z]];
+  const rid = rbStart(0.85, 3, 0.30);
+  if (rid >= 0) for (let i = 0; i <= 4; i++) { chProject(L[i % 4][0], y, L[i % 4][1]); rbPt(rid, CH.PX, CH.PY); }
+  for (let k = -2; k <= 2; k++) {
+    const z = (k / 2) * Z;
+    chProject(-A, y, z); const ax = CH.PX, ay = CH.PY;
+    chProject(A, y, z); const bx = CH.PX, by = CH.PY;
+    rbLine(0.8, 3, 0.16, ax, ay, bx, by);
+  }
+  for (let k = -3; k <= 3; k++) {
+    const x = (k / 3) * A;
+    chProject(x, y, -Z); const ax = CH.PX, ay = CH.PY;
+    chProject(x, y, Z); const bx = CH.PX, by = CH.PY;
+    rbLine(0.8, 3, 0.13, ax, ay, bx, by);
+  }
+}
+
+function buildChain(dtNat) {
+  chCamSetup();
+  chStep(dtNat);
+  chMeasure();
+  const N = CH.N, d = VW.dpr, len = CH.len, r = CH.r;
+  const phi = CH.phi, w = CH.w;
+  chFloor();
+
+  /* ── the twist ribbon threaded through the pivots: cross-section at site i is turned by φ_i / 2 ── */
+  const ax = new Float32Array(N), ay = new Float32Array(N), bx = new Float32Array(N), by = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const x = chainX(i), psi = phi[i] * 0.5;
+    const cy = Math.cos(psi) * r, cz = Math.sin(psi) * r;
+    chProject(x, cy, cz); ax[i] = CH.PX; ay[i] = CH.PY;
+    chProject(x, -cy, -cz); bx[i] = CH.PX; by[i] = CH.PY;
+  }
+  for (let i = 0; i < N; i++) {
+    const h = Math.hypot(ax[i] - bx[i], ay[i] - by[i]);
+    if (h > 1.2 * d) rbLine(1.0, 0, 0.22, ax[i], ay[i], bx[i], by[i]);
+  }
+  const eA = rbStart(1.65, 0, 0.88);
+  if (eA >= 0) for (let i = 0; i < N; i++) rbPt(eA, ax[i], ay[i]);
+  const eB = rbStart(1.65, 1, 0.80);
+  if (eB >= 0) for (let i = 0; i < N; i++) rbPt(eB, bx[i], by[i]);
+
+  /* ── the pendulums: rod from pivot to bob + bob + its shadow on the floor ── */
+  for (let i = 0; i < N; i++) {
+    const x = chainX(i), p = phi[i], sp = Math.sin(p), cp = Math.cos(p);
+    const fast = clamp01((Math.abs(w[i]) - 0.55) / 1.6);
+    chProject(x, 0, 0); CH.pivX[i] = CH.PX; CH.pivY[i] = CH.PY;
+    const pxv = CH.PX, pyv = CH.PY, scl = CH.PS / CH.refS;
+    chProject(x, -len * cp, -len * sp);
+    CH.bobX[i] = CH.PX; CH.bobY[i] = CH.PY; CH.bobS[i] = CH.PS;
+    const bw = clamp(1.25 * Math.pow(scl, 0.55), 0.8, 1.9);
+    rbLine(bw * (1 + 0.35 * fast), fast > 0.15 ? 4 : 0, 0.58 + 0.34 * fast, pxv, pyv, CH.PX, CH.PY);
+    dlDot(CH.PX, CH.PY, Math.max(2.0 * d, 0.058 * CH.PS) * (1 + 0.35 * fast), fast > 0.15 ? 4 : 0, 0.92);
+    dlDot(pxv, pyv, Math.max(1.0 * d, 0.020 * CH.PS), 3, 0.75);
+    /* shadow */
+    chProject(x, CH.floorY, -len * sp);
+    dlDot(CH.PX, CH.PY, Math.max(1.4 * d, 0.052 * CH.PS), 3, 0.26);
+  }
+  /* the axis line through the pivots */
+  const r0 = rbStart(0.8, 3, 0.22);
+  for (let i = 0; i < N; i++) rbPt(r0, CH.pivX[i], CH.pivY[i]);
+
+  tapRingDraw();
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 19 — 뚫고 지나가는 고립파 · Soliton Crossing 캔버스';
+const DIAG = { key: 'sc_diag', probeKey: 'sc_probe', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three rooms, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · a ⅓-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame with 'lighter' beside a 1/9-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0, bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0
+};
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 3;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+function drawList(ctx, wMul, aMul, dotMul, dotGrow) {
+  const d = VW.dpr, P = DL.P;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul);
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5;
+    const a = DL.D[o + 4] * aMul; if (a <= 0.004) continue;
+    const rad = Math.max(0.6, DL.D[o + 2] * dotMul + (dotGrow || 0));
+    ctx.fillStyle = 'rgba(' + PALCSS[DL.D[o + 3] | 0] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(DL.D[o], DL.D[o + 1], rad, 0, TAU); ctx.fill();
+  }
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  /* bloom pass: thick + dim in the 1/3 glow canvas, then 1/9 halo */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.13, 1.7, 0.8);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.48; x.drawImage(FB.glow, 0, 0, W, H);
+    x.globalAlpha = 0.26; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+  }
+  /* crisp pass at full device resolution, clipped to the stage rect */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  drawList(x, 1.0, 0.40, 0.40, 0);
+  x.restore();
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    /* ribbon: vUV.x = across (−1..1), vUV.y = true half-width in device px → 1 px analytic coverage */
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  /* geometry VAO: aPos(2) aCol(3) aUV(2) aKind(1) — stride 32 */
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && pre && blur && comp) {
+    G.prog = { geo: geo, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(170000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 170000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[DL.D[o + 3] | 0], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const L = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.25 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.52);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (same pattern as 15–16) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  const R = S.read, compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'collision') {
+    const v = paramVel(S.velocity);
+    const dl = S.read.delta || 0, th = shiftTheory(v);
+    const sg = dl >= 0 ? '+' : '−';
+    if (compact) main = 'v <b>' + v.toFixed(2) + '</b> c · Δx <b>' + sg + Math.abs(dl).toFixed(2) + '</b> · ×<b>' + R.hits + '</b>';
+    else main = 'COLLISION · kink <b>+2π</b> · antikink <b>−2π</b> · v <b>' + v.toFixed(2) + '</b> c · sep <b>' + (R.sep ? R.sep.toFixed(2) : '—') + '</b> · Δx <b>' + sg + Math.abs(dl).toFixed(2) + '</b> / theory <b>' + th.toFixed(2) + '</b> · hits <b>' + R.hits + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · BOOST · TAP · PAIR';
+  } else if (S.mode === 'breather') {
+    const om = R.omega || 0.56, eta = R.eta || 0.83;
+    if (compact) main = 'ω <b>' + om.toFixed(2) + '</b> · amp <b>' + (R.amp || 0).toFixed(2) + '</b> · n <b>' + (R.breathers || 1) + '</b>';
+    else main = 'BREATHER · ω <b>' + om.toFixed(2) + '</b> · η <b>' + eta.toFixed(2) + '</b> · period <b>' + (TAU / om).toFixed(1) + '</b> τ · φmax <b>' + (R.ampMax || 0).toFixed(2) + '</b> · amp <b>' + (R.amp || 0).toFixed(2) + '</b> · n <b>' + (R.breathers || 1) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · PUSH · TAP · IGNITE';
+  } else {
+    const kap = R.kappa || 1.8;
+    if (compact) main = 'twists <b>' + R.twistN + '</b> · flips <b>' + (R.flips || 0) + '</b> · κ <b>' + kap.toFixed(2) + '</b>';
+    else main = 'CHAIN · n <b>24</b> · κ <b>' + kap.toFixed(2) + '</b> · twists <b>' + R.twistN + '</b> · flips <b>' + (R.flips || 0) + '</b> · yaw <b>' + Math.round(R.yawdeg || 0) + '&deg;</b> · pitch <b>' + Math.round(R.pitchdeg || 0) + '&deg;</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · ORBIT · TAP · TWIST';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+function modeParam() { return S.mode === 'collision' ? S.velocity : (S.mode === 'breather' ? S.freq : S.couple); }
+function setModeParam(v) {
+  v = clamp01(v);
+  if (S.mode === 'collision') S.velocity = v;
+  else if (S.mode === 'breather') S.freq = v;
+  else S.couple = v;
+}
+function modeValText() {
+  if (S.mode === 'collision') return paramVel(S.velocity).toFixed(2) + ' c';
+  if (S.mode === 'breather') return 'ω ' + paramFreq(S.freq).toFixed(2);
+  return 'κ ' + paramCouple(S.couple).toFixed(2);
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.value = Math.round(modeParam() * 100);
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+}
+
+/* the dial has moved → re-seed the scene that the dial defines (chain's κ is live in the ODE) */
+function reseedMode() {
+  if (S.mode === 'collision') { sgInitCollision(paramVel(S.velocity)); }
+  else if (S.mode === 'breather') { sgInitBreather(paramFreq(S.freq), SG.brPhase); }
+  else { CH.C = paramCouple(S.couple); chMeasure(); }
+  S.fade = Math.max(S.fade, 0.30);
+  hudCache = '';
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.34);
+  S.drag.down = false; S.drag.id = null;
+  S.shiftT = 0; S.leanT = 0; S.shV = 0; S.leV = 0; S.shift = 0; S.lean = 0;
+  S.taps.length = 0; S.pan = 0;
+  S.lastAct = performance.now();
+  if (m === 'collision') sgInitCollision(paramVel(S.velocity));
+  else if (m === 'breather') sgInitBreather(paramFreq(S.freq), 0);
+  else chInit();
+  SND.shift();
+  syncUI();
+  measureUI();
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  S.shiftT = 0; S.leanT = 0; S.shV = 0; S.leV = 0; S.shift = 0; S.lean = 0;
+  S.zoom = DEF.zoom; S.taps.length = 0; S.lastTapT = -99; S.pan = 0;
+  S.fade = Math.max(S.fade, 0.45);
+  if (S.mode === 'collision') sgInitCollision(paramVel(S.velocity));
+  else if (S.mode === 'breather') sgInitBreather(paramFreq(S.freq), 0);
+  else chInit();
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  S.velocity = DEF.velocity; S.freq = DEF.freq; S.couple = DEF.couple;
+  S.drift = DEF.drift; S.note = DEF.note; S.timeScale = DEF.timeScale;
+  resetScene();
+  syncUI();
+}
+
+/* ═══════════════ pointer & taps ═══════════════ */
+function screenToStage(sx, sy) {
+  return [sx / Math.max(1, S.w), (sy - S.ui.top) / Math.max(1, S.ui.stageH)];
+}
+function screenToFieldX(sxCss) {
+  const px = sxCss * VW.dpr;
+  let u = (px - PLOT.xL) / Math.max(1, PLOT.w); u = clamp01(u);
+  let xa = u * SG.L + S.pan; xa -= SG.L * Math.floor(xa / SG.L);
+  return xa;
+}
+function addTap(sx, sy, amp) {
+  const a = amp == null ? 1 : amp;
+  S.taps.unshift({ sx: sx, sy: sy, t0: S.tau, amp: a });
+  if (S.taps.length > NTAP) S.taps.length = NTAP;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+}
+function doTap(sx, sy) {
+  const stg = screenToStage(sx, sy);
+  if (stg[1] < -0.05 || stg[1] > 1.05) return false;
+  addTap(sx, sy, 1);
+  const pan = clamp((sx / Math.max(1, S.w) - 0.5) * 1.2, -0.8, 0.8);
+  if (S.mode === 'collision') {
+    const xa = screenToFieldX(sx);
+    sgInjectPair(xa, 0.30);
+    SND.ping(523.25, 0.34, pan, 1.6);
+    SND.ping(261.63, 0.30, pan, 2.1);
+    hudCache = '';
+  } else if (S.mode === 'breather') {
+    const xa = screenToFieldX(sx);
+    sgIgniteBreather(xa, SG.brOmega);
+    SND.ping(392.0, 0.38, pan, 2.2);
+    hudCache = '';
+  } else {
+    let k = 0, bd = 1e18;
+    for (let i = 0; i < CH.N; i++) {
+      const bx = CH.bobX[i] / VW.dpr, by = CH.bobY[i] / VW.dpr;
+      const px = CH.pivX[i] / VW.dpr, py = CH.pivY[i] / VW.dpr;
+      const d = Math.min((bx - sx) * (bx - sx) + (by - sy) * (by - sy), (px - sx) * (px - sx) + (py - sy) * (py - sy));
+      if (d < bd) { bd = d; k = i; }
+    }
+    const dir = (k < (CH.N - 1) / 2) ? 1 : -1;
+    chInject(k, 0.42 * dir);
+    SND.ping(chainNote(k), 0.34, pan, 1.4);
+    hudCache = '';
+  }
+  return true;
+}
+
+const ptr = S.ptr, DR = S.drag;
+function attachCanvasPointer(el) {
+  if (!el || el.__scPtr) return;
+  el.__scPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0; DR.vx = 0; DR.vy = 0; DR.lt = S.T;
+    S.shV = 0; S.leV = 0;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    S.lastAct = DR.t0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const hpx = Math.max(140, S.ui.stageH);
+      const nowR = performance.now();
+      const dtt = Math.max(0.004, (nowR - DR.lt) / 1000); DR.lt = nowR;
+      if (S.mode === 'collision' || S.mode === 'breather') {
+        /* drag → boost the field around the pointer: the soliton under the finger takes the velocity */
+        const worldPerCss = SG.L / Math.max(1, PLOT.w / VW.dpr);
+        const dw = dx * worldPerCss;
+        const delta = clamp(dw * 0.08, -0.05, 0.05);
+        if (Math.abs(delta) > 0.0004) {
+          let u = ((e.clientX * VW.dpr - PLOT.xL) / Math.max(1, PLOT.w));
+          u = clamp(u, -0.05, 1.05);
+          let xa = u * SG.L + S.pan; xa -= SG.L * Math.floor(xa / SG.L);
+          sgBoost(xa, delta, 1.55);
+        }
+      } else {
+        S.shiftT = clamp(S.shiftT + dx / (hpx * 0.55), -1, 1);
+        S.leanT = clamp(S.leanT + dy / (hpx * 0.42), -1, 1);
+        S.shV = lerp(S.shV, (dx / (hpx * 0.55)) / dtt, 0.5);
+        S.leV = lerp(S.leV, (dy / (hpx * 0.42)) / dtt, 0.5);
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR; S.lastAct = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const sinceMove = (performance.now() - (DR.lastMoveReal || DR.t0)) / 1000;
+    if (sinceMove > 0.12) { S.shV = 0; S.leV = 0; }
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  setModeParam(v);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+});
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.70, 1.40);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+/* wheel — scroll turns the main dial (VELOCITY / FREQUENCY / COUPLING); shift + wheel zooms */
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+    S.zoom = clamp(S.zoom * Math.pow(0.94, dir), 0.70, 1.40);
+    zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  } else {
+    setModeParam(clamp01(modeParam() - dir * 0.05));
+    mainRange.value = Math.round(modeParam() * 100);
+    mainVal.textContent = modeValText();
+    setRangeFill(mainRange);
+    reseedMode();
+  }
+  S.lastAct = performance.now();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('collision');
+  else if (e.key === '2') setMode('breather');
+  else if (e.key === '3') setMode('chain');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const stp = 0.06;
+    if (e.key === 'ArrowLeft') S.shiftT = clamp(S.shiftT - stp, -1, 1);
+    else if (e.key === 'ArrowRight') S.shiftT = clamp(S.shiftT + stp, -1, 1);
+    else if (e.key === 'ArrowUp') S.leanT = clamp(S.leanT - stp * 1.4, -1, 1);
+    else S.leanT = clamp(S.leanT + stp * 1.4, -1, 1);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ per-frame state update ═══════════════ */
+function updateDrag(dt) {
+  if (!DR.down) {
+    if (Math.abs(S.shV) > 0.02) S.shiftT = clamp(S.shiftT + S.shV * dt, -1, 1);
+    if (Math.abs(S.leV) > 0.02) S.leanT = clamp(S.leanT + S.leV * dt, -1, 1);
+    const k = Math.exp(-dt / 0.42);
+    S.shV *= k; S.leV *= k;
+  }
+  S.shift += (S.shiftT - S.shift) * Math.min(1, dt * 10);
+  S.lean += (S.leanT - S.lean) * Math.min(1, dt * 10);
+}
+function updateTaps(dt) {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let i = tp.length - 1; i >= 0; i--) {
+    if (S.tau - tp[i].t0 > Math.max(life, 8)) tp.splice(i, 1);
+  }
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  updateDrag(dt);
+  updateTaps(dt);
+
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  if (S.mode !== 'chain') S.pan += dt * S.timeScale * S.drift * 0.55;
+  const dtNat = dt * S.timeScale * SG.RATE;
+  dlBegin();
+  if (S.mode === 'collision') buildCollision(dtNat);
+  else if (S.mode === 'breather') buildBreather(dtNat);
+  else buildChain(dtNat);
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) refreshHud();
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('velocity')) S.velocity = clamp01(+qs.get('velocity'));
+    if (qs.has('freq')) S.freq = clamp01(+qs.get('freq'));
+    if (qs.has('couple')) S.couple = clamp01(+qs.get('couple'));
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.70, 1.40);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.has('shift')) { S.shiftT = clamp(+qs.get('shift'), -1, 1); S.shift = S.shiftT; }
+    if (qs.has('lean')) { S.leanT = clamp(+qs.get('lean'), -1, 1); S.lean = S.leanT; }
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
+measureUI();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+planLayout();
+S.pan = 0;
+if (S.mode === 'collision') sgInitCollision(paramVel(S.velocity));
+else if (S.mode === 'breather') sgInitBreather(paramFreq(S.freq), 0);
+chInit();
+SND.shift();
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  return {
+    mode: S.mode, velocity: S.velocity, freq: S.freq, couple: S.couple, zoom: S.zoom, drift: S.drift,
+    timeScale: S.timeScale, note: S.note, tau: S.tau, T: S.T, fade: S.fade, ready: S.ready, pan: S.pan,
+    shift: S.shift, lean: S.lean, shiftT: S.shiftT, leanT: S.leanT,
+    ui: Object.assign({}, S.ui), read: Object.assign({}, S.read),
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    taps: S.taps.map((t) => ({ sx: Math.round(t.sx), sy: Math.round(t.sy), t0: +t.t0.toFixed(2), amp: t.amp })),
+    tapN: S.tapN,
+    sg: {
+      N: SG.N, L: SG.L, t: +SG.t.toFixed(3), E: +SG.E.toFixed(3), E0: +SG.E0.toFixed(3), subN: SG.subN,
+      kinks: SG.kinks.map((k) => ({ x: +k.x.toFixed(3), q: +k.q.toFixed(3) })),
+      antis: SG.antis.map((k) => ({ x: +k.x.toFixed(3), q: +k.q.toFixed(3) })),
+      sep: +SG.sep.toFixed(3), tension: +SG.tension.toFixed(3),
+      delta: +(S.read.delta || 0).toFixed(3), deltaTheory: +shiftTheory(SG.TR.v).toFixed(3), hits: SG.TR.hits,
+      trailN: SG.trailK.length, brPhase: +SG.brPhase.toFixed(3), brOmega: +SG.brOmega.toFixed(3),
+      ampSigned: +SG.ampSigned.toFixed(3), breath: +SG.breath.toFixed(3), breathers: SG.breathN || 0
+    },
+    chain: {
+      N: CH.N, C: +CH.C.toFixed(3), t: +CH.t.toFixed(3), flips: CH.flips, twistN: CH.twistN, turns: +CH.turns.toFixed(3),
+      maxW: +CH.maxW.toFixed(3), yawdeg: +(S.read.yawdeg || 0).toFixed(1), pitchdeg: +(S.read.pitchdeg || 0).toFixed(1),
+      F: +CH.F.toFixed(1), refS: +CH.refS.toFixed(1),
+      phi: Array.from(CH.phi).map((v) => +v.toFixed(3)),
+      w: Array.from(CH.w).map((v) => +v.toFixed(3)),
+      piv: Array.from({ length: CH.N }, (_, i) => ({ x: +(CH.pivX[i] / VW.dpr).toFixed(1), y: +(CH.pivY[i] / VW.dpr).toFixed(1), bx: +(CH.bobX[i] / VW.dpr).toFixed(1), by: +(CH.bobY[i] / VW.dpr).toFixed(1) }))
+    },
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    sound: SND.describe(), aspect: S.aspect,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    dl: { ribbons: DL.nR, points: DL.nP, dots: DL.nD, verts: gvbN }
+  };
+}
+window.__SC = {
+  S: S, DL: DL, SG: SG, CH: CH, G: G, PLOT: PLOT, SMP: SMP, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, screenToStage: screenToStage, screenToFieldX: screenToFieldX,
+  paramVel: paramVel, paramFreq: paramFreq, paramCouple: paramCouple, etaOf: etaOf, shiftTheory: shiftTheory,
+  sgBoost: sgBoost, sgInjectPair: sgInjectPair, sgIgniteBreather: sgIgniteBreather, chInject: chInject, reseed: reseedMode,
+  setParam: function (v) { setModeParam(v); syncUI(); reseedMode(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.70, 1.40); syncUI(); },
+  setDrift: function (v) { S.drift = clamp01(+v); syncUI(); },
+  setShift: function (v) { S.shiftT = clamp(v, -1, 1); S.shift = S.shiftT; S.shV = 0; },
+  setLean: function (v) { S.leanT = clamp(v, -1, 1); S.lean = S.leanT; S.leV = 0; },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+
+</script>
+</body>
+</html>
