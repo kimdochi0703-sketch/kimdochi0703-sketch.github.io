@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>20 · 기억하는 격자 · Hysteretic Lattice — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 20 · 기억하는 격자 (Hysteretic Lattice) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 무질서 강자성 이징 격자(Random-Field Ising Model)에 외부 자기장을 밀면 도메인 벽이 불순물에 붙잡혔다가 바크하우젠 눈사태로 계단처럼 밀려난다. 장이 지나간 뒤에도 격자는 자기가 겪은 과거를 이력 곡선(M vs H)으로 기억한다. DOMAIN(경계 · 자구와 도메인 벽), LOOP(고리 · 이력 고리와 바크하우젠 펄스), QUENCH(냉각 · 임계점 곁에서 솟는 프랙탈 도메인) 세 모드. 손가락으로 역전 씨앗을 심고, 도메인 벽을 밀고, 격자가 견디는지 시험한다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/hysteretic-lattice/">
+<meta property="og:title" content="20 · 기억하는 격자 · Hysteretic Lattice — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="Imaginarium 20 · 기억하는 격자 (Hysteretic Lattice) — 장이 지나간 뒤에도 격자는 자기가 겪은 과거를 기억한다. 무질서 강자성 이징 격자의 도메인 벽과 이력 고리, 바크하우젠 눈사태. DOMAIN · LOOP · QUENCH 세 모드의 인터랙티브.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/hysteretic-lattice/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="20 · 기억하는 격자 · Hysteretic Lattice — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="같은 자기장으로 돌아와도 자화는 처음 자리로 돌아오지 않는다 — 도메인 벽의 눈사태와 이력 고리. DOMAIN · LOOP · QUENCH.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/hysteretic-lattice/#page","url":"https://studio-ezy.com/imaginarium/hysteretic-lattice/","name":"20 · 기억하는 격자 · Hysteretic Lattice — Imaginarium — Lee Ji Hwan (이지환)","description":"Imaginarium 20 · Hysteretic Lattice (기억하는 격자) — an interactive work by Lee Ji Hwan. A disordered ferromagnetic Ising lattice (the Random-Field Ising Model) remembers the field it has lived through. Push the external field H and domain walls pinned by impurities give way in staircase avalanches — Barkhausen jumps — and when the field returns, the lattice draws a hysteresis loop in M versus H. In DOMAIN the 2-D lattice is shown live: platinum +1 spins, dark −1 spins, the domain walls between them, tap to plant a reversed seed, drag to push a wall along, and a small M–H loop tracks the path just lived. In LOOP the field sweeps back and forth and the M(H) loop and each Barkhausen pulse are observed in phase space; the DISORDER R dial turns the sharp first-order square loop into a smooth continuous rotation; tap nudges the weakest spin. In QUENCH the lattice is re-heated into disorder and quenched to the temperature T, where near the critical point Tc ≈ 2.27 huge correlation lengths and fractal domains rise; tap heats locally, drag cools with a cold finger.","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"about":{"@id":"https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 20 — 기억하는 격자 / HYSTERETIC LATTICE
+   무질서 강자성 이징 격자(Random-Field Ising Model)의 이력 곡선과 도메인 벽.
+   외부 자기장이 지나간 뒤에도 격자는 자기가 겪은 과거를 이력 고리(M vs H)로 기억한다.
+   DOMAIN(경계 · 기억하는 섬 — 자구와 도메인 벽의 계단식 눈사태) ·
+   LOOP(고리 · 돌아오지 않는 길 — 이력 고리와 바크하우젠 펄스) ·
+   QUENCH(냉각 · 굳어지는 문양 — 임계점 곁에서 솟는 프랙탈 도메인).
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+</style>
+</head>
+<body data-mode="domain">
+<canvas id="stage" aria-label="IMAGINARIUM 20 — 기억하는 격자 · Hysteretic Lattice 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">20 · 기억하는 격자 · HYSTERETIC LATTICE</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="domain" aria-selected="true"><span class="sn">DOMAIN</span><span class="sm">경계 · 기억하는 섬</span></button>
+      <button class="shape" type="button" role="tab" data-mode="loop" aria-selected="false"><span class="sn">LOOP</span><span class="sm">고리 · 돌아오지 않는 길</span></button>
+      <button class="shape" type="button" role="tab" data-mode="quench" aria-selected="false"><span class="sn">QUENCH</span><span class="sm">냉각 · 굳어지는 문양</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">FIELD H</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="외부 자기장 H">
+        <output id="mainVal" class="val" for="mainRange">+0.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">작품 안에서 흐르는 시간(τ)의 배율이다. 자기장의 왕복과 표류, 격자의 냉각 주기, 눈사태의 번쩍임과 펄스가 모두 이 시간을 따라 함께 늦어지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>시야 <span class="unit">VIEW</span><span class="sub">×0.70 – ×1.40</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="70" max="140" step="1" value="100" aria-label="시야 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">격자와 이력 고리, 온도 곡선에 다가가거나 물러난다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">STILL – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="자동 표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote">손을 떼고 있으면 격자가 스스로 움직인다. DOMAIN에서는 외부 자기장이 설정값 주위를 천천히 오가며 자구가 저절로 밀리고 멈추기를 되풀이하고, LOOP에서는 자기장의 왕복 속도를 정하며, QUENCH에서는 다시 달궜다 급랭하는 냉각 주기의 간격을 정한다. 0으로 내리면 이 자동 표류가 멎는다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 끌어 옮긴 시선·시야 배율과 흐른 표류를 처음 자리로 되돌리고, 격자를 처음 상태(자기장 0의 잔류 자구, 다시 시작하는 이력 고리, 다시 달궈진 무작위 스핀)로 채웁니다. 전체 초기화는 표류와 슬라이더 값, 시간 배율, 해설까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote"><b>DOMAIN</b> — 무질서 강자성 이징 격자(48×48)가 백금빛 +1과 어둠 −1의 자구로 갈라져 있고, 둘 사이의 경계가 도메인 벽이다. 슬라이더로 외부 자기장 H를 밀면 벽은 불순물에 붙잡혀 있다가 어느 문턱에서 한꺼번에 무너지며 계단처럼 밀려난다(바크하우젠 눈사태). 금빛으로 번쩍이는 자리가 방금 뒤집힌 스핀이다. 누르면 그 자리에 반대 방향의 역전 씨앗이 심어지고, 끌면 손끝이 벽을 밀어낸다. 오른쪽의 작은 고리는 지금까지 겪은 H와 자화 M의 길이다. <b>LOOP</b> — 외부 자기장 H가 −3.2와 +3.2를 왕복하며 자화 M(H)가 그리는 이력 고리를 위상 공간에 관측한다. 고리 위 금빛 눈금 하나하나가 한 번의 눈사태(바크하우젠 펄스)이고, 위쪽 띠는 펄스의 크기를 시간 순으로 그린 것이다. 슬라이더 DISORDER R은 불순물의 강도다. 낮추면 한 번의 거대한 점프로 각진 고리(1차 전이처럼)가 되고, 높이면 작은 펄스 수백 개가 부드러운 곡선을 이룬다. 바꾸면 격자가 새 불순물로 다시 채워지고 고리가 처음부터 그려진다. 누르면 가장 약한 스핀 하나를 건드려 격자가 견디는지 시험한다. <b>QUENCH</b> — 격자(56×56)를 뜨거운 무작위 상태로 달군 뒤 슬라이더의 온도 T로 급랭한다. 임계 온도 Tc≈2.27 부근에서는 상관 길이가 격자만큼 커지며 프랙탈 무늬가 솟고, 낮으면 무늬가 빠르게 굳으며, 높으면 열 요동이 경계를 계속 흔든다. 누르면 그 자리가 국소 가열되어 무늬가 녹고, 끌면 차가운 손끝이 지나간 자리를 얼려 굳힌다. 위 곡선은 실제 온도의 시간 변화다. 좌우 방향키로도 슬라이더를 조절할 수 있고, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const sgn = (v) => (v > 0 ? 1 : (v < 0 ? -1 : 0));
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['domain', 'loop', 'quench'];
+const DEF = { mode: 'domain', field: 0.50, disorder: 0.400, temp: 0.42, zoom: 1.0, drift: 0.5, timeScale: 1.0, note: true };
+const NTAP = 6;
+const TAP_LIFE = 6;
+const TAP_LIFE_BY = { domain: 1.5, loop: 1.3, quench: 1.8 };
+
+/* the three dials — each mode has one
+   · DOMAIN   FIELD H    = 외부 자기장 (p 0..1 → −2.4 … +2.4), p = 0.5 가 0
+   · LOOP     DISORDER R = 불순물 강도 (p 0..1 → 1.8 … 3.8)
+   · QUENCH   TEMP T     = 급랭시킬 온도 (p 0..1 → 1.5 … 3.5), Tc = 2.269                      */
+const HDOM = 2.4;
+const HSW = 3.2;
+const TC = 2.269;
+const THOT = 4.6;
+const paramField = (p) => (p - 0.5) * 2 * HDOM;
+const paramDisorder = (p) => 1.8 + 2.0 * p;
+const paramTemp = (p) => 1.5 + 2.0 * p;
+const R_DOM = 4.8;            /* the domain room is pinned hard enough that walls stay put between jumps */
+const R_QUENCH = 0.30;        /* a whisper of random field so the cooling pattern leans off symmetry */
+const DIM = 48;               /* DOMAIN / LOOP lattice side */
+const QN = 56;                /* QUENCH lattice side */
+
+const S = {
+  mode: DEF.mode, field: DEF.field, disorder: DEF.disorder, temp: DEF.temp, zoom: DEF.zoom, drift: DEF.drift,
+  timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, A: 0.72 },
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0, vx: 0, vy: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastU: -1, lastW: -1, touchSticky: false,
+  taps: [], tapN: 0, lastTapT: -99, lastAct: -99,
+  read: {
+    H: 0, M: -1, plus: 0, walls: 0, pulses: 0, lastPulse: 0, maxPulse: 0, flips: 0,
+    R: 2.6, sweep: 0, dir: 1, trace: 0, pertN: 0,
+    T: 3.0, Tbath: 3.0, Tset: 2.34, phase: 'quench', cycle: 0, hot: 0
+  },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  warn: null
+};
+
+/* deterministic randomness — resetScene reseeds it so a scene can be replayed exactly */
+let RNG = 0x501170;
+function seedRng(s) { RNG = (s >>> 0) || 1; }
+function rnd() { RNG = (RNG * 1664525 + 1013904223) >>> 0; return RNG / 4294967296; }
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  domain: {
+    a: '장이 지나간 뒤에도 격자는 자기가 겪은 일을 기억한다. 밀어냈다가 돌아와도, 자구는 처음 자리에 있지 않다.',
+    b: '무질서 강자성 이징 격자가 백금빛 +1과 어둠 −1의 자구로 갈라져 있고, 그 경계가 도메인 벽이다. 자기장 H를 밀면 벽은 불순물에 붙잡혀 있다가 한꺼번에 무너지며 계단처럼 밀려난다. 금빛으로 번쩍이는 자리가 방금 뒤집힌 스핀이다. 누르면 그 자리에 반대 방향의 씨앗이 심어지고, 끌면 손끝이 벽을 밀어낸다. 오른쪽 고리는 지금까지 겪은 H와 자화 M의 길이다. 슬라이더는 외부 자기장 H.'
+  },
+  loop: {
+    a: '같은 자기장으로 돌아와도 자화는 처음 자리로 돌아오지 않는다. 오르는 길과 내리는 길 사이에 격자가 겪은 시간이 고리로 남는다.',
+    b: '외부 자기장 H가 −3.2와 +3.2를 왕복하는 동안 자화 M(H)가 이력 고리를 그린다. 고리 위의 금빛 눈금 하나하나가 바크하우젠 펄스 — 불순물에 붙잡혀 있던 도메인 벽이 한꺼번에 무너지며 튀는 스핀 무리다. 위쪽 띠는 펄스의 크기를 시간 순으로 그린 것. 슬라이더로 불순물 강도 R을 높이면 작은 펄스가 잦아지며 고리가 부드럽게 휘고, 낮추면 한 번의 거대한 점프로 각진 고리가 된다. 누르면 가장 약한 스핀을 건드려 격자가 견디는지 시험한다. 슬라이더는 불순물 강도 DISORDER R.'
+  },
+  quench: {
+    a: '뜨거움에 풀려 있던 스핀이 식어 가는 동안 스스로 경계를 빚는다. 임계점 곁에서는 큰 무늬와 작은 무늬가 어느 쪽도 이기지 못한 채 끝없이 솟는다.',
+    b: '격자를 뜨거운 무작위 상태로 달군 뒤 슬라이더의 온도 T로 급랭하면, 임계 온도 Tc≈2.27 부근에서 상관 길이가 격자만큼 커지며 프랙탈 도메인이 솟는다. T가 낮으면 무늬가 빠르게 굳어 자라고, 높으면 열 요동이 경계를 계속 흔든다. 누르면 그 자리가 국소 가열되어 무늬가 녹고, 끌면 차가운 손끝이 지나간 자리를 얼려 굳힌다. 위 곡선은 실제 온도의 시간 변화다. 슬라이더는 급랭 온도 TEMP T.'
+  }
+};
+const NOTE_LABEL = { domain: 'FIELD H', loop: 'DISORDER R', quench: 'TEMP T' };
+const NOTE_ARIA = { domain: '외부 자기장 H', loop: '불순물 강도 R', quench: '급랭 온도 T' };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   · four pad voices + a sub floor + band-passed air + a dark hall (convolver).
+   · DOMAIN: the chord follows the magnetization M — as the lattice remembers its way back, the chord climbs;
+     every Barkhausen avalanche is a tiny magnetic crackle, big ones a low thump with a glass ping.
+   · LOOP: the chord tracks the external field H; each pulse in the M–H loop cracks in proportion to its size.
+   · QUENCH: hot air (noise, brightness) while T is high; as T falls toward the critical point the air thins
+     and the chord deepens, with soft chimes when a cooling front passes.                                     */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null, subGain = null;
+  let noiseSrc = null, noiseBP = null, noiseGain = null, clickNoise = null;
+  const VN = 4, voices = [];
+  let lastClickT = 0, clicksThisSec = 0;
+
+  function mkPan(v) { try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = v; return p; } } catch (e) {} return null; }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeNoise() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 2), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = 0.98 * last + 0.05 * w; d[i] = last * 2.2; }
+    return b;
+  }
+  function makeClick() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 0.12), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, 2.6); }
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(3.0, 2.4);
+    revOut = ac.createGain(); revOut.gain.value = 0.40;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    const subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 150; subLP.Q.value = 0.6;
+    subLP.connect(subGain); subGain.connect(master);
+    [41.2, 61.74].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.35 : 0.5;
+      o.connect(g); g.connect(subLP); o.start();
+    });
+    for (let k = 0; k < VN; k++) {
+      const o = ac.createOscillator(); o.type = k === 0 ? 'triangle' : 'sine'; o.frequency.value = 110;
+      const g = ac.createGain(); g.gain.value = 0;
+      const pan = mkPan([-0.40, 0.36, -0.14, 0.22][k]);
+      o.connect(g);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.5; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    noiseSrc = ac.createBufferSource(); noiseSrc.buffer = makeNoise(); noiseSrc.loop = true;
+    noiseBP = ac.createBiquadFilter(); noiseBP.type = 'bandpass'; noiseBP.frequency.value = 900; noiseBP.Q.value = 0.9;
+    noiseGain = ac.createGain(); noiseGain.gain.value = 0;
+    noiseSrc.connect(noiseBP); noiseBP.connect(noiseGain); noiseGain.connect(master); noiseSrc.start();
+    clickNoise = makeClick();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.78, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ping(freq, vol, panv, decay) {
+    if (!api.on || !ac) return;
+    try {
+      const t = ac.currentTime, dur = decay || 1.6;
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.004;
+      const g = ac.createGain(); g.gain.value = 0;
+      const g2 = ac.createGain(); g2.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.55, t + 0.010); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(vol * 0.16, t + 0.007); g2.gain.exponentialRampToValueAtTime(0.0004, t + Math.max(0.12, dur * 0.6));
+      o.connect(g); o2.connect(g2); g2.connect(g);
+      const pan = mkPan(panv == null ? 0 : panv);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.7; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start(t); o2.start(t); o.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
+    } catch (e) {}
+  }
+  /* a Barkhausen avalanche: a magnetic crackle. size 1 … 2304 spins; bigger → lower, louder, longer click. */
+  function crackle(size, panv) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const now = ac.currentTime;
+      if (now - lastClickT > 0.2) { lastClickT = now; clicksThisSec = 0; }
+      if (clicksThisSec >= 7) return;
+      clicksThisSec++;
+      const lg = clamp01(Math.log(1 + size) / Math.log(1 + 2304));
+      const vol = 0.05 + 0.30 * Math.pow(lg, 0.72);
+      const f = 1500 * Math.pow(2, -2.5 * lg);
+      const t = now + Math.random() * 0.006;
+      const pan = mkPan(panv == null ? 0 : panv);
+      const out = pan || master;
+      const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(f * 1.4, t); o.frequency.exponentialRampToValueAtTime(f * 0.82, t + 0.06);
+      const g = ac.createGain(); g.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.55, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 0.09 + 0.26 * lg);
+      o.connect(g); g.connect(out); if (pan) pan.connect(master);
+      { const rs = ac.createGain(); rs.gain.value = 0.45; g.connect(rs); rs.connect(revIn); }
+      o.start(t); o.stop(t + 0.42);
+      const ns = ac.createBufferSource(); ns.buffer = clickNoise;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900 + 2600 * (1 - lg); bp.Q.value = 1.1;
+      const ng = ac.createGain(); ng.gain.value = 0;
+      ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(vol * 0.9, t + 0.002);
+      ng.gain.exponentialRampToValueAtTime(0.0004, t + 0.03 + 0.07 * lg);
+      ns.connect(bp); bp.connect(ng); ng.connect(out); if (pan) pan.connect(master);
+      ns.start(t, Math.random() * 0.04); ns.stop(t + 0.14);
+      if (lg > 0.55) { /* a big jump leaves a low ring */
+        const lo = ac.createOscillator(); lo.type = 'sine'; lo.frequency.setValueAtTime(78 + 40 * (1 - lg), t);
+        const lgn = ac.createGain(); lgn.gain.value = 0;
+        lgn.gain.setValueAtTime(0, t); lgn.gain.linearRampToValueAtTime(vol * 0.7, t + 0.012);
+        lgn.gain.exponentialRampToValueAtTime(0.0006, t + 0.55 + 0.5 * lg);
+        lo.connect(lgn); lgn.connect(master); lgn.connect(revIn);
+        lo.start(t); lo.stop(t + 1.2);
+      }
+    } catch (e) {}
+  }
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read;
+      if (S.mode === 'domain') {
+        const M = clamp(R.M, -1, 1), o = Math.abs(M), act = clamp01(R.act || 0);
+        const f0 = 82.41 * Math.pow(2, (0.5 * (M + 1)) * 5 / 12);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 2.5];
+        const gs = [0.26, 0.14 + 0.07 * o, 0.07 + 0.09 * o + 0.05 * act, 0.03 + 0.07 * o + 0.05 * act];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.14); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.12); }
+        subGain.gain.setTargetAtTime(0.11 + 0.05 * o, t, 0.2);
+        noiseGain.gain.setTargetAtTime(0.010 + 0.075 * act + 0.018 * (1 - o), t, 0.12);
+        noiseBP.frequency.setTargetAtTime(420 + 1700 * act, t, 0.2);
+      } else if (S.mode === 'loop') {
+        const h = clamp(R.H / HSW, -1, 1), act = clamp01(R.act || 0);
+        const f0 = 65.41 * Math.pow(2, h * 4 / 12);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 2.5];
+        const gs = [0.25, 0.14 + 0.03 * Math.abs(h), 0.06 + 0.08 * act, 0.025 + 0.09 * act];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.16); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.12); }
+        subGain.gain.setTargetAtTime(0.11 + 0.05 * Math.abs(h), t, 0.2);
+        noiseGain.gain.setTargetAtTime(0.010 + 0.085 * act, t, 0.12);
+        noiseBP.frequency.setTargetAtTime(400 + 1750 * act, t, 0.2);
+      } else {
+        const hot = clamp01(R.hot != null ? R.hot : 0.3), act = clamp01(R.act || 0);
+        const f0 = 55 * (1 + 0.32 * hot);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 3];
+        const gs = [0.28, 0.14 + 0.04 * hot, 0.05 + 0.11 * hot + 0.05 * act, 0.02 + 0.11 * hot + 0.04 * act];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.25); voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.18); }
+        subGain.gain.setTargetAtTime(0.13 + 0.03 * (1 - hot), t, 0.24);
+        noiseGain.gain.setTargetAtTime(0.006 + 0.085 * hot, t, 0.2);
+        noiseBP.frequency.setTargetAtTime(300 + 1500 * hot, t, 0.24);
+      }
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; for (let k = 0; k < VN; k++) voices[k].g.gain.setTargetAtTime(0, t, 0.05); clicksThisSec = 0; } } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock, ping: ping, crackle: crackle, frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error }; }
+  };
+})();
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════
+   ribbons: polylines with width in CSS px; dots: (x, y, radius in device px, palette index, alpha). */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 3600, MAXP = 70000, MAXD = 3600;
+const DL = {
+  nR: 0, nP: 0, nD: 0,
+  P: new Float32Array(MAXP * 2),
+  off: new Int32Array(MAXR), len: new Int32Array(MAXR), wid: new Float32Array(MAXR), pal: new Uint8Array(MAXR), alp: new Float32Array(MAXR),
+  D: new Float32Array(MAXD * 5)
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.len[i] >= 5000 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2 || DL.nP < 0) return;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 2; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  const o = DL.nP * 2; DL.P[o] = x0; DL.P[o + 1] = y0; DL.P[o + 2] = x1; DL.P[o + 3] = y1; DL.nP += 2;
+}
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return -1;
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * (k / segs); rbPt(i, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); }
+  return i;
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+const DS = (csspx) => csspx * VW.dpr;
+function stageCx() { return VW.w * 0.5; }
+function stageCy() { return VW.y0 + VW.h * 0.5; }
+
+/* shared tap ripples — stored in CSS px of the viewport, drawn in device px */
+function tapRingDraw() {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let k = 0; k < tp.length; k++) {
+    const t = tp[k], age = S.tau - t.t0;
+    if (age < 0 || age > life) continue;
+    const r = (8 + 190 * age) * VW.dpr;
+    const al = t.amp * Math.exp(-age * 2.0) * 0.62;
+    if (al < 0.012) continue;
+    const cx = t.sx * VW.dpr, cy = t.sy * VW.dpr;
+    rbArc(cx, cy, r, r, 0, TAU, 40, 1.35, t.pal == null ? 1 : t.pal, al);
+    rbArc(cx, cy, r * 0.62, r * 0.62, 0, TAU, 28, 0.95, 0, al * 0.5);
+  }
+}
+
+/* ═══════════════ RANDOM-FIELD ISING MODEL — zero-temperature event-driven dynamics ═══════════════
+   Spins s_i = ±1 on a periodic square lattice. The local field on a spin is
+       H_i^loc = J · Σ_{nn} s_j  +  h_i  +  H        (J = 1, h_i ∈ [−R, R] uniform random field)
+   and at T = 0 a spin flips when s_i · H_i^loc < 0. Each spin has a threshold field T_i = −(h_i + Σ s_j):
+   a − spin gives way when H rises past T_i, a + spin when H falls below it. Both event heaps hold those
+   thresholds, so sweeping H is exact: the field advances to the next threshold, that spin flips, and the
+   cascade of flips it triggers at the same H is one Barkhausen avalanche.                              */
+
+const U1 = new Float32Array(DIM * DIM);
+const UQ = new Float32Array(QN * QN);
+const NB1 = new Int32Array(DIM * DIM * 4);
+const NBQ = new Int32Array(QN * QN * 4);
+(function buildTables() {
+  seedRng(0x501170);
+  for (let i = 0; i < U1.length; i++) U1[i] = 2 * rnd() - 1;
+  for (let i = 0; i < UQ.length; i++) UQ[i] = 2 * rnd() - 1;
+  for (let y = 0; y < DIM; y++) for (let x = 0; x < DIM; x++) {
+    const i = y * DIM + x, b = i * 4;
+    NB1[b] = ((y - 1 + DIM) % DIM) * DIM + x; NB1[b + 1] = ((y + 1) % DIM) * DIM + x;
+    NB1[b + 2] = y * DIM + (x - 1 + DIM) % DIM; NB1[b + 3] = y * DIM + (x + 1) % DIM;
+  }
+  for (let y = 0; y < QN; y++) for (let x = 0; x < QN; x++) {
+    const i = y * QN + x, b = i * 4;
+    NBQ[b] = ((y - 1 + QN) % QN) * QN + x; NBQ[b + 1] = ((y + 1) % QN) * QN + x;
+    NBQ[b + 2] = y * QN + (x - 1 + QN) % QN; NBQ[b + 3] = y * QN + (x + 1) % QN;
+  }
+  seedRng(0x501171);
+})();
+
+/* binary min-heaps over typed arrays: key (Float64), index (Int32), version (Int32) */
+function mkHeap(cap) { return { k: new Float64Array(cap), i: new Int32Array(cap), v: new Int32Array(cap), n: 0, cap: cap }; }
+function hpush(h, k, idx, ver) {
+  if (h.n >= h.cap) return false;
+  let p = h.n++;
+  const K = h.k, I = h.i, V = h.v;
+  while (p > 0) {
+    const q = (p - 1) >> 1;
+    if (K[q] <= k) break;
+    K[p] = K[q]; I[p] = I[q]; V[p] = V[q]; p = q;
+  }
+  K[p] = k; I[p] = idx; V[p] = ver;
+  return true;
+}
+function hpop(h) {
+  const K = h.k, I = h.i, V = h.v, n = --h.n;
+  if (n <= 0) { h.n = 0; return; }
+  const k = K[n], idx = I[n], ver = V[n];
+  let p = 0;
+  for (;;) {
+    let c = p * 2 + 1;
+    if (c >= n) break;
+    if (c + 1 < n && K[c + 1] < K[c]) c++;
+    if (K[c] >= k) break;
+    K[p] = K[c]; I[p] = I[c]; V[p] = V[c]; p = c;
+  }
+  K[p] = k; I[p] = idx; V[p] = ver;
+}
+
+/* ═══════════════ lattice ═══════════════ */
+function mkLat(n) {
+  const lat = {
+    n: n, s: new Int8Array(n), h: new Float32Array(n), B: new Float32Array(n), ver: new Int32Array(n),
+    bias: new Float32Array(n), flT: new Float32Array(n), flS: new Int8Array(n),
+    nplus: 0, M: -1, H: 0, anyBias: false, biasMax: 0,
+    inc: mkHeap(18 * n + 4096), dec: mkHeap(18 * n + 4096), mh: mkHeap(12 * n + 4096),
+    flipsTotal: 0, flipsHist: 0
+  };
+  lat.flT.fill(-99);
+  return lat;
+}
+const DOM = mkLat(DIM * DIM);
+const LOOP = mkLat(DIM * DIM);
+let pendingClicks = [];
+
+function latReset(lat, R, state, H0) {
+  const n = lat.n, s = lat.s, h = lat.h, B = lat.B, ver = lat.ver;
+  lat.inc.n = 0; lat.dec.n = 0; lat.mh.n = 0;
+  for (let i = 0; i < n; i++) {
+    h[i] = R * U1[i];
+    s[i] = state;
+    B[i] = h[i] + 4 * state;
+    ver[i]++;
+    lat.bias[i] = 0;
+    lat.flT[i] = -99;
+    if (state < 0) hpush(lat.inc, -B[i], i, ver[i]); else hpush(lat.dec, B[i], i, ver[i]);
+  }
+  lat.nplus = state > 0 ? n : 0;
+  lat.M = state; lat.H = H0; lat.anyBias = false; lat.biasMax = 0;
+}
+
+function compactInc(lat) {
+  const n = lat.n, s = lat.s, B = lat.B, ver = lat.ver, hp = lat.inc, H = lat.H;
+  hp.n = 0;
+  for (let i = 0; i < n; i++) if (s[i] < 0) { const T = -B[i]; if (T > H - 1e-7) hpush(hp, T, i, ver[i]); }
+}
+function compactDec(lat) {
+  const n = lat.n, s = lat.s, B = lat.B, ver = lat.ver, hp = lat.dec, H = lat.H;
+  hp.n = 0;
+  for (let i = 0; i < n; i++) if (s[i] > 0) { const T = -B[i]; if (T < H + 1e-7) hpush(hp, -T, i, ver[i]); }
+}
+function compactBoth(lat) { compactInc(lat); compactDec(lat); }
+
+/* flip site i (it is unstable) and queue every neighbour that the flip pushes over the edge */
+function forcedFlip(lat, i, H, list) {
+  const s = lat.s, B = lat.B, ver = lat.ver, bias = lat.bias;
+  const old = s[i], nw = -old;
+  s[i] = nw; lat.nplus += nw;
+  lat.flT[i] = S.tau; lat.flS[i] = nw;
+  list.push(i);
+  const b = i * 4;
+  for (let k = 0; k < 4; k++) {
+    const j = NB1[b + k];
+    B[j] -= 2 * old;
+    ver[j]++;
+    if (s[j] < 0) hpush(lat.inc, -B[j], j, ver[j]); else hpush(lat.dec, B[j], j, ver[j]);
+    const m = s[j] * (B[j] + bias[j] + H);
+    if (m < 0) hpush(lat.mh, m, j, ver[j]);
+  }
+  ver[i]++;
+  if (nw < 0) hpush(lat.inc, -B[i], i, ver[i]); else hpush(lat.dec, B[i], i, ver[i]);
+}
+
+/* one spin tips over at the current field and the avalanche it starts runs to rest */
+function avalancheFrom(lat, i, induced) {
+  const m0 = 2 * lat.nplus / lat.n - 1;
+  const mh = lat.mh; mh.n = 0;
+  const list = [];
+  forcedFlip(lat, i, lat.H, list);
+  while (mh.n > 0) {
+    const j = mh.i[0];
+    hpop(mh);
+    if (lat.s[j] * (lat.B[j] + lat.bias[j] + lat.H) >= 0) continue;
+    forcedFlip(lat, j, lat.H, list);
+  }
+  lat.M = 2 * lat.nplus / lat.n - 1;
+  if (list.length) onAvalanche(lat, list.length, m0, lat.M, !!induced);
+  return list.length;
+}
+
+/* advance H to Htarget through every threshold in between; returns the number of flipped spins */
+function latRamp(lat, Ht) {
+  if (!isFinite(Ht)) return 0;
+  let dir = Ht > lat.H ? 1 : (Ht < lat.H ? -1 : 0);
+  if (dir === 0) return 0;
+  if (lat.inc.n > 5 * lat.n) compactInc(lat);
+  if (lat.dec.n > 5 * lat.n) compactDec(lat);
+  const eps = 1e-9;
+  let flips = 0, guard = 0;
+  while (guard++ < 8000) {
+    if (dir > 0) {
+      let evI = -1, evT = 0;
+      while (lat.inc.n > 0) {
+        const i = lat.inc.i[0], v = lat.inc.v[0], T = lat.inc.k[0];
+        if (v === lat.ver[i] && lat.s[i] < 0) { evI = i; evT = T; break; }
+        hpop(lat.inc);
+      }
+      if (evI < 0 || evT > Ht + eps) { lat.H = Ht; break; }
+      if (evT > lat.H) lat.H = evT;
+      hpop(lat.inc);
+      flips += avalancheFrom(lat, evI, false);
+    } else {
+      let evI = -1, evT = 0;
+      while (lat.dec.n > 0) {
+        const i = lat.dec.i[0], v = lat.dec.v[0], T = -lat.dec.k[0];
+        if (v === lat.ver[i] && lat.s[i] > 0) { evI = i; evT = T; break; }
+        hpop(lat.dec);
+      }
+      if (evI < 0 || evT < Ht - eps) { lat.H = Ht; break; }
+      if (evT < lat.H) lat.H = evT;
+      hpop(lat.dec);
+      flips += avalancheFrom(lat, evI, false);
+    }
+  }
+  lat.M = 2 * lat.nplus / lat.n - 1;
+  return flips;
+}
+
+/* every unstable spin at the present field (bias included) — used after a bias pulse or a drag */
+function cascadeAtField(lat, induced) {
+  const n = lat.n, s = lat.s, B = lat.B, bias = lat.bias, H = lat.H, b0 = induced === true;
+  const mh = lat.mh; mh.n = 0;
+  let any = 0;
+  for (let i = 0; i < n; i++) {
+    const m = s[i] * (B[i] + bias[i] + H);
+    if (m < 0) { hpush(mh, m, i, lat.ver[i]); any++; }
+  }
+  if (!any) return 0;
+  const m0 = 2 * lat.nplus / n - 1;
+  const list = [];
+  while (mh.n > 0) {
+    const j = mh.i[0]; hpop(mh);
+    if (s[j] * (B[j] + bias[j] + H) >= 0) continue;
+    forcedFlip(lat, j, H, list);
+  }
+  lat.M = 2 * lat.nplus / n - 1;
+  if (list.length) onAvalanche(lat, list.length, m0, lat.M, b0);
+  return list.length;
+}
+
+/* the bookkeeping that every avalanche (natural or induced) leaves behind */
+function onAvalanche(lat, size, m0, m1, induced) {
+  const R = S.read;
+  R.pulses++; R.lastPulse = size; if (size > R.maxPulse) R.maxPulse = size;
+  R.flips += size;
+  R.act = Math.min(1, (R.act || 0) + 0.14 + 0.6 * Math.log(1 + size) / Math.log(1 + 2304));
+  const pan = clamp(((lat.H / HSW) || 0) * 0.5, -0.7, 0.7);
+  pendingClicks.push({ size: size, pan: pan });
+  if (pendingClicks.length > 14) {
+    pendingClicks.sort((a, b) => b.size - a.size);
+    pendingClicks.length = 8;
+  }
+  if (lat === LOOP) {
+    JUMPS.push({ H: lat.H, M0: m0, M1: m1, size: size, t: S.tau, sw: R.sweep, induced: !!induced });
+    if (JUMPS.length > 420) JUMPS.splice(0, 120);
+    PULSES.push({ t: S.tau, size: size, sw: R.sweep });
+    if (PULSES.length > 420) PULSES.splice(0, 120);
+    if (induced) R.pertN++;
+    if (size >= 6) {
+      TRACE.push({ H: lat.H, M: m0, sw: R.sweep }); TRACE.push({ H: lat.H, M: m1, sw: R.sweep });
+      if (TRACE.length > 5200) TRACE.splice(0, 1200);
+    }
+  } else if (lat === DOM) {
+    DOM.path.push({ H: lat.H, M: m0 });
+    DOM.path.push({ H: lat.H, M: m1 });
+    if (DOM.path.length > 1800) DOM.path.splice(0, 600);
+  }
+}
+
+/* ═══════════════ mode 1 · DOMAIN — a pinned lattice, a field dial, and walls that remember ═══════════════ */
+const DPATH = [];
+const DOMS = { amp: 0, phase: 0, Hset: 0, pushN: 0, seedN: 0, tapsN: 0 };
+DOM.path = DPATH;
+
+function domRecord(lat) {
+  const p = lat.path, last = p[p.length - 1];
+  if (!last || Math.abs(last.H - lat.H) > 1e-5 || Math.abs(last.M - lat.M) > 1e-5) {
+    p.push({ H: lat.H, M: lat.M });
+    if (p.length > 1800) p.splice(0, 600);
+  }
+}
+
+function domInit() {
+  const Hset = paramField(S.field);
+  DOMS.Hset = Hset; DOMS.amp = 0; DOMS.phase = 0;
+  DOM.path.length = 0;
+  S.read.pulses = 0; S.read.maxPulse = 0; S.read.lastPulse = 0; S.read.flips = 0;
+  /* field-cool: saturated + at the top of the dial, then brought down to where the dial stands.
+     what is left is the lattice's remanent memory of that descent. */
+  latReset(DOM, R_DOM, +1, HDOM);
+  DOM.path.push({ H: HDOM, M: 1 });
+  latRamp(DOM, clamp(Hset, -HDOM, HDOM));
+  domRecord(DOM);
+  S.read.H = DOM.H; S.read.M = DOM.M; S.read.dir = 1;
+  /* the field-cool descent is the lattice's prehistory, not an event of this session */
+  S.read.pulses = 0; S.read.maxPulse = 0; S.read.lastPulse = 0; S.read.flips = 0; S.read.act = 0;
+  pendingClicks.length = 0;
+  S.fade = Math.max(S.fade, 0.45);
+}
+
+/* tap — plant a reversed seed: a disk of spins turned against the field */
+function domSeed(sxCss, syCss) {
+  const L = planDomain(), n = DIM;
+  if (!L) return false;
+  if (sxCss < L.x - 6 || sxCss > L.x + L.side + 6 || syCss < L.y - 6 || syCss > L.y + L.side + 6) return false;
+  const fx = ((sxCss - L.x) / L.side) * n, fy = ((syCss - L.y) / L.side) * n;
+  const cx = Math.floor(fx), cy = Math.floor(fy);
+  /* the seed is planted against the field; at zero field against the local majority around the spot */
+  let local = 0;
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) local += DOM.s[((cy + dy + n) % n) * n + ((cx + dx + n) % n)];
+  const sign = Math.abs(DOM.H) > 0.08 ? -sgn(DOM.H) : (local >= 0 ? -1 : 1);
+  const rad = 4.6;
+  let flipped = 0, touched = 0;
+  for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) {
+    if (dx * dx + dy * dy > rad * rad) continue;
+    const i = ((cy + dy + n) % n) * n + ((cx + dx + n) % n);
+    touched++;
+    if (DOM.s[i] === sign) continue;
+    const old = DOM.s[i];
+    DOM.s[i] = sign; DOM.nplus += sign; flipped++;
+    DOM.flT[i] = S.tau; DOM.flS[i] = sign;
+    for (let k = 0; k < 4; k++) { const j = NB1[i * 4 + k]; DOM.B[j] -= 2 * old; DOM.ver[j]++; }
+    DOM.ver[i]++;
+  }
+  /* rebuild both event heaps after the raw edit, then let the lattice settle at this field */
+  DOM.inc.n = 0; DOM.dec.n = 0; DOM.mh.n = 0;
+  for (let i = 0; i < DOM.n; i++) {
+    if (DOM.s[i] < 0) hpush(DOM.inc, -DOM.B[i], i, DOM.ver[i]); else hpush(DOM.dec, DOM.B[i], i, DOM.ver[i]);
+  }
+  DOM.M = 2 * DOM.nplus / DOM.n - 1;
+  domRecord(DOM);
+  domCascadeAfterChange();
+  DOMS.seedN++;
+  void touched; void flipped;
+  S.read.act = Math.min(1, (S.read.act || 0) + 0.5);
+  SND.ping(sign > 0 ? 523.25 : 392.0, 0.26, clamp((sxCss / Math.max(1, S.w) - 0.5) * 1.2, -0.7, 0.7), 1.3);
+  domRecord(DOM);
+  S.read.H = DOM.H; S.read.M = DOM.M;
+  return true;
+}
+
+/* after a raw edit of the spins (a seed or a bias-driven flip), let the lattice settle at H */
+function domCascadeAfterChange() {
+  const f = cascadeAtField(DOM, false);
+  domRecord(DOM);
+  return f;
+}
+
+/* drag — the finger is a local field gradient: ahead of it the field leans +, behind it leans −,
+   so the boundary between the two travels with the finger and the wall is pushed along the drag */
+const DPOINTER = { active: false, lx: 0, ly: 0, vx: 0, vy: 0, has: false };
+function domDragBias(sxCss, syCss, vx, vy) {
+  const L = planDomain(); if (!L) return;
+  const n = DIM;
+  let fx = ((sxCss - L.x) / L.side) * n, fy = ((syCss - L.y) / L.side) * n;
+  if (fx < -4 || fx > n + 4 || fy < -4 || fy > n + 4) return;
+  const sp = Math.hypot(vx, vy);
+  if (sp < 20) return;
+  const ux = vx / sp, uy = vy / sp;
+  const frac = clamp(sp / 850, 0.30, 1.0);
+  const Rr = 5.6, cx = Math.floor(fx), cy = Math.floor(fy);
+  let any = 0;
+  for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) {
+    const ex = (cx + dx + 0.5) - fx, ey = (cy + dy + 0.5) - fy;
+    const r2 = ex * ex + ey * ey;
+    if (r2 > Rr * Rr) continue;
+    const r = Math.sqrt(r2);
+    const proj = r > 0.05 ? (ex * ux + ey * uy) / r : 0;
+    const fall = 1 - r2 / (Rr * Rr);
+    const i = ((cy + dy + n) % n) * n + ((cx + dx + n) % n);
+    DOM.bias[i] = clamp(DOM.bias[i] + frac * 5.8 * proj * fall, -6.0, 6.0);
+    any = 1;
+  }
+  if (any) { DOM.anyBias = true; DOMS.pushN++; }
+}
+function domBiasDecay(dtNat) {
+  if (!DOM.anyBias) return;
+  const b = DOM.bias, k = Math.exp(-dtNat * 2.9);
+  let mx = 0;
+  for (let i = 0; i < DOM.n; i++) { const v = b[i] * k; b[i] = Math.abs(v) < 0.002 ? 0 : v; if (Math.abs(v) > mx) mx = Math.abs(v); }
+  DOM.biasMax = mx;
+  if (mx <= 0 && !(S.drag.down && S.mode === 'domain')) DOM.anyBias = false;
+}
+function domFieldStep(dtNat) {
+  const now = performance.now();
+  const idle = !S.drag.down && (now - S.lastAct) > 1400;
+  if (S.drift > 0.0005) DOMS.phase += dtNat * (0.34 + 0.26 * S.drift);
+  const aT = (idle && S.drift > 0.0005) ? 0.55 * S.drift : 0;
+  DOMS.amp += (aT - DOMS.amp) * Math.min(1, dtNat * 1.5);
+  const Ht = clamp(DOMS.Hset + DOMS.amp * Math.sin(DOMS.phase), -HDOM, HDOM);
+  const f = latRamp(DOM, Ht);
+  if (f > 0 || Math.abs(DOM.H - Ht) > 1e-6) domRecord(DOM);
+  S.read.H = DOM.H; S.read.M = DOM.M;
+}
+
+/* ═══════════════ mode 2 · LOOP — the hysteresis loop in M–H phase space, pulse by pulse ═══════════════ */
+const TRACE = [];      /* {H, M, sw} sampled along the loop */
+const JUMPS = [];      /* {H, M0, M1, size, t, sw, induced} each Barkhausen jump */
+const PULSES = [];     /* {t, size, sw} for the pulse strip */
+const LOOPS = { lastPushH: -99, lastPushM: 0 };
+
+function loopInit() {
+  const R = paramDisorder(S.disorder);
+  S.read.R = R; S.read.sweep = 0; S.read.dir = 1; S.read.pulses = 0; S.read.maxPulse = 0; S.read.lastPulse = 0;
+  S.read.flips = 0; S.read.pertN = 0;
+  TRACE.length = 0; JUMPS.length = 0; PULSES.length = 0;
+  latReset(LOOP, R, -1, -HSW);
+  TRACE.push({ H: -HSW, M: -1, sw: 0 });
+  LOOPS.lastPushH = -HSW; LOOPS.lastPushM = -1;
+  S.read.H = LOOP.H; S.read.M = LOOP.M;
+  S.fade = Math.max(S.fade, 0.40);
+}
+
+function loopRecord(force) {
+  const R = S.read;
+  const lh = LOOPS.lastPushH, lm = LOOPS.lastPushM;
+  if (force || Math.abs(LOOP.H - lh) > 0.012 || Math.abs(LOOP.M - lm) > 0.004) {
+    TRACE.push({ H: LOOP.H, M: LOOP.M, sw: R.sweep });
+    LOOPS.lastPushH = LOOP.H; LOOPS.lastPushM = LOOP.M;
+    if (TRACE.length > 5200) TRACE.splice(0, 1200);
+  }
+}
+
+function loopStep(dtNat) {
+  const R = S.read;
+  if (S.drift <= 0.0005) { R.H = LOOP.H; R.M = LOOP.M; return; }
+  const spd = 0.10 + 0.64 * S.drift;                 /* field units per natural second: drift 0.5 → one leg in ~15 s */
+  let target = LOOP.H + spd * dtNat * R.dir;
+  let hitEnd = 0;
+  if (R.dir > 0 && target >= HSW) { target = HSW; hitEnd = 1; }
+  else if (R.dir < 0 && target <= -HSW) { target = -HSW; hitEnd = -1; }
+  latRamp(LOOP, target);
+  loopRecord(false);
+  R.H = LOOP.H; R.M = LOOP.M;
+  if (hitEnd) {
+    loopRecord(true);
+    R.dir = -R.dir; R.sweep++;
+    loopRecord(true);
+    SND.ping(hitEnd > 0 ? 440 : 329.63, 0.16, hitEnd > 0 ? 0.3 : -0.3, 2.4);
+  }
+}
+
+/* tap — nudge the single weakest spin of the lattice and see whether it holds */
+function loopPerturb() {
+  const n = LOOP.n, s = LOOP.s, B = LOOP.B, H = LOOP.H;
+  let best = 1e9, bi = -1;
+  for (let i = 0; i < n; i++) {
+    const m = s[i] * (B[i] + H);
+    if (m >= 0 && m < best) { best = m; bi = i; }
+  }
+  if (bi < 0) { bi = (Math.random() * n) | 0; }
+  const f = avalancheFrom(LOOP, bi, true);
+  loopRecord(true);
+  S.read.H = LOOP.H; S.read.M = LOOP.M;
+  return f;
+}
+
+/* ═══════════════ mode 3 · QUENCH — a hot lattice, then a quench to T near the critical point ═══════════════ */
+const QL = (function () {
+  const n = QN * QN;
+  const s = new Int8Array(n), h = new Float32Array(n), heat = new Float32Array(n);
+  for (let i = 0; i < n; i++) h[i] = R_QUENCH * UQ[i];
+  const even = new Int32Array(n / 2), odd = new Int32Array(n / 2);
+  let e = 0, o = 0;
+  for (let y = 0; y < QN; y++) for (let x = 0; x < QN; x++) { const i = y * QN + x; if (((x + y) & 1) === 0) even[e++] = i; else odd[o++] = i; }
+  const trN = 380;
+  return {
+    n, s, h, heat, even, odd, Tbath: THOT, phase: 'quench', tPh: 0, tq0: THOT, acc: 0, sweeps: 0, nplus: 0, M: 0,
+    tr: new Float32Array(trN), trN: trN, trHead: 0, trFill: 0, trAcc: 0, heatAny: false, heatMax: 0,
+    coldN: 0, hotN: 0
+  };
+})();
+
+function quenchInit() {
+  const Q = QL, n = Q.n;
+  seedRng(0x9E3779B9);
+  let plus = 0;
+  for (let i = 0; i < n; i++) { const v = rnd() < 0.5 ? -1 : 1; Q.s[i] = v; if (v > 0) plus++; Q.heat[i] = 0; }
+  Q.nplus = plus; Q.M = 2 * plus / n - 1;
+  Q.Tbath = THOT; Q.tq0 = THOT; Q.phase = 'quench'; Q.tPh = 0; Q.acc = 0; Q.sweeps = 0;
+  Q.tr.fill(0); Q.trHead = 0; Q.trFill = 0; Q.trAcc = 0; Q.heatAny = false; Q.heatMax = 0; Q.coldN = 0; Q.hotN = 0;
+  S.read.Tbath = THOT; S.read.phase = 'quench'; S.read.cycle = 0; S.read.Tset = paramTemp(S.temp);
+  /* thermalise the hot start a little so the first quench begins from honest disorder */
+  for (let k = 0; k < 10; k++) qSweep(THOT);
+  S.fade = Math.max(S.fade, 0.45);
+}
+
+function qHalf(list, T) {
+  const Q = QL, s = Q.s, h = Q.h, heat = Q.heat, nb = NBQ;
+  const len = list.length;
+  let plus = Q.nplus;
+  for (let k = 0; k < len; k++) {
+    const i = list[k], b = i * 4;
+    const L = s[nb[b]] + s[nb[b + 1]] + s[nb[b + 2]] + s[nb[b + 3]] + h[i];
+    let Tl = T + heat[i]; if (Tl < 0.12) Tl = 0.12; if (Tl > 7) Tl = 7;
+    const pr = 1 / (1 + Math.exp(-2 * L / Tl));
+    const nv = (rnd() < pr) ? 1 : -1;
+    const ov = s[i];
+    if (nv !== ov) { s[i] = nv; plus += nv; }
+  }
+  Q.nplus = plus;
+}
+function qSweep(T) {
+  const Q = QL;
+  qHalf(Q.even, T); qHalf(Q.odd, T);
+  Q.sweeps++;
+}
+
+function quenchTapHeat(sxCss, syCss) {
+  const L = planQuench(); if (!L) return false;
+  if (sxCss < L.x - 6 || sxCss > L.x + L.side + 6 || syCss < L.y - 6 || syCss > L.y + L.side + 6) return false;
+  const Q = QL, n = QN;
+  const fx = ((sxCss - L.x) / L.side) * n, fy = ((syCss - L.y) / L.side) * n;
+  const cx = Math.floor(fx), cy = Math.floor(fy), rad = 5.5;
+  for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) {
+    const r2 = dx * dx + dy * dy; if (r2 > rad * rad) continue;
+    const i = ((cy + dy + n) % n) * n + ((cx + dx + n) % n);
+    Q.heat[i] = Math.min(7, Q.heat[i] + 5.2 * (1 - r2 / (rad * rad)));
+  }
+  Q.heatAny = true; Q.hotN++;
+  S.read.act = Math.min(1, (S.read.act || 0) + 0.35);
+  SND.ping(659.25, 0.24, clamp((sxCss / Math.max(1, S.w) - 0.5) * 1.2, -0.7, 0.7), 1.0);
+  return true;
+}
+function quenchColdFinger(sxCss, syCss) {
+  const L = planQuench(); if (!L) return;
+  const Q = QL, n = QN;
+  const fx = ((sxCss - L.x) / L.side) * n, fy = ((syCss - L.y) / L.side) * n;
+  if (fx < -4 || fx > n + 4 || fy < -4 || fy > n + 4) return;
+  const cx = Math.floor(fx), cy = Math.floor(fy), rad = 4.6;
+  const cold = -0.86 * clamp(Q.Tbath, 0.3, 5);
+  for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
+    const r2 = dx * dx + dy * dy; if (r2 > rad * rad) continue;
+    const i = ((cy + dy + n) % n) * n + ((cx + dx + n) % n);
+    const v = cold * (1 - 0.35 * r2 / (rad * rad));
+    if (v < Q.heat[i]) Q.heat[i] = v;
+  }
+  Q.heatAny = true; Q.coldN++;
+}
+
+function quenchStep(dtNat) {
+  const Q = QL, R = S.read;
+  const Tset = paramTemp(S.temp);
+  R.Tset = Tset;
+  /* ── the thermal programme: anneal at Tset → reheat to hot disorder → quench back to Tset ── */
+  if (Q.phase === 'anneal') {
+    Q.Tbath += (Tset - Q.Tbath) * Math.min(1, dtNat * 2.2);
+    Q.tPh += dtNat;
+    const dur = 6 + 44 * (1 - S.drift);
+    if (S.drift > 0.0005 && Q.tPh > dur) { Q.phase = 'reheat'; Q.tPh = 0; R.cycle++; }
+  } else if (Q.phase === 'reheat') {
+    Q.tPh += dtNat;
+    Q.Tbath += (THOT - Q.Tbath) * Math.min(1, dtNat * 1.35);
+    if (Q.tPh > 3.8) { Q.phase = 'quench'; Q.tPh = 0; Q.tq0 = Q.Tbath; }
+  } else { /* quench */
+    Q.tPh += dtNat;
+    const qd = 1.6, u = clamp01(Q.tPh / qd);
+    const e = u * u * u * (u * (u * 6 - 15) + 10);
+    Q.Tbath = lerp(Q.tq0, Tset, e);
+    if (Q.tPh >= qd) { Q.phase = 'anneal'; Q.tPh = 0; SND.ping(261.63, 0.14, 0, 3.0); }
+  }
+  R.phase = Q.phase; R.Tbath = Q.Tbath;
+  /* ── heat / cold field decays ── */
+  if (Q.heatAny) {
+    const hf = Q.heat, k = Math.exp(-dtNat * 1.15);
+    let mx = 0, cold = false;
+    for (let i = 0; i < Q.n; i++) {
+      const v = hf[i] * k; hf[i] = Math.abs(v) < 0.003 ? 0 : v;
+      const a = Math.abs(v); if (a > mx) mx = a;
+      if (v < -0.05) cold = true;
+    }
+    Q.heatMax = mx;
+    if (S.coldHold) cold = true;
+    if (mx <= 0 && !S.coldHold) Q.heatAny = false; else Q.heatAny = true;
+    void cold;
+  } else if (S.coldHold) Q.heatAny = true;
+  /* ── Monte Carlo sweeps: heat-bath Glauber on a checkerboard ── */
+  Q.acc += dtNat * 15.0;
+  let ns = Math.floor(Q.acc);
+  if (ns > 4) { ns = 4; Q.acc = 0; } else Q.acc -= ns;
+  for (let k = 0; k < ns; k++) qSweep(Q.Tbath);
+  Q.M = 2 * Q.nplus / Q.n - 1;
+  R.M = Q.M; R.T = Q.Tbath; R.hot = clamp01((Q.Tbath - 1.5) / (THOT - 1.5));
+  /* temperature trace */
+  Q.trAcc += dtNat;
+  if (Q.trAcc >= 0.075) {
+    Q.trAcc = 0;
+    Q.tr[Q.trHead] = Q.Tbath;
+    Q.trHead = (Q.trHead + 1) % Q.trN;
+    if (Q.trFill < Q.trN) Q.trFill++;
+  }
+}
+
+/* ═══════════════ layouts (CSS px, viewport coordinates) — each mode has its own stage plan ═══════════════ */
+function planStage() { return { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) }; }
+
+const DLAY = { side: 0, x: 0, y: 0, pitch: 0, panel: { x: 0, y: 0, w: 0, h: 0 }, wide: false, valid: false };
+const QLAY = { side: 0, x: 0, y: 0, pitch: 0, panel: { x: 0, y: 0, w: 0, h: 0 }, wide: false, valid: false };
+const LLAY = { px: 0, py: 0, pw: 0, ph: 0, sx: 0, sy: 0, sw: 0, sh: 0, valid: false };
+
+function planLatticeRoom(LA, Z) {
+  const st = planStage();
+  if (st.h < 40 || st.w < 40) { LA.valid = false; return null; }
+  const wide = st.w > st.h * 1.12;
+  LA.wide = wide;
+  let side, x, y0;
+  const P = LA.panel;
+  if (wide) {
+    const hi = Math.min(st.h * 0.97, st.w * 0.54);
+    side = Math.max(Math.min(hi, 110), Math.min(hi, Math.min(st.h * 0.90, st.w * 0.48) * Z));
+    x = st.w * 0.355 - side / 2; y0 = st.y + (st.h - side) / 2;
+    const pw = Math.max(150, Math.min(st.w * 0.32, Math.min(st.w * 0.25, st.h * 0.58) * Z));
+    const ph = Math.min(pw * 0.80, st.h * 0.72);
+    P.w = pw; P.h = ph; P.x = st.w * 0.955 - pw; P.y = st.y + (st.h - ph) / 2;
+  } else {
+    const band = Math.min(st.h * 0.215, 144);
+    const hi = Math.min(st.w - 18, (st.h - band) * 0.985);
+    side = Math.max(Math.min(hi, 100), Math.min(hi, Math.min(st.w - 22, (st.h - band) * 0.965) * Z));
+    x = (st.w - side) / 2; y0 = st.y + band + (st.h - band - side) / 2;
+    const k = Math.min(1.12, Z);
+    P.w = Math.min(st.w * 0.44, 170) * k; P.h = Math.min(band * 0.84, 96) * k;
+    if (P.h > band - 4) P.h = Math.max(40, band - 4);
+    P.x = st.w - 14 - P.w; P.y = st.y + 4 + (band - P.h) / 2;
+  }
+  LA.side = side; LA.x = x; LA.y = y0; LA.pitch = side / DIM; LA.valid = true;
+  return LA;
+}
+function planDomain() { return planLatticeRoom(DLAY, S.zoom); }
+function planQuench() {
+  const r = planLatticeRoom(QLAY, S.zoom);
+  if (r) r.pitch = QLAY.side / QN;
+  return r;
+}
+
+function planLoop() {
+  const st = planStage(); const Z = S.zoom;
+  if (st.h < 70 || st.w < 60) { LLAY.valid = false; return null; }
+  const padX = Math.max(16, st.w * 0.045);
+  const sh = clamp(st.h * 0.155, 32, 108);
+  const top = st.y + 6 + sh + 14;
+  const availH = Math.max(40, st.y + st.h - 8 - top);
+  const bw = Math.min(st.w - 2 * padX, 980);
+  const bh = Math.min(availH, bw * 0.66);
+  let pw = bw * Z, ph = bh * Z;
+  if (pw > st.w - 10) { const k = (st.w - 10) / pw; pw *= k; ph *= k; }
+  if (ph > availH + 14) { const k = (availH + 14) / ph; pw *= k; ph *= k; }
+  LLAY.pw = pw; LLAY.ph = ph; LLAY.px = (st.w - pw) / 2; LLAY.py = top + Math.max(0, (availH - ph) / 2);
+  LLAY.sw = pw; LLAY.sh = sh; LLAY.sx = LLAY.px; LLAY.sy = st.y + 6;
+  LLAY.valid = true;
+  return LLAY;
+}
+/* the H–M mapping inside the LOOP plot (CSS px → function of H, M) */
+function loopMapX(H) { return LLAY.px + (H + HSW) / (2 * HSW) * LLAY.pw; }
+function loopMapY(M) { return LLAY.py + LLAY.ph * 0.5 - M * (LLAY.ph * 0.5 * 0.86); }
+
+/* ═══════════════ shared lattice drawing: frame, platinum spins, domain walls ═══════════════ */
+function drawLatticeFrame(x0, y0, side, n, d) {
+  /* hairline frame with instrument ticks every sixth cell */
+  const a = 0.24, w = 0.8, c = 3;
+  rbLine(w, c, a, x0, y0, x0 + side, y0); rbLine(w, c, a, x0, y0 + side, x0 + side, y0 + side);
+  rbLine(w, c, a, x0, y0, x0, y0 + side); rbLine(w, c, a, x0 + side, y0, x0 + side, y0 + side);
+  const step = 6, pk = side / n;
+  for (let k = step; k < n; k += step) {
+    const t = k * pk;
+    rbLine(0.8, c, 0.34, x0 + t, y0 - 3 * d, x0 + t, y0); rbLine(0.8, c, 0.34, x0 + t, y0 + side, x0 + t, y0 + side + 3 * d);
+    rbLine(0.8, c, 0.34, x0 - 3 * d, y0 + t, x0, y0 + t); rbLine(0.8, c, 0.34, x0 + side, y0 + t, x0 + side + 3 * d, y0 + t);
+    rbLine(0.8, c, 0.045, x0 + t, y0, x0 + t, y0 + side);
+    rbLine(0.8, c, 0.045, x0, y0 + t, x0 + side, y0 + t);
+  }
+}
+
+/* run-merged domain walls: one straight ribbon per run of unlike neighbour pairs. returns the wall length */
+function drawWalls(s, n, x0, y0, pk) {
+  let walls = 0;
+  for (let x = 0; x < n - 1; x++) {
+    let run = -1;
+    for (let y = 0; y < n; y++) {
+      const diff = s[y * n + x] !== s[y * n + x + 1];
+      if (diff) { walls++; if (run < 0) run = y; }
+      if (run >= 0 && (!diff || y === n - 1)) {
+        const yEnd = diff ? y + 1 : y;
+        rbLine(1.42, 0, 0.88, x0 + (x + 1) * pk, y0 + run * pk, x0 + (x + 1) * pk, y0 + yEnd * pk);
+        run = -1;
+      }
+    }
+  }
+  for (let y = 0; y < n - 1; y++) {
+    let run = -1;
+    for (let x = 0; x < n; x++) {
+      const diff = s[y * n + x] !== s[(y + 1) * n + x];
+      if (diff) { walls++; if (run < 0) run = x; }
+      if (run >= 0 && (!diff || x === n - 1)) {
+        const xEnd = diff ? x + 1 : x;
+        rbLine(1.42, 0, 0.88, x0 + run * pk, y0 + (y + 1) * pk, x0 + xEnd * pk, y0 + (y + 1) * pk);
+        run = -1;
+      }
+    }
+  }
+  return walls;
+}
+
+/* ═══════════════ DOMAIN — draw the pinned lattice, its flashing flips and the little M–H memory ═══════════════ */
+function stepDomain(dtNat) {
+  if (DOM.anyBias) {
+    domBiasDecay(dtNat);
+    if (DOM.anyBias) cascadeAtField(DOM, false);
+  }
+  domFieldStep(dtNat);
+}
+
+function buildDomain() {
+  const d = VW.dpr, L = planDomain(); if (!L) return;
+  const n = DIM, s = DOM.s, side = L.side * d, x0 = L.x * d, y0 = L.y * d, pk = side / n;
+  drawLatticeFrame(x0, y0, side, n, d);
+  /* spins: platinum +1 as full dust, −1 as faint slate embers */
+  let k = 0;
+  for (let y = 0; y < n; y++) {
+    const cy = y0 + (y + 0.5) * pk;
+    for (let x = 0; x < n; x++, k++) {
+      const cx = x0 + (x + 0.5) * pk;
+      if (s[k] > 0) dlDot(cx, cy, pk * 0.36, 0, 0.92);
+      else dlDot(cx, cy, pk * 0.15, 3, 0.42);
+    }
+  }
+  const walls = drawWalls(s, n, x0, y0, pk);
+  S.read.walls = walls;
+  /* freshly flipped spins flash bronze (to +1) or silver (to −1), then fade */
+  const life = 1.15, flT = DOM.flT, flS = DOM.flS, tau = S.tau;
+  let fl = 0;
+  for (let i = 0; i < DOM.n && fl < 1200; i++) {
+    const age = tau - flT[i];
+    if (age < 0 || age > life) continue;
+    fl++;
+    const q = 1 - age / life;
+    const x = i % n, y = (i / n) | 0;
+    const cx = x0 + (x + 0.5) * pk, cy = y0 + (y + 0.5) * pk;
+    dlDot(cx, cy, pk * (0.48 + 0.36 * (1 - q)), flS[i] > 0 ? 4 : 2, 0.95 * q);
+    if (flS[i] > 0 && q > 0.55) dlDot(cx, cy, pk * 0.30, 0, q);
+  }
+  /* tap ripples */
+  tapRingDraw();
+  /* ── the small M–H loop: the path this lattice has lived since the dial was set ── */
+  const P = L.panel, pd = d;
+  const px = P.x * pd, py = P.y * pd, pw = P.w * pd, ph = P.h * pd;
+  rbLine(0.8, 3, 0.20, px, py, px + pw, py); rbLine(0.8, 3, 0.20, px, py + ph, px + pw, py + ph);
+  rbLine(0.8, 3, 0.16, px, py, px, py + ph); rbLine(0.8, 3, 0.16, px + pw, py, px + pw, py + ph);
+  rbLine(0.8, 3, 0.24, px, py + ph * 0.5, px + pw, py + ph * 0.5);
+  rbLine(0.8, 3, 0.24, px + pw * 0.5, py, px + pw * 0.5, py + ph);
+  for (let t = 1; t < 4; t++) {
+    const tx = px + (t / 4) * pw;
+    rbLine(0.8, 3, 0.30, tx, py + ph * 0.5 - 3 * pd, tx, py + ph * 0.5 + 3 * pd);
+  }
+  rbLine(0.8, 3, 0.30, px + pw * 0.5 - 3 * pd, py + ph * 0.5, px + pw * 0.5 + 3 * pd, py + ph * 0.5);
+  const path = DOM.path;
+  if (path.length >= 2) {
+    const rid = rbStart(1.25, 4, 0.74);
+    if (rid >= 0) {
+      for (let i = 0; i < path.length; i++) {
+        const q = path[i];
+        const mx = px + ((q.H + HDOM) / (2 * HDOM)) * pw;
+        const my = py + ph * 0.5 - q.M * (ph * 0.5 * 0.86);
+        rbPt(rid, mx, my);
+      }
+    }
+  }
+  {
+    const mx = px + ((DOM.H + HDOM) / (2 * HDOM)) * pw;
+    const my = py + ph * 0.5 - DOM.M * (ph * 0.5 * 0.86);
+    rbArc(mx, my, 5.4 * pd, 5.4 * pd, 0, TAU, 18, 1.1, 0, 0.72);
+    dlDot(mx, my, 2.3 * pd, 0, 0.96);
+  }
+}
+
+/* ═══════════════ LOOP — the M–H phase-space plot, its Barkhausen jumps and the pulse strip ═══════════════ */
+function buildLoop() {
+  const d = VW.dpr, L = planLoop(); if (!L) return;
+  const R = S.read;
+  /* ── pulse strip (top): needle height ∝ log(1 + avalanche size), scrolling right → left ── */
+  const sx = L.sx * d, sy = L.sy * d, sw = L.sw * d, sh = L.sh * d, base = sy + sh;
+  rbLine(0.9, 3, 0.30, sx, base, sx + sw, base);
+  rbLine(0.8, 3, 0.14, sx, sy, sx + sw, sy);
+  for (let t = 0; t <= 4; t++) { const tx = sx + (t / 4) * sw; rbLine(0.8, 3, 0.30, tx, base, tx, base + 4 * d); }
+  const span = 15.0, logN = Math.log(1 + 2304);
+  for (let i = 0; i < PULSES.length; i++) {
+    const p = PULSES[i], age = S.tau - p.t;
+    if (age < 0 || age > span) continue;
+    const qx = sx + sw - (age / span) * (sw - 2 * d);
+    const lg = Math.log(1 + p.size) / logN;
+    const hh = sh * (0.12 + 0.84 * Math.pow(lg, 0.85));
+    const al = 0.20 + 0.72 * Math.exp(-age / 3.4);
+    rbLine(p.size > 60 ? 1.7 : 1.35, p.size > 60 ? 4 : 1, al, qx, base, qx, base - hh);
+    if (p.size > 60) dlDot(qx, base - hh, 1.9 * d, 4, Math.min(1, al + 0.1));
+  }
+  /* ── the plot frame and axes ── */
+  const px = L.px * d, py = L.py * d, pw = L.pw * d, ph = L.ph * d;
+  rbLine(0.8, 3, 0.20, px, py, px + pw, py); rbLine(0.8, 3, 0.20, px, py + ph, px + pw, py + ph);
+  rbLine(0.8, 3, 0.18, px, py, px, py + ph); rbLine(0.8, 3, 0.18, px + pw, py, px + pw, py + ph);
+  const xH0 = (loopMapX(0)) * d;
+  rbLine(0.8, 3, 0.26, xH0, py, xH0, py + ph);
+  const yM0 = (loopMapY(0)) * d;
+  rbLine(0.8, 3, 0.26, px, yM0, px + pw, yM0);
+  for (let h = -3; h <= 3; h++) {
+    if (h === 0) continue;
+    const tx = loopMapX(h) * d;
+    rbLine(0.8, 3, 0.36, tx, yM0 - 4 * d, tx, yM0 + 4 * d);
+    rbLine(0.8, 3, 0.07, tx, py, tx, py + ph);
+  }
+  for (let m = -1; m <= 1; m++) {
+    if (m === 0) continue;
+    const ty = loopMapY(m) * d;
+    rbLine(0.8, 3, 0.36, xH0 - 4 * d, ty, xH0 + 4 * d, ty);
+    rbLine(0.8, 3, 0.09, px, ty, px + pw, ty);
+  }
+  /* ── the loop trace: current sweep bright ivory, earlier sweeps fading back ── */
+  const tr = TRACE, cur = R.sweep;
+  if (tr.length >= 2) {
+    let i0 = 0;
+    while (i0 < tr.length - 1) {
+      const sw0 = tr[i0].sw;
+      let i1 = i0 + 1;
+      while (i1 < tr.length && tr[i1].sw === sw0) i1++;
+      const age = cur - sw0;
+      const pal = age <= 0 ? 0 : (age === 1 ? 2 : (age === 2 ? 1 : 3));
+      const wid = age <= 0 ? 1.9 : (age === 1 ? 1.35 : 1.0);
+      const alp = age <= 0 ? 0.94 : (age === 1 ? 0.52 : (age === 2 ? 0.32 : 0.16));
+      const a0 = Math.max(0, i0 - 1);
+      const rid = rbStart(wid, pal, alp);
+      if (rid >= 0) {
+        for (let k = a0; k < i1; k++) rbPt(rid, loopMapX(tr[k].H) * d, loopMapY(tr[k].M) * d);
+      }
+      i0 = i1;
+    }
+    /* soft comb under the current sweep — the area the loop has enclosed so far */
+    let lastX = -1e9;
+    for (let k = 0; k < tr.length; k++) {
+      if (tr[k].sw !== cur) continue;
+      const cx = loopMapX(tr[k].H) * d;
+      if (cx - lastX < 5 * d) continue;
+      lastX = cx;
+      rbLine(0.8, 3, 0.085, cx, yM0, cx, loopMapY(tr[k].M) * d);
+    }
+  }
+  /* ── Barkhausen jumps on the loop: a tick across the jump + a bright flare while fresh ── */
+  for (let i = 0; i < JUMPS.length; i++) {
+    const j = JUMPS[i], age = S.tau - j.t;
+    if (age < 0 || age > 6.5) continue;
+    const jx = loopMapX(j.H) * d, y0 = loopMapY(j.M0) * d, y1 = loopMapY(j.M1) * d;
+    const fade = Math.exp(-age / 2.4);
+    if (Math.abs(y1 - y0) > 1.5 * d) rbLine(1.5, j.induced ? 1 : 4, 0.14 + 0.62 * fade, jx, y0, jx, y1);
+    if (age < 1.0) {
+      const lg = Math.log(1 + j.size) / logN;
+      const fl = 1 - age / 1.0;
+      const rad = (2.0 + 6.5 * Math.pow(lg, 0.75)) * (0.65 + 0.7 * (1 - fl)) * d;
+      dlDot(jx, y1, rad, j.induced ? 1 : 4, 0.9 * fl);
+      if (j.size > 90) rbArc(jx, y1, rad * 1.9, rad * 1.9, 0, TAU, 30, 1.05, 4, 0.42 * fl);
+    }
+  }
+  /* ── current state marker: the point where the field is standing right now ── */
+  const mx = loopMapX(LOOP.H) * d, my = loopMapY(LOOP.M) * d;
+  rbArc(mx, my, 6.5 * d, 6.5 * d, 0, TAU, 22, 1.15, 0, 0.72);
+  dlDot(mx, my, 2.6 * d, 0, 0.96);
+  rbLine(0.8, 3, 0.20, mx, py, mx, py + ph);
+  return;
+}
+
+/* ═══════════════ QUENCH — the cooling lattice, its rising domains and the temperature curve ═══════════════ */
+function buildQuench() {
+  const d = VW.dpr, L = planQuench(); if (!L) return;
+  const n = QN, Q = QL, s = Q.s, side = L.side * d, x0 = L.x * d, y0 = L.y * d, pk = side / n;
+  drawLatticeFrame(x0, y0, side, n, d);
+  /* spins: +1 platinum dust; −1 left as dark */
+  let k = 0;
+  for (let y = 0; y < n; y++) {
+    const cy = y0 + (y + 0.5) * pk;
+    for (let x = 0; x < n; x++, k++) {
+      if (s[k] > 0) dlDot(x0 + (x + 0.5) * pk, cy, pk * 0.37, 0, 0.90);
+    }
+  }
+  const walls = drawWalls(s, n, x0, y0, pk);
+  S.read.walls = walls;
+  /* heat and cold: bronze where the lattice was touched warm, silver where the cold finger passed */
+  if (Q.heatAny) {
+    const hf = Q.heat; let cnt = 0;
+    for (let i = 0; i < Q.n && cnt < 900; i++) {
+      const v = hf[i]; if (v > 0.35) { cnt++; dlDot(x0 + ((i % n) + 0.5) * pk, y0 + (((i / n) | 0) + 0.5) * pk, pk * 0.42, 4, Math.min(0.6, v * 0.14)); }
+      else if (v < -0.35) { cnt++; dlDot(x0 + ((i % n) + 0.5) * pk, y0 + (((i / n) | 0) + 0.5) * pk, pk * 0.40, 2, Math.min(0.55, -v * 0.5)); }
+    }
+  }
+  /* cold finger while dragging */
+  if (S.drag.down && DR.moved > 2) {
+    const fx = DR.lx * d, fy = DR.ly * d, rr = 4.6 * pk;
+    rbArc(fx, fy, rr, rr, 0, TAU, 30, 1.15, 2, 0.55);
+    dlDot(fx, fy, 2.2 * d, 0, 0.8);
+  }
+  tapRingDraw();
+  /* ── the temperature curve: live Tbath over the last ~28 s with the Tc line and the set-point line ── */
+  const P = L.panel, px = P.x * d, py = P.y * d, pw = P.w * d, ph = P.h * d;
+  const yT = (T) => py + ph - clamp01((T - 1.0) / 4.0) * ph;
+  rbLine(0.8, 3, 0.20, px, py, px + pw, py); rbLine(0.8, 3, 0.20, px, py + ph, px + pw, py + ph);
+  rbLine(0.8, 3, 0.16, px, py, px, py + ph); rbLine(0.8, 3, 0.16, px + pw, py, px + pw, py + ph);
+  const yc = yT(TC), ys = yT(paramTemp(S.temp));
+  rbLine(0.8, 1, 0.42, px, yc, px + pw, yc);
+  rbLine(0.8, 0, 0.26, px, ys, px + pw, ys);
+  for (let t = 1; t <= 4; t++) { const ty = yT(1 + t); rbLine(0.8, 3, 0.28, px - 3 * d, ty, px, ty); }
+  {
+    const N = Q.trN, head = Q.trHead, fill = Math.max(1, Q.trFill);
+    const rid = rbStart(1.5, 0, 0.9);
+    if (rid >= 0) {
+      for (let i = 0; i < fill; i++) {
+        const idx = fill < N ? i : (head + i) % N;
+        const v = Q.tr[idx];
+        if (v <= 0) continue;
+        const u = fill > 1 ? i / (fill - 1) : 1;
+        rbPt(rid, px + u * pw, yT(v));
+      }
+    }
+    const last = Q.tr[(head - 1 + N) % N] || Q.Tbath;
+    const lx = px + pw, ly = yT(last);
+    rbArc(lx, ly, 4.4 * d, 4.4 * d, 0, TAU, 16, 1.1, 0, 0.72);
+    dlDot(lx, ly, 2.1 * d, Q.Tbath <= TC ? 2 : 4, 0.95);
+  }
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 20 — 기억하는 격자 · Hysteretic Lattice 캔버스';
+const DIAG = { key: 'hl_diag', probeKey: 'hl_probe', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three rooms, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · a ⅓-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame with 'lighter' beside a 1/9-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0, bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0
+};
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 3;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+const DOT_ORDER = new Int32Array(MAXD);
+const DOT_CNT = new Int32Array(5 * 32);
+const DOT_POS = new Int32Array(5 * 32);
+function drawList(ctx, wMul, aMul, dotMul, dotGrow) {
+  const d = VW.dpr, P = DL.P;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul);
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  /* dots — batched by palette and alpha bucket so thousands of embers cost a handful of fills */
+  const nD = DL.nD; if (nD <= 0) return;
+  DOT_CNT.fill(0);
+  const D = DL.D;
+  for (let i = 0; i < nD; i++) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    DOT_CNT[(D[o + 3] | 0) * 32 + q]++;
+  }
+  let acc = 0;
+  for (let b = 0; b < 160; b++) { DOT_POS[b] = acc; acc += DOT_CNT[b]; }
+  if (acc === 0) return;
+  DOT_CNT.fill(0);
+  for (let i = 0; i < nD; i++) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    const b = (D[o + 3] | 0) * 32 + q;
+    DOT_ORDER[DOT_POS[b] + DOT_CNT[b]] = i; DOT_CNT[b]++;
+  }
+  for (let b = 0; b < 160; b++) {
+    const cnt = DOT_CNT[b]; if (!cnt) continue;
+    const pal = b >> 5, q = b & 31;
+    const a = (q + 0.5) / 32 * (aMul > 0 ? 1 : 1);
+    ctx.fillStyle = 'rgba(' + PALCSS[pal] + ',' + Math.min(1, a).toFixed(3) + ')';
+    ctx.beginPath();
+    const base = DOT_POS[b];
+    for (let k = 0; k < cnt; k++) {
+      const o = DOT_ORDER[base + k] * 5;
+      const rad = Math.max(0.6, D[o + 2] * dotMul + (dotGrow || 0));
+      const x = D[o], y = D[o + 1];
+      ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, TAU);
+    }
+    ctx.fill();
+  }
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  /* bloom pass: thick + dim in the 1/3 glow canvas, then 1/9 halo */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.13, 1.7, 0.8);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.48; x.drawImage(FB.glow, 0, 0, W, H);
+    x.globalAlpha = 0.26; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+  }
+  /* crisp pass at full device resolution, clipped to the stage rect */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  drawList(x, 1.0, 0.44, 0.64, 0.35);
+  x.restore();
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    /* ribbon: vUV.x = across (−1..1), vUV.y = true half-width in device px → 1 px analytic coverage */
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  /* geometry VAO: aPos(2) aCol(3) aUV(2) aKind(1) — stride 32 */
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && pre && blur && comp) {
+    G.prog = { geo: geo, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(170000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 170000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[DL.D[o + 3] | 0], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const L = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.25 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.52);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (the proven 15–19 pattern) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+S.coldHold = false;
+
+const MINUS = '\u2212';
+function fmtSigned(v, dg) {
+  const a = Math.abs(v).toFixed(dg);
+  return (v < -Math.pow(10, -dg) * 0.5 ? MINUS : '+') + a;
+}
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  const R = S.read, compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'domain') {
+    const walls = R.walls | 0;
+    if (compact) main = 'H <b>' + fmtSigned(DOM.H, 2) + '</b> · M <b>' + fmtSigned(DOM.M, 2) + '</b> · walls <b>' + walls + '</b>';
+    else main = 'DOMAIN · <b>48×48</b> · H <b>' + fmtSigned(DOM.H, 2) + '</b> · M <b>' + fmtSigned(DOM.M, 2) + '</b> · walls <b>' + walls + '</b> · pulses <b>' + R.pulses + '</b> · flips <b>' + R.flips + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · PUSH · TAP · SEED';
+  } else if (S.mode === 'loop') {
+    const dirTxt = R.dir > 0 ? '&#8593;' : '&#8595;';
+    if (compact) main = 'R <b>' + R.R.toFixed(2) + '</b> · H <b>' + fmtSigned(LOOP.H, 2) + '</b> · M <b>' + fmtSigned(LOOP.M, 2) + '</b> · pulses <b>' + R.pulses + '</b>';
+    else main = 'LOOP · H <b>' + fmtSigned(LOOP.H, 2) + '</b> · M <b>' + fmtSigned(LOOP.M, 2) + '</b> ' + dirTxt + ' · sweep <b>' + (R.sweep + 1) + '</b> · R <b>' + R.R.toFixed(2) + '</b> · pulses <b>' + R.pulses + '</b> · last <b>' + R.lastPulse + '</b> · max <b>' + R.maxPulse + '</b>';
+    hint = compact ? 'TAP · NUDGE' : 'SWEEP · TAP · NUDGE';
+  } else {
+    const phTxt = QL.phase === 'anneal' ? 'ANNEAL' : (QL.phase === 'reheat' ? 'REHEAT' : 'QUENCH');
+    if (compact) main = 'T <b>' + QL.Tbath.toFixed(2) + '</b> &#8594; <b>' + R.Tset.toFixed(2) + '</b> · M <b>' + fmtSigned(QL.M, 2) + '</b>';
+    else main = 'QUENCH · ' + phTxt + ' · T <b>' + QL.Tbath.toFixed(2) + '</b> &#8594; set <b>' + R.Tset.toFixed(2) + '</b> · Tc <b>2.27</b> · M <b>' + fmtSigned(QL.M, 2) + '</b> · walls <b>' + (R.walls | 0) + '</b>';
+    hint = compact ? 'TAP · DRAG' : 'TAP · HEAT · DRAG · COOL';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+function modeParam() { return S.mode === 'domain' ? S.field : (S.mode === 'loop' ? S.disorder : S.temp); }
+function setModeParam(v) {
+  v = clamp01(v);
+  if (S.mode === 'domain') S.field = v;
+  else if (S.mode === 'loop') S.disorder = v;
+  else S.temp = v;
+}
+function modeValText() {
+  if (S.mode === 'domain') return fmtSigned(paramField(S.field), 2);
+  if (S.mode === 'loop') return 'R ' + paramDisorder(S.disorder).toFixed(2);
+  return 'T ' + paramTemp(S.temp).toFixed(2);
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.value = Math.round(modeParam() * 100);
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+}
+
+/* the dial has moved: DOMAIN steers the field live, LOOP re-seeds the impurities, QUENCH aims the next quench */
+function reseedMode() {
+  if (S.mode === 'domain') {
+    DOMS.Hset = paramField(S.field);
+    S.lastAct = performance.now();
+  } else if (S.mode === 'loop') {
+    loopInit();
+  } else {
+    S.read.Tset = paramTemp(S.temp);
+  }
+  hudCache = '';
+  S.lastAct = performance.now();
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function initModeState(m) {
+  if (m === 'domain') domInit();
+  else if (m === 'loop') loopInit();
+  else quenchInit();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.34);
+  S.drag.down = false; S.drag.id = null; S.coldHold = false;
+  S.taps.length = 0;
+  if (DOM.anyBias) { DOM.bias.fill(0); DOM.anyBias = false; }
+  S.lastAct = performance.now();
+  initModeState(m);
+  SND.shift();
+  syncUI();
+  measureUI();
+}
+
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  S.zoom = DEF.zoom;
+  S.taps.length = 0; S.lastTapT = -99;
+  S.coldHold = false;
+  if (DOM.anyBias) { DOM.bias.fill(0); DOM.anyBias = false; }
+  S.fade = Math.max(S.fade, 0.45);
+  initModeState(S.mode);
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  S.field = DEF.field; S.disorder = DEF.disorder; S.temp = DEF.temp;
+  S.drift = DEF.drift; S.note = DEF.note; S.timeScale = DEF.timeScale;
+  resetScene();
+  syncUI();
+}
+
+/* ═══════════════ pointer & taps ═══════════════ */
+function screenToStage(sx, sy) {
+  return [sx / Math.max(1, S.w), (sy - S.ui.top) / Math.max(1, S.ui.stageH)];
+}
+function addTap(sx, sy, amp, pal) {
+  const a = amp == null ? 1 : amp;
+  S.taps.unshift({ sx: sx, sy: sy, t0: S.tau, amp: a, pal: pal == null ? 1 : pal });
+  if (S.taps.length > NTAP) S.taps.length = NTAP;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+}
+function doTap(sx, sy) {
+  const stg = screenToStage(sx, sy);
+  if (stg[1] < -0.05 || stg[1] > 1.05) return false;
+  const pan = clamp((sx / Math.max(1, S.w) - 0.5) * 1.2, -0.8, 0.8);
+  if (S.mode === 'domain') {
+    const ok = domSeed(sx, sy);
+    if (ok) addTap(sx, sy, 1, 4);
+    hudCache = '';
+    return ok;
+  } else if (S.mode === 'loop') {
+    addTap(sx, sy, 1, 1);
+    const f = loopPerturb();
+    SND.ping(329.63 + 220 * Math.min(1, Math.log(1 + f) / Math.log(60)), 0.20, pan, 1.0);
+    if (f < 3) SND.crackle(1, pan);
+    hudCache = '';
+    return true;
+  } else {
+    const ok = quenchTapHeat(sx, sy);
+    if (ok) addTap(sx, sy, 1, 4);
+    hudCache = '';
+    return ok;
+  }
+}
+
+const ptr = S.ptr, DR = S.drag;
+function attachCanvasPointer(el) {
+  if (!el || el.__hlPtr) return;
+  el.__hlPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0; DR.vx = 0; DR.vy = 0; DR.lt = DR.t0;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    S.lastAct = DR.t0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const nowR = performance.now();
+      const dtt = Math.max(0.008, (nowR - DR.lt) / 1000); DR.lt = nowR;
+      DR.vx = lerp(DR.vx, dx / dtt, 0.55); DR.vy = lerp(DR.vy, dy / dtt, 0.55);
+      if (S.mode === 'domain') {
+        domDragBias(e.clientX, e.clientY, DR.vx, DR.vy);
+      } else if (S.mode === 'quench') {
+        if (DR.moved > 3) { quenchColdFinger(e.clientX, e.clientY); S.coldHold = true; }
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR; S.lastAct = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const sinceMove = (performance.now() - (DR.lastMoveReal || DR.t0)) / 1000;
+    if (sinceMove > 0.14) { DR.vx = 0; DR.vy = 0; }
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null; S.coldHold = false;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; S.coldHold = false; });
+
+function nudgeMain(delta) {
+  setModeParam(clamp01(modeParam() + delta));
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  setModeParam(v);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+});
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.70, 1.40);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  S.lastAct = performance.now();
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+/* wheel — scroll turns the main dial (FIELD H / DISORDER R / TEMP T); shift + wheel zooms */
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+    S.zoom = clamp(S.zoom * Math.pow(0.94, dir), 0.70, 1.40);
+    zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  } else {
+    nudgeMain(-dir * 0.05);
+  }
+  S.lastAct = performance.now();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('domain');
+  else if (e.key === '2') setMode('loop');
+  else if (e.key === '3') setMode('quench');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') nudgeMain(-stp); else nudgeMain(stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function dispatchClicks() {
+  if (!SND.on || !pendingClicks.length) { pendingClicks.length = 0; return; }
+  let sent = 0;
+  while (pendingClicks.length && sent < 3) {
+    let bi = 0;
+    for (let k = 1; k < pendingClicks.length; k++) if (pendingClicks[k].size > pendingClicks[bi].size) bi = k;
+    const c = pendingClicks[bi];
+    pendingClicks.splice(bi, 1);
+    SND.crackle(c.size, c.pan);
+    sent++;
+  }
+  if (pendingClicks.length > 10) pendingClicks.length = 10;
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  const dtNat = dt * S.timeScale;
+  if (S.read.act > 0.0008) S.read.act *= Math.exp(-dtNat * 1.9); else S.read.act = 0;
+  dlBegin();
+  if (S.mode === 'domain') { stepDomain(dtNat); buildDomain(); }
+  else if (S.mode === 'loop') { loopStep(dtNat); buildLoop(); }
+  else { quenchStep(dtNat); buildQuench(); }
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  dispatchClicks();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) refreshHud();
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('field')) S.field = clamp01(+qs.get('field'));
+    if (qs.has('disorder')) S.disorder = clamp01(+qs.get('disorder'));
+    if (qs.has('temp')) S.temp = clamp01(+qs.get('temp'));
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.70, 1.40);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
+measureUI();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+initModeState(S.mode);
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  const cut = (arr, k) => arr.slice(-k);
+  return {
+    mode: S.mode, field: S.field, disorder: S.disorder, temp: S.temp, zoom: S.zoom, drift: S.drift,
+    timeScale: S.timeScale, note: S.note, tau: S.tau, T: S.T, fade: S.fade, ready: S.ready,
+    ui: Object.assign({}, S.ui),
+    read: Object.assign({}, S.read),
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    taps: S.taps.map((t) => ({ sx: Math.round(t.sx), sy: Math.round(t.sy), t0: +t.t0.toFixed(2), amp: t.amp })),
+    tapN: S.tapN,
+    domain: {
+      H: +DOM.H.toFixed(3), M: +DOM.M.toFixed(3), nplus: DOM.nplus, pulses: S.read.pulses, walls: S.read.walls | 0,
+      pathN: DOM.path.length, pathTail: cut(DOM.path.map((p) => ({ H: +p.H.toFixed(2), M: +p.M.toFixed(2) })), 40),
+      anyBias: DOM.anyBias, amp: +DOMS.amp.toFixed(3), phase: +DOMS.phase.toFixed(2), Hset: +DOMS.Hset.toFixed(3),
+      seedN: DOMS.seedN, pushN: DOMS.pushN, incN: DOM.inc.n, decN: DOM.dec.n
+    },
+    loop: {
+      H: +LOOP.H.toFixed(3), M: +LOOP.M.toFixed(3), R: +S.read.R.toFixed(3), sweep: S.read.sweep, dir: S.read.dir,
+      pulses: S.read.pulses, lastPulse: S.read.lastPulse, maxPulse: S.read.maxPulse, traceN: TRACE.length, jumpN: JUMPS.length,
+      lastJump: JUMPS.length ? Object.assign({}, JUMPS[JUMPS.length - 1], { t: +JUMPS[JUMPS.length - 1].t.toFixed(2), H: +JUMPS[JUMPS.length - 1].H.toFixed(3) }) : null,
+      topJumps: JUMPS.slice(-160).sort((a, b) => b.size - a.size).slice(0, 5).map((j) => ({ size: j.size, H: +j.H.toFixed(2) })),
+      pulseN: PULSES.length, pertN: S.read.pertN, traceTail: cut(TRACE.map((p) => ({ H: +p.H.toFixed(2), M: +p.M.toFixed(2), sw: p.sw })), 6)
+    },
+    quench: {
+      Tbath: +QL.Tbath.toFixed(3), Tset: +S.read.Tset.toFixed(3), phase: QL.phase, tPh: +QL.tPh.toFixed(2), sweeps: QL.sweeps,
+      M: +QL.M.toFixed(3), nplus: QL.nplus, walls: S.read.walls | 0, heatMax: +QL.heatMax.toFixed(3), heatAny: QL.heatAny,
+      hotN: QL.hotN, coldN: QL.coldN, cyc: S.read.cycle, trN: QL.trN
+    },
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    sound: SND.describe(), aspect: S.aspect,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    dl: { ribbons: DL.nR, points: DL.nP, dots: DL.nD, verts: gvbN },
+    layout: { d: { x: DLAY.x, y: DLAY.y, side: DLAY.side, valid: DLAY.valid }, l: { x: LLAY.px, y: LLAY.py, w: LLAY.pw, h: LLAY.ph, ss: LLAY.sy, sh: LLAY.sh, valid: LLAY.valid }, q: { x: QLAY.x, y: QLAY.y, side: QLAY.side, valid: QLAY.valid } }
+  };
+}
+window.__HL = {
+  S: S, DL: DL, DOM: DOM, LOOP: LOOP, QL: QL, G: G, DLAY: DLAY, LLAY: LLAY, QLAY: QLAY,
+  TRACE: TRACE, JUMPS: JUMPS, PULSES: PULSES, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, domSeed: domSeed, loopPerturb: loopPerturb, quenchTapHeat: quenchTapHeat, quenchColdFinger: quenchColdFinger,
+  domDragBias: domDragBias, paramField: paramField, paramDisorder: paramDisorder, paramTemp: paramTemp,
+  reseed: reseedMode,
+  setParam: function (v) { setModeParam(v); syncUI(); reseedMode(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.70, 1.40); syncUI(); },
+  setDrift: function (v) { S.drift = clamp01(+v); syncUI(); },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+
+</script>
+</body>
+</html>
