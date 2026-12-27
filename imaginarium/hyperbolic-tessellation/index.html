@@ -611,9 +611,11 @@ const S = {
   waveE: 0,
   hist: new Float32Array(12),
   spec: { level: 0 },
-  q: { auto: true, fixed: null, scale: 1, ideal: 1, ema: 16, n: 0 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  /* hyperbolic depth (word length) carried across view re-centrings */
+  stepOff: 0,
   geom: null,
-  cfg: { maxp: 28, probes: 96 },
+  cfg: { maxp: 52, probes: 96 },
   warn: null
 };
 
@@ -779,6 +781,91 @@ function panToWorld(qx, qy) {
   return suNorm(v);
 }
 function viewIdentity() { S.view.ar = 1; S.view.ai = 0; S.view.br = 0; S.view.bi = 0; }
+
+/* ═══════════════ view re-centring — the precision guard ═══════════════
+   Drifting (or dragging) accumulates a Möbius translation, which pushes view(0) toward the
+   rim |z|→1; there 1−|z|² falls below float resolution and the picture would rot into haze.
+   The tiling is invariant under the Coxeter group [p,q], so we may left-multiply the view by
+   any group element g that folds view(0) back into the central p-gon: the picture is
+   unchanged (the group maps tiles to tiles, mirrors to mirrors), while view(0) becomes small
+   again. Taps, the horocycle ideal point and the depth counter travel with g.            */
+const RENORM_R2 = 0.62 * 0.62;
+
+/* Fold z into the chamber with the folding isometry B = h ∘ conj^par carried as SU(1,1) (a, b) —
+   the same recurrence as the shader's foldHP. Returns the chamber point, the step count,
+   the world centre of the tile containing z and (a, b, par).                              */
+function foldSU(zx, zy, G, maxp) {
+  const Ox = G.Ox, Oy = G.Oy, R2 = G.R2, ct = G.ct, st = G.st;
+  const e2x = ct * ct - st * st, e2y = 2 * ct * st;
+  let wx = zx, wy = zy, steps = 0, ok = false, par = 0;
+  let ar = 1, ai = 0, br = 0, bi = 0;
+  const iters = maxp || 96;
+  for (let it = 0; it < iters; it++) {
+    let did = false;
+    const ex = wx - Ox, ey = wy - Oy, dd = ex * ex + ey * ey;
+    if (dd < R2) {
+      const k = R2 / dd; wx = Ox + k * ex; wy = Oy + k * ey;
+      /* h_r = (i·O, −i):  a' = i(O·conj a − b), b' = i(O·conj b − a) */
+      const u0r = (Ox * ar + Oy * ai) - br, u0i = (Oy * ar - Ox * ai) - bi;
+      const u1r = (Ox * br + Oy * bi) - ar, u1i = (Oy * br - Ox * bi) - ai;
+      ar = -u0i; ai = u0r; br = -u1i; bi = u1r;
+      par ^= 1; steps++; did = true;
+    }
+    if (ct * wy - st * wx > 0) {
+      const nx = e2x * wx + e2y * wy, ny = e2y * wx - e2x * wy; wx = nx; wy = ny;
+      /* h_r = e^{iθ}:  a' = e^{iθ}·conj a, b' = e^{iθ}·conj b */
+      let tr = ct * ar + st * ai, ti = st * ar - ct * ai; ar = tr; ai = ti;
+      tr = ct * br + st * bi; ti = st * br - ct * bi; br = tr; bi = ti;
+      par ^= 1; steps++; did = true;
+    }
+    if (wy < 0) { wy = -wy; ai = -ai; bi = -bi; par ^= 1; steps++; did = true; }
+    if (!did) { ok = true; break; }
+  }
+  /* tile centre = B⁻¹(0) = conj^par(−b/a) */
+  const den = Math.max(1e-30, ar * ar + ai * ai);
+  let cx = -(br * ar + bi * ai) / den, cy = -(bi * ar - br * ai) / den;
+  if (par) cy = -cy;
+  return { wx: wx, wy: wy, steps: steps, ok: ok, ctrX: cx, ctrY: cy, ar: ar, ai: ai, br: br, bi: bi, par: par };
+}
+
+function suApply(ar, ai, br, bi, x, y) {
+  const nx = ar * x - ai * y + br, ny = ar * y + ai * x + bi;
+  const dx = br * x + bi * y + ar, dy = br * y - bi * x - ai;
+  const d2 = Math.max(1e-24, dx * dx + dy * dy);
+  return [(nx * dx + ny * dy) / d2, (ny * dx - nx * dy) / d2];
+}
+
+function renormView() {
+  const v = S.view;
+  const a2 = v.ar * v.ar + v.ai * v.ai || 1;
+  /* p = view(0) = b/conj(a) = b·a/|a|² */
+  const px = (v.br * v.ar - v.bi * v.ai) / a2, py = (v.br * v.ai + v.bi * v.ar) / a2;
+  if (px * px + py * py <= RENORM_R2) return false;
+  const F = foldSU(px, py, S.geom, 96);
+  if (!F.ok) return false;
+  /* holomorphic group element g: par 0 → g = h ; par 1 → g = conj∘h∘conj = (conj a, conj b) */
+  const gAr = F.ar, gAi = F.par ? -F.ai : F.ai, gBr = F.br, gBi = F.par ? -F.bi : F.bi;
+  /* view := g ∘ view : a' = A·a + B·conj(b) , b' = A·b + B·conj(a) */
+  const ar = v.ar, ai = v.ai, br = v.br, bi = v.bi;
+  const nar = (gAr * ar - gAi * ai) + (gBr * br + gBi * bi);
+  const nai = (gAr * ai + gAi * ar) + (gBi * br - gBr * bi);
+  const nbr = (gAr * br - gAi * bi) + (gBr * ar + gBi * ai);
+  const nbi = (gAr * bi + gAi * br) + (gBi * ar - gBr * ai);
+  v.ar = nar; v.ai = nai; v.br = nbr; v.bi = nbi; suNorm(v);
+  /* world markers move with the chart */
+  const tg = S.taps;
+  for (let k = 0; k < tg.length; k++) {
+    const q = suApply(gAr, gAi, gBr, gBi, tg[k].x, tg[k].y);
+    tg[k].x = q[0]; tg[k].y = q[1];
+  }
+  const xi0 = suApply(gAr, gAi, gBr, gBi, Math.cos(S.xi.ang), Math.sin(S.xi.ang));
+  const xi1 = suApply(gAr, gAi, gBr, gBi, Math.cos(S.xi.target), Math.sin(S.xi.target));
+  S.xi.ang = Math.atan2(xi0[1], xi0[0]);
+  S.xi.target = Math.atan2(xi1[1], xi1[0]);
+  /* the word-length counter keeps counting the true hyperbolic depth */
+  S.stepOff += F.steps;
+  return true;
+}
 
 /* ═══════════════ measured / simulated spectrum ═══════════════ */
 const SPEC = { low: 0, mid: 0, high: 0, level: 0, tLow: 0, tMid: 0, tHigh: 0, tLevel: 0, rLow: 0, rMid: 0, rHigh: 0, rLevel: 0 };
@@ -1224,19 +1311,21 @@ uniform float uMode;     /* 0 GEODESIC · 1 TILING · 2 HOROCYCLE */
 uniform float uPix;      /* disk units per fragment pixel */
 uniform vec4  uView;     /* SU(1,1): a.xy, b.xy — z -> (a z + b)/(conj(b) z + conj(a)) */
 uniform vec4  uTaps[6];  /* world xy, birth time, strength */
+uniform int   uTapN;     /* live taps (newest first) */
 uniform vec4  uGeoA;     /* mirror a: Ox, Oy, R2, lambda */
 uniform vec4  uGeoB;     /* ct, st, r_b, r_c */
 uniform vec4  uGeoU;     /* ideal endpoints of mirror a: u.xy, v.xy */
 uniform vec4  uGeoP;     /* cP, apothem, circumradius, - */
 uniform float uParam;    /* main slider (mode dependent) 0..1 */
 uniform float uDrift;
-uniform float uNeedTile;
 uniform vec2  uXi;       /* horocycle ideal point (unit vector) */
 uniform vec4  uPtrS;     /* pointer world xy, strength, - */
 uniform float uSpec;
 uniform float uFade2;
+uniform float uStepOff;  /* hyperbolic depth (word length) accumulated before the view was re-centred */
 
 #define MAXP 28
+#define NEEDTILE 1
 
 const vec3 IVORY  = vec3(0.95, 0.86, 0.71);
 const vec3 BRONZE = vec3(0.62, 0.36, 0.16);
@@ -1245,6 +1334,13 @@ const vec3 SILVER = vec3(0.34, 0.38, 0.45);
 vec2 cmul(vec2 a, vec2 b){ return vec2(a.x*b.x - a.y*b.y, a.x*b.y + a.y*b.x); }
 vec2 cconj(vec2 a){ return vec2(a.x, -a.y); }
 vec2 cdiv(vec2 a, vec2 b){ float d = dot(b, b); return vec2(a.x*b.x + a.y*b.y, a.y*b.x - a.x*b.y) / max(d, 1e-20); }
+vec2 ci(vec2 a){ return vec2(-a.y, a.x); }
+float sq(float x){ return x * x; }
+float pow3(float x){ return x * x * x; }
+float pow4(float x){ float y = x * x; return y * y; }
+float pow9(float x){ float y = x * x; y = y * y; return y * y * x; }
+float pow26(float x){ float x2 = x * x; float x4 = x2 * x2; float x8 = x4 * x4; float x16 = x8 * x8; return x16 * x8 * x2; }
+float pow44(float x){ float x2 = x * x; float x4 = x2 * x2; float x8 = x4 * x4; float x16 = x8 * x8; float x32 = x16 * x16; return x32 * x8 * x4; }
 float hatanh(float x){ x = clamp(x, -0.999999, 0.999999); return 0.5 * log((1.0 + x) / (1.0 - x)); }
 float hasinh(float x){ return log(x + sqrt(x*x + 1.0)); }
 
@@ -1257,74 +1353,81 @@ vec2 viewMap(vec2 z){
   return cdiv(cmul(uView.xy, z) + uView.zw, cmul(cconj(uView.zw), z) + cconj(uView.xy));
 }
 
-/* Coxeter folding: z -> w in the chamber T; ctr = R^{-1}(0) = centre of the p-gon tile */
+/* Coxeter folding of z into the chamber T of [p,q].  The folding isometry B = h ∘ conj^par
+   (world → chamber) is carried as an SU(1,1) pair h = (a, b), h(u) = (a u + b)/(conj(b) u + conj(a)):
+   four floats instead of an 8-float 2×2 complex matrix. Left-composing a mirror reflection
+   r = h_r ∘ conj gives h' = h_r ∘ conj(h) (par flips), i.e.
+     a' = ar·conj(a) + br·b ,  b' = ar·conj(b) + br·a ,
+   with  mirror a (circle): h_r = (i·O, −i)   mirror b (line): h_r = (e^{iθ}, 0)   mirror c: (1, 0).
+   The centre of the p-gon tile that contains z is B⁻¹(0) = conj^par(−b/a).
+   NEEDTILE 0 (GEODESIC) compiles the fold without the centre tracking.               */
 void foldHP(vec2 z, out vec2 w, out float steps, out vec2 ctr, out float ok){
   vec2 O = uGeoA.xy; float R2 = uGeoA.z;
-  float ct = uGeoB.x, st = uGeoB.y;
-  vec2 e2 = vec2(ct*ct - st*st, 2.0*ct*st);
+  vec2 hv = uGeoB.xy;                                  /* e^{iθ} = (cos θ, sin θ) */
+  vec2 e2 = vec2(hv.x * hv.x - hv.y * hv.y, 2.0 * hv.x * hv.y);
   w = z; steps = 0.0; ok = 0.0;
-  vec2 mA = vec2(1.0, 0.0), mB = vec2(0.0, 0.0), mC = vec2(0.0, 0.0), mD = vec2(1.0, 0.0);
+#if NEEDTILE
+  vec2 mA = vec2(1.0, 0.0), mB = vec2(0.0, 0.0);
   float par = 0.0;
+#endif
   for (int it = 0; it < MAXP; it++){
     bool did = false;
     vec2 d = w - O; float dd = dot(d, d);
     if (dd < R2){
-      w = O + R2 * d / dd;
-      if (uNeedTile > 0.5){
-        vec2 nA, nB, nC, nD;
-        if (par < 0.5){
-          nA = cmul(mA, O) + mB;
-          nB = -mA - cmul(mB, cconj(O));
-          nC = cmul(mC, O) + mD;
-          nD = -mC - cmul(mD, cconj(O));
-        } else {
-          vec2 cO = cconj(O);
-          nA = cmul(mA, cO) + mB;
-          nB = -mA - cmul(mB, O);
-          nC = cmul(mC, cO) + mD;
-          nD = -mC - cmul(mD, O);
-        }
-        mA = nA; mB = nB; mC = nC; mD = nD;
-        par = 1.0 - par;
-      }
+      w = O + (R2 / dd) * d;
+#if NEEDTILE
+      vec2 ta = ci(cmul(O, cconj(mA)) - mB);
+      vec2 tb = ci(cmul(O, cconj(mB)) - mA);
+      mA = ta; mB = tb; par = 1.0 - par;
+#endif
       steps += 1.0; did = true;
     }
-    if (ct * w.y - st * w.x > 0.0){
+    if (hv.x * w.y - hv.y * w.x > 0.0){
       w = vec2(e2.x * w.x + e2.y * w.y, e2.y * w.x - e2.x * w.y);
-      if (uNeedTile > 0.5){
-        vec2 em = (par < 0.5) ? e2 : cconj(e2);
-        mA = cmul(mA, em); mC = cmul(mC, em);
-        par = 1.0 - par;
-      }
+#if NEEDTILE
+      mA = cmul(hv, cconj(mA)); mB = cmul(hv, cconj(mB));
+      par = 1.0 - par;
+#endif
       steps += 1.0; did = true;
     }
     if (w.y < 0.0){
       w.y = -w.y;
+#if NEEDTILE
+      mA = cconj(mA); mB = cconj(mB);
       par = 1.0 - par;
+#endif
       steps += 1.0; did = true;
     }
     if (!did){ ok = 1.0; break; }
   }
-  ctr = (uNeedTile > 0.5) ? cdiv(mB, mD) : vec2(0.0);
+#if NEEDTILE
+  vec2 c0 = cdiv(-mB, mA);
+  ctr = (par < 0.5) ? c0 : cconj(c0);
+#else
+  ctr = vec2(0.0);
+#endif
 }
 
 void main(){
   vec2 z0 = (gl_FragCoord.xy - uDisc.xy) / uDisc.z;
   float rd = length(z0);
   float rimW = max(uPix * 1.6, 0.0016);
-  float rim = exp(-pow((rd - 1.0) / rimW, 2.0));
+  float rim = exp(-sq((rd - 1.0) / rimW));
   float inMask = smoothstep(1.0 + uPix * 1.3, 1.0 - uPix * 1.3, rd);
 
   vec3 base = vec3(0.009, 0.008, 0.007) + BRONZE * 0.026 * exp(-max(rd - 1.0, 0.0) / 0.085);
   vec3 inn = vec3(0.0);
 
   if (rd < 1.0 + uPix * 1.6){
-    vec2 z = viewMap(z0);
     float r2 = dot(z0, z0);
     float hpx = clamp(2.0 * uPix / max(1e-5, 1.0 - r2), 0.00055, 0.32);
+    vec2 z = viewMap(z0);
 
     vec2 w; float steps; vec2 ctr; float ok;
     foldHP(z, w, steps, ctr, ok);
+    steps += uStepOff;
+
+    vec3 cIn;
 
     float ww = max(1e-4, 1.0 - dot(w, w));
     vec2 O = uGeoA.xy; float R2 = uGeoA.z;
@@ -1342,18 +1445,15 @@ void main(){
     float wave = 0.0, ripple = 0.0;
     float wsp = 0.70 + 0.75 * uParam;
     for (int k = 0; k < 6; k++){
+      if (k >= uTapN) break;
       vec4 tp = uTaps[k];
-      if (tp.w > 0.001){
-        float age = uT - tp.z;
-        if (age > 0.0 && age < 13.0){
-          float d = hdist(z, tp.xy);
-          float fr = d - wsp * age;
-          float wd = 0.10 + 0.055 * age;
-          float env = tp.w * exp(-age * 0.30);
-          wave += env * exp(-(fr * fr) / (wd * wd));
-          ripple += env * 0.34 * sin(fr * 8.0) * exp(-(fr * fr) / 0.9);
-        }
-      }
+      float age = uT - tp.z;
+      float d = hdist(z, tp.xy);
+      float fr = d - wsp * age;
+      float wd = 0.10 + 0.055 * age;
+      float env = tp.w * exp(-age * 0.30);
+      wave += env * exp(-(fr * fr) / (wd * wd));
+      ripple += env * 0.34 * sin(fr * 8.0) * exp(-(fr * fr) / 0.9);
     }
     float lantern = 0.0;
     if (uPtrS.z > 0.001){
@@ -1361,7 +1461,6 @@ void main(){
       lantern = uPtrS.z * exp(-(dp * dp) / 0.0225);
     }
 
-    vec3 cIn;
     if (uMode < 0.5){
       /* ── GEODESIC — light waves travelling along the mirror geodesics ── */
       float lw = max(0.0030, hpx * 1.0);
@@ -1372,9 +1471,9 @@ void main(){
       float sA = log(max(lu, 1e-5) / max(lv, 1e-5)) + uGeoP.x;
       float sB = 2.0 * hatanh(wb.x);
       float sC = 2.0 * hatanh(w.x);
-      float pa = pow(0.5 + 0.5 * sin(sA * kp + uT * om), 9.0);
-      float pb = pow(0.5 + 0.5 * sin(sB * kp - uT * om * 0.86 + 1.3), 9.0);
-      float pc = pow(0.5 + 0.5 * sin(sC * kp + uT * om * 1.12 + 2.1), 9.0);
+      float pa = pow9(0.5 + 0.5 * sin(sA * kp + uT * om));
+      float pb = pow9(0.5 + 0.5 * sin(sB * kp - uT * om * 0.86 + 1.3));
+      float pc = pow9(0.5 + 0.5 * sin(sC * kp + uT * om * 1.12 + 2.1));
       float ga = exp(-(dA * dA) / (lw * lw)), gb = exp(-(dB * dB) / (lw * lw)), gc = exp(-(dC * dC) / (lw * lw));
       float ha = exp(-(dA * dA) / (lw2 * lw2)), hb = exp(-(dB * dB) / (lw2 * lw2)), hc = exp(-(dC * dC) / (lw2 * lw2));
       float layer = 0.5 + 0.5 * cos(steps * 1.9 - uT * 0.30);
@@ -1387,11 +1486,13 @@ void main(){
       cIn += IVORY * lantern * (0.16 + 0.75 * (ga + gb + gc));
     } else if (uMode < 1.5){
       /* ── TILING — the {p,q} tiles breathing in rings from the heart ── */
-      float td = 2.0 * hatanh(clamp(length(ctr), 0.0, 0.99995));
-      float tang = atan(ctr.y, ctr.x + 1e-9);
+      float rctr = length(ctr);
+      float td = 2.0 * hatanh(clamp(rctr, 0.0, 0.99995));
+      /* the centre tile has ctr = 0 exactly; keep its angle at 0 instead of reading float dust */
+      float tang = (rctr > 1e-4) ? atan(ctr.y, ctr.x) : 0.0;
       float kbr = 1.25 + 1.9 * uParam;
       float obr = 0.42 + 1.25 * uParam;
-      float breath = pow(0.5 + 0.5 * cos(td * kbr - uT * obr), 3.0);
+      float breath = pow3(0.5 + 0.5 * cos(td * kbr - uT * obr));
       float breath2 = 0.5 + 0.5 * cos(td * 0.55 - uT * 0.21 + 1.2 * sin(tang * 3.0 + td));
       float core = exp(-(rW * rW) / (uGeoB.z * uGeoB.z) * 2.1);
       float coolMix = smoothstep(0.55, 0.95, 0.5 + 0.5 * sin(tang * 3.0 + td * 1.9 + 0.4));
@@ -1427,33 +1528,36 @@ void main(){
       float oh = 1.5 + 1.5 * uParam;
       float phb = lh * kb + uT * oh;
       float ringVis = smoothstep(0.0012, 0.0075, h);
-      float ring = pow(0.5 + 0.5 * sin(phb), 26.0) * ringVis;
-      float ring2 = pow(0.5 + 0.5 * sin(phb * 0.5 + 1.1), 44.0) * ringVis * 0.50;
-      float band = pow(0.5 + 0.5 * cos(phb), 3.0) * ringVis;
+      float ring = pow26(0.5 + 0.5 * sin(phb)) * ringVis;
+      float ring2 = pow44(0.5 + 0.5 * sin(phb * 0.5 + 1.1)) * ringVis * 0.50;
+      float band = pow3(0.5 + 0.5 * cos(phb)) * ringVis;
       float ab = 0.42 + 0.58 * exp(-1.5 * h) + 0.85 * exp(-24.0 * h);
       cIn = BRONZE * (ring * 0.52 + ring2 + band * 0.06) * ab;
       cIn += IVORY * (ring * 0.32 + ring2 * 0.70) * ab;
       cIn += IVORY * 0.42 * exp(-36.0 * h);
-      if (uNeedTile > 0.5){
+#if NEEDTILE
+      {
         vec2 dcx = ctr - xi;
         float hc = dot(dcx, dcx) / (2.0 * max(1e-4, 1.0 - dot(ctr, xi)));
         float lhc = log(max(hc, 1e-6));
-        float bc = pow(0.5 + 0.5 * cos(lhc * kb + uT * oh), 4.0);
+        float bc = pow4(0.5 + 0.5 * cos(lhc * kb + uT * oh));
         float corec = exp(-(rW * rW) / (uGeoB.z * uGeoB.z) * 2.1);
-        float tangc = atan(ctr.y, ctr.x + 1e-9);
-        float tdc = 2.0 * hatanh(clamp(length(ctr), 0.0, 0.99995));
+        float rctr2 = length(ctr);
+        float tangc = (rctr2 > 1e-4) ? atan(ctr.y, ctr.x) : 0.0;
+        float tdc = 2.0 * hatanh(clamp(rctr2, 0.0, 0.99995));
         vec3 tintc = mix(BRONZE * 0.92, SILVER * 0.85, smoothstep(0.55, 0.95, 0.5 + 0.5 * sin(tangc * 3.0 + tdc * 1.9 + 0.4)));
         float abc = 0.20 + 0.80 * exp(-1.6 * hc);
         cIn += tintc * bc * abc * (0.035 + 0.30 * corec);
         float ew2 = max(0.0028, hpx * 1.0);
         cIn += IVORY * exp(-(dA * dA) / (ew2 * ew2)) * (0.06 + 0.26 * bc * abc);
       }
+#endif
       cIn += IVORY * wave * (0.10 + ring * 0.85 + band * 0.12) * ab;
       cIn += BRONZE * ripple * (0.15 + ring * 0.5) * ab;
       cIn += IVORY * lantern * 0.18;
     }
 
-    /* the fold did not settle inside the chamber (deep near the limit circle) → abyss haze */
+    /* the fold did not settle inside the chamber (only possible on the very edge) → abyss haze */
     if (ok < 0.5){
       float haze = 0.5 + 0.5 * sin(atan(z.y, z.x + 1e-9) * 7.0 + uT * 0.5);
       cIn = mix(cIn, BRONZE * (0.10 + 0.08 * haze), 0.78);
@@ -1578,19 +1682,23 @@ function makeRT(w, h, kind) {
 }
 function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
 
-function mainFSSource() {
-  return FS_MAIN.replace('#define MAXP 28', '#define MAXP ' + S.cfg.maxp);
+function mainFSSource(tile) {
+  /* two compiles: NEEDTILE 0 (GEODESIC — no tile-centre tracking) and 1 (TILING · HOROCYCLE) */
+  return FS_MAIN
+    .replace('#define MAXP 28', '#define MAXP ' + S.cfg.maxp)
+    .replace('#define NEEDTILE 1', '#define NEEDTILE ' + (tile ? 1 : 0));
 }
 
 function initGLResources() {
   const gl = G.gl;
   G.err = null;
   G.prog = {};
-  G.prog.main = glProgram(VS_FS_QUAD, mainFSSource(), 'main');
+  G.prog.main = glProgram(VS_FS_QUAD, mainFSSource(false), 'main');
+  G.prog.mainTile = glProgram(VS_FS_QUAD, mainFSSource(true), 'mainTile');
   G.prog.pre = glProgram(VS_FS_QUAD, FS_PRE, 'pre');
   G.prog.blur = glProgram(VS_FS_QUAD, FS_BLUR, 'blur');
   G.prog.comp = glProgram(VS_FS_QUAD, FS_COMP, 'comp');
-  if (!G.prog.main || !G.prog.pre || !G.prog.blur || !G.prog.comp) return false;
+  if (!G.prog.main || !G.prog.mainTile || !G.prog.pre || !G.prog.blur || !G.prog.comp) return false;
 
   G.quadVao = gl.createVertexArray();
   gl.bindVertexArray(G.quadVao);
@@ -1665,12 +1773,16 @@ function bindTex(gl, unit, tex, loc) {
   gl.uniform1i(loc, unit);
 }
 
+let tapN = 0;
 function fillTaps() {
-  TAPBUF.fill(0);
+  TAPBUF.fill(0); tapN = 0;
   const tp = S.taps;
   for (let k = 0; k < tp.length && k < NTAP; k++) {
-    TAPBUF[k * 4] = tp[k].x; TAPBUF[k * 4 + 1] = tp[k].y;
-    TAPBUF[k * 4 + 2] = tp[k].t0; TAPBUF[k * 4 + 3] = tp[k].amp;
+    const t = tp[k], age = S.T - t.t0;
+    if (!(t.amp > 0.001) || !(age > 0 && age < 13)) continue;
+    const j = tapN * 4;
+    TAPBUF[j] = t.x; TAPBUF[j + 1] = t.y; TAPBUF[j + 2] = t.t0; TAPBUF[j + 3] = t.amp;
+    tapN++;
   }
 }
 
@@ -1685,7 +1797,7 @@ function drawGL() {
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
 
-  const pr = G.prog.main;
+  const pr = (S.mode === 'geodesic') ? G.prog.main : G.prog.mainTile;
   gl.useProgram(pr.p);
   gl.bindVertexArray(G.quadVao);
   const sca = sc.w / Math.max(1, S.w);
@@ -1699,17 +1811,18 @@ function drawGL() {
   gl.uniform4f(pr.loc('uView'), v.ar, v.ai, v.br, v.bi);
   fillTaps();
   gl.uniform4fv(pr.loc('uTaps[0]'), TAPBUF);
+  gl.uniform1i(pr.loc('uTapN'), tapN);
   gl.uniform4f(pr.loc('uGeoA'), G0.Ox, G0.Oy, G0.R2, G0.lam);
   gl.uniform4f(pr.loc('uGeoB'), G0.ct, G0.st, G0.r_b, G0.r_c);
   gl.uniform4f(pr.loc('uGeoU'), G0.u[0], G0.u[1], G0.v[0], G0.v[1]);
   gl.uniform4f(pr.loc('uGeoP'), G0.cP, G0.apothem, G0.circum, 0);
   gl.uniform1f(pr.loc('uParam'), S.mode === 'geodesic' ? S.wave : (S.mode === 'tiling' ? S.breath : S.depth));
   gl.uniform1f(pr.loc('uDrift'), S.drift);
-  gl.uniform1f(pr.loc('uNeedTile'), S.mode === 'geodesic' ? 0 : 1);
   gl.uniform2f(pr.loc('uXi'), Math.cos(S.xi.ang), Math.sin(S.xi.ang));
   gl.uniform4f(pr.loc('uPtrS'), S.ptr.wx, S.ptr.wy, S.ptrLit ? 1 : 0, 0);
   gl.uniform1f(pr.loc('uSpec'), SPEC.level);
   gl.uniform1f(pr.loc('uFade2'), clamp01(1 - S.fade));
+  gl.uniform1f(pr.loc('uStepOff'), S.stepOff || 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 
   /* ── bloom: threshold → 3 blurred mips ── */
@@ -2099,6 +2212,7 @@ function openDrawer(open) {
 }
 function resetScene() {
   viewIdentity();
+  S.stepOff = 0;
   S.zoom = DEF.zoom;
   S.taps.length = 0; S.waveE = 0;
   S.mom.active = false;
@@ -2129,7 +2243,7 @@ function addTapScreen(sx, sy, amp) {
   S.waveE = Math.min(1, S.waveE + 0.5);
   if (S.mode === 'horocycle') setXiTarget(Math.atan2(wpt[1], wpt[0]));
   const F = foldPoint(wpt[0], wpt[1], S.geom, S.cfg.maxp);
-  const idx = clamp(Math.floor(F.steps * 0.55), 0, 11);
+  const idx = clamp(Math.floor((F.steps + S.stepOff) * 0.55), 0, 11);
   SND.strike(0.9 * a, idx);
   return true;
 }
@@ -2287,6 +2401,8 @@ function updateView(dt) {
     const rot = 0.022 * S.drift * Math.sin(T * 0.031 + 0.7);
     if (Math.abs(rot) > 1e-6) applyRotate(rot * dt);
   }
+  /* keep view(0) inside the central p-gon so the shader never works against |z|→1 */
+  renormView();
 }
 function updateTaps(dt) {
   const tp = S.taps;
@@ -2319,7 +2435,7 @@ function updateProbe() {
   const F = foldPoint(wpt[0], wpt[1], S.geom, S.cfg.maxp);
   const dd = 2 * Math.atanh(clamp(Math.hypot(wpt[0], wpt[1]), 0, 0.99999));
   const td = 2 * Math.atanh(clamp(Math.hypot(F.ctrX, F.ctrY), 0, 0.99999));
-  S.probe.d = dd; S.probe.word = F.steps; S.probe.tileDepth = td;
+  S.probe.d = dd; S.probe.word = F.steps + S.stepOff; S.probe.tileDepth = td;
   S.probe.h = horoCoord(wpt[0], wpt[1], S.xi.ang);
   S.probe.steps = F.steps; S.probe.wx = wpt[0]; S.probe.wy = wpt[1];
   S.probe.tileCtr = [F.ctrX, F.ctrY];
@@ -2335,7 +2451,7 @@ function computeHist() {
     const z0 = [r * Math.cos(a), r * Math.sin(a)];
     const wpt = viewMap(z0[0], z0[1]);
     const F = foldPoint(wpt[0], wpt[1], G0, 20);
-    const bin = clamp(Math.floor(F.steps * 0.5), 0, 11);
+    const bin = clamp(Math.floor((F.steps + S.stepOff) * 0.5), 0, 11);
     H[bin]++;
   }
   let tot = 0; for (let k = 0; k < 12; k++) tot += H[k];
@@ -2344,9 +2460,16 @@ function computeHist() {
 
 /* ═══════════════ sizing & adaptive resolution ═══════════════ */
 function computeIdeal() {
+  /* aim at native device resolution (scale 1 = 1 canvas px per device px); only viewports
+     with more pixels than the budget are scaled down, never phones at dpr 2. */
   const mobile = S.w < 820;
-  const budget = mobile ? 440000 : 860000;
-  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.30, 1.0);
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) {
+  /* the adaptive loop may trade frames for pixels, but never below 0.8 device px per CSS px
+     (1.6× CSS resolution on a dpr-2 phone): blurry is worse than a slightly slower frame. */
+  return Math.min(ideal, 0.80);
 }
 function applyScale() {
   if (G.kind !== 'webgl2') return;
@@ -2379,8 +2502,10 @@ function resize() {
   if (G.kind === 'webgl2') {
     const fresh = computeIdeal();
     S.q.ideal = fresh;
-    if (S.q.fixed == null) S.q.scale = S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh;
+    S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
     if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
     applyScale();
   } else if (G.kind === 'canvas2d') size2D();
 }
@@ -2402,15 +2527,20 @@ function frame(now) {
 
   if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
 
-  /* adaptive resolution — trade pixels for frames on slow devices */
+  /* adaptive resolution — a gentle safety valve only: frames longer than ~40 ms ease the
+     scale down toward the floor (0.8), never below; spikes (tab switches, first frames
+     after shader compile) are damped to 100 ms and ignored during the warm-up frames. */
   if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
     const q = S.q;
-    q.ema += (Math.min(raw, 0.5) * 1000 - q.ema) * 0.20;
-    q.n++;
-    if (q.n >= 10) {
-      q.n = 0;
-      if (q.ema > 46) { if (q.scale > 0.30) { q.scale = Math.max(0.30, q.scale * 0.70); applyScale(); } }
-      else if (q.ema < 26 && q.scale < q.ideal) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
     }
   }
 
@@ -2444,10 +2574,12 @@ function readQuery() {
 readQuery();
 S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
 S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
-const MOBILE_CFG = S.w < 820 || (navigator.maxTouchPoints > 0 && Math.min(S.w, S.h) < 560);
-if (MOBILE_CFG) S.cfg.maxp = 18;
+/* the fold must settle through the whole dissolved rim: the deepest visible word length is
+   ~42 for {7,3} (view re-centred within |p| ≤ 0.62) — 52 leaves margin, and the loop breaks
+   the moment a point lands in the chamber, so the average is only ~9–14 steps. */
+S.cfg.maxp = 52;
 S.geom = tilingGeom(S.tile);
-S.q.ideal = computeIdeal(); S.q.scale = S.q.ideal;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
 measureUI();
 initGL();
 attachCanvasPointer(cv);
@@ -2460,6 +2592,7 @@ if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
 }
 window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
 window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now(); } });
 lastNow = performance.now();
 requestAnimationFrame(frame);
 setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
@@ -2471,7 +2604,7 @@ function probeAt(sx, sy) {
   const F = foldPoint(wp[0], wp[1], S.geom, 200);
   return {
     disk: [+d[0].toFixed(5), +d[1].toFixed(5)], world: [+wp[0].toFixed(6), +wp[1].toFixed(6)],
-    w: [+F.wx.toFixed(5), +F.wy.toFixed(5)], word: F.steps, ok: F.ok,
+    w: [+F.wx.toFixed(5), +F.wy.toFixed(5)], word: F.steps + S.stepOff, ok: F.ok,
     ctr: [+F.ctrX.toFixed(6), +F.ctrY.toFixed(6)],
     tileDepth: +((2 * Math.atanh(Math.min(0.99999, Math.hypot(F.ctrX, F.ctrY)))).toFixed(5)),
     d: +((2 * Math.atanh(Math.min(0.99999, Math.hypot(wp[0], wp[1])))).toFixed(5))
@@ -2492,10 +2625,11 @@ function getState() {
     mom: { active: S.mom.active, x: S.mom.x, y: S.mom.y, vx: S.mom.vx, vy: S.mom.vy },
     auto: { lastDrag: S.auto.lastDrag },
     hist: Array.from(S.hist).map((v) => +v.toFixed(3)),
+    stepOff: S.stepOff, tapN: tapN,
     renderer: {
       kind: G.kind, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback,
       programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
-      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, fixed: S.q.fixed, ema: S.q.ema,
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm,
       rtLog: (G.rtLog || []).slice(-6),
       glRenderer: (G.gl && (function () { try { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); return d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : G.gl.getParameter(G.gl.RENDERER); } catch (e) { return null; } })()) || null
     },
@@ -2515,7 +2649,8 @@ window.__HYP = {
   setParam: function (kind, v) { if (kind === 'wave') S.wave = clamp01(+v); else if (kind === 'breath') S.breath = clamp01(+v); else S.depth = clamp01(+v); syncUI(); },
   setTaps: function (arr) { S.taps.length = 0; if (arr) arr.forEach((t) => S.taps.push({ x: t.x, y: t.y, t0: t.t0 == null ? S.T : t.t0, amp: t.amp == null ? 1 : t.amp })); },
   setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
-  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; } return S.q.auto; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  renormView: renormView, foldSU: foldSU,
   computeHist: computeHist
 };
 })();
