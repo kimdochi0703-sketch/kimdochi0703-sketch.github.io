@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>17 · 두 겹의 지도 · The Two-Sheeted Map — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 17 · 두 겹의 지도 (The Two-Sheeted Map) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. w² = z³ − 3z + c. 분기점을 한 번 돌면 다른 겹에 도착하고, 두 번 돌면 제자리로 돌아온다. SHEETS(두 겹의 표면·3D 선체), LOOP(한 바퀴의 해석적 연속·겹의 전환), LEVELS(|P|의 등고선과 분기의 그물) 세 모드. 손가락으로 표면을 돌리고, 길을 들어 올리고, 등고선을 흐르게 한다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/two-sheeted-map/">
+<meta property="og:title" content="17 · 두 겹의 지도 · The Two-Sheeted Map — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="Imaginarium 17 · 두 겹의 지도 (The Two-Sheeted Map) — 같은 자리로 돌아왔는데 다른 겹에 서 있다. SHEETS · LOOP · LEVELS 세 모드의 인터랙티브.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/two-sheeted-map/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="17 · 두 겹의 지도 · The Two-Sheeted Map — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="같은 자리로 돌아왔는데, 다른 겹에 서 있다 — SHEETS · LOOP · LEVELS.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/two-sheeted-map/#page","url":"https://studio-ezy.com/imaginarium/two-sheeted-map/","name":"17 · 두 겹의 지도 · The Two-Sheeted Map — Imaginarium — Lee Ji Hwan (이지환)","description":"Imaginarium 17 · The Two-Sheeted Map (두 겹의 지도) — an interactive work by Lee Ji Hwan. Over the complex plane, w² = z³ − 3z + c defines a surface of two sheets that meet only at three branch points; circle one branch point and you arrive on the other sheet, circle two and you are back where you began. In SHEETS the two-leaved surface is drawn as a rotatable wireframe with its seams and pinches; in LOOP a loop in the plane is lifted onto the surface, changing sheet wherever it crosses a seam; in LEVELS the concentric circles and rays of the w-plane return as lemniscates and branching rays of |P(z)|. Drag to turn the surface, move the loop, spin the web; tap to pin both sheets, restart the loop, or send a wave.","inLanguage":["ko","en"],"mainEntity":{"@id":"https://studio-ezy.com/#artist"},"isPartOf":{"@id":"https://studio-ezy.com/#website"},"about":{"@id":"https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 17 — 두 겹의 지도 / THE TWO-SHEETED MAP
+   w² = z³ − 3z + c. 세 개의 분기점에서만 두 겹의 표면이 서로 맞닿는다.
+   분기점을 한 번 돌면 다른 겹에 도착하고, 두 번 돌면 제자리로 돌아온다.
+   SHEETS(두 겹의 표면) · LOOP(한 바퀴의 해석적 연속) · LEVELS(|P|의 등고선 그물).
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+</style>
+</head>
+<body data-mode="sheets">
+<canvas id="stage" aria-label="IMAGINARIUM 17 — 두 겹의 지도 · The Two-Sheeted Map 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">17 · 두 겹의 지도 · THE TWO-SHEETED MAP</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="sheets" aria-selected="true"><span class="sn">SHEETS</span><span class="sm">겹 · 두 겹의 표면</span></button>
+      <button class="shape" type="button" role="tab" data-mode="loop" aria-selected="false"><span class="sn">LOOP</span><span class="sm">길 · 한 바퀴의 행방</span></button>
+      <button class="shape" type="button" role="tab" data-mode="levels" aria-selected="false"><span class="sn">LEVELS</span><span class="sm">결 · 등고선의 그물</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">BRANCH</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="분기 매개변수 c">
+        <output id="mainVal" class="val" for="mainRange">+0.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">작품 안에서 흐르는 시간(τ)의 배율이다. 표면의 표류, 한 바퀴를 도는 빛알, 등고선의 흐름이 모두 이 시간을 따라 함께 늦어지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>시야 <span class="unit">VIEW</span><span class="sub">×0.70 – ×1.40</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="70" max="140" step="1" value="100" aria-label="시야 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">두 겹의 표면, 들어 올려진 한 바퀴의 높이, 등고선의 그물에 다가가거나 물러난다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">STILL – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="자동 표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote">손을 떼고 있으면 표면이 스스로 천천히 돌고, 한 바퀴의 중심이 떠다니며, 등고선의 그물이 돌고 호흡한다. 0으로 내리면 이 자동 표류가 멎는다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 드래그로 옮긴 시선·중심·핀·시야 배율을 처음 자리로 되돌립니다. 전체 초기화는 표류와 슬라이더 값, 시간 배율, 해설까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote"><b>SHEETS</b> — 좌우로 끌면 표면이 제자리에서 돌고, 위아래로 끌면 시선의 높이가 바뀐다. 누르면 그 자리 근처의 두 겹을 수직으로 꿰는 핀이 꽂힌다. <b>LOOP</b> — 끌어 한 바퀴의 중심을 옮기고, 누르면 그 방향에서 한 바퀴가 다시 출발한다. <b>LEVELS</b> — 손가락이 관측점을 따라가고, 좌우로 끌면 방사선이 돌고, 위아래로 끌면 등고선이 흐른다. 누르면 등고선에 파동이 번진다. 좌우 방향키로도 조절할 수 있고, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['sheets', 'loop', 'levels'];
+const DEF = { mode: 'sheets', branch: 0.5, span: 0.42, level: 0.5, zoom: 1.0, drift: 0.5, timeScale: 1.0, note: true };
+const NTAP = 6;
+const TAP_LIFE = 6;
+const TAP_LIFE_BY = { sheets: 2.8, loop: 2.8, levels: 3.2 };
+
+const RDOM = 2.05;                                       /* the z-plane disk the whole work lives in */
+const paramC = (p) => (p - 0.5) * 4.8;                  /* c : −2.40 → +2.40  (critical values at ±2) */
+const paramSpan = (p) => 0.22 + 1.23 * p;               /* loop radius : 0.22 → 1.45 */
+const paramLevel = (p) => 0.30 + 1.40 * p;              /* ρ = |w| : 0.30 → 1.70 */
+
+const S = {
+  mode: DEF.mode, branch: DEF.branch, span: DEF.span, level: DEF.level, zoom: DEF.zoom, drift: DEF.drift,
+  timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, A: 0.72 },
+  shift: 0, lean: 0, shiftT: 0, leanT: 0, shV: 0, leV: 0,
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastU: -1, lastW: -1, touchSticky: false,
+  taps: [], tapN: 0, lastTapT: -99, lastAct: -99,
+  read: { c: 0, gap: 1.73, yawdeg: 0, pitchdeg: 54, wprobe: 0, argw: 0, argwDeg: 0,
+          loopIn: 0, loopLaps: 1, loopEnd: 1, loopR: 0.74, loopU: 0, mix: 0.5,
+          lrho: 1, lpv: 0, ln: 5 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  warn: null
+};
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  sheets: {
+    a: '세상은 한 겹이 아니다 — 분기점을 한 번 돌면 다른 겹에 도착하고, 두 번 돌면 제자리로 돌아온다.',
+    b: 'w² = z³ − 3z + c. 세 개의 분기점에서만 두 겹이 서로 맞닿는다. c가 ±2에 가까워지면 두 분기점이 서로 부딪히고, 그 자리에서 표면이 한 점처럼 오므라든다. 좌우로 끌어 표면을 돌리고, 위아래로 끌어 시선의 높이를 바꾸고, 누르면 그 자리 위아래의 두 겹을 핀으로 꿰어 본다.'
+  },
+  loop: {
+    a: '같은 자리로 돌아왔는데, 다른 겹에 서 있다.',
+    b: '지도 위의 한 바퀴를 표면으로 들어 올리면, 분기점에서 뻗은 이음매를 지날 때마다 겹이 바뀐다. 홀수 개의 분기점을 품으면 한 바퀴 뒤 반대 겹에 도착해 두 바퀴 만에야 제자리로 닫히고, 짝수 개면 한 바퀴 만에 닫힌다. 끌어 한 바퀴의 중심을 옮기고, 누른 쪽에서 다시 출발한다.'
+  },
+  levels: {
+    a: 'w-평면의 동심원과 방사선은 z-평면으로 되돌아오며 등고선과 분기의 그물이 된다.',
+    b: '|w| = ρ 는 |P(z)| = ρ² 의 등고선으로, arg w = θ 는 분기점에서 갈라지는 곡선으로 돌아온다. 손가락을 옮기면 그 자리에 대응하는 ±w가 왼쪽 원에 찍히고, 좌우로 끌면 방사선이 돌고, 위아래로 끌면 등고선이 흐른다.'
+  }
+};
+const NOTE_LABEL = { sheets: 'BRANCH', loop: 'SPAN', levels: 'LEVEL' };
+const NOTE_ARIA = { sheets: '분기 매개변수 c', loop: '한 바퀴의 반지름', levels: '등고선의 반지름 ρ' };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   · four pad voices + sub floor + band-passed air + a dark resonance hall (convolver).
+   · SHEETS: when two branch points approach the collision at c = ±2 the pad beats harder and opens into air.
+   · LOOP: the pad glides between an upper-sheet chord and a fifth-lower lower-sheet chord as the bead changes sheet.
+   · LEVELS: the pad's pitch follows |w| at the probe and its brightness follows |P'|.
+   · tap → a glass ping.                                                                                        */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null, subGain = null;
+  let noiseSrc = null, noiseBP = null, noiseGain = null;
+  const VN = 4, voices = [];
+
+  function mkPan(v) { try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = v; return p; } } catch (e) {} return null; }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeNoise() {
+    const sr = ac.sampleRate, len = Math.floor(sr * 2), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = 0.98 * last + 0.05 * w; d[i] = last * 2.2; }
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(3.6, 2.2);
+    revOut = ac.createGain(); revOut.gain.value = 0.42;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    subGain = ac.createGain(); subGain.gain.value = 0;
+    const subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 140; subLP.Q.value = 0.6;
+    subLP.connect(subGain); subGain.connect(master);
+    [55, 82.5].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.35 : 0.5;
+      o.connect(g); g.connect(subLP); o.start();
+    });
+    for (let k = 0; k < VN; k++) {
+      const o = ac.createOscillator(); o.type = k === 0 ? 'triangle' : 'sine'; o.frequency.value = 110;
+      const g = ac.createGain(); g.gain.value = 0;
+      const pan = mkPan([-0.42, 0.38, -0.16, 0.2][k]);
+      o.connect(g);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.5; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    noiseSrc = ac.createBufferSource(); noiseSrc.buffer = makeNoise(); noiseSrc.loop = true;
+    noiseBP = ac.createBiquadFilter(); noiseBP.type = 'bandpass'; noiseBP.frequency.value = 1200; noiseBP.Q.value = 0.9;
+    noiseGain = ac.createGain(); noiseGain.gain.value = 0;
+    noiseSrc.connect(noiseBP); noiseBP.connect(noiseGain); noiseGain.connect(master); noiseSrc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.78, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ping(freq, vol, panv, decay) {
+    if (!api.on || !ac) return;
+    try {
+      const t = ac.currentTime, dur = decay || 1.6;
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.004;
+      const g = ac.createGain(); g.gain.value = 0;
+      const g2 = ac.createGain(); g2.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.55, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(vol * 0.16, t + 0.008); g2.gain.exponentialRampToValueAtTime(0.0004, t + dur * 0.6);
+      o.connect(g); o2.connect(g2); g2.connect(g);
+      const pan = mkPan(panv == null ? 0 : panv);
+      if (pan) { g.connect(pan); pan.connect(master); const rs = ac.createGain(); rs.gain.value = 0.7; pan.connect(rs); rs.connect(revIn); }
+      else { g.connect(master); g.connect(revIn); }
+      o.start(t); o2.start(t); o.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read;
+      if (S.mode === 'sheets') {
+        const gap = R.gap == null ? 1.7 : R.gap;
+        const near = Math.exp(-gap / 0.40);
+        const c = R.c || 0;
+        const f0 = 110 * Math.pow(2, (c / 2.4) * 0.22);
+        const fr = [f0, f0 * 1.25, f0 * 1.5, f0 * 2];
+        const dt2 = 0.010 + 0.020 * near;
+        voices[0].o.frequency.setTargetAtTime(fr[0], t, 0.10);
+        voices[1].o.frequency.setTargetAtTime(fr[1] * (1 + dt2 * 0.45 * Math.sin(5.1 * S.tau)), t, 0.08);
+        voices[2].o.frequency.setTargetAtTime(fr[2] * (1 + dt2 * 0.55 * Math.sin(6.3 * S.tau + 1.0)), t, 0.08);
+        voices[3].o.frequency.setTargetAtTime(fr[3] * (1 + dt2 * 0.30 * Math.sin(8.4 * S.tau + 2.0)), t, 0.08);
+        const gs = [0.30 + 0.10 * near, 0.20 * (1 - 0.55 * near), 0.13 * (1 - 0.5 * near), 0.08 * (1 - 0.4 * near)];
+        for (let k = 0; k < VN; k++) voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.12);
+        subGain.gain.setTargetAtTime(0.14 + 0.12 * near, t, 0.2);
+        noiseGain.gain.setTargetAtTime(0.012 + 0.075 * near, t, 0.25);
+        noiseBP.frequency.setTargetAtTime(700 + 1500 * (1 - near), t, 0.3);
+      } else if (S.mode === 'loop') {
+        const mx = clamp01(R.mix == null ? 0.5 : R.mix);
+        const fu = [196, 294, 392, 587.3], fl = [130.81, 196, 261.63, 392];
+        for (let k = 0; k < VN; k++) {
+          const f = fl[k] + (fu[k] - fl[k]) * mx;
+          voices[k].o.frequency.setTargetAtTime(f, t, 0.06);
+        }
+        const gs = [0.30, 0.22, 0.12 + 0.08 * mx, 0.07 * mx];
+        for (let k = 0; k < VN; k++) voices[k].g.gain.setTargetAtTime(gs[k] * 0.62, t, 0.12);
+        subGain.gain.setTargetAtTime(0.12 + 0.05 * (1 - mx), t, 0.25);
+        noiseGain.gain.setTargetAtTime(0.014, t, 0.25);
+        noiseBP.frequency.setTargetAtTime(700 + 900 * mx, t, 0.3);
+      } else {
+        const rho = R.lrho || 0;
+        const pv = clamp01(R.lpv || 0);
+        const f0 = 98 * Math.pow(1 + rho, 0.72);
+        const fr = [f0, f0 * 1.5, f0 * 2, f0 * 3];
+        const gs = [0.28, 0.14 + 0.06 * pv, 0.08 + 0.08 * pv, 0.05 + 0.05 * pv];
+        for (let k = 0; k < VN; k++) { voices[k].o.frequency.setTargetAtTime(fr[k], t, 0.08); voices[k].g.gain.setTargetAtTime(gs[k] * 0.6, t, 0.12); }
+        subGain.gain.setTargetAtTime(0.12, t, 0.2);
+        noiseGain.gain.setTargetAtTime(0.014 + 0.04 * pv, t, 0.25);
+        noiseBP.frequency.setTargetAtTime(800 + 1600 * pv, t, 0.3);
+      }
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; for (let k = 0; k < VN; k++) voices[k].g.gain.setTargetAtTime(0, t, 0.05); } } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock, ping: ping, frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error }; }
+  };
+})();
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════ */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 3600, MAXP = 70000, MAXD = 1600;
+const DL = {
+  nR: 0, nP: 0, nD: 0,
+  P: new Float32Array(MAXP * 2),
+  off: new Int32Array(MAXR), len: new Int32Array(MAXR), wid: new Float32Array(MAXR), pal: new Uint8Array(MAXR), alp: new Float32Array(MAXR),
+  D: new Float32Array(MAXD * 5)
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.len[i] >= 5000 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1) {
+  const i = rbStart(w, pal, a); if (i < 0) return;
+  rbPt(i, x0, y0); rbPt(i, x1, y1);
+}
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return;
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * (k / segs); rbPt(i, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); }
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+const DS = (csspx) => csspx * VW.dpr;
+function stageCx() { return VW.w * 0.5; }
+function stageCy() { return VW.y0 + VW.h * 0.5; }
+
+/* shared tap ripples — stored in CSS px of the viewport, drawn in device px */
+function tapRingDraw() {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let k = 0; k < tp.length; k++) {
+    const t = tp[k], age = S.tau - t.t0;
+    if (age < 0 || age > life) continue;
+    const r = (8 + 250 * age) * VW.dpr;
+    const al = t.amp * Math.exp(-age * 1.45) * 0.62;
+    if (al < 0.012) continue;
+    const cx = t.sx * VW.dpr, cy = t.sy * VW.dpr;
+    rbArc(cx, cy, r, r, 0, TAU, 44, 1.35, 1, al);
+    rbArc(cx, cy, r * 0.62, r * 0.62, 0, TAU, 32, 0.95, 0, al * 0.5);
+  }
+}
+
+/* ═══════════════ complex arithmetic — P(z) = z³ − 3z + c ═══════════════ */
+let PR_ = 0, PI_ = 0, WRE_ = 0, WIM_ = 0;
+function Pval(x, y, c) {
+  const z2r = x * x - y * y, z2i = 2 * x * y;
+  PR_ = z2r * x - z2i * y - 3 * x + c;
+  PI_ = z2r * y + z2i * x - 3 * y;
+}
+/* h = Re √P ≥ 0 : the height of the two sheets u = ±h over the base point z = x + iy */
+function hAt(x, y, c) {
+  Pval(x, y, c);
+  const m = Math.sqrt(PR_ * PR_ + PI_ * PI_);
+  return Math.sqrt(Math.max(0, (m + PR_) * 0.5));
+}
+/* principal square root w = √P (Re w ≥ 0, sign of Im w follows Im P) */
+function wAt(x, y, c) {
+  Pval(x, y, c);
+  const m = Math.sqrt(PR_ * PR_ + PI_ * PI_);
+  WRE_ = Math.sqrt(Math.max(0, (m + PR_) * 0.5));
+  WIM_ = (PI_ < 0 ? -1 : 1) * Math.sqrt(Math.max(0, (m - PR_) * 0.5));
+}
+function cubicRoots(c) {
+  const out = [];
+  const D = c * c / 4 - 1;
+  if (D <= 0) {
+    const a = Math.acos(clamp(-c / 2, -1, 1)) / 3;
+    for (let k = 0; k < 3; k++) { const th = a - TAU * k / 3; out.push({ x: 2 * Math.cos(th), y: 0 }); }
+  } else {
+    const s = Math.sqrt(D);
+    const u = Math.cbrt(-c / 2 + s), v = Math.cbrt(-c / 2 - s);
+    const z1 = u + v;
+    out.push({ x: z1, y: 0 });
+    out.push({ x: -z1 / 2, y: (u - v) * Math.sqrt(3) / 2 });
+    out.push({ x: -z1 / 2, y: -(u - v) * Math.sqrt(3) / 2 });
+  }
+  return out;
+}
+/* the seam (cut) curves of the surface inside |z| ≤ R: where h = 0, i.e. P(z) is real and ≤ 0.
+   Im P = y(3x² − y² − 3) = 0 → the real axis and the hyperbola y² = 3x² − 3 (|x| ≥ 1, right branch). */
+function seamCurves(c, R) {
+  const out = [];
+  const roots = cubicRoots(c);
+  const rr = roots.filter((r) => Math.abs(r.y) < 1e-6).map((r) => r.x).sort((a, b) => a - b);
+  const segs = [];
+  if (rr.length >= 3) { segs.push([-R, rr[0]]); segs.push([rr[1], rr[2]]); }
+  else if (rr.length === 1) { segs.push([-R, rr[0]]); }
+  for (let k = 0; k < segs.length; k++) {
+    const a = Math.max(-R, segs[k][0]), b = Math.min(R, segs[k][1]);
+    if (b - a < 1e-4) continue;
+    const n = Math.max(2, Math.ceil((b - a) / 0.05));
+    const pts = [];
+    for (let i = 0; i <= n; i++) pts.push(a + (b - a) * i / n, 0);
+    out.push(pts);
+  }
+  const xmax = Math.sqrt((R * R + 3) / 4);
+  let xs = 1;
+  if (c > 2) {
+    let lo = 1, hi = xmax + 2;
+    for (let k = 0; k < 40; k++) { const mid = 0.5 * (lo + hi); if (8 * mid * mid * mid - 6 * mid < c) lo = mid; else hi = mid; }
+    xs = 0.5 * (lo + hi);
+  }
+  if (xs < xmax - 1e-4) {
+    const n = Math.max(2, Math.ceil((xmax - xs) / 0.05));
+    const up = [], dn = [];
+    for (let i = 0; i <= n; i++) { const x = xs + (xmax - xs) * i / n; const y = Math.sqrt(Math.max(0, 3 * x * x - 3)); up.push(x, y); dn.push(x, -y); }
+    out.push(up); out.push(dn);
+  }
+  return out;
+}
+
+/* ═══════════════ MODE 1 · SHEETS — the two-sheeted surface over the z-plane ═══════════════
+   Over z = x + iy the surface is u = ±h(x, y), h = Re √P = √((|P| + Re P)/2) ≥ 0. Wherever P is real
+   and negative, h = 0 and the two sheets cross and pass onto each other: those seams (cuts) are the
+   zero locus of h. The three roots of P are the branch points where the surface has a cone point.       */
+const SH = {
+  c: 0, roots: [], gap: 1.73, pin: null,
+  pn: 0, psx: new Float32Array(9000), psy: new Float32Array(9000), pbx: new Float32Array(9000), pby: new Float32Array(9000),
+  tmpX: new Float32Array(260), tmpY: new Float32Array(260)
+};
+const RINGS = [0.35, 0.70, 1.00, 1.30, 1.60, 1.85, RDOM];
+const NSPOKE = 24;
+const HS = 0.34;
+
+function buildSheets(dt) {
+  const c = paramC(S.branch);
+  const roots = cubicRoots(c);
+  SH.c = c; SH.roots = roots;
+  let gap = 1e9;
+  for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+    const dx = roots[i].x - roots[j].x, dy = roots[i].y - roots[j].y, d = Math.sqrt(dx * dx + dy * dy);
+    if (d < gap) gap = d;
+  }
+  SH.gap = gap;
+
+  const tau = S.tau;
+  const yaw = S.shift * Math.PI * 0.95 + S.drift * 0.36 * Math.sin(0.11 * tau + 0.35);
+  const pitchDeg = clamp(50 + S.lean * 28 + S.drift * 7.0 * Math.sin(0.17 * tau + 1.1), 10, 87);
+  const pitch = pitchDeg * Math.PI / 180;
+  const ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const H = HS;
+  let hm = 0;
+  for (let i = 0; i < 48; i++) { const th = (i / 48) * TAU; const hh = hAt(RDOM * Math.cos(th), RDOM * Math.sin(th), c); if (hh > hm) hm = hh; }
+  const Umax = Math.max(0.9, hm) * H;
+  const vert = 2 * RDOM * sp + 2 * Umax * cp;
+  const k = Math.min(VW.w * 0.96 / (2 * RDOM), VW.h * 0.99 / Math.max(1e-3, vert)) * S.zoom;
+  const cx = VW.w * 0.5, cy = VW.y0 + VW.h * 0.50;
+
+  const psx = SH.psx, psy = SH.psy, pbx = SH.pbx, pby = SH.pby;
+  const tmpX = SH.tmpX, tmpY = SH.tmpY;
+  let pn = 0;
+  const dk = 1 / (RDOM * 1.45);
+
+  for (let s = 0; s < 2; s++) {
+    const sg = s === 0 ? 1 : -1;
+    const pal = s === 0 ? 0 : 2;
+
+    /* rings of the polar grid, lifted onto both sheets */
+    for (let ri = 0; ri < RINGS.length; ri++) {
+      const r = RINGS[ri], isRim = ri === RINGS.length - 1;
+      const n = isRim ? 110 : (r > 1.5 ? 84 : 64);
+      let sd = 0;
+      for (let i = 0; i < n; i++) {
+        const th = (i / n) * TAU;
+        const x = r * Math.cos(th), y = r * Math.sin(th);
+        const h = hAt(x, y, c), u = sg * H * h;
+        const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+        tmpX[i] = cx + x1 * k; tmpY[i] = cy + (y1 * sp - u * cp) * k;
+        sd += y1 * cp + u * sp;
+        if (pn < 9000) { psx[pn] = tmpX[i]; psy[pn] = tmpY[i]; pbx[pn] = x; pby[pn] = y; pn++; }
+      }
+      const t = clamp01((sd / n) * dk + 0.5);
+      const a = (s === 0 ? 0.78 : 0.60) * (0.48 + 0.52 * t) * (isRim ? 1.15 : 1);
+      const rid = rbStart(isRim ? 1.35 : (ri === 2 ? 1.2 : 1.0), pal, Math.min(1, a));
+      if (rid >= 0) {
+        for (let i = 0; i <= n; i++) rbPt(rid, tmpX[i % n], tmpY[i % n]);
+      }
+    }
+
+    /* spokes */
+    for (let ai = 0; ai < NSPOKE; ai++) {
+      const th = (ai / NSPOKE) * TAU + 0.13;
+      const ct = Math.cos(th), stn = Math.sin(th);
+      const n = 44;
+      let sd = 0;
+      for (let i = 0; i < n; i++) {
+        const r = 0.06 + (RDOM - 0.06) * i / (n - 1);
+        const x = r * ct, y = r * stn;
+        const h = hAt(x, y, c), u = sg * H * h;
+        const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+        tmpX[i] = cx + x1 * k; tmpY[i] = cy + (y1 * sp - u * cp) * k;
+        sd += y1 * cp + u * sp;
+        if (i % 2 === 0 && pn < 9000) { psx[pn] = tmpX[i]; psy[pn] = tmpY[i]; pbx[pn] = x; pby[pn] = y; pn++; }
+      }
+      const t = clamp01((sd / n) * dk + 0.5);
+      const a = (s === 0 ? 0.62 : 0.48) * (0.48 + 0.52 * t);
+      const rid = rbStart(0.95, pal, Math.min(1, a));
+      if (rid >= 0) for (let i = 0; i < n; i++) rbPt(rid, tmpX[i], tmpY[i]);
+    }
+  }
+  SH.pn = pn;
+
+  /* the seams — where the two sheets cross and pass onto each other */
+  const seams = seamCurves(c, RDOM);
+  for (let si = 0; si < seams.length; si++) {
+    const sc = seams[si], n = sc.length / 2;
+    const rid = rbStart(1.6, 1, 0.95);
+    if (rid < 0) continue;
+    for (let i = 0; i < n; i++) {
+      const x = sc[i * 2], y = sc[i * 2 + 1];
+      const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+      rbPt(rid, cx + x1 * k, cy + y1 * sp * k);
+    }
+  }
+
+  /* branch points — the roots of P, where the sheets meet at a cone point */
+  for (let i = 0; i < 3; i++) {
+    const r = roots[i];
+    const x1 = r.x * ca - r.y * sa, y1 = r.x * sa + r.y * ca;
+    const px = cx + x1 * k, py = cy + y1 * sp * k;
+    dlDot(px, py, DS(2.9), 4, 0.95);
+    rbArc(px, py, DS(5.4), DS(5.4), 0, TAU, 22, 0.75, 4, 0.5);
+  }
+
+  /* the pin — one base point threaded through both sheets */
+  if (SH.pin) {
+    const px0 = SH.pin.x, py0 = SH.pin.y;
+    const h = hAt(px0, py0, c);
+    const x1 = px0 * ca - py0 * sa, y1 = px0 * sa + py0 * ca;
+    const ax = cx + x1 * k, ay = cy + (y1 * sp - H * h * cp) * k;
+    const bx2 = cx + x1 * k, by2 = cy + (y1 * sp + H * h * cp) * k;
+    rbLine(1.1, 1, 0.72, ax, ay, bx2, by2);
+    rbArc(cx + x1 * k, cy + y1 * sp * k, DS(3.2), DS(3.2), 0, TAU, 16, 0.75, 2, 0.45);
+    dlDot(ax, ay, DS(2.7), 0, 0.95); rbArc(ax, ay, DS(5.2), DS(5.2), 0, TAU, 20, 0.8, 4, 0.62);
+    dlDot(bx2, by2, DS(2.7), 1, 0.95); rbArc(bx2, by2, DS(5.2), DS(5.2), 0, TAU, 20, 0.8, 1, 0.55);
+    wAt(px0, py0, c);
+    S.read.wprobe = Math.sqrt(WRE_ * WRE_ + WIM_ * WIM_);
+    S.read.argw = Math.atan2(WIM_, WRE_);
+  }
+
+  const R = S.read;
+  R.c = c; R.gap = gap; R.yawdeg = ((yaw * 180 / Math.PI) % 360 + 360) % 360; R.pitchdeg = pitchDeg;
+  R.argwDeg = ((R.argw * 180 / Math.PI) % 360 + 360) % 360;
+  tapRingDraw();
+}
+
+/* pick the nearest sampled surface point to a screen tap (CSS px) → sets SH.pin */
+function sheetsPick(cssX, cssY) {
+  const sx = cssX * VW.dpr, sy = cssY * VW.dpr, n = SH.pn;
+  let best = -1, bd = 1e30;
+  const psx = SH.psx, psy = SH.psy;
+  for (let i = 0; i < n; i++) {
+    const dx = psx[i] - sx, dy = psy[i] - sy, d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = i; }
+  }
+  if (best >= 0 && bd < (0.35 * Math.min(VW.w, VW.h)) * (0.35 * Math.min(VW.w, VW.h))) {
+    SH.pin = { x: SH.pbx[best], y: SH.pby[best] };
+    return true;
+  }
+  SH.pin = null;
+  return false;
+}
+
+/* ═══════════════ MODE 2 · LOOP — analytic continuation of √P along a circle ═══════════════
+   A circle in the base plane is lifted onto the surface: φ = arg P is followed continuously around
+   the loop, w = √|P| e^{iφ/2}, u = Re w = √|P| cos(φ/2). Each crossing of a seam (φ through π mod 2π)
+   flips the sheet. The lift closes after one lap if the loop encloses an even number of branch
+   points, and after two laps if it encloses an odd number.                                             */
+const LP = {
+  theta0: 2.62, bead: 0, lastSign: 1, ready: false, mix: 0.5,
+  M: 220,
+  bx: new Float32Array(220), by: new Float32Array(220), ph: new Float32Array(220), amp: new Float32Array(220),
+  inN: 0, laps: 1, cam: null,
+  tmpX: new Float32Array(260), tmpY: new Float32Array(260)
+};
+const HL = 0.72;
+
+function buildLoop(dt) {
+  const c = paramC(S.branch);
+  const roots = cubicRoots(c);
+  const R = paramSpan(S.span);
+  const M = LP.M, tau = S.tau;
+  const lim = Math.max(0, RDOM - R - 0.06);
+  const dft = S.drift;
+  const dAmp = Math.min(0.30, lim * 0.8) * dft;
+  let ccx = S.shift * lim * 0.92 + dAmp * Math.cos(0.17 * tau + 0.4);
+  let ccy = S.lean * lim * 0.92 + dAmp * Math.sin(0.21 * tau + 1.7);
+  const cr = Math.sqrt(ccx * ccx + ccy * ccy);
+  if (cr > lim && cr > 1e-9) { ccx *= lim / cr; ccy *= lim / cr; }
+
+  let inN = 0;
+  for (let i = 0; i < 3; i++) { const dx = roots[i].x - ccx, dy = roots[i].y - ccy; if (dx * dx + dy * dy < R * R) inN++; }
+  const laps = (inN % 2 === 1) ? 2 : 1;
+  LP.inN = inN; LP.laps = laps;
+
+  /* one lap of the base circle, with φ = arg P accumulated continuously */
+  const bx = LP.bx, by = LP.by, ph = LP.ph, amp = LP.amp;
+  let phAcc = 0, prevRe = 0, prevIm = 0;
+  for (let i = 0; i < M; i++) {
+    const th = LP.theta0 + TAU * i / M;
+    const x = ccx + R * Math.cos(th), y = ccy + R * Math.sin(th);
+    bx[i] = x; by[i] = y;
+    Pval(x, y, c);
+    const re = PR_, im = PI_;
+    amp[i] = Math.sqrt(Math.sqrt(re * re + im * im));
+    if (i === 0) phAcc = Math.atan2(im, re);
+    else phAcc += Math.atan2(prevIm * re - prevRe * im, prevRe * re + prevIm * im);
+    ph[i] = phAcc; prevRe = re; prevIm = im;
+  }
+
+  /* camera */
+  const yaw = -0.34 + S.drift * 0.20 * Math.sin(0.07 * tau + 0.2);
+  const pitchDeg = clamp(58 + S.drift * 4.5 * Math.sin(0.11 * tau + 0.6), 20, 82);
+  const pitch = pitchDeg * Math.PI / 180;
+  const ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const Uf = 1.05;
+  const vert = 2 * RDOM * sp + 2 * Uf * cp;
+  const k = Math.min(VW.w * 0.94 / (2 * RDOM), VW.h * 0.96 / Math.max(1e-3, vert)) * S.zoom;
+  const cx = VW.w * 0.5, cy = VW.y0 + VW.h * 0.52;
+  LP.cam = { cx: cx, cy: cy, k: k, ca: ca, sa: sa, sp: sp, ccx: ccx, ccy: ccy };
+  const tmpX = LP.tmpX, tmpY = LP.tmpY;
+
+  /* ghost of the surface — a few rings on both sheets, very faint */
+  for (let s = 0; s < 2; s++) {
+    const sg = s === 0 ? 1 : -1;
+    const pal = s === 0 ? 0 : 2;
+    const rr = [0.70, 1.40, RDOM];
+    for (let ri = 0; ri < rr.length; ri++) {
+      const r = rr[ri], n = ri === rr.length - 1 ? 96 : 60;
+      const rid = rbStart(ri === rr.length - 1 ? 1.05 : 0.85, pal, (s === 0 ? 0.075 : 0.052) * (ri === rr.length - 1 ? 1.25 : 1));
+      if (rid < 0) continue;
+      for (let i = 0; i <= n; i++) {
+        const th = (i % n) / n * TAU;
+        const x = r * Math.cos(th), y = r * Math.sin(th);
+        const u = sg * HL * hAt(x, y, c);
+        const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+        rbPt(rid, cx + x1 * k, cy + (y1 * sp - u * cp) * k);
+      }
+    }
+    for (let ai = 0; ai < 12; ai++) {
+      const th = (ai / 12) * TAU + 0.2, ct = Math.cos(th), stn = Math.sin(th);
+      const rid = rbStart(0.8, pal, s === 0 ? 0.05 : 0.036);
+      if (rid < 0) continue;
+      const n = 30;
+      for (let i = 0; i < n; i++) {
+        const r = 0.08 + (RDOM - 0.08) * i / (n - 1);
+        const x = r * ct, y = r * stn;
+        const u = sg * HL * hAt(x, y, c);
+        const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+        rbPt(rid, cx + x1 * k, cy + (y1 * sp - u * cp) * k);
+      }
+    }
+  }
+
+  /* seams on the floor */
+  const seams = seamCurves(c, RDOM);
+  for (let si = 0; si < seams.length; si++) {
+    const sc = seams[si], n = sc.length / 2;
+    const rid = rbStart(1.3, 1, 0.5);
+    if (rid < 0) continue;
+    for (let i = 0; i < n; i++) {
+      const x = sc[i * 2], y = sc[i * 2 + 1];
+      const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+      rbPt(rid, cx + x1 * k, cy + y1 * sp * k);
+    }
+  }
+
+  /* base circle (the loop on the map) */
+  {
+    const rid = rbStart(0.95, 2, 0.34), n = 110;
+    if (rid >= 0) for (let i = 0; i <= n; i++) {
+      const th = LP.theta0 + (i % n) / n * TAU;
+      const x = ccx + R * Math.cos(th), y = ccy + R * Math.sin(th);
+      const x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+      rbPt(rid, cx + x1 * k, cy + y1 * sp * k);
+    }
+  }
+
+  /* the lifted curve — chunks coloured by sheet */
+  const total = laps * M;
+  let curSign = 0, rid = -1, prevPx = 0, prevPy = 0;
+  for (let j = 0; j <= total; j++) {
+    const lap = Math.floor(j / M), i = j % M;
+    const phv = ph[i] + lap * TAU * inN;
+    const cs = Math.cos(phv * 0.5);
+    const sgn = cs >= 0 ? 1 : -1;
+    const u = cs * amp[i] * HL;
+    const x1 = bx[i] * ca - by[i] * sa, y1 = bx[i] * sa + by[i] * ca;
+    const px = cx + x1 * k, py = cy + (y1 * sp - u * cp) * k;
+    if (sgn !== curSign) {
+      rid = rbStart(1.9, sgn > 0 ? 0 : 1, 0.95);
+      curSign = sgn;
+      if (j > 0 && rid >= 0) rbPt(rid, prevPx, prevPy);
+    }
+    if (rid >= 0) rbPt(rid, px, py);
+    prevPx = px; prevPy = py;
+  }
+
+  /* branch points on the floor */
+  for (let i = 0; i < 3; i++) {
+    const r = roots[i];
+    const x1 = r.x * ca - r.y * sa, y1 = r.x * sa + r.y * ca;
+    const px = cx + x1 * k, py = cy + y1 * sp * k;
+    dlDot(px, py, DS(2.7), 4, 0.92);
+    rbArc(px, py, DS(5.0), DS(5.0), 0, TAU, 20, 0.72, 4, 0.46);
+  }
+
+  /* start point (upper sheet) and where one lap ends (lower sheet when the parity is odd) */
+  const cs0 = Math.cos(ph[0] * 0.5), u0 = cs0 * amp[0] * HL;
+  const phM = ph[0] + TAU * inN, cs1 = Math.cos(phM * 0.5), u1 = cs1 * amp[0] * HL;
+  const sx1 = bx[0] * ca - by[0] * sa, sy1 = bx[0] * sa + by[0] * ca;
+  const spx = cx + sx1 * k, spy = cy + (sy1 * sp - u0 * cp) * k;
+  const epx = cx + sx1 * k, epy = cy + (sy1 * sp - u1 * cp) * k;
+  const endSheet = cs1 >= 0 ? 1 : -1;
+  if (inN % 2 === 1) rbLine(1.05, 1, 0.55, spx, spy, epx, epy);
+  if (endSheet !== (cs0 >= 0 ? 1 : -1)) {
+    dlDot(epx, epy, DS(2.3), 1, 0.9); rbArc(epx, epy, DS(4.4), DS(4.4), 0, TAU, 18, 0.72, 1, 0.55);
+  }
+  dlDot(spx, spy, DS(2.9), 0, 0.96); rbArc(spx, spy, DS(5.4), DS(5.4), 0, TAU, 20, 0.8, 4, 0.62);
+
+  /* the bead travelling along the lift */
+  LP.bead = (LP.bead + dt * S.timeScale * 0.105 / laps) % 1;
+  const tB = LP.bead * total;
+  const j0 = Math.floor(tB) % total, j1 = (j0 + 1) % total, fr = tB - Math.floor(tB);
+  function lift(jj) {
+    const lap = Math.floor(jj / M), i = jj % M;
+    const phv = ph[i] + lap * TAU * inN;
+    const cs = Math.cos(phv * 0.5);
+    const u = cs * amp[i] * HL;
+    const x1 = bx[i] * ca - by[i] * sa, y1 = bx[i] * sa + by[i] * ca;
+    return { px: cx + x1 * k, py: cy + (y1 * sp - u * cp) * k, fx: cx + x1 * k, fy: cy + y1 * sp * k, sgn: cs >= 0 ? 1 : -1 };
+  }
+  const b0 = lift(j0), b1 = lift(j1);
+  const bxp = b0.px + (b1.px - b0.px) * fr, byp = b0.py + (b1.py - b0.py) * fr;
+  const bfx = b0.fx + (b1.fx - b0.fx) * fr, bfy = b0.fy + (b1.fy - b0.fy) * fr;
+  const bsgn = b0.sgn;
+  rbLine(0.95, 2, 0.32, bfx, bfy, bxp, byp);
+  dlDot(bfx, bfy, DS(1.4), 2, 0.5);
+  dlDot(bxp, byp, DS(7.5), bsgn > 0 ? 0 : 1, 0.2);
+  dlDot(bxp, byp, DS(3.4), bsgn > 0 ? 0 : 1, 0.96);
+
+  if (LP.ready && bsgn !== LP.lastSign) {
+    SND.ping(bsgn > 0 ? 392 : 261.63, 0.30, clamp((bxp - cx) / (VW.w * 0.5), -0.7, 0.7), 1.5);
+  }
+  LP.lastSign = bsgn; LP.ready = true;
+  LP.mix += ((bsgn > 0 ? 1 : 0) - LP.mix) * Math.min(1, dt * 5);
+
+  const R2 = S.read;
+  R2.c = c; R2.loopIn = inN; R2.loopLaps = laps; R2.loopEnd = endSheet; R2.loopR = R;
+  R2.loopU = u1; R2.mix = LP.mix;
+  R2.yawdeg = ((yaw * 180 / Math.PI) % 360 + 360) % 360; R2.pitchdeg = pitchDeg;
+  tapRingDraw();
+}
+
+/* ═══════════════ MODE 3 · LEVELS — the pull-back of the w-plane polar grid ═══════════════
+   |w| = ρ ↔ |P(z)| = ρ²  : lemniscates (traced by marching squares on the grid |P|)
+   arg w = θ ↔ arg P(z) = 2θ : rays branching out of the roots, traced along the tangent field
+   Q'(z) = e^{−iα}(3z² − 3), α = 2θ. The seams arg P = ±π are the cuts of the two sheets.            */
+let MXo = 0, MYo = 0, EXo = 0, EYo = 0;
+const MV = { cx: 0, cy: 0, k: 1, ca: 1, sa: 0 };
+function map2(x, y) { MXo = MV.cx + (x * MV.ca - y * MV.sa) * MV.k; MYo = MV.cy + (x * MV.sa + y * MV.ca) * MV.k; }
+
+const LV = {
+  N: 0, m: 0, F: null, Fc: null, eA: null, eB: null, segA: null, segB: null, vis: null, chain: null, bchain: null,
+  px: 0.62, py: 0.18, init: false, waveT: -99
+};
+
+function lvField(c, N) {
+  if (LV.N !== N) {
+    LV.N = N; LV.m = N + 1;
+    const m = N + 1, E = 2 * m * m, SG = 2 * N * N + 8;
+    LV.F = new Float32Array(m * m); LV.Fc = null;
+    LV.eA = new Int32Array(E); LV.eB = new Int32Array(E);
+    LV.segA = new Int32Array(SG); LV.segB = new Int32Array(SG); LV.vis = new Uint8Array(SG);
+    LV.chain = new Int32Array(SG); LV.bchain = new Int32Array(SG);
+  }
+  if (LV.Fc === c) return;
+  LV.Fc = c;
+  const m = LV.m, F = LV.F, cell = 2 * RDOM / N;
+  for (let j = 0; j < m; j++) {
+    const y = -RDOM + j * cell, y2 = y * y;
+    for (let i = 0; i < m; i++) {
+      const x = -RDOM + i * cell;
+      const re = x * (x * x - 3 * y2) - 3 * x + c;
+      const im = y * (3 * x * x - y2) - 3 * y;
+      F[j * m + i] = Math.sqrt(re * re + im * im);
+    }
+  }
+}
+
+function edgePoint(eid, level) {
+  const N = LV.N, m = N + 1, F = LV.F, cell = 2 * RDOM / N;
+  const mm = m * m;
+  if (eid < mm) {
+    const j = Math.floor(eid / m), i = eid - j * m;
+    const va = F[j * m + i], vb = F[j * m + i + 1];
+    let t = (level - va) / (vb - va); if (!isFinite(t)) t = 0.5; t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    EXo = -RDOM + (i + t) * cell; EYo = -RDOM + j * cell;
+  } else {
+    const id2 = eid - mm, j = Math.floor(id2 / m), i = id2 - j * m;
+    const va = F[j * m + i], vb = F[(j + 1) * m + i];
+    let t = (level - va) / (vb - va); if (!isFinite(t)) t = 0.5; t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    EXo = -RDOM + i * cell; EYo = -RDOM + (j + t) * cell;
+  }
+}
+
+/* marching squares + chaining → one ribbon per contour */
+function lvContour(level, pal, alpha, width) {
+  const N = LV.N, m = N + 1, F = LV.F, mm = m * m;
+  const eA = LV.eA, eB = LV.eB, segA = LV.segA, segB = LV.segB, vis = LV.vis;
+  eA.fill(-1); eB.fill(-1);
+  let sn = 0;
+  for (let j = 0; j < N; j++) {
+    const r0 = j * m, r1 = r0 + m;
+    for (let i = 0; i < N; i++) {
+      const v0 = F[r0 + i], v1 = F[r0 + i + 1], v2 = F[r1 + i + 1], v3 = F[r1 + i];
+      const cs = (v0 > level ? 1 : 0) | (v1 > level ? 2 : 0) | (v2 > level ? 4 : 0) | (v3 > level ? 8 : 0);
+      if (cs === 0 || cs === 15) continue;
+      const e0 = r0 + i, e1 = mm + r0 + i + 1, e2 = r1 + i, e3 = mm + r0 + i;
+      let a = -1, b = -1, c2 = -1, d2 = -1;
+      switch (cs) {
+        case 1: case 14: a = e3; b = e0; break;
+        case 2: case 13: a = e0; b = e1; break;
+        case 3: case 12: a = e3; b = e1; break;
+        case 4: case 11: a = e1; b = e2; break;
+        case 6: case 9: a = e0; b = e2; break;
+        case 7: case 8: a = e2; b = e3; break;
+        case 5: { const cen = (v0 + v1 + v2 + v3) * 0.25; if (cen > level) { a = e3; b = e2; c2 = e0; d2 = e1; } else { a = e3; b = e0; c2 = e1; d2 = e2; } break; }
+        case 10: { const cen = (v0 + v1 + v2 + v3) * 0.25; if (cen > level) { a = e3; b = e0; c2 = e1; d2 = e2; } else { a = e0; b = e1; c2 = e2; d2 = e3; } break; }
+      }
+      if (a >= 0) {
+        segA[sn] = a; segB[sn] = b;
+        if (eA[a] < 0) eA[a] = sn; else eB[a] = sn;
+        if (eA[b] < 0) eA[b] = sn; else eB[b] = sn;
+        sn++;
+      }
+      if (c2 >= 0) {
+        segA[sn] = c2; segB[sn] = d2;
+        if (eA[c2] < 0) eA[c2] = sn; else eB[c2] = sn;
+        if (eA[d2] < 0) eA[d2] = sn; else eB[d2] = sn;
+        sn++;
+      }
+    }
+  }
+  if (sn === 0) return;
+  vis.fill(0, 0, sn);
+  const chain = LV.chain, bchain = LV.bchain;
+  for (let s0 = 0; s0 < sn; s0++) {
+    if (vis[s0]) continue;
+    vis[s0] = 1;
+    let n = 0;
+    chain[n++] = segA[s0]; chain[n++] = segB[s0];
+    /* forward */
+    let cur = s0, exit = segB[s0];
+    for (let g = 0; g < sn + 2; g++) {
+      const p = eA[exit], q = eB[exit];
+      const nx = p === cur ? q : (q === cur ? p : -1);
+      if (nx < 0 || vis[nx]) break;
+      vis[nx] = 1;
+      const nxNext = segA[nx] === exit ? segB[nx] : segA[nx];
+      chain[n++] = nxNext;
+      cur = nx; exit = nxNext;
+    }
+    /* backward */
+    let bc = 0, bcur = s0, bent = segA[s0];
+    for (let g = 0; g < sn + 2; g++) {
+      const p = eA[bent], q = eB[bent];
+      const nx = p === bcur ? q : (q === bcur ? p : -1);
+      if (nx < 0 || vis[nx]) break;
+      vis[nx] = 1;
+      const prevEdge = segA[nx] === bent ? segB[nx] : segA[nx];
+      bchain[bc++] = prevEdge;
+      bcur = nx; bent = prevEdge;
+    }
+    const r2lim = RDOM * RDOM;
+    const emit = (eid) => {
+      edgePoint(eid, level);
+      if (EXo * EXo + EYo * EYo > r2lim) { rd = -1; return; }
+      if (rd < 0) rd = rbStart(width, pal, alpha);
+      if (rd >= 0) { map2(EXo, EYo); rbPt(rd, MXo, MYo); }
+    };
+    let rd = -1;
+    for (let k2 = bc - 1; k2 >= 0; k2--) emit(bchain[k2]);
+    for (let k2 = 0; k2 < n; k2++) emit(chain[k2]);
+  }
+}
+
+/* follow the level curve Im(e^{−iα} P) = 0 from (x0, y0) along the tangent (Re Q', Im Q') */
+function traceRay(x0, y0, dx, dy, alpha, width, a0, pal, step, maxN) {
+  const ca = Math.cos(alpha), sa = Math.sin(alpha);
+  let x = x0, y = y0, px = dx, py = dy;
+  const rid = rbStart(width, pal, a0); if (rid < 0) return;
+  map2(x, y); rbPt(rid, MXo, MYo);
+  for (let n = 0; n < maxN; n++) {
+    let qx = 3 * (x * x - y * y) - 3, qy = 6 * x * y;
+    let tr = qx * ca + qy * sa, ti = qy * ca - qx * sa;
+    let L = Math.sqrt(tr * tr + ti * ti); if (L < 2e-3) break;
+    tr /= L; ti /= L;
+    if (tr * px + ti * py < 0) { tr = -tr; ti = -ti; }
+    const mx = x + tr * step * 0.5, my = y + ti * step * 0.5;
+    qx = 3 * (mx * mx - my * my) - 3; qy = 6 * mx * my;
+    let mr = qx * ca + qy * sa, mi = qy * ca - qx * sa;
+    L = Math.sqrt(mr * mr + mi * mi); if (L < 2e-3) break;
+    mr /= L; mi /= L;
+    if (mr * tr + mi * ti < 0) { mr = -mr; mi = -mi; }
+    x += mr * step; y += mi * step;
+    if (x * x + y * y > RDOM * RDOM) break;
+    px = mr; py = mi;
+    map2(x, y); rbPt(rid, MXo, MYo);
+  }
+}
+
+function buildLevels(dt) {
+  const c = paramC(S.branch);
+  const roots = cubicRoots(c);
+  const tau = S.tau;
+
+  const spin = S.drift * 0.045 * Math.sin(0.07 * tau + 0.5);
+  const kc = Math.min(VW.w * 0.96 / (2 * RDOM), VW.h * 0.96 / (2 * RDOM)) * S.zoom;
+  MV.ca = Math.cos(spin); MV.sa = Math.sin(spin); MV.k = kc; MV.cx = VW.w * 0.5; MV.cy = VW.y0 + VW.h * 0.50;
+
+  /* probe — the finger, or a slow drift orbit */
+  const act = (S.ptr.over && S.ptr.y > S.ui.top && S.ptr.y < S.ui.bot) || S.drag.down || (S.touchSticky && S.lastU >= 0);
+  let tx, ty;
+  if (act && S.lastU >= 0) {
+    const sx = S.lastU * VW.w, sy = VW.y0 + S.lastW * VW.h;
+    const dx = (sx - MV.cx) / MV.k, dy = (sy - MV.cy) / MV.k;
+    tx = dx * MV.ca + dy * MV.sa; ty = -dx * MV.sa + dy * MV.ca;
+    const rr = Math.sqrt(tx * tx + ty * ty), rlim = RDOM - 0.06;
+    if (rr > rlim) { tx *= rlim / rr; ty *= rlim / rr; }
+  } else {
+    tx = 0.15 + 0.88 * S.drift * Math.cos(0.21 * tau);
+    ty = 0.82 * S.drift * Math.sin(0.29 * tau + 1.1);
+  }
+  if (!LV.init) { LV.px = tx; LV.py = ty; LV.init = true; }
+  const kp = 1 - Math.exp(-dt * 8);
+  LV.px += (tx - LV.px) * kp; LV.py += (ty - LV.py) * kp;
+
+  wAt(LV.px, LV.py, c);
+  const wre = WRE_, wim = WIM_;
+  const pAbs = Math.sqrt(wre * wre + wim * wim);
+  Pval(LV.px, LV.py, c);
+  const pRe = PR_, pIm = PI_;
+
+  /* field + contours */
+  const N = clamp(8 * Math.round(2 * RDOM * (kc / VW.dpr) / (4.2 * 8)), 64, 128);
+  lvField(c, N);
+
+  const rho0 = paramLevel(S.level) * Math.pow(2, S.lean * 0.6);
+  const breathe = 1 + S.drift * 0.085 * Math.sin(0.5 * tau);
+  const wave = tau - LV.waveT;
+  const wv = (wave >= 0 && wave < 3.2) ? Math.exp(-wave * 1.25) * Math.sin(wave * 6.0) * 0.26 : 0;
+  const q = 1.62;
+  let ln = 0;
+  for (let kx = -1; kx <= 2; kx++) {
+    const rho = rho0 * Math.pow(q, kx) * breathe * (1 + wv);
+    if (rho > 3.84 || rho < 0.06) continue;
+    ln++;
+    if (kx === 0) lvContour(rho * rho, 0, 0.82, 1.55);
+    else lvContour(rho * rho, 2, 0.25, 0.92);
+  }
+  if (pAbs > 0.05 && pAbs < 3.86) lvContour(pAbs, 4, 0.92, 1.55);
+
+  /* rays — preimages of the lines arg w = θ_j of the w-plane */
+  const rot = 0.32 + S.shift * Math.PI / 3 + S.drift * 0.22 * tau;
+  for (let j = 0; j < 6; j++) {
+    const th = rot + j * Math.PI / 6, al = 2 * th;
+    const ca = Math.cos(al), sa = Math.sin(al);
+    for (let i = 0; i < 3; i++) {
+      const r = roots[i];
+      const qx = 3 * (r.x * r.x - r.y * r.y) - 3, qy = 6 * r.x * r.y;
+      const tr = qx * ca + qy * sa, ti = qy * ca - qx * sa;
+      const L = Math.sqrt(tr * tr + ti * ti);
+      if (L < 2e-3) continue;
+      traceRay(r.x, r.y, tr / L, ti / L, al, 0.9, 0.27, 2, 0.042, 120);
+      traceRay(r.x, r.y, -tr / L, -ti / L, al, 0.9, 0.27, 2, 0.042, 120);
+    }
+  }
+  /* the ray through the probe, bright */
+  {
+    const alP = Math.atan2(pIm, pRe), ca = Math.cos(alP), sa = Math.sin(alP);
+    const qx = 3 * (LV.px * LV.px - LV.py * LV.py) - 3, qy = 6 * LV.px * LV.py;
+    const xx = qx * ca + qy * sa, yy = qy * ca - qx * sa;
+    const L = Math.sqrt(xx * xx + yy * yy);
+    if (L > 1e-4) {
+      traceRay(LV.px, LV.py, xx / L, yy / L, alP, 1.15, 0.55, 4, 0.036, 110);
+      traceRay(LV.px, LV.py, -xx / L, -yy / L, alP, 1.15, 0.55, 4, 0.036, 110);
+    }
+  }
+
+  /* seams, roots, critical points */
+  const seams = seamCurves(c, RDOM);
+  for (let si = 0; si < seams.length; si++) {
+    const sc = seams[si], n = sc.length / 2;
+    const rid = rbStart(1.35, 1, 0.66);
+    if (rid < 0) continue;
+    for (let i = 0; i < n; i++) { map2(sc[i * 2], sc[i * 2 + 1]); rbPt(rid, MXo, MYo); }
+  }
+  for (let i = 0; i < 3; i++) {
+    const r = roots[i]; map2(r.x, r.y);
+    dlDot(MXo, MYo, DS(2.7), 4, 0.94);
+    rbArc(MXo, MYo, DS(5.0), DS(5.0), 0, TAU, 20, 0.72, 4, 0.46);
+  }
+  for (let i = 0; i < 2; i++) {
+    const gx = i === 0 ? 1 : -1, gy = 0; map2(gx, gy);
+    const px = MXo, py = MYo, r0 = DS(2.4);
+    rbLine(0.9, 1, 0.48, px - r0, py - r0, px + r0, py + r0);
+    rbLine(0.9, 1, 0.48, px - r0, py + r0, px + r0, py - r0);
+  }
+
+  /* probe marker */
+  {
+    map2(LV.px, LV.py);
+    const px = MXo, py = MYo;
+    dlDot(px, py, DS(2.9), 0, 0.96);
+    rbArc(px, py, DS(5.4), DS(5.4), 0, TAU, 20, 0.8, 4, 0.62);
+  }
+
+  /* w-plane inset */
+  {
+    const ix = 58 * VW.dpr, iy = VW.y0 + 58 * VW.dpr, inR = 46 * VW.dpr;
+    rbArc(ix, iy, inR, inR, 0, TAU, 48, 0.9, 2, 0.32);
+    rbLine(0.7, 2, 0.14, ix - inR, iy, ix + inR, iy);
+    rbLine(0.7, 2, 0.14, ix, iy - inR, ix, iy + inR);
+    const kw = inR / 3.6;
+    let dxw = wre * kw, dyw = -wim * kw;
+    const rw = Math.sqrt(dxw * dxw + dyw * dyw), cap = inR * 0.96;
+    if (rw > cap) { dxw *= cap / rw; dyw *= cap / rw; }
+    rbArc(ix, iy, Math.min(rw, cap), Math.min(rw, cap), 0, TAU, 40, 0.7, 2, 0.2);
+    rbLine(1.25, 0, 0.9, ix, iy, ix + dxw, iy + dyw);
+    rbLine(1.1, 1, 0.8, ix, iy, ix - dxw, iy - dyw);
+    dlDot(ix + dxw, iy + dyw, DS(2.3), 0, 0.95); rbArc(ix + dxw, iy + dyw, DS(4.0), DS(4.0), 0, TAU, 16, 0.7, 4, 0.6);
+    dlDot(ix - dxw, iy - dyw, DS(2.3), 1, 0.95); rbArc(ix - dxw, iy - dyw, DS(4.0), DS(4.0), 0, TAU, 16, 0.7, 1, 0.5);
+    dlDot(ix, iy, DS(1.6), 2, 0.7);
+  }
+
+  const R = S.read;
+  R.c = c; R.wprobe = pAbs; R.lrho = rho0; R.ln = ln;
+  R.argw = Math.atan2(wim, wre);
+  R.argwDeg = ((R.argw * 180 / Math.PI) % 360 + 360) % 360;
+  const qx = 3 * (LV.px * LV.px - LV.py * LV.py) - 3, qy = 6 * LV.px * LV.py;   /* |P'(z)| = 3|z² − 1| */
+  R.lpv = clamp01(Math.sqrt(qx * qx + qy * qy) / 9);
+  R.gap = 0;
+  tapRingDraw();
+}
+
+function buildScene(dt) {
+  dlBegin();
+  if (S.mode === 'sheets') buildSheets(dt);
+  else if (S.mode === 'loop') buildLoop(dt);
+  else buildLevels(dt);
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 17 — 두 겹의 지도 · The Two-Sheeted Map 캔버스';
+const DIAG = { key: 'tsm_diag', probeKey: 'tsm_probe', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three rooms, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · a ⅓-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame with 'lighter' beside a 1/9-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0, bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0
+};
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 3;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+function drawList(ctx, wMul, aMul, dotMul, dotGrow) {
+  const d = VW.dpr, P = DL.P;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul);
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5;
+    const a = DL.D[o + 4] * aMul; if (a <= 0.004) continue;
+    const rad = Math.max(0.6, DL.D[o + 2] * dotMul + (dotGrow || 0));
+    ctx.fillStyle = 'rgba(' + PALCSS[DL.D[o + 3] | 0] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(DL.D[o], DL.D[o + 1], rad, 0, TAU); ctx.fill();
+  }
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  /* bloom pass: thick + dim in the 1/3 glow canvas, then 1/9 halo */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.13, 1.7, 0.8);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.48; x.drawImage(FB.glow, 0, 0, W, H);
+    x.globalAlpha = 0.26; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+  }
+  /* crisp pass at full device resolution, clipped to the stage rect */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  drawList(x, 1.0, 0.40, 0.40, 0);
+  x.restore();
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    /* ribbon: vUV.x = across (−1..1), vUV.y = true half-width in device px → 1 px analytic coverage */
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  /* geometry VAO: aPos(2) aCol(3) aUV(2) aKind(1) — stride 32 */
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && pre && blur && comp) {
+    G.prog = { geo: geo, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(170000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 170000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[DL.D[o + 3] | 0], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const L = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.25 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.52);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (same pattern as 15–16) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  const R = S.read, compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'sheets') {
+    const c = R.c || 0, cs = (c >= 0 ? '+' : '−') + Math.abs(c).toFixed(2);
+    const yd = Math.round(R.yawdeg || 0);
+    const pin = SH.pin ? (' · |w| <b>' + R.wprobe.toFixed(2) + '</b>') : '';
+    if (compact) main = 'c <b>' + cs + '</b> · gap <b>' + R.gap.toFixed(2) + '</b> · yaw <b>' + yd + '&deg;</b>' + pin;
+    else main = 'SHEETS · c <b>' + cs + '</b> · branch <b>3</b> · gap <b>' + R.gap.toFixed(2) + '</b> · yaw <b>' + yd + '&deg;</b> · pitch <b>' + Math.round(R.pitchdeg) + '&deg;</b>' + pin;
+    hint = compact ? 'DRAG · TAP' : 'DRAG · TURN · TAP · PIN';
+  } else if (S.mode === 'loop') {
+    const inn = R.loopIn | 0;
+    const dphi = inn === 0 ? '0' : (inn === 1 ? '2π' : (inn + '·2π'));
+    const tr = '+ → ' + (R.loopEnd > 0 ? '+' : '−');
+    if (compact) main = 'in <b>' + inn + '</b> · Δφ <b>' + (inn === 1 ? '2π' : dphi) + '</b> · <b>' + tr + '</b> · R <b>' + R.loopR.toFixed(2) + '</b>';
+    else main = 'LOOP · inside <b>' + inn + '</b> · Δφ <b>' + dphi + '</b> · sheet <b>' + tr + '</b> · laps <b>' + R.loopLaps + '</b> · R <b>' + R.loopR.toFixed(2) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · CENTER · TAP · START';
+  } else {
+    const arg = Math.round(R.argwDeg || 0) % 360;
+    if (compact) main = '|w| <b>' + R.wprobe.toFixed(2) + '</b> · arg <b>' + arg + '&deg;</b> · ρ <b>' + R.lrho.toFixed(2) + '</b>';
+    else main = 'LEVELS · |w| <b>' + R.wprobe.toFixed(2) + '</b> · arg <b>' + arg + '&deg;</b> · ρ <b>' + R.lrho.toFixed(2) + '</b> · n <b>' + (R.ln | 0) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG · TURN · FLOW · TAP · WAVE';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+function modeParam() { return S.mode === 'sheets' ? S.branch : (S.mode === 'loop' ? S.span : S.level); }
+function setModeParam(v) { v = clamp01(v); if (S.mode === 'sheets') S.branch = v; else if (S.mode === 'loop') S.span = v; else S.level = v; }
+function modeValText() {
+  if (S.mode === 'sheets') { const c = paramC(S.branch); return (c >= 0 ? '+' : '−') + Math.abs(c).toFixed(2); }
+  if (S.mode === 'loop') return paramSpan(S.span).toFixed(2);
+  return paramLevel(S.level).toFixed(2);
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.value = Math.round(modeParam() * 100);
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.34);
+  S.drag.down = false; S.drag.id = null;
+  S.shiftT = 0; S.leanT = 0; S.shV = 0; S.leV = 0;
+  S.taps.length = 0;
+  S.lastAct = performance.now();
+  SND.shift();
+  syncUI();
+  measureUI();
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  S.shiftT = 0; S.leanT = 0; S.shV = 0; S.leV = 0;
+  S.shift = 0; S.lean = 0;
+  S.zoom = DEF.zoom;
+  S.taps.length = 0;
+  if (S.mode === 'sheets') SH.pin = null;
+  if (S.mode === 'loop') { LP.theta0 = 2.62; LP.bead = 0; LP.lastSign = 1; LP.ready = false; }
+  if (S.mode === 'levels') { LV.waveT = -99; LV.init = false; }
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  resetScene();
+  S.branch = DEF.branch; S.span = DEF.span; S.level = DEF.level;
+  S.drift = DEF.drift; S.note = DEF.note; S.timeScale = DEF.timeScale;
+  S.lastTapT = -99;
+  syncUI();
+}
+
+/* ═══════════════ pointer & taps ═══════════════ */
+function screenToStage(sx, sy) {
+  return [sx / Math.max(1, S.w), (sy - S.ui.top) / Math.max(1, S.ui.stageH)];
+}
+function addTap(sx, sy, amp) {
+  const a = amp == null ? 1 : amp;
+  S.taps.unshift({ sx: sx, sy: sy, t0: S.tau, amp: a });
+  if (S.taps.length > NTAP) S.taps.length = NTAP;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+}
+function doTap(sx, sy) {
+  const stg = screenToStage(sx, sy);
+  if (stg[1] < -0.05 || stg[1] > 1.05) return false;
+  addTap(sx, sy, 1);
+  const pan = clamp((sx / Math.max(1, S.w) - 0.5) * 1.2, -0.8, 0.8);
+  if (S.mode === 'sheets') {
+    const ok = sheetsPick(sx, sy);
+    let f = 196;
+    if (ok && SH.pin) {
+      wAt(SH.pin.x, SH.pin.y, SH.c);
+      f = 196 + 190 * clamp01((Math.atan2(WIM_, WRE_) + Math.PI) / TAU);
+    }
+    SND.ping(f, ok ? 0.5 : 0.3, pan, 1.8);
+    hudCache = '';
+  } else if (S.mode === 'loop') {
+    const cam = LP.cam;
+    let f = 196;
+    if (cam) {
+      const dx = (sx * VW.dpr - cam.cx) / cam.k, dy = (sy * VW.dpr - cam.cy) / (cam.k * cam.sp);
+      const x = dx * cam.ca + dy * cam.sa, y = -dx * cam.sa + dy * cam.ca;
+      LP.theta0 = Math.atan2(y - cam.ccy, x - cam.ccx);
+      f = 220 + 130 * Math.cos(LP.theta0);
+    }
+    SND.ping(f, 0.45, pan, 1.7);
+    hudCache = '';
+  } else {
+    LV.waveT = S.tau;
+    const f = 146.8 * Math.pow(2, clamp01((S.read.wprobe || 0) / 3) * 1.5);
+    SND.ping(f, 0.45, pan, 1.8);
+    hudCache = '';
+  }
+  return true;
+}
+
+const ptr = S.ptr, DR = S.drag;
+function attachCanvasPointer(el) {
+  if (!el || el.__tsmPtr) return;
+  el.__tsmPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0; DR.vx = 0; DR.vy = 0; DR.lt = S.T;
+    S.shV = 0; S.leV = 0;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    S.lastAct = DR.t0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    { const stg = screenToStage(e.clientX, e.clientY); S.lastU = clamp(stg[0], 0, 1); S.lastW = clamp(stg[1], 0, 1); }
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const hpx = Math.max(120, S.ui.stageH);
+      const nowR = performance.now();
+      const dtt = Math.max(0.004, (nowR - DR.lt) / 1000); DR.lt = nowR;
+      S.shiftT = clamp(S.shiftT + dx / (hpx * 0.55), -1, 1);
+      S.leanT = clamp(S.leanT + dy / (hpx * 0.42), -1, 1);
+      S.shV = lerp(S.shV, (dx / (hpx * 0.55)) / dtt, 0.5);
+      S.leV = lerp(S.leV, (dy / (hpx * 0.42)) / dtt, 0.5);
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR; S.lastAct = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const sinceMove = (performance.now() - (DR.lastMoveReal || DR.t0)) / 1000;
+    if (sinceMove > 0.12) { S.shV = 0; S.leV = 0; }
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  setModeParam(v);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  hudCache = '';
+});
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.70, 1.40);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+/* wheel — scroll turns the main lens (BRANCH / SPAN / LEVEL); shift + wheel zooms */
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+    S.zoom = clamp(S.zoom * Math.pow(0.94, dir), 0.70, 1.40);
+    zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  } else {
+    setModeParam(clamp01(modeParam() - dir * 0.05));
+    mainRange.value = Math.round(modeParam() * 100);
+    mainVal.textContent = modeValText();
+    setRangeFill(mainRange);
+    hudCache = '';
+  }
+  S.lastAct = performance.now();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('sheets');
+  else if (e.key === '2') setMode('loop');
+  else if (e.key === '3') setMode('levels');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const stp = 0.06;
+    if (e.key === 'ArrowLeft') S.shiftT = clamp(S.shiftT - stp, -1, 1);
+    else if (e.key === 'ArrowRight') S.shiftT = clamp(S.shiftT + stp, -1, 1);
+    else if (e.key === 'ArrowUp') S.leanT = clamp(S.leanT - stp * 1.4, -1, 1);
+    else S.leanT = clamp(S.leanT + stp * 1.4, -1, 1);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ per-frame state update ═══════════════ */
+function updateDrag(dt) {
+  if (!DR.down) {
+    if (Math.abs(S.shV) > 0.02) S.shiftT = clamp(S.shiftT + S.shV * dt, -1, 1);
+    if (Math.abs(S.leV) > 0.02) S.leanT = clamp(S.leanT + S.leV * dt, -1, 1);
+    const k = Math.exp(-dt / 0.42);
+    S.shV *= k; S.leV *= k;
+  }
+  S.shift += (S.shiftT - S.shift) * Math.min(1, dt * 10);
+  S.lean += (S.leanT - S.lean) * Math.min(1, dt * 10);
+}
+function updateTaps(dt) {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let i = tp.length - 1; i >= 0; i--) {
+    if (S.tau - tp[i].t0 > Math.max(life, 8)) tp.splice(i, 1);
+  }
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  updateDrag(dt);
+  updateTaps(dt);
+
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  buildScene(dt);
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) refreshHud();
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('branch')) S.branch = clamp01(+qs.get('branch'));
+    if (qs.has('span')) S.span = clamp01(+qs.get('span'));
+    if (qs.has('level')) S.level = clamp01(+qs.get('level'));
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.70, 1.40);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.has('shift')) { S.shiftT = clamp(+qs.get('shift'), -1, 1); S.shift = S.shiftT; }
+    if (qs.has('lean')) { S.leanT = clamp(+qs.get('lean'), -1, 1); S.lean = S.leanT; }
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
+measureUI();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  return {
+    mode: S.mode, branch: S.branch, span: S.span, level: S.level, zoom: S.zoom, drift: S.drift,
+    timeScale: S.timeScale, note: S.note, tau: S.tau, T: S.T, fade: S.fade, ready: S.ready,
+    shift: S.shift, lean: S.lean, shiftT: S.shiftT, leanT: S.leanT,
+    ui: Object.assign({}, S.ui),
+    read: Object.assign({}, S.read),
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    taps: S.taps.map((t) => ({ sx: Math.round(t.sx), sy: Math.round(t.sy), t0: +t.t0.toFixed(2), amp: t.amp })),
+    tapN: S.tapN,
+    sheets: {
+      c: SH.c, gap: SH.gap, pin: SH.pin ? { x: +SH.pin.x.toFixed(3), y: +SH.pin.y.toFixed(3) } : null, pn: SH.pn,
+      roots: SH.roots.map((r) => ({ x: +r.x.toFixed(3), y: +r.y.toFixed(3) }))
+    },
+    loop: { theta0: LP.theta0, bead: LP.bead, inN: LP.inN, laps: LP.laps, mix: LP.mix, lastSign: LP.lastSign, cx: LP.cam ? LP.cam.ccx : 0, cy: LP.cam ? LP.cam.ccy : 0 },
+    levels: { px: LV.px, py: LV.py, waveT: LV.waveT, N: LV.N, Fc: LV.Fc, lrho: S.read.lrho, ln: S.read.ln },
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    sound: SND.describe(), aspect: S.aspect,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    dl: { ribbons: DL.nR, points: DL.nP, dots: DL.nD, verts: gvbN }
+  };
+}
+window.__TSM = {
+  S: S, DL: DL, SH: SH, LP: LP, LV: LV, SND: SND, G: G, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, screenToStage: screenToStage, cubicRoots: cubicRoots, seamCurves: seamCurves,
+  paramC: paramC, paramSpan: paramSpan, paramLevel: paramLevel,
+  setParam: function (v) { setModeParam(v); syncUI(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.70, 1.40); syncUI(); },
+  setDrift: function (v) { S.drift = clamp01(+v); syncUI(); },
+  setShift: function (v) { S.shiftT = clamp(v, -1, 1); S.shift = S.shiftT; S.shV = 0; },
+  setLean: function (v) { S.leanT = clamp(v, -1, 1); S.lean = S.leanT; S.leV = 0; },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+
+</script>
+</body>
+</html>
