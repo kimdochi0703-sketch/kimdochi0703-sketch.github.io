@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>33 · 꺼지지 않는 생명의 격자 · Lenia — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 33 · 꺼지지 않는 생명의 격자 (Lenia Continuous Automaton) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 연속 세포 오토마톤 Lenia의 128×128 격자에서 20×20칸의 Orbium이 질량을 지킨 채 미끄러진다. LIFE, VISION, SPECIES 세 모드.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/lenia-automaton/">
+<meta property="og:title" content="33 · 꺼지지 않는 생명의 격자 · Lenia — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="연속 세포 오토마톤 Lenia — 스스로를 지키며 미끄러지는 Orbium(LIFE), 커널이 본 세계 U = K∗A(VISION), 아홉 세계의 3×3 μ×σ 모수 지도(SPECIES).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/lenia-automaton/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="33 · 꺼지지 않는 생명의 격자 · Lenia — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="연속 세포 오토마톤 Lenia — 스스로를 지키며 미끄러지는 Orbium(LIFE), 커널이 본 세계 U = K∗A(VISION), 아홉 세계의 3×3 μ×σ 모수 지도(SPECIES).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/lenia-automaton/#page", "url": "https://studio-ezy.com/imaginarium/lenia-automaton/", "name": "33 · 꺼지지 않는 생명의 격자 · Lenia — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 33 · Lenia Continuous Automaton — an interactive work by Lee Ji Hwan. A continuous cellular automaton on a 128×128 torus (Chan, Lenia: Biology of Artificial Life, Complex Systems 28(3), 2019; arXiv:1812.05433): A ← clip(A + Δt·G(K∗A), 0, 1) with the ring kernel K(r) = (4r(1−r))⁴ (r = |d|/R < 1, R = 13 cells, normalised) and the growth mapping G(u) = 2·max(0, 1 − (u−μ)²/(9σ²))⁴ − 1. At Δt = 0.1, μ = 0.150, σ = 0.015 the 20×20 Orbium unicaudatus glides diagonally keeping its mass M = Σ A ≈ 73.6. Three modes: LIFE (one world; live mass trace M(t); growth curve G(u) with the histogram of perceived field U; the GROWTH μ slider shows the narrow window — 0.180 starves, 0.120 fills and freezes; tap stamps an Orbium, drag paints with a Gaussian brush); VISION (the field as the kernel sees it, U = K∗A, tinted ivory where G > 0 and slate where G < 0; kernel radial profile K(r) peaking at r = R/2 = 6.5 cells; TOLERANCE σ slider); SPECIES (144×144 cells split into nine 48×48 worlds, the same Orbium seeded under a 3×3 window of μ ± 0.03 and σ ± 0.003, each tile classified live / frozen / extinct from its mass and mean |ΔA| per step, with the survivors count N(t)). WebGL2 float ping-pong with an identical Canvas2D fallback. Sound: two low tones 130.8 Hz and 130.8 + b whose beat b follows the activity |ΔA| (or the number of living tiles).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 33 — 꺼지지 않는 생명의 격자 / LENIA CONTINUOUS AUTOMATON
+   Chan(2019)의 연속 세포 오토마톤 Lenia. 토러스 위 128×128칸, 커널 K(r) = (4r(1−r))⁴, 성장 G(u) = 2·max(0,1−(u−μ)²/9σ²)⁴ − 1.
+   · LIFE    — 한 장의 세계. 질량 궤적 M(t), G(u) 곡선과 U 히스토그램, GROWTH μ 슬라이더
+   · VISION  — 커널이 본 세계 U = K∗A, G의 부호로 물듦, K(r) 단면, TOLERANCE σ 슬라이더
+   · SPECIES — 48×48칸 아홉 세계의 3×3 (μ, σ) 창, 실시간 살아 있음 판정, N(t)
+   WebGL2(RGBA16F 핑퐁·516탭 고리 커널)와 같은 규칙의 Canvas2D 폴백.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+</style>
+
+</head>
+
+<body data-mode="life">
+<canvas id="stage" aria-label="IMAGINARIUM 33 — 꺼지지 않는 생명의 격자 · Lenia 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">33 · 꺼지지 않는 생명의 격자 · LENIA</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="life" aria-selected="true"><span class="sn">LIFE</span><span class="sm">살아 있는 장 · Orbium</span></button>
+      <button class="shape" type="button" role="tab" data-mode="vision" aria-selected="false"><span class="sn">VISION</span><span class="sm">커널이 보는 세계</span></button>
+      <button class="shape" type="button" role="tab" data-mode="species" aria-selected="false"><span class="sn">SPECIES</span><span class="sm">아홉 칸의 종 · μ × σ</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">GROWTH μ</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="성장 중심 뮤">
+        <output id="mainVal" class="val" for="mainRange">0.150</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">한 스텝은 Δt = 0.1의 적분 한 걸음이다. ×1.0에서 1초에 16스텝 — Orbium은 대각선을 따라 초당 10칸쯤 미끄러진다. ×0.5는 그 절반, ×2.0은 두 배다. 소리의 박동도 이 빠르기를 따른다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>성장 중심 <span class="unit">GROWTH μ</span><span class="sub">0.050 – 0.250</span></h3>
+      <div class="crow">
+        <span class="clab">μ</span>
+        <input id="muRange" class="rng" type="range" min="50" max="250" step="1" value="150" aria-label="성장 중심">
+        <span class="cval" id="muVal">0.150</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnOrbium" class="tbtn" type="button">Orbium μ 0.150</button>
+        <button id="btnStarve" class="tbtn" type="button">굶김 μ 0.180</button>
+      </div>
+      <p class="dnote">G(u)가 양수인 창의 가운데다. U가 이 값 근처에 오면 자라고, 멀면 줄어든다. Orbium의 μ = 0.150보다 0.03만 높여도(0.180) 20×20칸의 몸이 굶어 사라지고, 0.03 낮추면(0.120) 격자를 가득 채운 뒤 굳는다. SPECIES 모드에서는 아홉 칸 모수 창의 가운데 μ<sub>0</sub>를 옮긴다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>허용 폭 <span class="unit">TOLERANCE σ</span><span class="sub">0.005 – 0.040</span></h3>
+      <div class="crow">
+        <span class="clab">σ</span>
+        <input id="sgRange" class="rng" type="range" min="5" max="40" step="1" value="15" aria-label="허용 폭">
+        <span class="cval" id="sgVal">0.015</span>
+      </div>
+      <p class="dnote">μ 둘레에서 얼마나 벗어나면 성장이 꺼지는지 정하는 폭이다. G(u) &gt; 0인 띠는 |u − μ| &lt; 1.197σ이고, G(u) = 0이 되는 곳은 |u − μ| = 3σ다. μ 0.150에서 σ를 0.011 아래로 좁히면 Orbium은 굶어 죽고, 0.022 위로 넓히면 격자 전체가 자란 뒤 굳는다. SPECIES 모드에서는 모수 창의 가운데 σ<sub>0</sub>다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>붓 <span class="unit">BRUSH</span><span class="sub">2 – 10 cells</span></h3>
+      <div class="crow">
+        <span class="clab">b</span>
+        <input id="brRange" class="rng cool" type="range" min="2" max="10" step="1" value="4" aria-label="붓 폭">
+        <span class="cval" id="brVal">4</span>
+      </div>
+      <p class="dnote">LIFE·VISION 모드에서 화면을 끌 때 장에 더해지는 가우스 붓의 폭(칸)이다. 한 번 끌면 그 자리에 최대 0.28만큼 값이 더해진다 — 빈 곳에 붓으로 씨를 찍어 새 생명이 자라는지 볼 수 있다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드의 세계에 씨앗을 다시 놓는다. 전체 초기화는 시간 배율·μ·σ·붓·해설까지 모두 되돌리고 LIFE 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote"><b>공통</b> — 세계는 128×128칸의 토러스(가장자리가 이어진 격자)다. 칸마다 값 A는 0과 1 사이의 실수이고, 한 스텝(Δt = 0.1)마다 A ← clip(A + Δt·G(K∗A), 0, 1)로 갱신한다. 커널 K는 반지름 R = 13칸의 고리 하나로 K(r) = (4r(1−r))⁴ (r = |d|/R &lt; 1, 합이 1이 되게 나눔)이고, r/R = 0.5(6.5칸)에서 가장 두껍다. 성장 함수는 G(u) = 2·max(0, 1 − (u−μ)²/(9σ²))⁴ − 1로 −1과 1 사이를 오간다. μ = 0.150, σ = 0.015, Δt = 0.1에서 20×20칸의 표본 무늬 Orbium(Orbium unicaudatus)은 대각선으로 미끄러지며 질량 73.6을 거의 그대로 지킨다. 이 규칙 하나로 Chan은 400종이 넘는 '종'을 18과로 나누어 찾았다(Chan, Lenia: Biology of Artificial Life, Complex Systems 28(3), 2019; arXiv:1812.05433). <b>LIFE</b> — 한 장의 세계를 본다. μ 슬라이더(0.050–0.250)로 성장 중심을 옮기고, 화면을 누르면 그 자리에 Orbium이 하나 더 놓이며, 끌면 붓으로 장을 그린다. 왼쪽 패널은 질량 M(t) = Σ A의 궤적, 오른쪽 패널은 G(u) 곡선 위에 장의 U 분포를 겹친 히스토그램이다. <b>VISION</b> — 같은 세계를 커널이 본 모습 U = K∗A로 본다. G &gt; 0인 곳은 상아빛, G &lt; 0인 곳은 잿빛으로 칠한다. σ 슬라이더(0.005–0.040)로 허용 폭을 바꾼다. 왼쪽 패널은 커널의 방사형 단면, 오른쪽은 G(u)와 U 히스토그램이다. <b>SPECIES</b> — 144×144칸을 48×48칸짜리 아홉 세계로 나누고 똑같은 Orbium을 3×3 모수 창(가운데 μ<sub>0</sub>·σ<sub>0</sub> 둘레에 μ ± 0.03, σ ± 0.003)에 놓는다. 각 칸의 질량과 한 스텝 평균 변화 |ΔA|로 꺼짐(M &lt; 2)·굳음(|ΔA| &lt; 0.002)·살아 있음(그 밖)을 실시간 판정해 왼쪽 지도에 칠하고, 오른쪽에 살아 있는 칸의 수 N(t)를 그린다. μ<sub>0</sub> 슬라이더는 창을 모수 공간 위에서 미끄러뜨리고(움직이면 아홉 칸을 다시 뿌린다), 칸을 누르면 그 칸만 다시 뿌린다. 소리는 장의 활동 |ΔA|(SPECIES에서는 산 칸의 수)를 따라 두 저음(130.8 Hz와 130.8 + b)의 박동 b와 숨결의 세기를 바꾼다. 방향키로 슬라이더를, Shift+방향키로 μ를, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LENIA ENGINE — a continuous cellular automaton on a torus (Chan 2019).
+     A ← clip( A + Δt · G(K ∗ A), 0, 1 )
+     K(r) = (4 r (1 − r))⁴   (r = |d| / R < 1, single ring, normalised)
+     G(u) = 2 · max(0, 1 − (u − μ)² / (9 σ²))⁴ − 1
+   R = 13, Δt = 0.1, μ = 0.150, σ = 0.015 → Orbium unicaudatus, a 20×20 glider
+   that keeps its mass (73.6) while it slides diagonally.
+   · LIFE    — one 128×128 world: mass trace M(t) + growth curve G(u) with U histogram
+   · VISION  — the same world seen through the kernel, U = K ∗ A, tinted by sign of G
+   · SPECIES — nine 48×48 worlds, a 3×3 window of (μ, σ), classified live
+   WebGL2 (RGBA16F ping-pong, 516-tap ring kernel) with an identical full-float
+   Canvas2D fallback on the CPU. studio-ezy.com 다크 룸 미술관의 결.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PI = Math.PI, TAU = PI * 2;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const smooth01 = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+
+const R = 13;                                   // kernel radius, cells
+const DT = 0.1;                                 // integration step per sim step (T = 10)
+const N_SINGLE = 128;                           // one world
+const TILE = 48, T_GRID = 3, N_TILES = TILE * T_GRID;   // 144 = 3 × 48
+const ORB_N = 20;
+const MODES = ['life', 'vision', 'species'];
+const DEF = { mode: 'life', mu: 0.15, sigma: 0.015, brush: 4, timeScale: 1, note: true };
+const MU_MIN = 0.05, MU_MAX = 0.25, MU_DEF = 0.15;
+const SG_MIN = 0.005, SG_MAX = 0.040, SG_DEF = 0.015;
+const MSP_MIN = 0.09, MSP_MAX = 0.21;           // species window-centre range for μ0
+const BR_MIN = 2, BR_MAX = 10, BR_DEF = 4;
+const DMU = 0.03, DSG = 0.003;                  // species window half-widths
+const RATE = 16;                                // sim steps per second at ×1
+const DEAD_MASS = 2, FLOOD_FRAC = 0.75, FROZEN_CHG = 0.002;
+const G_POS = 3 * Math.sqrt(1 - Math.pow(0.5, 0.25));   // 1.1966: |u − μ| < G_POS·σ  ⇔  G > 0
+const U_MAX = 0.5, U_BINS = 40;
+
+/* Orbium unicaudatus (O2u) — Chan's Lenia catalogue, 20×20 cells, 0..255 */
+const ORBIUM = [0,0,0,0,0,0,0,13,4,0,0,0,0,0,0,60,0,0,0,0,0,0,0,0,0,0,35,53,54,21,18,25,26,18,1,65,0,0,0,0,0,0,0,0,0,22,68,91,98,87,48,47,44,47,45,27,89,0,0,0,0,0,0,0,3,17,89,116,119,97,33,20,14,16,31,55,180,0,0,0,0,0,0,9,33,47,87,103,98,72,34,0,0,0,0,12,102,84,0,0,1,0,4,35,43,34,28,63,69,67,53,0,0,0,0,0,5,220,0,0,60,0,26,44,20,0,0,51,79,94,95,61,0,0,0,0,0,116,40,0,0,31,47,28,0,0,0,69,109,129,137,130,0,0,0,0,0,0,132,0,0,150,55,8,0,0,0,48,135,162,174,174,107,0,0,0,0,0,109,0,0,141,60,0,0,0,0,7,158,193,214,218,206,27,0,0,0,0,72,25,0,0,152,0,0,0,0,0,170,223,245,253,248,143,0,0,0,0,57,36,0,0,214,0,0,0,0,0,129,247,255,255,255,233,71,0,0,6,56,34,0,0,141,19,0,0,0,0,85,255,255,250,255,248,142,40,13,30,62,22,0,0,8,114,0,0,0,0,45,217,255,228,220,221,166,85,50,55,59,10,0,0,0,108,29,0,0,0,29,158,224,210,199,189,156,104,75,68,42,0,0,0,0,20,85,19,0,0,30,108,172,184,173,160,134,103,79,57,16,0,0,0,0,0,42,66,38,30,44,86,127,142,139,127,109,86,62,30,0,0,0,0,0,0,0,37,59,60,66,81,99,108,105,92,78,58,32,5,0,0,0,0,0,0,0,0,18,43,58,64,70,71,66,59,42,24,5,0,0,0,0,0,0,0,0,0,0,0,15,26,33,34,30,20,11,0,0,0,0,0];
+
+const S = {
+  mode: DEF.mode, mu: DEF.mu, sigma: DEF.sigma, brush: DEF.brush, timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 0, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  world: 'single', N: N_SINGLE,
+  simT: 0, acc: 0, stepsTotal: 0, stepMs: 0,
+  mass: 0, mass0: 0, meanA: 0, act: 0, hist: [], histMax: 384,
+  tileMass: new Float32Array(9), tileChg: new Float32Array(9), tileStat: new Array(9).fill('live'), tileHist: [], alive: 9,
+  uHist: new Float32Array(U_BINS), uMean: 0, gFrac: 0, aMean: 0, probeN: 0,
+  read: { beat: 1.2, lvl: 0.5 },
+  ptr: { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, touch: false, q: [], qn: 0, tileLast: -1 },
+  lastAct: -99, tapN: 0, dragN: 0,
+  err: null
+};
+
+const muFromV = (v) => MU_MIN + (MU_MAX - MU_MIN) * clamp01(v);
+const vFromMu = (m) => clamp01((m - MU_MIN) / (MU_MAX - MU_MIN));
+const muSpecFromV = (v) => MSP_MIN + (MSP_MAX - MSP_MIN) * clamp01(v);
+const vFromMuSpec = (m) => clamp01((m - MSP_MIN) / (MSP_MAX - MSP_MIN));
+const sgFromV = (v) => SG_MIN + (SG_MAX - SG_MIN) * clamp01(v);
+const vFromSg = (s) => clamp01((s - SG_MIN) / (SG_MAX - SG_MIN));
+const fmt = (v, d) => (isFinite(v) ? v.toFixed(d) : '—');
+
+function speciesParams() {
+  const m = S.mu, s = S.sigma;
+  return {
+    mu: [Math.max(0.005, m - DMU), m, m + DMU],
+    sigTop: [s + DSG, s, Math.max(0.001, s - DSG)],   // screen rows, top → bottom
+    sigGl: [Math.max(0.001, s - DSG), s, s + DSG]     // gl rows, bottom → top
+  };
+}
+function orbValue(i, j, rot) {
+  let si = i, sj = j;
+  if (rot === 1) { si = ORB_N - 1 - j; sj = i; }
+  else if (rot === 2) { si = ORB_N - 1 - i; sj = ORB_N - 1 - j; }
+  else if (rot === 3) { si = j; sj = ORB_N - 1 - i; }
+  return ORBIUM[sj * ORB_N + si] / 255;
+}
+function orbiumAt(f, N, ox, oy, rot) {
+  for (let j = 0; j < ORB_N; j++) for (let i = 0; i < ORB_N; i++) {
+    const v = orbValue(i, j, rot); if (v <= 0) continue;
+    const x = ((ox + i) % N + N) % N, y = ((oy + j) % N + N) % N;
+    const k = y * N + x; if (v > f[k]) f[k] = v;
+  }
+}
+function seedSingleF(rot) {
+  const N = N_SINGLE, f = new Float32Array(N * N);
+  orbiumAt(f, N, (N - ORB_N) >> 1, (N - ORB_N) >> 1, rot || 0);
+  return f;
+}
+function seedTilesF() {
+  const N = N_TILES, f = new Float32Array(N * N);
+  for (let ty = 0; ty < T_GRID; ty++) for (let tx = 0; tx < T_GRID; tx++) {
+    const ox = tx * TILE + ((TILE - ORB_N) >> 1), oy = ty * TILE + ((TILE - ORB_N) >> 1);
+    for (let j = 0; j < ORB_N; j++) for (let i = 0; i < ORB_N; i++) {
+      const v = ORBIUM[j * ORB_N + i] / 255; if (v > 0) f[(oy + j) * N + ox + i] = v;
+    }
+  }
+  return f;
+}
+/* top-down float field → RGBA8 for a WebGL texture (flipped so gl row 0 = bottom of the screen) */
+function fieldToRGBA(f, N) {
+  const out = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) {
+    const gy = N - 1 - y;
+    for (let x = 0; x < N; x++) {
+      const o = (gy * N + x) * 4;
+      out[o] = Math.round(clamp01(f[y * N + x]) * 255); out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255;
+    }
+  }
+  return out;
+}
+function orbStampRGBA(rot) {
+  const out = new Uint8Array(ORB_N * ORB_N * 4);
+  for (let y = 0; y < ORB_N; y++) {
+    const gy = ORB_N - 1 - y;
+    for (let x = 0; x < ORB_N; x++) {
+      const o = (gy * ORB_N + x) * 4;
+      out[o] = Math.round(orbValue(x, y, rot) * 255); out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255;
+    }
+  }
+  return out;
+}
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  life: {
+    a: '한 칸 한 칸이 0과 1 사이의 값으로 숨 쉬는 격자다. 저마다 반지름 13칸의 고리로 이웃을 더해 보고, 제자리 근처면 자라고 멀면 줄어든다.',
+    b: 'Lenia(Chan 2019)는 생명 게임을 연속으로 넓힌 실험이다. A ← A + Δt·G(K∗A)를 0과 1 사이로 자른다. K(r) = (4r(1−r))⁴, G(u) = 2·max(0, 1 − (u−μ)²/(9σ²))⁴ − 1. μ 0.150, σ 0.015, R 13칸에서 20×20칸의 Orbium이 질량 73.6을 지킨 채 미끄러진다. μ 0.165 위로는 굶어 사라지고, 0.12로 낮추면 격자를 채운 뒤 굳는다. 누르면 씨앗이 하나 더 놓이고, 끌면 붓으로 장을 그린다.'
+  },
+  vision: {
+    a: '생명은 저마다의 눈으로 세계를 겹쳐 보는 일이다. 커널이 본 세계 U = K∗A에서만 자랄지 줄어들지가 정해진다.',
+    b: 'K(r) = (4r(1−r))⁴은 r/R = 0.5, 반지름 13칸의 절반인 6.5칸에서 가장 두껍다. 몸의 가장자리가 이웃을 가장 많이 보고 한가운데는 덜 본다. 센 값 U가 μ 0.150에서 1.2σ(≈ 0.018) 안이면 자라고(G > 0, 상아빛), 3σ(0.045) 밖이면 줄어든다(G < 0, 잿빛). G(u) 곡선 위의 막대는 이 격자의 U가 어디에 몰렸는지 셈한 히스토그램이다.'
+  },
+  species: {
+    a: '같은 씨앗, 다른 법칙. 아홉 개의 작은 세계에 똑같은 Orbium을 놓고 μ와 σ만 바꾼다. 어떤 칸에서는 계속 미끄러지고, 어떤 칸에서는 굳고, 어떤 칸에서는 굶어 사라진다.',
+    b: 'Chan은 이 모수 공간에서 400종이 넘는 종을 18과로 나누었다. 가운데 (μ, σ) 둘레의 3×3 창 — μ ± 0.03, σ ± 0.003 — 을 아홉 칸으로 지어 나란히 진화시킨다. 칸마다 질량 M과 한 스텝 평균 변화 |ΔA|로 꺼짐(M < 2)·굳음(|ΔA| < 0.002)·살아 있음을 가린다. 왼쪽은 판정 지도, 오른쪽은 산 칸의 수 N(t)다. 칸을 누르면 그 칸만 다시 뿌린다.'
+  }
+};
+const MAIN_LABEL = { life: 'GROWTH μ', vision: 'TOLERANCE σ', species: 'WINDOW μ₀' };
+const MAIN_ARIA = { life: '성장 중심 뮤', vision: '허용 폭 시그마', species: '모수 창 중심 뮤' };
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null };
+function panelKinds() {
+  if (S.mode === 'life') return ['mass', 'growth'];
+  if (S.mode === 'vision') return ['kernel', 'growth'];
+  return ['map', 'surv'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    // short landscape phones — the stage takes all the height, panels are left out
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: x0 - (fwMax - sz) / 2 * 0, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0, y: y0 + sz + gap + ph + gap, w: fwMax, h: ph, kind: kinds[1] };
+    L.p1.x = L.p2.x = st.x + (st.w - fwMax) / 2;
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  L.valid = true;
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 33 — 꺼지지 않는 생명의 격자 · Lenia 캔버스';
+const Rn = { kind: 'none', err: null, attempts: [] };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null;
+  let humG = null, pairG = null, oscA = null, oscB = null, oscA2 = null, oscB2 = null, airG = null, whiteBuf = null;
+  const FA = 130.81;
+
+  function mkPan(v) {
+    try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(v == null ? 0 : v, -1, 1); return p; } } catch (e) {}
+    return null;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.45;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.2);
+    humG = ac.createGain(); humG.gain.value = 0; humG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.28 : 0.50);
+      o.connect(g); g.connect(humG); o.start();
+    });
+    pairG = ac.createGain(); pairG.gain.value = 0; pairG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.5; pairG.connect(rs); rs.connect(revIn); }
+    oscA = ac.createOscillator(); oscA.type = 'sine'; oscA.frequency.value = FA;
+    oscB = ac.createOscillator(); oscB.type = 'sine'; oscB.frequency.value = FA + 1.2;
+    oscA2 = ac.createOscillator(); oscA2.type = 'sine'; oscA2.frequency.value = 2 * FA;
+    oscB2 = ac.createOscillator(); oscB2.type = 'sine'; oscB2.frequency.value = 2 * FA + 2.4;
+    [[oscA, 0.55], [oscB, 0.55], [oscA2, 0.22], [oscB2, 0.20]].forEach((p) => { const g = ac.createGain(); g.gain.value = p[1]; p[0].connect(g); g.connect(pairG); p[0].start(); });
+    const air = ac.createBufferSource(); air.buffer = whiteBuf; air.loop = true;
+    const airBP = ac.createBiquadFilter(); airBP.type = 'bandpass'; airBP.frequency.value = 620; airBP.Q.value = 0.5;
+    airG = ac.createGain(); airG.gain.value = 0;
+    air.connect(airBP); airBP.connect(airG); airG.connect(master);
+    air.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  function glass(freq, vol, pan, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol, D = dur == null ? 0.7 : dur;
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.55; out.connect(rs); rs.connect(revIn);
+      const parts = [[1, 1.0, 1.0], [2.004, 0.26, 0.62], [3.014, 0.10, 0.40]];
+      for (let k = 0; k < parts.length; k++) {
+        const f = freq * parts[k][0]; if (f > 11000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = Math.max(0.08, D * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime + (delay || 0), dd = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 500, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2000, t + dd);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.08 : vol, t + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dd);
+      ns.connect(bp); bp.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+      ns.start(t, Math.random() * 0.5); ns.stop(t + dd + 0.05);
+    } catch (e) {}
+  }
+  function chord(vol, pan, root) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.024 : vol;
+      const base = root === 1 ? 392.0 : 523.25;
+      const ratios = [1, 5 / 4, 3 / 2, 2];
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.9; out.connect(rs); rs.connect(revIn);
+      for (let k = 0; k < ratios.length; k++) {
+        const f = base * ratios[k]; if (f > 9000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = 1.6 / (1 + 0.35 * k);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v / (1 + 0.6 * k), t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function knock(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.05 : vol;
+      const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(660, t0); o.frequency.exponentialRampToValueAtTime(330, t0 + 0.16);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.24);
+      const pn = mkPan(pan);
+      if (pn) { o.connect(g); g.connect(pn); pn.connect(master); } else { o.connect(g); g.connect(master); }
+      const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.28);
+    } catch (e) {}
+  }
+  function swirl(vol, f0, f1, dur, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, dd = dur || 0.3;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2;
+      bp.frequency.setValueAtTime(f0 || 600, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 1800, t0 + dd);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol == null ? 0.04 : vol, t0 + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t0 + dd);
+      const pn = mkPan(pan);
+      ns.connect(bp); bp.connect(g);
+      if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + dd + 0.06);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; pairG.gain.setTargetAtTime(0, t, 0.06); humG.gain.setTargetAtTime(0, t, 0.08); airG.gain.setTargetAtTime(0, t, 0.06); } } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, Rd = S.read;
+      const b = clamp(Rd.beat || 1.2, 0.25, 8), lvl = clamp01(Rd.lvl || 0.5);
+      oscA.frequency.setTargetAtTime(FA, t, 0.15);
+      oscB.frequency.setTargetAtTime(FA + b, t, 0.15);
+      oscA2.frequency.setTargetAtTime(2 * FA, t, 0.15);
+      oscB2.frequency.setTargetAtTime(2 * (FA + b), t, 0.15);
+      pairG.gain.setTargetAtTime(0.050 * (0.55 + 0.45 * lvl), t, 0.3);
+      humG.gain.setTargetAtTime(0.020 + 0.012 * lvl, t, 0.4);
+      airG.gain.setTargetAtTime(0.007 + 0.012 * lvl, t, 0.4);
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, swirl: swirl,
+    frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null, beat: +S.read.beat.toFixed(3) }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WebGL2 RENDERER
+   ═══════════════════════════════════════════════════════════════════════════ */
+const VS_FULL = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const FS_SIM = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D uState, uKer;
+uniform float uMu, uSigma, uDt;
+uniform int uTiles, uN, uTn;
+uniform float uMuCol[3];
+uniform float uSigRow[3];
+out vec4 o;
+const int R = ` + R + `;
+float fetchA(ivec2 p, ivec2 d){
+  ivec2 q = p + d;
+  if (uTiles == 0) {
+    return texelFetch(uState, ivec2(mod(vec2(q), float(uN))), 0).r;
+  }
+  ivec2 t = ivec2(p.x / uTn, p.y / uTn);
+  ivec2 l = ivec2(mod(vec2(q - t * uTn), float(uTn)));
+  return texelFetch(uState, t * uTn + l, 0).r;
+}
+void main(){
+  ivec2 p = ivec2(gl_FragCoord.xy);
+  float mu = uMu, sg = uSigma;
+  if (uTiles != 0) { ivec2 tp = ivec2(p.x / uTn, p.y / uTn); mu = uMuCol[tp.x]; sg = uSigRow[tp.y]; }
+  float acc = 0.0;
+  for (int dy = 0; dy <= R; dy++) {
+    for (int dx = 0; dx <= R; dx++) {
+      float w = texelFetch(uKer, ivec2(dx, dy), 0).r;
+      if (w > 1e-7) {
+        acc += w * (fetchA(p, ivec2(dx, dy)) + fetchA(p, ivec2(-dx, dy)) + fetchA(p, ivec2(dx, -dy)) + fetchA(p, ivec2(-dx, -dy)));
+      }
+    }
+  }
+  float d = (acc - mu) / (3.0 * sg);
+  float g = max(0.0, 1.0 - d * d);
+  g = g * g; g = g * g;
+  float G = g * 2.0 - 1.0;
+  float a = texelFetch(uState, p, 0).r;
+  float a2 = clamp(a + uDt * G, 0.0, 1.0);
+  o = vec4(a2, acc, G * 0.5 + 0.5, abs(a2 - a));
+}`;
+
+const FS_EDIT = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D uPrev, uSeed, uStamp;
+uniform int uEdit, uN;
+uniform vec4 uRect;
+out vec4 o;
+void main(){
+  ivec2 p = ivec2(gl_FragCoord.xy);
+  float a = texelFetch(uPrev, p, 0).r;
+  if (uEdit == 0) {
+    if (p.x >= int(uRect.x) && p.y >= int(uRect.y) && p.x < int(uRect.x + uRect.z) && p.y < int(uRect.y + uRect.w)) a = texelFetch(uSeed, p, 0).r;
+  } else if (uEdit == 1) {
+    ivec2 q = p - ivec2(int(uRect.x), int(uRect.y));
+    if (q.x >= 0 && q.y >= 0 && q.x < int(uRect.z) && q.y < int(uRect.w)) a = max(a, texelFetch(uStamp, q, 0).r);
+  } else {
+    vec2 d = vec2(p) + 0.5 - uRect.xy;
+    d -= vec2(uN) * round(d / vec2(uN));
+    a = clamp(a + uRect.w * exp(-dot(d, d) / (2.0 * uRect.z * uRect.z)), 0.0, 1.0);
+  }
+  o = vec4(a, 0.0, 0.5, 0.0);
+}`;
+
+const FS_REDUCE = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D uState;
+uniform int uRB, uBlk;
+out vec4 o;
+vec4 packf(float v){
+  uint u = floatBitsToUint(v);
+  return vec4(float(u & 255u), float((u >> 8) & 255u), float((u >> 16) & 255u), float((u >> 24) & 255u)) / 255.0;
+}
+void main(){
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  bool second = px.x >= uRB;
+  int bx = second ? px.x - uRB : px.x;
+  int by = px.y;
+  float s = 0.0;
+  for (int j = 0; j < 16; j++) {
+    for (int i = 0; i < 16; i++) {
+      vec4 v = texelFetch(uState, ivec2(bx * uBlk + i, by * uBlk + j), 0);
+      s += second ? v.a : v.r;
+    }
+  }
+  o = packf(s);
+}`;
+
+const FS_PROBE = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D uState;
+uniform int uPB;
+out vec4 o;
+void main(){
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  vec3 s = vec3(0.0);
+  for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) {
+    vec4 v = texelFetch(uState, px * uPB + ivec2(i, j), 0);
+    s += vec3(v.g, v.b, v.r);
+  }
+  s /= 16.0;
+  o = vec4(clamp(s.x * 2.0, 0.0, 1.0), clamp(s.y, 0.0, 1.0), clamp(s.z, 0.0, 1.0), 1.0);
+}`;
+
+const FS_DRAW = `#version 300 es
+precision highp float;
+uniform sampler2D uState;
+uniform float uDpr, uH, uCx, uCy, uSz, uFade, uView;
+out vec4 o;
+void main(){
+  vec2 css = vec2(gl_FragCoord.x / uDpr, uH - gl_FragCoord.y / uDpr);
+  vec3 bg = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec2 p = css - vec2(uCx, uCy);
+  vec3 col = bg;
+  float hf = 0.5 * uSz;
+  if (abs(p.x) <= hf && abs(p.y) <= hf) {
+    vec2 uv = vec2(p.x / uSz + 0.5, 0.5 - p.y / uSz);
+    vec4 s = texture(uState, uv);
+    float A = clamp(s.r, 0.0, 1.0), U = s.g, Gv = s.b * 2.0 - 1.0;
+    vec3 c;
+    if (uView < 0.5) {
+      float b = pow(A, 0.82);
+      float sm = smoothstep(0.5, 1.0, A);
+      c = vec3(0.776, 0.616, 0.420) * b * (1.0 - 0.42 * sm) + vec3(0.925, 0.906, 0.859) * b * (0.28 + 0.72 * sm);
+      float halo = smoothstep(0.004, 0.19, U) * (1.0 - smoothstep(0.02, 0.75, A));
+      c += vec3(0.776, 0.616, 0.420) * halo * 0.10;
+    } else {
+      float bb = clamp(U * 2.9, 0.0, 1.0);
+      float b = pow(bb, 0.88);
+      float grow = smoothstep(-0.04, 0.16, Gv);
+      c = mix(vec3(0.44, 0.50, 0.60), vec3(0.93, 0.87, 0.74), grow) * b;
+      c += vec3(0.776, 0.616, 0.420) * b * 0.10 * grow;
+    }
+    float e = max(abs(p.x), abs(p.y)) / hf;
+    float vg = 1.0 - 0.28 * smoothstep(0.80, 1.0, e);
+    col = bg + c * vg * uFade;
+  }
+  o = vec4(col, 1.0);
+}`;
+
+const G = {
+  gl: null, kind: 'none', err: null, attempts: [], lost: false,
+  cur: 0, N: N_SINGLE, RB: 8, PG: 32, PB: 4,
+  st: [null, null], fb: [null, null],
+  seedTex: null, stampTex: null, kerTex: null, vao: null,
+  prog: {}, U: {},
+  redFbo: null, redTex: null, redBuf: null,
+  prbFbo: null, prbTex: null, prbBuf: null,
+  blocks: new Float32Array(81), blocksA: new Float32Array(81),
+  tgtW: null
+};
+const PUN = (() => { const b = new ArrayBuffer(4); return { u8: new Uint8Array(b), f32: new Float32Array(b) }; })();
+function punpack(r, g, b, a) { PUN.u8[0] = r; PUN.u8[1] = g; PUN.u8[2] = b; PUN.u8[3] = a; return PUN.f32[0]; }
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 300)); }
+  return sh;
+}
+function glProgram(gl, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, VS_FULL)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 300));
+  return p;
+}
+function glUniformLocs(gl, prog, names) { const u = {}; names.forEach((n) => { u[n] = gl.getUniformLocation(prog, n); }); return u; }
+
+function mkColorTex(w, h, internal, format, type, filter) {
+  const gl = G.gl, t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, type, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+function mkFbo(tex) {
+  const gl = G.gl, f = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  if (st !== gl.FRAMEBUFFER_COMPLETE) throw new Error('framebuffer incomplete ' + st);
+  return f;
+}
+function deleteTargets() {
+  const gl = G.gl; if (!gl) return;
+  [G.st[0], G.st[1], G.seedTex, G.stampTex, G.redTex, G.prbTex].forEach((t) => { if (t) try { gl.deleteTexture(t); } catch (e) {} });
+  [G.fb[0], G.fb[1], G.redFbo, G.prbFbo].forEach((f) => { if (f) try { gl.deleteFramebuffer(f); } catch (e) {} });
+  G.st = [null, null]; G.fb = [null, null]; G.seedTex = null; G.stampTex = null; G.redFbo = null; G.redTex = null; G.prbFbo = null; G.prbTex = null;
+}
+function buildKernelTex() {
+  const gl = G.gl, n = R + 1, kd = new Float32Array(n * n);
+  let Z = 0;
+  for (let dy = 0; dy <= R; dy++) for (let dx = 0; dx <= R; dx++) {
+    const r = Math.hypot(dx, dy) / R;
+    const k = (r > 0 && r < 1) ? Math.pow(4 * r * (1 - r), 4) : 0;
+    Z += (dx === 0 ? 1 : 2) * (dy === 0 ? 1 : 2) * k;
+  }
+  for (let dy = 0; dy <= R; dy++) for (let dx = 0; dx <= R; dx++) {
+    const r = Math.hypot(dx, dy) / R;
+    let k = (r > 0 && r < 1) ? Math.pow(4 * r * (1 - r), 4) : 0;
+    let w = k / Z;
+    if (dx === 0 || dy === 0) w *= 0.5;
+    kd[dy * n + dx] = w;
+  }
+  G.kernelZ = Z;
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, n, n, 0, gl.RED, gl.FLOAT, kd);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  G.kerTex = t;
+}
+function buildTargets(N) {
+  const gl = G.gl;
+  deleteTargets();
+  G.N = N; G.RB = N / 16; G.PG = N / 4; G.PB = 4;
+  G.st = [mkColorTex(N, N, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, gl.LINEAR), mkColorTex(N, N, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, gl.LINEAR)];
+  G.fb = [mkFbo(G.st[0]), mkFbo(G.st[1])];
+  G.blocks = new Float32Array(G.RB * G.RB); G.blocksA = new Float32Array(G.RB * G.RB);
+  G.redTex = mkColorTex(G.RB * 2, G.RB, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.NEAREST);
+  G.redFbo = mkFbo(G.redTex); G.redBuf = new Uint8Array(G.RB * 2 * G.RB * 4);
+  G.prbTex = mkColorTex(G.PG, G.PG, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.NEAREST);
+  G.prbFbo = mkFbo(G.prbTex); G.prbBuf = new Uint8Array(G.PG * G.PG * 4);
+  G.seedTex = null; G.stampTex = null; G.tgtW = N;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    const hdr = !!gl.getExtension('EXT_color_buffer_float');
+    if (!hdr) throw new Error('EXT_color_buffer_float absent');
+    G.gl = gl;
+    G.prog.sim = glProgram(gl, FS_SIM);
+    G.prog.edit = glProgram(gl, FS_EDIT);
+    G.prog.reduce = glProgram(gl, FS_REDUCE);
+    G.prog.probe = glProgram(gl, FS_PROBE);
+    G.prog.draw = glProgram(gl, FS_DRAW);
+    G.U.sim = glUniformLocs(gl, G.prog.sim, ['uState', 'uKer', 'uMu', 'uSigma', 'uDt', 'uTiles', 'uN', 'uTn', 'uMuCol', 'uSigRow']);
+    G.U.edit = glUniformLocs(gl, G.prog.edit, ['uPrev', 'uSeed', 'uStamp', 'uEdit', 'uN', 'uRect']);
+    G.U.reduce = glUniformLocs(gl, G.prog.reduce, ['uState', 'uRB', 'uBlk']);
+    G.U.probe = glUniformLocs(gl, G.prog.probe, ['uState', 'uPB']);
+    G.U.draw = glUniformLocs(gl, G.prog.draw, ['uState', 'uDpr', 'uH', 'uCx', 'uCy', 'uSz', 'uFade', 'uView']);
+    gl.useProgram(G.prog.sim); gl.uniform1i(G.U.sim.uState, 0); gl.uniform1i(G.U.sim.uKer, 1);
+    gl.useProgram(G.prog.edit); gl.uniform1i(G.U.edit.uPrev, 0); gl.uniform1i(G.U.edit.uSeed, 1); gl.uniform1i(G.U.edit.uStamp, 1);
+    gl.useProgram(G.prog.reduce); gl.uniform1i(G.U.reduce.uState, 0);
+    gl.useProgram(G.prog.probe); gl.uniform1i(G.U.probe.uState, 0);
+    gl.useProgram(G.prog.draw); gl.uniform1i(G.U.draw.uState, 0);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    G.vao = gl.createVertexArray(); gl.bindVertexArray(G.vao);
+    buildKernelTex();
+    buildTargets(N_SINGLE);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true; G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 240); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function uploadSeed(rgba, N) {
+  const gl = G.gl;
+  if (!G.seedTex) G.seedTex = mkColorTex(N, N, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.NEAREST);
+  gl.bindTexture(gl.TEXTURE_2D, G.seedTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+}
+function uploadStamp(rgba) {
+  const gl = G.gl;
+  if (!G.stampTex) G.stampTex = mkColorTex(ORB_N, ORB_N, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.NEAREST);
+  gl.bindTexture(gl.TEXTURE_2D, G.stampTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ORB_N, ORB_N, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+}
+function glEdit(edit, rect) {
+  const gl = G.gl;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, G.fb[1 - G.cur]); gl.viewport(0, 0, G.N, G.N);
+  gl.useProgram(G.prog.edit);
+  const u = G.U.edit;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.st[G.cur]);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, edit === 1 ? G.stampTex : G.seedTex);
+  gl.uniform1i(u.uEdit, edit); gl.uniform1i(u.uN, G.N);
+  gl.uniform4f(u.uRect, rect[0], rect[1], rect[2], rect[3]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  G.cur = 1 - G.cur;
+}
+function glStep() {
+  const gl = G.gl;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, G.fb[1 - G.cur]); gl.viewport(0, 0, G.N, G.N);
+  gl.useProgram(G.prog.sim);
+  const u = G.U.sim;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.st[G.cur]);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.kerTex);
+  const tiles = S.world === 'tiles';
+  gl.uniform1i(u.uTiles, tiles ? 1 : 0);
+  gl.uniform1i(u.uN, G.N); gl.uniform1i(u.uTn, TILE);
+  gl.uniform1f(u.uDt, DT);
+  if (tiles) { const P = speciesParams(); gl.uniform1fv(u.uMuCol, P.mu); gl.uniform1fv(u.uSigRow, P.sigGl); }
+  else { gl.uniform1f(u.uMu, S.mu); gl.uniform1f(u.uSigma, S.sigma); }
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  G.cur = 1 - G.cur;
+}
+function glStats() {
+  const gl = G.gl, RB = G.RB;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, G.redFbo); gl.viewport(0, 0, RB * 2, RB);
+  gl.useProgram(G.prog.reduce);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.st[G.cur]);
+  gl.uniform1i(G.U.reduce.uRB, RB); gl.uniform1i(G.U.reduce.uBlk, 16);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.readPixels(0, 0, RB * 2, RB, gl.RGBA, gl.UNSIGNED_BYTE, G.redBuf);
+  const rb = G.redBuf;
+  for (let by = 0; by < RB; by++) for (let bx = 0; bx < RB; bx++) {
+    const i = by * RB + bx, mi = (by * RB * 2 + bx) * 4, ai = (by * RB * 2 + RB + bx) * 4;
+    G.blocks[i] = punpack(rb[mi], rb[mi + 1], rb[mi + 2], rb[mi + 3]);
+    G.blocksA[i] = punpack(rb[ai], rb[ai + 1], rb[ai + 2], rb[ai + 3]);
+  }
+  applyStats(RB, G.blocks, G.blocksA);
+}
+function glProbe() {
+  const gl = G.gl, PG = G.PG;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, G.prbFbo); gl.viewport(0, 0, PG, PG);
+  gl.useProgram(G.prog.probe);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.st[G.cur]);
+  gl.uniform1i(G.U.probe.uPB, G.PB);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.readPixels(0, 0, PG, PG, gl.RGBA, gl.UNSIGNED_BYTE, G.prbBuf);
+  probeFromBytes(G.prbBuf, PG * PG);
+}
+function glDraw() {
+  const gl = G.gl, u = G.U.draw;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+  gl.useProgram(G.prog.draw);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.st[G.cur]);
+  gl.uniform1f(u.uDpr, S.dpr); gl.uniform1f(u.uH, S.h);
+  gl.uniform1f(u.uCx, L.cx); gl.uniform1f(u.uCy, L.cy); gl.uniform1f(u.uSz, Math.max(1, L.sz));
+  gl.uniform1f(u.uFade, S.fade); gl.uniform1f(u.uView, S.mode === 'vision' ? 1 : 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CANVAS2D FALLBACK — the same rule in Float32 on the CPU, full-res canvas
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CP = { N: 0, A: null, B: null, U: null, Gd: null, D: null, seed: null, muCell: null, sgCell: null,
+  w: null, col: null, row: null, NT: 0, off: null, octx: null, img: null, mass: 0, act: 0 };
+const TAPS = (() => {
+  const out = []; let Z = 0;
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+    const r = Math.hypot(dx, dy) / R; if (r > 0 && r < 1) { const k = Math.pow(4 * r * (1 - r), 4); out.push([dx, dy, k]); Z += k; }
+  }
+  return { list: out, Z: Z };
+})();
+function cpuAlloc(world) {
+  const N = world === 'tiles' ? N_TILES : N_SINGLE, T = world === 'tiles' ? TILE : N;
+  CP.N = N; CP.NT = TAPS.list.length;
+  const nn = N * N;
+  CP.A = new Float32Array(nn); CP.B = new Float32Array(nn); CP.U = new Float32Array(nn); CP.Gd = new Float32Array(nn); CP.D = new Float32Array(nn);
+  CP.w = new Float32Array(CP.NT);
+  CP.col = new Int32Array(CP.NT * N); CP.row = new Int32Array(CP.NT * N);
+  for (let t = 0; t < CP.NT; t++) {
+    const tap = TAPS.list[t], dx = tap[0], dy = tap[1]; CP.w[t] = tap[2] / TAPS.Z;
+    for (let v = 0; v < N; v++) {
+      const base = v - (v % T), loc = v % T;
+      CP.col[t * N + v] = base + ((loc + dx + T) % T);
+      CP.row[t * N + v] = (base + ((loc + dy + T) % T)) * N;
+    }
+  }
+  CP.muCell = new Float32Array(nn); CP.sgCell = new Float32Array(nn);
+  CP.off = document.createElement('canvas'); CP.off.width = N; CP.off.height = N;
+  CP.octx = CP.off.getContext('2d'); CP.img = CP.octx.createImageData(N, N);
+  CP.mass = 0; CP.act = 0;
+}
+function cpuFillCellParams() {
+  if (S.world !== 'tiles') return;
+  const N = N_TILES, P = speciesParams();
+  for (let y = 0; y < N; y++) {
+    const row = (y / TILE) | 0;
+    for (let x = 0; x < N; x++) {
+      const col = (x / TILE) | 0, i = y * N + x;
+      CP.muCell[i] = P.mu[col]; CP.sgCell[i] = P.sigTop[row];
+    }
+  }
+}
+function cpuSeedFromCP(rect) {
+  const N = CP.N, sd = CP.seed, A = CP.A;
+  if (!rect) { A.set(sd); }
+  else { for (let y = rect[1]; y < rect[1] + rect[3]; y++) for (let x = rect[0]; x < rect[0] + rect[2]; x++) A[y * N + x] = sd[y * N + x]; }
+  CP.U.fill(0); CP.Gd.fill(0); CP.D.fill(0);
+}
+function cpuStep() {
+  const N = CP.N, A = CP.A, B = CP.B, U = CP.U, Gd = CP.Gd, D = CP.D;
+  const w = CP.w, col = CP.col, row = CP.row, NT = CP.NT;
+  const tiles = S.world === 'tiles';
+  const muCell = CP.muCell, sgCell = CP.sgCell, muS = S.mu, sgS = S.sigma;
+  let mass = 0, actSum = 0;
+  for (let y = 0; y < N; y++) {
+    const rb = y * N;
+    for (let x = 0; x < N; x++) {
+      let u = 0;
+      for (let t = 0; t < NT; t++) u += w[t] * A[row[t * N + y] + col[t * N + x]];
+      const idx = rb + x;
+      const mu = tiles ? muCell[idx] : muS, sg = tiles ? sgCell[idx] : sgS;
+      const d = (u - mu) / (3 * sg);
+      let g = 1 - d * d; if (g < 0) g = 0; g = g * g; g = g * g;
+      const Gv = g * 2 - 1;
+      let a2 = A[idx] + DT * Gv; if (a2 < 0) a2 = 0; else if (a2 > 1) a2 = 1;
+      B[idx] = a2; U[idx] = u; Gd[idx] = Gv; D[idx] = a2 > A[idx] ? a2 - A[idx] : A[idx] - a2;
+      mass += a2; actSum += D[idx];
+    }
+  }
+  CP.A = B; CP.B = A; CP.mass = mass; CP.act = actSum / (N * N);
+}
+function cpuStats() {
+  const N = CP.N, A = CP.A;
+  if (S.world === 'tiles') {
+    const TB = TILE / 16;
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+      let m = 0, a = 0;
+      for (let y = row * TILE; y < (row + 1) * TILE; y++) for (let x = col * TILE; x < (col + 1) * TILE; x++) { const i = y * N + x; m += A[i]; a += CP.D[i]; }
+      const ti = col + row * 3;
+      S.tileMass[ti] = m;
+      const chg = a / (TILE * TILE);
+      S.tileChg[ti] = S.simT < 2 ? chg : (S.tileChg[ti] * 0.55 + chg * 0.45);
+    }
+    classifyTiles();
+  } else {
+    let a = 0; for (let i = 0; i < N * N; i++) a += CP.D[i];
+    S.mass = CP.mass; S.act = a / (N * N); S.meanA = CP.mass / (N * N);
+    if (!S.mass0) S.mass0 = CP.mass;
+  }
+}
+function cpuProbe() {
+  const N = CP.N, P = speciesParams();
+  const tmp = new Uint8Array(4); let cnt = 0;
+  const us = new Float32Array(0);
+  const histNew = new Float32Array(U_BINS);
+  let uSum = 0, gCnt = 0, aSum = 0;
+  for (let y = 0; y < N; y += 4) for (let x = 0; x < N; x += 4) {
+    const i = y * N + x, u = CP.U[i], g = CP.Gd[i], a = CP.A[i];
+    const b = clamp(Math.floor(u / U_MAX * U_BINS), 0, U_BINS - 1); histNew[b] += 1;
+    uSum += u; aSum += a; cnt++;
+    const mu = S.world === 'tiles' ? CP.muCell[i] : S.mu, sg = S.world === 'tiles' ? CP.sgCell[i] : S.sigma;
+    if (Math.abs(u - mu) < G_POS * sg) gCnt++;
+  }
+  blendProbe(histNew, uSum / cnt, cnt ? gCnt / cnt : 0, aSum / cnt, cnt);
+}
+function cpuDraw() {
+  const c = c2; if (!c) return;
+  if (!CP.img) return;
+  const N = CP.N, img = CP.img, d = img.data, A = CP.A, U = CP.U, Gd = CP.Gd, fade = S.fade;
+  const view = S.mode === 'vision' ? 1 : 0;
+  for (let i = 0, o = 0; i < N * N; i++, o += 4) {
+    let r = 0, g = 0, b = 0;
+    const a = A[i];
+    if (view === 0) {
+      if (a > 0.004) {
+        const bb = Math.pow(a, 0.82), sm = smooth01((a - 0.5) / 0.5);
+        r = 0.776 * bb * (1 - 0.42 * sm) + 0.925 * bb * (0.28 + 0.72 * sm);
+        g = 0.616 * bb * (1 - 0.42 * sm) + 0.906 * bb * (0.28 + 0.72 * sm);
+        b = 0.420 * bb * (1 - 0.42 * sm) + 0.859 * bb * (0.28 + 0.72 * sm);
+      }
+      const uu = U[i];
+      if (uu > 0.004) { const halo = smooth01((uu - 0.004) / 0.19) * (1 - smooth01((a - 0.02) / 0.73)); r += 0.776 * halo * 0.10; g += 0.616 * halo * 0.10; b += 0.420 * halo * 0.10; }
+    } else {
+      const bb = Math.pow(clamp01(U[i] * 2.9), 0.88), grow = smooth01((Gd[i] + 0.04) / 0.20);
+      r = (0.44 * (1 - grow) + 0.93 * grow) * bb + 0.776 * bb * 0.10 * grow;
+      g = (0.50 * (1 - grow) + 0.87 * grow) * bb + 0.616 * bb * 0.10 * grow;
+      b = (0.60 * (1 - grow) + 0.74 * grow) * bb + 0.420 * bb * 0.10 * grow;
+    }
+    d[o] = Math.min(255, r * 255 * fade); d[o + 1] = Math.min(255, g * 255 * fade); d[o + 2] = Math.min(255, b * 255 * fade); d[o + 3] = 255;
+  }
+  CP.octx.putImageData(img, 0, 0);
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.fillStyle = '#0A0908'; c.fillRect(0, 0, S.w, S.h);
+  const gr = c.createRadialGradient(S.w / 2, S.h * 0.44, 0, S.w / 2, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  c.fillStyle = gr; c.fillRect(0, 0, S.w, S.h);
+  if (!L.valid) return;
+  c.imageSmoothingEnabled = true;
+  c.drawImage(CP.off, L.sx, L.sy, L.sz, L.sz);
+  paintOverlay(c);
+}
+
+/* ═══════════════ shared readouts (mass, tiles, probe histogram) ═══════════════ */
+function classifyTiles() {
+  let alive = 0, frozen = 0, dead = 0, flood = 0;
+  for (let i = 0; i < 9; i++) {
+    const m = S.tileMass[i], chg = S.tileChg[i];
+    let st;
+    if (m < DEAD_MASS) st = 'dead';
+    else if (m > FLOOD_FRAC * TILE * TILE) st = 'flood';
+    else if (S.simT > 8 && chg < FROZEN_CHG) st = 'frozen';
+    else st = 'live';
+    S.tileStat[i] = st;
+    if (st === 'live') alive++; else if (st === 'frozen') frozen++; else if (st === 'dead') dead++; else flood++;
+  }
+  const prevAlive = S.alive;
+  S.alive = alive; S.nFrozen = frozen; S.nDead = dead; S.nFlood = flood;
+  if (alive > prevAlive && SND.on) SND.glass(440 + alive * 22, 0.02, 0, 0.5, 0);
+  else if (alive < prevAlive && SND.on && S.simT > 2) SND.knock(0.02, 0);
+}
+function applyStats(RB, blocks, acts) {
+  if (S.world === 'tiles') {
+    const tb = TILE / 16;
+    for (let tx = 0; tx < 3; tx++) for (let ty = 0; ty < 3; ty++) {
+      let m = 0, a = 0;
+      for (let j = 0; j < tb; j++) for (let i = 0; i < tb; i++) {
+        const idx = (ty * tb + j) * RB + (tx * tb + i);
+        m += blocks[idx]; a += acts[idx];
+      }
+      const ti = tx + (2 - ty) * 3;
+      S.tileMass[ti] = m;
+      const chg = a / (TILE * TILE);
+      S.tileChg[ti] = S.simT < 2 ? chg : (S.tileChg[ti] * 0.55 + chg * 0.45);
+    }
+    classifyTiles();
+  } else {
+    let m = 0, a = 0;
+    for (let i = 0; i < RB * RB; i++) { m += blocks[i]; a += acts[i]; }
+    S.mass = m; S.act = a / (S.N * S.N); S.meanA = m / (S.N * S.N);
+    if (!S.mass0) S.mass0 = m;
+  }
+}
+function probeReset() {
+  S.uHist.fill(0); S.uMean = 0; S.gFrac = 0; S.aMean = 0; S.probeN = 0;
+}
+function blendProbe(histNew, uMean, gFrac, aMean, cnt) {
+  let tot = 0; for (let i = 0; i < U_BINS; i++) tot += histNew[i];
+  if (!tot) return;
+  const a = S.probeN === 0 ? 1 : 0.5;
+  for (let i = 0; i < U_BINS; i++) S.uHist[i] = S.uHist[i] * (1 - a) + (histNew[i] / tot) * a;
+  S.uMean = S.probeN === 0 ? uMean : (S.uMean * (1 - a) + uMean * a);
+  S.gFrac = S.probeN === 0 ? gFrac : (S.gFrac * (1 - a) + gFrac * a);
+  S.aMean = S.probeN === 0 ? aMean : (S.aMean * (1 - a) + aMean * a);
+  S.probeN++;
+}
+function probeFromBytes(buf, count) {
+  const histNew = new Float32Array(U_BINS);
+  const P = speciesParams();
+  let uSum = 0, gCnt = 0, aSum = 0;
+  const mu = S.mu, sg = S.sigma;
+  for (let i = 0; i < count; i++) {
+    const o = i * 4;
+    const u = buf[o] / 255 * 0.5, gp = buf[o + 1] / 255, a = buf[o + 2] / 255;
+    const b = clamp(Math.floor(u / U_MAX * U_BINS), 0, U_BINS - 1); histNew[b] += 1;
+    uSum += u; aSum += a;
+    if (Math.abs(u - mu) < G_POS * sg) gCnt++;
+  }
+  blendProbe(histNew, uSum / count, gCnt / count, aSum / count, count);
+}
+
+/* ═══════════════ simulation control ═══════════════ */
+function reseedSingle() {
+  S.simT = 0; S.hist.length = 0; S.acc = 0; S.mass0 = 0; probeReset();
+  if (G.kind === 'webgl2') { if (!G.seedTex) uploadSeed(fieldToRGBA(seedSingleF(0), N_SINGLE), N_SINGLE); glEdit(0, [0, 0, G.N, G.N]); glStats(); }
+  else { cpuSeedFromCP(null); cpuStats(); }
+  S.lastAct = performance.now();
+}
+function reseedTiles() {
+  S.simT = 0; S.tileHist.length = 0; S.acc = 0; probeReset();
+  for (let i = 0; i < 9; i++) { S.tileChg[i] = 0; S.tileMass[i] = 0; S.tileStat[i] = 'live'; }
+  S.alive = 9; S.nFrozen = 0; S.nDead = 0; S.nFlood = 0;
+  if (G.kind === 'webgl2') { if (!G.seedTex) uploadSeed(fieldToRGBA(seedTilesF(), N_TILES), N_TILES); glEdit(0, [0, 0, G.N, G.N]); glStats(); }
+  else { cpuFillCellParams(); cpuSeedFromCP(null); cpuStats(); }
+  S.lastAct = performance.now();
+}
+function reseedOneTile(ti) {
+  const tx = ti % 3, row = (ti / 3) | 0;
+  if (S.world !== 'tiles') return;
+  if (G.kind === 'webgl2') glEdit(0, [tx * TILE, (2 - row) * TILE, TILE, TILE]);
+  else cpuSeedFromCP([tx * TILE, row * TILE, TILE, TILE]);
+  S.tileChg[ti] = 0; S.tileStat[ti] = 'live'; S.tileMass[ti] = 0;
+  S.lastAct = performance.now();
+}
+function syncWorld() {
+  const w = S.mode === 'species' ? 'tiles' : 'single';
+  if (S.world === w) return;
+  S.world = w;
+  if (G.kind === 'webgl2') { buildTargets(w === 'tiles' ? N_TILES : N_SINGLE); uploadSeed(w === 'tiles' ? fieldToRGBA(seedTilesF(), N_TILES) : fieldToRGBA(seedSingleF(0), N_SINGLE), G.N); }
+  else { cpuAlloc(w); CP.seed = w === 'tiles' ? seedTilesF() : seedSingleF(0); }
+  S.N = w === 'tiles' ? N_TILES : N_SINGLE;
+  if (w === 'tiles') reseedTiles(); else reseedSingle();
+}
+function stampAt(gxTop, gyTop) {
+  const N = S.N;
+  if (S.world === 'tiles') { reseedOneTile((gyTop / TILE | 0) * 3 + (gxTop / TILE | 0)); return; }
+  const rot = S.tapN % 4;
+  const ox = clamp(gxTop - 10, 0, N - ORB_N), oyTop = clamp(gyTop - 10, 0, N - ORB_N);
+  if (G.kind === 'webgl2') { uploadStamp(orbStampRGBA(rot)); glEdit(1, [ox, N - 1 - oyTop - (ORB_N - 1), ORB_N, ORB_N]); glStats(); }
+  else { orbiumAt(CP.A, N, ox, oyTop, rot); cpuStats(); }
+  S.lastAct = performance.now();
+}
+function brushAt(gxTop, gyTop) {
+  if (S.world === 'tiles') return;
+  const N = S.N, rad = S.brush, str = 0.28;
+  if (G.kind === 'webgl2') { glEdit(2, [gxTop + 0.5, N - 1 - gyTop + 0.5, rad, str]); }
+  else {
+    const A = CP.A, ext = Math.ceil(rad * 3);
+    for (let dy = -ext; dy <= ext; dy++) for (let dx = -ext; dx <= ext; dx++) {
+      const x = ((gxTop + dx) % N + N) % N, y = ((gyTop + dy) % N + N) % N;
+      const d2 = dx * dx + dy * dy;
+      const v = A[y * N + x] + str * Math.exp(-d2 / (2 * rad * rad));
+      A[y * N + x] = v > 1 ? 1 : v;
+    }
+    cpuStats();
+  }
+  S.lastAct = performance.now();
+}
+function probeNow() {
+  if (S.world === 'tiles') return;
+  if (G.kind === 'webgl2') glProbe(); else cpuProbe();
+}
+
+/* ═══════════════ overlay — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.stroke();
+}
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx; ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  paintStageNotes(ctx);
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '500 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.max(w1, w2) + 26, h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.88)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30); }
+  ctx.restore();
+  return h;
+}
+function statusOf() {
+  if (S.mass < 1) return 'dead';
+  if (S.meanA > 0.72) return 'flood';
+  return 'alive';
+}
+function paintStageNotes(ctx) {
+  const fx = L.sx, fy = L.sy, sz = L.sz, cx = L.cx, cy = L.cy, top = fy, bot = fy + sz;
+  const small = S.w < 560 || sz < 300;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(fx) + 0.5, Math.round(fy) + 0.5, Math.round(sz) - 1, Math.round(sz) - 1);
+  if (S.mode === 'species') {
+    for (let i = 1; i < 3; i++) {
+      hline(ctx, fx + sz * i / 3, top, fx + sz * i / 3, bot, 'rgba(236,231,219,.13)', 1);
+      hline(ctx, fx, top + sz * i / 3, fx + sz, top + sz * i / 3, 'rgba(236,231,219,.13)', 1);
+    }
+    const sub = small ? null : ('살아 있음 ' + S.alive + ' · 굳음 ' + (S.nFrozen || 0) + ' · 꺼짐 ' + (S.nDead || 0) + ((S.nFlood || 0) ? ' · 번짐 ' + S.nFlood : ''));
+    chip(ctx, cx, top + 9, small ? 'SPECIES · 3×3' : 'SPECIES · 3×3 μ × σ', sub, 'rgba(198,157,107,.62)');
+    // one quiet label strip per tile
+    const P = speciesParams();
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+      const ti = col + row * 3, st = S.tileStat[ti];
+      const col_ = st === 'live' ? 'rgba(236,231,219,.92)' : (st === 'frozen' ? 'rgba(196,190,182,.82)' : (st === 'flood' ? 'rgba(236,231,219,.92)' : 'rgba(236,231,219,.34)'));
+      const label = (small ? '' : ('μ ' + P.mu[col].toFixed(2) + ' σ ' + P.sigTop[row].toFixed(3) + '   ')) + (st === 'live' ? '산 ' : st === 'frozen' ? '굳 ' : st === 'flood' ? '번 ' : '꺼 ') + (st === 'dead' ? '' : Math.round(S.tileMass[ti]));
+      const lx = fx + col * sz / 3 + 5, ly = top + (row + 1) * sz / 3 - 7;
+      ctx.font = '500 8px ' + MONO;
+      const tw = ctx.measureText(label).width;
+      ctx.fillStyle = 'rgba(10,9,8,.66)'; ctx.fillRect(lx - 2, ly - 9, tw + 5, 12);
+      tmono(ctx, label, lx, ly, 8, col_, 'left');
+    }
+    return;
+  }
+  const st = statusOf();
+  if (S.mode === 'vision') {
+    chip(ctx, cx, top + 9, small ? 'U = K ∗ A' : 'U = K ∗ A · 커널이 보는 세계', small ? null : '따뜻하면 G > 0 (자란다) · 차가우면 G < 0 (줄어든다)', 'rgba(198,157,107,.62)');
+  } else if (st === 'dead') {
+    chip(ctx, cx, top + 9, small ? 'EXTINCT' : 'EXTINCT · 꺼졌다', small ? null : '질량 M = 0 — 더 이상 아무것도 자라지 않는다', 'rgba(180,174,164,.5)');
+  } else if (st === 'flood') {
+    chip(ctx, cx, top + 9, small ? 'FLOOD' : 'FLOOD · 격자를 채웠다', small ? null : 'M = ' + fmt(S.mass, 0) + ' · 평균 A ' + S.meanA.toFixed(2), 'rgba(236,231,219,.5)');
+  } else if (Math.abs(S.mu - MU_DEF) < 0.0015 && Math.abs(S.sigma - SG_DEF) < 0.0006 && S.N === N_SINGLE) {
+    chip(ctx, cx, top + 9, small ? 'ORBIUM' : 'ORBIUM · μ 0.150 · σ 0.015', small ? null : '20×20칸 — 질량을 지킨 채 대각선으로 미끄러진다', 'rgba(198,157,107,.62)');
+  } else {
+    const h = S.hist, M = S.mass;
+    let lo = M, hi = M;
+    const n = h.length, from = Math.max(0, n - 96);
+    for (let i = from; i < n; i++) { if (h[i] < lo) lo = h[i]; if (h[i] > hi) hi = h[i]; }
+    const varPct = M > 1e-6 ? ((hi - lo) * 50 / M) : 0;
+    chip(ctx, cx, top + 9, small ? 'PERSISTING' : 'PERSISTING · 꺼지지 않는다', small ? null : ('M(t) ' + fmt(M, 1) + ' · 최근 96스텝 변동 ±' + varPct.toFixed(2) + '%'), 'rgba(198,157,107,.62)');
+  }
+  // scale bar — the kernel radius R = 13 cells
+  const bar = sz * R / S.N, by = bot - 20;
+  if (bar < sz * 0.9) {
+    hline(ctx, cx - bar / 2, by, cx + bar / 2, by, 'rgba(236,231,219,.42)', 1);
+    hline(ctx, cx - bar / 2, by - 4, cx - bar / 2, by + 4, 'rgba(236,231,219,.42)', 1);
+    hline(ctx, cx + bar / 2, by - 4, cx + bar / 2, by + 4, 'rgba(236,231,219,.42)', 1);
+    tmono(ctx, small ? 'R 13 cells' : (S.mode === 'vision' ? 'R 13 cells · 고리는 r = 6.5에서 가장 두껍다' : 'R 13 cells · K(r)의 반지름'), cx, by - 8, 9, INK3, 'center');
+  }
+  // legend bottom-left
+  const lx = fx + 14, ly = bot - 16;
+  if (S.mode === 'vision') {
+    ctx.fillStyle = 'rgba(236,231,219,.75)'; ctx.fillRect(lx, ly - 7, 9, 9);
+    tmono(ctx, 'G > 0', lx + 14, ly, 8.5, INK2);
+    ctx.fillStyle = 'rgba(112,128,153,.85)'; ctx.fillRect(lx, ly + 7, 9, 9);
+    tmono(ctx, 'G < 0', lx + 14, ly + 14, 8.5, INK2);
+  } else {
+    ctx.fillStyle = 'rgba(236,231,219,.82)'; ctx.fillRect(lx, ly - 7, 9, 9);
+    tmono(ctx, 'A  장', lx + 14, ly, 8.5, INK2);
+    ctx.fillStyle = 'rgba(198,157,107,.5)'; ctx.fillRect(lx, ly + 7, 9, 9);
+    tmono(ctx, 'U  시선', lx + 14, ly + 14, 8.5, INK2);
+  }
+}
+/* ── panel frame ── */
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+function paintPanel(ctx, p) {
+  ctx.save();
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+  if (p.kind === 'mass') panelMass(ctx, p);
+  else if (p.kind === 'growth') panelGrowth(ctx, p);
+  else if (p.kind === 'kernel') panelKernel(ctx, p);
+  else if (p.kind === 'map') panelMap(ctx, p);
+  else if (p.kind === 'surv') panelSurv(ctx, p);
+  ctx.restore();
+}
+function panelMass(ctx, r) {
+  const h = S.hist, M = S.mass, M0 = S.mass0 || M;
+  const inn = panelHead(ctx, r, 'MASS  M(t) = Σₓ A', 'M ' + fmt(M, 1));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  tmono(ctx, 'Δt 0.1', x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, '최근 ' + h.length + ' 스텝', x1, y1 + 10, 7.2, INK4, 'right');
+  if (!h.length) return;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < h.length; i++) { if (h[i] < lo) lo = h[i]; if (h[i] > hi) hi = h[i]; }
+  lo = Math.min(lo, M0); hi = Math.max(hi, M0);
+  const pad = Math.max(0.25, (hi - lo) * 0.35);
+  const ymin = Math.max(0, lo - pad), ymax = hi + pad;
+  const Y = (v) => y1 - (clamp(v, ymin, ymax) - ymin) / (ymax - ymin) * (y1 - y0);
+  if (M0 > 0) {
+    hline(ctx, x0, Y(M0), x1, Y(M0), 'rgba(198,157,107,.40)', 1);
+    tmono(ctx, 'M₀ ' + fmt(M0, 1), x1, Y(M0) - 3, 7, 'rgba(198,157,107,.85)', 'right');
+  }
+  ctx.beginPath();
+  const n = h.length, W = Math.max(1, n - 1);
+  for (let i = 0; i < n; i++) {
+    const px = x0 + i / W * (x1 - x0), py = Y(h[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(236,231,219,.86)'; ctx.setLineDash([]); ctx.stroke();
+  // current point
+  ctx.beginPath(); ctx.arc(x1, Y(h[n - 1]), 2.2, 0, TAU); ctx.fillStyle = INK1; ctx.fill();
+}
+function panelGrowth(ctx, r) {
+  const mu = S.mu, sg = S.sigma, small = S.w < 620;
+  const inn = panelHead(ctx, r, small ? 'GROWTH  G(u)' : 'GROWTH  G(u) = 2·max(0, 1 − (u−μ)²/9σ²)⁴ − 1', small ? ('μ ' + mu.toFixed(3) + ' σ ' + sg.toFixed(3)) : ('μ ' + mu.toFixed(3) + ' · σ ' + sg.toFixed(3)));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 4, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  const X = (u) => x0 + clamp01(u / U_MAX) * (x1 - x0);
+  const Y = (g) => y1 - (g + 1) / 2 * (y1 - y0);
+  hline(ctx, x0, Y(0), x1, Y(0), 'rgba(236,231,219,.20)', 1);
+  // histogram of U — the empty field sits at u ≈ 0, so the first bins are left out
+  const H = S.uHist; let hmax = 0;
+  const bin0 = 2;
+  for (let i = bin0; i < U_BINS; i++) { const v = Math.sqrt(H[i]); if (v > hmax) hmax = v; }
+  if (hmax > 0) {
+    const bw = (x1 - x0) / U_BINS;
+    for (let i = bin0; i < U_BINS; i++) {
+      const v = Math.sqrt(H[i]) / hmax; if (v <= 0.01) continue;
+      const bh = v * (y1 - y0) * 0.9;
+      ctx.fillStyle = 'rgba(198,157,107,.32)';
+      ctx.fillRect(x0 + i * bw + 0.5, y1 - bh, Math.max(1, bw - 1), bh);
+    }
+  }
+  // the positive-growth band |u − μ| < 1.197 σ
+  const hw = G_POS * sg;
+  ctx.fillStyle = 'rgba(236,231,219,.07)';
+  ctx.fillRect(X(mu - hw), y0, Math.max(1, X(mu + hw) - X(mu - hw)), y1 - y0);
+  hline(ctx, X(mu), y0, X(mu), y1, 'rgba(198,157,107,.55)', 1);
+  // curve
+  ctx.beginPath();
+  for (let i = 0; i <= 160; i++) {
+    const u = i / 160 * U_MAX, d = (u - mu) / (3 * sg);
+    let g = 1 - d * d; if (g < 0) g = 0; g = g * g; g = g * g;
+    const px = X(u), py = Y(g * 2 - 1);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(236,231,219,.86)'; ctx.setLineDash([]); ctx.stroke();
+  [0, 0.25, 0.5].forEach((u) => {
+    hline(ctx, X(u), y1, X(u), y1 + 3, HAIR, 1);
+    tmono(ctx, u === 0 ? '0' : (u === 0.5 ? '0.5' : '0.25'), X(u), y1 + 10, 7.2, INK4, u === 0 ? 'left' : (u === 0.5 ? 'right' : 'center'));
+  });
+  tmono(ctx, '+1', x1, y0 + 7, 6.8, INK4, 'right');
+  tmono(ctx, '−1', x1, y1 - 2, 6.8, INK4, 'right');
+}
+function panelKernel(ctx, r) {
+  const small = S.w < 620;
+  const inn = panelHead(ctx, r, small ? 'KERNEL  K(r)' : 'KERNEL  K(r) = (4r(1−r))⁴ / Z,  r = |d|/R < 1', 'R ' + R + ' cells');
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 4, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  const X = (q) => x0 + clamp01(q) * (x1 - x0);
+  const Y = (v) => y1 - clamp01(v) * (y1 - y0);
+  hline(ctx, X(0.5), y0, X(0.5), y1, 'rgba(198,157,107,.42)', 1);
+  ctx.beginPath(); ctx.moveTo(X(0), y1);
+  for (let i = 0; i <= 120; i++) { const q = i / 120; ctx.lineTo(X(q), Y(Math.pow(4 * q * (1 - q), 4))); }
+  ctx.lineTo(X(1), y1); ctx.closePath();
+  ctx.fillStyle = 'rgba(198,157,107,.14)'; ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) { const q = i / 120, px = X(q), py = Y(Math.pow(4 * q * (1 - q), 4)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(236,231,219,.86)'; ctx.setLineDash([]); ctx.stroke();
+  [0, 0.5, 1].forEach((q) => {
+    hline(ctx, X(q), y1, X(q), y1 + 3, HAIR, 1);
+    tmono(ctx, q === 0 ? '0' : (q === 1 ? 'R 13' : '6.5'), X(q), y1 + 10, 7.2, q === 0.5 ? BRONZE : INK4, q === 0 ? 'left' : (q === 1 ? 'right' : 'center'));
+  });
+  tmono(ctx, '가장 두꺼운 고리 r/R = 0.5', X(0.5) + 5, y0 + 8, 7.2, INK3, 'left');
+}
+function panelMap(ctx, r) {
+  const P = speciesParams();
+  const inn = panelHead(ctx, r, S.w < 620 ? 'PARAMETER MAP  μ × σ' : 'PARAMETER MAP  μ × σ  · 3×3', '산 ' + S.alive + ' · 굳 ' + (S.nFrozen || 0) + ' · 꺼 ' + (S.nDead || 0) + ((S.nFlood || 0) ? ' · 번 ' + S.nFlood : ''));
+  const lw = 23, bh = 10;
+  const gx0 = inn.x + lw, gx1 = inn.x + inn.w - 2, gy0 = inn.y + 1, gy1 = inn.y + inn.h - bh;
+  const cw = (gx1 - gx0) / 3, ch = (gy1 - gy0) / 3;
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+    const idx = col + row * 3, x = gx0 + col * cw, y = gy0 + row * ch, st = S.tileStat[idx];
+    let fill, stroke, tc;
+    if (st === 'live') { const v = clamp01(S.tileMass[idx] / 130); fill = 'rgba(198,157,107,' + (0.16 + 0.52 * v).toFixed(2) + ')'; stroke = 'rgba(236,231,219,.6)'; tc = INK1; }
+    else if (st === 'frozen') { fill = 'rgba(180,174,164,.26)'; stroke = 'rgba(180,174,164,.55)'; tc = INK2; }
+    else if (st === 'flood') { fill = 'rgba(236,231,219,.62)'; stroke = 'rgba(236,231,219,.8)'; tc = 'rgba(10,9,8,.9)'; }
+    else { fill = 'rgba(10,9,8,0)'; stroke = 'rgba(236,231,219,.15)'; tc = INK4; }
+    ctx.fillStyle = fill; ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+    ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(x + 1.5, y + 1.5, cw - 3, ch - 3);
+    tmono(ctx, Math.round(S.tileMass[idx]) + (st === 'frozen' ? '' : ''), x + cw / 2, y + ch / 2 + 2.6, 7, tc, 'center');
+  }
+  for (let row = 0; row < 3; row++) tmono(ctx, P.sigTop[row].toFixed(3), gx0 - 3, gy0 + row * ch + ch / 2 + 2.5, 6.8, INK4, 'right');
+  for (let col = 0; col < 3; col++) tmono(ctx, P.mu[col].toFixed(2), gx0 + col * cw + cw / 2, gy1 + 9, 6.8, col === 1 ? INK3 : INK4, 'center');
+}
+function panelSurv(ctx, r) {
+  const h = S.tileHist;
+  const inn = panelHead(ctx, r, S.w < 620 ? 'SURVIVORS  N(t)' : 'SURVIVORS  N(t) — 아홉 칸 중 살아 있는 칸', 'N ' + S.alive + ' / 9');
+  const x0 = inn.x + 14, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  const Y = (v) => y1 - (v / 9) * (y1 - y0);
+  [0, 3, 6, 9].forEach((v) => { hline(ctx, x0, Y(v), x1, Y(v), HAIR_S, 1); tmono(ctx, String(v), x0 - 3, Y(v) + 2.5, 7, INK4, 'right'); });
+  tmono(ctx, 'Δt 0.1', x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, '최근 ' + h.length + ' 스텝', x1, y1 + 10, 7.2, INK4, 'right');
+  if (!h.length) return;
+  ctx.beginPath();
+  const n = h.length, W = Math.max(1, n - 1);
+  ctx.moveTo(x0, Y(h[0]));
+  for (let i = 1; i < n; i++) {
+    const px = x0 + i / W * (x1 - x0), py = Y(h[i]);
+    ctx.lineTo(px, Y(h[i - 1])); ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(236,231,219,.86)'; ctx.setLineDash([]); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x1, Y(h[n - 1]), 2.2, 0, TAU); ctx.fillStyle = INK1; ctx.fill();
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const muRange = $('#muRange'), muVal = $('#muVal'), sgRange = $('#sgRange'), sgVal = $('#sgVal'), brRange = $('#brRange'), brVal = $('#brVal');
+const btnOrbium = $('#btnOrbium'), btnStarve = $('#btnStarve');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'life') {
+    if (compact) main = 'M <b>' + fmt(S.mass, 1) + '</b> · μ <b>' + S.mu.toFixed(3) + '</b>';
+    else main = 'LIFE · μ <b>' + S.mu.toFixed(3) + '</b> · σ <b>' + S.sigma.toFixed(3) + '</b> · M <b>' + fmt(S.mass, 1) + '</b> · |ΔA| <b>' + S.act.toFixed(4) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO DRAW · TAP TO SEED';
+  } else if (S.mode === 'vision') {
+    if (compact) main = 'σ <b>' + S.sigma.toFixed(3) + '</b> · G>0 <b>' + (S.gFrac * 100).toFixed(1) + '%</b>';
+    else main = 'VISION · U = K∗A · σ <b>' + S.sigma.toFixed(3) + '</b> · mean U <b>' + S.uMean.toFixed(3) + '</b> · G>0 <b>' + (S.gFrac * 100).toFixed(1) + '%</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO DRAW · TAP TO SEED';
+  } else {
+    if (compact) main = 'μ₀ <b>' + S.mu.toFixed(2) + '</b> · 산 <b>' + S.alive + '</b>/9 · 굳 <b>' + (S.nFrozen || 0) + '</b> · 꺼 <b>' + (S.nDead || 0) + '</b>';
+    else main = 'SPECIES · μ₀ <b>' + S.mu.toFixed(3) + '</b> · σ₀ <b>' + S.sigma.toFixed(3) + '</b> · 산 <b>' + S.alive + '</b> · 굳 <b>' + (S.nFrozen || 0) + '</b> · 꺼 <b>' + (S.nDead || 0) + '</b>';
+    hint = compact ? 'TAP A TILE' : 'TAP A TILE TO RESEED · μ₀ SLIDES THE 3×3 WINDOW';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function modeParam() {
+  if (S.mode === 'vision') return vFromSg(S.sigma);
+  if (S.mode === 'species') return vFromMuSpec(S.mu);
+  return vFromMu(S.mu);
+}
+function modeValText() {
+  if (S.mode === 'vision') return S.sigma.toFixed(3);
+  return S.mu.toFixed(3);
+}
+function paintMainVal() {
+  const t = modeValText();
+  if (mainVal.textContent !== t) mainVal.textContent = t;
+  const v = Math.round(modeParam() * 100);
+  if (+mainRange.value !== v) { mainRange.value = v; setRangeFill(mainRange); }
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function paintDrawerUI() {
+  muRange.value = String(Math.round(S.mu * 1000)); muVal.textContent = S.mu.toFixed(3); setRangeFill(muRange);
+  sgRange.value = String(Math.round(S.sigma * 1000)); sgVal.textContent = S.sigma.toFixed(3); setRangeFill(sgRange);
+  brRange.value = String(Math.round(S.brush)); brVal.textContent = String(Math.round(S.brush)); setRangeFill(brRange);
+}
+function paintMainUI() {
+  mainRange.value = String(Math.round(modeParam() * 100));
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  hudCache = '';
+}
+function configureMainSlider() {
+  mainSlab.textContent = MAIN_LABEL[S.mode];
+  mainRange.setAttribute('aria-label', MAIN_ARIA[S.mode]);
+  paintMainUI();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach((b) => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  configureMainSlider();
+  paintDrawerUI();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+/* ── parameter setters ── */
+let lastGlassT = -9;
+function afterParamChange() {
+  if (S.mode === 'species') { if (S.world === 'tiles') reseedTiles(); }
+  refreshHud(); hudCache = '';
+  paintDrawerUI();
+}
+function setMu(m, silent) {
+  m = clamp(isFinite(+m) ? +m : MU_DEF, MU_MIN, MU_MAX);
+  if (!silent && Math.abs(m - MU_DEF) < 0.0035) m = MU_DEF;
+  m = Math.round(m * 1000) / 1000;
+  if (Math.abs(m - S.mu) < 1e-9) return S.mu;
+  S.mu = m;
+  afterParamChange();
+  if (!silent && SND.on && S.tau - lastGlassT > 0.08) { lastGlassT = S.tau; SND.glass(200 + (m - MU_MIN) * 1500, 0.014, 0, 0.26, 0); }
+  if (S.mode !== 'vision') paintMainUI(); else { mainSlab.textContent = MAIN_LABEL[S.mode]; }
+  return S.mu;
+}
+function setSigma(s, silent) {
+  s = clamp(isFinite(+s) ? +s : SG_DEF, SG_MIN, SG_MAX);
+  if (!silent && Math.abs(s - SG_DEF) < 0.0008) s = SG_DEF;
+  s = Math.round(s * 10000) / 10000;
+  if (Math.abs(s - S.sigma) < 1e-9) return S.sigma;
+  S.sigma = s;
+  afterParamChange();
+  if (!silent && SND.on && S.tau - lastGlassT > 0.08) { lastGlassT = S.tau; SND.glass(560 - (s - SG_MIN) * 5000, 0.012, 0, 0.24, 0); }
+  if (S.mode === 'vision') paintMainUI();
+  return S.sigma;
+}
+function setBrush(b, silent) {
+  b = clamp(Math.round(isFinite(+b) ? +b : BR_DEF), BR_MIN, BR_MAX);
+  if (b === S.brush) return S.brush;
+  S.brush = b; paintDrawerUI();
+  if (!silent && SND.on && S.tau - lastGlassT > 0.08) { lastGlassT = S.tau; SND.glass(260 + b * 28, 0.012, 0, 0.22, 0); }
+  return S.brush;
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v; syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.min(S.fade, 0.35);
+  S.ptr.down = false; S.ptr.id = null; S.ptr.q.length = 0;
+  S.lastAct = performance.now();
+  SND.shift(); SND.whoosh(0.075, 420, 2100, 0.42);
+  syncWorld();
+  computeRead();
+  syncUI(); measureUI(); planLayouts();
+}
+function resetScene() {
+  if (S.world === 'tiles') reseedTiles(); else reseedSingle();
+  S.fade = Math.max(S.fade, 0.2);
+  SND.shift(); SND.knock(0.03, 0);
+  lastActTouch();
+  refreshHud(); hudCache = '';
+}
+function resetAll() {
+  S.mode = DEF.mode; S.mu = DEF.mu; S.sigma = DEF.sigma; S.brush = DEF.brush; S.timeScale = DEF.timeScale; S.note = DEF.note;
+  S.fade = 0.25;
+  syncWorld();
+  if (S.world === 'tiles') reseedTiles(); else reseedSingle();
+  computeRead(); syncUI(); measureUI(); planLayouts();
+  SND.shift();
+}
+function lastActTouch() { S.lastAct = performance.now(); }
+
+/* ═══════════════ pointer — tap stamps an Orbium (or reseeds a tile), drag paints with the brush ═══════════════ */
+function stageHit(x, y) {
+  const gx = Math.floor((x - L.sx) / L.sz * S.N), gy = Math.floor((y - L.sy) / L.sz * S.N);
+  const inside = x >= L.sx && x <= L.sx + L.sz && y >= L.sy && y <= L.sy + L.sz;
+  return { gx: clamp(gx, 0, S.N - 1), gy: clamp(gy, 0, S.N - 1), inside: inside };
+}
+function doTap(x, y) {
+  const h = stageHit(x, y); if (!h.inside) return false;
+  S.tapN++; S.lastAct = performance.now();
+  const pan = clamp((x - L.cx) / L.sz * 1.4, -0.8, 0.8);
+  if (S.world === 'tiles') {
+    const ti = (h.gy / TILE | 0) * 3 + (h.gx / TILE | 0);
+    reseedOneTile(ti);
+    if (SND.on) SND.glass(392 + ti * 24, 0.034, pan, 0.55, 0);
+    if (G.kind === 'webgl2') glStats(); else cpuStats();
+    refreshHud(); return true;
+  }
+  stampAt(h.gx, h.gy);
+  if (SND.on) SND.glass(523.25, 0.036, pan, 0.6, 0);
+  refreshHud(); return true;
+}
+function queueBrush(x, y) {
+  if (S.world === 'tiles') return;
+  const h = stageHit(x, y); if (!h.inside) return;
+  const q = S.ptr.q, last = q.length ? q[q.length - 1] : null;
+  if (last && last.gx === h.gx && last.gy === h.gy) return;
+  if (q.length >= 24) q.shift();
+  q.push({ gx: h.gx, gy: h.gy });
+}
+function drainBrush() {
+  const q = S.ptr.q; if (!q.length) return;
+  let n = 0;
+  while (q.length && n < 3) { const p = q.shift(); brushAt(p.gx, p.gy); n++; S.dragN++; }
+  if (G.kind === 'webgl2') { glStats(); if ((S.simT % 6) !== 0) { /* stats readback only */ } }
+  S.lastAct = performance.now();
+  if (SND.on && S.tau - lastGlassT > 0.10) { lastGlassT = S.tau; SND.swirl(0.026, 480 + Math.random() * 240, 1100 + Math.random() * 600, 0.24, 0); }
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__lnPtr) return;
+  el.__lnPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    const P = S.ptr;
+    P.down = true; P.id = e.pointerId; P.touch = e.pointerType === 'touch';
+    P.x0 = e.clientX; P.y0 = e.clientY; P.lx = e.clientX; P.ly = e.clientY; P.moved = 0; P.tileLast = -1;
+    S.lastAct = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const P = S.ptr;
+    if (P.down && e.pointerId === P.id) {
+      const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+      P.moved += Math.abs(dx) + Math.abs(dy);
+      P.lx = e.clientX; P.ly = e.clientY;
+      if (P.moved > 6) {
+        if (S.world === 'tiles') {
+          const h = stageHit(e.clientX, e.clientY);
+          if (h.inside) { const ti = (h.gy / TILE | 0) * 3 + (h.gx / TILE | 0); if (ti !== P.tileLast) { P.tileLast = ti; reseedOneTile(ti); if (G.kind === 'webgl2') glStats(); else cpuStats(); if (SND.on) SND.glass(392 + ti * 24, 0.03, 0, 0.4, 0); } }
+        } else queueBrush(e.clientX, e.clientY);
+        S.lastAct = performance.now();
+      }
+    }
+  });
+  const endPtr = (e) => {
+    const P = S.ptr; if (e.pointerId !== P.id) return;
+    const wasDown = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { S.ptr.down = false; S.ptr.id = null; });
+
+function nudgeMain(delta) {
+  const v = clamp01(modeParam() + delta);
+  if (S.mode === 'vision') setSigma(sgFromV(v));
+  else if (S.mode === 'species') setMu(muSpecFromV(v));
+  else setMu(muFromV(v));
+  paintMainUI(); S.lastAct = performance.now();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  if (S.mode === 'vision') setSigma(sgFromV(v));
+  else if (S.mode === 'species') setMu(muSpecFromV(v));
+  else setMu(muFromV(v));
+  mainVal.textContent = modeValText(); setRangeFill(mainRange); S.lastAct = performance.now();
+});
+muRange.addEventListener('input', () => { setMu(+muRange.value / 1000); S.lastAct = performance.now(); });
+sgRange.addEventListener('input', () => { setSigma(+sgRange.value / 1000); S.lastAct = performance.now(); });
+brRange.addEventListener('input', () => { setBrush(+brRange.value); S.lastAct = performance.now(); });
+btnOrbium.addEventListener('click', () => { setMu(MU_DEF); paintMainUI(); });
+btnStarve.addEventListener('click', () => { setMu(0.18); paintMainUI(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('life');
+  else if (e.key === '2') setMode('vision');
+  else if (e.key === '3') setMode('species');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04, up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) { setMu(clamp(S.mu + (up ? 0.004 : -0.004), MU_MIN, MU_MAX)); paintMainUI(); }
+    else nudgeMain(up ? stp : -stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts();
+  if (c2) { /* keep */ }
+}
+
+/* ═══════════════ simulation step ═══════════════ */
+function computeRead() {
+  if (S.mode === 'species') {
+    const lvl = S.alive / 9;
+    S.read.lvl = lvl; S.read.beat = 0.5 + 3.6 * lvl;
+  } else {
+    const lvl = clamp01(S.act / 0.011);
+    S.read.lvl = lvl; S.read.beat = 0.35 + 4.6 * lvl;
+  }
+}
+function doSimStep() {
+  const t0 = performance.now();
+  if (G.kind === 'webgl2') { glStep(); glStats(); if ((S.simT % 6) === 0) glProbe(); }
+  else { cpuStep(); cpuStats(); if ((S.simT % 6) === 0) cpuProbe(); }
+  S.simT++; S.stepsTotal++;
+  if (S.world === 'tiles') { S.tileHist.push(S.alive); if (S.tileHist.length > S.histMax) S.tileHist.shift(); }
+  else { S.hist.push(S.mass); if (S.hist.length > S.histMax) S.hist.shift(); }
+  computeRead();
+  S.stepMs = S.stepMs * 0.9 + (performance.now() - t0) * 0.1;
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt; S.tau += dt * S.timeScale;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  drainBrush();
+  S.acc += dt * RATE * S.timeScale;
+  let n = 0;
+  while (S.acc >= 1 && n < 2) { doSimStep(); S.acc -= 1; n++; }
+  if (S.acc > 2.5) S.acc = 2.5;
+  if (G.kind === 'webgl2') { glDraw(); paintOverlay(ictx); } else { cpuDraw(); }
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('mu')) S.mu = clamp(+qs.get('mu'), MU_MIN, MU_MAX);
+    if (qs.has('sig')) S.sigma = clamp(+qs.get('sig'), SG_MIN, SG_MAX);
+    if (qs.has('brush')) S.brush = clamp(Math.round(+qs.get('brush')), BR_MIN, BR_MAX);
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.get('note') === '0') S.note = false;
+    if (qs.has('steps')) S.initSteps = clamp(Math.round(+qs.get('steps')), 0, 2000);
+  } catch (e) {}
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null; G.prog = {}; G.st = [null, null]; G.fb = [null, null]; G.lost = true;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    cpuAlloc(S.mode === 'species' ? 'tiles' : 'single');
+    CP.seed = S.mode === 'species' ? seedTilesF() : seedSingleF(0);
+    S.world = S.mode === 'species' ? 'tiles' : 'single';
+    S.N = S.world === 'tiles' ? N_TILES : N_SINGLE;
+    c2 = cv.getContext('2d');
+    if (S.world === 'tiles') reseedTiles(); else reseedSingle();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else {
+  S.world = 'single'; S.N = N_SINGLE;
+  uploadSeed(fieldToRGBA(seedSingleF(0), N_SINGLE), N_SINGLE);
+  reseedSingle();
+  if (S.mode === 'species') { S.world = 'single'; syncWorld(); }
+}
+measureUI(); planLayouts();
+attachCanvasPointer(cv);
+syncUI(); measureUI(); planLayouts();
+if (S.initSteps) { for (let i = 0; i < S.initSteps; i++) doSimStep(); }
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const st = () => {
+    let lo = 0, hi = 0; const h = S.hist;
+    if (h.length) { lo = Math.min.apply(null, h); hi = Math.max.apply(null, h); }
+    return { n: h.length, lo: +lo.toFixed(3), hi: +hi.toFixed(3) };
+  };
+  return {
+    mode: S.mode, world: S.world, N: S.N, mu: S.mu, sigma: S.sigma, brush: S.brush, timeScale: S.timeScale, note: S.note,
+    simT: S.simT, stepsTotal: S.stepsTotal, frameN: frameN, tau: +S.tau.toFixed(2), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, stepMs: +S.stepMs.toFixed(2), acc: +S.acc.toFixed(2),
+    mass: +S.mass.toFixed(2), mass0: +S.mass0.toFixed(2), meanA: +S.meanA.toFixed(4), act: +S.act.toFixed(5),
+    hist: st(), histMax: S.histMax,
+    alive: S.alive, nFrozen: S.nFrozen || 0, nDead: S.nDead || 0, nFlood: S.nFlood || 0,
+    tileMass: Array.from(S.tileMass).map((v) => +v.toFixed(1)),
+    tileChg: Array.from(S.tileChg).map((v) => +v.toFixed(5)),
+    tileStat: S.tileStat.slice(), tileHist: S.tileHist.slice(-8),
+    probe: { uMean: +S.uMean.toFixed(4), gFrac: +S.gFrac.toFixed(4), aMean: +S.aMean.toFixed(4), probeN: S.probeN, histSum: +Array.from(S.uHist).reduce((a, b) => a + b, 0).toFixed(3) },
+    read: { beat: +S.read.beat.toFixed(3), lvl: +S.read.lvl.toFixed(3) },
+    tapN: S.tapN, dragN: S.dragN, sound: SND.describe(),
+    renderer: {
+      kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, inkBw: ink ? ink.width : 0, inkBh: ink ? ink.height : 0,
+      kernelZ: G.kernelZ ? +G.kernelZ.toFixed(4) : null, cur: G.cur, RB: G.RB, PG: G.PG, cpuN: CP.N
+    },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) }
+  };
+}
+window.__LN = {
+  S: S, L: L, G: G, CP: CP, SND: SND, getState: getState,
+  setMode: setMode,
+  setMu: function (v, silent) { const r = setMu(v, silent !== false); syncUI(); return r; },
+  setSigma: function (v, silent) { const r = setSigma(v, silent !== false); syncUI(); return r; },
+  setBrush: function (v) { const r = setBrush(v, true); syncUI(); return r; },
+  setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, stampAt: stampAt, brushAt: brushAt, reseedTiles: reseedTiles, reseedSingle: reseedSingle,
+  step: function (n) { const k = Math.max(1, Math.round(n || 1)); for (let i = 0; i < k; i++) doSimStep(); return S.simT; },
+  constants: { R: R, DT: DT, N_SINGLE: N_SINGLE, TILE: TILE, N_TILES: N_TILES, MU_MIN: MU_MIN, MU_MAX: MU_MAX, SG_MIN: SG_MIN, SG_MAX: SG_MAX, DMU: DMU, DSG: DSG, RATE: RATE, G_POS: G_POS }
+};
+
+})();
+
+</script>
+</body>
+</html>
