@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>34 · 사라진 시간의 겹 · Strange Attractor — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 34 · 사라진 시간의 겹 (Strange Attractor &amp; Poincaré Section) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 로렌츠·뢰슬러·랭퍼드 세 계의 이상한 끌개를 RK4로 풀며, 3D 궤적(ATTRACTOR), 푸앵카레 단면(SECTION), 두 쌍둥이 궤도의 갈라짐(TWIN)을 보여 준다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/strange-attractor/">
+<meta property="og:title" content="34 · 사라진 시간의 겹 · Strange Attractor — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="로렌츠·뢰슬러·랭퍼드의 이상한 끌개 — 빛으로 그린 3D 궤도(ATTRACTOR), 시간을 잘라 누른 푸앵카레 단면(SECTION), 10⁻⁶의 차이로 갈라지는 쌍둥이 궤도(TWIN).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/strange-attractor/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="34 · 사라진 시간의 겹 · Strange Attractor — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="로렌츠·뢰슬러·랭퍼드의 이상한 끌개 — 3D 궤적(ATTRACTOR), 푸앵카레 단면(SECTION), 쌍둥이 궤도의 갈라짐(TWIN).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/strange-attractor/#page", "url": "https://studio-ezy.com/imaginarium/strange-attractor/", "name": "34 · 사라진 시간의 겹 · Strange Attractor — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 34 · Strange Attractor & Poincaré Section — an interactive work by Lee Ji Hwan. Three classical three-dimensional flows are integrated live with RK4 (dt = 0.005): Lorenz (σ = 10, β = 8/3, ρ = 28; λ₁ ≈ 0.906, Kaplan–Yorke dimension 2.06; stable fixed points below ρ = 24.74), Rössler (a = 0.2, b = 0.2, c = 5.7; λ₁ ≈ 0.069; period-1 at c = 2.5, period-2 at c = 3.0–3.5, period-4 at c = 4.0, chaotic from ≈ 4.3 with periodic windows at 5.2, 5.4, 6.0, 8.0) and the system often called the Aizawa attractor, attributed by MathWorld to Langford (1984): ẋ = (z − b)x − d y, ẏ = d x + (z − b)y, ż = c + a z − z³/3 − (x² + y²)(1 + e z) + f z x³ at a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1 (λ₁ ≈ 0.096). Three modes: ATTRACTOR (a long-exposure point-cloud of the orbit; drag rotates the camera; panels: time series z(t) and the maxima return map); SECTION (the Poincaré section where the orbit pierces the plane z = z₀ upward — its return map u_{n+1} ← u_n and the return-time histogram; the z₀ slider moves the cutting plane); TWIN (two orbits separated by δ₀ = 10⁻⁶ diverge as e^{λ₁t}: semilog divergence chart, twin time series, live t* and λ estimate). WebGL2 point-sprite renderer with an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis whose beating follows the orbit's speed, and two tones detune as the twins separate.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 34 — 사라진 시간의 겹 / STRANGE ATTRACTOR & POINCARÉ SECTION
+   로렌츠(1963)·뢰슬러(1976)·랭퍼드(1984) 계를 RK4(dt 0.005)로 실시간 적분한다.
+   · ATTRACTOR — 3D 궤적의 장노출 점구름. 시간 지도(z·x 극댓값), 시선 끌기 회전
+   · SECTION   — 평면 z = z₀를 위로 지날 때만 남긴 푸앵카레 단면 + 귀환 지도 + 귀환 시간
+   · TWIN      — δ₀만큼 비켜 세운 두 궤도의 갈라짐 log|Δ(t)|, 기울기 λ₁, t*
+   WebGL2 점 스프라이트 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+</style>
+
+</head>
+
+<body data-mode="attractor">
+<canvas id="stage" aria-label="IMAGINARIUM 34 — 사라진 시간의 겹 · Strange Attractor 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">34 · 사라진 시간의 겹 · STRANGE ATTRACTOR</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="attractor" aria-selected="true"><span class="sn">ATTRACTOR</span><span class="sm">끌개 · 빛으로 그린 궤도</span></button>
+      <button class="shape" type="button" role="tab" data-mode="section" aria-selected="false"><span class="sn">SECTION</span><span class="sm">단면 · 시간의 겹</span></button>
+      <button class="shape" type="button" role="tab" data-mode="twin" aria-selected="false"><span class="sn">TWIN</span><span class="sm">쌍둥이 · 나비 효과</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">PARAM ρ</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="36" aria-label="매개변수">
+        <output id="mainVal" class="val" for="mainRange">28.0</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시스템 <span class="unit">SYSTEM</span><span class="sub">LORENZ · RÖSSLER · LANGFORD</span></h3>
+      <div class="seg3" id="sysSeg" role="group" aria-label="계 선택">
+        <button type="button" data-sys="lorenz" class="is-on" aria-pressed="true">LORENZ<span>ρ · 나비</span></button>
+        <button type="button" data-sys="rossler" aria-pressed="false">RÖSSLER<span>c · 띠</span></button>
+        <button type="button" data-sys="langford" aria-pressed="false">LANGFORD<span>a · 우주선</span></button>
+      </div>
+      <p class="dnote" id="sysNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>매개변수 <span class="unit" id="paramUnit">PARAM ρ</span><span class="sub" id="paramSub">10 – 60</span></h3>
+      <div class="crow">
+        <span class="clab" id="paramLab">ρ</span>
+        <input id="paramRange" class="rng" type="range" min="10" max="60" step="0.1" value="28" aria-label="매개변수 로">
+        <span class="cval" id="paramVal">28.0</span>
+      </div>
+      <div class="btnrow" id="presetRow">
+        <button id="btnPre1" class="tbtn" type="button">표준 ρ 28</button>
+        <button id="btnPre2" class="tbtn" type="button">고정점 ρ 20</button>
+      </div>
+      <p class="dnote" id="paramNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>단면의 높이 <span class="unit">SECTION z₀</span><span class="sub" id="zSub">12 – 40</span></h3>
+      <div class="crow">
+        <span class="clab">z₀</span>
+        <input id="zRange" class="rng" type="range" min="12" max="40" step="0.25" value="27" aria-label="단면의 높이">
+        <span class="cval" id="zVal">27.00</span>
+      </div>
+      <p class="dnote" id="zNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>쌍둥이의 거리 <span class="unit">SEPARATION δ₀</span><span class="sub">10⁻⁹ – 10⁻¹</span></h3>
+      <div class="crow">
+        <span class="clab">log δ₀</span>
+        <input id="lognRange" class="rng cool" type="range" min="-9" max="-1" step="0.1" value="-6" aria-label="처음 벌어진 거리 로그">
+        <span class="cval" id="lognVal">−6.0</span>
+      </div>
+      <p class="dnote" id="twinNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>시선 <span class="unit">VIEW</span><span class="sub">ORBIT · RESET</span></h3>
+      <div class="btnrow">
+        <button id="btnOrbit" class="tbtn is-on" type="button" aria-pressed="true">자동 회전</button>
+        <button id="btnViewReset" class="tbtn" type="button">시선 초기화</button>
+      </div>
+      <p class="dnote">ATTRACTOR·TWIN에서 무대를 끌면 시선이 궤도를 돈다(위아래로 기울이기, 좌우로 방위). 두 손가락으로 벌리면 확대·축소. 누르면 시선이 처음 자리로 돌아온다. 자동 회전은 손을 떼고 2.5초쯤 지나면 다시 돌기 시작한다 — Canvas2D 폴백에서는 멈춰 있다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드의 궤도를 처음 상태에서 다시 그린다. 전체 초기화는 시스템(LORENZ)·모수·z₀·δ₀·시간 배율·해설·시선까지 모두 되돌리고 ATTRACTOR 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STRANGE ATTRACTOR & POINCARÉ SECTION — three 3D flows integrated live.
+     LORENZ   ẋ = σ(y − x), ẏ = x(ρ − z) − y, ż = xy − βz      (σ 10, β 8/3, ρ 28)
+     RÖSSLER  ẋ = −y − z, ẏ = x + a y, ż = b + z(x − c)        (a 0.2, b 0.2, c 5.7)
+     LANGFORD ẋ = (z − b)x − d y, ẏ = d x + (z − b)y,
+              ż = c + a z − z³/3 − (x² + y²)(1 + e z) + f z x³
+              (a 0.95, b 0.7, c 0.6, d 3.5, e 0.25, f 0.1) — 흔히 '아이자와'라 불린다
+   RK4, dt = 0.005.  · ATTRACTOR — long-exposure point cloud of the orbit
+   · SECTION — upward crossings of the plane z = z₀ (Poincaré section)
+   · TWIN    — two orbits δ₀ apart diverge as e^{λ₁ t}
+   WebGL2 point sprites with an identical full-resolution Canvas2D fallback.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PI = Math.PI, TAU = PI * 2;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const smooth01 = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+
+const MODES = ['attractor', 'section', 'twin'];
+const MAXP = 48000;              // points per trail
+const SEC_CAP = 9000;            // section crossings kept
+const SIG_CAP = 6000;            // time-series samples (one per step)
+const TW_CAP = 6000;             // twin divergence samples
+const TW_SIG_CAP = 4000;         // twin time-series samples (one per two steps)
+const MAXQ = 4000;               // maxima list
+const D0 = 3.0;                  // camera distance for perspective (normalised units)
+const AGE_T = 8.0;               // e-folding time (t.u.) of the bright head
+const TW_LIMIT = 110;            // twin run length (t.u.) before auto-restart
+const LOGN_MIN = -9, LOGN_MAX = -1, LOGN_DEF = -6;
+
+/* per-system configuration — every number here was measured with the same RK4
+   (dt 0.005) before being written into the copy. */
+const SYSC = {
+  lorenz: {
+    id: 0, label: 'LORENZ', ko: '로렌츠',
+    pname: 'ρ', pkeysym: 'ρ', pmin: 10, pmax: 60, pdef: 28, pstep: 0.1, pdec: 1,
+    zmin: 12, zmax: 40, zdef: 27, zstep: 0.25, zdec: 2,
+    dt: 0.005, rate: 240, ic: [0.1, 0.1, 0.1], warm: 14, warmS: 30, warmTW: 70, sectSteps: 420000,
+    lam: 0.906, peak: 2, sig: 2, sigName: 'z', peakName: 'z', vref: 120,
+    elev0: 14 * PI / 180, azim0: 0, scDef: 26,
+    presets: [{ label: '표준 ρ 28', v: 28 }, { label: '고정점 ρ 20', v: 20 }],
+    sysNote: '에드워드 로렌츠가 1963년 대류의 세 식을 줄여 쓴 계다(Deterministic Nonperiodic Flow, J. Atmos. Sci. 20, 130–141). σ 10, β 8/3에서 ρ 24.74 아래면 두 나선 초점으로 말려들고, 위로 올라가면 궤도가 두 날개를 끝없이 오간다. ρ 28에서 λ₁ ≈ 0.906, 카플란–요크 차원 2.06.',
+    paramNote: 'ρ는 대류의 세기다. 24.74(호프 분기) 아래에서는 궤도가 두 점 (±√(β(ρ−1)), ±√(β(ρ−1)), ρ−1)으로 말려들며 나선을 그리다 멈추고, 그 위에서는 이상한 끌개가 된다. 25 → 60으로 올리면 날개가 커지고 λ₁도 0.83에서 1.4쯤까지 커진다.',
+    capA: '로렌츠의 세 식 ẋ = σ(y − x), ẏ = x(ρ − z) − y, ż = xy − βz를 σ 10, β 8/3, ρ 28에서 RK4(dt 0.005)로 풀었다. 궤도는 두 날개를 오가며 λ₁ ≈ 0.906(카플란–요크 차원 2.06)의 이상한 끌개를 그린다. 오른쪽 위는 z 극댓값의 지도 — 능선처럼 접힌 한 곡선이 다음 최댓값을 정한다. ρ를 24.74 아래로 내리면 두 나선 초점으로 말려든다. 끌어서 돌리고, 누르면 시선을 되돌린다.',
+    capS: '평면 z = 27을 위로 지날 때(z 증가)마다 (x, y)에 점을 찍었다. 두 날개의 단면은 저마다 가는 띠 하나로 접히고, 다음 관통까지의 시간 τ는 0.56–1.47(평균 0.75) t.u.다. 오른쪽 위 패널은 xₙ₊₁ ← xₙ — 다음 단면 점의 x를 겹쳐 그린 귀환 지도다. z₀를 움직이면 칼날이 끌개를 썰며 무늬가 바뀐다. 단면 위의 점을 누르면 그 자리에서 궤도가 다시 출발한다.',
+    capT: '거리 |Δ(t)|가 e^{0.906 t}로 불어난다 — 10배가 되는 데 ln10/0.906 ≈ 2.5 t.u.다. ρ 28에서 10⁻⁶만큼 비켜 세운 쌍둥이는 t* ≈ 15–16 t.u.면 임계값 1.1에 닿아 서로를 잃는다. 같은 식을 따르는데도 말이다. 위 패널은 log₁₀|Δ|를 기울기 λ₁의 직선과 함께, 아래는 두 궤도의 z(t)를 그린다. δ₀를 바꾸어 예측 가능한 시간을 견주어 보라.'
+  },
+  rossler: {
+    id: 1, label: 'RÖSSLER', ko: '뢰슬러',
+    pname: 'c', pkeysym: 'c', pmin: 2.5, pmax: 8.0, pdef: 5.7, pstep: 0.05, pdec: 2,
+    zmin: 2, zmax: 18, zdef: 8, zstep: 0.25, zdec: 2,
+    dt: 0.005, rate: 480, ic: [1, 1, 1], warm: 60, warmS: 120, warmTW: 260, sectSteps: 620000,
+    lam: 0.069, peak: 0, sig: 0, sigName: 'x', peakName: 'x', vref: 11,
+    elev0: 84 * PI / 180, azim0: 0, scDef: 13,
+    presets: [{ label: '표준 c 5.7', v: 5.7 }, { label: '주기 c 3.5', v: 3.5 }],
+    sysNote: '오토 뢰슬러가 1976년에 발표한 가장 단순한 연속 카오스의 한 예시다(An equation for continuous chaos, Phys. Lett. A 57, 397–398). a 0.2, b 0.2를 두고 c만 올리면 주기 궤도가 2·4배로 갈라지다(2.5 주기 1 → 3.0–3.5 주기 2 → 4.0 주기 4) 4.2쯤부터 무너진다. c 5.7에서 λ₁ ≈ 0.069.',
+    paramNote: 'c는 띠가 다시 접히는 세기다. 2.5에서는 주기 1의 고리, 3.0–3.5에서는 주기 2, 4.0–4.1에서는 주기 4, 4.2–4.3에서 갈라져 그 위로는 대개 어지럽다. 5.2(주기 3)·5.4(주기 6)·6.0(주기 5)·8.0(주기 5)처럼 주기로 돌아오는 창이 박혀 있다. 5.7은 그 창들 사이의 표준값이다.',
+    capA: '뢰슬러의 세 식 ẋ = −y − z, ẏ = x + 0.2y, ż = 0.2 + z(x − c)를 c 5.7에서 RK4(dt 0.005)로 풀었다. 궤도는 한 바퀴(≈ 5.9 t.u.) 돌 때마다 조금씩 다른 높이로 솟아 λ₁ ≈ 0.069의 접힌 띠를 그린다. 오른쪽 위는 x 극댓값의 귀환 지도 — 산 하나의 곡선이 접혀 있다. c를 4.2 아래로 내리면 주기 1·2·4의 고리로 돌아가고, 5.2·5.4·6.0·8.0 부근에는 다시 주기 궤도가 숨어 있다. 끌어서 돌리고, 누르면 시선을 되돌린다.',
+    capS: '평면 z = 8을 위로 지날 때(z 증가)마다 (x, y)에 점을 찍었다. 솟아오른 띠의 단면은 가는 호 하나로 접히고, 다음 관통까지의 시간 τ는 11.5–59(평균 16.1) t.u.다 — z = 8에 닿지 못하는 작은 봉우리는 세지 않는다. 오른쪽 위 패널은 xₙ₊₁ ← xₙ — 다음 단면 점의 x를 겹쳐 그린 귀환 지도다. z₀를 움직이면 칼날이 끌개를 썰며 무늬가 바뀐다. 단면 위의 점을 누르면 그 자리에서 궤도가 다시 출발한다.',
+    capT: '거리 |Δ(t)|가 e^{0.069 t}로 불어난다 — 10배가 되는 데 ln10/0.069 ≈ 33 t.u.다. c 5.7에서 10⁻⁶만큼 비켜 세운 쌍둥이는 임계값 0.5에 닿기까지 t* ≈ 190 t.u.가 걸린다(×2.0 속도로 약 40초). 느린 카오스라 나란히 도는 시간이 길다. 위 패널은 log₁₀|Δ|를 기울기 λ₁의 직선과 함께, 아래는 두 궤도의 x(t)를 그린다. δ₀를 바꾸어 예측 가능한 시간을 견주어 보라.'
+  },
+  langford: {
+    id: 2, label: 'LANGFORD', ko: '랭퍼드',
+    pname: 'a', pkeysym: 'a', pmin: 0.90, pmax: 1.05, pdef: 0.95, pstep: 0.005, pdec: 3,
+    zmin: 0.0, zmax: 1.4, zdef: 0.5, zstep: 0.01, zdec: 2,
+    dt: 0.005, rate: 360, ic: [0.1, 0, 0], warm: 40, warmS: 80, warmTW: 120, sectSteps: 420000,
+    lam: 0.096, peak: 0, sig: 0, sigName: 'x', peakName: 'x', vref: 3.2,
+    elev0: 16 * PI / 180, azim0: 30 * PI / 180, scDef: 1.7,
+    presets: [{ label: '표준 a 0.95', v: 0.95 }, { label: '주기 a 0.90', v: 0.90 }],
+    sysNote: '흔히 \'아이자와 끌개\'로 불리는 계다. 다만 Wolfram MathWorld는 이 식을 랭퍼드(1984)가 토러스 분기를 살피려고 쓴 계로 싣고, 아이자와라는 이름에는 이견이 있다고 적는다. b 0.7, c 0.6, d 3.5, e 0.25, f 0.1에서 a 0.95일 때 λ₁ ≈ 0.096. 둥근 속을 돌다 테두리를 넘어 떨어지는 우주선 같은 모양이다.',
+    paramNote: 'a를 0.90–0.92에 두면 주기 3의 고리, 0.94에서는 주기 8, 0.95–1.02에서는 어지럽다. 1.03 부근에서 잠시 주기 8로 돌아오고 다시 어지러워지다, 1.06에서 궤도가 한 점으로 내려앉는다. 표준값은 0.95다.',
+    capA: '흔히 \'아이자와 끌개\'라 불리는 이 계는 랭퍼드(Langford 1984)의 토러스 분기 연구에 실린 6모수 계열이다. ẋ = (z − b)x − d y, ẏ = d x + (z − b)y, ż = c + a z − z³/3 − (x² + y²)(1 + e z) + f z x³를 a 0.95, b 0.7, c 0.6, d 3.5, e 0.25, f 0.1에서 RK4(dt 0.005)로 풀었다. 궤도는 둥근 속을 돌다 테두리를 넘어 떨어지며 λ₁ ≈ 0.096의 끌개를 그린다. 오른쪽 위는 x 극댓값의 지도다. 끌어서 돌리고, 누르면 시선을 되돌린다.',
+    capS: '평면 z = 0.5를 위로 지날 때(z 증가)마다 (x, y)에 점을 찍었다. 궤도는 한 바퀴(≈ 6 t.u.)마다 단면을 한 번 지나 동그란 고리를 그리고, 다음 관통까지의 시간 τ는 5.44–6.67(평균 5.95) t.u.로 거의 일정하다. 오른쪽 위 패널은 xₙ₊₁ ← xₙ — 접힌 여러 갈래의 귀환 지도다. z₀를 움직이면 칼날이 끌개를 썰며 무늬가 바뀐다. 단면 위의 점을 누르면 그 자리에서 궤도가 다시 출발한다.',
+    capT: '거리 |Δ(t)|가 e^{0.096 t}로 불어난다 — 10배가 되는 데 ln10/0.096 ≈ 24 t.u.다. a 0.95에서 10⁻⁶만큼 비켜 세운 쌍둥이는 임계값 0.066에 닿기까지 t* ≈ 115 t.u.가 걸린다(×2.0 속도로 약 32초). 위 패널은 log₁₀|Δ|를 기울기 λ₁의 직선과 함께, 아래는 두 궤도의 x(t)를 그린다. δ₀를 바꾸어 예측 가능한 시간을 견주어 보라.'
+  }
+};
+const SYS_KEYS = ['lorenz', 'rossler', 'langford'];
+
+const CAPS = {
+  attractor: { a: '빛 한 점이 지나간 자리를 오래 열어 둔 사진이다. 궤도는 어느 점도 되풀이하지 않지만, 지나간 모든 자리가 하나의 모양으로 굳는다 — 이상한 끌개.' },
+  section: { a: '시간을 통째로 잘라 바닥에 눌러 놓으면, 흐르던 궤도는 얇은 겹의 무늬로 엉긴다. 위로 지날 때만 남긴 점 — 푸앵카레 단면이다.' },
+  twin: { a: '똑같은 법칙, 처음만 조금 다른 두 점. 잠시 겹쳐 달리던 두 궤도는 어느 순간 서로를 완전히 잃는다.' }
+};
+const MAIN_LABEL = { attractor: 'PARAM', section: 'SECTION z₀', twin: 'LOG₁₀ δ₀' };
+
+/* ═══════════════ state ═══════════════ */
+const S = {
+  mode: 'attractor', sys: 'lorenz',
+  param: SYSC.lorenz.pdef, z0: SYSC.lorenz.zdef, logn: LOGN_DEF,
+  timeScale: 1, note: true, orbit: true,
+  T: 0, tau: 0, fade: 0, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  cam: { azim: 0, elev: 14 * PI / 180, zoom: 1, defAzim: 0, defElev: 14 * PI / 180 },
+  view: { cx: 0, cy: 0, cz: 0, sc: 26 },
+  tview: { cx: 0, cy: 0, cz: 0, sc: 26 },
+  simTime: 0, acc: 0, simT: 0, stepMs: 0, speed: 0, speedRef: 60,
+  status: { kind: 'chaos', n: 0 },
+  read: { beat: 0.8, lvl: 0.5, spread: 0 },
+  lastInteract: 0,
+  err: null
+};
+
+const V = [0.1, 0.1, 0.1];       // live orbit state
+const VA = [0, 0, 0], VB = [0, 0, 0];   // twin states
+
+/* ── ring buffers ── */
+function mkRing(cap, nchan) { const a = []; for (let k = 0; k < nchan; k++) a.push(new Float32Array(cap)); return { cap, n: nchan, a, head: 0, loaded: 0 }; }
+function ringReset(r) { r.head = 0; r.loaded = 0; }
+function ringPush(r, v0, v1, v2) {
+  const h = r.head;
+  r.a[0][h] = v0; if (r.n > 1) r.a[1][h] = v1; if (r.n > 2) r.a[2][h] = v2;
+  r.head = (h + 1) % r.cap; if (r.loaded < r.cap) r.loaded++;
+}
+function ringIdx(r, i) { return (r.head - r.loaded + i + r.cap * 2) % r.cap; }
+function ringAt(r, ch, i) { return r.a[ch][ringIdx(r, i)]; }
+
+const SIG = mkRing(SIG_CAP, 2);          // [t, value]  attractor oscilloscope
+const MAXQ_ARR = [];                     // maxima list (plain array)
+const SEC = { u: new Float32Array(SEC_CAP), v: new Float32Array(SEC_CAP), tau: new Float32Array(SEC_CAP), n: 0, head: 0, prevT: -1, liveN: 0, lastPulse: -9, view: { cx: 0, cy: 0, half: 10 }, tv: { cx: 0, cy: 0, half: 10 }, dirty: true, fitted: false };
+const TW = {
+  t: 0, delta0: 1e-6, d: 0, dSat: 1, tCross: 0, lamEst: 0, crossed: false, stepN: 0, restarts: 0,
+  samples: mkRing(TW_CAP, 2), sigA: mkRing(TW_SIG_CAP, 2), sigB: mkRing(TW_SIG_CAP, 2)
+};
+
+/* ── trails (point clouds) ── */
+function mkTrail() { return { data: new Float32Array(MAXP * 4), head: 0, loaded: 0, total: 0, upSeq: 0, vbo: null, vao: null }; }
+const TR = { main: mkTrail(), a: mkTrail(), b: mkTrail() };
+function trailReset(tr) { tr.head = 0; tr.loaded = 0; tr.total = 0; tr.upSeq = 0; if (tr.vbo && G.gl) { /* uploaded on next flush */ } }
+function trailPush(tr, x, y, z, t) {
+  const o = tr.head * 4;
+  tr.data[o] = x; tr.data[o + 1] = y; tr.data[o + 2] = z; tr.data[o + 3] = t;
+  tr.head = (tr.head + 1) % MAXP; if (tr.loaded < MAXP) tr.loaded++; tr.total++;
+}
+
+/* ═══════════════ ODE — RK4 for the three systems ═══════════════ */
+const RT = { a: [0, 0, 0], b: [0, 0, 0], c: [0, 0, 0], d: [0, 0, 0], k: [0, 0, 0] };
+let SID = 0;   // 0 lorenz · 1 rossler · 2 langford
+
+function rhs(x, y, z, p, o) {
+  if (SID === 0) { o[0] = 10 * (y - x); o[1] = x * (p - z) - y; o[2] = x * y - (8 / 3) * z; }
+  else if (SID === 1) { o[0] = -y - z; o[1] = x + 0.2 * y; o[2] = 0.2 + z * (x - p); }
+  else {
+    const b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1;
+    o[0] = (z - b) * x - d * y; o[1] = d * x + (z - b) * y;
+    o[2] = c + p * z - z * z * z / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x;
+  }
+}
+function stepV(v, p, dt) {
+  const a = RT.a, b = RT.b, c = RT.c, d = RT.d;
+  rhs(v[0], v[1], v[2], p, a);
+  rhs(v[0] + 0.5 * dt * a[0], v[1] + 0.5 * dt * a[1], v[2] + 0.5 * dt * a[2], p, b);
+  rhs(v[0] + 0.5 * dt * b[0], v[1] + 0.5 * dt * b[1], v[2] + 0.5 * dt * b[2], p, c);
+  rhs(v[0] + dt * c[0], v[1] + dt * c[1], v[2] + dt * c[2], p, d);
+  v[0] += dt / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]);
+  v[1] += dt / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1]);
+  v[2] += dt / 6 * (a[2] + 2 * b[2] + 2 * c[2] + d[2]);
+}
+function sysCfg() { return SYSC[S.sys]; }
+function speedOf(v, p) { rhs(v[0], v[1], v[2], p, RT.k); return Math.hypot(RT.k[0], RT.k[1], RT.k[2]); }
+
+/* ═══════════════ formatting helpers ═══════════════ */
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function supNum(n) { return String(Math.abs(n)).replace(/[0-9]/g, (d) => SUPS[+d]); }
+function fmt(v, d) { return isFinite(v) ? v.toFixed(d) : '—'; }
+function fmtDelta(logn) { const e = Math.floor(logn + 1e-9); const m = Math.pow(10, logn - e); return m.toFixed(1) + '×10' + (e < 0 ? '⁻' : '') + supNum(e); }
+function fmtSci(v) {
+  if (!(v > 0) || !isFinite(v)) return '0';
+  const e = Math.floor(Math.log10(v)); const m = v / Math.pow(10, e);
+  if (e >= -1 && e < 3) return v.toFixed(e >= 1 ? 0 : 2);
+  return m.toFixed(1) + '×10' + (e < 0 ? '⁻' : '') + supNum(e);
+}
+function fmtInt(n) { return Math.round(n).toLocaleString('en-US'); }
+function niceStep(range, n) {
+  const raw = range / Math.max(1, n);
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const m = raw / p; const s = m < 1.5 ? 1 : (m < 3 ? 2 : (m < 7 ? 5 : 10));
+  return s * p;
+}
+function tickDec(step) { return step >= 1 ? 0 : (step >= 0.1 ? 1 : (step >= 0.01 ? 2 : 3)); }
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null };
+function panelKinds() {
+  if (S.mode === 'attractor') return ['ts', 'peaks'];
+  if (S.mode === 'section') return ['retmap', 'tauhist'];
+  return ['div', 'twinsig'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  L.valid = true;
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 34 — 사라진 시간의 겹 · Strange Attractor 캔버스';
+const Rn = { kind: 'none', err: null, attempts: [] };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null;
+  let humG = null, pairG = null, oscA = null, oscB = null, oscA2 = null, oscB2 = null, airG = null, whiteBuf = null;
+  const FA = 110.0;
+  function mkPan(v) {
+    try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(v == null ? 0 : v, -1, 1); return p; } } catch (e) {}
+    return null;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.45;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.2);
+    humG = ac.createGain(); humG.gain.value = 0; humG.connect(master);
+    [41.2, 61.8, 82.4].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.28 : 0.50);
+      o.connect(g); g.connect(humG); o.start();
+    });
+    pairG = ac.createGain(); pairG.gain.value = 0; pairG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.5; pairG.connect(rs); rs.connect(revIn); }
+    oscA = ac.createOscillator(); oscA.type = 'sine'; oscA.frequency.value = FA;
+    oscB = ac.createOscillator(); oscB.type = 'sine'; oscB.frequency.value = FA + 0.8;
+    oscA2 = ac.createOscillator(); oscA2.type = 'sine'; oscA2.frequency.value = 2 * FA;
+    oscB2 = ac.createOscillator(); oscB2.type = 'sine'; oscB2.frequency.value = 2 * FA + 1.6;
+    [[oscA, 0.55], [oscB, 0.55], [oscA2, 0.20], [oscB2, 0.18]].forEach((p) => { const g = ac.createGain(); g.gain.value = p[1]; p[0].connect(g); g.connect(pairG); p[0].start(); });
+    const air = ac.createBufferSource(); air.buffer = whiteBuf; air.loop = true;
+    const airBP = ac.createBiquadFilter(); airBP.type = 'bandpass'; airBP.frequency.value = 520; airBP.Q.value = 0.5;
+    airG = ac.createGain(); airG.gain.value = 0;
+    air.connect(airBP); airBP.connect(airG); airG.connect(master);
+    air.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  function glass(freq, vol, pan, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol, D = dur == null ? 0.7 : dur;
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.55; out.connect(rs); rs.connect(revIn);
+      const parts = [[1, 1.0, 1.0], [2.004, 0.26, 0.62], [3.014, 0.10, 0.40]];
+      for (let k = 0; k < parts.length; k++) {
+        const f = freq * parts[k][0]; if (f > 11000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = Math.max(0.08, D * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime + (delay || 0), dd = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 500, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2000, t + dd);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.08 : vol, t + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dd);
+      ns.connect(bp); bp.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+      ns.start(t, Math.random() * 0.5); ns.stop(t + dd + 0.05);
+    } catch (e) {}
+  }
+  function chord(vol, pan, root) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.024 : vol;
+      const base = root === 1 ? 293.66 : 392.0;
+      const ratios = [1, 5 / 4, 3 / 2, 2];
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.9; out.connect(rs); rs.connect(revIn);
+      for (let k = 0; k < ratios.length; k++) {
+        const f = base * ratios[k]; if (f > 9000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = 1.6 / (1 + 0.35 * k);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v / (1 + 0.6 * k), t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function knock(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.05 : vol;
+      const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(260, t0 + 0.16);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.24);
+      const pn = mkPan(pan);
+      if (pn) { o.connect(g); g.connect(pn); pn.connect(master); } else { o.connect(g); g.connect(master); }
+      const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.28);
+    } catch (e) {}
+  }
+  function swirl(vol, f0, f1, dur, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, dd = dur || 0.3;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2;
+      bp.frequency.setValueAtTime(f0 || 600, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 1800, t0 + dd);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol == null ? 0.04 : vol, t0 + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t0 + dd);
+      const pn = mkPan(pan);
+      ns.connect(bp); bp.connect(g);
+      if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + dd + 0.06);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; pairG.gain.setTargetAtTime(0, t, 0.06); humG.gain.setTargetAtTime(0, t, 0.08); airG.gain.setTargetAtTime(0, t, 0.06); } } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, Rd = S.read;
+      const b = clamp(Rd.beat || 0.8, 0.1, 9), lvl = clamp01(Rd.lvl || 0.5);
+      oscA.frequency.setTargetAtTime(FA, t, 0.15);
+      oscB.frequency.setTargetAtTime(FA + b, t, 0.15);
+      oscA2.frequency.setTargetAtTime(2 * FA, t, 0.15);
+      oscB2.frequency.setTargetAtTime(2 * (FA + b), t, 0.15);
+      pairG.gain.setTargetAtTime(0.050 * (0.55 + 0.45 * lvl), t, 0.3);
+      humG.gain.setTargetAtTime(0.020 + 0.012 * lvl, t, 0.4);
+      airG.gain.setTargetAtTime(0.006 + 0.012 * lvl, t, 0.4);
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, swirl: swirl,
+    frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null, beat: +S.read.beat.toFixed(3) }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WebGL2 RENDERER — a background gradient and additive point sprites
+   ═══════════════════════════════════════════════════════════════════════════ */
+const VS_FULL = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const FS_BG = `#version 300 es
+precision highp float;
+uniform float uW, uH;
+out vec4 o;
+void main(){
+  vec2 q = vec2(gl_FragCoord.x / uW, 1.0 - gl_FragCoord.y / uH);
+  vec2 d = vec2((q.x - 0.5) / 0.92, (q.y - 0.44) / 0.74);
+  float r = length(d);
+  vec3 c = mix(vec3(19.0,18.0,17.0) / 255.0, vec3(12.0,11.9,9.0) / 255.0, smoothstep(0.0, 0.54, r));
+  c = mix(c, vec3(10.0,9.0,8.0) / 255.0, smoothstep(0.54, 1.0, r));
+  o = vec4(c, 1.0);
+}`;
+
+const VS_PTS = `#version 300 es
+precision highp float;
+in vec3 aPos;
+in float aT;
+uniform vec3 uR, uU, uF, uCenter;
+uniform float uScale, uCx, uCy, uHalf, uD0, uNow, uAge, uDpr, uW, uH, uSz, uGain;
+out float vW;
+out vec2 vLoc;
+void main(){
+  vec3 q = (aPos - uCenter) / uScale;
+  float sx = dot(q, uR), sy = dot(q, uU), dep = dot(q, uF);
+  float k = uD0 / (uD0 + dep);
+  vec2 css = vec2(uCx + sx * k * uHalf, uCy - sy * k * uHalf);
+  gl_Position = vec4(css.x / uW * 2.0 - 1.0, 1.0 - css.y / uH * 2.0, 0.0, 1.0);
+  float age = max(0.0, uNow - aT);
+  float w = 0.16 + 0.84 * exp(-age / uAge);
+  vW = w;
+  vLoc = (css - vec2(uCx, uCy)) / (uSz * 0.5);
+  gl_PointSize = (1.3 + 2.1 * w) * uDpr * uGain;
+}`;
+
+const FS_PTS = `#version 300 es
+precision highp float;
+in float vW;
+in vec2 vLoc;
+uniform vec3 uOld, uNew;
+uniform float uAlpha;
+out vec4 o;
+void main(){
+  if (abs(vLoc.x) > 0.985 || abs(vLoc.y) > 0.985) discard;
+  vec2 d = gl_PointCoord - 0.5;
+  float r = length(d) * 2.0;
+  if (r > 1.0) discard;
+  float a = 1.0 - r * r;
+  vec3 col = mix(uOld, uNew, smoothstep(0.05, 0.95, vW));
+  o = vec4(col * (a * vW * uAlpha), 1.0);
+}`;
+
+const G = {
+  gl: null, kind: 'none', err: null, attempts: [], lost: false,
+  prog: {}, U: {}, vaoFull: null, startedAt: 0
+};
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 300)); }
+  return sh;
+}
+function glProgram(gl, vs, fs, attribs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 300));
+  return p;
+}
+function glUniformLocs(gl, prog, names) { const u = {}; names.forEach((n) => { u[n] = gl.getUniformLocation(prog, n); }); return u; }
+
+function mkTrailGL(tr) {
+  const gl = G.gl;
+  if (!tr.vbo) { tr.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tr.vbo); gl.bufferData(gl.ARRAY_BUFFER, tr.data.byteLength, gl.DYNAMIC_DRAW); }
+  if (!tr.vao) {
+    tr.vao = gl.createVertexArray(); gl.bindVertexArray(tr.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, tr.vbo);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 16, 12);
+    gl.bindVertexArray(null);
+  }
+}
+function trailUploadAllGL(tr) {
+  if (!G.gl || G.kind !== 'webgl2') return;
+  const gl = G.gl; mkTrailGL(tr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, tr.vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, tr.data, gl.DYNAMIC_DRAW);
+  tr.upSeq = tr.total;
+}
+function trailFlushGL(tr) {
+  if (!G.gl || G.kind !== 'webgl2' || !tr.vbo) return;
+  const gl = G.gl;
+  let from = tr.upSeq, to = tr.total;
+  if (to <= from) return;
+  if (to - from > MAXP) from = to - MAXP;
+  gl.bindBuffer(gl.ARRAY_BUFFER, tr.vbo);
+  while (from < to) {
+    const start = from % MAXP;
+    const chunk = Math.min(to - from, MAXP - start);
+    gl.bufferSubData(gl.ARRAY_BUFFER, start * 16, tr.data.subarray(start * 4, (start + chunk) * 4));
+    from += chunk;
+  }
+  tr.upSeq = to;
+}
+
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_FULL, FS_BG, null);
+    G.prog.pts = glProgram(gl, VS_PTS, FS_PTS, ['aPos', 'aT']);
+    G.U.bg = glUniformLocs(gl, G.prog.bg, ['uW', 'uH']);
+    G.U.pts = glUniformLocs(gl, G.prog.pts, ['uR', 'uU', 'uF', 'uCenter', 'uScale', 'uCx', 'uCy', 'uHalf', 'uD0', 'uNow', 'uAge', 'uDpr', 'uW', 'uH', 'uSz', 'uGain', 'uOld', 'uNew', 'uAlpha']);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    G.vaoFull = gl.createVertexArray();
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true; G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 240); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+
+/* the camera basis (world → screen, normalised by the auto-fit view) */
+const CAMB = { R: [1, 0, 0], U: [0, 0, 1], F: [0, 1, 0] };
+function updateBasis() {
+  const az = S.cam.azim, el = S.cam.elev;
+  const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+  CAMB.R[0] = ca; CAMB.R[1] = -sa; CAMB.R[2] = 0;
+  CAMB.U[0] = -se * sa; CAMB.U[1] = -se * ca; CAMB.U[2] = ce;
+  CAMB.F[0] = -ce * sa; CAMB.F[1] = -ce * ca; CAMB.F[2] = -se;
+}
+/* project a world point to CSS pixels (returns false when outside the stage square) */
+const PJ = { x: 0, y: 0, k: 1, inside: false };
+function project(x, y, z) {
+  const v = S.view;
+  const qx = (x - v.cx) / v.sc, qy = (y - v.cy) / v.sc, qz = (z - v.cz) / v.sc;
+  const R = CAMB.R, U = CAMB.U, F = CAMB.F;
+  const sx = qx * R[0] + qy * R[1] + qz * R[2];
+  const sy = qx * U[0] + qy * U[1] + qz * U[2];
+  const dep = qx * F[0] + qy * F[1] + qz * F[2];
+  const k = D0 / Math.max(0.6, D0 + dep);
+  const half = L.sz * 0.40 * S.cam.zoom;
+  PJ.x = L.cx + sx * k * half; PJ.y = L.cy - sy * k * half; PJ.k = k;
+  const h = L.sz * 0.5 - 1;
+  PJ.inside = Math.abs(PJ.x - L.cx) <= h && Math.abs(PJ.y - L.cy) <= h;
+  return PJ.inside;
+}
+/* world point from a CSS tap on the stage (inverse of project at depth ≈ 0) */
+function unproject(cssX, cssY) {
+  const half = L.sz * 0.40 * S.cam.zoom;
+  const sx = (cssX - L.cx) / half, sy = -(cssY - L.cy) / half;
+  const R = CAMB.R, U = CAMB.U, F = CAMB.F, v = S.view;
+  return [v.cx + v.sc * (sx * R[0] + sy * U[0]), v.cy + v.sc * (sx * R[1] + sy * U[1]), v.cz + v.sc * (sx * R[2] + sy * U[2])];
+}
+
+function drawPointCloud(tr, uOld, uNew, uAlpha, gain, ageTau) {
+  const gl = G.gl; if (!gl || !tr.loaded || !tr.vao) return;
+  const u = G.U.pts;
+  gl.uniform3f(u.uOld, uOld[0], uOld[1], uOld[2]);
+  gl.uniform3f(u.uNew, uNew[0], uNew[1], uNew[2]);
+  gl.uniform1f(u.uAlpha, uAlpha * S.fade);
+  gl.uniform1f(u.uNow, S.simTime);
+  gl.uniform1f(u.uAge, ageTau);
+  gl.uniform1f(u.uGain, gain || 1);
+  gl.bindVertexArray(tr.vao);
+  gl.drawArrays(gl.POINTS, 0, tr.loaded);
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  updateBasis();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  // background
+  gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform1f(G.U.bg.uW, S.w); gl.uniform1f(G.U.bg.uH, S.h);
+  gl.bindVertexArray(G.vaoFull);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (S.mode === 'section' || !L.valid) return;
+  // point clouds
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(G.prog.pts);
+  const u = G.U.pts;
+  gl.uniform3f(u.uR, CAMB.R[0], CAMB.R[1], CAMB.R[2]);
+  gl.uniform3f(u.uU, CAMB.U[0], CAMB.U[1], CAMB.U[2]);
+  gl.uniform3f(u.uF, CAMB.F[0], CAMB.F[1], CAMB.F[2]);
+  gl.uniform3f(u.uCenter, S.view.cx, S.view.cy, S.view.cz);
+  gl.uniform1f(u.uScale, S.view.sc);
+  gl.uniform1f(u.uCx, L.cx); gl.uniform1f(u.uCy, L.cy);
+  gl.uniform1f(u.uHalf, L.sz * 0.40 * S.cam.zoom);
+  gl.uniform1f(u.uD0, D0);
+  gl.uniform1f(u.uDpr, S.dpr);
+  gl.uniform1f(u.uW, S.w); gl.uniform1f(u.uH, S.h);
+  gl.uniform1f(u.uSz, L.sz);
+  if (S.mode === 'attractor') {
+    trailFlushGL(TR.main);
+    drawPointCloud(TR.main, [0.50, 0.40, 0.30], [0.95, 0.92, 0.86], 0.66, 1.0, AGE_T);
+  } else {
+    trailFlushGL(TR.a); trailFlushGL(TR.b);
+    drawPointCloud(TR.a, [0.44, 0.40, 0.34], [0.95, 0.92, 0.86], 0.52, 1.0, 6.0);
+    drawPointCloud(TR.b, [0.46, 0.32, 0.20], [0.80, 0.60, 0.38], 0.58, 1.0, 6.0);
+  }
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CANVAS2D FALLBACK — the same orbits, drawn as full-resolution dots on a 2D canvas
+   ═══════════════════════════════════════════════════════════════════════════ */
+let bgCv = null, bgKey = '';
+let bulkCv = null, bctx = null, bulkSize = 0, bulkDirty = true;
+let secBulkCv = null, secBulkCtx = null;
+
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  g.fillStyle = '#0A0908'; g.fillRect(0, 0, S.w, S.h);
+  const gr = g.createRadialGradient(S.w / 2, S.h * 0.44, 0, S.w / 2, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function ensureBulk() {
+  const px = Math.max(64, Math.min(1100, Math.round(L.sz * S.dpr)));
+  if (!bulkCv) { bulkCv = document.createElement('canvas'); bctx = bulkCv.getContext('2d'); }
+  if (bulkSize !== px) { bulkCv.width = px; bulkCv.height = px; bulkSize = px; bulkDirty = true; }
+  return px;
+}
+function splatTrail(tr, oldCol, newCol, alpha, ageTau, px) {
+  // layered Path2D build: 4 brightness layers by age weight
+  const layers = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+  const sizes = [1.15, 1.7, 2.3, 3.0];
+  const n = tr.loaded, cap = MAXP, head = tr.head;
+  for (let k = 0; k < n; k++) {
+    const idx = (head - n + k + cap * 2) % cap, o = idx * 4;
+    const x = tr.data[o], y = tr.data[o + 1], z = tr.data[o + 2], t = tr.data[o + 3];
+    if (!project(x, y, z)) continue;
+    const age = Math.max(0, S.simTime - t);
+    const w = 0.16 + 0.84 * Math.exp(-age / ageTau);
+    const li = w < 0.3 ? 0 : (w < 0.6 ? 1 : (w < 0.85 ? 2 : 3));
+    const bx = (PJ.x - L.sx) / L.sz * px, by = (PJ.y - L.sy) / L.sz * px;
+    const s = sizes[li] * Math.max(0.7, S.dpr * 0.8);
+    layers[li].rect(bx - s / 2, by - s / 2, s, s);
+  }
+  for (let li = 0; li < 4; li++) {
+    const f = (li + 0.5) / 4;
+    const r = Math.round((oldCol[0] + (newCol[0] - oldCol[0]) * f) * 255);
+    const g = Math.round((oldCol[1] + (newCol[1] - oldCol[1]) * f) * 255);
+    const b = Math.round((oldCol[2] + (newCol[2] - oldCol[2]) * f) * 255);
+    bctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * (0.45 + 0.55 * f)).toFixed(3) + ')';
+    bctx.fill(layers[li]);
+  }
+}
+function rebuildBulk() {
+  const px = ensureBulk(); if (!bctx) return;
+  bctx.setTransform(1, 0, 0, 1, 0, 0);
+  bctx.clearRect(0, 0, px, px);
+  if (!L.valid) { bulkDirty = false; return; }
+  updateBasis();
+  if (S.mode === 'attractor') splatTrail(TR.main, [0.50, 0.40, 0.30], [0.95, 0.92, 0.86], 0.55, AGE_T, px);
+  else if (S.mode === 'twin') {
+    splatTrail(TR.a, [0.44, 0.40, 0.34], [0.95, 0.92, 0.86], 0.50, 6.0, px);
+    splatTrail(TR.b, [0.46, 0.32, 0.20], [0.80, 0.60, 0.38], 0.56, 6.0, px);
+  }
+  bulkDirty = false;
+}
+function splatOne2D(x, y, z, t, col, alpha, ageTau, px) {
+  if (!bctx || !project(x, y, z)) return;
+  const age = Math.max(0, S.simTime - t);
+  const w = 0.16 + 0.84 * Math.exp(-age / ageTau);
+  const bx = (PJ.x - L.sx) / L.sz * px, by = (PJ.y - L.sy) / L.sz * px;
+  const s = (1.2 + 1.8 * w) * Math.max(0.75, S.dpr * 0.8);
+  bctx.fillStyle = 'rgba(' + Math.round(col[0] * 255) + ',' + Math.round(col[1] * 255) + ',' + Math.round(col[2] * 255) + ',' + (alpha * (0.2 + 0.8 * w)).toFixed(3) + ')';
+  bctx.fillRect(bx - s / 2, by - s / 2, s, s);
+}
+function drawHead2D(c) {
+  // the bright live head, on the visible canvas (the bulk canvas only holds older splats)
+  const HEAD = 160, px = bulkSize || 1;
+  const draw = (tr, col, alpha, ageTau) => {
+    const n = Math.min(tr.loaded, HEAD), cap = MAXP, head = tr.head;
+    for (let k = 0; k < n; k++) {
+      const idx = (head - n + k + cap * 2) % cap, o = idx * 4;
+      if (!project(tr.data[o], tr.data[o + 1], tr.data[o + 2])) continue;
+      const f = (k + 1) / n;
+      const w = 0.3 + 0.7 * f;
+      const s = (1.1 + 1.5 * w) * Math.max(0.8, S.dpr * 0.8);
+      c.fillStyle = 'rgba(' + Math.round(col[0] * 255) + ',' + Math.round(col[1] * 255) + ',' + Math.round(col[2] * 255) + ',' + (alpha * w).toFixed(3) + ')';
+      c.fillRect(PJ.x - s / 2, PJ.y - s / 2, s, s);
+    }
+  };
+  if (S.mode === 'attractor') draw(TR.main, [0.95, 0.92, 0.86], 0.8);
+  else { draw(TR.a, [0.95, 0.92, 0.86], 0.8); draw(TR.b, [0.85, 0.65, 0.42], 0.85); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.drawImage(bgCv, 0, 0, S.w, S.h);
+  if (S.mode !== 'section' && L.valid) {
+    if (bulkDirty) rebuildBulk();
+    c.imageSmoothingEnabled = true;
+    if (bulkCv && bulkSize) c.drawImage(bulkCv, L.sx, L.sy, L.sz, L.sz);
+    drawHead2D(c);
+  }
+  paintOverlay(c);
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null; G.prog = {}; G.lost = true;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bulkDirty = true; bgKey = ''; secBulkStamp = '';
+    sizeCanvas(); measureUI(); planLayouts();
+    if (S.ready) rebuildAll();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIMULATION — pre-rolls, live stepping, classification
+   ═══════════════════════════════════════════════════════════════════════════ */
+let pvPrev = 0, pvPrev2 = 0;
+function pushMax(v) { MAXQ_ARR.push(v); if (MAXQ_ARR.length > MAXQ) MAXQ_ARR.splice(0, MAXQ_ARR.length - MAXQ); }
+function initStateFromIC() { const C = sysCfg(); V[0] = C.ic[0]; V[1] = C.ic[1]; V[2] = C.ic[2]; }
+
+function fitViewTrail(tr) {
+  const n = tr.loaded, head = tr.head;
+  let lo0 = Infinity, lo1 = Infinity, lo2 = Infinity, hi0 = -Infinity, hi1 = -Infinity, hi2 = -Infinity;
+  for (let k = 0; k < n; k += 3) {
+    const o = ((head - n + k + MAXP * 2) % MAXP) * 4;
+    const x = tr.data[o], y = tr.data[o + 1], z = tr.data[o + 2];
+    if (x < lo0) lo0 = x; if (x > hi0) hi0 = x;
+    if (y < lo1) lo1 = y; if (y > hi1) hi1 = y;
+    if (z < lo2) lo2 = z; if (z > hi2) hi2 = z;
+  }
+  if (!isFinite(lo0)) return;
+  const C = sysCfg();
+  const half = Math.max(hi0 - lo0, hi1 - lo1, hi2 - lo2) / 2;
+  const sc = Math.max(half * 1.12, C.scDef * 0.16);
+  S.tview.cx = (lo0 + hi0) / 2; S.tview.cy = (lo1 + hi1) / 2; S.tview.cz = (lo2 + hi2) / 2; S.tview.sc = sc;
+  if (G.kind !== 'webgl2') snapView(); else if (!S.viewInit) { snapView(); S.viewInit = true; }
+}
+function snapView() {
+  S.view.cx = S.tview.cx; S.view.cy = S.tview.cy; S.view.cz = S.tview.cz; S.view.sc = S.tview.sc;
+  bulkDirty = true;
+}
+function fitViewPoint(x, y, z, halfMin) { /* unused fallback */ }
+
+function buildAttractor(quick) {
+  const C = sysCfg(); const dt = C.dt; SID = C.id;
+  initStateFromIC(); S.simTime = 0;
+  const warm = Math.round(C.warm / dt);
+  for (let i = 0; i < warm; i++) stepV(V, S.param, dt);
+  S.simTime = warm * dt;
+  trailReset(TR.main); ringReset(SIG); MAXQ_ARR.length = 0;
+  let pv = V[C.peak], pv2 = pv;
+  pvPrev = pv; pvPrev2 = pv;
+  const NPTS = quick ? Math.round(MAXP / 3) : MAXP;
+  for (let i = 0; i < NPTS; i++) {
+    stepV(V, S.param, dt); S.simTime += dt;
+    const cur = V[C.peak];
+    trailPush(TR.main, V[0], V[1], V[2], S.simTime);
+    if (pv > pv2 && pv > cur) pushMax(pv);
+    pv2 = pv; pv = cur;
+    ringPush(SIG, S.simTime, cur);
+  }
+  pvPrev2 = pv2; pvPrev = pv;
+  S.acc = 0; S.speed = speedOf(V, S.param);
+  S.viewInit = false;
+  fitViewTrail(TR.main);
+  if (G.kind === 'webgl2') trailUploadAllGL(TR.main); else bulkDirty = true;
+  classify(); computeRead();
+}
+
+function secIdx(i) { return (SEC.head - SEC.n + i + SEC_CAP * 2) % SEC_CAP; }
+function secPush(u, v, t) {
+  const tau = SEC.prevT >= 0 ? (t - SEC.prevT) : 0;
+  SEC.prevT = t;
+  const h = SEC.head;
+  SEC.u[h] = u; SEC.v[h] = v; SEC.tau[h] = tau;
+  SEC.head = (h + 1) % SEC_CAP; if (SEC.n < SEC_CAP) SEC.n++;
+  SEC.dirty = true;
+}
+function fitSec() {
+  if (SEC.n < 1) return;
+  let minU = Infinity, maxU = -Infinity, minV = Infinity, maxV = -Infinity;
+  for (let i = 0; i < SEC.n; i++) { const k = secIdx(i); const u = SEC.u[k], v = SEC.v[k]; if (u < minU) minU = u; if (u > maxU) maxU = u; if (v < minV) minV = v; if (v > maxV) maxV = v; }
+  const half = Math.max(maxU - minU, maxV - minV) / 2 * 1.12;
+  SEC.tv.cx = (minU + maxU) / 2; SEC.tv.cy = (minV + maxV) / 2; SEC.tv.half = Math.max(half, 1e-6);
+  if (!SEC.fitted) { SEC.view.cx = SEC.tv.cx; SEC.view.cy = SEC.tv.cy; SEC.view.half = SEC.tv.half; SEC.fitted = true; }
+}
+function buildSection(quick) {
+  const C = sysCfg(); const dt = 0.01; SID = C.id;
+  initStateFromIC(); S.simTime = 0;
+  const warm = Math.round(C.warmS / dt);
+  for (let i = 0; i < warm; i++) stepV(V, S.param, dt);
+  S.simTime = warm * dt;
+  SEC.n = 0; SEC.head = 0; SEC.prevT = -1; SEC.liveN = 0; SEC.lastPulse = -9; SEC.dirty = true; SEC.fitted = false;
+  const steps = quick ? Math.round(C.sectSteps * 0.3) : C.sectSteps;
+  const z0 = S.z0;
+  let pz = V[2];
+  for (let i = 0; i < steps; i++) {
+    stepV(V, S.param, dt); S.simTime += dt;
+    const cz = V[2];
+    if (pz < z0 && cz >= z0) secPush(V[0], V[1], S.simTime);
+    pz = cz;
+  }
+  fitSec();
+  S.acc = 0; S.speed = speedOf(V, S.param); computeRead();
+}
+
+function resetTwin() {
+  const C = sysCfg(); const dt = C.dt; SID = C.id;
+  initStateFromIC(); S.simTime = 0;
+  const warm = Math.round(C.warmTW / dt);
+  let lo0 = Infinity, lo1 = Infinity, lo2 = Infinity, hi0 = -Infinity, hi1 = -Infinity, hi2 = -Infinity;
+  for (let i = 0; i < warm; i++) {
+    stepV(V, S.param, dt); S.simTime += dt;
+    if (i > warm * 0.45) {
+      const x = V[0], y = V[1], z = V[2];
+      if (x < lo0) lo0 = x; if (x > hi0) hi0 = x; if (y < lo1) lo1 = y; if (y > hi1) hi1 = y; if (z < lo2) lo2 = z; if (z > hi2) hi2 = z;
+    }
+  }
+  let sc = C.scDef;
+  if (isFinite(lo0)) sc = Math.max(Math.max(hi0 - lo0, hi1 - lo1, hi2 - lo2) / 2 * 1.12, C.scDef * 0.16);
+  S.tview.cx = (lo0 + hi0) / 2; S.tview.cy = (lo1 + hi1) / 2; S.tview.cz = (lo2 + hi2) / 2; S.tview.sc = sc;
+  if (G.kind !== 'webgl2') snapView(); else if (!S.viewInit) { snapView(); S.viewInit = true; }
+  VA[0] = V[0]; VA[1] = V[1]; VA[2] = V[2];
+  const d0 = Math.pow(10, S.logn); TW.delta0 = d0;
+  const k = TW.restarts;
+  let dx = Math.cos(k * 1.7 + 0.4), dy = Math.sin(k * 1.3 + 1.1) * 0.7, dz = 0.4 * Math.cos(k * 0.9 + 2.0);
+  const dn = Math.hypot(dx, dy, dz) || 1; dx /= dn; dy /= dn; dz /= dn;
+  VB[0] = VA[0] + d0 * dx; VB[1] = VA[1] + d0 * dy; VB[2] = VA[2] + d0 * dz;
+  TW.t = 0; TW.stepN = 0; TW.crossed = false; TW.tCross = 0; TW.lamEst = 0; TW.dSat = 0.04 * sc; TW.d = d0;
+  ringReset(TW.samples); ringReset(TW.sigA); ringReset(TW.sigB);
+  trailReset(TR.a); trailReset(TR.b);
+  if (G.kind === 'webgl2') { trailUploadAllGL(TR.a); trailUploadAllGL(TR.b); } else bulkDirty = true;
+  S.acc = 0; computeRead();
+  TW.restarts++;
+}
+
+function classify() {
+  const C = sysCfg();
+  const n = MAXQ_ARR.length;
+  let lo = Infinity, hi = -Infinity;
+  const k0 = Math.max(0, SIG.loaded - 500);
+  for (let i = k0; i < SIG.loaded; i++) { const v = ringAt(SIG, 1, i); if (v < lo) lo = v; if (v > hi) hi = v; }
+  const spread = SIG.loaded >= 2 ? (hi - lo) : 0;
+  const sc = S.tview.sc || S.view.sc || C.scDef;
+  if (n < 10 || spread < 0.004 * sc) { S.status = { kind: 'fixed', n: 0 }; return; }
+  const K = Math.min(n, 240);
+  let mlo = Infinity, mhi = -Infinity;
+  for (let i = n - K; i < n; i++) { const v = MAXQ_ARR[i]; if (v < mlo) mlo = v; if (v > mhi) mhi = v; }
+  const rng = mhi - mlo;
+  if (rng <= 0) { S.status = { kind: 'periodic', n: 1 }; return; }
+  // periodicity: the sequence repeats with period p ≤ 8 — compare each maximum to the one p steps before it
+  const W = Math.min(K - 1, 72);
+  let per = 0;
+  for (let pp = 1; pp <= 8; pp++) {
+    if (K < pp + 8) break;
+    let s = 0, c = 0;
+    for (let i = n - W; i < n; i++) { if (i - pp >= n - K) { s += Math.abs(MAXQ_ARR[i] - MAXQ_ARR[i - pp]); c++; } }
+    if (c >= 8 && s / c < rng * 0.02) { per = pp; break; }
+  }
+  if (per > 0) S.status = { kind: 'periodic', n: per };
+  else S.status = { kind: 'chaos', n: 0 };
+}
+
+function computeRead() {
+  if (S.mode === 'twin') {
+    const span = Math.max(0.2, Math.log10(Math.max(TW.dSat / TW.delta0, 1.0001)));
+    const lvl = clamp01(Math.log10(Math.max(TW.d, TW.delta0) / TW.delta0) / span);
+    S.read.lvl = lvl; S.read.spread = lvl; S.read.beat = 0.35 + 5.2 * lvl;
+  } else {
+    const C = sysCfg();
+    const lvl = clamp01(S.speed / (C.vref * 1.6));
+    S.read.lvl = lvl; S.read.spread = 0; S.read.beat = 0.25 + 3.6 * lvl;
+  }
+}
+
+function liveStep() {
+  const C = sysCfg(); const dt = C.dt;
+  if (S.mode === 'attractor') {
+    stepV(V, S.param, dt); S.simTime += dt;
+    const cur = V[C.peak];
+    if (pvPrev > pvPrev2 && pvPrev > cur) pushMax(pvPrev);
+    pvPrev2 = pvPrev; pvPrev = cur;
+    trailPush(TR.main, V[0], V[1], V[2], S.simTime);
+    ringPush(SIG, S.simTime, cur);
+    S.speed = speedOf(V, S.param);
+    if (G.kind !== 'webgl2') { const px = ensureBulk(); splatOne2D(V[0], V[1], V[2], S.simTime, [0.93, 0.90, 0.84], 0.5, AGE_T, px); }
+  } else if (S.mode === 'section') {
+    const z0 = S.z0, pz = V[2];
+    stepV(V, S.param, dt); S.simTime += dt;
+    if (pz < z0 && V[2] >= z0) {
+      secPush(V[0], V[1], S.simTime); SEC.liveN++; SEC.lastPulse = S.T;
+      if (SND.on) {
+        const u = SEC.u[(SEC.head - 1 + SEC_CAP) % SEC_CAP];
+        const rel = (u - SEC.tv.cx) / (SEC.tv.half || 1);
+        SND.glass(392 * Math.pow(2, clamp(rel, -1, 1) * 0.5), 0.020, clamp(rel, -0.8, 0.8), 0.5, 0);
+      }
+    }
+    S.speed = speedOf(V, S.param);
+  } else {
+    stepV(VA, S.param, dt); stepV(VB, S.param, dt);
+    TW.t += dt; S.simTime += dt;
+    trailPush(TR.a, VA[0], VA[1], VA[2], S.simTime);
+    trailPush(TR.b, VB[0], VB[1], VB[2], S.simTime);
+    const dx = VB[0] - VA[0], dy = VB[1] - VA[1], dz = VB[2] - VA[2];
+    TW.d = Math.hypot(dx, dy, dz);
+    if ((TW.stepN & 1) === 0) {
+      ringPush(TW.samples, TW.t, Math.max(-14, Math.log10(Math.max(TW.d, 1e-14))));
+      ringPush(TW.sigA, TW.t, VA[C.sig]);
+      ringPush(TW.sigB, TW.t, VB[C.sig]);
+    }
+    TW.stepN++;
+    if (!TW.crossed && TW.d >= TW.dSat) {
+      TW.crossed = true; TW.tCross = TW.t; TW.lamEst = Math.log(TW.dSat / TW.delta0) / TW.tCross;
+      if (SND.on) SND.chord(0.032, 0, 1);
+    }
+    if (G.kind !== 'webgl2') {
+      const px = ensureBulk();
+      splatOne2D(VA[0], VA[1], VA[2], S.simTime, [0.93, 0.90, 0.84], 0.46, 6.0, px);
+      splatOne2D(VB[0], VB[1], VB[2], S.simTime, [0.80, 0.60, 0.38], 0.52, 6.0, px);
+    }
+    if (TW.t >= TW_LIMIT) resetTwin();
+    S.speed = 0;
+  }
+  computeRead();
+}
+
+function rebuildAll() {
+  if (S.mode === 'attractor') buildAttractor();
+  else if (S.mode === 'section') buildSection(false);
+  else resetTwin();
+  paintStatic();
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintDrawerUI(); paintMainUI();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAY — shared by WebGL2 (on #ink) and Canvas2D
+   ═══════════════════════════════════════════════════════════════════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.stroke();
+}
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '500 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.max(w1, w2) + 26, h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.88)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx; ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  if (S.mode === 'section') paintSectionStage(ctx); else paintCloudStage(ctx);
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+function drawTriad(ctx, x, y) {
+  const R = CAMB.R, U = CAMB.U, len = 15;
+  const axes = [
+    [1, 0, 0, 'x', 'rgba(198,157,107,.92)'],
+    [0, 1, 0, 'y', 'rgba(180,174,164,.85)'],
+    [0, 0, 1, 'z', 'rgba(236,231,219,.9)']
+  ];
+  for (let i = 0; i < 3; i++) {
+    const ax = axes[i];
+    const dx = (ax[0] * R[0] + ax[1] * R[1] + ax[2] * R[2]) * len;
+    const dy = -(ax[0] * U[0] + ax[1] * U[1] + ax[2] * U[2]) * len;
+    hline(ctx, x, y, x + dx, y + dy, ax[4], 1.3);
+    tmono(ctx, ax[3], x + dx * 1.38, y + dy * 1.38 + 2.6, 7.2, ax[4], 'center');
+  }
+}
+
+function paintCloudStage(ctx) {
+  const C = sysCfg(); const small = S.w < 560 || L.sz < 300;
+  const top = L.sy, cx = L.cx, bot = L.sy + L.sz;
+  if (S.mode === 'attractor') {
+    let title, sub, accent = 'rgba(198,157,107,.62)';
+    if (S.status.kind === 'fixed') {
+      title = 'FIXED POINT · ' + C.label;
+      sub = small ? null : (C.ko + ' — 이 모수에서는 궤도가 한 점으로 말려든다');
+      accent = 'rgba(180,174,164,.55)';
+    } else if (S.status.kind === 'periodic') {
+      title = 'PERIODIC · 주기 ' + S.status.n;
+      sub = small ? null : (C.label + ' — 궤도가 ' + S.status.n + '겹 고리를 되풀이한다');
+      accent = 'rgba(180,174,164,.6)';
+    } else {
+      title = 'STRANGE ATTRACTOR · ' + C.label;
+      sub = small ? null : (C.pkeysym + ' ' + S.param.toFixed(C.pdec) + ' — λ₁ ' + C.lam.toFixed(3) + ' · ' + C.ko + '의 끌개');
+    }
+    chip(ctx, cx, top + 9, title, sub, accent);
+  } else {
+    const delta = fmtDelta(S.logn);
+    const title = 'TWIN ORBITS · δ₀ ' + delta;
+    const sub = small ? null : ('|Δ| ' + fmtSci(TW.d) + ' · t ' + TW.t.toFixed(1) + ' t.u.' + (TW.crossed ? (' · t* ' + TW.tCross.toFixed(1) + ' · λ ≈ ' + TW.lamEst.toFixed(3)) : ''));
+    chip(ctx, cx, top + 9, title, sub, 'rgba(198,157,107,.62)');
+  }
+  // legend bottom-left
+  const lx = L.sx + 14, ly = bot - 16;
+  if (S.mode === 'attractor') {
+    ctx.fillStyle = 'rgba(240,235,224,.92)'; ctx.fillRect(lx, ly - 7, 9, 9);
+    tmono(ctx, '지금', lx + 14, ly, 8.5, INK2);
+    ctx.fillStyle = 'rgba(150,116,86,.85)'; ctx.fillRect(lx, ly + 7, 9, 9);
+    tmono(ctx, '오래 전', lx + 14, ly + 14, 8.5, INK2);
+  } else {
+    ctx.fillStyle = 'rgba(240,235,224,.92)'; ctx.fillRect(lx, ly - 7, 9, 9);
+    tmono(ctx, 'A', lx + 14, ly, 8.5, INK2);
+    ctx.fillStyle = 'rgba(198,157,107,.95)'; ctx.fillRect(lx, ly + 7, 9, 9);
+    tmono(ctx, 'B', lx + 14, ly + 14, 8.5, INK2);
+  }
+  // scale bar — a round number of world units
+  const halfPx = L.sz * 0.40 * S.cam.zoom;
+  const unitsPerCss = S.view.sc / halfPx;
+  const step = niceStep(L.sz * 0.16 * unitsPerCss, 1);
+  const barPx = step / unitsPerCss;
+  if (barPx > 6 && barPx < L.sz * 0.6) {
+    const bx = cx, by = bot - 18;
+    hline(ctx, bx - barPx / 2, by, bx + barPx / 2, by, 'rgba(236,231,219,.42)', 1);
+    hline(ctx, bx - barPx / 2, by - 4, bx - barPx / 2, by + 4, 'rgba(236,231,219,.42)', 1);
+    hline(ctx, bx + barPx / 2, by - 4, bx + barPx / 2, by + 4, 'rgba(236,231,219,.42)', 1);
+    tmono(ctx, (step >= 1 ? String(Math.round(step)) : String(+step.toFixed(2))) + ' units', cx, by - 8, 9, INK3, 'center');
+  }
+  drawTriad(ctx, L.sx + L.sz - 30, bot - 32);
+}
+
+/* ── section stage ── */
+function secBox() { const side = Math.max(60, L.sz - 58); return { x: L.sx + 34, y: L.sy + 40, side }; }
+let secStatKey = -1, secStat = { mean: 0, min: 0, max: 0, n: 0 };
+function secStats() {
+  if (secStatKey === SEC.n) return secStat;
+  secStatKey = SEC.n;
+  let s = 0, cnt = 0, lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < SEC.n; i++) {
+    const k = secIdx(i), t = SEC.tau[k];
+    if (t > 0) { s += t; cnt++; if (t < lo) lo = t; if (t > hi) hi = t; }
+  }
+  if (!cnt) { lo = 0; hi = 1; }
+  secStat = { mean: cnt ? s / cnt : 0, min: lo, max: hi, n: SEC.n };
+  return secStat;
+}
+let secBulkStamp = '';
+function rebuildSecBulkIfNeeded(box) {
+  const px = Math.max(120, Math.min(1100, Math.round(box.side * S.dpr)));
+  const key = SEC.n + '|' + SEC.view.cx.toFixed(3) + '|' + SEC.view.cy.toFixed(3) + '|' + SEC.view.half.toFixed(4) + '|' + px;
+  if (key === secBulkStamp && secBulkCv) return;
+  secBulkStamp = key;
+  if (!secBulkCv) { secBulkCv = document.createElement('canvas'); secBulkCtx = secBulkCv.getContext('2d'); }
+  secBulkCv.width = px; secBulkCv.height = px;
+  const g = secBulkCtx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
+  if (!SEC.n) return;
+  const v = SEC.view, span = v.half * 2;
+  const dot = Math.max(1.2, Math.min(2.4, px / 380));
+  g.fillStyle = 'rgba(236,231,219,.62)';
+  // bulk path (all but the newest 8) then the newest few brighter
+  const oldPath = new Path2D(), newPath = new Path2D();
+  const cut = Math.max(0, SEC.n - 8);
+  for (let i = 0; i < SEC.n; i++) {
+    const k = secIdx(i);
+    const bx = (SEC.u[k] - (v.cx - v.half)) / span * px;
+    const by = px - (SEC.v[k] - (v.cy - v.half)) / span * px;
+    if (bx < -4 || by < -4 || bx > px + 4 || by > px + 4) continue;
+    if (i < cut) oldPath.rect(bx - dot / 2, by - dot / 2, dot, dot); else newPath.rect(bx - dot / 2, by - dot / 2, dot, dot);
+  }
+  g.fillStyle = 'rgba(236,231,219,.58)'; g.fill(oldPath);
+  g.fillStyle = 'rgba(236,231,219,.96)'; g.fill(newPath);
+}
+function paintSectionStage(ctx) {
+  const C = sysCfg(); const small = S.w < 560 || L.sz < 300;
+  const box = secBox();
+  const v = SEC.view, span = v.half * 2;
+  const X = (u) => box.x + (u - (v.cx - v.half)) / span * box.side;
+  const Y = (vv) => box.y + box.side - (vv - (v.cy - v.half)) / span * box.side;
+  const step = niceStep(span, 5), dec = tickDec(step);
+  const uTicks = [], vTicks = [];
+  for (let u = Math.ceil((v.cx - v.half) / step) * step; u <= v.cx + v.half + step * 1e-6; u += step) uTicks.push(u);
+  for (let w = Math.ceil((v.cy - v.half) / step) * step; w <= v.cy + v.half + step * 1e-6; w += step) vTicks.push(w);
+  // grid
+  ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.side, box.side); ctx.clip();
+  for (let i = 0; i < uTicks.length; i++) { const px = X(uTicks[i]); hline(ctx, px, box.y, px, box.y + box.side, Math.abs(uTicks[i]) < step * 0.01 ? 'rgba(236,231,219,.20)' : HAIR_S, 1); }
+  for (let i = 0; i < vTicks.length; i++) { const py = Y(vTicks[i]); hline(ctx, box.x, py, box.x + box.side, py, Math.abs(vTicks[i]) < step * 0.01 ? 'rgba(236,231,219,.20)' : HAIR_S, 1); }
+  // points
+  rebuildSecBulkIfNeeded(box);
+  if (secBulkCv) { ctx.imageSmoothingEnabled = true; ctx.drawImage(secBulkCv, box.x, box.y, box.side, box.side); }
+  // pulse at the latest live crossing
+  const age = S.T - SEC.lastPulse;
+  if (SEC.liveN > 0 && age >= 0 && age < 1.1) {
+    const k = (SEC.head - 1 + SEC_CAP) % SEC_CAP;
+    const px = X(SEC.u[k]), py = Y(SEC.v[k]);
+    const rr = 3 + age * 24, al = Math.max(0, 1 - age / 1.1);
+    ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(198,157,107,' + (0.85 * al * al).toFixed(3) + ')'; ctx.setLineDash([]); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 2.2, 0, TAU); ctx.fillStyle = 'rgba(198,157,107,' + (0.95 * al).toFixed(3) + ')'; ctx.fill();
+  }
+  // pulse where the orbit was restarted by a tap
+  const tAge = S.T - (SEC.tapT == null ? -9 : SEC.tapT);
+  if (SEC.tapK != null && tAge >= 0 && tAge < 1.2) {
+    const px = X(SEC.u[SEC.tapK]), py = Y(SEC.v[SEC.tapK]);
+    const rr = 4 + tAge * 22, al = Math.max(0, 1 - tAge / 1.2);
+    ctx.beginPath(); ctx.arc(px, py, rr, 0, TAU);
+    ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(236,231,219,' + (0.9 * al * al).toFixed(3) + ')'; ctx.setLineDash([]); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 2.4, 0, TAU); ctx.fillStyle = 'rgba(236,231,219,' + (0.95 * al).toFixed(3) + ')'; ctx.fill();
+  }
+  ctx.restore();
+  // ticks & labels
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1;
+  for (let i = 0; i < uTicks.length; i++) {
+    const px = X(uTicks[i]);
+    hline(ctx, px, box.y + box.side, px, box.y + box.side + 3, HAIR, 1);
+    tmono(ctx, uTicks[i].toFixed(dec), px, box.y + box.side + 12, 7.2, Math.abs(uTicks[i]) < step * 0.01 ? INK3 : INK4, 'center');
+  }
+  for (let i = 0; i < vTicks.length; i++) {
+    const py = Y(vTicks[i]);
+    hline(ctx, box.x - 3, py, box.x, py, HAIR, 1);
+    tmono(ctx, vTicks[i].toFixed(dec), box.x - 5, py + 2.5, 7.2, Math.abs(vTicks[i]) < step * 0.01 ? INK3 : INK4, 'right');
+  }
+  tmono(ctx, 'x', box.x + box.side, box.y + box.side + 12, 8, INK3, 'right');
+  tmono(ctx, 'y', box.x - 5, box.y + 8, 8, INK3, 'right');
+  // chip
+  const st = secStats();
+  const title = 'SECTION · z = ' + S.z0.toFixed(C.zdec);
+  const sub = small ? null : (fmtInt(SEC.n) + '번의 관통 · 평균 귀환 ' + st.mean.toFixed(2) + ' t.u. · ' + C.label);
+  chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+}
+
+/* ── panels ── */
+function paintPanel(ctx, p) {
+  ctx.save();
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+  if (p.kind === 'ts') panelTS(ctx, p);
+  else if (p.kind === 'peaks') panelPeaks(ctx, p);
+  else if (p.kind === 'retmap') panelRetmap(ctx, p);
+  else if (p.kind === 'tauhist') panelTauhist(ctx, p);
+  else if (p.kind === 'div') panelDiv(ctx, p);
+  else if (p.kind === 'twinsig') panelTwinSig(ctx, p);
+  ctx.restore();
+}
+function panelTS(ctx, r) {
+  const C = sysCfg(); const ch = C.sigName;
+  const last = SIG.loaded ? ringAt(SIG, 1, SIG.loaded - 1) : 0;
+  const inn = panelHead(ctx, r, 'TIME  ' + ch + '(t)', ch + ' ' + fmt(last, 2));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  const n = SIG.loaded; if (n < 2) return;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { const v = ringAt(SIG, 1, i); if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  const Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  hline(ctx, x0, Y((lo + hi) / 2), x1, Y((lo + hi) / 2), HAIR_S, 1);
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const px = x0 + i / (n - 1) * (x1 - x0), py = Y(ringAt(SIG, 1, i));
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(236,231,219,.86)'; ctx.setLineDash([]); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x1, Y(last), 2.0, 0, TAU); ctx.fillStyle = INK1; ctx.fill();
+  const spanT = ringAt(SIG, 0, n - 1) - ringAt(SIG, 0, 0);
+  tmono(ctx, '최근 ' + spanT.toFixed(0) + ' t.u.', x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, '지금', x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, fmt(hi, 1), x0, y0 + 7, 6.8, INK4, 'left');
+  tmono(ctx, fmt(lo, 1), x0, y1 - 2, 6.8, INK4, 'left');
+}
+function panelPeaks(ctx, r) {
+  const C = sysCfg(); const ch = C.peakName;
+  const n = MAXQ_ARR.length;
+  const inn = panelHead(ctx, r, 'RETURN MAP  ' + ch + 'ₙ₊₁ ← ' + ch + 'ₙ', 'n ' + fmtInt(n));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  if (n < 2) { tmono(ctx, '최댓값을 기다린다', x0, (y0 + y1) / 2, 8, INK4, 'left'); return; }
+  const K = Math.min(n, 1500);
+  const arr = MAXQ_ARR.slice(n - K);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < arr.length; i++) { if (arr[i] < lo) lo = arr[i]; if (arr[i] > hi) hi = arr[i]; }
+  if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const X = (v) => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  const Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  ctx.beginPath(); ctx.moveTo(X(lo), Y(lo)); ctx.lineTo(X(hi), Y(hi));
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(236,231,219,.16)'; ctx.setLineDash([]); ctx.stroke();
+  ctx.fillStyle = 'rgba(236,231,219,.78)';
+  for (let i = 1; i < arr.length; i++) ctx.fillRect(Math.round(X(arr[i - 1])), Math.round(Y(arr[i])), 1.6, 1.6);
+  tmono(ctx, fmt(lo, 1), x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, fmt(hi, 1), x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, ch + 'ₙ → ' + ch + 'ₙ₊₁', x1, y0 + 8, 7.0, INK4, 'right');
+}
+function panelRetmap(ctx, r) {
+  const C = sysCfg();
+  const n = SEC.n;
+  const inn = panelHead(ctx, r, 'RETURN MAP  xₙ₊₁ ← xₙ', 'n ' + fmtInt(n));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  if (n < 2) return;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { const u = SEC.u[secIdx(i)]; if (u < lo) lo = u; if (u > hi) hi = u; }
+  if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const X = (v) => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  const Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  ctx.beginPath(); ctx.moveTo(X(lo), Y(lo)); ctx.lineTo(X(hi), Y(hi));
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(236,231,219,.16)'; ctx.setLineDash([]); ctx.stroke();
+  ctx.fillStyle = 'rgba(236,231,219,.76)';
+  for (let i = 1; i < n; i++) {
+    const u0 = SEC.u[secIdx(i - 1)], u1 = SEC.u[secIdx(i)];
+    ctx.fillRect(Math.round(X(u0)), Math.round(Y(u1)), 1.6, 1.6);
+  }
+  const dec = Math.abs(hi - lo) >= 5 ? 0 : (Math.abs(hi - lo) >= 0.5 ? 2 : 3);
+  tmono(ctx, fmt(lo, dec), x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, fmt(hi, dec), x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, 'xₙ', x1, y0 + 8, 7.0, INK4, 'right');
+}
+function panelTauhist(ctx, r) {
+  const st = secStats();
+  const inn = panelHead(ctx, r, 'RETURN TIME  τ (t.u.)', 'τ̄ ' + st.mean.toFixed(2));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  const span = Math.max(1e-6, st.max - st.min);
+  const BINS = 26; const cnt = new Float32Array(BINS);
+  let total = 0;
+  for (let i = 0; i < SEC.n; i++) {
+    const t = SEC.tau[secIdx(i)]; if (!(t > 0)) continue;
+    const b = clamp(Math.floor((t - st.min) / span * (BINS - 1e-6)), 0, BINS - 1);
+    cnt[b]++; total++;
+  }
+  let mx = 0; for (let i = 0; i < BINS; i++) if (cnt[i] > mx) mx = cnt[i];
+  if (!total || mx <= 0) { tmono(ctx, '귀환을 기다린다', x0, (y0 + y1) / 2, 8, INK4, 'left'); return; }
+  const bw = (x1 - x0) / BINS;
+  ctx.fillStyle = 'rgba(198,157,107,.42)';
+  for (let i = 0; i < BINS; i++) {
+    if (!cnt[i]) continue;
+    const bh = Math.max(1.5, cnt[i] / mx * (y1 - y0) * 0.94);
+    ctx.fillRect(x0 + i * bw + 0.5, y1 - bh, Math.max(1, bw - 1.2), bh);
+  }
+  // mean marker
+  const pm = x0 + clamp01((st.mean - st.min) / span) * (x1 - x0);
+  hline(ctx, pm, y0 + 2, pm, y1, 'rgba(236,231,219,.8)', 1);
+  tmono(ctx, 'τ̄ ' + st.mean.toFixed(2), pm + 4, y0 + 10, 7.2, INK1, 'left');
+  const dec = span >= 5 ? 1 : 2;
+  tmono(ctx, st.min.toFixed(dec), x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, st.max.toFixed(dec), x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, '최빈 ' + fmtInt(mx) + '회', x1, y0 + 8, 7.0, INK4, 'right');
+}
+function panelDiv(ctx, r) {
+  const C = sysCfg(); const n = TW.samples.loaded;
+  const right = TW.crossed ? ('t* ' + TW.tCross.toFixed(1) + ' · λ ' + TW.lamEst.toFixed(3)) : ('t ' + TW.t.toFixed(1));
+  const inn = panelHead(ctx, r, 'DIVERGENCE  log₁₀|Δ(t)|', right);
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  if (n < 2) return;
+  const Tmax = Math.max(30, Math.ceil(TW.t / 10) * 10);
+  const logd0 = S.logn;
+  const yBot = logd0 - 0.8;
+  const yTop = Math.max(Math.log10(S.tview.sc) + 0.45, logd0 + 3.0);
+  const X = (t) => x0 + clamp01(t / Tmax) * (x1 - x0);
+  const Y = (ld) => y1 - clamp01((ld - yBot) / (yTop - yBot)) * (y1 - y0);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+  // decade gridlines
+  for (let d = Math.ceil(yBot); d <= Math.floor(yTop); d++) {
+    if (((d % 2) + 2) % 2 !== 0 && d !== 0) continue;
+    const py = Y(d);
+    hline(ctx, x0, py, x1, py, HAIR_S, 1);
+    tmono(ctx, '10' + (d < 0 ? '⁻' : '') + supNum(d), x0 + 2, py - 2.5, 6.6, INK4, 'left');
+  }
+  // reference slope λ₁
+  const k = C.lam / Math.LN10;
+  const tHit = (yTop - logd0) / k;
+  ctx.beginPath(); ctx.moveTo(X(0), Y(logd0)); ctx.lineTo(X(Math.min(Tmax, tHit)), Y(Math.min(yTop, logd0 + k * Math.min(Tmax, tHit))));
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(198,157,107,.55)'; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
+  // saturation line
+  const lSat = Math.log10(TW.dSat);
+  if (lSat > yBot && lSat < yTop) {
+    hline(ctx, x0, Y(lSat), x1, Y(lSat), 'rgba(180,174,164,.36)', 1);
+    tmono(ctx, 'd_sat', x1 - 2, Y(lSat) - 3, 6.8, INK3, 'right');
+  }
+  // curve
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const t = ringAt(TW.samples, 0, i), ld = ringAt(TW.samples, 1, i);
+    const px = X(t), py = Y(ld);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(236,231,219,.9)'; ctx.setLineDash([]); ctx.stroke();
+  // t* marker
+  if (TW.crossed) {
+    ctx.beginPath(); ctx.arc(X(TW.tCross), Y(lSat), 2.6, 0, TAU); ctx.fillStyle = BRONZE; ctx.fill();
+  }
+  ctx.restore();
+  tmono(ctx, '0', x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, Tmax + ' t.u.', x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, 'δ₀ = ' + fmtDelta(S.logn), x1, y0 + 8, 7.0, INK4, 'right');
+}
+function panelTwinSig(ctx, r) {
+  const C = sysCfg(); const ch = C.sigName;
+  const n = TW.sigA.loaded;
+  const inn = panelHead(ctx, r, 'TWIN  ' + ch + '(t)', 'A · B');
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2, y0 = inn.y + 2, y1 = inn.y + inn.h - 12;
+  if (n < 2) return;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const a = ringAt(TW.sigA, 1, i), b = ringAt(TW.sigB, 1, i);
+    if (a < lo) lo = a; if (a > hi) hi = a; if (b < lo) lo = b; if (b > hi) hi = b;
+  }
+  if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+  const Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  const drawTrace = (ring, col, lw) => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const px = x0 + i / (n - 1) * (x1 - x0), py = Y(ringAt(ring, 1, i));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.setLineDash([]); ctx.stroke();
+  };
+  drawTrace(TW.sigB, 'rgba(198,157,107,.78)', 1.0);
+  drawTrace(TW.sigA, 'rgba(236,231,219,.86)', 1.1);
+  const spanT = ringAt(TW.sigA, 0, n - 1) - ringAt(TW.sigA, 0, 0);
+  tmono(ctx, '최근 ' + spanT.toFixed(0) + ' t.u.', x0, y1 + 10, 7.2, INK4, 'left');
+  tmono(ctx, '지금', x1, y1 + 10, 7.2, INK4, 'right');
+  tmono(ctx, fmt(hi, 1), x0, y0 + 7, 6.8, INK4, 'left');
+  tmono(ctx, fmt(lo, 1), x0, y1 - 2, 6.8, INK4, 'left');
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const sysBtns = $$('#sysSeg button');
+const timeBtns = $$('#timeSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const paramRange = $('#paramRange'), paramVal = $('#paramVal'), paramLab = $('#paramLab'), paramUnit = $('#paramUnit'), paramSub = $('#paramSub');
+const zRange = $('#zRange'), zVal = $('#zVal'), zSub = $('#zSub');
+const lognRange = $('#lognRange'), lognVal = $('#lognVal');
+const btnPre1 = $('#btnPre1'), btnPre2 = $('#btnPre2');
+const btnOrbit = $('#btnOrbit'), btnViewReset = $('#btnViewReset');
+const sysNote = $('#sysNote'), paramNote = $('#paramNote'), zNote = $('#zNote'), twinNote = $('#twinNote'), timeNote = $('#timeNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+const ZRANGE_TXT = { lorenz: '2.5–47 (ρ 28)', rossler: '0.0–22.9', langford: '−0.37–1.85' };
+const COMMON_NOTE = '<b>공통</b> — 세 시스템 모두 3차원 자율계를 고정 걸음 RK4(dt 0.005)로 푼다. <b>LORENZ</b> σ 10 · β 8/3 · ρ 28(λ₁ ≈ 0.906, 카플란–요크 차원 2.06; ρ < 24.74에서 두 나선 초점), <b>RÖSSLER</b> a 0.2 · b 0.2 · c 5.7(λ₁ ≈ 0.069), <b>LANGFORD</b> a 0.95 · b 0.7 · c 0.6 · d 3.5 · e 0.25 · f 0.1(λ₁ ≈ 0.096 — 흔히 아이자와 끌개라 불린다). λ₁은 모두 같은 dt로 직접 잰 값이다. <b>ATTRACTOR</b> — 궤적을 점 48,000개로 오래 열어 둔 장노출. 새 점일수록 상아빛이고 오래된 점은 청동빛으로 가라앉는다. 판넬은 z(t)·x(t) 파형과 극댓값 귀환 지도다. 끌어서 돌리고, 누르면 시선이 초기화된다. <b>SECTION</b> — 평면 z = z₀를 아래에서 위로 지날 때만 점을 찍은 푸앵카레 단면. 이 모드에 들어오면 궤도를 길게 미리 적분해 수백–수천 번의 관통을 한 번에 채운다. 판넬은 귀환 지도 xₙ₊₁ ← xₙ과 귀환 시간 τ의 히스토그램. z₀ 슬라이더로 칼날을 올리고 내리면 단면과 지도가 함께 바뀌며, 단면 위의 점을 누르면 그 자리에서 궤도가 다시 출발한다. <b>TWIN</b> — 같은 궤도 위의 한 점을 δ₀만큼 비켜 세워 두 궤도를 나란히 적분한다. |Δ(t)|는 대략 δ₀·e^{λ₁ t}로 불어나고, d_sat = 0.04×화면 반지름에 닿는 시각을 t*라 적는다(λ 추정 = ln(d_sat/δ₀)/t*). 위 판넬은 log₁₀|Δ(t)|와 기울기 λ₁의 점선, 아래는 두 궤도의 파형이다. 끌어서 돌리고, 누르면 쌍둥이를 다시 놓는다. <b>소리</b> — Web Audio 자체 합성. 낮은 배음 위에서 두 음(110 Hz와 110 + b)의 맥놀이 b가 궤도의 빠르기(ATTRACTOR·SECTION)나 두 쌍둥이의 벌어짐(TWIN — 벌어질수록 어긋난다)을 따른다. 단면을 지날 때마다 위치에 맞는 맑은 음이 하나씩 울린다. <b>조작</b> — 방향키로 주 슬라이더, Shift+방향키로 ρ·c·a, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=section&amp;sys=rossler&amp;param=5.7&amp;z0=8&amp;logn=-6&amp;time=1&amp;note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let zNoteBase = '', twinNoteBase = '';
+function paintStatic() {
+  const C = sysCfg();
+  sysNote.textContent = C.sysNote;
+  paramNote.textContent = C.paramNote;
+  paramUnit.textContent = 'PARAM ' + C.pname;
+  paramSub.textContent = C.pmin + ' – ' + C.pmax;
+  paramLab.textContent = C.pkeysym;
+  paramRange.min = String(C.pmin); paramRange.max = String(C.pmax); paramRange.step = String(C.pstep);
+  paramRange.setAttribute('aria-label', '매개변수 ' + C.pname);
+  zRange.min = String(C.zmin); zRange.max = String(C.zmax); zRange.step = String(C.zstep);
+  zSub.textContent = C.zmin + ' – ' + C.zmax;
+  btnPre1.textContent = C.presets[0].label; btnPre2.textContent = C.presets[1].label;
+  sysBtns.forEach((b) => { const on = b.dataset.sys === S.sys; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  timeNote.textContent = '×1.0에서 궤도는 1초에 ' + (C.dt * C.rate).toFixed(1) + ' t.u. 흐른다(초당 ' + C.rate + '스텝, dt ' + C.dt + '). ×0.5는 그 절반, ×2.0은 두 배다. 궤적·단면·쌍둥이 모두 이 빠르기를 따르고, 소리의 박동도 함께 빨라진다.';
+  zNoteBase = '평면 z = z₀를 아래에서 위로 지날 때만 점을 찍는다. z₀를 움직이면 칼날이 끌개를 썰며 단면과 귀환 지도가 함께 바뀐다. SECTION 모드에서만 쓰이며(기본 ' + C.zdef + '), 이 시스템에서 z는 ' + ZRANGE_TXT[S.sys] + '를 오간다.';
+  twinNoteBase = 'δ₀는 두 궤도가 처음 벌어진 거리다(10의 거듭제곱). 거리 |Δ(t)|는 대략 δ₀·e^{λ₁t}로 불어나고, d_sat = 0.04×화면 반지름에 닿는 시각을 t*라 적는다. δ₀를 10배 줄이면 t*는 ln10/λ₁만큼 길어진다. TWIN 모드에서만 쓰인다.';
+  commonNote.innerHTML = COMMON_NOTE;
+}
+function paintDrawerUI() {
+  const C = sysCfg();
+  paramRange.value = String(clamp(S.param, C.pmin, C.pmax));
+  paramVal.textContent = S.param.toFixed(C.pdec); setRangeFill(paramRange);
+  zRange.value = String(S.z0); zVal.textContent = S.z0.toFixed(C.zdec); setRangeFill(zRange);
+  lognRange.value = String(S.logn); lognVal.textContent = S.logn.toFixed(1); setRangeFill(lognRange);
+  zNote.textContent = zNoteBase + ' 지금 z₀ = ' + S.z0.toFixed(C.zdec) + '.';
+  twinNote.textContent = twinNoteBase + ' 지금 δ₀ = ' + fmtDelta(S.logn) + '.';
+}
+function captionFor() {
+  const C = sysCfg();
+  if (S.mode === 'attractor') return { a: CAPS.attractor.a, b: C.capA };
+  if (S.mode === 'section') return { a: CAPS.section.a, b: C.capS };
+  return { a: CAPS.twin.a, b: C.capT };
+}
+let capCache = '';
+function refreshCaption() {
+  const c = captionFor(); const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const C = sysCfg(); const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'attractor') {
+    const st = S.status.kind === 'fixed' ? '고정점' : (S.status.kind === 'periodic' ? '주기 ' + S.status.n : '이상한 끌개');
+    if (compact) main = C.pkeysym + ' <b>' + S.param.toFixed(C.pdec) + '</b> · <b>' + st + '</b> · ' + fmtInt(TR.main.loaded) + '점';
+    else main = 'ATTRACTOR · ' + C.label + ' · ' + C.pkeysym + ' <b>' + S.param.toFixed(C.pdec) + '</b> · <b>' + st + '</b> · 점 <b>' + fmtInt(TR.main.loaded) + '</b> · |v| <b>' + S.speed.toFixed(1) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO ROTATE · TAP TO RESET VIEW';
+  } else if (S.mode === 'section') {
+    const st = secStats();
+    if (compact) main = 'z₀ <b>' + S.z0.toFixed(C.zdec) + '</b> · N <b>' + fmtInt(SEC.n) + '</b> · τ̄ <b>' + st.mean.toFixed(2) + '</b>';
+    else main = 'SECTION · ' + C.label + ' · z₀ <b>' + S.z0.toFixed(C.zdec) + '</b> · 관통 <b>' + fmtInt(SEC.n) + '</b> · τ̄ <b>' + st.mean.toFixed(2) + '</b> · τ <b>' + st.min.toFixed(2) + '–' + st.max.toFixed(2) + '</b>';
+    hint = compact ? 'TAP A POINT' : 'TAP A POINT TO RESTART · z₀ MOVES THE BLADE';
+  } else {
+    if (compact) main = 'δ₀ <b>' + fmtDelta(S.logn) + '</b> · |Δ| <b>' + fmtSci(TW.d) + '</b> · t <b>' + TW.t.toFixed(1) + '</b>';
+    else main = 'TWIN · ' + C.label + ' · δ₀ <b>' + fmtDelta(S.logn) + '</b> · |Δ| <b>' + fmtSci(TW.d) + '</b> · t <b>' + TW.t.toFixed(1) + '</b>' + (TW.crossed ? (' · t* <b>' + TW.tCross.toFixed(1) + '</b> · λ <b>' + TW.lamEst.toFixed(3) + '</b>') : '');
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO ROTATE · TAP TO RESEED TWINS';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  const C = sysCfg();
+  if (S.mode === 'attractor') return { v: (S.param - C.pmin) / (C.pmax - C.pmin), txt: S.param.toFixed(C.pdec), label: 'PARAM ' + C.pname, aria: '매개변수 ' + C.pname };
+  if (S.mode === 'section') return { v: (S.z0 - C.zmin) / (C.zmax - C.zmin), txt: S.z0.toFixed(C.zdec), label: 'SECTION z₀', aria: '단면의 높이' };
+  return { v: (S.logn - LOGN_MIN) / (LOGN_MAX - LOGN_MIN), txt: S.logn.toFixed(1), label: 'LOG₁₀ δ₀', aria: '처음 벌어진 거리 로그' };
+}
+function modeParam() { return clamp01(mainInfo().v); }
+function modeValText() { return mainInfo().txt; }
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintMainUI() {
+  mainRange.value = String(Math.round(modeParam() * 100));
+  paintMainVal();
+}
+function syncMainSlider() {
+  mainRange.value = String(Math.round(modeParam() * 100));
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach((b) => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnOrbit.classList.toggle('is-on', S.orbit);
+  btnOrbit.setAttribute('aria-pressed', S.orbit ? 'true' : 'false');
+  paintStatic();
+  mainSlab.textContent = info.label;
+  mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(modeParam() * 100));
+  mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+  paintDrawerUI();
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ── parameter setters & rebuild scheduling ── */
+let rebuildTimer = 0, lastQuickT = 0, lastGlassT = -9;
+function rebuildNow(quick) {
+  if (S.mode === 'attractor') buildAttractor(quick);
+  else if (S.mode === 'section') buildSection(quick);
+  else resetTwin();
+  hudCache = ''; capCache = '';
+  refreshCaption(); refreshHud(); paintDrawerUI(); paintMainVal();
+  if (SND.on && S.tau - lastGlassT > 0.09) { lastGlassT = S.tau; SND.glass(340 + Math.random() * 140, 0.012, 0, 0.22, 0); }
+}
+function scheduleRebuild(quick) {
+  const now = performance.now();
+  if (quick) {
+    if (now - lastQuickT > 80) { lastQuickT = now; rebuildNow(true); }
+    if (rebuildTimer) clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(() => { rebuildTimer = 0; rebuildNow(false); }, 160);
+  } else {
+    if (rebuildTimer) { clearTimeout(rebuildTimer); rebuildTimer = 0; }
+    rebuildNow(false);
+  }
+}
+function setParam(p, quick, raw) {
+  const C = sysCfg();
+  p = clamp(isFinite(+p) ? +p : C.pdef, C.pmin, C.pmax);
+  if (!raw) p = Math.round(p / C.pstep) * C.pstep;
+  p = +p.toFixed(3);
+  if (Math.abs(p - S.param) < 1e-9) return S.param;
+  S.param = p;
+  if (S.mode === 'attractor' || S.mode === 'section' || S.mode === 'twin') scheduleRebuild(quick !== false);
+  return S.param;
+}
+function setZ0(z, quick, raw) {
+  const C = sysCfg();
+  z = clamp(isFinite(+z) ? +z : C.zdef, C.zmin, C.zmax);
+  if (!raw) z = Math.round(z / C.zstep) * C.zstep;
+  z = +z.toFixed(C.zdec);
+  if (Math.abs(z - S.z0) < 1e-9) return S.z0;
+  S.z0 = z;
+  if (S.mode === 'section') scheduleRebuild(quick !== false); else { paintDrawerUI(); hudCache = ''; }
+  return S.z0;
+}
+function setLogDelta(l, quick) {
+  l = clamp(isFinite(+l) ? +l : LOGN_DEF, LOGN_MIN, LOGN_MAX);
+  l = +l.toFixed(2);
+  if (Math.abs(l - S.logn) < 1e-9) return S.logn;
+  S.logn = l;
+  if (S.mode === 'twin') scheduleRebuild(quick !== false); else { paintDrawerUI(); hudCache = ''; }
+  return S.logn;
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v; syncUI();
+}
+function resetCamera() {
+  const C = sysCfg();
+  S.cam.azim = C.azim0; S.cam.elev = C.elev0; S.cam.zoom = 1;
+  bulkDirty = true;
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m; S.fade = Math.min(S.fade, 0.35);
+  if (rebuildTimer) { clearTimeout(rebuildTimer); rebuildTimer = 0; }
+  SND.shift(); SND.whoosh(0.075, 420, 2100, 0.42);
+  resetCamera();
+  syncUI(); planLayouts();
+  rebuildAll();
+  S.lastInteract = performance.now();
+}
+function setSystem(k) {
+  if (!SYSC[k] || S.sys === k) return;
+  S.sys = k; const C = SYSC[k];
+  S.param = C.pdef; S.z0 = C.zdef; SID = C.id;
+  S.viewInit = false;
+  if (rebuildTimer) { clearTimeout(rebuildTimer); rebuildTimer = 0; }
+  resetCamera();
+  SND.shift(); SND.chord(0.032, 0, 1);
+  syncUI(); planLayouts();
+  rebuildAll();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  S.fade = Math.max(S.fade, 0.25);
+  if (rebuildTimer) { clearTimeout(rebuildTimer); rebuildTimer = 0; }
+  resetCamera();
+  SND.shift(); SND.knock(0.03, 0);
+  rebuildAll();
+  S.lastInteract = performance.now();
+}
+function resetAll() {
+  S.mode = 'attractor'; S.sys = 'lorenz'; const C = SYSC.lorenz;
+  S.param = C.pdef; S.z0 = C.zdef; S.logn = LOGN_DEF; S.timeScale = 1; S.note = true; S.orbit = true;
+  SID = C.id; S.viewInit = false;
+  S.fade = 0.25;
+  if (rebuildTimer) { clearTimeout(rebuildTimer); rebuildTimer = 0; }
+  resetCamera();
+  syncUI(); planLayouts();
+  rebuildAll();
+  SND.shift();
+}
+function nudgeMain(delta) {
+  const v = clamp01(modeParam() + delta); const C = sysCfg();
+  if (S.mode === 'attractor') setParam(C.pmin + v * (C.pmax - C.pmin), true, true);
+  else if (S.mode === 'section') setZ0(C.zmin + v * (C.zmax - C.zmin), true, true);
+  else setLogDelta(LOGN_MIN + v * (LOGN_MAX - LOGN_MIN), true);
+  mainRange.value = String(Math.round(v * 100)); paintMainVal();
+  S.lastInteract = performance.now();
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, pinchD: 0, zoom0: 1 };
+function doTap(x, y) {
+  if (!L.valid) return false;
+  const inStage = x >= L.sx && x <= L.sx + L.sz && y >= L.sy && y <= L.sy + L.sz;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inStage) return false;
+  if (S.mode === 'attractor') { resetCamera(); if (SND.on) SND.knock(0.03, 0); return true; }
+  if (S.mode === 'twin') { resetTwin(); if (SND.on) SND.knock(0.035, 0); refreshHud(); return true; }
+  if (S.mode === 'section') {
+    if (SEC.n < 1) return false;
+    const box = secBox();
+    const v = SEC.view, span = v.half * 2;
+    const u = v.cx - v.half + (x - box.x) / box.side * span;
+    const w = v.cy - v.half + (box.y + box.side - y) / box.side * span;
+    let best = -1, bd = Infinity;
+    for (let i = 0; i < SEC.n; i++) { const k = secIdx(i); const du = SEC.u[k] - u, dv = SEC.v[k] - w; const d = du * du + dv * dv; if (d < bd) { bd = d; best = k; } }
+    if (best < 0) return false;
+    V[0] = SEC.u[best]; V[1] = SEC.v[best]; V[2] = S.z0;
+    SEC.prevT = -1; SEC.tapN = (SEC.tapN || 0) + 1; SEC.tapT = S.T; SEC.tapK = best;
+    if (SND.on) SND.glass(523.25, 0.04, 0, 0.6, 0);
+    refreshHud(); return true;
+  }
+  return false;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__saPtr) return;
+  el.__saPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0; }
+    else if (pts.size === 2) { const a = Array.from(pts.values()); P.pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); P.zoom0 = S.cam.zoom; }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (pts.size === 2) {
+      const a = Array.from(pts.values()); const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (P.pinchD > 0) { S.cam.zoom = clamp(P.zoom0 * d / P.pinchD, 0.45, 3.2); bulkDirty = true; }
+      return;
+    }
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (S.mode !== 'section' && P.moved > 4) {
+      S.cam.azim -= dx * 0.008;
+      S.cam.elev = clamp(S.cam.elev + dy * 0.006, -60 * PI / 180, 82 * PI / 180);
+      S.lastInteract = performance.now();
+      if (G.kind !== 'webgl2') bulkDirty = true;
+    }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) P.pinchD = 0;
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+sysBtns.forEach((b) => b.addEventListener('click', () => setSystem(b.dataset.sys)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100; const C = sysCfg();
+  if (S.mode === 'attractor') setParam(C.pmin + v * (C.pmax - C.pmin), true, true);
+  else if (S.mode === 'section') setZ0(C.zmin + v * (C.zmax - C.zmin), true, true);
+  else setLogDelta(LOGN_MIN + v * (LOGN_MAX - LOGN_MIN), true);
+  paintMainVal(); S.lastInteract = performance.now();
+});
+paramRange.addEventListener('input', () => { setParam(+paramRange.value, true, false); syncMainSlider(); S.lastInteract = performance.now(); });
+zRange.addEventListener('input', () => { setZ0(+zRange.value, true, false); syncMainSlider(); S.lastInteract = performance.now(); });
+lognRange.addEventListener('input', () => { setLogDelta(+lognRange.value, true); syncMainSlider(); S.lastInteract = performance.now(); });
+btnPre1.addEventListener('click', () => { const C = sysCfg(); setParam(C.presets[0].v, false, false); syncMainSlider(); S.lastInteract = performance.now(); });
+btnPre2.addEventListener('click', () => { const C = sysCfg(); setParam(C.presets[1].v, false, false); syncMainSlider(); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnOrbit.addEventListener('click', () => { S.orbit = !S.orbit; syncUI(); });
+btnViewReset.addEventListener('click', () => { resetCamera(); S.lastInteract = performance.now(); });
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('attractor');
+  else if (e.key === '2') setMode('section');
+  else if (e.key === '3') setMode('twin');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04, up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) {
+      const C = sysCfg(); setParam(S.param + (up ? 1 : -1) * C.pstep * 2, true, false); syncMainSlider();
+    } else nudgeMain(up ? stp : -stp);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts();
+  bulkDirty = true; bgKey = ''; secBulkStamp = '';
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt; S.tau += dt * S.timeScale;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const C = sysCfg();
+  // idle auto-orbit — WebGL only (the Canvas2D fallback keeps a fixed camera)
+  if (G.kind === 'webgl2' && S.mode !== 'section' && S.orbit && !P.down && (performance.now() - S.lastInteract) > 2500) S.cam.azim += dt * 0.055;
+  const k = 1 - Math.exp(-dt * 5);
+  if (G.kind === 'webgl2') {
+    S.view.cx += (S.tview.cx - S.view.cx) * k; S.view.cy += (S.tview.cy - S.view.cy) * k;
+    S.view.cz += (S.tview.cz - S.view.cz) * k; S.view.sc += (S.tview.sc - S.view.sc) * k;
+  }
+  if (S.mode === 'section') {
+    SEC.view.cx += (SEC.tv.cx - SEC.view.cx) * k; SEC.view.cy += (SEC.tv.cy - SEC.view.cy) * k;
+    SEC.view.half += (SEC.tv.half - SEC.view.half) * k;
+  }
+  const rate = C.rate * S.timeScale;
+  S.acc += dt * rate;
+  let n = 0;
+  while (S.acc >= 1 && n < 14) { liveStep(); S.acc -= 1; n++; }
+  if (S.acc > 4) S.acc = 4;
+  if (G.kind === 'webgl2') { glDraw(); paintOverlay(ictx); } else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 30 === 0 && S.mode === 'attractor' && !rebuildTimer) classify();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    const sy = qs.get('sys'); if (sy && SYSC[sy]) { S.sys = sy; const C = SYSC[sy]; S.param = C.pdef; S.z0 = C.zdef; SID = C.id; }
+    const C = sysCfg();
+    if (qs.has('param')) S.param = clamp(+qs.get('param'), C.pmin, C.pmax);
+    if (qs.has('z0')) S.z0 = clamp(+qs.get('z0'), C.zmin, C.zmax);
+    if (qs.has('logn')) S.logn = clamp(+qs.get('logn'), LOGN_MIN, LOGN_MAX);
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.get('note') === '0') S.note = false;
+    if (qs.get('orbit') === '0') S.orbit = false;
+  } catch (e) {}
+}
+readQuery();
+const C0 = sysCfg();
+SID = C0.id;
+S.lastInteract = performance.now();
+S.cam.azim = C0.azim0; S.cam.elev = C0.elev0;
+S.tview.sc = C0.scDef; S.view.sc = C0.scDef;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else { attachCanvasPointer(cv); }
+measureUI(); planLayouts();
+syncUI(); measureUI(); planLayouts();
+rebuildAll();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const C = sysCfg();
+  return {
+    mode: S.mode, sys: S.sys, param: S.param, z0: S.z0, logn: S.logn, delta0: TW.delta0, timeScale: S.timeScale, note: S.note, orbit: S.orbit,
+    simT: S.simT, simTime: +S.simTime.toFixed(2), frameN: frameN, tau: +S.tau.toFixed(2), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, speed: +S.speed.toFixed(2),
+    trail: { loaded: TR.main.loaded, total: TR.main.total, head: TR.main.head, cap: MAXP },
+    maxima: MAXQ_ARR.length, sig: SIG.loaded,
+    status: { kind: S.status.kind, n: S.status.n },
+    sec: { n: SEC.n, liveN: SEC.liveN, meanTau: +secStats().mean.toFixed(3), tauMin: +secStats().min.toFixed(3), tauMax: +secStats().max.toFixed(3), head: SEC.head, view: { cx: +SEC.view.cx.toFixed(3), cy: +SEC.view.cy.toFixed(3), half: +SEC.view.half.toFixed(3) } },
+    twin: { t: +TW.t.toFixed(2), d: TW.d, logd: TW.d ? +Math.log10(TW.d).toFixed(3) : null, dSat: +TW.dSat.toFixed(4), crossed: TW.crossed, tCross: +TW.tCross.toFixed(2), lamEst: +TW.lamEst.toFixed(3), samples: TW.samples.loaded, sigA: TW.sigA.loaded, sigB: TW.sigB.loaded, restarts: TW.restarts, trailA: TR.a.loaded, trailB: TR.b.loaded },
+    view: { cx: +S.view.cx.toFixed(3), cy: +S.view.cy.toFixed(3), cz: +S.view.cz.toFixed(3), sc: +S.view.sc.toFixed(3) },
+    tview: { cx: +S.tview.cx.toFixed(3), cy: +S.tview.cy.toFixed(3), cz: +S.tview.cz.toFixed(3), sc: +S.tview.sc.toFixed(3) },
+    cam: { azim: +S.cam.azim.toFixed(3), elev: +S.cam.elev.toFixed(3), zoom: +S.cam.zoom.toFixed(3) },
+    read: { beat: +S.read.beat.toFixed(3), lvl: +S.read.lvl.toFixed(3), spread: +S.read.spread.toFixed(3) },
+    tapN: S.tapN || 0, sound: SND.describe(),
+    renderer: {
+      kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, inkBw: ink ? ink.width : 0, inkBh: ink ? ink.height : 0, bulkSize: bulkSize
+    },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) }
+  };
+}
+window.__SA = {
+  S: S, L: L, G: G, SEC: SEC, TW: TW, TR: TR, SND: SND, getState: getState,
+  rebuildBulk: rebuildBulk, draw2D: draw2D, paintOverlay: paintOverlay, splatTrail: splatTrail, liveStep: liveStep, frame: frame, glDraw: glDraw, V: V,
+  setMode: setMode, setSystem: setSystem,
+  setParam: function (v, quick, raw) { const r = setParam(v, quick !== false, raw !== false); syncUI(); return r; },
+  setZ0: function (v, quick, raw) { const r = setZ0(v, quick !== false, raw !== false); syncUI(); return r; },
+  setLogDelta: function (v, quick) { const r = setLogDelta(v, quick !== false); syncUI(); return r; },
+  setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, resetTwin: resetTwin, resetCamera: resetCamera,
+  step: function (n) { const k = Math.max(1, Math.round(n || 1)); for (let i = 0; i < k; i++) liveStep(); return S.simT = (S.simT || 0) + k; },
+  constants: { MAXP: MAXP, SEC_CAP: SEC_CAP, SIG_CAP: SIG_CAP, D0: D0, AGE_T: AGE_T, TW_LIMIT: TW_LIMIT, LOGN_MIN: LOGN_MIN, LOGN_MAX: LOGN_MAX }
+};
+
+})();
+
+</script>
+</body>
+</html>
