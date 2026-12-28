@@ -1,0 +1,3824 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>25 · 전기가 부순 길 · Dielectric Breakdown — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 25 · 전기가 부순 길 (Dielectric Breakdown) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 전기장이 가장 강한 곳에서만 가지가 자라는 Niemeyer–Pietronero–Wiesmann 절연 파괴 모델의 프랙탈 방전(BREAKDOWN), 문턱을 넘는 순간 판이 갈라지는 무작위 퓨즈 그물(THRESHOLD), 키르히호프 저항 그물 위를 빛줄기로 흐르는 전류(CURRENT).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/dielectric-breakdown/">
+<meta property="og:title" content="25 · 전기가 부순 길 · Dielectric Breakdown — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="전기장이 가장 강한 곳에서만 가지가 자라는 프랙탈 방전(BREAKDOWN), 문턱을 넘어 판이 갈라지는 무작위 퓨즈 그물(THRESHOLD), 저항 그물 위를 빛줄기로 흐르는 전류(CURRENT).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/dielectric-breakdown/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="25 · 전기가 부순 길 · Dielectric Breakdown — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="전기장이 가장 강한 곳에서만 가지가 자라는 프랙탈 방전(BREAKDOWN), 문턱을 넘어 판이 갈라지는 무작위 퓨즈 그물(THRESHOLD), 저항 그물 위를 빛줄기로 흐르는 전류(CURRENT).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/dielectric-breakdown/#page", "url": "https://studio-ezy.com/imaginarium/dielectric-breakdown/", "name": "25 · 전기가 부순 길 · Dielectric Breakdown — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 25 · Dielectric Breakdown — an interactive work by Lee Ji Hwan. BREAKDOWN: the Niemeyer–Pietronero–Wiesmann dielectric breakdown model on a 112×112 slab — the potential solves Laplace's equation ∇²φ = 0 with the conducting tree at φ = 0 and the counter-electrode at φ = 1, and at every step one empty cell touching the tree is chosen with probability ∝ E^η. EXPONENT η (0.5–4.0) bends the shape from a dense sea-urchin to a sharp lightning ladder; the live log–log panel plots the radius of gyration R_g against the tree size n, and the slope of its fitted line is the fractal dimension D_f (≈ 1.71 at η = 1); FIELD switches between point–plate, parallel plate and diagonal electrodes; tap plants a conductive seed, drag draws an equipotential metal wire. THRESHOLD: a random fuse network on a 36×36 lattice — every bond carries its own random breakdown threshold V_th; BIAS V raises the voltage, bonds whose drop exceeds V_th snap, the current crowds into the rest and cascades, and when no path spans left to right the slab is ruptured at V_c; the live I–V curve and the collapse-size histogram are drawn beside the lattice; DISORDER sets the spread of the thresholds; tap weakens a bond, drag reinforces. CURRENT: a Kirchhoff resistor net (square, honeycomb and triangular topologies) — the potential φ(x,y) glows bronze at the source and slate at the sink while electrons glide along |J| as streams of light; CONTRAST sets the brightness exponent γ; σ_eff = I/V is traced live beside the distribution of |J| above its mean; tap toggles a node between insulator and conductor, drag cuts or reconnects bonds. Synthesized corona fizz, mains hum, fuse ticks and breakdown cracks; precision drawer.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/*
+   IMAGINARIUM · 24 — 모래산이 무너지는 순간 / SANDPILE AVALANCHES
+   모래를 한 알 얹을 때마다 4알이 된 칸이 무너지며 이웃을 부르는 아벨리안 모래산의 세 얼굴:
+   자기조직화 임계 위에서 멱법칙 P(s) ~ s^-τ의 눈사태가 터지는 AVALANCHE,
+   stab(6 − stab(6))이 빚는 프랙탈 만다라 항등원과 그것이 깨졌다가 스스로 회복되는 IDENTITY,
+   내부 배수구와 열린 경계 사이를 채워 가며 정상 상태에 닿는 SINK.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+</style>
+</head>
+
+<body data-mode="breakdown">
+<canvas id="stage" aria-label="IMAGINARIUM 25 — 전기가 부순 길 · Dielectric Breakdown 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">25 · 전기가 부순 길 · DIELECTRIC BREAKDOWN</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="breakdown" aria-selected="true"><span class="sn">BREAKDOWN</span><span class="sm">방전 · 갈라지는 빛</span></button>
+      <button class="shape" type="button" role="tab" data-mode="threshold" aria-selected="false"><span class="sn">THRESHOLD</span><span class="sm">문턱 · 끊어지는 순간</span></button>
+      <button class="shape" type="button" role="tab" data-mode="current" aria-selected="false"><span class="sn">CURRENT</span><span class="sm">전류 · 흐르는 빛</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">EXPONENT η</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="37" aria-label="분기 지수 η">
+        <output id="mainVal" class="val" for="mainRange">1.80</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">작품 안에서 흐르는 시간(τ)의 배율이다. 가지가 자라는 빠르기, 전압이 오르는 속도, 전자가 흐르는 속도, 표류의 주기가 모두 이 시간을 따라 함께 늦어지거나 빨라진다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>시야 <span class="unit">VIEW</span><span class="sub">×0.70 – ×1.40</span></h3>
+      <div class="crow">
+        <span class="clab">ZOOM</span>
+        <input id="zoomRange" class="rng cool" type="range" min="70" max="140" step="1" value="100" aria-label="시야 배율">
+        <span class="cval" id="zoomVal">×1.00</span>
+      </div>
+      <p class="dnote">판에 다가가거나 물러난다. 가지 하나하나의 갈라짐, 끊어진 결합의 틈, 전자가 지나는 빛줄기까지 가까이 들여다볼 수 있다.</p>
+    </section>
+
+    <section class="dsec" id="secDialSec">
+      <h3><span id="secTitle">전계의 모양</span> <span class="unit" id="secUnit">FIELD</span><span class="sub" id="secSub">점–평판 · 평행판 · 대각</span></h3>
+      <div class="crow" id="secRow">
+        <span class="clab" id="secLab">DISORDER</span>
+        <input id="secRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="무질서">
+        <span class="cval" id="secVal">σ 0.50</span>
+      </div>
+      <div class="seg3" id="fieldSeg" role="group" aria-label="전계의 모양" hidden>
+        <button type="button" data-field="0" class="is-on" aria-pressed="true">POINT<span>점–평판</span></button>
+        <button type="button" data-field="1" aria-pressed="false">PLATE<span>평행판</span></button>
+        <button type="button" data-field="2" aria-pressed="false">DIAG<span>대각</span></button>
+      </div>
+      <div class="seg3" id="topoSeg" role="group" aria-label="그물의 위상" hidden>
+        <button type="button" data-topo="0" class="is-on" aria-pressed="true">SQUARE<span>사각</span></button>
+        <button type="button" data-topo="1" aria-pressed="false">HEX<span>육각</span></button>
+        <button type="button" data-topo="2" aria-pressed="false">TRI<span>삼각</span></button>
+      </div>
+      <p class="dnote" id="secNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>표류 <span class="unit">DRIFT</span><span class="sub">STILL – FAST</span></h3>
+      <div class="crow">
+        <span class="clab">DRIFT</span>
+        <input id="driftRange" class="rng cool" type="range" min="0" max="100" step="1" value="50" aria-label="자동 표류 속도">
+        <span class="cval" id="driftVal">50%</span>
+      </div>
+      <p class="dnote" id="driftNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 시야 배율과 흐른 표류를 처음 자리로 되돌리고, 지금 모드의 판을 처음 상태로 되돌립니다. 전체 초기화는 표류와 슬라이더 값, 시간 배율, 해설까지 모두 되돌립니다.</p>
+    </section>
+
+    <p class="dnote"><b>BREAKDOWN</b> — 한 변이 112칸인 이차원 유전체 판이다. 판 위의 전위 φ는 라플라스 방정식 ∇²φ = 0을 따르고, 전도성 나무(φ = 0)에 맞닿은 빈 칸 하나가 전기장 E의 η제곱에 비례하는 확률로 골라져 가지가 된다 — Niemeyer–Pietronero–Wiesmann의 절연 파괴 모델이다. 슬라이더 EXPONENT η가 그 지수다. 낮추면 사방으로 뻗는 성게처럼 빽빽해지고, 높이면 가장 날카로운 끝에서만 자라며 번개처럼 가냘픈 사다리가 된다. 오른쪽(모바일에서는 위)의 첫 패널은 나무가 자랄 때마다 그 회전 반지름 R과 칸 수 n을 로그-로그로 찍은 점과 회귀 직선이고, 직선의 기울기가 곧 프랙탈 차원 D_f다(η = 1의 고전적인 값은 약 1.71). 둘째 패널은 방전 속도(상아빛)와 첨단의 가장 강한 전기장(청동빛)의 흐름이다. 빈 곳을 탭하면 그 자리에 전도성 씨앗을 심고, 끌면 지나간 길이 등전위의 금속 도선이 된다. 가지가 마주 보는 판에 닿는 순간 — 짧은 섬광과 함께 방전이 완성되고, 잠시 뒤 새 나무가 다시 자란다. 정밀 제어의 FIELD로 전계의 모양 — 판 한가운데 씨앗에서 사방의 판을 향하는 점–평판, 아래쪽 씨앗에서 위쪽 판을 향하는 평행판, 왼쪽 위 모서리에서 오른쪽 아래 전극을 향하는 대각 — 을 고른다. <b>THRESHOLD</b> — 한 변이 36개 마디인 저항 그물이다. 모든 결합은 저마다 다른 항복 문턱 V_th를 가진 퓨즈다 — 무작위 퓨즈 그물(Random Fuse Network). 슬라이더 BIAS V가 왼쪽 전극과 오른쪽 전극 사이에 걸린 전압을 올린다. 결합에 걸리는 전압 차가 그 결합의 문턱을 넘으면 결합이 끊어지고, 전류가 다른 결합으로 쏠리며 연쇄가 일어난다. 오른쪽(모바일에서는 위)의 첫 패널은 지금 시편의 전류–전압 곡선 I(V)다 — 전압을 올리면 전류는 기울기를 따라 오르다가 결합이 끊길 때마다 수직으로 떨어지고, 왼쪽과 오른쪽을 잇는 길이 완전히 끊어지는 순간 0에 닿는다. 둘째 패널은 한 번의 연쇄에서 끊어진 결합 수, 즉 붕괴 크기의 히스토그램이다. 정밀 제어의 DISORDER를 올리면 문턱이 넓게 흩어져 약한 결합부터 드문드문 끊기며 균열이 자라고, 0에 가깝게 내리면 모든 결합이 같은 높이에서 한꺼번에 끊어져 판이 통째로 깨진다. 빈 곳을 탭하면 가장 가까운 결합이 약해지고(문턱 0.3배), 끌면 지나간 길의 결합이 보강된다(2.6배). 약해지거나 보강된 결합은 한 번 더 탭하면 제 문턱으로 돌아온다. 판이 끊어지면 잠시 뒤 새 시편이 다시 놓인다. <b>CURRENT</b> — 저항 그물이다. 왼쪽 전극에 전위 1, 오른쪽 전극에 0을 걸면 안쪽 마디의 전위 φ가 키르히호프 법칙 — 마디 하나에 들어오는 전류와 나가는 전류의 합은 0 — 을 이룬다. 슬라이더 CONTRAST는 전류의 밝기를 얼마나 강하게 벌릴지 정한다. 낮추면 약한 전류까지 고르게 보이고, 높이면 굵은 전류의 길만 남아 도드라진다. 오른쪽(모바일에서는 위)의 첫 패널은 판 전체의 유효 전도도 σ_eff = I / V의 추이이고, 둘째 패널은 결합 하나하나에 흐르는 전류 밀도 |J|가 평균의 몇 배인지를 로그 눈금으로 쌓은 분포다 — 전류가 한 줄기로 쏠릴수록 분포는 오른쪽으로 길게 늘어진다. 빈 곳을 탭하면 그 마디가 절연체가 되고(다시 탭하면 도체로 돌아온다), 끌면 지나간 길의 저항 결합이 끊어진다. 이미 끊긴 결합에서 끌기 시작하면 도리어 이어진다. 정밀 제어의 TOPOLOGY로 그물의 위상 — 사각, 육각, 삼각 — 을 바꾸면 같은 키르히호프 법칙 아래에서도 유효 전도도와 전류의 길이가 달라진다. 방향키로 슬라이더를, Shift+방향키로 두 번째 값을, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════ helpers ═══════════════ */
+const TAU = Math.PI * 2;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+/* integer spatial hash → [0,1) */
+function hash2(i, j, seed) {
+  let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul((seed | 0) + 17, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function gauss() {
+  let u = Math.random(); if (u < 1e-9) u = 1e-9;
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * Math.random());
+}
+
+/* ═══════════════ state ═══════════════ */
+const MODES = ['breakdown', 'threshold', 'current'];
+const DEF = {
+  mode: 'breakdown', eta: 0.3714, bias: 0.0, contrast: 0.42,
+  field: 0, disorder: 0.5, topo: 0,
+  zoom: 1.0, drift: 0.5, timeScale: 1.0, note: true
+};
+const NTAP = 6;
+const TAP_LIFE = 5;
+const TAP_LIFE_BY = { breakdown: 1.5, threshold: 1.4, current: 1.4 };
+
+/* the three main dials
+   · BREAKDOWN  EXPONENT η   p 0..1 → η = 0.5 … 4.0
+   · THRESHOLD  BIAS V       p 0..1 → applied voltage V = 0 … 1 (thresholds ~ 0.4)
+   · CURRENT    CONTRAST     p 0..1 → display exponent γ = 0.35 … 2.60 */
+const ETA_LO = 0.5, ETA_HI = 4.0;
+const paramEta = (p) => ETA_LO + (ETA_HI - ETA_LO) * clamp01(p);
+const etaP = (e) => clamp01((e - ETA_LO) / (ETA_HI - ETA_LO));
+const paramBias = (p) => clamp01(p);
+const CONTRAST_LO = 0.35, CONTRAST_HI = 2.60;
+const paramGamma = (p) => CONTRAST_LO + (CONTRAST_HI - CONTRAST_LO) * clamp01(p);
+const gammaP = (g) => clamp01((g - CONTRAST_LO) / (CONTRAST_HI - CONTRAST_LO));
+/* DISORDER — log-normal spread σ of the fuse threshold distribution, 0 … 1 */
+const paramDis = (p) => clamp01(p);
+
+const S = {
+  mode: DEF.mode, eta: DEF.eta, bias: DEF.bias, contrast: DEF.contrast,
+  field: DEF.field, disorder: DEF.disorder, topo: DEF.topo,
+  zoom: DEF.zoom, drift: DEF.drift, timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, A: 0.72, wide: false },
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0, vx: 0, vy: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastU: -1, lastW: -1, touchSticky: false,
+  taps: [], tapN: 0, lastTapT: -99, lastAct: -99,
+  read: { act: 0, big: 0, dist: 0, fill: 0, tone: 0.5, q: 0.5 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  warn: null
+};
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  breakdown: {
+    a: '빛은 어디로 갈지 스스로 정하지 않는다. 전기장이 가장 강한 곳, 그 자리에서만 가지가 뻗어 나간다. 아무도 그리지 않은 나무가 어둠 속에서 번개처럼 자란다.',
+    b: '한 변이 112칸인 이차원 유전체 판이다. 판 위의 전위 φ는 라플라스 방정식 ∇²φ = 0을 따르고, 전도성 나무(φ = 0)에 맞닿은 빈 칸 하나가 전기장 E의 η제곱에 비례하는 확률로 골라져 가지가 된다 — Niemeyer–Pietronero–Wiesmann의 절연 파괴 모델이다. 슬라이더 EXPONENT η가 그 지수다. 낮추면 사방으로 뻗는 성게처럼 빽빽해지고, 높이면 가장 날카로운 끝에서만 자라며 번개처럼 가냘픈 사다리가 된다. 오른쪽(모바일에서는 위)의 첫 패널은 나무가 자랄 때마다 그 회전 반지름 R과 칸 수 n을 로그-로그로 찍은 점과 회귀 직선이고, 직선의 기울기가 곧 프랙탈 차원 D_f다(η = 1의 고전적인 값은 약 1.71). 둘째 패널은 방전 속도(상아빛)와 첨단의 가장 강한 전기장(청동빛)의 흐름이다. 빈 곳을 탭하면 그 자리에 전도성 씨앗을 심고, 끌면 지나간 길이 등전위의 금속 도선이 된다. 가지가 마주 보는 판에 닿는 순간 — 짧은 섬광과 함께 방전이 완성되고, 잠시 뒤 새 나무가 다시 자란다.'
+  },
+  threshold: {
+    a: '퓨즈 하나가 끊어졌다. 아무 일도 없었다. 그러나 전류는 남은 결합으로 쏠리고, 그 무게를 견디지 못한 다음 결합이 끊어진다. 문턱을 넘는 순간 판 하나가 통째로 갈라진다.',
+    b: '한 변이 36개 마디인 저항 그물이다. 모든 결합은 저마다 다른 항복 문턱 V_th를 가진 퓨즈다 — 무작위 퓨즈 그물(Random Fuse Network). 슬라이더 BIAS V가 왼쪽 전극과 오른쪽 전극 사이에 걸린 전압을 올린다. 결합에 걸리는 전압 차가 그 결합의 문턱을 넘으면 결합이 끊어지고, 전류가 다른 결합으로 쏠리며 연쇄가 일어난다. 오른쪽(모바일에서는 위)의 첫 패널은 지금 시편의 전류–전압 곡선 I(V)다 — 전압을 올리면 전류는 기울기를 따라 오르다가 결합이 끊길 때마다 수직으로 떨어지고, 왼쪽과 오른쪽을 잇는 길이 완전히 끊어지는 순간 0에 닿는다. 둘째 패널은 한 번의 연쇄에서 끊어진 결합 수, 즉 붕괴 크기의 히스토그램이다. 정밀 제어의 DISORDER를 올리면 문턱이 넓게 흩어져 약한 결합부터 드문드문 끊기며 균열이 자라고, 0에 가깝게 내리면 모든 결합이 같은 높이에서 한꺼번에 끊어져 판이 통째로 깨진다. 빈 곳을 탭하면 가장 가까운 결합이 약해지고(문턱 0.3배), 끌면 지나간 길의 결합이 보강된다(2.6배). 약해지거나 보강된 결합은 한 번 더 탭하면 제 문턱으로 돌아온다. 판이 끊어지면 잠시 뒤 새 시편이 다시 놓인다.'
+  },
+  current: {
+    a: '전하는 길을 찾아 흐른다. 좁은 곳에서는 빨라지고, 끊긴 곳에서는 돌아간다. 보이지 않던 저항의 지도가 빛줄기로 떠오른다.',
+    b: '한 변이 36개 마디인 저항 그물이다. 왼쪽 전극에 전위 1, 오른쪽 전극에 0을 걸면 안쪽 마디의 전위 φ가 키르히호프 법칙 — 마디 하나에 들어오는 전류와 나가는 전류의 합은 0 — 을 이룬다. 슬라이더 CONTRAST는 전류의 밝기를 얼마나 강하게 벌릴지 정한다. 낮추면 약한 전류까지 고르게 보이고, 높이면 굵은 전류의 길만 남아 도드라진다. 오른쪽(모바일에서는 위)의 첫 패널은 판 전체의 유효 전도도 σ_eff = I / V의 추이이고, 둘째 패널은 결합 하나하나에 흐르는 전류 밀도 |J|가 평균의 몇 배인지를 로그 눈금으로 쌓은 분포다 — 전류가 한 줄기로 쏠릴수록 분포는 오른쪽으로 길게 늘어진다. 빈 곳을 탭하면 그 마디가 절연체가 되고(다시 탭하면 도체로 돌아온다), 끌면 지나간 길의 저항 결합이 끊어진다. 이미 끊긴 결합에서 끌기 시작하면 도리어 이어진다. 정밀 제어의 TOPOLOGY로 그물의 위상 — 사각, 육각, 삼각 — 을 바꾸면 같은 키르히호프 법칙 아래에서도 유효 전도도와 전류의 길이가 달라진다.'
+  }
+};
+const NOTE_LABEL = { breakdown: 'EXPONENT η', threshold: 'BIAS V', current: 'CONTRAST' };
+const NOTE_ARIA = { breakdown: '분기 지수 η', threshold: '걸린 전압', current: '전류 대비' };
+const SEC_HEAD = {
+  breakdown: ['전계의 모양', 'FIELD', '점–평판 · 평행판 · 대각', 'FIELD'],
+  threshold: ['무질서', 'DISORDER', '균일 – 흩어진 문턱', 'DISORDER'],
+  current: ['그물의 위상', 'TOPOLOGY', '사각 · 육각 · 삼각', 'TOPOLOGY']
+};
+const SEC_NOTE = {
+  breakdown: '점–평판은 판 한가운데 씨앗에서 사방의 판을 향해, 평행판은 아래쪽 씨앗에서 위쪽 판을 향해, 대각은 왼쪽 위 모서리에서 오른쪽 아래 전극을 향해 나무가 자란다. 바꾸면 전극과 나무가 새로 놓인다.',
+  threshold: '결합마다 항복 문턱 V_th가 흩어진 정도다. 0이면 모든 결합이 똑같아서 한 전압에서 판 전체가 한꺼번에 끊어지고, 올릴수록 약한 결합이 먼저 드문드문 끊어지며 균열이 자란다. 바꾸면 새 시편이 놓인다.',
+  current: '그물의 위상(격자 구조)을 바꾼다. 사각 격자는 마디마다 네 갈래, 육각 격자는 세 갈래, 삼각 격자는 여섯 갈래로 이어져 있어 같은 전위를 걸어도 유효 전도도와 전류의 길이가 달라진다. 바꾸면 그물이 새로 놓인다.'
+};
+const DRIFT_NOTE = {
+  breakdown: '손을 떼고 있으면 EXPONENT η가 숨을 쉬듯 천천히 오르내리고, 점–평판과 평행판에서는 방전의 씨앗 자리도 판 위를 천천히 떠돈다. 0으로 내리면 방전은 슬라이더가 정한 η 그대로 자란다.',
+  threshold: '손을 떼고 있으면 걸린 전압 BIAS가 스스로 천천히 올라가 전류–전압 곡선을 그린다. 0으로 내리면 저절로 오르지 않고 슬라이더가 정한 전압에 머문다.',
+  current: '손을 떼고 있으면 판 이곳저곳의 저항 길이 저절로 하나씩 끊겼다 이어지며 전류의 길이 천천히 옮겨 다닌다. 0으로 내리면 판은 손대지 않는 한 가만히 멈춘다.'
+};
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════
+   ribbons: polylines with width in CSS px; dots: (x, y, radius in device px, palette index, alpha). */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 6200, MAXP = 90000, MAXD = 36000;
+const DL = {
+  nR: 0, nP: 0, nD: 0,
+  P: new Float32Array(MAXP * 2),
+  off: new Int32Array(MAXR), len: new Int32Array(MAXR), wid: new Float32Array(MAXR), pal: new Uint8Array(MAXR), alp: new Float32Array(MAXR),
+  fl: new Uint8Array(MAXR),
+  D: new Float32Array(MAXD * 5)
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a, glowOff) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  DL.fl[i] = glowOff || 0;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.len[i] >= 5000 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1, glowOff) {
+  if (DL.nR >= MAXR || DL.nP >= MAXP - 2) return;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 2; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a;
+  DL.fl[i] = glowOff || 0;
+  const o = DL.nP * 2; DL.P[o] = x0; DL.P[o + 1] = y0; DL.P[o + 2] = x1; DL.P[o + 3] = y1; DL.nP += 2;
+}
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha); if (i < 0) return -1;
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * (k / segs); rbPt(i, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); }
+  return i;
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+
+/* shared panel chrome */
+function boxFrame(x, y, w, h, d, a) {
+  a = a == null ? 0.26 : a;
+  rbLine(0.85, 3, a, x, y, x + w, y);
+  rbLine(0.85, 3, a, x, y + h, x + w, y + h);
+  rbLine(0.85, 3, a * 0.7, x, y, x, y + h);
+  rbLine(0.85, 3, a * 0.7, x + w, y, x + w, y + h);
+}
+function drawBars(x, y, w, h, d, bins, n, hmax, hiPal, marks) {
+  const bw = w / n;
+  for (let i = 0; i < n; i++) {
+    const v = bins[i] / (hmax || 1); if (v <= 0.001) continue;
+    const bx = x + (i + 0.5) * bw, top = y + h * (1 - Math.min(1, v));
+    const pal = v > 0.55 ? (hiPal == null ? 1 : hiPal) : 2;
+    rbLine(Math.max(1.2, bw * 0.5), pal, 0.12 + 0.60 * Math.min(1, v), bx, y + h, bx, top);
+  }
+  const rid = rbStart(1.3, 0, 0.66);
+  for (let i = 0; i < n; i++) {
+    const a0 = bins[(i - 1 + n) % n], a1 = bins[i], a2 = bins[(i + 1) % n];
+    const v = (a0 + 2 * a1 + a2) / (4 * (hmax || 1));
+    rbPt(rid, x + (i + 0.5) * bw, y + h * (1 - Math.min(1, v)));
+  }
+  for (let t = 0; t <= 4; t++) { const tx = x + (t / 4) * w; rbLine(0.85, 3, 0.34, tx, y + h, tx, y + h + 4 * d); }
+  if (marks) for (let k = 0; k < marks.length; k++) {
+    const mx = x + marks[k] * w;
+    rbLine(0.95, 1, 0.55, mx, y + h, mx, y + h + 6 * d);
+    rbLine(0.8, 3, 0.10, mx, y, mx, y + h);
+  }
+}
+/* log-count bars — height ∝ log10(1 + count); a faint curve of the same shape sits on top */
+function drawLogBars(x, y, w, h, d, bins, n, hiPal) {
+  let mx = 0;
+  for (let i = 0; i < n; i++) if (bins[i] > mx) mx = bins[i];
+  const lm = Math.log10(1 + mx) || 1;
+  const bw = w / n;
+  for (let i = 0; i < n; i++) {
+    const c = bins[i]; if (!c) continue;
+    const v = Math.log10(1 + c) / lm;
+    const bx = x + (i + 0.5) * bw, top = y + h * (1 - v);
+    rbLine(Math.max(1.2, bw * 0.52), i === n - 1 ? (hiPal == null ? 1 : hiPal) : 2, 0.16 + 0.60 * v, bx, y + h, bx, top);
+  }
+  const rid = rbStart(1.25, 0, 0.50);
+  for (let i = 0; i < n; i++) {
+    const c = bins[i]; const v = c ? Math.log10(1 + c) / lm : 0;
+    rbPt(rid, x + (i + 0.5) * bw, y + h * (1 - v));
+  }
+  for (let g = 1; g <= 4; g++) rbLine(0.8, 3, 0.07, x, y + h * (g / 4), x + w, y + h * (g / 4));
+  for (let t = 0; t <= 4; t++) { const tx = x + (t / 4) * w; rbLine(0.85, 3, 0.34, tx, y + h, tx, y + h + 4 * d); }
+  return mx;
+}
+function drawSparkBox(x, y, w, h, d, hist, head, fill, hi, pal, ref) {
+  boxFrame(x, y, w, h, d, 0.26);
+  rbLine(0.85, 3, 0.10, x, y + h * 0.5, x + w, y + h * 0.5);
+  for (let t = 1; t <= 3; t++) rbLine(0.8, 3, 0.07, x, y + h * (1 - t / 4), x + w, y + h * (1 - t / 4));
+  if (ref != null && ref > 0) { const ry = y + h * (1 - clamp01(ref)); rbLine(0.9, 1, 0.46, x, ry, x + w, ry); }
+  const n = hist.length; if (fill < 2) return;
+  const rid = rbStart(1.45, pal == null ? 0 : pal, 0.86);
+  for (let k = 0; k < fill; k++) {
+    const idx = (head - fill + k + n * 2) % n;
+    const v = clamp01(hist[idx] / (hi || 1));
+    rbPt(rid, x + w - ((fill - 1 - k) / (n - 1)) * w, y + h * (1 - v));
+  }
+  const idxL = (head - 1 + n) % n;
+  dlDot(x + w, y + h * (1 - clamp01(hist[idxL] / (hi || 1))), 2.0 * d, 4, 0.92);
+}
+/* log-scale sparkline: value 1 … hi mapped to log10 */
+function drawLogSpark(x, y, w, h, d, hist, head, fill, lo, hi, pal) {
+  boxFrame(x, y, w, h, d, 0.26);
+  const llo = Math.log10(Math.max(1, lo)), lhi = Math.log10(Math.max(lo + 1, hi));
+  const Yp = (v) => y + h * (1 - clamp01((Math.log10(Math.max(1, v)) - llo) / (lhi - llo)));
+  for (let g = 0; g <= 2; g++) {
+    const gy = y + h * (g / 2);
+    rbLine(0.8, 3, g === 2 ? 0.0 : 0.09, x, gy, x + w, gy);
+  }
+  rbLine(0.85, 3, 0.22, x, Yp(lo), x + w, Yp(lo));
+  const n = hist.length; if (fill < 2) return;
+  const rid = rbStart(1.5, pal == null ? 0 : pal, 0.88);
+  for (let k = 0; k < fill; k++) {
+    const idx = (head - fill + k + n * 2) % n;
+    rbPt(rid, x + w - ((fill - 1 - k) / (n - 1)) * w, Yp(hist[idx]));
+  }
+  const idxL = (head - 1 + n) % n;
+  dlDot(x + w, Yp(hist[idxL]), 2.0 * d, 4, 0.92);
+}
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+/* shared tap ripples — stored in CSS px of the viewport, drawn in device px */
+function tapRingDraw() {
+  const tp = S.taps, life = TAP_LIFE_BY[S.mode] || TAP_LIFE;
+  for (let k = 0; k < tp.length; k++) {
+    const t = tp[k], age = S.tau - t.t0;
+    if (age < 0 || age > life) continue;
+    const r = (8 + 150 * age) * VW.dpr;
+    const al = t.amp * Math.exp(-age * 2.0) * 0.62;
+    if (al < 0.012) continue;
+    const cx = t.sx * VW.dpr, cy = t.sy * VW.dpr;
+    rbArc(cx, cy, r, r, 0, TAU, 40, 1.35, t.pal == null ? 1 : t.pal, al);
+    rbArc(cx, cy, r * 0.62, r * 0.62, 0, TAU, 28, 0.95, 0, al * 0.5);
+  }
+}
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   A high-voltage room: an electric world of corona fizz, mains hum and snapping fuses.
+     · FIZZ — looped white noise through a high-pass: the dry crackle of corona discharge; its level
+       follows how much the charge is moving (a growing tree, a cascade of fuses, the drifting current).
+     · HUM  — 50 Hz sawtooth and its 100 / 150 Hz harmonics through a low-pass: the buzz of a high-voltage
+       transformer; its level rises with the load (activity) and its pitch leans with how sharp it is.
+     · SUB  — two low sines (41.2 / 61.7 Hz) through a low-pass: the weight of the charge itself.
+     · TICK — a fuse snapping: a ~12 ms high-Q band-pass click.
+     · CRACKLE — a run of ticks inside 60 ms: corona.
+     · ZAP  — a dielectric breakdown: a noise burst sweeping 7 kHz → 600 Hz, a hard crack, a sub thump,
+       and a long hall tail.
+     · THUD — the low boom of a slab giving way.
+   Events: tick · crackle · glass · zap · thud · whoosh · frame · shift.                                */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null;
+  let subG = null, subLP = null, subOsc = [];
+  let humG = null, humLP = null, humOsc = [], humBase = 50;
+  let fizzSrc = null, fizzHP = null, fizzG = null;
+  let clickBuf = null, whiteBuf = null;
+  let lastTickT = 0, lastCrackT = 0;
+
+  function mkPan(v) {
+    try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(v == null ? 0 : v, -1, 1); return p; } } catch (e) {}
+    return null;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(3.4, 2.2);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    /* sub — the weight of the charge */
+    subG = ac.createGain(); subG.gain.value = 0;
+    subLP = ac.createBiquadFilter(); subLP.type = 'lowpass'; subLP.frequency.value = 125; subLP.Q.value = 0.6;
+    subLP.connect(subG); subG.connect(master);
+    [41.2, 61.74].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i ? 0.30 : 0.5;
+      o.connect(g); g.connect(subLP); o.start();
+      subOsc.push(o);
+    });
+    /* hum — the transformer buzz: 50 Hz sawtooth + harmonics, low-passed */
+    humG = ac.createGain(); humG.gain.value = 0;
+    humLP = ac.createBiquadFilter(); humLP.type = 'lowpass'; humLP.frequency.value = 520; humLP.Q.value = 1.1;
+    humLP.connect(humG); humG.connect(master);
+    const rs = ac.createGain(); rs.gain.value = 0.22; humG.connect(rs); rs.connect(revIn);
+    const hspec = [['sawtooth', 1, 0.55], ['triangle', 2, 0.30], ['sine', 3, 0.16], ['sine', 5, 0.07]];
+    hspec.forEach((h) => {
+      const o = ac.createOscillator(); o.type = h[0]; o.frequency.value = humBase * h[1];
+      const g = ac.createGain(); g.gain.value = h[2];
+      o.connect(g); g.connect(humLP); o.start();
+      humOsc.push(o);
+    });
+    /* fizz — white noise, high-passed: corona */
+    whiteBuf = makeWhite(3.2);
+    clickBuf = makeWhite(0.30);
+    fizzSrc = ac.createBufferSource(); fizzSrc.buffer = whiteBuf; fizzSrc.loop = true;
+    fizzHP = ac.createBiquadFilter(); fizzHP.type = 'highpass'; fizzHP.frequency.value = 2900; fizzHP.Q.value = 0.7;
+    fizzG = ac.createGain(); fizzG.gain.value = 0;
+    fizzSrc.connect(fizzHP); fizzHP.connect(fizzG); fizzG.connect(master);
+    const rf = ac.createGain(); rf.gain.value = 0.20; fizzG.connect(rf); rf.connect(revIn);
+    fizzSrc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  /* a fuse snapping — a ~12 ms high-Q click */
+  function tick(vol, pan, delay, bright) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const now = performance.now(); if (!delay && now - lastTickT < 11) return; lastTickT = now;
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol;
+      const ns = ac.createBufferSource(); ns.buffer = clickBuf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = (bright || 1) * (3000 + Math.random() * 4200); bp.Q.value = 2.6 + Math.random() * 3.2;
+      const g = ac.createGain(); const dur = 0.010 + Math.random() * 0.014;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.0012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + dur);
+      const pn = mkPan(pan);
+      ns.connect(bp); bp.connect(g);
+      if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.24; g.connect(rs); rs.connect(revIn);
+      ns.start(t0, Math.random() * 0.18); ns.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  /* corona crackle — a short run of ticks plus a tiny hiss burst */
+  function crackle(vol, pan, n) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const now = performance.now(); if (now - lastCrackT < 26) return; lastCrackT = now;
+      const v = vol == null ? 0.05 : vol, cnt = n == null ? 2 + ((Math.random() * 3) | 0) : n;
+      for (let k = 0; k < cnt; k++) tick(v * (0.55 + 0.45 * Math.random()), pan + (Math.random() - 0.5) * 0.3, k * (0.006 + Math.random() * 0.012), 0.9 + Math.random() * 0.5);
+      if (ac && fizzG) {
+        const t0 = ac.currentTime, ns = ac.createBufferSource(); ns.buffer = whiteBuf;
+        const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3600 + Math.random() * 900;
+        const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * 0.5, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.07 + Math.random() * 0.05);
+        ns.connect(hp); hp.connect(g); g.connect(master);
+        ns.start(t0, Math.random() * 1.2); ns.stop(t0 + 0.2);
+      }
+    } catch (e) {}
+  }
+  /* clean glass tone — for a seed struck or a toggle */
+  function glass(freq, vol, pan, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol, D = dur == null ? 0.7 : dur;
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.55; out.connect(rs); rs.connect(revIn);
+      const parts = [[1, 1.0, 1.0], [2.004, 0.30, 0.62], [3.014, 0.12, 0.40]];
+      for (let k = 0; k < parts.length; k++) {
+        const f = freq * parts[k][0]; if (f > 12000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const d = Math.max(0.08, D * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
+      }
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime + (delay || 0), d = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 500, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2000, t + d);
+      const g = ac.createGain(); g.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.08 : vol, t + d * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+      ns.connect(bp); bp.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+      ns.start(t, Math.random() * 0.5); ns.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+  /* dielectric breakdown — the crack of a tree bridging the gap */
+  function zap(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.20 : vol;
+      /* hard crack: broadband click through a sweeping band-pass */
+      for (let k = 0; k < 3; k++) {
+        const ns = ac.createBufferSource(); ns.buffer = clickBuf;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4 + k * 0.8;
+        bp.frequency.setValueAtTime(8200 - k * 1800, t0 + k * 0.012);
+        bp.frequency.exponentialRampToValueAtTime(700 + k * 200, t0 + k * 0.012 + 0.10 + k * 0.04);
+        const g = ac.createGain(); g.gain.setValueAtTime(0, t0 + k * 0.012);
+        g.gain.linearRampToValueAtTime(v * (0.9 - k * 0.22), t0 + k * 0.012 + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + k * 0.012 + 0.16 + k * 0.09);
+        const pn = mkPan(pan == null ? 0 : pan + (k - 1) * 0.25);
+        ns.connect(bp); bp.connect(g);
+        if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+        const rs = ac.createGain(); rs.gain.value = 0.6; g.connect(rs); rs.connect(revIn);
+        ns.start(t0 + k * 0.012, Math.random() * 0.16); ns.stop(t0 + k * 0.012 + 0.34);
+      }
+      /* sub thump */
+      const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(96, t0); o.frequency.exponentialRampToValueAtTime(36, t0 + 0.42);
+      const g2 = ac.createGain(); g2.gain.setValueAtTime(0, t0); g2.gain.linearRampToValueAtTime(v * 0.85, t0 + 0.008); g2.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.7);
+      o.connect(g2); g2.connect(master); o.start(t0); o.stop(t0 + 0.75);
+      /* tumbling after-crackle */
+      for (let k = 0; k < 5; k++) tick(0.05 + 0.05 * Math.random(), (pan == null ? 0 : pan) + (Math.random() - 0.5) * 0.5, 0.05 + k * 0.03 + Math.random() * 0.02, 1.1);
+      whoosh(v * 0.45, 3200, 500, 0.5, 0.0);
+    } catch (e) {}
+  }
+  /* a low boom — the slab giving way */
+  function thud(vol, f0) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.16 : vol, base = clamp(f0 || 58, 30, 300);
+      const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(base * 1.7, t0); o.frequency.exponentialRampToValueAtTime(base * 0.6, t0 + 0.5);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.9);
+      o.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.95);
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1200, t0); lp.frequency.exponentialRampToValueAtTime(180, t0 + 0.35);
+      const g2 = ac.createGain(); g2.gain.setValueAtTime(0, t0); g2.gain.linearRampToValueAtTime(v * 0.5, t0 + 0.006); g2.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.42);
+      ns.connect(lp); lp.connect(g2); g2.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + 0.5);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; fizzG.gain.setTargetAtTime(0, t, 0.05); humG.gain.setTargetAtTime(0, t, 0.05); subG.gain.setTargetAtTime(0, t, 0.05); } } catch (e) {}
+  }
+
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read, mode = S.mode;
+      let act = clamp01(R.act || 0), big = clamp01(R.big || 0), load = 0.3;
+      if (mode === 'breakdown') { load = 0.28 + 0.55 * act + 0.25 * big; }
+      else if (mode === 'threshold') { load = 0.34 + 0.50 * act + 0.30 * big; }
+      else { load = 0.30 + 0.40 * act + 0.15 * clamp01(R.fill || 0); }
+      const fizz = mode === 'current' ? 0.05 + 0.35 * act : 0.05 + 0.80 * load;
+      const sub = 0.14 + 0.50 * clamp01(load + big * 0.3);
+      const hum = 0.12 + 0.72 * load;
+      humOsc[0].frequency.setTargetAtTime(humBase * (1 + 0.04 * big), t, 0.25);
+      humOsc[1].frequency.setTargetAtTime(humBase * 2 * (1 + 0.04 * big), t, 0.25);
+      humOsc[2].frequency.setTargetAtTime(humBase * 3, t, 0.25);
+      humOsc[3].frequency.setTargetAtTime(humBase * 5 * (1 + 0.02 * big), t, 0.25);
+      humLP.frequency.setTargetAtTime(360 + 520 * load, t, 0.3);
+      humG.gain.setTargetAtTime(0.012 + 0.050 * hum, t, 0.22);
+      fizzG.gain.setTargetAtTime(0.004 + 0.040 * fizz, t, 0.2);
+      fizzHP.frequency.setTargetAtTime(2300 + 1500 * act, t, 0.3);
+      subOsc[0].frequency.setTargetAtTime(41.2 * (1 + 0.08 * load), t, 0.4);
+      subOsc[1].frequency.setTargetAtTime(61.74 * (1 + 0.08 * load), t, 0.4);
+      subG.gain.setTargetAtTime(0.010 + 0.070 * sub, t, 0.3);
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    tick: tick, crackle: crackle, glass: glass, zap: zap, thud: thud, whoosh: whoosh,
+    frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ LAYOUT PLANS (CSS px) ═══════════════ */
+function planStage() { return { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) }; }
+function makeLayout() {
+  return { valid: false, wide: false, stage: null, x: 0, y: 0, side: 0, cell: 0,
+    p1: { x: 0, y: 0, w: 0, h: 0 }, p2: { x: 0, y: 0, w: 0, h: 0 } };
+}
+const BRLAY = makeLayout(), THLAY = makeLayout(), CULAY = makeLayout();
+
+/* every mode is a square slab on the free stage with two instrument panels beside (or above) it */
+function planGrid(L, N) {
+  const st = planStage(), Z = S.zoom;
+  if (st.h < 56 || st.w < 56) { L.valid = false; return null; }
+  const wide = st.w > st.h * 1.22;
+  L.wide = wide; L.stage = st;
+  if (wide) {
+    const sideMax = Math.min(st.h * 0.88, st.w * 0.46);
+    const side = clamp(sideMax * Z * 0.97, 60, sideMax);
+    L.side = side; L.cell = side / N;
+    L.x = st.w * 0.30 - side / 2; L.y = st.y + (st.h - side) / 2;
+    const px = st.w * 0.60, pw = st.w * 0.355;
+    const ph1 = st.h * 0.40, ph2 = st.h * 0.27;
+    L.p1 = { x: px, y: st.y + st.h * 0.06, w: pw, h: ph1 };
+    L.p2 = { x: px, y: st.y + st.h * 0.06 + ph1 + st.h * 0.10, w: pw, h: ph2 };
+  } else {
+    const stripH = clamp(st.h * 0.115, 40, 66);
+    const stripY = st.y + 2;
+    const sw = st.w - 32, gw = 10;
+    const w1 = (sw - gw) * 0.60, w2 = sw - gw - w1;
+    L.p1 = { x: 16, y: stripY, w: w1, h: stripH };
+    L.p2 = { x: 16 + w1 + gw, y: stripY, w: w2, h: stripH };
+    const areaY = stripY + stripH + 12, areaH = st.h - stripH - 14;
+    const sideMax = Math.min(st.w - 32, areaH - 4);
+    const side = clamp(sideMax * Z * 0.985, 60, sideMax);
+    L.side = side; L.cell = side / N;
+    L.x = (st.w - side) / 2; L.y = areaY + (areaH - side) / 2;
+  }
+  L.valid = true;
+  return L;
+}
+
+/* ═══════════════ MODE 1 · BREAKDOWN — Niemeyer–Pietronero–Wiesmann dielectric breakdown on a 112×112 slab ═══════════════
+   The potential φ on the insulating slab obeys Laplace's equation ∇²φ = 0: φ = 0 on the conducting tree (and on any
+   seed or wire drawn with tap / drag), φ = 1 on the counter-electrode. At every step the empty cell touching the tree is
+   chosen with probability ∝ E^η (E = φ at that cell, the local field), it becomes part of the tree at φ = 0, and the
+   Laplace field is relaxed again (red–black SOR with warm start). That is the NPW model: η = 1 is diffusion-limited
+   aggregation (D_f ≈ 1.71 in 2D), small η gives a bushy sea-urchin, large η a sharp lightning ladder.
+   · EXPONENT η  0.5 … 4.0   (slider p 0..1)
+   · FIELD       point–plate (centre seed, boundary plate) · parallel plate (bottom seed, top plate) · diagonal
+                 (top-left seed, bottom-right corner electrode), with insulating (Neumann) sides where there is no plate
+   · Tap         plants a conductive seed;  drag  draws an equipotential metal wire (φ = 0) along the finger
+   · When the tree touches the plate the discharge flashes (STRIKE) and a new tree is grown after a short pause.           */
+const BR = {
+  N: 112, N2: 12544,
+  state: new Uint8Array(12544),   // 0 dielectric · 1 conductor (tree / seed / wire) · 2 counter-electrode plate
+  tre: new Uint8Array(12544),     // 1 if the cell is counted in the tree statistics
+  par: new Int32Array(12544),     // parent cell (branch for drawing), −1 root
+  phi: new Float32Array(12544),
+  heat: new Float32Array(12544),
+  fr: new Int32Array(12544), frFlag: new Uint8Array(12544), frN: 0,
+  wbuf: new Float32Array(12544),
+  n: 0, sx: 0, sy: 0, sr2: 0, rg: 1,
+  samples: [], fit: { ok: false, D: 0, c: 0, n: 0, r2: 0 },
+  nextSample: 40, ratio: 1.46,
+  phase: 'grow', strikeT: -99, coolT: 0, strikeI: 0, strikeJ: 0,
+  acc: 0, rate: 150, speed: 0, emax: 0, emaxS: 0.06,
+  spHist: new Float32Array(120), eHist: new Float32Array(120), sHead: 0, sFill: 0, sT: 0,
+  driftPhase: 0, driftAmp: 0, etaNow: 1.8,
+  strikes: 0, lastD: 0, growN: 0,
+  tapN: 0, wireN: 0, dragI: -1, dragJ: -1, dragging: false, dragActive: false,
+  act: 0, big: 0, seedI: 56, seedJ: 56, seedIdx: 0, field: 0, swPerGrow: 6
+};
+
+/* one red–black SOR sweep set; fixed cells (state 1, 2) are skipped; missing neighbours mirror the cell (Neumann) */
+function brRelax(sweeps) {
+  const N = BR.N, st = BR.state, phi = BR.phi, Nm1 = N - 1;
+  for (let sw = 0; sw < sweeps; sw++) {
+    for (let color = 0; color < 2; color++) {
+      for (let j = 0; j < N; j++) {
+        const row = j * N;
+        for (let i = (color ^ (j & 1)); i < N; i += 2) {
+          const idx = row + i;
+          if (st[idx] !== 0) continue;
+          const o = phi[idx];
+          const up = j > 0 ? phi[idx - N] : o;
+          const dn = j < Nm1 ? phi[idx + N] : o;
+          const lf = i > 0 ? phi[idx - 1] : o;
+          const rt = i < Nm1 ? phi[idx + 1] : o;
+          phi[idx] = o + 1.86 * ((up + dn + lf + rt) * 0.25 - o);
+        }
+      }
+    }
+  }
+}
+
+function brPushFr(nb) {
+  const B = BR;
+  if (B.state[nb] === 0 && !B.frFlag[nb]) { B.frFlag[nb] = 1; B.fr[B.frN++] = nb; }
+}
+
+/* make cell idx a conductor (φ = 0) attached to parIdx; optionally count it in the tree statistics */
+function brPlaceConductor(idx, parIdx, isTree) {
+  const B = BR, N = B.N;
+  if (B.state[idx] !== 0) return false;
+  B.state[idx] = 1; B.phi[idx] = 0; B.par[idx] = parIdx; B.heat[idx] = 1;
+  const i = idx % N, j = (idx / N) | 0;
+  if (isTree) { B.tre[idx] = 1; B.n++; B.sx += i; B.sy += j; B.sr2 += i * i + j * j; }
+  if (i > 0) brPushFr(idx - 1);
+  if (i < N - 1) brPushFr(idx + 1);
+  if (j > 0) brPushFr(idx - N);
+  if (j < N - 1) brPushFr(idx + N);
+  return true;
+}
+
+/* reset the slab for the current FIELD: place the plate, the seed, initialise φ and relax from scratch */
+function brSetup() {
+  const B = BR, N = B.N, st = B.state, phi = B.phi;
+  st.fill(0); B.tre.fill(0); B.par.fill(-1); B.heat.fill(0); B.frFlag.fill(0); B.frN = 0;
+  phi.fill(0.5);
+  B.n = 0; B.sx = 0; B.sy = 0; B.sr2 = 0; B.rg = 1;
+  B.samples.length = 0; B.fit.ok = false; B.fit.D = 0; B.fit.n = 0;
+  B.nextSample = 40; B.acc = 0; B.speed = 0; B.emax = 0; B.growN = 0;
+  B.phase = 'grow'; B.strikeT = -99;
+  const f = S.field | 0; B.field = f;
+  if (f === 0) {
+    /* point–plate: the whole outer ring is the plate, the seed wanders near the centre with DRIFT */
+    for (let k = 0; k < N; k++) {
+      st[k] = 2; phi[k] = 1;
+      st[(N - 1) * N + k] = 2; phi[(N - 1) * N + k] = 1;
+      st[k * N] = 2; phi[k * N] = 1;
+      st[k * N + N - 1] = 2; phi[k * N + N - 1] = 1;
+    }
+    const cx = 0.5 + 0.15 * B.driftAmp * Math.sin(B.driftPhase * 0.83 + 0.4);
+    const cy = 0.5 + 0.13 * B.driftAmp * Math.sin(B.driftPhase * 1.21 + 1.3);
+    B.seedI = clamp(Math.round(cx * (N - 1)), 9, N - 10);
+    B.seedJ = clamp(Math.round(cy * (N - 1)), 9, N - 10);
+    B.seedIdx = B.seedJ * N + B.seedI;
+    brPlaceConductor(B.seedIdx, -1, true);
+  } else if (f === 1) {
+    /* parallel plate: the top row is the plate, the seed slides along the bottom edge with DRIFT */
+    for (let i = 0; i < N; i++) { st[i] = 2; phi[i] = 1; }
+    const cx = 0.5 + 0.27 * B.driftAmp * Math.sin(B.driftPhase * 0.77 + 0.2);
+    B.seedI = clamp(Math.round(cx * (N - 1)), 10, N - 11);
+    B.seedJ = N - 1;
+    B.seedIdx = B.seedJ * N + B.seedI;
+    brPlaceConductor(B.seedIdx, -1, true);
+  } else {
+    /* diagonal: top-left corner seed against the bottom-right 5×5 corner electrode; the sides are insulating */
+    for (let j = N - 5; j < N; j++) for (let i = N - 5; i < N; i++) { const id = j * N + i; st[id] = 2; phi[id] = 1; }
+    B.seedI = 0; B.seedJ = 0; B.seedIdx = 0;
+    brPlaceConductor(0, -1, true);
+  }
+  brRelax(320);
+  brRelax(40);
+  /* tip field reading — flux from each frontier cell into the tree */
+  let em = 0;
+  for (let k = 0; k < B.frN; k++) {
+    const id = B.fr[k]; if (st[id] !== 0) continue;
+    const i = id % N, j = (id / N) | 0; let nb = 0;
+    if (i > 0 && st[id - 1] === 1) nb++;
+    if (i < N - 1 && st[id + 1] === 1) nb++;
+    if (j > 0 && st[id - N] === 1) nb++;
+    if (j < N - 1 && st[id + N] === 1) nb++;
+    let p = phi[id]; if (p > 1) p = 1;
+    const e = nb * p; if (e > em) em = e;
+  }
+  B.emax = em;
+  return B.seedIdx;
+}
+
+function brNewTree() {
+  brSetup();
+  BR.act = 0.5;
+}
+
+function brMeasureEta() {
+  const B = BR, etaBase = paramEta(S.eta);
+  B.etaNow = clamp(etaBase * (1 + 0.22 * B.driftAmp * Math.sin(B.driftPhase)), ETA_LO, ETA_HI);
+}
+
+/* grow one cell: weight every live frontier cell by E^η, where E is the flux of the field from that cell into the
+   tree (number of touching conductor neighbours × φ — the discrete normal derivative of the Laplace field, i.e. the
+   harmonic measure), draw one, attach it, check for the plate */
+function brGrowOne() {
+  const B = BR, N = B.N, st = B.state, phi = B.phi, fr = B.fr, eta = B.etaNow, wbuf = B.wbuf;
+  const fn = B.frN; if (fn === 0) return false;
+  let sum = 0, emax = 0, alive = 0;
+  for (let k = 0; k < fn; k++) {
+    const idx = fr[k];
+    if (st[idx] !== 0) { wbuf[k] = 0; continue; }
+    let p = phi[idx]; if (p <= 0) { wbuf[k] = 0; continue; }
+    if (p > 1) p = 1;
+    const i = idx % N, j = (idx / N) | 0;
+    let nb = 0;
+    if (i > 0 && st[idx - 1] === 1) nb++;
+    if (i < N - 1 && st[idx + 1] === 1) nb++;
+    if (j > 0 && st[idx - N] === 1) nb++;
+    if (j < N - 1 && st[idx + N] === 1) nb++;
+    const E = nb * p;
+    if (E > emax) emax = E;
+    const w = Math.pow(E, eta);
+    wbuf[k] = w; sum += w; alive++;
+  }
+  B.emax = emax;
+  if (sum <= 0 || alive === 0) return false;
+  let r = Math.random() * sum, pick = -1;
+  for (let k = 0; k < fn; k++) {
+    const w = wbuf[k]; if (w <= 0) continue;
+    r -= w; if (r <= 0) { pick = fr[k]; break; }
+  }
+  if (pick < 0) { for (let k = fn - 1; k >= 0; k--) if (st[fr[k]] === 0) { pick = fr[k]; break; } }
+  if (pick < 0) return false;
+  const i = pick % N, j = (pick / N) | 0;
+  let parIdx = -1;
+  if (i > 0 && st[pick - 1] === 1) parIdx = pick - 1;
+  else if (i < N - 1 && st[pick + 1] === 1) parIdx = pick + 1;
+  else if (j > 0 && st[pick - N] === 1) parIdx = pick - N;
+  else if (j < N - 1 && st[pick + N] === 1) parIdx = pick + N;
+  brPlaceConductor(pick, parIdx, true);
+  B.growN++;
+  /* D_f sample: radius of gyration about the centroid, R_g² = Σ(x²+y²)/n − cx² − cy² */
+  const cx = B.sx / B.n, cy = B.sy / B.n;
+  const rg2 = B.sr2 / B.n - cx * cx - cy * cy;
+  B.rg = Math.sqrt(rg2 > 1e-4 ? rg2 : 1e-4);
+  const adjPlate = (i > 0 && st[pick - 1] === 2) || (i < N - 1 && st[pick + 1] === 2) || (j > 0 && st[pick - N] === 2) || (j < N - 1 && st[pick + N] === 2);
+  if (adjPlate) { brBridge(pick, i, j); return true; }
+  if (B.n >= B.nextSample) {
+    B.samples.push({ n: B.n, rg: B.rg });
+    if (B.samples.length > 28) B.samples.shift();
+    B.nextSample = Math.max(B.nextSample + 2, Math.round(B.nextSample * B.ratio));
+    brFit();
+  }
+  if (SND.on) {
+    const pan = clamp((i / (N - 1) - 0.5) * 1.1, -0.7, 0.7);
+    if ((B.growN & 15) === 0) SND.tick(0.012 + 0.010 * Math.random(), pan, 0, 0.85 + 0.4 * Math.random());
+    if (Math.random() < 0.05) SND.crackle(0.010 + 0.014 * Math.random(), pan, 2);
+  }
+  return true;
+}
+
+/* least-squares line of ln n against ln R_g on the logged samples → the slope is the fractal dimension D_f */
+function brFit() {
+  const sm = BR.samples, f = BR.fit;
+  const pts = [];
+  for (let k = 0; k < sm.length; k++) if (sm[k].n >= 40 && sm[k].rg >= 2.2) pts.push(sm[k]);
+  if (pts.length < 3) { f.ok = false; f.n = pts.length; return; }
+  const m = pts.length;
+  let sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+  for (let k = 0; k < m; k++) { const x = Math.log(pts[k].rg), y = Math.log(pts[k].n); sx += x; sy += y; sxx += x * x; sxy += x * y; syy += y * y; }
+  const den = m * sxx - sx * sx;
+  if (Math.abs(den) < 1e-9) { f.ok = false; return; }
+  const D = (m * sxy - sx * sy) / den;
+  const c = (sy - D * sx) / m;
+  const my = sy / m;
+  let ssr = 0, sst = 0;
+  for (let k = 0; k < m; k++) { const x = Math.log(pts[k].rg), y = Math.log(pts[k].n); const e = y - (c + D * x); ssr += e * e; sst += (y - my) * (y - my); }
+  f.D = D; f.c = c; f.n = m; f.r2 = sst > 1e-12 ? 1 - ssr / sst : 1;
+  f.ok = isFinite(D) && D > 0.3 && D < 2.6;
+}
+
+function brBridge(idx, i, j) {
+  const B = BR, N = B.N;
+  if (B.phase !== 'grow') return;
+  B.phase = 'flash'; B.strikeT = S.tau; B.strikeI = i; B.strikeJ = j;
+  B.strikes++; B.lastD = B.fit.ok ? B.fit.D : 0; B.big = 1; B.act = 1.4;
+  for (let k = 0; k < B.N2; k++) if (B.tre[k]) B.heat[k] = 1;
+  if (SND.on) SND.zap(0.20, clamp((i / (N - 1) - 0.5) * 1.2, -0.8, 0.8));
+  const L = BRLAY;
+  if (L && L.valid) {
+    S.taps.unshift({ sx: L.x + (i + 0.5) * L.cell, sy: L.y + (j + 0.5) * L.cell, t0: S.tau, amp: 1.5, pal: 0 });
+    if (S.taps.length > NTAP) S.taps.length = NTAP;
+  }
+}
+
+/* per-frame step (dtNat already includes the time scale) */
+function brStep(dtNat) {
+  const B = BR;
+  const tgt = S.drift > 0.0005 ? S.drift : 0;
+  if (Math.abs(B.driftAmp - tgt) > 1e-5) B.driftAmp += (tgt - B.driftAmp) * Math.min(1, dtNat * 2.4);
+  else B.driftAmp = tgt;
+  if (B.driftAmp > 0.0005) B.driftPhase += dtNat * 0.32;
+  brMeasureEta();
+
+  const dec = Math.exp(-dtNat * 1.15);
+  for (let k = 0; k < B.N2; k++) { const h = B.heat[k]; if (h > 0.002) B.heat[k] = h * dec; else if (h) B.heat[k] = 0; }
+  B.act *= Math.exp(-dtNat * 2.0);
+  B.big *= Math.exp(-dtNat * 1.4);
+
+  if (B.phase === 'grow') {
+    B.acc += B.rate * dtNat;
+    let steps = Math.floor(B.acc); B.acc -= steps;
+    if (steps > 9) { steps = 9; B.acc = 0; }
+    let grown = 0;
+    for (let k = 0; k < steps && B.phase === 'grow'; k++) {
+      brRelax(B.swPerGrow);
+      if (brGrowOne()) grown++;
+    }
+    if (dtNat > 1e-4) B.speed += (grown / dtNat - B.speed) * Math.min(1, dtNat * 3.5);
+    if (grown > 0) B.act = Math.min(1.3, B.act + 0.018 * grown);
+  } else if (B.phase === 'flash') {
+    B.speed *= Math.exp(-dtNat * 9);
+    if (S.tau - B.strikeT > 0.24) { B.phase = 'cool'; B.coolT = S.tau; }
+  } else if (B.phase === 'cool') {
+    B.speed *= Math.exp(-dtNat * 9);
+    if (S.tau - B.coolT > 1.15) brNewTree();
+  }
+  B.sT += dtNat;
+  if (B.sT >= 0.1) {
+    B.sT = 0;
+    B.spHist[B.sHead] = B.speed; B.eHist[B.sHead] = B.emax;
+    B.sHead = (B.sHead + 1) % 120; if (B.sFill < 120) B.sFill++;
+    if (B.emax > B.emaxS) B.emaxS = B.emax; else B.emaxS = Math.max(B.emax, B.emaxS * 0.9994);
+  }
+  S.read.act = clamp01(B.act);
+  S.read.big = clamp01(B.big);
+}
+
+/* tap: plant a conductive seed at that cell */
+function brTap(sxCss, syCss) {
+  const B = BR, L = BRLAY; if (!L.valid) return false;
+  const i = Math.floor((sxCss - L.x) / L.cell), j = Math.floor((syCss - L.y) / L.cell);
+  if (i < 0 || j < 0 || i >= B.N || j >= B.N) return false;
+  const idx = j * B.N + i, st = B.state;
+  if (st[idx] !== 0) return false;
+  st[idx] = 1; B.phi[idx] = 0; B.par[idx] = -1; B.heat[idx] = 1;
+  if (i > 0) brPushFr(idx - 1);
+  if (i < B.N - 1) brPushFr(idx + 1);
+  if (j > 0) brPushFr(idx - B.N);
+  if (j < B.N - 1) brPushFr(idx + B.N);
+  B.tapN++;
+  if (SND.on) SND.glass(520 + 90 * Math.random(), 0.05, clamp((i / (B.N - 1) - 0.5) * 1.1, -0.7, 0.7), 0.5, 0);
+  const adjPlate = (i > 0 && st[idx - 1] === 2) || (i < B.N - 1 && st[idx + 1] === 2) || (j > 0 && st[idx - B.N] === 2) || (j < B.N - 1 && st[idx + B.N] === 2);
+  if (adjPlate) brBridge(idx, i, j);
+  return true;
+}
+
+function brCellAt(sxCss, syCss) {
+  const L = BRLAY; if (!L.valid) return null;
+  const i = clamp(Math.floor((sxCss - L.x) / L.cell), 0, BR.N - 1), j = clamp(Math.floor((syCss - L.y) / L.cell), 0, BR.N - 1);
+  if (sxCss < L.x - L.cell || syCss < L.y - L.cell || sxCss > L.x + L.side + L.cell || syCss > L.y + L.side + L.cell) return null;
+  return [i, j];
+}
+
+/* drag: draw an equipotential metal wire (φ = 0) cell by cell along the finger — placed only once the finger moves */
+function brDragStart(sxCss, syCss) {
+  const c = brCellAt(sxCss, syCss); if (!c) return;
+  BR.dragging = true; BR.dragActive = false; BR.dragI = c[0]; BR.dragJ = c[1];
+}
+function brWireCell(i, j, prevIdx) {
+  const B = BR, N = B.N, idx = j * N + i, st = B.state;
+  if (st[idx] === 2 || st[idx] === 1) return idx;
+  let parIdx = prevIdx;
+  if (parIdx < 0) {
+    if (i > 0 && st[idx - 1] === 1) parIdx = idx - 1;
+    else if (i < N - 1 && st[idx + 1] === 1) parIdx = idx + 1;
+    else if (j > 0 && st[idx - N] === 1) parIdx = idx - N;
+    else if (j < N - 1 && st[idx + N] === 1) parIdx = idx + N;
+  }
+  brPlaceConductor(idx, parIdx, false);
+  B.wireN++;
+  const adjPlate = (i > 0 && st[idx - 1] === 2) || (i < N - 1 && st[idx + 1] === 2) || (j > 0 && st[idx - N] === 2) || (j < N - 1 && st[idx + N] === 2);
+  if (adjPlate && B.phase === 'grow') brBridge(idx, i, j);
+  return idx;
+}
+function brDrag(sxCss, syCss) {
+  const B = BR; if (!B.dragging) return;
+  const c = brCellAt(sxCss, syCss); if (!c) return;
+  let i0 = B.dragI, j0 = B.dragJ, i1 = c[0], j1 = c[1];
+  if (!B.dragActive) { B.dragActive = true; brWireCell(i0, j0, -1); }
+  if (i0 === i1 && j0 === j1) return;
+  const dx = Math.abs(i1 - i0), dy = Math.abs(j1 - j0), sx = i0 < i1 ? 1 : -1, sy = j0 < j1 ? 1 : -1;
+  let err = dx - dy;
+  let prev = j0 * B.N + i0;
+  let n = 0;
+  while (n++ < 400) {
+    if (i0 === i1 && j0 === j1) break;
+    const e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; i0 += sx; }
+    if (e2 < dx) { err += dx; j0 += sy; }
+    const idx = brWireCell(i0, j0, B.state[prev] === 1 ? prev : -1);
+    prev = idx;
+  }
+  B.dragI = c[0]; B.dragJ = c[1];
+  if (SND.on && (B.wireN & 7) === 0) SND.tick(0.03, clamp((c[0] / (B.N - 1) - 0.5) * 1.1, -0.7, 0.7), 0, 1.1);
+}
+
+function brInit() {
+  BR.driftPhase = 0; BR.driftAmp = 0;
+  BR.dragging = false; BR.sHead = 0; BR.sFill = 0; BR.sT = 0;
+  BR.spHist.fill(0); BR.eHist.fill(0); BR.emaxS = 0.06;
+  brSetup();
+  BR.act = 0.4;
+}
+
+/* ═══════════════ MODE 2 · THRESHOLD — random fuse network on a 36×36 lattice, driven by BIAS V ═══════════════
+   The slab is a square lattice of fuses: every bond is a resistor whose conductance stays 1 until the voltage drop
+   across it exceeds its own random breakdown threshold V_th (drawn log-normally around 0.40/(N−1) with spread DISORDER).
+   The left column of nodes is held at V, the right column at 0; the interior potentials solve Kirchhoff's law (CG on the
+   weighted graph Laplacian, warm-started). As V rises, bonds break; the field redistributes onto the remaining bonds and
+   may break them too — a cascade whose size s is binned into the collapse histogram. When no intact path joins left to
+   right the slab is RUPTURED at V_c and, after a pause, a fresh specimen is laid down.
+   · BIAS V     0 … 1 (auto-ramped by DRIFT when the user is idle)
+   · DISORDER   0 … 1: σ of the threshold spread; 0 → every bond identical (one simultaneous rupture)
+   · Tap        weakens the nearest bond (threshold × 0.30) / restores it;  drag  reinforces bonds along the finger (× 2.65)  */
+const TH = {
+  N: 36, NN: 1296, NE: 0, NB: 14, NH: 1260,
+  ea: new Int32Array(2520), eb: new Int32Array(2520),
+  ex: new Float32Array(2520), ey: new Float32Array(2520),
+  adjOff: new Int32Array(1297), adjEdge: new Int32Array(5040), adjOther: new Int32Array(5040),
+  intNodes: new Int32Array(1224), uOf: new Int32Array(1296), M: 1224,
+  brk: new Uint8Array(2520), mark: new Uint8Array(2520),
+  thrC: new Float32Array(2520), thrV: new Float32Array(2520), g: new Float32Array(2520),
+  cur: new Float32Array(2520), heat: new Float32Array(2520),
+  psi: new Float32Array(1296), U: new Float32Array(1224),
+  diag: new Float32Array(1224), rhs: new Float32Array(1224),
+  r: new Float32Array(1224), z: new Float32Array(1224), p: new Float32Array(1224), Ap: new Float32Array(1224),
+  vis: new Uint8Array(1296), stk: new Int32Array(1296),
+  V: 0, Iunit: 1, G0: 1, I: 0,
+  ivV: new Float32Array(760), ivI: new Float32Array(760), ivN: 0,
+  hist: new Int32Array(14), histTot: 0, lastS: 0,
+  phase: 'intact', ruptureT: -99, Vc: 0, intactN: 2520,
+  act: 0, big: 0, tapN: 0, dragN: 0, dragE: -1, dragOn: false, dragApplied: false,
+  needCheck: false, cgIters: 0, solveN: 0, waves: 0, lastTouch: 0
+};
+
+function thBuildGraph() {
+  const T = TH, N = T.N;
+  let ne = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N - 1; i++) {
+    T.ea[ne] = j * N + i; T.eb[ne] = j * N + i + 1; T.ex[ne] = i + 0.5; T.ey[ne] = j; ne++;
+  }
+  for (let j = 0; j < N - 1; j++) for (let i = 0; i < N; i++) {
+    T.ea[ne] = j * N + i; T.eb[ne] = (j + 1) * N + i; T.ex[ne] = i; T.ey[ne] = j + 0.5; ne++;
+  }
+  T.NE = ne;
+  const deg = new Int32Array(T.NN + 1);
+  for (let e = 0; e < ne; e++) { deg[T.ea[e]]++; deg[T.eb[e]]++; }
+  T.adjOff[0] = 0; for (let n = 0; n < T.NN; n++) T.adjOff[n + 1] = T.adjOff[n] + deg[n];
+  const fill = T.adjOff.slice(0, T.NN);
+  for (let e = 0; e < ne; e++) {
+    const a = T.ea[e], b = T.eb[e];
+    let s = fill[a]++; T.adjEdge[s] = e; T.adjOther[s] = b;
+    s = fill[b]++; T.adjEdge[s] = e; T.adjOther[s] = a;
+  }
+  let m = 0; T.uOf.fill(-1);
+  for (let j = 0; j < N; j++) for (let i = 1; i < N - 1; i++) { const n = j * N + i; T.uOf[n] = m; T.intNodes[m] = n; m++; }
+  T.M = m;
+}
+
+function thDrawSpecimen() {
+  const T = TH, N = T.N, d = paramDis(S.disorder);
+  const sig = 0.85 * d;
+  for (let e = 0; e < T.NE; e++) {
+    let c = 0.75;
+    if (sig > 1e-4) c = 0.75 * Math.exp(sig * gauss());
+    if (c < 0.06) c = 0.06; if (c > 3.0) c = 3.0;
+    T.thrC[e] = c; T.thrV[e] = c / (N - 1);
+    T.brk[e] = 0; T.mark[e] = 0; T.g[e] = 1; T.heat[e] = 0;
+  }
+  T.intactN = T.NE;
+}
+
+function thApply(x, y) {
+  const T = TH, M = T.M, g = T.g, uOf = T.uOf, ea = T.ea, eb = T.eb, diag = T.diag;
+  for (let u = 0; u < M; u++) y[u] = diag[u] * x[u];
+  for (let e = 0; e < T.NE; e++) {
+    const ge = g[e]; if (ge === 0) continue;
+    const ua = uOf[ea[e]], ub = uOf[eb[e]];
+    if (ua >= 0 && ub >= 0) { y[ua] -= ge * x[ub]; y[ub] -= ge * x[ua]; }
+  }
+}
+
+/* solve the Kirchhoff system at unit voltage: ψ = 1 on the left column, 0 on the right column */
+function thSolve() {
+  const T = TH, M = T.M, N = T.N, NE = T.NE, g = T.g, uOf = T.uOf, ea = T.ea, eb = T.eb, diag = T.diag, rhs = T.rhs;
+  for (let u = 0; u < M; u++) { diag[u] = 1e-9; rhs[u] = 0; }
+  for (let e = 0; e < NE; e++) {
+    const ge = g[e]; if (ge === 0) continue;
+    const a = ea[e], b = eb[e], ua = uOf[a], ub = uOf[b];
+    if (ua >= 0) { diag[ua] += ge; if (ub < 0 && (b % N) === 0) rhs[ua] += ge; }
+    if (ub >= 0) { diag[ub] += ge; if (ua < 0 && (a % N) === 0) rhs[ub] += ge; }
+  }
+  const x = T.U, r = T.r, z = T.z, p = T.p, Ap = T.Ap;
+  thApply(x, Ap);
+  let bnorm = 0, rmax = 0, rz = 0;
+  for (let u = 0; u < M; u++) {
+    const rv = rhs[u] - Ap[u]; r[u] = rv; if (rhs[u] > bnorm) bnorm = rhs[u];
+    const av = rv < 0 ? -rv : rv; if (av > rmax) rmax = av;
+  }
+  for (let u = 0; u < M; u++) { const zv = r[u] / diag[u]; z[u] = zv; p[u] = zv; rz += r[u] * zv; }
+  const tol = 2e-7 * Math.max(0.01, bnorm);
+  let it = 0;
+  while (it < 600 && rmax > tol) {
+    thApply(p, Ap);
+    let pAp = 0; for (let u = 0; u < M; u++) pAp += p[u] * Ap[u];
+    if (pAp <= 1e-24) break;
+    const al = rz / pAp;
+    rmax = 0;
+    for (let u = 0; u < M; u++) {
+      x[u] += al * p[u]; const rv = r[u] - al * Ap[u]; r[u] = rv;
+      const av = rv < 0 ? -rv : rv; if (av > rmax) rmax = av;
+    }
+    it++;
+    if (rmax <= tol) break;
+    let rz2 = 0;
+    for (let u = 0; u < M; u++) { const zv = r[u] / diag[u]; z[u] = zv; rz2 += r[u] * zv; }
+    const be = rz2 / rz; rz = rz2;
+    for (let u = 0; u < M; u++) p[u] = z[u] + be * p[u];
+  }
+  T.cgIters = it; T.solveN++;
+  const psi = T.psi, cur = T.cur;
+  for (let u = 0; u < M; u++) psi[T.intNodes[u]] = x[u];
+  for (let j = 0; j < N; j++) { psi[j * N] = 1; psi[j * N + N - 1] = 0; }
+  let Itot = 0, intn = 0;
+  for (let e = 0; e < NE; e++) {
+    const ge = g[e];
+    if (ge === 0) { cur[e] = 0; continue; }
+    intn++;
+    const d = ge * (psi[ea[e]] - psi[eb[e]]);
+    cur[e] = d;
+    if ((ea[e] % N) === 0) Itot += d; else if ((eb[e] % N) === 0) Itot -= d;
+  }
+  T.Iunit = Itot; T.intactN = intn;
+}
+
+function thPushSample(force) {
+  const T = TH, V = T.V, I = V * T.Iunit;
+  const n = T.ivN;
+  if (n > 0 && !force) {
+    if (Math.abs(V - T.ivV[n - 1]) < 0.0025 && Math.abs(I - T.ivI[n - 1]) < 0.006) return;
+  }
+  if (n >= 760) {
+    let w = 0;
+    for (let k = 0; k < n; k += 2, w++) { T.ivV[w] = T.ivV[k]; T.ivI[w] = T.ivI[k]; }
+    T.ivN = w;
+  }
+  const k = T.ivN++; T.ivV[k] = V; T.ivI[k] = I;
+}
+
+function thSpanning() {
+  const T = TH, N = T.N, g = T.g, vis = T.vis, stk = T.stk;
+  vis.fill(0);
+  let top = 0;
+  for (let j = 0; j < N; j++) { const n = j * N; vis[n] = 1; stk[top++] = n; }
+  while (top > 0) {
+    const n = stk[--top];
+    if ((n % N) === N - 1) return true;
+    for (let s = T.adjOff[n]; s < T.adjOff[n + 1]; s++) {
+      const e = T.adjEdge[s]; if (g[e] === 0) continue;
+      const m = T.adjOther[s]; if (!vis[m]) { vis[m] = 1; stk[top++] = m; }
+    }
+  }
+  return false;
+}
+
+function thRecord(s) {
+  const T = TH;
+  T.lastS = s; T.histTot++;
+  let b = Math.floor(Math.log2(s)); if (b < 0) b = 0; if (b > T.NB - 1) b = T.NB - 1;
+  T.hist[b]++;
+  T.act = Math.min(1.4, T.act + 0.055 + 0.13 * Math.log2(1 + s));
+  if (s >= 24) T.big = Math.max(T.big, Math.min(1, 0.3 + Math.log2(s) / 12));
+  if (SND.on) {
+    if (s >= 60) SND.thud(0.06 + 0.11 * Math.min(1, Math.log2(s) / 11), 42 + 40 * Math.max(0, 1 - Math.log2(s) / 11));
+    const nT = Math.min(8, 1 + Math.round(Math.log2(s + 1)));
+    for (let k = 0; k < nT; k++) SND.tick(0.035 + 0.03 * Math.random(), (Math.random() - 0.5) * 1.2, k * 0.012, 1.0 + Math.random() * 0.4);
+  }
+}
+
+/* break every bond whose voltage drop exceeds its threshold, then re-solve — repeat until stable (a cascade) */
+function thCheckBreak() {
+  const T = TH, V = T.V, N = T.N;
+  if (T.phase !== 'intact' || T.NE === 0) return 0;
+  let total = 0, waves = 0;
+  for (; waves < 80; waves++) {
+    const psi = T.psi, ea = T.ea, eb = T.eb, g = T.g, thrV = T.thrV;
+    let any = 0;
+    for (let e = 0; e < T.NE; e++) {
+      if (g[e] === 0) continue;
+      let drop = psi[ea[e]] - psi[eb[e]]; if (drop < 0) drop = -drop;
+      if (V * drop > thrV[e] * (1 - 1e-7)) { g[e] = 0; T.brk[e] = 1; T.heat[e] = 1; total++; any++; }
+    }
+    if (!any) break;
+    thSolve();
+  }
+  T.waves = waves;
+  if (total > 0) thRecord(total);
+  if (!thSpanning()) thRupture();
+  return total;
+}
+
+function thRupture() {
+  const T = TH;
+  if (T.phase !== 'intact') return;
+  T.phase = 'ruptured'; T.ruptureT = S.tau; T.Vc = T.V; T.big = 1; T.act = 1.4;
+  if (SND.on) { SND.zap(0.17, 0); SND.thud(0.15, 44); }
+  const L = THLAY;
+  if (L && L.valid) {
+    S.taps.unshift({ sx: L.x + L.side * 0.5, sy: L.y + L.side * 0.5, t0: S.tau, amp: 1.7, pal: 0 });
+    if (S.taps.length > NTAP) S.taps.length = NTAP;
+  }
+}
+
+function thNewSpecimen() {
+  const T = TH, N = T.N;
+  thDrawSpecimen();
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) T.psi[j * N + i] = 1 - i / (N - 1);
+  for (let u = 0; u < T.M; u++) T.U[u] = T.psi[T.intNodes[u]];
+  T.V = 0; S.bias = 0; T.ivN = 0; T.lastS = 0;
+  T.phase = 'intact'; T.ruptureT = -99; T.Vc = 0;
+  T.needCheck = false; T.dragOn = false;
+  thSolve();
+  T.G0 = T.Iunit;
+  thPushSample(true);
+  T.lastTouch = performance.now();
+}
+
+function thStep(dtNat) {
+  const T = TH; if (T.NE === 0) return;
+  const dec = Math.exp(-dtNat * 2.2);
+  for (let e = 0; e < T.NE; e++) { const h = T.heat[e]; if (h > 0.002) T.heat[e] = h * dec; else if (h) T.heat[e] = 0; }
+  T.act *= Math.exp(-dtNat * 2.0); T.big *= Math.exp(-dtNat * 1.4);
+  if (T.phase === 'intact') {
+    const idle = (performance.now() - T.lastTouch) > 1100;
+    if (S.drift > 0.001 && idle && S.bias < 1) {
+      S.bias = clamp01(S.bias + (0.005 + 0.062 * S.drift) * dtNat);
+    }
+    if (T.needCheck) { T.needCheck = false; thCheckBreak(); thPushSample(false); }
+    const V = paramBias(S.bias);
+    if (Math.abs(V - T.V) > 1e-9) { T.V = V; thCheckBreak(); thPushSample(false); }
+  } else if (T.phase === 'ruptured') {
+    if (S.tau - T.ruptureT > 2.3) thNewSpecimen();
+  }
+  S.read.act = clamp01(T.act); S.read.big = clamp01(T.big);
+}
+
+function thSetMark(e, m) {
+  const T = TH;
+  if (T.brk[e]) return false;
+  T.mark[e] = m;
+  T.thrV[e] = T.thrC[e] / (T.N - 1) * (m === 1 ? 0.30 : (m === 2 ? 2.65 : 1));
+  T.needCheck = true;
+  return true;
+}
+
+function thNearestBond(gx, gy, maxD) {
+  const T = TH, NE = T.NE, NH = T.NH;
+  let best = -1, bd = maxD * maxD;
+  for (let e = 0; e < NE; e++) {
+    const ex = T.ex[e], ey = T.ey[e];
+    let tx, ty;
+    if (e < NH) { tx = clamp(gx, ex - 0.5, ex + 0.5); ty = ey; }
+    else { tx = ex; ty = clamp(gy, ey - 0.5, ey + 0.5); }
+    const dx = gx - tx, dy = gy - ty, d2 = dx * dx + dy * dy;
+    if (d2 < bd) { bd = d2; best = e; }
+  }
+  return best;
+}
+
+function thTap(sxCss, syCss) {
+  const T = TH, L = THLAY; if (!L.valid || T.NE === 0) return false;
+  const gx = (sxCss - L.x) / L.cell - 0.5, gy = (syCss - L.y) / L.cell - 0.5;
+  if (gx < -0.6 || gy < -0.6 || gx > T.N - 0.4 || gy > T.N - 0.4) return false;
+  const e = thNearestBond(gx, gy, 1.25);
+  if (e < 0 || T.brk[e]) return false;
+  const nm = T.mark[e] === 0 ? 1 : 0;
+  thSetMark(e, nm);
+  T.tapN++;
+  if (SND.on) SND.tick(0.055, clamp((gx / (T.N - 1) - 0.5) * 1.1, -0.7, 0.7), 0, 1.25);
+  return true;
+}
+function thDragStart(sxCss, syCss) {
+  const T = TH, L = THLAY; if (!L.valid || T.NE === 0) return;
+  const gx = (sxCss - L.x) / L.cell - 0.5, gy = (syCss - L.y) / L.cell - 0.5;
+  if (gx < -0.6 || gy < -0.6 || gx > T.N - 0.4 || gy > T.N - 0.4) return;
+  const e = thNearestBond(gx, gy, 1.0);
+  if (e >= 0 && !T.brk[e]) { T.dragOn = true; T.dragE = e; T.dragApplied = false; }
+}
+function thDrag(sxCss, syCss) {
+  const T = TH; if (!T.dragOn) return;
+  const L = THLAY; if (!L.valid) return;
+  const gx = (sxCss - L.x) / L.cell - 0.5, gy = (syCss - L.y) / L.cell - 0.5;
+  if (!T.dragApplied) {
+    T.dragApplied = true;
+    if (T.dragE >= 0 && !T.brk[T.dragE] && T.mark[T.dragE] !== 2) { thSetMark(T.dragE, 2); T.dragN++; }
+  }
+  const e = thNearestBond(gx, gy, 1.0);
+  if (e >= 0 && e !== T.dragE && !T.brk[e]) {
+    T.dragE = e;
+    if (T.mark[e] !== 2) {
+      thSetMark(e, 2); T.dragN++;
+      if (SND.on && (T.dragN & 3) === 0) SND.tick(0.03, clamp((gx / (T.N - 1) - 0.5) * 1.1, -0.7, 0.7), 0, 1.0);
+    }
+  }
+}
+
+function thInit() {
+  const T = TH;
+  if (T.NE === 0) thBuildGraph();
+  T.hist.fill(0); T.histTot = 0; T.act = 0.5; T.big = 0; T.tapN = 0; T.dragN = 0;
+  thNewSpecimen();
+}
+
+/* ═══════════════ MODE 3 · CURRENT — Kirchhoff resistor net, potential φ(x,y) and the flow of |J| as streams of light ═══════════════
+   A lattice of unit resistors between two bus electrodes: φ = 1 on the left column, φ = 0 on the right. Every interior node
+   satisfies Kirchhoff's law Σ g (φ_n − φ_m) = 0, solved by preconditioned CG on the weighted graph Laplacian. The screen
+   shows the potential field (warm bronze fading to cold slate) and the current density: each bond glows by |J| relative to
+   the mean, shaped by CONTRAST (exponent γ), while electrons glide along the current as particles with short trails.
+   · CONTRAST   0.35 … 2.60  (slider p 0..1) — low: every weak current glows softly; high: only the hot channels remain
+   · TOPOLOGY   square (4-fold) · honeycomb (3-fold) · triangular (6-fold)
+   · Tap        toggles a node between insulator and conductor
+   · Drag       cuts the bonds along the finger — or, started on a cut bond, reconnects them
+   · DRIFT      a few bonds are cut and reconnected at random every moment, so the channels slowly wander;
+                σ_eff = I / V is traced live, and the histogram shows how far |J| concentrates above the mean.            */
+const CU = {
+  topo: -1, NN: 0, NE: 0, Ns: 36,
+  nx: new Float32Array(1400), ny: new Float32Array(1400),
+  ea: new Int32Array(2800), eb: new Int32Array(2800),
+  exm: new Float32Array(2800), eym: new Float32Array(2800), elen: new Float32Array(2800),
+  adjOff: new Int32Array(1401), adjEdge: new Int32Array(5600), adjOther: new Int32Array(5600),
+  fixedL: new Uint8Array(1400), fixedR: new Uint8Array(1400),
+  intNodes: new Int32Array(1400), uOf: new Int32Array(1400), M: 0,
+  g0: new Float32Array(2800), g: new Float32Array(2800),
+  cut: new Uint8Array(2800), dcut: new Uint8Array(2800), dcutQ: new Int32Array(64), dcutN: 0,
+  insul: new Uint8Array(1400),
+  psi: new Float32Array(1400), cur: new Float32Array(2800),
+  U: new Float32Array(1400), diag: new Float32Array(1400), rhs: new Float32Array(1400),
+  r: new Float32Array(1400), z: new Float32Array(1400), p: new Float32Array(1400), Ap: new Float32Array(1400),
+  cr: new Float32Array(2800), crSorted: new Float32Array(2800),
+  G: 0, G0: 0, refI: 1, actN: 1, jmax: 1, topShare: 0, jb: new Int32Array(20), jbMax: 1,
+  dirty: true, cgIters: 0, solveN: 0,
+  hist: new Float32Array(120), hHead: 0, hFill: 0, hT: 0, hMax: 1,
+  driftT: 0, act: 0,
+  NP: 520, pe: new Int32Array(520), pt: new Float32Array(520), pd: new Int8Array(520),
+  px: new Float32Array(520), py: new Float32Array(520), ppx: new Float32Array(520), ppy: new Float32Array(520), pb: new Float32Array(520),
+  spE: new Int32Array(128), spW: new Float32Array(128), spN: 0, spTot: 1,
+  speedBase: 0.62,
+  tapN: 0, dragN: 0, dragCut: 0, dragOn: false, dragE: -1, dragApplied: false
+};
+
+function cuBuildTopo(t) {
+  const C = CU;
+  let nn = 0, ne = 0;
+  const addEdge = (a, b) => {
+    if ((C.fixedL[a] && C.fixedL[b]) || (C.fixedR[a] && C.fixedR[b])) return;   // electrode-internal bonds carry nothing
+    C.ea[ne] = a; C.eb[ne] = b; ne++;
+  };
+  C.fixedL.fill(0); C.fixedR.fill(0);
+  if (t === 0 || t === 2) {
+    const N = t === 0 ? 36 : 30;
+    nn = N * N;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const id = j * N + i;
+      C.nx[id] = i / (N - 1); C.ny[id] = j / (N - 1);
+      if (i === 0) C.fixedL[id] = 1;
+      if (i === N - 1) C.fixedR[id] = 1;
+    }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N - 1; i++) addEdge(j * N + i, j * N + i + 1);
+    for (let j = 0; j < N - 1; j++) for (let i = 0; i < N; i++) addEdge(j * N + i, (j + 1) * N + i);
+    if (t === 2) for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) addEdge(j * N + i, (j + 1) * N + i + 1);
+    C.Ns = N;
+  } else {
+    /* honeycomb — a = (√3, 0), b = (√3/2, 3/2), A(i,j) = i·a + j·b, B(i,j) = A(i,j) + (0, −1) */
+    const CW = 18, CH = 18, S3 = 1.7320508;
+    const idA = (i, j) => (j * CW + i) * 2, idB = (i, j) => (j * CW + i) * 2 + 1;
+    nn = 2 * CW * CH;
+    const rx = new Float32Array(nn), ry = new Float32Array(nn);
+    let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+      const ax = i * S3 + j * S3 * 0.5, ay = j * 1.5;
+      const a = idA(i, j), b = idB(i, j);
+      rx[a] = ax; ry[a] = ay; rx[b] = ax; ry[b] = ay - 1;
+      if (i === 0) { C.fixedL[a] = 1; C.fixedL[b] = 1; }
+      if (i === CW - 1) { C.fixedR[a] = 1; C.fixedR[b] = 1; }
+    }
+    for (let k = 0; k < nn; k++) { if (rx[k] < minx) minx = rx[k]; if (rx[k] > maxx) maxx = rx[k]; if (ry[k] < miny) miny = ry[k]; if (ry[k] > maxy) maxy = ry[k]; }
+    const span = Math.max(maxx - minx, maxy - miny);
+    const ox = (span - (maxx - minx)) * 0.5, oy = (span - (maxy - miny)) * 0.5;
+    for (let k = 0; k < nn; k++) { C.nx[k] = (rx[k] - minx + ox) / span; C.ny[k] = (ry[k] - miny + oy) / span; }
+    for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+      addEdge(idA(i, j), idB(i, j));
+      if (j + 1 < CH) {
+        addEdge(idA(i, j), idB(i, j + 1));
+        if (i > 0) addEdge(idA(i, j), idB(i - 1, j + 1));
+      }
+    }
+    C.Ns = 30;
+  }
+  C.NN = nn; C.NE = ne;
+  /* edge midpoints and lengths (normalised board units) */
+  for (let e = 0; e < ne; e++) {
+    const a = C.ea[e], b = C.eb[e];
+    const dx = C.nx[b] - C.nx[a], dy = C.ny[b] - C.ny[a];
+    C.elen[e] = Math.sqrt(dx * dx + dy * dy) || 0.01;
+    C.exm[e] = (C.nx[a] + C.nx[b]) * 0.5; C.eym[e] = (C.ny[a] + C.ny[b]) * 0.5;
+  }
+  /* adjacency CSR */
+  const deg = new Int32Array(nn + 1);
+  for (let e = 0; e < ne; e++) { deg[C.ea[e]]++; deg[C.eb[e]]++; }
+  C.adjOff[0] = 0; for (let n = 0; n < nn; n++) C.adjOff[n + 1] = C.adjOff[n] + deg[n];
+  const fill = C.adjOff.slice(0, nn);
+  for (let e = 0; e < ne; e++) {
+    const a = C.ea[e], b = C.eb[e];
+    let s = fill[a]++; C.adjEdge[s] = e; C.adjOther[s] = b;
+    s = fill[b]++; C.adjEdge[s] = e; C.adjOther[s] = a;
+  }
+  /* interior nodes (everything that is not an electrode) */
+  let m = 0; C.uOf.fill(-1);
+  for (let n = 0; n < nn; n++) if (!C.fixedL[n] && !C.fixedR[n]) { C.uOf[n] = m; C.intNodes[m] = n; m++; }
+  C.M = m;
+}
+
+function cuApplyA(x, y) {
+  const C = CU, M = C.M, g = C.g, uOf = C.uOf, ea = C.ea, eb = C.eb, diag = C.diag;
+  for (let u = 0; u < M; u++) y[u] = diag[u] * x[u];
+  for (let e = 0; e < C.NE; e++) {
+    const ge = g[e]; if (ge === 0) continue;
+    const ua = uOf[ea[e]], ub = uOf[eb[e]];
+    if (ua >= 0 && ub >= 0) { y[ua] -= ge * x[ub]; y[ub] -= ge * x[ua]; }
+  }
+}
+
+function cuRebuildG() {
+  const C = CU, NE = C.NE;
+  for (let e = 0; e < NE; e++) {
+    C.g[e] = (C.cut[e] || C.dcut[e] || C.insul[C.ea[e]] || C.insul[C.eb[e]]) ? 0 : C.g0[e];
+  }
+}
+
+function cuSolve() {
+  const C = CU, M = C.M, NE = C.NE, g = C.g, uOf = C.uOf, ea = C.ea, eb = C.eb, diag = C.diag, rhs = C.rhs;
+  for (let u = 0; u < M; u++) { diag[u] = 1e-9; rhs[u] = 0; }
+  for (let e = 0; e < NE; e++) {
+    const ge = g[e]; if (ge === 0) continue;
+    const a = ea[e], b = eb[e], ua = uOf[a], ub = uOf[b];
+    if (ua >= 0) { diag[ua] += ge; if (ub < 0 && C.fixedL[b]) rhs[ua] += ge; }
+    if (ub >= 0) { diag[ub] += ge; if (ua < 0 && C.fixedL[a]) rhs[ub] += ge; }
+  }
+  const x = C.U, r = C.r, z = C.z, p = C.p, Ap = C.Ap;
+  cuApplyA(x, Ap);
+  let bnorm = 0, rmax = 0, rz = 0;
+  for (let u = 0; u < M; u++) {
+    const rv = rhs[u] - Ap[u]; r[u] = rv; if (rhs[u] > bnorm) bnorm = rhs[u];
+    const av = rv < 0 ? -rv : rv; if (av > rmax) rmax = av;
+  }
+  for (let u = 0; u < M; u++) { const zv = r[u] / diag[u]; z[u] = zv; p[u] = zv; rz += r[u] * zv; }
+  const tol = 2e-7 * Math.max(0.01, bnorm);
+  let it = 0;
+  while (it < 800 && rmax > tol) {
+    cuApplyA(p, Ap);
+    let pAp = 0; for (let u = 0; u < M; u++) pAp += p[u] * Ap[u];
+    if (pAp <= 1e-24) break;
+    const al = rz / pAp;
+    rmax = 0;
+    for (let u = 0; u < M; u++) {
+      x[u] += al * p[u]; const rv = r[u] - al * Ap[u]; r[u] = rv;
+      const av = rv < 0 ? -rv : rv; if (av > rmax) rmax = av;
+    }
+    it++;
+    if (rmax <= tol) break;
+    let rz2 = 0;
+    for (let u = 0; u < M; u++) { const zv = r[u] / diag[u]; z[u] = zv; rz2 += r[u] * zv; }
+    const be = rz2 / rz; rz = rz2;
+    for (let u = 0; u < M; u++) p[u] = z[u] + be * p[u];
+  }
+  C.cgIters = it; C.solveN++;
+  const psi = C.psi, cur = C.cur;
+  for (let u = 0; u < M; u++) psi[C.intNodes[u]] = x[u];
+  for (let n = 0; n < C.NN; n++) if (C.uOf[n] < 0) psi[n] = C.fixedL[n] ? 1 : 0;
+  let Itot = 0, jsum = 0, actN = 0, jmax = 0;
+  for (let e = 0; e < NE; e++) {
+    const ge = g[e];
+    if (ge === 0) { cur[e] = 0; C.cr[e] = 0; continue; }
+    const d = ge * (psi[ea[e]] - psi[eb[e]]);
+    cur[e] = d; const ad = d < 0 ? -d : d; C.cr[e] = ad;
+    if (C.fixedL[ea[e]] && !C.fixedL[eb[e]]) Itot += d;
+    else if (C.fixedL[eb[e]] && !C.fixedL[ea[e]]) Itot -= d;
+    jsum += ad; actN++; if (ad > jmax) jmax = ad;
+  }
+  C.G = Itot; C.actN = actN; C.jmax = jmax;
+  { let s2 = 0, n2 = 0; const cut = jmax * 1e-6; for (let e = 0; e < NE; e++) if (g[e] > 0 && C.cr[e] > cut) { s2 += C.cr[e]; n2++; } C.refI = n2 ? s2 / n2 : 1e-9; }
+  /* concentration histogram of |J| / mean(J) on a log scale −2 … 1.5 in 20 bins */
+  const jb = C.jb; jb.fill(0);
+  const jr = C.refI > 1e-12 ? C.refI : 1e-12;
+  for (let e = 0; e < NE; e++) {
+    if (g[e] === 0) continue;
+    const jn = C.cr[e] / jr; if (jn <= 1e-6) continue;
+    let b = Math.floor((Math.log10(jn) + 2) / 3.5 * 20); if (b < 0) b = 0; if (b > 19) b = 19;
+    jb[b]++;
+  }
+  let jm = 1; for (let b = 0; b < 20; b++) if (jb[b] > jm) jm = jb[b];
+  C.jbMax = jm;
+  /* share of the total current carried by the hottest 5 % of bonds */
+  const tmp = C.crSorted; let m = 0;
+  for (let e = 0; e < NE; e++) if (g[e] > 0) tmp[m++] = C.cr[e];
+  const sub = tmp.subarray(0, m); sub.sort();
+  let topSum = 0; const k5 = Math.max(1, Math.round(m * 0.05));
+  for (let q = m - k5; q < m; q++) topSum += tmp[q];
+  C.topShare = jsum > 0 ? topSum / jsum : 0;
+  /* the left-electrode spawn distribution: bonds carrying current out of the left bus */
+  let sn = 0, acc = 0;
+  for (let e = 0; e < NE && sn < 128; e++) {
+    if (g[e] === 0) continue;
+    let w = 0;
+    if (C.fixedL[ea[e]] && !C.fixedL[eb[e]]) w = cur[e];
+    else if (C.fixedL[eb[e]] && !C.fixedL[ea[e]]) w = -cur[e];
+    if (w > 1e-9) { C.spE[sn] = e; acc += w; C.spW[sn] = acc; sn++; }
+  }
+  C.spN = sn; C.spTot = acc;
+  C.solveN++;
+  C.dirty = false;
+}
+
+function cuSampleSpawn() {
+  const C = CU;
+  if (C.spN <= 0 || C.spTot <= 0) return -1;
+  const r = Math.random() * C.spTot;
+  let lo = 0, hi = C.spN - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (C.spW[mid] < r) lo = mid + 1; else hi = mid; }
+  return C.spE[lo];
+}
+function cuNextEdge(n, prevE) {
+  const C = CU, g = C.g, psi = C.psi;
+  let sum = 0;
+  for (let s = C.adjOff[n]; s < C.adjOff[n + 1]; s++) {
+    const e = C.adjEdge[s]; if (e === prevE) continue;
+    const ge = g[e]; if (ge === 0) continue;
+    const w = ge * (psi[n] - psi[C.adjOther[s]]);
+    if (w > 0) sum += w;
+  }
+  if (sum <= 0) return -1;
+  let r = Math.random() * sum;
+  for (let s = C.adjOff[n]; s < C.adjOff[n + 1]; s++) {
+    const e = C.adjEdge[s]; if (e === prevE) continue;
+    const ge = g[e]; if (ge === 0) continue;
+    const w = ge * (psi[n] - psi[C.adjOther[s]]);
+    if (w > 0) { r -= w; if (r <= 0) return e; }
+  }
+  return -1;
+}
+function cuParticlePos(k, snap) {
+  const C = CU, e = C.pe[k]; if (e < 0) return;
+  const a = C.ea[e], b = C.eb[e], t = C.pd[k] > 0 ? C.pt[k] : 1 - C.pt[k];
+  const x = C.nx[a] + (C.nx[b] - C.nx[a]) * t, y = C.ny[a] + (C.ny[b] - C.ny[a]) * t;
+  if (snap) { C.ppx[k] = x; C.ppy[k] = y; } else { C.ppx[k] = C.px[k]; C.ppy[k] = C.py[k]; }
+  C.px[k] = x; C.py[k] = y;
+}
+function cuRespawn(k, hops) {
+  const C = CU;
+  const e0 = cuSampleSpawn();
+  if (e0 < 0) { C.pe[k] = -1; C.pb[k] = 0; return; }
+  let e2 = e0, d2 = C.fixedL[C.ea[e0]] ? 1 : -1;
+  for (let h = 0; h < (hops || 0); h++) {
+    const n = d2 > 0 ? C.eb[e2] : C.ea[e2];
+    const ne = cuNextEdge(n, e2);
+    if (ne < 0) { C.pe[k] = -1; C.pb[k] = 0; return; }
+    e2 = ne; d2 = (C.ea[ne] === n) ? 1 : -1;
+  }
+  C.pe[k] = e2; C.pd[k] = d2; C.pt[k] = hops > 0 ? Math.random() * 0.9 : 0;
+  cuParticlePos(k, true);
+}
+function cuInitParticles() {
+  const C = CU;
+  const maxHop = C.topo === 1 ? 15 : (C.topo === 2 ? 27 : 33);
+  for (let k = 0; k < C.NP; k++) {
+    let ok = false, tries = 0;
+    while (!ok && tries++ < 6) {
+      cuRespawn(k, 2 + Math.floor(Math.random() * maxHop));
+      ok = C.pe[k] >= 0;
+    }
+    if (!ok) cuRespawn(k, 0);
+  }
+  C.dirty = true;
+}
+function cuUpdateParticles(dtNat) {
+  const C = CU;
+  if (C.NE === 0 || C.spN === 0) { for (let k = 0; k < C.NP; k++) C.pb[k] = 0; return; }
+  const refI = C.refI > 1e-12 ? C.refI : 1e-12;
+  const gamma = paramGamma(S.contrast);
+  for (let k = 0; k < C.NP; k++) {
+    let e = C.pe[k];
+    if (e < 0 || C.g[e] === 0) { cuRespawn(k, 0); e = C.pe[k]; if (e < 0) { C.pb[k] = 0; continue; } }
+    if (C.cur[e] * C.pd[k] <= 1e-10) { cuRespawn(k, 0); e = C.pe[k]; if (e < 0) { C.pb[k] = 0; continue; } }
+    const jn = Math.abs(C.cur[e]) / refI;
+    const v = Math.pow(clamp(jn / 2.0, 0.02, 4), 0.55);
+    C.pt[k] += dtNat * C.speedBase * v / Math.max(C.elen[e], 0.02);
+    let guard = 0;
+    while (C.pt[k] >= 1 && guard++ < 4) {
+      const n = C.pd[k] > 0 ? C.eb[e] : C.ea[e];
+      C.pt[k] -= 1;
+      const ne = cuNextEdge(n, e);
+      if (ne < 0) { cuRespawn(k, 0); e = C.pe[k]; if (e < 0) break; }
+      else { C.pe[k] = ne; C.pd[k] = (C.ea[ne] === n) ? 1 : -1; e = ne; if (C.pt[k] > 0.9) C.pt[k] = 0.02; }
+    }
+    if (C.pe[k] < 0) { C.pb[k] = 0; continue; }
+    cuParticlePos(k, false);
+    const jn2 = Math.abs(C.cur[C.pe[k]]) / refI;
+    C.pb[k] = Math.pow(clamp01(jn2 / 2.0), gamma);
+  }
+}
+function cuDriftEvent() {
+  const C = CU, NE = C.NE;
+  const K = Math.round(8 + 90 * S.drift);
+  let e = -1, tries = 0;
+  const want = C.dcutN < K * 0.6 ? 2 : 1;
+  for (let add = 0; add < want; add++) {
+    e = -1; tries = 0;
+    while (tries++ < 24) { const c = (Math.random() * NE) | 0; if (C.g[c] > 0 && !C.dcut[c] && !C.cut[c]) { e = c; break; } }
+    if (e >= 0) { C.dcut[e] = 1; if (C.dcutN < 64) C.dcutQ[C.dcutN++] = e; }
+  }
+  if (C.dcutN > K) {
+    const old = C.dcutQ[0];
+    for (let k = 1; k < C.dcutN; k++) C.dcutQ[k - 1] = C.dcutQ[k];
+    C.dcutN--; C.dcut[old] = 0;
+  }
+  cuRebuildG();
+}
+function cuRemoveQ(e) {
+  const C = CU;
+  for (let k = 0; k < C.dcutN; k++) if (C.dcutQ[k] === e) { for (let q = k + 1; q < C.dcutN; q++) C.dcutQ[q - 1] = C.dcutQ[q]; C.dcutN--; return; }
+}
+
+function cuStep(dtNat) {
+  const C = CU; if (C.NE === 0) return;
+  C.act *= Math.exp(-dtNat * 2.0);
+  if (S.drift > 0.001) {
+    C.driftT += dtNat * (0.25 + 2.4 * S.drift);
+    if (C.driftT >= 1) { C.driftT = 0; cuDriftEvent(); C.dirty = true; }
+  }
+  if (C.dirty) cuSolve();
+  cuUpdateParticles(dtNat);
+  C.hT += dtNat;
+  if (C.hT >= 0.16) {
+    C.hT = 0;
+    C.hist[C.hHead] = C.G; C.hHead = (C.hHead + 1) % 120; if (C.hFill < 120) C.hFill++;
+    if (C.G > C.hMax) C.hMax = C.G; else C.hMax = Math.max(C.G * 1.02, C.hMax * 0.999);
+  }
+  S.read.act = clamp01(0.22 + C.act);
+  S.read.fill = clamp01(C.topShare);
+}
+
+function cuSetTopo(t) {
+  const C = CU;
+  C.topo = t;
+  cuBuildTopo(t);
+  for (let e = 0; e < C.NE; e++) { C.cut[e] = 0; C.dcut[e] = 0; C.g0[e] = 1; }
+  C.dcutN = 0;
+  for (let n = 0; n < C.NN; n++) C.insul[n] = 0;
+  for (let n = 0; n < C.NN; n++) C.psi[n] = clamp01(1 - C.nx[n]);
+  for (let u = 0; u < C.M; u++) C.U[u] = C.psi[C.intNodes[u]];
+  cuRebuildG(); cuSolve();
+  C.G0 = C.G; C.hMax = Math.max(C.G * 1.05, 1e-6); C.hHead = 0; C.hFill = 0; C.hT = 0; C.hist.fill(0);
+  C.driftT = 0; C.act = 0.9; C.tapN = 0; C.dragN = 0; C.dragOn = false;
+  cuInitParticles();
+}
+function cuInit() {
+  cuSetTopo(S.topo | 0);
+}
+
+function cuTap(sxCss, syCss) {
+  const C = CU, L = CULAY; if (!L.valid || C.NE === 0) return false;
+  const ux = (sxCss - L.x) / L.side, uy = (syCss - L.y) / L.side;
+  if (ux < -0.05 || uy < -0.05 || ux > 1.05 || uy > 1.05) return false;
+  let best = -1, bd = 0.055 * 0.055;
+  for (let n = 0; n < C.NN; n++) { const dx = C.nx[n] - ux, dy = C.ny[n] - uy, d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; best = n; } }
+  if (best < 0 || C.fixedL[best] || C.fixedR[best]) return false;
+  C.insul[best] = C.insul[best] ? 0 : 1;
+  cuRebuildG(); C.dirty = true; C.tapN++; C.act = 1.1;
+  if (SND.on) SND.tick(0.05, clamp((ux - 0.5) * 1.2, -0.7, 0.7), 0, C.insul[best] ? 0.8 : 1.3);
+  return true;
+}
+function cuNearestEdge(ux, uy, maxD) {
+  const C = CU, NE = C.NE; let best = -1, bd = maxD * maxD;
+  for (let e = 0; e < NE; e++) {
+    const a = C.ea[e], b = C.eb[e];
+    const ax = C.nx[a], ay = C.ny[a], bx = C.nx[b], by = C.ny[b];
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1e-9;
+    let t = ((ux - ax) * dx + (uy - ay) * dy) / L2; t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    const px = ax + dx * t, py = ay + dy * t, ex = ux - px, ey = uy - py, d2 = ex * ex + ey * ey;
+    if (d2 < bd) { bd = d2; best = e; }
+  }
+  return best;
+}
+function cuApplyDragEdge(e) {
+  const C = CU;
+  if (C.insul[C.ea[e]] || C.insul[C.eb[e]]) return false;
+  if (C.dragCut) { if (!C.cut[e]) { C.cut[e] = 1; return true; } return false; }
+  let ch = false;
+  if (C.cut[e]) { C.cut[e] = 0; ch = true; }
+  if (C.dcut[e]) { C.dcut[e] = 0; cuRemoveQ(e); ch = true; }
+  return ch;
+}
+function cuDragStart(sxCss, syCss) {
+  const C = CU, L = CULAY; if (!L.valid || C.NE === 0) return;
+  const ux = (sxCss - L.x) / L.side, uy = (syCss - L.y) / L.side;
+  if (ux < -0.05 || uy < -0.05 || ux > 1.05 || uy > 1.05) return;
+  const e = cuNearestEdge(ux, uy, 0.055);
+  if (e < 0 || C.insul[C.ea[e]] || C.insul[C.eb[e]]) return;
+  C.dragOn = true; C.dragE = e; C.dragApplied = false;
+  C.dragCut = C.g[e] > 0 ? 1 : 0;   // pressing an open bond cuts; pressing a cut bond reconnects
+}
+function cuDrag(sxCss, syCss) {
+  const C = CU; if (!C.dragOn) return;
+  const L = CULAY; if (!L.valid) return;
+  const ux = (sxCss - L.x) / L.side, uy = (syCss - L.y) / L.side;
+  if (!C.dragApplied) {
+    C.dragApplied = true;
+    if (cuApplyDragEdge(C.dragE)) { cuRebuildG(); C.dirty = true; C.dragN++; C.act = 0.9; if (SND.on) SND.tick(0.05, clamp((ux - 0.5) * 1.2, -0.7, 0.7), 0, 1.0); }
+  }
+  const e = cuNearestEdge(ux, uy, 0.055);
+  if (e >= 0 && e !== C.dragE) {
+    C.dragE = e;
+    if (cuApplyDragEdge(e)) {
+      cuRebuildG(); C.dirty = true; C.dragN++; C.act = 0.9;
+      if (SND.on && (C.dragN & 3) === 0) SND.tick(0.035, clamp((ux - 0.5) * 1.2, -0.7, 0.7), 0, 1.0);
+    }
+  }
+}
+
+/* ═══════════════ BUILDERS — turn simulation state into the display list (device px) ═══════════════ */
+function slabFrame(x0, y0, side) {
+  rbLine(0.85, 3, 0.24, x0, y0, x0 + side, y0);
+  rbLine(0.85, 3, 0.14, x0, y0 + side, x0 + side, y0 + side);
+  rbLine(0.85, 3, 0.14, x0, y0, x0, y0 + side);
+  rbLine(0.85, 3, 0.14, x0 + side, y0, x0 + side, y0 + side);
+}
+/* a line drawn from a ring buffer of samples, scaled by hi */
+function drawSeriesLine(x, y, w, h, hist, head, fill, hi, pal, wid) {
+  const n = hist.length; if (fill < 2) return;
+  const rid = rbStart(wid || 1.5, pal, 0.9);
+  for (let k = 0; k < fill; k++) {
+    const idx = (head - fill + k + n * 2) % n;
+    rbPt(rid, x + w - ((fill - 1 - k) / (n - 1)) * w, y + h * (1 - clamp01(hist[idx] / (hi || 1))));
+  }
+}
+
+/* ═══════════════ BREAKDOWN ═══════════════ */
+/* log–log panel: x = R_g (cells), y = n (tree cells); sample dots, the least-squares line, the live point */
+function drawDfPanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  boxFrame(x, y, w, h, d, 0.26);
+  const B = BR, N = B.N;
+  const xlo = 0, xhi = Math.log10(N * 0.5), ylo = 0, yhi = Math.log10(B.N2);
+  const X = (rg) => x + clamp01((Math.log10(Math.max(1, rg)) - xlo) / (xhi - xlo)) * w;
+  const Y = (n) => y + h * (1 - clamp01((Math.log10(Math.max(1, n)) - ylo) / (yhi - ylo)));
+  for (let g = 0; g <= 1.7; g += 0.5) { const gx = X(Math.pow(10, g)); rbLine(0.8, 3, 0.08, gx, y, gx, y + h); }
+  for (let g = 1; g <= 4; g++) rbLine(0.8, 3, 0.08, x, Y(Math.pow(10, g)), x + w, Y(Math.pow(10, g)));
+  for (let g = 0; g <= 1.7; g += 0.5) rbLine(0.85, 3, 0.24, X(Math.pow(10, g)), y + h, X(Math.pow(10, g)), y + h + 3.5 * d);
+  const sm = B.samples;
+  for (let k = 0; k < sm.length; k++) dlDot(X(sm[k].rg), Y(sm[k].n), 1.8 * d, 2, 0.86);
+  const f = B.fit;
+  if (f.ok && sm.length >= 2) {
+    let rmin = 1e9, rmax = 0;
+    for (let k = 0; k < sm.length; k++) { if (sm[k].rg < rmin) rmin = sm[k].rg; if (sm[k].rg > rmax) rmax = sm[k].rg; }
+    if (rmax > rmin * 1.15) {
+      const rid = rbStart(1.6, 1, 0.92);
+      for (let k = 0; k <= 14; k++) {
+        const rg = Math.exp(lerp(Math.log(rmin), Math.log(rmax), k / 14));
+        const n = Math.exp(f.c + f.D * Math.log(rg));
+        rbPt(rid, X(rg), Y(n));
+      }
+      dlDot(X(rmax), Y(Math.exp(f.c + f.D * Math.log(rmax))), 1.9 * d, 1, 0.9);
+    }
+  }
+  if (B.n > 1) { dlDot(X(B.rg), Y(B.n), 2.5 * d, 4, 0.96); rbArc(X(B.rg), Y(B.n), 5.2 * d, 5.2 * d, 0, TAU, 16, 1.0, 1, 0.7); }
+}
+/* spark panel: growth speed (ivory, sites/s) and the sharpest tip field E_max (bronze) */
+function drawSpeedPanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  boxFrame(x, y, w, h, d, 0.26);
+  const B = BR;
+  for (let g = 1; g <= 3; g++) rbLine(0.8, 3, 0.07, x, y + h * (g / 4), x + w, y + h * (g / 4));
+  const spHi = Math.max(60, B.rate * 1.25);
+  drawSeriesLine(x, y, w, h, B.spHist, B.sHead, B.sFill, spHi, 0, 1.5);
+  const eHi = Math.max(0.08, B.emaxS * 1.18);
+  drawSeriesLine(x, y, w, h, B.eHist, B.sHead, B.sFill, eHi, 1, 1.25);
+  const idx = (B.sHead - 1 + 120) % 120;
+  if (B.sFill > 0) {
+    dlDot(x + w, y + h * (1 - clamp01(B.spHist[idx] / spHi)), 2.0 * d, 0, 0.95);
+    dlDot(x + w, y + h * (1 - clamp01(B.eHist[idx] / eHi)), 2.0 * d, 4, 0.95);
+  }
+}
+
+function buildBreakdown() {
+  const d = VW.dpr, B = BR, N = B.N;
+  const L = planGrid(BRLAY, N); if (!L) return;
+  const cell = L.cell * d, x0 = L.x * d, y0 = L.y * d, side = L.side * d;
+  slabFrame(x0, y0, side);
+  const st = B.state, phi = B.phi, heat = B.heat, par = B.par;
+  /* 1) the potential field — a sparse veil of dots, brighter where φ is higher */
+  const step = 3, haloR = cell * step * 2.05;
+  for (let j = 1; j < N; j += step) {
+    for (let i = 1; i < N; i += step) {
+      const idx = j * N + i; if (st[idx] !== 0) continue;
+      let p = phi[idx]; if (p <= 0.012) continue; if (p > 1) p = 1;
+      dlDot(x0 + (i + 0.5) * cell, y0 + (j + 0.5) * cell, haloR, p > 0.5 ? 1 : 3, 0.008 + 0.060 * p * p);
+    }
+  }
+  /* 2) plate cells — the counter-electrode */
+  for (let j = 0; j < N; j++) {
+    const row = j * N;
+    for (let i = 0; i < N; i++) {
+      const idx = row + i; if (st[idx] !== 2) continue;
+      dlDot(x0 + (i + 0.5) * cell, y0 + (j + 0.5) * cell, cell * 0.42, 1, 0.40);
+    }
+  }
+  /* 3) the tree: every branch a filament, older branches ivory, fresh growth hot */
+  const wBase = Math.max(0.9, cell * 0.40);
+  for (let j = 0; j < N; j++) {
+    const row = j * N;
+    for (let i = 0; i < N; i++) {
+      const idx = row + i; if (st[idx] !== 1) continue;
+      const px = x0 + (i + 0.5) * cell, py = y0 + (j + 0.5) * cell;
+      const p = par[idx], h = heat[idx], isT = B.tre[idx];
+      if (p >= 0) {
+        const ppx = x0 + ((p % N) + 0.5) * cell, ppy = y0 + (((p / N) | 0) + 0.5) * cell;
+        const w = isT ? wBase : wBase * 0.86;
+        rbLine(w * 3.3, 4, 0.26 + 0.10 * h, ppx, ppy, px, py);
+        rbLine(w * (1 + 0.5 * h), isT ? 0 : 2, Math.min(1, (isT ? 0.96 : 0.78) + 0.14 * h), ppx, ppy, px, py);
+        if (h > 0.05) rbLine(w * 3.6, 4, 0.40 * h, ppx, ppy, px, py);
+      } else {
+        /* root: a seed or the start of a wire */
+        const rr = cell * (1.15 + 0.5 * Math.min(1, h * 2));
+        rbArc(px, py, rr, rr, 0, TAU, 18, 1.15, isT ? 0 : 2, 0.55 + 0.3 * Math.min(1, h));
+        dlDot(px, py, cell * 0.62, 0, 0.85);
+      }
+      dlDot(px, py, cell * (0.36 + 0.30 * Math.min(1, h * 1.6)), h > 0.45 ? 0 : (isT ? 0 : 2), 0.42 + 0.55 * Math.min(1, h));
+    }
+  }
+  /* 4) frontier sparks — the hottest empty cells at the tips, where the next branch is waiting to break out */
+  const fr = B.fr, frN = B.frN, wbuf = B.wbuf;
+  if (B.phase === 'grow' && frN > 0) {
+    const emax = Math.max(1e-3, B.emax);
+    for (let k = 0; k < frN; k++) {
+      const idx = fr[k]; if (st[idx] !== 0) continue;
+      const w = wbuf[k]; if (w <= 0) continue;
+      let p = phi[idx]; if (p > 1) p = 1;
+      const i = idx % N, j = (idx / N) | 0;
+      let nb = 0;
+      if (i > 0 && st[idx - 1] === 1) nb++;
+      if (i < N - 1 && st[idx + 1] === 1) nb++;
+      if (j > 0 && st[idx - N] === 1) nb++;
+      if (j < N - 1 && st[idx + N] === 1) nb++;
+      const rel = Math.min(1, nb * p / emax);
+      if (rel < 0.72) continue;
+      dlDot(x0 + (i + 0.5) * cell, y0 + (j + 0.5) * cell, cell * (0.34 + 0.3 * rel), 4, 0.14 + 0.52 * rel * rel);
+    }
+  }
+  /* 5) the strike flash */
+  if (B.phase !== 'grow') {
+    const age = S.tau - B.strikeT;
+    if (age >= 0 && age < 2.8) {
+      const k = Math.exp(-age * 2.4);
+      const bx = x0 + (B.strikeI + 0.5) * cell, by = y0 + (B.strikeJ + 0.5) * cell;
+      dlDot(bx, by, cell * (1.6 + 5.0 * (1 - Math.exp(-age * 5))), 0, 0.85 * k);
+      const rr = (7 + 110 * (1 - Math.exp(-age * 2.4))) * d;
+      rbArc(bx, by, rr, rr, 0, TAU, 36, 1.5, 0, 0.62 * k);
+      rbArc(bx, by, rr * 0.6, rr * 0.6, 0, TAU, 24, 1.0, 4, 0.40 * k);
+    }
+  }
+  tapRingDraw();
+  drawDfPanel(L.p1, d, !L.wide);
+  drawSpeedPanel(L.p2, d, !L.wide);
+}
+
+/* ═══════════════ THRESHOLD ═══════════════ */
+/* the specimen's I–V curve: sampled points in order, the dim line is the intact-lattice slope G0·V */
+function drawIVPanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  boxFrame(x, y, w, h, d, 0.26);
+  const T = TH, n = T.ivN;
+  let imax = 0.06;
+  for (let k = 0; k < n; k++) if (T.ivI[k] > imax) imax = T.ivI[k];
+  imax *= 1.16;
+  const X = (V) => x + clamp01(V) * w;
+  const Y = (I) => y + h * (1 - clamp01(I / imax));
+  for (let g = 1; g <= 3; g++) {
+    rbLine(0.8, 3, 0.07, x, y + h * (g / 4), x + w, y + h * (g / 4));
+    rbLine(0.8, 3, 0.07, x + w * (g / 4), y, x + w * (g / 4), y + h);
+  }
+  if (T.G0 > 0) { const v1 = Math.min(1, imax / T.G0); rbLine(0.9, 3, 0.30, X(0), Y(0), X(v1), Y(T.G0 * v1)); }
+  if (n >= 2) {
+    const rid = rbStart(1.55, 0, 0.9);
+    for (let k = 0; k < n; k++) rbPt(rid, X(T.ivV[k]), Y(T.ivI[k]));
+    dlDot(X(T.ivV[n - 1]), Y(T.ivI[n - 1]), 1.9 * d, 0, 0.9);
+  }
+  if (T.V > 0.001 && T.phase === 'intact') rbLine(0.8, 3, 0.18, X(T.V), y, X(T.V), y + h);
+  dlDot(X(T.V), Y(T.V * T.Iunit), 2.5 * d, 4, 0.96);
+  for (let t = 0; t <= 4; t++) { const tx = x + (t / 4) * w; rbLine(0.85, 3, 0.28, tx, y + h, tx, y + h + 3.5 * d); }
+  if (T.phase === 'ruptured' && T.Vc > 0) {
+    rbLine(1.15, 1, 0.8, X(T.Vc), y + h, X(T.Vc), y + h + 6 * d);
+    rbArc(X(T.Vc), Y(0), 5.0 * d, 5.0 * d, 0, TAU, 16, 1.1, 1, 0.8);
+  }
+}
+function drawCollapsePanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  boxFrame(x, y, w, h, d, 0.26);
+  drawLogBars(x, y, w, h, d, TH.hist, TH.NB, 1);
+  if (TH.lastS > 0) {
+    let b = Math.floor(Math.log2(TH.lastS)); if (b < 0) b = 0; if (b > TH.NB - 1) b = TH.NB - 1;
+    dlDot(x + (b + 0.5) / TH.NB * w, y + 2.6 * d, 2.3 * d, 4, 0.95);
+  }
+}
+
+function buildThreshold() {
+  const d = VW.dpr, T = TH, N = T.N, NE = T.NE;
+  const L = planGrid(THLAY, N); if (!L || NE === 0) return;
+  const cell = L.cell * d, x0 = L.x * d, y0 = L.y * d, side = L.side * d;
+  slabFrame(x0, y0, side);
+  const V = T.V;
+  const Itot = V * T.Iunit;
+  const bref = Itot > 1e-12 ? Itot / (N - 1) : 0;
+  /* busbars */
+  rbLine(1.8, 1, 0.62, x0 + 0.5 * cell, y0 + 0.5 * cell, x0 + 0.5 * cell, y0 + (N - 0.5) * cell);
+  rbLine(1.8, 2, 0.52, x0 + (N - 0.5) * cell, y0 + 0.5 * cell, x0 + (N - 0.5) * cell, y0 + (N - 0.5) * cell);
+  /* bonds */
+  for (let e = 0; e < NE; e++) {
+    const a = T.ea[e], b = T.eb[e];
+    const ax = x0 + ((a % N) + 0.5) * cell, ay = y0 + (((a / N) | 0) + 0.5) * cell;
+    const bx = x0 + ((b % N) + 0.5) * cell, by = y0 + (((b / N) | 0) + 0.5) * cell;
+    const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+    const mk = T.mark[e];
+    if (T.g[e] === 0) {
+      const h = T.heat[e];
+      dlDot(mx, my, cell * (0.15 + 0.46 * h), h > 0.45 ? 0 : 3, 0.26 + 0.66 * h);
+      if (h > 0.45) {
+        const rr = cell * (0.5 + 1.5 * (1 - h));
+        rbArc(mx, my, rr, rr, 0, TAU, 12, 1.0, 1, 0.42 * h);
+        rbLine(1.25, 4, 0.62 * h, ax, ay, bx, by);
+      }
+      continue;
+    }
+    const jn = bref > 0 ? Math.abs(T.cur[e]) * V / bref : 0;
+    const v = Math.pow(clamp01(jn / 2.1), 0.95);
+    const vv = v * v;
+    const al = 0.11 + 0.66 * vv + (mk === 2 ? 0.16 : 0);
+    const w = 0.66 + 0.98 * vv + (mk === 2 ? 0.85 : 0);
+    const pal = mk === 2 ? 4 : (v > 0.62 ? 0 : 2);
+    rbLine(w, pal, al, ax, ay, bx, by);
+    if (mk === 1) dlDot(mx, my, cell * 0.32, 1, 0.94);
+  }
+  /* nodes */
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const edge = i === 0 || i === N - 1;
+    dlDot(x0 + (i + 0.5) * cell, y0 + (j + 0.5) * cell, cell * 0.14, i === 0 ? 1 : (i === N - 1 ? 2 : 3), edge ? 0.58 : 0.09);
+  }
+  if (T.phase === 'ruptured') {
+    const age = S.tau - T.ruptureT;
+    if (age >= 0 && age < 2.6) {
+      const k = Math.exp(-age * 1.9);
+      const rr = (9 + 128 * (1 - Math.exp(-age * 2.3))) * d;
+      rbArc(x0 + side * 0.5, y0 + side * 0.5, rr, rr, 0, TAU, 40, 1.5, 0, 0.66 * k);
+      dlDot(x0 + side * 0.5, y0 + side * 0.5, cell * (1.2 + 3.0 * (1 - Math.exp(-age * 4))), 0, 0.6 * k);
+    }
+  }
+  tapRingDraw();
+  drawIVPanel(L.p1, d, !L.wide);
+  drawCollapsePanel(L.p2, d, !L.wide);
+}
+
+/* ═══════════════ CURRENT ═══════════════ */
+function drawSigmaPanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  const hi = Math.max(CU.hMax * 1.08, 1e-6);
+  drawSparkBox(x, y, w, h, d, CU.hist, CU.hHead, CU.hFill, hi, 0, CU.G0 / hi);
+}
+function drawConcPanel(r, d, compact) {
+  const x = r.x * d, y = r.y * d, w = r.w * d, h = r.h * d;
+  boxFrame(x, y, w, h, d, 0.26);
+  const NB = 20, jb = CU.jb;
+  let mx = 1; for (let b = 0; b < NB; b++) if (jb[b] > mx) mx = jb[b];
+  const bw = w / NB;
+  for (let g = 0; g <= 3; g++) { const gx = x + ((-2 + g) + 2) / 3.5 * w; rbLine(0.8, 3, 0.09, gx, y, gx, y + h); }
+  for (let b = 0; b < NB; b++) {
+    const v = jb[b] / mx; if (v <= 0.001) continue;
+    const bx = x + (b + 0.5) * bw, top = y + h * (1 - v);
+    rbLine(Math.max(1.2, bw * 0.55), b > 12 ? 1 : 2, 0.14 + 0.64 * v, bx, y + h, bx, top);
+    dlDot(bx, top, 1.2 * d, b > 12 ? 1 : 2, 0.55);
+  }
+  const xm = x + (2 / 3.5) * w;   // the mean, |J| / mean = 1
+  rbLine(0.95, 1, 0.6, xm, y, xm, y + h);
+  for (let g = 0; g <= 3; g++) { const tx = x + ((-2 + g) + 2) / 3.5 * w; rbLine(0.85, 3, 0.28, tx, y + h, tx, y + h + 3.5 * d); }
+}
+
+function buildCurrent() {
+  const d = VW.dpr, C = CU; if (C.NE === 0) return;
+  const L = planGrid(CULAY, 36); if (!L) return;
+  const x0 = L.x * d, y0 = L.y * d, side = L.side * d;
+  slabFrame(x0, y0, side);
+  const NN = C.NN, NE = C.NE, nx = C.nx, ny = C.ny;
+  const gamma = paramGamma(S.contrast);
+  /* 1) the potential field — a warm veil of dots at the source fading to cold slate at the sink */
+  const dotR = side * 0.028;
+  for (let n = 0; n < NN; n++) {
+    const p = clamp01(C.psi[n]);
+    const px = x0 + nx[n] * side, py = y0 + ny[n] * side;
+    if (p > 0.02) dlDot(px, py, dotR, p > 0.55 ? 1 : (p > 0.16 ? 2 : 3), 0.028 + 0.125 * p * p);
+    if (C.insul[n]) dlDot(px, py, side * 0.016, 3, 0.9);
+  }
+  /* 2) bonds — brightness follows |J| relative to the mean, shaped by CONTRAST */
+  const jref = C.refI > 1e-12 ? C.refI : 1e-12;
+  for (let e = 0; e < NE; e++) {
+    const a = C.ea[e], b = C.eb[e];
+    if (C.g[e] === 0) {
+      if (C.cut[e] || C.dcut[e]) dlDot(x0 + C.exm[e] * side, y0 + C.eym[e] * side, side * 0.0048, 3, 0.55);
+      continue;
+    }
+    const jn = Math.abs(C.cur[e]) / jref;
+    const v = Math.pow(clamp01(jn / 2.0), gamma);
+    const al = 0.045 + 0.58 * v;
+    if (al < 0.052) continue;
+    rbLine(0.72 + 0.95 * v, v > 0.46 ? 0 : 2, al, x0 + nx[a] * side, y0 + ny[a] * side, x0 + nx[b] * side, y0 + ny[b] * side);
+  }
+  /* 3) electrons — particles gliding along the current with a short trail */
+  for (let k = 0; k < C.NP; k++) {
+    if (C.pe[k] < 0) continue;
+    const br = C.pb[k]; if (br < 0.015) continue;
+    const px = x0 + C.px[k] * side, py = y0 + C.py[k] * side;
+    const qx = x0 + C.ppx[k] * side, qy = y0 + C.ppy[k] * side;
+    rbLine(1.25, 4, 0.10 + 0.52 * br, qx, qy, px, py);
+    dlDot(px, py, (1.2 + 1.5 * br) * d, 0, 0.36 + 0.56 * br);
+  }
+  tapRingDraw();
+  drawSigmaPanel(L.p1, d, !L.wide);
+  drawConcPanel(L.p2, d, !L.wide);
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 25 — 전기가 부순 길 · Dielectric Breakdown 캔버스';
+const DIAG = { key: 'db_diag', probeKey: 'db_probe', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three rooms, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · a ⅓-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame with 'lighter' beside a 1/9-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 3,
+  soft: null, sx: null, sw: 0, sh: 0, bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0
+};
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 4;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+const DOT_ORDER = new Int32Array(MAXD);
+const DOT_CNT = new Int32Array(16 * 32);
+const DOT_POS = new Int32Array(16 * 32);
+function drawList(ctx, wMul, aMul, dotMul, dotGrow, glowSkip) {
+  const d = VW.dpr, P = DL.P;
+  const FL = DL.fl;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    if (glowSkip && FL && FL[i] === 1) continue;
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul * (!glowSkip && FL && FL[i] ? 0.55 : 1));
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  /* dots — batched by palette and alpha bucket so thousands of embers cost a handful of fills */
+  const nD = DL.nD; if (nD <= 0) return;
+  DOT_CNT.fill(0);
+  const D = DL.D;
+  /* the bloom pass is a blurred 1/4-scale copy: it only needs every other dot (the grid is a checkerboard there) */
+  const stepD = glowSkip ? 2 : 1;
+  for (let i = 0; i < nD; i += stepD) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    const pi = D[o + 3] | 0;
+    if (glowSkip && pi >= 8) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    DOT_CNT[pi * 32 + q]++;
+  }
+  let acc = 0;
+  for (let b = 0; b < 512; b++) { DOT_POS[b] = acc; acc += DOT_CNT[b]; }
+  if (acc === 0) return;
+  DOT_CNT.fill(0);
+  for (let i = 0; i < nD; i += stepD) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    const pi = D[o + 3] | 0;
+    if (glowSkip && pi >= 8) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    const b = pi * 32 + q;
+    DOT_ORDER[DOT_POS[b] + DOT_CNT[b]] = i; DOT_CNT[b]++;
+  }
+  let _bk = 0, _dt = 0;
+  for (let b = 0; b < 512; b++) {
+    const cnt = DOT_CNT[b]; if (!cnt) continue;
+    _bk++; _dt += cnt;
+    const pal = (b >> 5) & 7, q = b & 31;
+    const a = (q + 0.5) / 32 * (aMul > 0 ? 1 : 1);
+    ctx.fillStyle = 'rgba(' + PALCSS[pal] + ',' + Math.min(1, a).toFixed(3) + ')';
+    ctx.beginPath();
+    const base = DOT_POS[b];
+    for (let k = 0; k < cnt; k++) {
+      const o = DOT_ORDER[base + k] * 5;
+      const rad = Math.max(0.6, D[o + 2] * dotMul + (dotGrow || 0));
+      const x = D[o], y = D[o + 1];
+      ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, TAU);
+    }
+    ctx.fill();
+  }
+  if (glowSkip) { FB.gBuckets = _bk; FB.gDots = _dt; } else { FB.cBuckets = _bk; FB.cDots = _dt; }
+  if (FB.gRib == null) FB.gRib = 0;
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  const tA = performance.now();
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  const tB = performance.now();
+  /* bloom pass: thick + dim in the 1/3 glow canvas, then 1/9 halo */
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx && !FB.noGlow) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.22, 2.0, 0.9, true);
+    const tG1 = performance.now();
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    const tG2 = performance.now();
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.48; x.drawImage(FB.glow, 0, 0, W, H);
+    const tG3 = performance.now();
+    x.globalAlpha = 0.26; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+    const tG4 = performance.now();
+    FB.tG1 = FB.tG1 == null ? (tG1 - tB) : FB.tG1 * 0.9 + (tG1 - tB) * 0.1;
+    FB.tG2 = FB.tG2 == null ? (tG2 - tG1) : FB.tG2 * 0.9 + (tG2 - tG1) * 0.1;
+    FB.tG3 = FB.tG3 == null ? (tG3 - tG2) : FB.tG3 * 0.9 + (tG3 - tG2) * 0.1;
+    FB.tG4 = FB.tG4 == null ? (tG4 - tG3) : FB.tG4 * 0.9 + (tG4 - tG3) * 0.1;
+  }
+  const tC = performance.now();
+  /* crisp pass at full device resolution, clipped to the stage rect */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  if (!FB.noCrisp) drawList(x, 1.0, 0.46, 0.60, 0.32);
+  x.restore();
+  const tD = performance.now();
+  FB.tBg = FB.tBg == null ? (tB - tA) : FB.tBg * 0.9 + (tB - tA) * 0.1;
+  FB.tGlow = FB.tGlow == null ? (tC - tB) : FB.tGlow * 0.9 + (tC - tB) * 0.1;
+  FB.tCrisp = FB.tCrisp == null ? (tD - tC) : FB.tCrisp * 0.9 + (tD - tC) * 0.1;
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    /* ribbon: vUV.x = across (−1..1), vUV.y = true half-width in device px → 1 px analytic coverage */
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  /* geometry VAO: aPos(2) aCol(3) aUV(2) aKind(1) — stride 32 */
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && pre && blur && comp) {
+    G.prog = { geo: geo, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(340000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 340000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[(DL.D[o + 3] | 0) & 7], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const L = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, L[0].a.fbo); gl.viewport(0, 0, L[0].w, L[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = L[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = L[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, L[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, L[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, L[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.16 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.46);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (the proven 15–19 pattern) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+
+
+
+
+/* ═══════════════ DOM ═══════════════ */
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const secTitle = $('#secTitle'), secUnit = $('#secUnit'), secSub = $('#secSub'), secLab = $('#secLab'), secRange = $('#secRange'), secVal = $('#secVal'), secNote = $('#secNote');
+const secRow = $('#secRow'), fieldSeg = $('#fieldSeg'), topoSeg = $('#topoSeg');
+const fieldBtns = $$('#fieldSeg button'), topoBtns = $$('#topoSeg button');
+const zoomRange = $('#zoomRange'), zoomVal = $('#zoomVal');
+const driftRange = $('#driftRange'), driftVal = $('#driftVal'), driftNote = $('#driftNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+function fmtN(x) { x = Math.round(x); return x >= 10000 ? (x / 1000).toFixed(1) + 'k' : String(x); }
+
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'breakdown') {
+    const B = BR;
+    const eta = B.etaNow.toFixed(2);
+    const df = B.fit.ok ? B.fit.D.toFixed(2) : '—';
+    const e = B.emax;
+    if (compact) main = 'η <b>' + eta + '</b> · n <b>' + fmtN(B.n) + '</b> · D_f <b>' + df + '</b>';
+    else main = 'BREAKDOWN · 112×112 · η <b>' + eta + '</b> · n <b>' + fmtN(B.n) + '</b> · D_f <b>' + df + '</b> · E <b>' + e.toFixed(2) + '</b> · strikes <b>' + B.strikes + '</b>';
+    hint = compact ? 'TAP · SEED · DRAG · WIRE' : 'TAP · SEED · DRAG · METAL WIRE';
+  } else if (S.mode === 'threshold') {
+    const T = TH;
+    const V = T.V, I = T.V * T.Iunit;
+    const word = T.phase === 'ruptured' ? ('RUPTURED · V_c <b>' + T.Vc.toFixed(2) + '</b>') : '<b>INTACT</b>';
+    if (compact) main = 'V <b>' + V.toFixed(2) + '</b> · I <b>' + I.toFixed(2) + '</b> · ' + word;
+    else main = 'THRESHOLD · 36×36 · V <b>' + V.toFixed(2) + '</b> · I <b>' + I.toFixed(2) + '</b> · bonds <b>' + T.intactN + '/' + T.NE + '</b> · ' + word;
+    hint = compact ? 'TAP · WEAKEN · DRAG · REINFORCE' : 'TAP · WEAKEN · DRAG · REINFORCE';
+  } else {
+    const C = CU;
+    const topo = ['SQUARE', 'HEX', 'TRI'][C.topo] || '—';
+    const sig = C.G.toFixed(3);
+    const ts = Math.round(C.topShare * 100) + '%';
+    if (compact) main = 'σ <b>' + sig + '</b> · top5% <b>' + ts + '</b>';
+    else main = 'CURRENT · ' + topo + ' · σ_eff <b>' + sig + '</b> · top 5% <b>' + ts + '</b> · bonds <b>' + C.actN + '/' + C.NE + '</b>';
+    hint = compact ? 'TAP · INSULATE · DRAG · CUT' : 'TAP · INSULATE · DRAG · CUT / JOIN';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+function paintMainVal() {
+  const t = modeValText();
+  if (mainVal.textContent !== t) mainVal.textContent = t;
+  const v = Math.round(modeParam() * 100);
+  if (+mainRange.value !== v) { mainRange.value = v; setRangeFill(mainRange); }
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+
+/* main dial per mode */
+function modeParam() { return S.mode === 'breakdown' ? S.eta : (S.mode === 'threshold' ? S.bias : S.contrast); }
+function setModeParam(v) { v = clamp01(v); if (S.mode === 'breakdown') S.eta = v; else if (S.mode === 'threshold') S.bias = v; else S.contrast = v; }
+function modeValText() {
+  if (S.mode === 'breakdown') return 'η ' + paramEta(S.eta).toFixed(2);
+  if (S.mode === 'threshold') return 'V ' + paramBias(S.bias).toFixed(2);
+  return 'γ ' + paramGamma(S.contrast).toFixed(2);
+}
+/* second dial per mode */
+function modeParam2() { return S.mode === 'breakdown' ? S.field / 2 : (S.mode === 'threshold' ? S.disorder : S.topo / 2); }
+function setModeParam2(v) { v = clamp01(v); if (S.mode === 'threshold') S.disorder = v; }
+function modeValText2() {
+  if (S.mode === 'breakdown') return ['POINT', 'PLATE', 'DIAG'][S.field | 0];
+  if (S.mode === 'threshold') return 'σ ' + paramDis(S.disorder).toFixed(2);
+  return ['SQUARE', 'HEX', 'TRI'][S.topo | 0];
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.value = Math.round(modeParam() * 100);
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  const hd = SEC_HEAD[S.mode];
+  secTitle.textContent = hd[0]; secUnit.textContent = hd[1]; secSub.textContent = hd[2]; secLab.textContent = hd[3];
+  secNote.textContent = SEC_NOTE[S.mode];
+  driftNote.textContent = DRIFT_NOTE[S.mode];
+  const seg = S.mode === 'breakdown' || S.mode === 'current';
+  if (secRow) secRow.hidden = seg;
+  if (fieldSeg) fieldSeg.hidden = S.mode !== 'breakdown';
+  if (topoSeg) topoSeg.hidden = S.mode !== 'current';
+  if (!seg) {
+    secRange.value = Math.round(S.disorder * 100);
+    secRange.setAttribute('aria-label', hd[0]);
+    secVal.textContent = modeValText2();
+    setRangeFill(secRange);
+  }
+  fieldBtns.forEach((b) => { const on = (+b.dataset.field) === (S.field | 0); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  topoBtns.forEach((b) => { const on = (+b.dataset.topo) === (S.topo | 0); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+function paintSecUI() {
+  if (S.mode === 'threshold') {
+    secRange.value = Math.round(S.disorder * 100);
+    secVal.textContent = modeValText2();
+    setRangeFill(secRange);
+  }
+}
+function paintDialUI() {
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  paintSecUI();
+  hudCache = '';
+}
+
+function reseedMode() {
+  if (S.mode === 'threshold') TH.lastTouch = performance.now();
+  hudCache = '';
+  S.lastAct = performance.now();
+}
+function reseedMode2() {
+  if (S.mode === 'threshold') { thNewSpecimen(); }
+  hudCache = '';
+  S.lastAct = performance.now();
+}
+
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  driftRange.value = Math.round(S.drift * 100); driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  configureMainSlider();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+function initModeState(m) {
+  if (m === 'breakdown') brInit();
+  else if (m === 'threshold') thInit();
+  else cuInit();
+}
+
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.34);
+  S.drag.down = false; S.drag.id = null;
+  S.taps.length = 0;
+  S.lastAct = performance.now();
+  initModeState(m);
+  SND.shift();
+  SND.whoosh(0.08, 400, 2200, 0.45);
+  syncUI();
+  measureUI();
+}
+
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function resetScene() {
+  S.zoom = DEF.zoom;
+  S.taps.length = 0; S.lastTapT = -99;
+  S.fade = Math.max(S.fade, 0.45);
+  initModeState(S.mode);
+  syncUI();
+  SND.shift();
+}
+function resetAll() {
+  S.eta = DEF.eta; S.bias = DEF.bias; S.contrast = DEF.contrast;
+  S.field = DEF.field; S.disorder = DEF.disorder; S.topo = DEF.topo;
+  S.drift = DEF.drift; S.note = DEF.note; S.timeScale = DEF.timeScale;
+  resetScene();
+  syncUI();
+}
+
+/* ═══════════════ pointer & taps ═══════════════ */
+function screenToStage(sx, sy) {
+  return [sx / Math.max(1, S.w), (sy - S.ui.top) / Math.max(1, S.ui.stageH)];
+}
+function addTap(sx, sy, amp, pal) {
+  const a = amp == null ? 1 : amp;
+  S.taps.unshift({ sx: sx, sy: sy, t0: S.tau, amp: a, pal: pal == null ? 1 : pal });
+  if (S.taps.length > NTAP) S.taps.length = NTAP;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+}
+function doTap(sx, sy) {
+  const stg = screenToStage(sx, sy);
+  if (stg[1] < -0.05 || stg[1] > 1.05) return false;
+  let ok = false;
+  if (S.mode === 'breakdown') { ok = brTap(sx, sy); if (ok) addTap(sx, sy, 1, 4); }
+  else if (S.mode === 'threshold') { ok = thTap(sx, sy); if (ok) addTap(sx, sy, 1, 1); }
+  else { ok = cuTap(sx, sy); if (ok) addTap(sx, sy, 1, 1); }
+  hudCache = '';
+  return ok;
+}
+
+const ptr = S.ptr, DR = S.drag;
+function attachCanvasPointer(el) {
+  if (!el || el.__dbPtr) return;
+  el.__dbPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0; DR.vx = 0; DR.vy = 0; DR.lt = DR.t0;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    S.lastAct = DR.t0;
+    if (S.mode === 'breakdown') brDragStart(e.clientX, e.clientY);
+    else if (S.mode === 'threshold') thDragStart(e.clientX, e.clientY);
+    else cuDragStart(e.clientX, e.clientY);
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const nowR = performance.now();
+      const dtt = Math.max(0.008, (nowR - DR.lt) / 1000); DR.lt = nowR;
+      DR.vx = lerp(DR.vx, dx / dtt, 0.55); DR.vy = lerp(DR.vy, dy / dtt, 0.55);
+      if (DR.moved > 8) {
+        if (S.mode === 'breakdown') brDrag(e.clientX, e.clientY);
+        else if (S.mode === 'threshold') thDrag(e.clientX, e.clientY);
+        else cuDrag(e.clientX, e.clientY);
+        S.lastAct = nowR;
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR; S.lastAct = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const sinceMove = (performance.now() - (DR.lastMoveReal || DR.t0)) / 1000;
+    if (sinceMove > 0.14) { DR.vx = 0; DR.vy = 0; }
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null;
+    if (S.mode === 'breakdown') BR.dragging = false;
+    else if (S.mode === 'threshold') TH.dragOn = false;
+    else CU.dragOn = false;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; BR.dragging = false; TH.dragOn = false; CU.dragOn = false; });
+
+function nudgeMain(delta) {
+  setModeParam(clamp01(modeParam() + delta));
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+}
+function nudgeSec(delta) {
+  setModeParam2(clamp01(modeParam2() + delta));
+  reseedMode2();
+  paintSecUI();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  setModeParam(v);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  reseedMode();
+});
+secRange.addEventListener('input', () => {
+  const v = clamp(+secRange.value, 0, 100) / 100;
+  setModeParam2(v);
+  secVal.textContent = modeValText2();
+  setRangeFill(secRange);
+  reseedMode2();
+});
+fieldBtns.forEach((b) => b.addEventListener('click', () => {
+  const f = +b.dataset.field;
+  if (S.field === f) return;
+  S.field = f;
+  S.taps.length = 0;
+  brInit();
+  SND.whoosh(0.07, 380, 1800, 0.4);
+  syncUI();
+  hudCache = '';
+}));
+topoBtns.forEach((b) => b.addEventListener('click', () => {
+  const t = +b.dataset.topo;
+  if (S.topo === t) return;
+  S.topo = t;
+  S.taps.length = 0;
+  cuInit();
+  SND.whoosh(0.07, 380, 1800, 0.4);
+  syncUI();
+  hudCache = '';
+}));
+zoomRange.addEventListener('input', () => {
+  S.zoom = clamp(+zoomRange.value / 100, 0.70, 1.40);
+  zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+});
+driftRange.addEventListener('input', () => {
+  S.drift = clamp01(+driftRange.value / 100);
+  driftVal.textContent = Math.round(S.drift * 100) + '%'; setRangeFill(driftRange);
+  S.lastAct = performance.now();
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  if (e.shiftKey || e.ctrlKey || e.metaKey) {
+    S.zoom = clamp(S.zoom * Math.pow(0.94, dir), 0.70, 1.40);
+    zoomRange.value = Math.round(S.zoom * 100); zoomVal.textContent = '×' + S.zoom.toFixed(2); setRangeFill(zoomRange);
+  } else {
+    nudgeMain(-dir * 0.05);
+  }
+  S.lastAct = performance.now();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;   // let a focused slider take its own arrow keys
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('breakdown');
+  else if (e.key === '2') setMode('threshold');
+  else if (e.key === '3') setMode('current');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) nudgeSec(up ? stp : -stp);
+    else nudgeMain(up ? stp : -stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  const dtNat = dt * S.timeScale;
+  const tF0 = performance.now();
+  dlBegin();
+  if (S.mode === 'breakdown') { brStep(dtNat); buildBreakdown(); }
+  else if (S.mode === 'threshold') { thStep(dtNat); buildThreshold(); }
+  else { cuStep(dtNat); buildCurrent(); }
+  const tF1 = performance.now();
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  const tF2 = performance.now();
+  FB.tStep = FB.tStep == null ? (tF1 - tF0) : FB.tStep * 0.9 + (tF1 - tF0) * 0.1;
+  FB.tPaint = FB.tPaint == null ? (tF2 - tF1) : FB.tPaint * 0.9 + (tF2 - tF1) * 0.1;
+  FB.rawMs = raw * 1000;
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('eta')) S.eta = etaP(clamp(+qs.get('eta'), ETA_LO, ETA_HI));
+    if (qs.has('bias')) S.bias = clamp01(+qs.get('bias'));
+    if (qs.has('contrast')) S.contrast = gammaP(clamp(+qs.get('contrast'), CONTRAST_LO, CONTRAST_HI));
+    if (qs.has('field')) S.field = clamp(Math.round(+qs.get('field')), 0, 2);
+    if (qs.has('disorder')) S.disorder = clamp01(+qs.get('disorder'));
+    if (qs.has('topo')) S.topo = clamp(Math.round(+qs.get('topo')), 0, 2);
+    if (qs.has('zoom')) S.zoom = clamp(+qs.get('zoom'), 0.70, 1.40);
+    if (qs.has('drift')) S.drift = clamp01(+qs.get('drift'));
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.ideal; S.q.warm = 30;
+measureUI();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+syncUI();
+measureUI();
+if (G.kind === 'canvas2d') { size2D(); setView(FB.dpr); }
+initModeState(S.mode);
+syncUI();
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  const rectC = (r) => ({ x: r.x, y: r.y, w: r.w, h: r.h });
+  const layC = (L) => Object.assign({ valid: L.valid, wide: L.wide, x: L.x, y: L.y, side: L.side, cell: L.cell }, { p1: rectC(L.p1), p2: rectC(L.p2) });
+  let st1 = 0, st2 = 0, stC = 0;
+  for (let k = 0; k < BR.N2; k++) { const v = BR.state[k]; if (v === 1) stC++; else if (v === 2) st2++; }
+  return {
+    mode: S.mode, eta: S.eta, bias: S.bias, contrast: S.contrast, field: S.field, disorder: S.disorder, topo: S.topo,
+    zoom: S.zoom, drift: S.drift, timeScale: S.timeScale, note: S.note,
+    tau: +S.tau.toFixed(3), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready, dpr: S.dpr,
+    ui: Object.assign({}, S.ui),
+    read: Object.assign({}, S.read),
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    taps: S.taps.map((t) => ({ sx: Math.round(t.sx), sy: Math.round(t.sy), t0: +t.t0.toFixed(2), amp: t.amp })),
+    tapN: S.tapN,
+    breakdown: {
+      N: BR.N, n: BR.n, cond: stC, plate: st2, rg: +BR.rg.toFixed(2), phase: BR.phase, strikes: BR.strikes,
+      D: +BR.fit.D.toFixed(3), D_ok: BR.fit.ok, fitN: BR.fit.n, r2: +BR.fit.r2.toFixed(4), samples: BR.samples.length,
+      etaNow: +BR.etaNow.toFixed(3), speed: +BR.speed.toFixed(1), emax: +BR.emax.toFixed(4), emaxS: +BR.emaxS.toFixed(4),
+      frN: BR.frN, tapN: BR.tapN, wireN: BR.wireN, driftPhase: +BR.driftPhase.toFixed(3), driftAmp: +BR.driftAmp.toFixed(3),
+      seedI: BR.seedI, seedJ: BR.seedJ, field: BR.field, strikes10: BR.strikes, sFill: BR.sFill, act: +BR.act.toFixed(3)
+    },
+    threshold: {
+      N: TH.N, NE: TH.NE, V: +TH.V.toFixed(4), Iunit: +TH.Iunit.toFixed(4), I: +(TH.V * TH.Iunit).toFixed(4), G0: +TH.G0.toFixed(4),
+      intactN: TH.intactN, phase: TH.phase, Vc: +TH.Vc.toFixed(4), histTot: TH.histTot, hist: Array.from(TH.hist), lastS: TH.lastS,
+      ivN: TH.ivN, cgIters: TH.cgIters, solveN: TH.solveN, waves: TH.waves, tapN: TH.tapN, dragN: TH.dragN,
+      marked: (function () { let a = 0, b = 0; for (let e = 0; e < TH.NE; e++) { if (TH.mark[e] === 1) a++; else if (TH.mark[e] === 2) b++; } return [a, b]; })(),
+      act: +TH.act.toFixed(3), big: +TH.big.toFixed(3)
+    },
+    current: {
+      topo: CU.topo, NN: CU.NN, NE: CU.NE, M: CU.M, G: +CU.G.toFixed(5), G0: +CU.G0.toFixed(5), refI: +CU.refI.toFixed(5),
+      actN: CU.actN, topShare: +CU.topShare.toFixed(4), jbMax: CU.jbMax, jb: Array.from(CU.jb), cgIters: CU.cgIters, solveN: CU.solveN,
+      histFill: CU.hFill, hMax: +CU.hMax.toFixed(4), tapN: CU.tapN, dragN: CU.dragN, dcutN: CU.dcutN,
+      insulN: (function () { let c = 0; for (let k = 0; k < CU.NN; k++) if (CU.insul[k]) c++; return c; })(),
+      cutN: (function () { let c = 0; for (let e = 0; e < CU.NE; e++) if ((CU.cut[e] || CU.dcut[e]) && !(CU.insul[CU.ea[e]] || CU.insul[CU.eb[e]])) c++; return c; })(),
+      parts: (function () { let c = 0; for (let k = 0; k < CU.NP; k++) if (CU.pe[k] >= 0) c++; return c; })(),
+      act: +CU.act.toFixed(3)
+    },
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    sound: SND.describe(), aspect: S.aspect,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    dl: {
+      ribbons: DL.nR, points: DL.nP, dots: DL.nD, verts: gvbN,
+      tStep: FB.tStep == null ? null : +FB.tStep.toFixed(2), tPaint: FB.tPaint == null ? null : +FB.tPaint.toFixed(2), rawMs: FB.rawMs == null ? null : +FB.rawMs.toFixed(1)
+    },
+    layout: { br: layC(BRLAY), th: layC(THLAY), cu: layC(CULAY) }
+  };
+}
+
+window.__DB = {
+  S: S, DL: DL, BR: BR, TH: TH, CU: CU, BRLAY: BRLAY, THLAY: THLAY, CULAY: CULAY, G: G, SND: SND, FB: FB, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, brTap: brTap, thTap: thTap, cuTap: cuTap,
+  brDragStart: brDragStart, brDrag: brDrag, thDragStart: thDragStart, thDrag: thDrag, cuDragStart: cuDragStart, cuDrag: cuDrag,
+  paramEta: paramEta, etaP: etaP, paramBias: paramBias, paramGamma: paramGamma, gammaP: gammaP, paramDis: paramDis,
+  reseed: reseedMode, paintDialUI: paintDialUI,
+  setParam: function (v) { setModeParam(v); syncUI(); reseedMode(); },
+  setParam2: function (v) { setModeParam2(v); syncUI(); reseedMode2(); },
+  setEta: function (eta) { S.eta = etaP(clamp(+eta, ETA_LO, ETA_HI)); syncUI(); },
+  setBias: function (v) { S.bias = clamp01(+v); TH.lastTouch = performance.now(); syncUI(); },
+  setContrast: function (g) { S.contrast = gammaP(clamp(+g, CONTRAST_LO, CONTRAST_HI)); syncUI(); },
+  setField: function (f) { S.field = clamp(Math.round(+f), 0, 2); brInit(); syncUI(); },
+  setDisorder: function (d) { S.disorder = clamp01(+d); thNewSpecimen(); syncUI(); },
+  setTopo: function (t) { S.topo = clamp(Math.round(+t), 0, 2); cuInit(); syncUI(); },
+  setZoom: function (v) { S.zoom = clamp(+v, 0.70, 1.40); syncUI(); },
+  setDrift: function (v) { S.drift = clamp01(+v); syncUI(); },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAuto: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  brSetup: brSetup, brNewTree: brNewTree, brFit: brFit, brRelax: brRelax, brBridge: brBridge, brInit: brInit, brGrowOne: brGrowOne,
+  brGrow: function (n, sweeps) { const sw = sweeps == null ? BR.swPerGrow : sweeps; let g = 0; for (let k = 0; k < n && BR.phase === 'grow'; k++) { brRelax(sw); if (brGrowOne()) g++; } return g; },
+  thSolve: thSolve, thCheckBreak: thCheckBreak, thNewSpecimen: thNewSpecimen, thSpanning: thSpanning, thSetMark: thSetMark, thInit: thInit, thDrawSpecimen: thDrawSpecimen, thBuildGraph: thBuildGraph,
+  thNearestBond: thNearestBond,
+  cuSolve: cuSolve, cuSetTopo: cuSetTopo, cuRebuildG: cuRebuildG, cuInitParticles: cuInitParticles, cuUpdateParticles: cuUpdateParticles, cuInit: cuInit, cuBuildTopo: cuBuildTopo,
+  cuNearestEdge: cuNearestEdge, cuDriftEvent: cuDriftEvent,
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+
+
+</script>
+</body>
+</html>
