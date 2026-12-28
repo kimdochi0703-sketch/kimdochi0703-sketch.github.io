@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>35 · 빛의 속도로 걷기 · Relativistic Walk — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 35 · 빛의 속도로 걷기 (Relativistic Walk) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 특수상대성이론의 광행차, 도플러 편이, 탐조등 효과, 테렐-펜로즈 회전, 고유시간을 β 0.995c까지의 세 모드(ABERRATION·DOPPLER·SPACETIME)로 보여 준다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/relativistic-walk/">
+<meta property="og:title" content="35 · 빛의 속도로 걷기 · Relativistic Walk — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="빛의 속도로 달리면 시야가 앞으로 오므라들고 별이 파랗게 타오른다 — 광행차(ABERRATION), 도플러(DOPPLER), 어긋나는 두 시계(SPACETIME).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/relativistic-walk/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="35 · 빛의 속도로 걷기 · Relativistic Walk — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="광행차 · 도플러 · 시간 지연 — 특수상대성이론을 세 개의 무대로 걷는다.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/relativistic-walk/#page", "url": "https://studio-ezy.com/imaginarium/relativistic-walk/", "name": "35 · 빛의 속도로 걷기 · Relativistic Walk — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 35 · Relativistic Walk — an interactive work by Lee Ji Hwan. Special relativity seen from a walker moving at β = v/c from 0 to 0.995 along an endless colonnade. Lorentz factor γ = 1/√(1 − β²); relativistic aberration: a source at rest-frame angle θ from the direction of motion appears at cos θ′ = (cos θ + β)/(1 + β cos θ), whose inverse is cos θ = (cos θ′ − β)/(1 − β cos θ′); the relativistic Doppler factor is D = 1/(γ(1 − β cos θ′)) = γ(1 + β cos θ) (λ_observed = λ_rest / D); relativistic beaming boosts brightness as D⁴ and shifts a blackbody of temperature T to T·D; Terrell–Penrose rotation (sin α = β); proper time τ = t/γ. Three modes: ABERRATION — a rest-frame colonnade of dark pillars, a gridded floor and a stellar sphere traced pixel by pixel and inverse-aberrated into the walker's view, with a sky-angle density panel D²(θ′) and a Lorentz γ oscilloscope; the forward sky blazes and crowds into a cone of half-angle arccos β; the colonnade is lit by 1400 nm infrared lamps and a 2400 K thermal glow, which at D = 3 come down into the visible as 467 nm blue light. DOPPLER — a room of spectral lamps: every pillar line has its own rest wavelength, log-uniform across 380–2400 nm, observed at λ′ = λ/D, with a visible-band 380–780 nm spectrum bar and a λ′/λ vs θ′ graph. SPACETIME — the rest clock t beside the walker's proper clock τ = t/γ; light pulses emitted every unit t arrive every γ(1+β) of proper time; a Minkowski light-cone diagram, a τ(t) chart, and a wireframe cube whose apparent image is rotated by α = arcsin β. WebGL2 fragment-shader ray tracer with an identical full-resolution Canvas2D vector fallback. Sound: Web Audio synthesis — forward and rear Doppler tones, wind that rises with β, clock ticks that drift apart.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 35 — 빛의 속도로 걷기 / RELATIVISTIC WALK   (shell carried over from 34)
+   로렌츠(1963)·뢰슬러(1976)·랭퍼드(1984) 계를 RK4(dt 0.005)로 실시간 적분한다.
+   · ATTRACTOR — 3D 궤적의 장노출 점구름. 시간 지도(z·x 극댓값), 시선 끌기 회전
+   · SECTION   — 평면 z = z₀를 위로 지날 때만 남긴 푸앵카레 단면 + 귀환 지도 + 귀환 시간
+   · TWIN      — δ₀만큼 비켜 세운 두 궤도의 갈라짐 log|Δ(t)|, 기울기 λ₁, t*
+   WebGL2 점 스프라이트 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+/* ── 35 · Relativistic Walk additions (nothing above this line is changed from 34) ── */
+.btnrow.three .tbtn{ font-size:11.5px; padding:0 4px; letter-spacing:.01em; }
+@media (max-width: 430px){
+  #modeTabs .shape[data-mode="doppler"] .sm{ font-size:6.2px; letter-spacing:-.01em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape[data-mode="doppler"] .sm{ font-size:6.6px; letter-spacing:-.02em; }
+}
+</style>
+</head>
+
+<body data-mode="aberration">
+<canvas id="stage" aria-label="IMAGINARIUM 35 — 빛의 속도로 걷기 · Relativistic Walk 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">35 · 빛의 속도로 걷기 · RELATIVISTIC WALK</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="aberration" aria-selected="true"><span class="sn">ABERRATION</span><span class="sm">광행차 · 시야가 쏠리는 공간</span></button>
+      <button class="shape" type="button" role="tab" data-mode="doppler" aria-selected="false"><span class="sn">DOPPLER</span><span class="sm">도플러 · 빛의 색이 갈라지는 방</span></button>
+      <button class="shape" type="button" role="tab" data-mode="spacetime" aria-selected="false"><span class="sn">SPACETIME</span><span class="sm">시간 지연 · 어긋나는 두 시계</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">SPEED β</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="80" aria-label="속도 베타">
+        <output id="mainVal" class="val" for="mainRange">0.800</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>속도 <span class="unit">SPEED β = v/c</span><span class="sub">0 – 0.995</span></h3>
+      <div class="crow">
+        <span class="clab">β</span>
+        <input id="betaRange" class="rng" type="range" min="0" max="0.995" step="0.001" value="0.8" aria-label="속도 베타">
+        <span class="cval" id="betaVal">0.800</span>
+      </div>
+      <div class="btnrow three" id="presetRow">
+        <button id="btnPre1" class="tbtn" type="button">0.50c</button>
+        <button id="btnPre2" class="tbtn" type="button">0.90c</button>
+        <button id="btnPre3" class="tbtn" type="button">0.99c</button>
+      </div>
+      <p class="dnote" id="betaNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>화각 <span class="unit">FIELD OF VIEW</span><span class="sub">30 – 100°</span></h3>
+      <div class="crow">
+        <span class="clab">FOV</span>
+        <input id="fovRange" class="rng" type="range" min="30" max="100" step="1" value="62" aria-label="화각">
+        <span class="cval" id="fovVal">62°</span>
+      </div>
+      <p class="dnote" id="fovNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>시선 <span class="unit">VIEW</span><span class="sub">LOOK · RESET</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true">자동 이동</button>
+        <button id="btnViewReset" class="tbtn" type="button">시선 초기화</button>
+      </div>
+      <p class="dnote">ABERRATION·DOPPLER에서 무대를 끌면 시선이 옆(±49°)·위아래(±34°)로 돈다. 누르면 시선이 정면으로 돌아온다. 자동 이동은 기둥 사이를 앞으로 흘러가는 속도다 — 멈추면 기하 효과만 남는다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드의 시선·시계·이동을 처음으로 되돌린다. 전체 초기화는 β 0.80·화각 62°·×1.0·해설까지 되돌리고 ABERRATION 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 35 — 빛의 속도로 걷기 / RELATIVISTIC WALK
+   special relativity, walked: γ = 1/√(1−β²), aberration cosθ = (cosθ′−β)/(1−βcosθ′),
+   Doppler D = 1/(γ(1−βcosθ′)) = γ(1+βcosθ), beaming I ∝ D⁴, proper time τ = t/γ.
+   · ABERRATION — rest-frame colonnade + floor + stellar sphere, ray-traced per pixel
+                   (WebGL2) or projected as vectors (Canvas2D), seen through aberration
+   · DOPPLER    — the same room of spectral lamps, λ′ = λ/D, spectrum bar + D(θ′)
+   · SPACETIME  — two clocks t and τ = t/γ, light pulses, Minkowski cone, Terrell rotation
+   ══════════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const MODES = ['aberration', 'doppler', 'spacetime'];
+const BETA_MAX = 0.995, BETA_DEF = 0.8;
+const FOV_MIN = 30, FOV_MAX = 100, FOV_DEF = 62;
+const LOOK_YAW_MAX = 49 * DEG, LOOK_PITCH_MAX = 34 * DEG;
+const GRID = 8.0, PILLAR_A = 0.92, FLOOR_Y = -5.0;
+const LAMP_REST = 590.0;
+const TRAVEL = 2.4;            // world units per second along z at ×1
+const CLOCK_DIAL = 10;         // seconds per dial revolution
+const WIN = 8;                 // rolling chart window (t units)
+
+const S = {
+  mode: 'aberration',
+  beta: BETA_DEF, fov: FOV_DEF,
+  look: { yaw: 0, pitch: 0 }, tlook: { yaw: 0, pitch: 0 },
+  timeScale: 1, note: true, flow: true,
+  T: 0, fade: 0, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  z0: 0,
+  tSp: 0,
+  sp: { emits: 0, arrivals: 0, pulses: [], flashT: -9 },
+  lastInteract: 0, tapN: 0,
+  err: null
+};
+
+/* ── relativistic kinematics ── */
+function gammaOf(b) { return 1 / Math.sqrt(Math.max(1e-9, 1 - b * b)); }
+function dopplerFwd(b, g) { return g * (1 + b); }
+function dopplerBack(b, g) { return g * (1 - b); }
+function halfAngle(b) { return Math.acos(clamp(b, 0, 1)); }           // apparent half-angle of the rest forward hemisphere
+function dopplerOf(b, g, cosApp) { return 1 / (g * (1 - b * cosApp)); }
+/* apparent (observer-frame) source direction → rest-frame source direction  (cosθ = (cosθ′−β)/(1−βcosθ′)) */
+function invAberrate(dx, dy, dz, b, g) {
+  const den = 1 - b * dz;
+  return [dx / (g * den), dy / (g * den), (dz - b) / den];
+}
+/* rest-frame source direction → apparent direction  (cosθ′ = (cosθ+β)/(1+βcosθ)) */
+function aberrate(sx, sy, sz, b, g) {
+  const den = 1 + b * sz;
+  return [sx / (g * den), sy / (g * den), (sz + b) / den];
+}
+
+/* ── colour science (shared by charts, 2D fallback and the shader) ── */
+function blackbody(t) {
+  t = clamp(t, 700, 40000) / 100;
+  let r, g, b;
+  if (t <= 66) {
+    r = 255; g = 99.4708025861 * Math.log(t) - 161.1195681661;
+    b = t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  } else {
+    r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    b = 255;
+  }
+  return [clamp01(r / 255), clamp01(g / 255), clamp01(b / 255)];
+}
+function spectralRGB(nm) {
+  let c;
+  if (nm < 380) { const f = clamp((nm - 280) / 100, 0, 1); c = [0.30 * f * f, 0.05 * f * f, 0.80 * f * f]; }
+  else if (nm < 440) c = [-(nm - 440) / 60, 0.05, 1];
+  else if (nm < 490) c = [0, (nm - 440) / 50, 1];
+  else if (nm < 510) c = [0, 1, -(nm - 510) / 20];
+  else if (nm < 580) c = [(nm - 510) / 70, 1, 0];
+  else if (nm < 645) c = [1, -(nm - 645) / 65, 0];
+  else if (nm <= 780) c = [1, 0, 0];
+  else { const f = clamp(1 - (nm - 780) / 140, 0, 1); c = [0.62 * f * f, 0.02 * f * f, 0]; }
+  let fall = 1;
+  if (nm < 430) fall = 0.30 + 0.70 * clamp((nm - 350) / 80, 0, 1);
+  else if (nm > 680) fall = 0.30 + 0.70 * clamp((800 - nm) / 120, 0, 1);
+  return [clamp01(c[0] * fall), clamp01(c[1] * fall), clamp01(c[2] * fall)];
+}
+function rgbaOf(c, a) {
+  return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')';
+}
+function beamOf(D) { return clamp(Math.pow(Math.max(D, 0.02), 2.0), 0.05, 6.0); }
+function starGainOf(D) { return clamp(Math.pow(Math.max(D, 0.02), 2.2), 0.05, 12.0) * 1.15; }
+function lampRGB(lr, D, Trest, lineK, warmK) {
+  const w = blackbody(Trest * D), s = spectralRGB(lr / D);
+  return [clamp01(w[0] * warmK + s[0] * lineK), clamp01(w[1] * warmK + s[1] * lineK), clamp01(w[2] * warmK + s[2] * lineK)];
+}
+
+/* ── star tables for the Canvas2D fallback (same sky as the shader) ── */
+const BAND_N = (() => { const v = [0.42, 0.78, -0.46]; const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; })();
+const STARS = (() => {
+  const arr = []; let seed = 20261229;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < 1500; i++) {
+    const z = rnd() * 2 - 1, ph = rnd() * TAU, rr = Math.sqrt(1 - z * z);
+    const x = rr * Math.cos(ph), y = rr * Math.sin(ph);
+    const layer = rnd();
+    const T = lerp(3000, 12000, Math.pow(rnd(), 2));
+    const b = 0.50 + 1.0 * Math.pow(rnd(), 2.2);
+    const size = layer < 0.12 ? 2.2 : (layer < 0.48 ? 1.5 : 1.0);
+    arr.push({ x: x, y: y, z: z, T: T, b: b, size: size });
+  }
+  return arr;
+})();
+const BAND = (() => {
+  const arr = []; let seed = 77123;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  let tries = 0;
+  while (arr.length < 300 && tries < 80000) {
+    tries++;
+    const z = rnd() * 2 - 1, ph = rnd() * TAU, rr = Math.sqrt(1 - z * z);
+    const x = rr * Math.cos(ph), y = rr * Math.sin(ph);
+    const cn = x * BAND_N[0] + y * BAND_N[1] + z * BAND_N[2];
+    const band = Math.exp(-cn * cn / 0.020);
+    if (rnd() > band) continue;
+    arr.push({ x: x, y: y, z: z, b: 0.35 + 0.65 * rnd() });
+  }
+  return arr;
+})();
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, droneG = null, toneG = null, windG = null, windBP = null, whiteBuf = null;
+  let oF = null, oF2 = null, oF3 = null, oB = null, oB2 = null;
+  const F0 = 110.0;
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.0, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.42;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    toneG = ac.createGain(); toneG.gain.value = 0; toneG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.55; toneG.connect(rs); rs.connect(revIn); }
+    function tone(freq, gain, type) {
+      const o = ac.createOscillator(); o.type = type || 'sine'; o.frequency.value = freq;
+      const g = ac.createGain(); g.gain.value = gain; o.connect(g); g.connect(toneG); o.start(); return o;
+    }
+    oF = tone(F0 * 2.0, 0.50); oF2 = tone(F0 * 4.0, 0.20); oF3 = tone(F0 * 8.0, 0.07);
+    oB = tone(F0 * 0.5, 0.50, 'triangle'); oB2 = tone(F0, 0.22);
+    const air = ac.createBufferSource(); air.buffer = whiteBuf; air.loop = true;
+    windBP = ac.createBiquadFilter(); windBP.type = 'bandpass'; windBP.frequency.value = 400; windBP.Q.value = 0.6;
+    windG = ac.createGain(); windG.gain.value = 0;
+    air.connect(windBP); windBP.connect(windG); windG.connect(master);
+    air.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function shift() { /* timbre change handled in frame */ }
+  function frame(dt) {
+    if (!api.on || !ac) return;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, b = clamp(S.beta, 0, BETA_MAX), g = gammaOf(b);
+      const Df = g * (1 + b), Db = g * (1 - b);
+      const sp = S.mode === 'spacetime';
+      const lvl = clamp01(b);
+      oF.frequency.setTargetAtTime(F0 * 2.0 * Math.min(Df, 8.5), t, 0.12);
+      oF2.frequency.setTargetAtTime(F0 * 4.0 * Math.min(Df, 6.0), t, 0.12);
+      oF3.frequency.setTargetAtTime(F0 * 8.0 * Math.min(Df, 3.2), t, 0.12);
+      oB.frequency.setTargetAtTime(Math.max(26, F0 * 0.5 * Math.max(Db, 0.22)), t, 0.12);
+      oB2.frequency.setTargetAtTime(Math.max(36, F0 * Math.max(Db, 0.3)), t, 0.12);
+      toneG.gain.setTargetAtTime(sp ? 0.018 : 0.070 * (0.55 + 0.45 * lvl), t, 0.25);
+      droneG.gain.setTargetAtTime(0.022 + 0.012 * lvl, t, 0.35);
+      windBP.frequency.setTargetAtTime(260 + 3200 * Math.pow(lvl, 2.2), t, 0.15);
+      windG.gain.setTargetAtTime(sp ? 0.004 : 0.006 + 0.050 * Math.pow(lvl, 2.0), t, 0.3);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, shift: shift, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ WebGL2 RENDERER — one fullscreen fragment-shader ray tracer ═══════════════ */
+const VS_FULL = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const FS_RAY = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform vec4 uBox;
+uniform float uBeta, uGamma, uZ0, uTanHalf, uDmax;
+uniform vec2 uLook;
+uniform int uScene, uMode;
+out vec4 o;
+
+float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec3 h33(vec3 p){
+  return fract(sin(vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)))) * 43758.5453);
+}
+vec3 blackbody(float t){
+  t = clamp(t, 700.0, 40000.0) / 100.0;
+  float r, g, b;
+  if (t <= 66.0) {
+    r = 255.0;
+    g = 99.4708025861 * log(t) - 161.1195681661;
+    b = (t <= 19.0) ? 0.0 : 138.5177312231 * log(t - 10.0) - 305.0447927307;
+  } else {
+    r = 329.698727446 * pow(t - 60.0, -0.1332047592);
+    g = 288.1221695283 * pow(t - 60.0, -0.0755148492);
+    b = 255.0;
+  }
+  return clamp(vec3(r, g, b) / 255.0, 0.0, 1.0);
+}
+vec3 specRGB(float nm){
+  vec3 c;
+  if (nm < 380.0) { float f = clamp((nm - 280.0) / 100.0, 0.0, 1.0); c = vec3(0.30, 0.05, 0.80) * f * f; }
+  else if (nm < 440.0) { c = vec3(-(nm - 440.0) / 60.0, 0.05, 1.0); }
+  else if (nm < 490.0) { c = vec3(0.0, (nm - 440.0) / 50.0, 1.0); }
+  else if (nm < 510.0) { c = vec3(0.0, 1.0, -(nm - 510.0) / 20.0); }
+  else if (nm < 580.0) { c = vec3((nm - 510.0) / 70.0, 1.0, 0.0); }
+  else if (nm < 645.0) { c = vec3(1.0, -(nm - 645.0) / 65.0, 0.0); }
+  else if (nm <= 780.0) { c = vec3(1.0, 0.0, 0.0); }
+  else { float f = clamp(1.0 - (nm - 780.0) / 140.0, 0.0, 1.0); c = vec3(0.62, 0.02, 0.0) * f * f; }
+  float fall = 1.0;
+  if (nm < 430.0) fall = 0.30 + 0.70 * clamp((nm - 350.0) / 80.0, 0.0, 1.0);
+  else if (nm > 680.0) fall = 0.30 + 0.70 * clamp((800.0 - nm) / 120.0, 0.0, 1.0);
+  return c * fall;
+}
+float beamGain(float D){ return clamp(pow(max(D, 0.02), 2.0), 0.05, 6.0); }
+vec3 skyAt(vec3 s, float D){
+  vec3 col = vec3(0.0);
+  float gain = clamp(pow(max(D, 0.02), 2.2), 0.05, 12.0) * 1.15;
+  for (int i = 0; i < 3; i++){
+    float sc  = (i == 0) ? 7.0  : ((i == 1) ? 16.0 : 30.0);
+    float occ = (i == 0) ? 0.34 : ((i == 1) ? 0.40 : 0.36);
+    float rad = (i == 0) ? 0.115 : ((i == 1) ? 0.135 : 0.155);
+    vec3 p = s * sc;
+    vec3 c = floor(p);
+    vec3 f = fract(p) - 0.5;
+    vec3 r = h33(c + 11.3 * float(i + 1));
+    if (r.x > occ) continue;
+    vec3 off = (h33(c + 5.7 + 3.1 * float(i)) - 0.5) * 0.56;
+    float d = length(f - off);
+    float a = smoothstep(rad, 0.0, d);
+    if (a <= 0.001) continue;
+    float T = mix(3000.0, 12000.0, r.y * r.y);
+    float bright = 0.50 + 1.0 * r.z;
+    col += blackbody(T * D) * (a * a * a) * bright * gain * (i == 0 ? 1.25 : 1.0);
+  }
+  vec3 bn = normalize(vec3(0.42, 0.78, -0.46));
+  float cn = dot(s, bn);
+  float band = exp(-cn * cn / 0.020);
+  float tex = 0.55 + 0.45 * sin(s.x * 13.0 + s.z * 9.0) * sin(s.y * 11.0 - s.x * 7.0);
+  col += blackbody(5200.0 * D) * band * (0.35 + 0.65 * tex) * (0.02 + 0.26 * clamp(pow(max(D, 0.02), 2.2), 0.05, 12.0));
+  return col;
+}
+void main(){
+  vec2 px = gl_FragCoord.xy;
+  vec2 bq = vec2(px.x / uRes.x, px.y / uRes.y);
+  vec2 bd = vec2((bq.x - 0.5) / 0.92, (bq.y - 0.56) / 0.74);
+  float br = length(bd);
+  vec3 bg = mix(vec3(19.0, 18.0, 17.0) / 255.0, vec3(12.0, 11.9, 9.0) / 255.0, smoothstep(0.0, 0.54, br));
+  bg = mix(bg, vec3(10.0, 9.0, 8.0) / 255.0, smoothstep(0.54, 1.0, br));
+  if (px.x < uBox.x || px.x > uBox.x + uBox.z || px.y < uBox.y || px.y > uBox.y + uBox.w || uScene == 0) { o = vec4(bg, 1.0); return; }
+
+  vec2 q = (px - uBox.xy) / uBox.z;
+  vec2 ndc = q * 2.0 - 1.0;
+  vec3 d = normalize(vec3(ndc.x * uTanHalf, ndc.y * uTanHalf, 1.0));
+  float cy = cos(uLook.x), sy = sin(uLook.x);
+  d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
+  float cp = cos(uLook.y), sp = sin(uLook.y);
+  d = vec3(d.x, cp * d.y - sp * d.z, sp * d.y + cp * d.z);
+  float den = 1.0 - uBeta * d.z;
+  vec3 s = vec3(d.x / (uGamma * den), d.y / (uGamma * den), (d.z - uBeta) / den);
+  float D = 1.0 / (uGamma * den);
+
+  vec3 sky = skyAt(s, D);
+  vec3 col = bg + sky;
+
+  vec3 org = vec3(0.0, 0.0, uZ0);
+  const float S = 8.0;
+  const float A = 0.92;
+  const float PH = 7.0;
+  float tPil = 1e9; int face = 0; vec2 cell = vec2(0.0);
+  vec2 rd = vec2(s.x, s.z);
+  vec2 ro = vec2(org.x, org.z);
+  if (abs(rd.x) + abs(rd.y) > 1e-5) {
+    vec2 rdx = rd;
+    if (abs(rdx.x) < 1e-5) rdx.x = 1e-5;
+    if (abs(rdx.y) < 1e-5) rdx.y = 1e-5;
+    ivec2 cc = ivec2(floor(ro / S));
+    ivec2 stp = ivec2(sign(rdx));
+    vec2 tDel = S / abs(rdx);
+    float tMaxX = ((rdx.x > 0.0 ? float(cc.x + 1) * S : float(cc.x) * S) - ro.x) / rdx.x;
+    float tMaxZ = ((rdx.y > 0.0 ? float(cc.y + 1) * S : float(cc.y) * S) - ro.y) / rdx.y;
+    for (int k = 0; k < 72; k++) {
+      vec2 ctr = (vec2(cc) + 0.5) * S;
+      vec2 lo = ctr - A, hi = ctr + A;
+      vec2 t0 = (lo - ro) / rdx;
+      vec2 t1 = (hi - ro) / rdx;
+      vec2 tmn = min(t0, t1), tmx = max(t0, t1);
+      float tn = max(tmn.x, tmn.y), tf = min(tmx.x, tmx.y);
+      if (tf > max(tn, 0.0) && tn > 0.0 && tn < tPil) {
+        if (s.y * tn <= PH) { tPil = tn; cell = vec2(cc); face = (tmn.x > tmn.y) ? 1 : 2; break; }
+        else if (s.y >= 0.0) { break; }
+      }
+      float tcur;
+      if (tMaxX < tMaxZ) { tcur = tMaxX; tMaxX += tDel.x; cc.x += stp.x; } else { tcur = tMaxZ; tMaxZ += tDel.y; cc.y += stp.y; }
+      if (tcur > 150.0) break;
+    }
+  }
+  float tFloor = (s.y < -1e-4) ? (-5.0 / s.y) : 1e9;
+  float lit = beamGain(D);
+  // lamp spectrum: warm thermal body (2400 K) + a narrow spectral line — both shifted by D
+  float Trest = (uMode == 1) ? 2600.0 : 2400.0;
+  vec3 warm = blackbody(Trest * D);
+  if (tPil < tFloor && tPil < 1e8) {
+    vec3 P = org + s * tPil;
+    vec2 ctr = (cell + 0.5) * S;
+    float ux = A - abs(P.x - ctr.x);
+    float uz = A - abs(P.z - ctr.y);
+    float edge = smoothstep(0.085 + tPil * 0.0032, 0.0, max(ux, uz));
+    float fy = abs(fract(P.y / 3.0 + 0.5) - 0.5) * 3.0;
+    float band = smoothstep(0.055 + tPil * 0.0028, 0.0, fy);
+    float top = smoothstep(PH - 0.10 - tPil * 0.002, PH - 0.10, P.y);
+    // ABERRATION: one near-infrared lamp (1400 nm) in the rest frame — only speed brings it into visible light.
+    // DOPPLER: every pillar carries its own line, log-uniform across 380–2400 nm, so ~40% stay in the visible band at any D.
+    float lr = (uMode == 1) ? 380.0 * pow(6.3158, h21(cell + 3.1)) : 1400.0;
+    vec3 lc = specRGB(lr / D);
+    float fogP = exp(-tPil / 70.0);
+    float lI = (edge * 0.95 + band * 0.80 + top * 0.7) * (0.45 + 0.55 * h21(cell + 9.7));
+    vec3 surf = (lc * 0.95 + warm * 0.16) * lI * fogP * lit;
+    vec3 body = warm * 0.026 * (0.35 + 0.85 * fogP);
+    col = bg * 0.30 + body + surf;
+  } else if (tFloor < 1e8) {
+    vec3 P = org + s * tFloor;
+    float fogF = exp(-tFloor / 62.0);
+    float gx = abs(fract(P.x / 4.0 + 0.5) - 0.5) * 4.0;
+    float gz = abs(fract(P.z / 4.0 + 0.5) - 0.5) * 4.0;
+    float line = smoothstep(0.060 + tFloor * 0.0030, 0.0, min(gx, gz));
+    float lfk = (gx < gz) ? floor(P.x / 4.0 + 0.5) : floor(P.z / 4.0 + 0.5) + 37.0;
+    float lrF = (uMode == 1) ? 380.0 * pow(6.3158, h21(vec2(lfk, 4.7))) : 1400.0;
+    vec3 lc = specRGB(lrF / D);
+    vec3 surf = (lc * 0.70 + warm * 0.14) * line * fogF * lit * 0.60;
+    vec3 body = vec3(0.024, 0.022, 0.020) * (0.25 + 0.75 * fogF);
+    col = bg * 0.25 + body + surf;
+  }
+  o = vec4(min(col, vec3(1.0)), 1.0);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vaoFull: null, startedAt: 0 };
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs, attribs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.ray = glProgram(gl, VS_FULL, FS_RAY, null);
+    G.U.ray = {};
+    ['uRes', 'uBox', 'uBeta', 'uGamma', 'uZ0', 'uTanHalf', 'uDmax', 'uLook', 'uScene', 'uMode'].forEach((n) => { G.U.ray[n] = gl.getUniformLocation(G.prog.ray, n); });
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.vaoFull = gl.createVertexArray();
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true; G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl || !L.valid) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.useProgram(G.prog.ray);
+  const u = G.U.ray;
+  const g = gammaOf(S.beta);
+  gl.uniform2f(u.uRes, cv.width, cv.height);
+  gl.uniform4f(u.uBox, L.sx * S.dpr, (S.h - (L.sy + L.sz)) * S.dpr, L.sz * S.dpr, L.sz * S.dpr);
+  gl.uniform1f(u.uBeta, S.beta); gl.uniform1f(u.uGamma, g);
+  gl.uniform1f(u.uZ0, S.z0); gl.uniform1f(u.uTanHalf, Math.tan(S.fov * DEG / 2));
+  gl.uniform2f(u.uLook, S.look.yaw, S.look.pitch);
+  gl.uniform1i(u.uScene, S.mode === 'spacetime' ? 0 : 1);
+  gl.uniform1i(u.uMode, S.mode === 'doppler' ? 1 : 0);
+  gl.uniform1f(u.uDmax, dopplerFwd(S.beta, g));
+  gl.bindVertexArray(G.vaoFull);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+ 
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null };
+function panelKinds() {
+  if (S.mode === 'aberration') return ['sky', 'gamma'];
+  if (S.mode === 'doppler') return ['spectrum', 'dfac'];
+  return ['mink', 'proper'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  L.valid = true;
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 35 — 빛의 속도로 걷기 · Relativistic Walk 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+/* ═══════════════ Canvas2D FALLBACK — vector projection of the same rest-frame world ═══════════════ */
+const CAM = { cy: 1, sy: 0, cp: 1, sp: 0, tanHalf: 0.6 };
+function updateCam() {
+  CAM.cy = Math.cos(S.look.yaw); CAM.sy = Math.sin(S.look.yaw);
+  CAM.cp = Math.cos(S.look.pitch); CAM.sp = Math.sin(S.look.pitch);
+  CAM.tanHalf = Math.tan(S.fov * DEG / 2);
+}
+const SC = { x: 0, y: 0, z: 0, ok: false };
+function projDir(dx, dy, dz) {
+  const x = dx * CAM.cy - dz * CAM.sy;
+  const bz = dx * CAM.sy + dz * CAM.cy;
+  const y2 = CAM.cp * dy + CAM.sp * bz;
+  const z2 = -CAM.sp * dy + CAM.cp * bz;
+  SC.ok = false; SC.z = z2;
+  if (z2 <= 0.04) return SC;
+  const nx = x / (z2 * CAM.tanHalf), ny = y2 / (z2 * CAM.tanHalf);
+  SC.x = L.cx + nx * L.sz * 0.5; SC.y = L.cy - ny * L.sz * 0.5;
+  SC.ok = nx > -1.3 && nx < 1.3 && ny > -1.3 && ny < 1.3;
+  return SC;
+}
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function hash2(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function convexHull(pts) {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [];
+  for (let i = 0; i < p.length; i++) { const q = p[i]; while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+  const upper = [];
+  for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+  lower.pop(); upper.pop();
+  return lower.concat(upper);
+}
+function drawFloor2D(c, b, g, Dmax) {
+  const oz = S.z0;
+  const put = (wx, wy, wz, size, lr) => {
+    const vz = wz - oz;
+    const len = Math.hypot(wx, wy, vz); if (len < 0.5) return;
+    const sx = wx / len, sy = wy / len, sz = vz / len;
+    const ap = aberrate(sx, sy, sz, b, g);
+    if (ap[2] <= 0.05) return;
+    projDir(ap[0], ap[1], ap[2]);
+    if (!SC.ok) return;
+    const D = g * (1 + b * sz);
+    const k = Math.min(D / Dmax, 1.25);
+    const col = lampRGB(lr, D, 2400, 0.70, 0.14);
+    const fog = Math.exp(-len / 60);
+    const a = beamOf(D) * 0.50 * fog;
+    if (a < 0.012) return;
+    c.fillStyle = rgbaOf(col, Math.min(1, a));
+    c.fillRect(SC.x - size / 2, SC.y - size / 2, size, size);
+  };
+  const flr = (id) => (S.mode === 'doppler') ? 380 * Math.pow(6.3158, hash2(id, 4.7)) : 1400;
+  for (let kx = -4; kx <= 4; kx++) {
+    const lr = flr(kx);
+    for (let zz = oz + 0.6; zz < oz + 66; zz += 0.7) put(kx * 4, FLOOR_Y, zz, 1.5, lr);
+  }
+  const z00 = Math.ceil((oz + 1.6) / 4) * 4;
+  for (let zz = z00; zz < oz + 66; zz += 4) {
+    const lr = flr(zz / 4 + 37);
+    for (let wx = -32; wx <= 32; wx += 0.8) put(wx, FLOOR_Y, zz, 1.5, lr);
+  }
+}
+function drawOnePillar2D(c, pl, b, g, Dmax) {
+  const oz = S.z0, A = PILLAR_A, cx = pl.cx, cz = pl.cz;
+  const corners = [[cx - A, cz - A], [cx + A, cz - A], [cx + A, cz + A], [cx - A, cz + A]];
+  const YS = 6, yTop = 7.0, yBot = FLOOR_Y;
+  const edges = [], all = [];
+  for (let e = 0; e < 4; e++) {
+    const poly = [];
+    for (let k = 0; k <= YS; k++) {
+      const y = yBot + (yTop - yBot) * k / YS;
+      const vx = corners[e][0], vy = y, vz = corners[e][1] - oz;
+      const l = Math.hypot(vx, vy, vz);
+      const ap = aberrate(vx / l, vy / l, vz / l, b, g);
+      if (ap[2] <= 0.05) return;
+      projDir(ap[0], ap[1], ap[2]);
+      if (!SC.ok) return;
+      poly.push([SC.x, SC.y]); all.push([SC.x, SC.y]);
+    }
+    edges.push(poly);
+  }
+  const hull = convexHull(all);
+  if (hull.length >= 3) {
+    c.globalCompositeOperation = 'source-over';
+    c.beginPath(); c.moveTo(hull[0][0], hull[0][1]);
+    for (let k = 1; k < hull.length; k++) c.lineTo(hull[k][0], hull[k][1]);
+    c.closePath();
+    c.fillStyle = 'rgba(11,10,9,.93)';
+    c.fill();
+    c.globalCompositeOperation = 'lighter';
+  }
+  const s0 = pl.s;
+  const D = g * (1 + b * s0[2]);
+  const fog = Math.exp(-pl.dist / 70);
+  const gain = beamOf(D) * fog;
+  let lr = 1400;
+  if (S.mode === 'doppler') lr = 380 * Math.pow(6.3158, hash2(pl.i + 3.1, pl.j + 3.1));
+  const col = lampRGB(lr, D, S.mode === 'doppler' ? 2600 : 2400, 0.95, 0.16);
+  if (gain < 0.004) return;
+  c.lineWidth = 1.2;
+  c.strokeStyle = rgbaOf(col, Math.min(1, 0.80 * gain));
+  for (let e = 0; e < 4; e++) {
+    const poly = edges[e];
+    c.beginPath(); c.moveTo(poly[0][0], poly[0][1]);
+    for (let q = 1; q < poly.length; q++) c.lineTo(poly[q][0], poly[q][1]);
+    c.stroke();
+  }
+  c.lineWidth = 1.0;
+  for (let yb = -3; yb <= 6; yb += 3) {
+    if (yb < yBot + 1.5) continue;
+    c.beginPath();
+    let started = false;
+    for (let e = 0; e < 4; e++) {
+      const vx = corners[e][0], vy = yb, vz = corners[e][1] - oz;
+      const l = Math.hypot(vx, vy, vz);
+      const ap = aberrate(vx / l, vy / l, vz / l, b, g);
+      if (ap[2] <= 0.05) continue;
+      projDir(ap[0], ap[1], ap[2]);
+      if (!SC.ok) continue;
+      if (!started) { c.moveTo(SC.x, SC.y); started = true; } else c.lineTo(SC.x, SC.y);
+    }
+    if (started) { c.closePath(); c.strokeStyle = rgbaOf(col, Math.min(1, 0.80 * gain)); c.stroke(); }
+  }
+}
+function drawPillars2D(c, b, g, Dmax) {
+  const oz = S.z0, list = [];
+  const jBase = Math.floor((oz - 8) / GRID);
+  for (let i = -6; i <= 5; i++) {
+    for (let j = jBase; j < jBase + 10; j++) {
+      const pcx = (i + 0.5) * GRID, pcz = (j + 0.5) * GRID;
+      if (pcz < oz - 6) continue;
+      const dist = Math.hypot(pcx, pcz - oz);
+      if (dist > 58) continue;
+      const vx = pcx, vy = 1.5, vz = pcz - oz;
+      const l = Math.hypot(vx, vy, vz);
+      const s0 = [vx / l, vy / l, vz / l];
+      const ap0 = aberrate(s0[0], s0[1], s0[2], b, g);
+      if (ap0[2] <= 0.04) continue;
+      projDir(ap0[0], ap0[1], ap0[2]);
+      if (!SC.ok) continue;
+      list.push({ i: i, j: j, cx: pcx, cz: pcz, dist: dist, s: s0 });
+    }
+  }
+  list.sort((p, q) => q.dist - p.dist);
+  for (let k = 0; k < list.length; k++) drawOnePillar2D(c, list[k], b, g, Dmax);
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  if (S.mode === 'spacetime') return;
+  updateCam();
+  const b = S.beta, g = gammaOf(b), Dmax = dopplerFwd(b, g);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < STARS.length; i++) {
+    const st = STARS[i];
+    if (st.y < -0.08) continue;
+    const ap = aberrate(st.x, st.y, st.z, b, g);
+    if (ap[2] <= 0.05) continue;
+    projDir(ap[0], ap[1], ap[2]);
+    if (!SC.ok) continue;
+    const D = g * (1 + b * st.z);
+    const gain = starGainOf(D);
+    const col = blackbody(st.T * D);
+    const a = clamp01(st.b * gain);
+    const sz = st.size * (0.75 + 0.5 * Math.min(Math.pow(D, 0.45), 2.4));
+    c.fillStyle = rgbaOf(col, a * 0.20);
+    c.fillRect(SC.x - sz * 1.3, SC.y - sz * 1.3, sz * 2.6, sz * 2.6);
+    c.fillStyle = rgbaOf(col, a);
+    c.fillRect(SC.x - sz / 2, SC.y - sz / 2, sz, sz);
+  }
+  for (let i = 0; i < BAND.length; i++) {
+    const st = BAND[i];
+    if (st.y < -0.08) continue;
+    const ap = aberrate(st.x, st.y, st.z, b, g);
+    if (ap[2] <= 0.05) continue;
+    projDir(ap[0], ap[1], ap[2]);
+    if (!SC.ok) continue;
+    const D = g * (1 + b * st.z);
+    const col = blackbody(5200 * D);
+    const a = clamp01(st.b * (0.03 + 0.30 * clamp(Math.pow(D, 2.2), 0.05, 12)));
+    const sz = 2.4 + 1.0 * Math.min(Math.pow(D, 0.45), 2.4);
+    c.fillStyle = rgbaOf(col, a * 0.26);
+    c.fillRect(SC.x - sz, SC.y - sz, sz * 2, sz * 2);
+    c.fillStyle = rgbaOf(col, a * 0.75);
+    c.fillRect(SC.x - sz / 2, SC.y - sz / 2, sz, sz);
+  }
+  drawFloor2D(c, b, g, Dmax);
+  drawPillars2D(c, b, g, Dmax);
+  c.restore();
+  c.globalCompositeOperation = 'source-over';
+  c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ SPACETIME clocks & pulses ═══════════════ */
+function resetSpacetime() {
+  S.tSp = 0;
+  S.sp = { emits: 0, arrivals: 0, pulses: [], flashT: -9 };
+}
+function stepSpacetime(dt) {
+  const sp = S.sp, b = S.beta, g = gammaOf(b);
+  const prevT = S.tSp;
+  const prevTau = prevT / g;
+  S.tSp += dt * S.timeScale;
+  const t = S.tSp;
+  while (sp.emits < Math.floor(t)) {
+    sp.emits++;
+    const e = sp.emits;
+    sp.pulses.push({ e: e, arrived: false });
+    if (SND.on) SND.tick(0.026, 1040, 0.05, -0.5);
+  }
+  for (let i = 0; i < sp.pulses.length; i++) {
+    const p = sp.pulses[i]; if (p.arrived) continue;
+    const ta = p.e / Math.max(1e-4, 1 - b);
+    if (t >= ta) { p.arrived = true; sp.arrivals++; sp.flashT = S.T; if (SND.on) SND.tick(0.05, 520, 0.12, 0.5); }
+  }
+  if (sp.pulses.length > 90) sp.pulses.splice(0, sp.pulses.length - 90);
+  if (Math.floor(t) > Math.floor(prevT) && SND.on) SND.tick(0.02, 1400, 0.03, -0.55);
+  if (Math.floor(t / g) > Math.floor(prevTau) && SND.on) SND.tick(0.02, 700, 0.03, 0.55);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '500 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(L.sz - 12, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+function viewTheta() { return Math.acos(clamp(Math.cos(S.look.yaw) * Math.cos(S.look.pitch), -1, 1)); }
+
+function paintChip(ctx) {
+  const small = S.w < 560 || L.sz < 300;
+  const b = S.beta, g = gammaOf(b), Dmax = dopplerFwd(b, g), Dmin = dopplerBack(b, g);
+  if (S.mode === 'aberration') {
+    chip(ctx, L.cx, L.sy + 9, 'ABERRATION · β ' + b.toFixed(3) + ' · γ ' + g.toFixed(2),
+      small ? null : ('정지 하늘의 앞반구가 시야 반각 ' + (halfAngle(b) / DEG).toFixed(1) + '° 안으로 접혀 있다'), 'rgba(198,157,107,.62)');
+  } else if (S.mode === 'doppler') {
+    const D = 1 / (g * (1 - b * Math.cos(viewTheta())));
+    chip(ctx, L.cx, L.sy + 9, 'DOPPLER · D ' + D.toFixed(2) + ' · 589 → ' + (LAMP_REST / D).toFixed(0) + ' nm',
+      small ? null : ('전방 ×' + Dmax.toFixed(2) + ' (청색·자외선) · 후방 ×' + Dmin.toFixed(3) + ' (적색·적외선)'), 'rgba(198,157,107,.62)');
+  } else {
+    chip(ctx, L.cx, L.sy + 9, 'TWO CLOCKS · t ' + S.tSp.toFixed(1) + ' s · τ ' + (S.tSp / g).toFixed(1) + ' s',
+      small ? null : ('펄스 도착 간격 γ(1+β) ' + Dmax.toFixed(2) + ' s · 고유시간 τ = t/γ'), 'rgba(198,157,107,.62)');
+  }
+}
+function paintLegend(ctx) {
+  const bx = L.sx + 14, by = L.sy + L.sz - 16;
+  if (S.mode === 'spacetime') {
+    if (L.sz < 360) return;   // the clocks carry their own labels on small stages
+    ctx.fillStyle = 'rgba(236,231,219,.9)'; ctx.fillRect(bx, by - 7, 8, 8);
+    tmono(ctx, 't · 정지', bx + 13, by, 8, INK2);
+    ctx.fillStyle = 'rgba(198,157,107,.95)'; ctx.fillRect(bx, by + 6, 8, 8);
+    tmono(ctx, 'τ · 고유시간', bx + 13, by + 13, 8, INK2);
+    return;
+  }
+  const g = gammaOf(S.beta), Dmax = dopplerFwd(S.beta, g), Dmin = dopplerBack(S.beta, g);
+  ctx.fillStyle = 'rgba(96,146,255,.95)'; ctx.fillRect(bx, by - 7, 8, 8);
+  tmono(ctx, '전방 ×' + Dmax.toFixed(2) + ' 청색', bx + 13, by, 8, INK2);
+  ctx.fillStyle = 'rgba(255,86,52,.95)'; ctx.fillRect(bx, by + 6, 8, 8);
+  tmono(ctx, '후방 ×' + Dmin.toFixed(3) + ' 적색', bx + 13, by + 13, 8, INK2);
+}
+
+/* ── ABERRATION panels ── */
+function panelSky(ctx, r) {
+  const b = S.beta, g = gammaOf(b);
+  const th90 = halfAngle(b);
+  const inn = panelHead(ctx, r, 'SKY ANGLE · 시야각 분포 D²(θ′)', 'θ′₉₀ ' + (th90 / DEG).toFixed(1) + '°');
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - 15;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const Dmax = dopplerFwd(b, g), dmax2 = Dmax * Dmax;
+  const X = (th) => x0 + th / PI * (x1 - x0);
+  const Y = (v) => y1 - clamp01(v / dmax2) * (y1 - y0);
+  ctx.fillStyle = 'rgba(198,157,107,.12)';
+  ctx.fillRect(x0, y0, Math.max(0, X(th90) - x0), y1 - y0);
+  for (let d = 0; d <= 180; d += 45) {
+    hline(ctx, X(d * DEG), y0, X(d * DEG), y1, HAIR_S, 1);
+    tmono(ctx, d + '°', X(d * DEG), y1 + 11, 6.8, INK4, d === 0 ? 'left' : (d === 180 ? 'right' : 'center'));
+  }
+  ctx.beginPath();
+  const N = 140;
+  for (let i = 0; i <= N; i++) {
+    const th = i / N * PI;
+    const dd = 1 / (g * (1 - b * Math.cos(th)));
+    const px = X(th), py = Y(dd * dd);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.stroke();
+  ctx.lineTo(x1, y1); ctx.lineTo(x0, y1); ctx.closePath();
+  ctx.fillStyle = 'rgba(236,231,219,.06)'; ctx.fill();
+  const thc = viewTheta();
+  const dc = 1 / (g * (1 - b * Math.cos(thc)));
+  hline(ctx, X(thc), y0, X(thc), y1, 'rgba(198,157,107,.85)', 1);
+  dot(ctx, X(thc), Y(dc * dc), 2.6, BRONZE);
+  if (inn.h > 62) {
+    tmono(ctx, 'D² 최대 ' + dmax2.toFixed(dmax2 >= 100 ? 0 : 1), x1, y0 + 7, 7.0, INK3, 'right');
+    tmono(ctx, '정면 0°', x0 + 4, y0 + 7, 7.0, INK4, 'left');
+  }
+}
+function panelGamma(ctx, r) {
+  const b = S.beta, g = gammaOf(b);
+  const inn = panelHead(ctx, r, 'LORENTZ γ · 로렌츠 인자 γ(β)', 'γ ' + g.toFixed(3));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - 15;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const GMAX = gammaOf(BETA_MAX);
+  const X = (v) => x0 + v / BETA_MAX * (x1 - x0);
+  const Y = (v) => y1 - Math.log(Math.max(1, v)) / Math.log(GMAX) * (y1 - y0);
+  [1, 2, 5, 10].forEach((v) => {
+    if (v > GMAX + 0.01) return;
+    hline(ctx, x0, Y(v), x1, Y(v), HAIR_S, 1);
+    tmono(ctx, String(v), x0 + 2, Y(v) - 2.5, 6.6, INK4, 'left');
+  });
+  [[0, '0'], [0.5, '0.5'], [0.9, '0.9'], [0.99, '0.99'], [BETA_MAX, '0.995']].forEach((t) => {
+    const v = +t[0];
+    if (v === 0.99 && inn.w < 372) return;
+    hline(ctx, X(v), y0, X(v), y1, HAIR_S, 1);
+    tmono(ctx, t[1], X(v), y1 + 11, 6.6, INK4, v === 0 ? 'left' : (v >= BETA_MAX - 1e-6 ? 'right' : 'center'));
+  });
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const bb = i / 200 * BETA_MAX;
+    const px = X(bb), py = Y(gammaOf(bb));
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.stroke();
+  hline(ctx, X(b), y0, X(b), y1, 'rgba(198,157,107,.85)', 1);
+  dot(ctx, X(b), Y(g), 2.6, BRONZE);
+  if (inn.h > 62) tmono(ctx, '1/γ ' + (1 / g).toFixed(3) + ' · 1−β² ' + (1 - b * b).toFixed(4), x1, y0 + 7, 7.0, INK3, 'right');
+}
+
+/* ── DOPPLER panels ── */
+function panelSpectrum(ctx, r) {
+  const b = S.beta, g = gammaOf(b), Dmax = dopplerFwd(b, g);
+  const D = 1 / (g * (1 - b * Math.cos(viewTheta())));
+  const inn = panelHead(ctx, r, 'SPECTRUM · 가시광선 380–780 nm', 'D ' + D.toFixed(2));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const w = x1 - x0;
+  if (w < 60) return;
+  const compact = inn.h < 92;
+  const hBar = compact ? 6 : clamp((inn.h - 64) / 2, 8, 22);
+  const gap1 = compact ? 12 : 22, gap2 = compact ? 11 : 15;
+  const total = 2 * hBar + gap1 + 11 + gap2;
+  const yA = inn.y + (compact ? 9 : Math.max(13, (inn.h - total) / 2 + 12));
+  const yB = yA + hBar + gap1;
+  const SEG = 96;
+  const X = (nm) => x0 + (clamp(nm, 380, 780) - 380) / 400 * w;
+  // rest band (the visible band at rest)
+  for (let i = 0; i < SEG; i++) {
+    const nm = 380 + (i + 0.5) / SEG * 400;
+    ctx.fillStyle = rgbaOf(spectralRGB(nm), 0.86);
+    ctx.fillRect(x0 + i / SEG * w, yA, w / SEG + 1, hBar);
+  }
+  tmono(ctx, '정지 · 380–780 nm', x0, yA - 4, 6.8, INK4, 'left');
+  // what is seen now: the rest lamps (log-uniform 380–2400 nm) folded through λ′ = λ/D + the warm thermal glow
+  const warm = blackbody(2600 * D);
+  ctx.fillStyle = rgbaOf(warm, clamp01(0.08 + 0.16 * Math.min(D, 4) / 4));
+  ctx.fillRect(x0, yB, w, hBar);
+  const NL = 120;
+  for (let i = 0; i < NL; i++) {
+    const lam = 380 * Math.pow(6.3158, i / (NL - 1));
+    const lo = lam / D;
+    if (lo < 380 || lo > 780) continue;
+    ctx.fillStyle = rgbaOf(spectralRGB(lo), 0.95);
+    ctx.fillRect(X(lo) - 1.5, yB, 3, hBar);
+  }
+  tmono(ctx, '보임 · λ′ = λ/D', x0, yB - 4, 6.8, INK4, 'left');
+  // reference lines Hβ 486 · Na 589 · Hα 656
+  const lamps = [486, 589, 656];
+  for (let i = 0; i < lamps.length; i++) {
+    const lr = lamps[i], lo = lr / D;
+    hline(ctx, X(lr), yA - 2, X(lr), yA + hBar + 2, 'rgba(236,231,219,.50)', 1);
+    const inBand = lo >= 380 && lo <= 780;
+    const xo = inBand ? X(lo) : (lo < 380 ? x0 + 3 : x1 - 3);
+    hline(ctx, xo, yB - 2, xo, yB + hBar + 2, 'rgba(198,157,107,.95)', 1);
+  }
+  const loN = 589 / D;
+  tmono(ctx, 'Hβ·Na·Hα → Na ' + loN.toFixed(0) + ' nm' + (loN < 380 ? ' UV' : (loN > 780 ? ' IR' : '')), x1, yA - 4, 6.8, INK3, 'right');
+  [400, 500, 600, 700, 780].forEach((nm) => {
+    tmono(ctx, String(nm), X(nm), yB + hBar + 11, 6.5, INK4, nm === 780 ? 'right' : (nm === 400 ? 'left' : 'center'));
+  });
+  if (!compact) {
+    // how much of the log-uniform lamp set (380–2400 nm) survives inside the visible band at this D
+    const loRest = 380 * D, hiRest = Math.min(780 * D, 2400);
+    const pct = Math.max(0, Math.log(hiRest / loRest) / Math.log(6.3158)) * 100;
+    tmono(ctx, '가시광선에 남은 램프 ' + pct.toFixed(0) + '% · 지금 보이는 대역 = 정지 ' + loRest.toFixed(0) + '–' + hiRest.toFixed(0) + ' nm', x1, yB + hBar + 27, 6.8, INK3, 'right');
+  }
+}
+function panelDfac(ctx, r) {
+  const b = S.beta, g = gammaOf(b);
+  const Dmax = g * (1 + b), Dmin = g * (1 - b);
+  const thc = viewTheta();
+  const Dc = 1 / (g * (1 - b * Math.cos(thc)));
+  const inn = panelHead(ctx, r, 'DOPPLER FACTOR · λ′/λ = D(θ′)', 'D ' + Dc.toFixed(2));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - 15;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const lg = (v) => Math.log(Math.max(1e-3, v));
+  const lo = lg(Dmin), hi = lg(Dmax);
+  const X = (th) => x0 + th / PI * (x1 - x0);
+  const Y = (v) => y1 - (lg(v) - lo) / Math.max(1e-6, hi - lo) * (y1 - y0);
+  [0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8, 16].forEach((v) => {
+    if (v < Dmin * 0.999 || v > Dmax * 1.001) return;
+    hline(ctx, x0, Y(v), x1, Y(v), v === 1 ? 'rgba(236,231,219,.28)' : HAIR_S, 1);
+    tmono(ctx, String(v), x0 + 2, Y(v) - 2.5, 6.4, INK4, 'left');
+  });
+  [0, 45, 90, 135, 180].forEach((d) => {
+    hline(ctx, X(d * DEG), y0, X(d * DEG), y1, HAIR_S, 1);
+    tmono(ctx, d + '°', X(d * DEG), y1 + 11, 6.6, INK4, d === 0 ? 'left' : (d === 180 ? 'right' : 'center'));
+  });
+  ctx.beginPath();
+  for (let i = 0; i <= 140; i++) {
+    const th = i / 140 * PI;
+    const v = 1 / (g * (1 - b * Math.cos(th)));
+    const px = X(th), py = Y(v);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.stroke();
+  hline(ctx, X(thc), y0, X(thc), y1, 'rgba(198,157,107,.85)', 1);
+  dot(ctx, X(thc), Y(Dc), 2.6, BRONZE);
+  if (inn.h > 62) tmono(ctx, '전방 ×' + Dmax.toFixed(2) + ' · 후방 ×' + Dmin.toFixed(3), x1, y0 + 7, 6.8, INK3, 'right');
+}
+
+/* ── SPACETIME panels ── */
+function panelMink(ctx, r) {
+  const b = S.beta, g = gammaOf(b);
+  const tNow = S.tSp;
+  const tLo = Math.max(0, tNow - 6), tHi = tLo + WIN;
+  const inn = panelHead(ctx, r, 'MINKOWSKI · 빛원뿔 다이어그램', 'γ ' + g.toFixed(2));
+  const x0 = inn.x + 16, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 5, y1 = inn.y + inn.h - 13;
+  if (x1 - x0 < 30 || y1 - y0 < 16) return;
+  const xMax = Math.max(1.0, tHi * 1.06);
+  const X = (x) => x0 + x / xMax * (x1 - x0);
+  const Y = (t) => y1 - (t - tLo) / WIN * (y1 - y0);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+  // light cone edge x = t (45° in x–t)
+  ctx.setLineDash([3, 3]);
+  hline(ctx, X(Math.max(0, tLo)), Y(Math.max(0, tLo)), X(tHi), Y(tHi), 'rgba(180,174,164,.50)', 1);
+  ctx.setLineDash([]);
+  // rest world line x = 0
+  hline(ctx, X(0), y0, X(0), y1, 'rgba(236,231,219,.55)', 1.4);
+  // traveller world line x = β t
+  ctx.beginPath(); ctx.moveTo(X(b * tLo), Y(tLo)); ctx.lineTo(X(Math.min(b * tHi, xMax)), Y(tHi));
+  ctx.strokeStyle = 'rgba(236,231,219,.95)'; ctx.lineWidth = 1.6; ctx.setLineDash([]); ctx.stroke();
+  // pulses: rest observer emits at every integer t, travels at 45° to meet the traveller at t = e/(1−β)
+  const e0 = Math.max(1, Math.ceil(tLo)), e1 = Math.floor(tHi);
+  for (let e = e0; e <= e1; e++) {
+    const ta = e / Math.max(1e-4, 1 - b);
+    const tEnd = Math.min(ta, tHi + 1);
+    ctx.beginPath(); ctx.moveTo(X(0), Y(e)); ctx.lineTo(X(Math.min(b * tEnd, xMax)), Y(tEnd));
+    ctx.strokeStyle = 'rgba(198,157,107,.45)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+    if (ta <= tHi) dot(ctx, X(b * ta), Y(ta), 1.8, BRONZE);
+  }
+  // proper-time ticks along the traveller line: τ = k → t = γ k
+  for (let k = 1; k <= 60; k++) {
+    const tk = g * k; if (tk < tLo) continue; if (tk > tHi) break;
+    const px = X(b * tk), py = Y(tk);
+    hline(ctx, px - 4, py + 3, px + 4, py - 3, 'rgba(236,231,219,.75)', 1);
+    tmono(ctx, String(k), px + 5, py + 9, 6.2, INK4, 'left');
+  }
+  // now
+  hline(ctx, x0, Y(tNow), x1, Y(tNow), 'rgba(236,231,219,.20)', 1);
+  dot(ctx, X(0), Y(tNow), 2.0, 'rgba(236,231,219,.9)');
+  dot(ctx, X(Math.min(b * tNow, xMax)), Y(tNow), 2.4, BRONZE);
+  ctx.restore();
+  tmono(ctx, 't', x0 - 9, y0 + 8, 8, INK3, 'right');
+  tmono(ctx, 't ' + tLo.toFixed(0) + '–' + tHi.toFixed(0), x0 - 9, y1, 6.2, INK4, 'right');
+  tmono(ctx, 'x →', x1, y1 + 10, 7.4, INK4, 'right');
+  tmono(ctx, '빛원뿔 x = t', x1, y0 + 8, 6.8, INK4, 'right');
+}
+function panelProper(ctx, r) {
+  const b = S.beta, g = gammaOf(b);
+  const tNow = S.tSp;
+  const tHi = Math.max(WIN, tNow), tLo = tHi - WIN;
+  const inn = panelHead(ctx, r, 'PROPER TIME · τ(t) = t/γ', 'τ ' + (tNow / g).toFixed(2) + ' s');
+  const x0 = inn.x + 16, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 8, y1 = inn.y + inn.h - 13;
+  if (x1 - x0 < 30 || y1 - y0 < 16) return;
+  const X = (t) => x0 + (t - tLo) / WIN * (x1 - x0);
+  const Y = (v) => y1 - (v - tLo) / WIN * (y1 - y0);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+  ctx.setLineDash([3, 3]);
+  hline(ctx, X(tLo), Y(tLo), X(tHi), Y(tHi), 'rgba(236,231,219,.42)', 1);
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(X(tLo), Y(tLo / g)); ctx.lineTo(X(tHi), Y(tHi / g));
+  ctx.strokeStyle = 'rgba(198,157,107,.95)'; ctx.lineWidth = 1.5; ctx.setLineDash([]); ctx.stroke();
+  hline(ctx, X(tNow), Y(tNow), X(tNow), Y(tNow / g), 'rgba(236,231,219,.35)', 1);
+  dot(ctx, X(tNow), Y(tNow), 2.4, 'rgba(236,231,219,.92)');
+  dot(ctx, X(tNow), Y(tNow / g), 2.4, BRONZE);
+  ctx.restore();
+  tmono(ctx, 't', x0 - 9, y0 + 8, 8, INK3, 'right');
+  tmono(ctx, 't ' + tLo.toFixed(0) + '–' + tHi.toFixed(0), x0 - 9, y1, 6.2, INK4, 'right');
+  tmono(ctx, 't − τ ' + (tNow - tNow / g).toFixed(2) + ' s', x1, y1 + 11, 7.0, INK3, 'right');
+}
+
+function paintPanel(ctx, p) {
+  ctx.save();
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+  if (p.kind === 'sky') panelSky(ctx, p);
+  else if (p.kind === 'gamma') panelGamma(ctx, p);
+  else if (p.kind === 'spectrum') panelSpectrum(ctx, p);
+  else if (p.kind === 'dfac') panelDfac(ctx, p);
+  else if (p.kind === 'mink') panelMink(ctx, p);
+  else if (p.kind === 'proper') panelProper(ctx, p);
+  ctx.restore();
+}
+
+/* ── SPACETIME stage: two clocks, pulses, Terrell–Penrose cube ── */
+const CUBE_E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+function drawClock(ctx, x, y, r, frac, col) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU);
+  ctx.strokeStyle = 'rgba(236,231,219,.22)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU - PI / 2;
+    const l0 = i % 3 === 0 ? 0.83 : 0.90, l1 = 0.965;
+    hline(ctx, x + Math.cos(a) * r * l0, y + Math.sin(a) * r * l0, x + Math.cos(a) * r * l1, y + Math.sin(a) * r * l1,
+      i % 3 === 0 ? 'rgba(236,231,219,.55)' : 'rgba(236,231,219,.28)', 1);
+  }
+  const ang = frac * TAU - PI / 2;
+  hline(ctx, x, y, x + Math.cos(ang) * r * 0.78, y + Math.sin(ang) * r * 0.78, col, 1.8);
+  dot(ctx, x, y, 2.2, col);
+}
+function drawWireCube(ctx, ox, oy, s, rotY, col) {
+  const tilt = 0.46, c = Math.cos(rotY), sn = Math.sin(rotY);
+  const P = [];
+  for (let i = 0; i < 8; i++) {
+    const x0 = (i & 1) ? 1 : -1, y0 = (i & 2) ? 1 : -1, z0 = (i & 4) ? 1 : -1;
+    const xr = x0 * c + z0 * sn, zr = -x0 * sn + z0 * c;
+    const yy = y0 * Math.cos(tilt) - zr * Math.sin(tilt);
+    const dep = y0 * Math.sin(tilt) + zr * Math.cos(tilt);
+    const k = 1 / (1 + 0.14 * dep);
+    P.push([ox + xr * k * s, oy - yy * k * s]);
+  }
+  for (let e = 0; e < CUBE_E.length; e++) {
+    const a = P[CUBE_E[e][0]], b2 = P[CUBE_E[e][1]];
+    hline(ctx, a[0], a[1], b2[0], b2[1], col, 1);
+  }
+}
+function paintSpacetimeStage(ctx) {
+  const b = S.beta, g = gammaOf(b);
+  const cx = L.cx, top = L.sy, sz = L.sz;
+  const t = S.tSp, tau = t / g;
+  const small = sz < 300;
+  const clockY = top + sz * 0.37;
+  const r = sz * (small ? 0.150 : 0.165);
+  const gap = sz * (small ? 0.105 : 0.13);
+  const lx = cx - r - gap, rx = cx + r + gap;
+  // pulse arc
+  const ap0 = [lx, clockY - r], ap1 = [rx, clockY - r], ac = [cx, clockY - r - sz * 0.16];
+  const bez = (p) => { const u = 1 - p; return [u * u * ap0[0] + 2 * u * p * ac[0] + p * p * ap1[0], u * u * ap0[1] + 2 * u * p * ac[1] + p * p * ap1[1]]; };
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) { const q = bez(i / 40); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }
+  ctx.strokeStyle = 'rgba(236,231,219,.18)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+  const b1 = 1 - b;
+  for (let i = 0; i < S.sp.pulses.length; i++) {
+    const pl = S.sp.pulses[i]; if (pl.arrived) continue;
+    const ta = pl.e / Math.max(1e-4, b1);
+    const p = (t - pl.e) / Math.max(1e-6, ta - pl.e);
+    if (p < 0) continue;
+    const q = bez(clamp01(p));
+    dot(ctx, q[0], q[1], 2.0 + 0.9 * (1 - p), 'rgba(198,157,107,' + (0.40 + 0.55 * (1 - p)).toFixed(3) + ')');
+  }
+  const fAge = S.T - S.sp.flashT;
+  if (fAge >= 0 && fAge < 1.1) {
+    const rr = r * (1.05 + fAge * 0.55), al = Math.max(0, 1 - fAge / 1.1);
+    ctx.beginPath(); ctx.arc(rx, clockY, rr, 0, TAU);
+    ctx.strokeStyle = 'rgba(198,157,107,' + (0.8 * al * al).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.stroke();
+  }
+  drawClock(ctx, lx, clockY, r, (t % CLOCK_DIAL) / CLOCK_DIAL, 'rgba(236,231,219,.92)');
+  drawClock(ctx, rx, clockY, r, (tau % CLOCK_DIAL) / CLOCK_DIAL, 'rgba(198,157,107,.95)');
+  const fs1 = small ? 7.6 : 8.4, fs2 = small ? 15 : 17;
+  const ly1 = clockY + r + sz * 0.060;
+  tmono(ctx, '정지 관측자', lx, ly1, fs1, INK3, 'center');
+  tmono(ctx, t.toFixed(2) + ' s', lx, ly1 + fs2 * 1.3, fs2, INK1, 'center');
+  tmono(ctx, '나 · 고유시간 τ = t/γ', rx, ly1, fs1, INK3, 'center');
+  tmono(ctx, tau.toFixed(2) + ' s', rx, ly1 + fs2 * 1.3, fs2, BRONZE, 'center');
+  // Terrell–Penrose pair
+  const ty = top + sz * (small ? 0.800 : 0.815);
+  const cs = sz * (small ? 0.056 : 0.064);
+  const alpha = Math.asin(clamp(b, 0, 1));
+  drawWireCube(ctx, cx - sz * 0.22, ty, cs, 0.35, 'rgba(236,231,219,.50)');
+  drawWireCube(ctx, cx + sz * 0.22, ty, cs, 0.35 + alpha, 'rgba(198,157,107,.92)');
+  tmono(ctx, '정지', cx - sz * 0.22, ty + cs * 1.75 + 3, small ? 6.8 : 7.4, INK4, 'center');
+  tmono(ctx, '보이는 모습 · α ' + (alpha / DEG).toFixed(0) + '°', cx + sz * 0.22, ty + cs * 1.75 + 3, small ? 6.8 : 7.4, INK3, 'center');
+  tmono(ctx, 'TERRELL–PENROSE · sin α = β', cx, top + sz * (small ? 0.972 : 0.955), small ? 6.6 : 7.4, INK4, 'center');
+}
+
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  if (S.mode === 'spacetime') paintSpacetimeStage(ctx);
+  paintChip(ctx);
+  paintLegend(ctx);
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const betaRange = $('#betaRange'), betaVal = $('#betaVal');
+const fovRange = $('#fovRange'), fovVal = $('#fovVal');
+const btnPre1 = $('#btnPre1'), btnPre2 = $('#btnPre2'), btnPre3 = $('#btnPre3');
+const btnFlow = $('#btnFlow'), btnViewReset = $('#btnViewReset');
+const betaNote = $('#betaNote'), fovNote = $('#fovNote'), timeNote = $('#timeNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+const CAPS = {
+  aberration: {
+    a: '빛의 속도로 걷는다. 눈앞의 별과 기둥이 한 점으로 쏠리고, 등 뒤의 하늘이 앞으로 말려 들어온다.',
+    b: '정지한 세계의 별과 기둥 격자를 화면의 한 점마다 거꾸로 광행차시켜 본다 — cos θ = (cos θ′ − β)/(1 − β cos θ′). β = 0.800이면 정지 하늘의 앞반구가 시야 반각 36.9°로 접히고, 정면의 별은 D = 1/(γ(1 − β cos θ′)) = 3.00만큼 청색으로 기울며 탐조등 효과로 밝아진다. 기둥은 1400 nm 적외선 램프로 빛난다 — 정면에서 467 nm 푸른빛으로 내려와 보인다. 끌어서 시선을 돌리고, 누르면 정면으로 돌아온다.'
+  },
+  doppler: {
+    a: '앞은 파랗게 끓고 뒤는 붉게 식는다. 빛의 색이 속도에 따라 갈라지는 방이다.',
+    b: '기둥마다 제 정지 파장(380–2400 nm)으로 빛나는 방. 지금 시선의 D = 1/(γ(1 − β cos θ′))만큼 모든 파장이 λ′ = λ/D로 옮겨 간다. 전방은 D > 1이라 가시광선이 자외선으로 밀려 사라지고 푸른빛만 남으며, 후방은 D < 1이라 적외선으로 빠진다. 아래 막대는 정지 대역과 지금 가시대역에 걸러 담은 빛, 그래프는 θ′에 따른 D다. Hβ 486 · Na 589 · Hα 656 nm 선의 이동을 겹쳐 보았다.'
+  },
+  spacetime: {
+    a: '같이 출발한 두 시계가 어긋난다. 빠를수록 내 시계는 늦게 가고, 상대의 빛은 뜸해진다.',
+    b: '정지 관측자의 시계는 t를, β로 걷는 나의 고유시계는 τ = t/γ를 센다. 정지 관측자가 1초마다 보낸 빛 펄스는 내 고유시간으로 γ(1+β)초마다 도착한다 — β = 0.800이면 3.00초마다, β → 1이면 영영 오지 않는다. 민코프스키 패널은 세계선·45° 빛원뿔·고유시간 눈금·펄스의 사선 경로를 보여 준다. 아래 정육면체는 테렐–펜로즈 회전 — sin α = β만큼 돌아간 채 보인다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — β = v/c는 0에서 0.995까지(γ = 1/√(1−β²)은 1에서 10.01까지). 광행차는 정지 세계의 방향 θ와 보이는 방향 θ′를 cos θ = (cos θ′ − β)/(1 − β cos θ′)로 잇는다(광자의 진행 방향으로 쓰면 cos θ′ = (cos θ − β)/(1 − β cos θ) — 부호만 다르다). 도플러 인자 D = 1/(γ(1 − β cos θ′)) = γ(1 + β cos θ)이고, 흑체는 T → T·D, 밝기는 탐조등 효과로 D² 안팎(문헌의 볼로메트릭 D⁴을 눌러 담았다)으로 본다. 정지 파장은 λ′ = λ/D. 고유시간 τ = t/γ, 펄스 도착 간격은 γ(1+β). 테렐–펜로즈 회전각 α는 sin α = β. β = 0.995에서 γ = 10.01, D 전방 = 19.97, D 후방 = 0.050. <b>ABERRATION</b> — 정지 세계의 기둥 격자(8 단위 간격, 반높이 7, 반폭 0.92)와 바닥(4 단위 격자), 별·은하수 띠를 화소마다 역광행차해 광선 추적한다. 기둥은 1400 nm 적외선 램프 + 2400 K 열복사 — 정면 D 3.0에서 467 nm로 내려와 보인다. <b>DOPPLER</b> — 기둥마다 380–2400 nm의 제 파장으로 빛나며, 가시광선 대역 380–780 nm 막대와 D(θ′) 그래프를 본다. <b>SPACETIME</b> — t와 τ = t/γ 두 시계, 1 t마다 보낸 펄스가 고유시간 γ(1+β)마다 도착한다. 민코프스키 패널과 τ(t) 그래프, 테렐–펜로즈 정육면체. <b>소리</b> — Web Audio 자체 합성. 전방·후방 도플러 음이 D만큼 벌어지고, β가 오르면 바람이 높아진다. SPACETIME에서는 두 시계가 각자 째깍인다. <b>조작</b> — 방향키로 β, Shift+방향키로 화각, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=doppler&amp;beta=0.9&amp;fov=62&amp;time=1&amp;note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  const b = S.beta, g = gammaOf(b), Dmax = dopplerFwd(b, g), Dmin = dopplerBack(b, g);
+  let main = '', hint = '';
+  if (S.mode === 'aberration') {
+    const th = (halfAngle(b) / DEG).toFixed(1);
+    if (compact) main = 'β <b>' + b.toFixed(3) + '</b> · γ <b>' + g.toFixed(2) + '</b> · θ′₉₀ <b>' + th + '°</b>';
+    else main = 'ABERRATION · β <b>' + b.toFixed(3) + '</b> · γ <b>' + g.toFixed(3) + '</b> · D <b>' + Dmax.toFixed(2) + '</b> → <b>' + Dmin.toFixed(3) + '</b> · 시야 반각 <b>' + th + '°</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO LOOK · TAP TO RESET VIEW';
+  } else if (S.mode === 'doppler') {
+    const Dc = 1 / (g * (1 - b * Math.cos(viewTheta())));
+    if (compact) main = 'D <b>' + Dc.toFixed(2) + '</b> · 589→<b>' + (LAMP_REST / Dc).toFixed(0) + '</b> nm';
+    else main = 'DOPPLER · β <b>' + b.toFixed(3) + '</b> · γ <b>' + g.toFixed(3) + '</b> · D <b>' + Dc.toFixed(2) + '</b> · Na 589 → <b>' + (LAMP_REST / Dc).toFixed(0) + ' nm</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO LOOK · TAP TO RESET VIEW';
+  } else {
+    const tau = S.tSp / g;
+    if (compact) main = 't <b>' + S.tSp.toFixed(1) + '</b> · τ <b>' + tau.toFixed(1) + '</b> s';
+    else main = 'SPACETIME · β <b>' + b.toFixed(3) + '</b> · γ <b>' + g.toFixed(3) + '</b> · t <b>' + S.tSp.toFixed(2) + ' s</b> · τ <b>' + tau.toFixed(2) + ' s</b> · 도착 간격 <b>' + Dmax.toFixed(2) + ' s</b>';
+    hint = compact ? 'β SLIDER' : 'β MOVES BOTH CLOCKS · 1 2 3';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() { return { v: clamp01(S.beta / BETA_MAX), txt: S.beta.toFixed(3), label: 'SPEED β', aria: '속도 베타' }; }
+function modeParam() { return clamp01(mainInfo().v); }
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function syncMainSlider() { mainRange.value = String(Math.round(modeParam() * 100)); setRangeFill(mainRange); }
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach((b) => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  mainSlab.textContent = info.label;
+  mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(modeParam() * 100));
+  mainVal.textContent = info.txt; setRangeFill(mainRange);
+  betaRange.value = String(S.beta); betaVal.textContent = S.beta.toFixed(3); setRangeFill(betaRange);
+  fovRange.value = String(S.fov); fovVal.textContent = S.fov.toFixed(0) + '°'; setRangeFill(fovRange);
+  const g = gammaOf(S.beta);
+  betaNote.textContent = '지금 β = ' + S.beta.toFixed(3) + ' · γ = ' + g.toFixed(3) + ' · D 전방 ×' + dopplerFwd(S.beta, g).toFixed(2) + ' · D 후방 ×' + dopplerBack(S.beta, g).toFixed(3) + ' · 시야 반각 θ′₉₀ = ' + (halfAngle(S.beta) / DEG).toFixed(1) + '°. β → 0.995에서 γ = 10.01, D 전방 ×19.97.';
+  fovNote.textContent = '화각 FOV는 보이는 시야의 각도다(기본 62°). 좁히면 망원경처럼 앞만 크게 보이고, 넓히면 옆의 기둥까지 들어온다.';
+  timeNote.textContent = '×1.0에서 걸음은 1초에 ' + TRAVEL.toFixed(1) + ' 단위 흐르고, SPACETIME의 시계 t는 1초에 1초씩 간다. ×0.5는 절반, ×2.0은 두 배다.';
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ── setters ── */
+function setBeta(v) {
+  v = clamp(isFinite(+v) ? +v : BETA_DEF, 0, BETA_MAX);
+  v = Math.round(v * 1000) / 1000;
+  if (Math.abs(v - S.beta) < 1e-9) return S.beta;
+  S.beta = v;
+  syncMainSlider(); betaRange.value = String(v); betaVal.textContent = v.toFixed(3); setRangeFill(betaRange);
+  hudCache = '';
+  if (SND.on) SND.glass(220 + 620 * v, 0.010, 0.16);
+  return S.beta;
+}
+function setFov(v) {
+  v = clamp(isFinite(+v) ? +v : FOV_DEF, FOV_MIN, FOV_MAX);
+  v = Math.round(v);
+  if (Math.abs(v - S.fov) < 1e-9) return S.fov;
+  S.fov = v; fovRange.value = String(v); fovVal.textContent = v.toFixed(0) + '°'; setRangeFill(fovRange);
+  return S.fov;
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v; syncUI();
+}
+function resetCamera() { S.tlook.yaw = 0; S.tlook.pitch = 0; }
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  SND.shift(); SND.whoosh(0.075, 420, 2100, 0.42);
+  resetCamera();
+  if (m === 'spacetime') resetSpacetime();
+  syncUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  resetCamera();
+  if (S.mode === 'spacetime') resetSpacetime(); else S.z0 = 0;
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+}
+function resetAll() {
+  if (S.mode !== 'aberration') { S.mode = 'aberration'; }
+  S.beta = BETA_DEF; S.fov = FOV_DEF; S.timeScale = 1; S.note = true; S.flow = true;
+  resetScene();
+  syncUI(); planLayouts();
+  SND.shift();
+}
+function nudgeMain(delta) {
+  const v = clamp01(modeParam() + delta);
+  setBeta(v * BETA_MAX);
+  mainRange.value = String(Math.round(v * 100)); paintMainVal();
+  S.lastInteract = performance.now();
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0 };
+function doTap(x, y) {
+  if (!L.valid) return false;
+  const inStage = x >= L.sx && x <= L.sx + L.sz && y >= L.sy && y <= L.sy + L.sz;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inStage) return false;
+  if (S.mode !== 'spacetime') { resetCamera(); if (SND.on) SND.knock(0.03, 170); return true; }
+  return false;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__rwPtr) return;
+  el.__rwPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0; }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (S.mode !== 'spacetime' && P.moved > 4) {
+      S.tlook.yaw = clamp(S.tlook.yaw - dx * 0.0038, -LOOK_YAW_MAX, LOOK_YAW_MAX);
+      S.tlook.pitch = clamp(S.tlook.pitch - dy * 0.0030, -LOOK_PITCH_MAX, LOOK_PITCH_MAX);
+      S.lastInteract = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => { setBeta(+mainRange.value / 100 * BETA_MAX); paintMainVal(); S.lastInteract = performance.now(); });
+betaRange.addEventListener('input', () => { setBeta(+betaRange.value); syncMainSlider(); S.lastInteract = performance.now(); });
+fovRange.addEventListener('input', () => { setFov(+fovRange.value); S.lastInteract = performance.now(); });
+btnPre1.addEventListener('click', () => { setBeta(0.5); syncMainSlider(); SND.glass(330, 0.02, 0.3); });
+btnPre2.addEventListener('click', () => { setBeta(0.9); syncMainSlider(); SND.glass(440, 0.02, 0.3); });
+btnPre3.addEventListener('click', () => { setBeta(0.99); syncMainSlider(); SND.glass(660, 0.02, 0.3); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => { S.flow = !S.flow; syncUI(); });
+btnViewReset.addEventListener('click', () => { resetCamera(); S.lastInteract = performance.now(); });
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('aberration');
+  else if (e.key === '2') setMode('doppler');
+  else if (e.key === '3') setMode('spacetime');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) { setFov(S.fov + (up ? 4 : -4)); }
+    else nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() { sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const k = 1 - Math.exp(-dt * 9);
+  S.look.yaw += (S.tlook.yaw - S.look.yaw) * k;
+  S.look.pitch += (S.tlook.pitch - S.look.pitch) * k;
+  if (S.mode === 'spacetime') stepSpacetime(dt);
+  else if (S.flow) S.z0 += dt * S.timeScale * TRAVEL;
+  if (G.kind === 'webgl2') { glDraw(); paintOverlay(ictx); } else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('beta')) S.beta = clamp(+qs.get('beta'), 0, BETA_MAX);
+    if (qs.has('fov')) S.fov = clamp(+qs.get('fov'), FOV_MIN, FOV_MAX);
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.25, 4);
+    if (qs.has('look')) {
+      const a = qs.get('look').split(',');
+      S.tlook.yaw = S.look.yaw = clamp((+a[0] || 0) * DEG, -LOOK_YAW_MAX, LOOK_YAW_MAX);
+      S.tlook.pitch = S.look.pitch = clamp((+a[1] || 0) * DEG, -LOOK_PITCH_MAX, LOOK_PITCH_MAX);
+    }
+    if (qs.get('note') === '0') S.note = false;
+    if (qs.get('flow') === '0') S.flow = false;
+    if (qs.has('t')) { S.tSp = Math.max(0, +qs.get('t') || 0); S.sp.emits = Math.floor(S.tSp); }
+  } catch (e) {}
+}
+readQuery();
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const g = gammaOf(S.beta), Dmax = dopplerFwd(S.beta, g), Dmin = dopplerBack(S.beta, g);
+  const Dc = 1 / (g * (1 - S.beta * Math.cos(viewTheta())));
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  return {
+    mode: S.mode, beta: S.beta, gamma: +g.toFixed(4), Dmax: +Dmax.toFixed(4), Dmin: +Dmin.toFixed(4), Dcenter: +Dc.toFixed(4),
+    halfAngleDeg: +(halfAngle(S.beta) / DEG).toFixed(2),
+    fov: S.fov, look: { yaw: +S.look.yaw.toFixed(4), pitch: +S.look.pitch.toFixed(4) },
+    tlook: { yaw: +S.tlook.yaw.toFixed(4), pitch: +S.tlook.pitch.toFixed(4) },
+    timeScale: S.timeScale, note: S.note, flow: S.flow,
+    tSp: +S.tSp.toFixed(2), tau: +(S.tSp / g).toFixed(2),
+    sp: { emits: S.sp.emits, arrivals: S.sp.arrivals, inFlight: S.sp.pulses.filter((p) => !p.arrived).length },
+    z0: +S.z0.toFixed(2), frameN: frameN, T: +S.T.toFixed(2), ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    sound: SND.describe()
+  };
+}
+window.__RW = {
+  S: S, L: L, G: G, SND: SND, getState: getState,
+  setMode: setMode,
+  setBeta: function (v) { const r = setBeta(v); syncUI(); return r; },
+  setFov: function (v) { const r = setFov(v); return r; },
+  setLook: function (yawDeg, pitchDeg) { S.tlook.yaw = clamp((yawDeg || 0) * DEG, -LOOK_YAW_MAX, LOOK_YAW_MAX); S.tlook.pitch = clamp((pitchDeg || 0) * DEG, -LOOK_PITCH_MAX, LOOK_PITCH_MAX); S.look.yaw = S.tlook.yaw; S.look.pitch = S.tlook.pitch; return [S.look.yaw, S.look.pitch]; },
+  setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, resetCamera: resetCamera, openDrawer: openDrawer,
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay, drawScene2D: drawScene2D, stepSpacetime: stepSpacetime,
+  step: function (n) { const k = Math.max(1, Math.round(n || 1)); for (let i = 0; i < k; i++) stepSpacetime(0.016); return S.tSp; },
+  constants: { BETA_MAX: BETA_MAX, BETA_DEF: BETA_DEF, FOV_DEF: FOV_DEF, GRID: GRID, PILLAR_A: PILLAR_A, FLOOR_Y: FLOOR_Y, LAMP_REST: LAMP_REST, TRAVEL: TRAVEL, WIN: WIN }
+};
+
+})();
+
+</script>
+</body>
+</html>
