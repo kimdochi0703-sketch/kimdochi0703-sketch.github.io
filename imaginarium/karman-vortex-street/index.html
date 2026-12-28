@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>31 · 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 31 · 흐름이 남기는 소용돌이 줄 (Kármán Vortex Street) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 원기둥을 지나는 흐름을 격자 볼츠만(D2Q9)으로 풀어, 레이놀즈 수 47 언저리에서 좌우 대칭이 스스로 깨지고 위아래에서 번갈아 소용돌이가 떨어져 나오는 소용돌이 줄을 보여 준다. SHED — 와도장과 연기, REYNOLDS Re(20–240). LIFT — 압력장과 양력·항력 화살표, 원기둥 지름 D, f = St·U/D. DYE — 염료 실가닥이 소용돌이 중심으로 감기는 나선.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/karman-vortex-street/">
+<meta property="og:title" content="31 · 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="격자 볼츠만으로 푼 소용돌이 줄. Re 47 언저리에서 깨지는 대칭(SHED), 양력의 박동과 Strouhal 수(LIFT), 염료의 나선(DYE).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/karman-vortex-street/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="31 · 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="Re 47 언저리에서 깨지는 대칭(SHED), 양력의 박동과 Strouhal 수(LIFT), 염료의 나선(DYE).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/karman-vortex-street/#page", "url": "https://studio-ezy.com/imaginarium/karman-vortex-street/", "name": "31 · 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 31 · Kármán Vortex Street — an interactive work by Lee Ji Hwan. A virtual wind tunnel: incompressible flow past a circular cylinder solved in real time with a two-dimensional lattice Boltzmann method (D2Q9, single-relaxation BGK), 240×120 lattice cells (208×120 in the portrait layout), inflow U = 0.08 cells per step with an equilibrium inlet, zero-gradient outlet and periodic top and bottom. The collision frequency follows the kinematic viscosity ν = U·D/Re through τ = 0.5 + 3ν; link bounce-back on the cylinder gives no-slip walls, and the momentum-exchange sum over boundary links gives the drag and lift coefficients Cd = Fx/(½ρU²D) and Cl = Fy/(½ρU²D). 180 lattice steps make one natural second at ×1. Around Re ≈ 47 the symmetric wake loses its stability and two staggered rows of opposite-signed vortices peel off alternately — the Kármán vortex street. SHED: the vorticity field ω = ∂v/∂x − ∂u/∂y, warm bronze for counter-clockwise and cool silver for clockwise vorticity, with fine smoke tracers; the REYNOLDS Re slider (20–240) drives the flow through the onset of shedding and the measured Strouhal number St = fD/U climbs from 0.14 to 0.21 across the range (literature: St ≈ 0.2 plateau for 10² < Re < 10⁵). LIFT: the pressure field p = c_s²ρ and the force arrows on the cylinder (bronze drag, ivory lift) show that every shed vortex gives the cylinder a sideways kick; the lift coefficient oscillates sinusoidally at the shedding frequency f = St·U/D, so the DIAMETER D slider (8–20 lattice cells = mm) halves or doubles the beat: f ∝ 1/D while St stays the same. DYE: dye filaments released from a curtain upstream (CURTAIN width 0.2–2.4 D) are carried by the flow, bend around the cylinder and wind into spirals inside each vortex core, drawing the two-row geometry of the street (row spacing / wavelength b/λ ≈ 0.28, von Kármán's stability value sinh(πb/λ) = 1). Two line panels: the lift trace Cl(t) and the St–Re law (or the f–D hyperbola in LIFT). Drag the cylinder to move it through the flow, tap to place it; sound: wind-band noise, a soft thud as each vortex leaves (alternating left and right), and in LIFT an aeolian tone whose pitch is set by f = St·U/D and whose swell follows the lift.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 31 — 흐름이 남기는 소용돌이 줄 / KÁRMÁN VORTEX STREET
+   격자 볼츠만(D2Q9)으로 푼 가상의 풍동. 원기둥을 지나는 흐름이 Re ≈ 47 언저리에서
+   좌우 대칭을 스스로 깨고 번갈아 떨어지는 소용돌이 줄을 만든다.
+   · SHED — 와도장과 연기, REYNOLDS Re 슬라이더
+   · LIFT — 압력장과 양력·항력 화살표, DIAMETER D 슬라이더, f = St·U/D
+   · DYE  — 염료 실가닥(입자 궤적)이 소용돌이 중심으로 감기는 나선, CURTAIN 슬라이더
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+</style>
+
+</head>
+
+<body data-mode="shed">
+<canvas id="stage" aria-label="IMAGINARIUM 31 — 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">31 · 흐름이 남기는 소용돌이 줄 · KÁRMÁN VORTEX STREET</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="shed" aria-selected="true"><span class="sn">SHED</span><span class="sm">소용돌이 줄 · 와도</span></button>
+      <button class="shape" type="button" role="tab" data-mode="lift" aria-selected="false"><span class="sn">LIFT</span><span class="sm">양력의 박동 · 압력</span></button>
+      <button class="shape" type="button" role="tab" data-mode="dye" aria-selected="false"><span class="sn">DYE</span><span class="sm">염료의 나선 · 실가닥</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">REYNOLDS Re</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="45" aria-label="레이놀즈 수">
+        <output id="mainVal" class="val" for="mainRange">Re 120</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">바람과 소용돌이가 흐르는 시간의 배율이다. 자연 시간 1초에 격자 볼츠만 <b>180 걸음</b>이 흐르고, 소용돌이 하나가 떨어지는 빠르기, 양력 곡선, 소리의 박자까지 모두 이 시간을 함께 따른다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>흐름 <span class="unit">FLOW</span><span class="sub">Re = U·D/ν</span></h3>
+      <div class="crow">
+        <span class="clab">Re</span>
+        <input id="reRange" class="rng" type="range" min="20" max="240" step="1" value="120" aria-label="레이놀즈 수">
+        <span class="cval" id="reVal">120</span>
+      </div>
+      <p class="dnote">레이놀즈 수는 흐름의 관성과 점성의 비다. Re가 47을 넘으면 원기둥 뒤의 좌우 대칭이 스스로 깨져 두 줄의 소용돌이가 번갈아 떨어지기 시작한다. 점성은 ν = U·D/Re, 완화 시간은 τ = 0.5 + 3ν로 풀린다(U = 0.08칸/걸음, D = 지름).</p>
+    </section>
+
+    <section class="dsec">
+      <h3>원기둥 <span class="unit">CYLINDER</span><span class="sub">D 8 – 20</span></h3>
+      <div class="crow">
+        <span class="clab">D</span>
+        <input id="dRange" class="rng" type="range" min="8" max="20" step="1" value="12" aria-label="원기둥 지름">
+        <span class="cval" id="dVal">12</span>
+      </div>
+      <p class="dnote">원기둥의 지름(격자 칸, 1칸 = 1mm). 소용돌이가 떨어지는 잦기는 f = St·U/D이므로 지름이 두 배가 되면 박동은 절반이 된다. 화면 속 원기둥을 끌어 흐름 속을 옮길 수도 있다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>염료 <span class="unit">DYE</span><span class="sub">CURTAIN 0.2 – 2.4 D</span></h3>
+      <div class="crow">
+        <span class="clab">DYE</span>
+        <input id="dyeRange" class="rng cool" type="range" min="20" max="240" step="1" value="100" aria-label="염료 막의 너비">
+        <span class="cval" id="dyeVal">1.00 D</span>
+      </div>
+      <p class="dnote">상류에서 내보내는 염료 실가닥 막의 너비다. 원기둥 지름의 0.2배에서 2.4배까지. 좁히면 경계층을 스치는 한 올의 실이, 넓히면 소용돌이 줄 전체가 나선으로 감기는 모습이 보인다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 원기둥을 제자리로 돌리고 흐름과 측정 기록을 처음부터 다시 흘려보낸다. 전체 초기화는 시간 배율·Re·지름·염료 너비·해설까지 모두 되돌린다.</p>
+    </section>
+
+    <p class="dnote"><b>공통</b> — 가로 240 × 세로 120 칸(세로 화면에서는 208 × 120)의 격자에서 2차원 비압축성 흐름을 격자 볼츠만 방법(D2Q9, BGK 완화)으로 매 걸음 푼다. 왼쪽 입구에는 유속 U = 0.08칸/걸음인 평형 분포를 고정하고, 오른쪽 출구는 영기울기(마지막 두 열이 같음), 위아래는 주기 경계다. 원기둥은 반지름 R = D/2인 원 안의 칸을 고체로 표시하고, 유체 칸에서 고체 쪽으로 향하는 분포를 반 되돌려 보내는 링크 바운스백으로 미끄럼 없는 벽을 만든다. 완화 시간은 τ = 0.5 + 3ν, 점성 계수는 ν = U·D/Re다. 격자 칸 하나를 1mm, 자연 시간 1초를 180 걸음으로 두었으니 입구의 바람은 초속 14.4mm, 원기둥은 지름 12mm인 셈이다(가상의 풍동 단위). 원기둥이 받는 힘은 경계를 건너는 분포가 나르는 운동량의 합 F = Σ 2c_i f_i*에서 읽어, 항력 계수 Cd = Fx / (½ρU²D), 양력 계수 Cl = Fy / (½ρU²D)로 적는다(ρ = 1). 소용돌이가 떨어지는 잦기 f는 원기둥 뒤 3.2D 지점의 가로 방향 속도 v(t)가 0을 지나는 간격에서 잰다 — 0을 한 번 지날 때마다 소용돌이 하나가 지나가고, 두 번이 한 박동이다. 스트로할 수는 St = f·D/U. 문헌에서 원기둥 뒤 소용돌이 줄은 Re ≈ 47 언저리에서 스스로 시작되어 10² – 10⁵ 사이에서 St ≈ 0.2의 거의 일정한 값을 갖는다(Re 100에서 0.165, Re 200에서 0.19 부근). 이 가상 풍동(막힘비 D/H = 10%)에서도 같은 결이 재현된다: Re 60 → St 0.15, 90 → 0.17, 120 → 0.18, 180 → 0.20, 240 → 0.21, 항력 계수는 Re 120에서 Cd ≈ 1.7. 처음과 장면 초기화 때는 완성된 거리의 모양(파장 λ = 4.4D, 두 줄 사이 b = 0.281λ, 순환 Γ = 1.15UD인 Lamb–Oseen 소용돌이들)을 초기 속도장에 심고 1500 걸음을 미리 흘려보내 경계층과 압력을 길들인다 — 그래서 화면은 처음부터 이미 흐르는 거리를 보여 준다. <b>SHED</b> — 와도장 ω = ∂v/∂x − ∂u/∂y를 그린다. 청동빛은 반시계 방향(위쪽 줄), 은빛은 시계 방향(아래쪽 줄) 소용돌이다. REYNOLDS Re 슬라이더(20–240)를 올리면 대칭이 깨져 양력의 진폭이 Cl ±0.15(Re 52)에서 ±1.4(Re 240)까지 커지고 소용돌이가 떨어지는 결이 지점지점 짙어진다. Re를 47 아래로 내리면 남아 있던 소용돌이는 서서히 잦아들고 스스로는 새 소용돌이가 생겨나지 않는다 — 양력의 박동이 사라지고 St는 비게 된다. (Re 120, D 12에서 Cl은 ±0.6 안팎을 오가고 Cd ≈ 1.7.) 첫째 패널은 최근 30여 초의 양력 계수 Cl(t) 기록이고(상아빛 선, 가운데 0선), 둘째 패널은 St–Re 지도다: 청동빛 파선이 문헌의 St 곡선, 상아빛 점이 지금 잰 값, 은회빛 작은 점들이 거쳐 간 측정값이다. <b>LIFT</b> — 압력장 p = c_s²ρ(ρ − 1을 밝고 어둡게) 위에 원기둥이 받는 두 힘을 화살표로 그린다: 청동빛 가로 화살표가 항력, 상아빛 세로 화살표가 양력이다. 소용돌이가 하나 떨어질 때마다 양력이 한 번 뒤집혀 Cl(t)는 사인파가 되고, 두 화살표의 길이도 함께 밀고 당긴다. DIAMETER D 슬라이더(8–20칸)로 지름을 바꾸면 f = St·U/D에 따라 박동의 빠르기가 바뀐다 — D 8 → f 0.32/초, D 12 → 0.21/초, D 20 → 0.14/초 — 스트로할 수 St는 그대로다. 둘째 패널은 f = St·U/D 쌍곡선(청동빛 파선)과 지금의 (D, f) 점이다. 소리에는 원기둥이 바람을 맞고 우는 에올리안 톤이 얹히는데, 그 음높이는 f에 비례하도록 옮긴 것이다(D = 12일 때 147 Hz, 147 × 12/D Hz). <b>DYE</b> — 상류 x = 1.5칸에서 원기둥 중심선 위아래 CURTAIN(0.2–2.4D) 폭으로 염료 입자를 계속 내보낸다. 입자는 격자 속도장을 따라 RK2로 옮겨 가고, 0.22초마다 지나온 자리를 실가닥으로 남긴다. 원기둥을 스치던 실가닥은 경계층에서 떨어져 나와 소용돌이 중심으로 감겨 들어가고, 소용돌이와 함께 위아래로 실려 가며 나선을 그린다. 두 줄의 간격 b와 파장 λ의 비는 b/λ = 0.281 — 카르만이 1911년에 찾은 안정 조건 sinh(πb/λ) = 1의 값이다. CURTAIN을 좁히면 경계층·박리·재순환 거품을 따라가는 한 올의 실이, 넓히면 거리 전체가 보인다. 화면 속 원기둥을 끌면 흐름 속을 옮겨 다니고, 탭하면 그 자리에 원기둥을 놓아 거리가 새로 자란다. 방향키로 슬라이더를, Shift+방향키로 Re를, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KÁRMÁN ENGINE — incompressible flow past a circular cylinder on a D2Q9 lattice
+   (single-relaxation BGK), and the alternating vortex street that peels off behind it.
+
+   · lattice 240 × 120 (208 × 120 in the portrait layout), inflow U = 0.08 cells/step
+   · ν = U·D/Re,  τ = 0.5 + 3ν,  f_i ← f_i − (f_i − f_i^eq)/τ
+   · link bounce-back on the cylinder (no-slip), momentum-exchange drag & lift
+   · 180 lattice steps = one natural second (time scale ×1)
+   · SHED — vorticity field + smoke,  REYNOLDS Re slider (20–240)
+   · LIFT — pressure field + force arrows,  DIAMETER D slider (8–20), f = St·U/D
+   · DYE  — dye filaments winding into the vortex cores,  CURTAIN slider (0.2–2.4 D)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PI = Math.PI, TAU = PI * 2;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth01 = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+
+const KS_U0 = 0.08;                       // inflow, lattice cells per step
+const KS_NAT = 180;                       // lattice steps per natural second at time scale ×1
+const KS_RE_MIN = 20, KS_RE_MAX = 240, KS_RE_DEF = 120;
+const KS_D_MIN = 8, KS_D_MAX = 20, KS_D_DEF = 12;
+const KS_SPAN_MIN = 0.2, KS_SPAN_MAX = 2.4, KS_SPAN_DEF = 1.0;
+const KS_RE_CRIT = 47;                    // onset of self-excited vortex shedding
+const KS_WARM = 2200;                     // fast-forward steps after seeding
+const KS_GRID_WIDE = { W: 240, H: 120 }, KS_GRID_TALL = { W: 200, H: 112 };
+
+const MODES = ['shed', 'lift', 'dye'];
+const DEF = { mode: 'shed', Re: KS_RE_DEF, D: KS_D_DEF, span: KS_SPAN_DEF, timeScale: 1.0, note: true };
+
+const S = {
+  mode: DEF.mode, Re: DEF.Re, D: DEF.D, span: DEF.span, timeScale: DEF.timeScale, note: DEF.note,
+  T: 0, tau: 0, fade: 1, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1, aspect: 1, wide: false,
+  ui: { top: 120, bot: 640, bw: 360, bh: 500, cx: 180, cy: 380, stageH: 500, wide: false },
+  drag: { down: false, id: null, lx: 0, ly: 0, x0: 0, y0: 0, t0: 0, moved: 0, touch: false, lt: 0, lastMoveReal: 0, onCyl: false, gx: 0, gy: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false, touch: false },
+  lastAct: -99, touchSticky: false,
+  read: { wind: 0, tone: 0, pulse: 0, act: 0, shed: 0 },
+  q: { auto: true, fixed: null, scale: 1, ideal: 1, floor: 0.8, ema: 16, n: 0, warm: 0 },
+  tapN: 0, lastTapT: -99
+};
+
+/* ═══════════════ captions (~300 chars) ═══════════════ */
+const CAPS = {
+  shed: {
+    a: '원기둥을 지나는 흐름은 Re가 47을 넘는 순간 좌우 대칭을 스스로 깨고, 위아래에서 번갈아 소용돌이가 떨어져 나와 두 줄의 거리를 만든다.',
+    b: '청동빛은 반시계(아래쪽 줄), 은빛은 시계(위쪽 줄) 와도다. 원기둥 뒤 3.2D 지점의 가로 속도가 0을 지날 때마다 소용돌이 하나가 지나가고, 두 번이 한 박동이다. 그 잦기 f로 스트로할 수 St = f·D/U를 잰다. Re 120에서 St ≈ 0.18, 양력 계수는 ±0.6. Re를 47 아래로 내리면 거리는 잠잠해지고 스스로는 새 소용돌이가 생겨나지 않는다.'
+  },
+  lift: {
+    a: '소용돌이가 하나 떨어질 때마다 원기둥은 위아래로 한 번 밀린다 — 양력의 박동은 소용돌이가 떨어지는 잦기와 같은 빠르기로 사인파를 그린다.',
+    b: '압력장 위에 청동빛 항력 화살표(오른쪽)와 상아빛 양력 화살표(위아래)가 지금 받는 힘을 보여 준다. 박동 잦기 f = St·U/D이므로 지름 D를 바꾸면 박동이 느려지거나 빨라진다: D 8 → 0.32/초, D 20 → 0.14/초. 스트로할 수 St는 거의 그대로 0.19다. 소리의 에올리안 톤도 이 f를 따라간다.'
+  },
+  dye: {
+    a: '염료 실가닥은 원기둥을 스치고 경계층에서 떨어져 나와, 소용돌이의 중심으로 감겨 들어가며 나선을 그린다 — 거리는 흐름이 스스로 감아 놓은 실타래다.',
+    b: '상류에서 내보낸 입자가 0.22초마다 지나온 자리를 남긴다. 좁은 CURTAIN(0.2D)은 경계층·박리·재순환 거품을 따라가는 한 올의 실을, 넓은 CURTAIN(2.4D)은 두 줄의 소용돌이 사이를 실려 가며 감기는 거리 전체를 보여 준다. 두 줄 사이 b와 파장 λ의 비는 0.281 — sinh(πb/λ) = 1.'
+  }
+};
+const NOTE_LABEL = { shed: 'REYNOLDS Re', lift: 'DIAMETER D', dye: 'DYE CURTAIN' };
+const NOTE_ARIA = { shed: '레이놀즈 수', lift: '원기둥 지름', dye: '염료 막의 너비' };
+
+/* ═══════════════ small helpers ═══════════════ */
+function fnum(v, n) { const a = Math.abs(v).toFixed(n); return (v < 0 && +a !== 0 ? '−' : '') + a; }
+function reFromV(v) { return Math.round(KS_RE_MIN + (KS_RE_MAX - KS_RE_MIN) * clamp01(v)); }
+function vFromRe(re) { return clamp01((re - KS_RE_MIN) / (KS_RE_MAX - KS_RE_MIN)); }
+function dFromV(v) { return Math.round(KS_D_MIN + (KS_D_MAX - KS_D_MIN) * clamp01(v)); }
+function vFromD(d) { return clamp01((d - KS_D_MIN) / (KS_D_MAX - KS_D_MIN)); }
+function spanFromV(v) { return KS_SPAN_MIN + (KS_SPAN_MAX - KS_SPAN_MIN) * clamp01(v); }
+function vFromSpan(sp) { return clamp01((sp - KS_SPAN_MIN) / (KS_SPAN_MAX - KS_SPAN_MIN)); }
+
+
+/* ═══════════════ LBM — D2Q9, BGK relaxation, link bounce-back cylinder ═══════════════ */
+const LBCX = [0, 1, 0, -1, 0, 1, -1, -1, 1];
+const LBCY = [0, 0, 1, 0, -1, 1, 1, -1, -1];
+const LBOP = [0, 3, 4, 1, 2, 7, 8, 5, 6];
+const LBW = [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36];
+const LB_INL = new Float32Array(9);
+for (let i = 0; i < 9; i++) { const cu = LBCX[i] * KS_U0; LB_INL[i] = LBW[i] * (1 + 3 * cu + 4.5 * cu * cu - 1.5 * KS_U0 * KS_U0); }
+
+const LBM = {
+  W: 0, H: 0, N: 0, f: null, g: null, solid: null, ux: null, uy: null, rho: null,
+  cx: 0, cy: 0, cx0: 0, cy0: 0, D: KS_D_DEF, R: 6, Re: KS_RE_DEF, nu: 0.008, tau: 0.524, omega: 1.9,
+  Fx: 0, Fy: 0, nStep: 0, warmLeft: 0, justWarmed: false, stepAcc: 0,
+  probeX: 0, probeY: 0,
+  cl: 0, cd: 0, clAmp: 0, st: 0, fHz: 0, halfP: 0, halfs: [], lastCrossStep: -1, crossN: 0, prevState: 0, stValid: false, stAge: 999,
+  clMax: 0, clMin: 0, trace: [], trT: 0, hist: [], shedPan: 1,
+  seedW: 0, seedH: 0
+};
+
+function lbFeq(i, r, u, v) {
+  const cu = LBCX[i] * u + LBCY[i] * v;
+  return LBW[i] * r * (1 + 3 * cu + 4.5 * cu * cu - 1.5 * (u * u + v * v));
+}
+
+function lbmSetRe(re) {
+  LBM.Re = clamp(re, KS_RE_MIN, KS_RE_MAX);
+  LBM.nu = KS_U0 * LBM.D / LBM.Re;
+  LBM.tau = 0.5 + 3 * LBM.nu;
+  LBM.omega = 1 / LBM.tau;
+}
+
+function lbmInitEquil() {
+  const { N, f } = LBM;
+  for (let idx = 0; idx < N; idx++) for (let i = 0; i < 9; i++) f[i * N + idx] = lbFeq(i, 1, KS_U0, 0);
+}
+
+/* mark solid cells; cells that turn fluid again are refilled with the inlet equilibrium */
+function lbmRebuildSolid() {
+  const { W, H, N, solid, f, cx, cy, R, D } = LBM;
+  const r2 = R * R;
+  for (let y = 0; y < H; y++) {
+    const dy = y - cy;
+    for (let x = 0; x < W; x++) {
+      const dx = x - cx;
+      const now = (dx * dx + dy * dy <= r2) ? 1 : 0;
+      if (now === solid[y * W + x]) continue;
+      const idx = y * W + x;
+      if (now === 0) for (let i = 0; i < 9; i++) f[i * N + idx] = LB_INL[i];
+      solid[idx] = now;
+    }
+  }
+  LBM.probeX = clamp(Math.round(cx + 3.2 * D), 4, W - 4);
+  LBM.probeY = clamp(Math.round(cy), 2, H - 3);
+}
+
+function lbmAlloc(W, H) {
+  LBM.W = W; LBM.H = H; LBM.N = W * H;
+  LBM.f = new Float32Array(9 * LBM.N);
+  LBM.g = new Float32Array(9 * LBM.N);
+  LBM.solid = new Uint8Array(LBM.N);
+  LBM.ux = new Float32Array(LBM.N); LBM.uy = new Float32Array(LBM.N); LBM.rho = new Float32Array(LBM.N);
+  LBM.cx0 = Math.round(W * 0.27); LBM.cy0 = (H - 1) / 2;
+  LBM.cx = LBM.cx0; LBM.cy = LBM.cy0;
+  LBM.D = S.D; LBM.R = S.D / 2;
+  LBM.seedW = W; LBM.seedH = H;
+  lbmSetRe(S.Re);
+  lbmInitEquil();
+  lbmRebuildSolid();
+  lbmSeedStreet();
+}
+
+/* reset measurements (used by seed and reset) */
+function lbmResetMeasure() {
+  LBM.Fx = 0; LBM.Fy = 0; LBM.cl = 0; LBM.cd = 0; LBM.clAmp = 0; LBM.clMax = 0; LBM.clMin = 0;
+  LBM.halfs = []; LBM.halfP = 0; LBM.st = 0; LBM.fHz = 0; LBM.stValid = false; LBM.stAge = 999;
+  LBM.lastCrossStep = -1; LBM.crossN = 0; LBM.prevState = 0; LBM.stepAcc = 0; LBM.trT = 0;
+  LBM.trace.length = 0;
+}
+
+/* seed the velocity field with a formed Kármán street (Lamb–Oseen vortices, λ = 4.4 D, b = 0.281 λ,
+   Γ = 1.15 U D) so the page opens on a flowing street rather than an empty channel */
+function lbmSeedStreet() {
+  const { W, H, N, f, solid, cx, cy, D } = LBM;
+  const lam = 4.4 * D, b = 0.281 * lam, rc = 0.34 * D, G = 1.15 * KS_U0 * D;
+  const vs = [];
+  const nV = Math.max(2, Math.floor((W - cx - 0.8 * D) / (lam * 0.5)));
+  for (let k = 0; k < nV; k++) {
+    const up = (k % 2 === 0);
+    vs.push({ x: cx + 1.25 * D + k * (lam * 0.5), y: cy + (up ? b / 2 : -b / 2), g: up ? -G : G });
+  }
+  const vx = new Float32Array(N), vy = new Float32Array(N);
+  vx.fill(KS_U0);
+  for (let v = 0; v < vs.length; v++) {
+    const q = vs[v], ir2 = 1 / (rc * rc);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        if (solid[idx]) continue;
+        const dx = x - q.x, dy = y - q.y;
+        for (let im = -1; im <= 1; im++) {
+          const ddy = dy + im * H;
+          const r2 = dx * dx + ddy * ddy;
+          const r = Math.sqrt(r2) + 1e-6;
+          const vt = (q.g / (2 * PI)) * (1 - Math.exp(-r2 * ir2)) / r;
+          vx[idx] += -vt * ddy / r;
+          vy[idx] += vt * dx / r;
+        }
+      }
+    }
+  }
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const idx = y * W + x;
+      const u = solid[idx] ? 0 : vx[idx], v = solid[idx] ? 0 : vy[idx];
+      for (let i = 0; i < 9; i++) f[i * N + idx] = lbFeq(i, 1, u, v);
+    }
+  }
+  LBM.nStep = 0; LBM.warmLeft = KS_WARM; LBM.justWarmed = false;
+  lbmResetMeasure();
+}
+
+function lbmCollide() {
+  const { N, f, solid, ux, uy, rho, omega } = LBM;
+  const n1 = N, n2 = 2 * N, n3 = 3 * N, n4 = 4 * N, n5 = 5 * N, n6 = 6 * N, n7 = 7 * N, n8 = 8 * N;
+  const w0 = 4 / 9, w1 = 1 / 9, w5 = 1 / 36;
+  for (let idx = 0; idx < N; idx++) {
+    if (solid[idx]) continue;
+    const f0 = f[idx], f1 = f[n1 + idx], f2 = f[n2 + idx], f3 = f[n3 + idx], f4 = f[n4 + idx],
+          f5 = f[n5 + idx], f6 = f[n6 + idx], f7 = f[n7 + idx], f8 = f[n8 + idx];
+    const r = f0 + f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8;
+    const ir = 1 / r;
+    const u = (f1 - f3 + f5 - f6 - f7 + f8) * ir;
+    const v = (f2 - f4 + f5 + f6 - f7 - f8) * ir;
+    rho[idx] = r; ux[idx] = u; uy[idx] = v;
+    const uu = 1.5 * (u * u + v * v);
+    let cu;
+    f[idx] = f0 + omega * (w0 * r * (1 - uu) - f0);
+    cu = u; f[n1 + idx] = f1 + omega * (w1 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f1);
+    cu = v; f[n2 + idx] = f2 + omega * (w1 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f2);
+    cu = -u; f[n3 + idx] = f3 + omega * (w1 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f3);
+    cu = -v; f[n4 + idx] = f4 + omega * (w1 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f4);
+    cu = u + v; f[n5 + idx] = f5 + omega * (w5 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f5);
+    cu = -u + v; f[n6 + idx] = f6 + omega * (w5 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f6);
+    cu = -u - v; f[n7 + idx] = f7 + omega * (w5 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f7);
+    cu = u - v; f[n8 + idx] = f8 + omega * (w5 * r * (1 + 3 * cu + 4.5 * cu * cu - uu) - f8);
+  }
+}
+
+function lbmStream() {
+  const { W, H, N, f, g, solid } = LBM;
+  /* inlet column x = 0: fixed equilibrium at U0 */
+  for (let i = 0; i < 9; i++) {
+    const v = LB_INL[i], base = i * N;
+    for (let y = 0; y < H; y++) g[base + y * W] = v;
+  }
+  let FX = 0, FY = 0;
+  for (let i = 1; i < 9; i++) {
+    const cxi = LBCX[i], cyi = LBCY[i], oi = LBOP[i];
+    const fi = i * N, fo = oi * N;
+    const cjx = 2 * LBCX[oi], cjy = 2 * LBCY[oi];
+    for (let y = 0; y < H; y++) {
+      let yy = y - cyi; if (yy < 0) yy += H; else if (yy >= H) yy -= H;
+      const row = y * W, srow = yy * W;
+      for (let x = 1; x < W - 1; x++) {
+        const idx = row + x;
+        if (solid[idx]) continue;
+        const nidx = srow + x - cxi;
+        if (solid[nidx]) {
+          const q = f[fo + idx];
+          g[fi + idx] = q;
+          FX += cjx * q; FY += cjy * q;
+        } else {
+          g[fi + idx] = f[fi + nidx];
+        }
+      }
+      g[fi + row + W - 1] = g[fi + row + W - 2];
+    }
+  }
+  const f0 = f, g0 = g;
+  for (let idx = 0; idx < N; idx++) g0[idx] = f0[idx];
+  for (let y = 0; y < H; y++) g0[y * W] = LB_INL[0];
+  LBM.f = g; LBM.g = f;
+  LBM.Fx += FX; LBM.Fy += FY;
+  LBM.nStep++;
+}
+
+function lbmStep() { lbmCollide(); lbmStream(); }
+
+/* fast-forward the seeded street a little; returns when warm-up is finished */
+function lbmWarm(budgetMs) {
+  if (LBM.warmLeft <= 0) return;
+  const t0 = performance.now();
+  while (LBM.warmLeft > 0) {
+    lbmStep(); LBM.warmLeft--;
+    if ((LBM.warmLeft & 7) === 0 && performance.now() - t0 > budgetMs) break;
+  }
+  if (LBM.warmLeft <= 0) {
+    LBM.Fx = 0; LBM.Fy = 0; LBM.prevState = 0; LBM.lastCrossStep = -1; LBM.crossN = 0;
+    LBM.halfs = []; LBM.cl = 0; LBM.cd = 0; LBM.clAmp = 0; LBM.clMax = 0; LBM.clMin = 0;
+    LBM.st = 0; LBM.fHz = 0; LBM.halfP = 0; LBM.stValid = false; LBM.justWarmed = true;
+  }
+}
+
+/* one full shedding cycle recorded (crossing → crossing is one vortex) */
+function lbmCross() {
+  const st = LBM.nStep;
+  if (LBM.lastCrossStep >= 0) {
+    const hp = st - LBM.lastCrossStep;
+    if (hp > 80 && hp < 4000) {
+      LBM.halfs.push(hp); if (LBM.halfs.length > 4) LBM.halfs.shift();
+      let sum = 0; for (let i = 0; i < LBM.halfs.length; i++) sum += LBM.halfs[i];
+      LBM.halfP = sum / LBM.halfs.length;
+      LBM.fHz = KS_NAT / (2 * LBM.halfP);
+      LBM.st = LBM.D / (KS_U0 * 2 * LBM.halfP);
+    }
+  }
+  LBM.lastCrossStep = st; LBM.crossN++;
+  LBM.shedPan = (LBM.crossN & 1) ? 0.42 : -0.42;
+  if (S.Re >= KS_RE_CRIT && LBM.halfs.length >= 2) {
+    LBM.hist.push({ re: S.Re, st: LBM.st, d: LBM.D });
+    if (LBM.hist.length > 30) LBM.hist.shift();
+    if ((LBM.crossN & 1) === 0) SND.shed(LBM.shedPan, 0.55 + 0.45 * clamp01((LBM.clAmp - 0.1) / 0.8));
+    else SND.shed(LBM.shedPan, 0.35 + 0.35 * clamp01((LBM.clAmp - 0.1) / 0.8));
+  }
+}
+
+/* read the force and the probe signal after steps were taken this frame */
+function lbmMeasure(stepsDone) {
+  const q = 0.5 * KS_U0 * KS_U0 * LBM.D;
+  if (stepsDone > 0) {
+    const cl = LBM.Fy / stepsDone / q, cd = LBM.Fx / stepsDone / q;
+    /* time-based smoothing (per lattice step, not per frame) — frame-rate independent */
+    const aCl = 1 - Math.exp(-stepsDone / 9), aCd = 1 - Math.exp(-stepsDone / 90);
+    LBM.cl += (cl - LBM.cl) * aCl;
+    LBM.cd += (cd - LBM.cd) * aCd;
+    if (LBM.cl > LBM.clMax) LBM.clMax = LBM.cl;
+    if (LBM.cl < LBM.clMin) LBM.clMin = LBM.cl;
+    /* lift trace sample every 0.12 natural seconds (time-based; several samples when a frame is long) */
+    LBM.trT += stepsDone;
+    const SAMP = 0.12 * KS_NAT;
+    while (LBM.trT >= SAMP) {
+      LBM.trT -= SAMP;
+      LBM.trace.push(LBM.cl);
+      if (LBM.trace.length > 260) LBM.trace.shift();
+    }
+    /* Cl amplitude = (max − min)/2 over the last full lift cycle of the trace (2 half periods) */
+    const n = LBM.trace.length;
+    if (n >= 8 && LBM.halfP > 0) {
+      const win = Math.min(n, Math.ceil(2 * LBM.halfP / SAMP) + 4);
+      let mx = -1e9, mn = 1e9;
+      for (let k = n - win; k < n; k++) { const v = LBM.trace[k]; if (v > mx) mx = v; if (v < mn) mn = v; }
+      LBM.clAmp = (mx - mn) * 0.5;
+    }
+  }
+  LBM.Fx = 0; LBM.Fy = 0;
+
+  const v = LBM.uy[LBM.probeY * LBM.W + LBM.probeX];
+  const VTH = 0.006;
+  const ps = LBM.prevState;
+  if (ps <= 0 && v > VTH) { if (ps === -1) lbmCross(); LBM.prevState = 1; }
+  else if (ps >= 0 && v < -VTH) { if (ps === 1) lbmCross(); LBM.prevState = -1; }
+
+  const since = LBM.lastCrossStep >= 0 ? LBM.nStep - LBM.lastCrossStep : 1e9;
+  LBM.stAge = LBM.halfP > 0 ? since / (2 * LBM.halfP) : 999;
+  LBM.stValid = (S.Re >= KS_RE_CRIT) && LBM.crossN >= 2 && LBM.stAge < 2.2;
+
+  /* sound read-outs */
+  S.read.wind = clamp01((S.Re - 20) / 220);
+  S.read.pulse = clamp01(LBM.clAmp / 1.0);
+  S.read.tone = (S.mode === 'lift') ? clamp01(0.35 + 0.65 * Math.abs(LBM.cl) / Math.max(0.25, LBM.clAmp)) : 0;
+  S.read.shed = clamp01(LBM.clAmp / 0.7);
+}
+
+/* bilinear velocity sample in lattice coordinates (y periodic) */
+const _vel = { u: 0, v: 0 };
+function lbmVelAt(x, y) {
+  const W = LBM.W, H = LBM.H, ux = LBM.ux, uy = LBM.uy;
+  if (x < 0) x = 0; else if (x > W - 1.001) x = W - 1.001;
+  let y2 = y % H; if (y2 < 0) y2 += H; if (y2 >= H) y2 -= H;
+  const x0 = x | 0, y0 = y2 | 0; const y1 = y0 + 1 >= H ? 0 : y0 + 1;
+  const fx = x - x0, fy = y2 - y0;
+  const i00 = y0 * W + x0, i10 = i00 + 1, i01 = y1 * W + x0, i11 = i01 + 1;
+  const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+  _vel.u = ux[i00] * w00 + ux[i10] * w10 + ux[i01] * w01 + ux[i11] * w11;
+  _vel.v = uy[i00] * w00 + uy[i10] * w10 + uy[i01] * w01 + uy[i11] * w11;
+  return _vel;
+}
+
+
+/* ═══════════════ display list — every mode writes ribbons + dots in device px ═══════════════ */
+const PAL = [[236, 231, 219], [198, 157, 107], [180, 174, 164], [106, 104, 110], [224, 186, 138], [148, 156, 172], [138, 104, 68], [214, 208, 196]];
+const PALCSS = PAL.map((c) => c[0] + ',' + c[1] + ',' + c[2]);
+const MAXR = 4200, MAXP = 90000, MAXD = 6000;
+const DL = {
+  P: new Float32Array(MAXP * 2), off: new Int32Array(MAXR), len: new Int32Array(MAXR),
+  wid: new Float32Array(MAXR), alp: new Float32Array(MAXR), pal: new Uint8Array(MAXR), fl: new Uint8Array(MAXR),
+  D: new Float32Array(MAXD * 5), nR: 0, nP: 0, nD: 0
+};
+function dlBegin() { DL.nR = 0; DL.nP = 0; DL.nD = 0; }
+function rbStart(w, pal, a) {
+  if (DL.nR >= MAXR) return -1;
+  const i = DL.nR++;
+  DL.off[i] = DL.nP; DL.len[i] = 0; DL.wid[i] = w; DL.pal[i] = pal; DL.alp[i] = a; DL.fl[i] = 0;
+  return i;
+}
+function rbPt(i, x, y) {
+  if (i < 0 || DL.nP >= MAXP) return;
+  DL.P[DL.nP * 2] = x; DL.P[DL.nP * 2 + 1] = y; DL.nP++; DL.len[i]++;
+}
+function rbLine(w, pal, a, x0, y0, x1, y1) { const i = rbStart(w, pal, a); rbPt(i, x0, y0); rbPt(i, x1, y1); return i; }
+function rbArc(cx, cy, rx, ry, a0, a1, segs, w, pal, alpha) {
+  const i = rbStart(w, pal, alpha);
+  for (let k = 0; k <= segs; k++) { const t = a0 + (a1 - a0) * k / segs; rbPt(i, cx + Math.cos(t) * rx, cy + Math.sin(t) * ry); }
+  return i;
+}
+function dlDot(x, y, r, pal, a) {
+  if (DL.nD >= MAXD) return;
+  const o = DL.nD * 5; DL.D[o] = x; DL.D[o + 1] = y; DL.D[o + 2] = r; DL.D[o + 3] = pal; DL.D[o + 4] = a; DL.nD++;
+}
+function boxFrame(x, y, w, h, a) {
+  rbLine(1, 3, a, x, y, x + w, y); rbLine(1, 3, a, x + w, y, x + w, y + h);
+  rbLine(1, 3, a, x + w, y + h, x, y + h); rbLine(1, 3, a, x, y + h, x, y);
+  /* corner ticks — slightly brighter, like a plate mark */
+  const t = Math.min(7, w * 0.05, h * 0.12);
+  rbLine(1, 2, a * 1.5, x, y, x + t, y); rbLine(1, 2, a * 1.5, x, y, x, y + t);
+  rbLine(1, 2, a * 1.5, x + w, y, x + w - t, y); rbLine(1, 2, a * 1.5, x + w, y, x + w, y + t);
+  rbLine(1, 2, a * 1.5, x, y + h, x + t, y + h); rbLine(1, 2, a * 1.5, x, y + h, x, y + h - t);
+  rbLine(1, 2, a * 1.5, x + w, y + h, x + w - t, y + h); rbLine(1, 2, a * 1.5, x + w, y + h, x + w, y + h - t);
+}
+function boxGrid(x, y, w, h, nx, ny, a) {
+  for (let i = 1; i < nx; i++) { const xx = x + w * i / nx; rbLine(1, 3, a, xx, y, xx, y + h); }
+  for (let j = 1; j < ny; j++) { const yy = y + h * j / ny; rbLine(1, 3, a, x, yy, x + w, yy); }
+}
+/* dashed curve from a sampled polyline (on/off by segment parity) */
+function rbDash(pts, n, w, pal, a, on, off) {
+  const i = rbStart(w, pal, a); let run = 0, onSeg = true, acc = 0;
+  rbPt(i, pts[0], pts[1]);
+  for (let k = 1; k < n; k++) {
+    const x0 = pts[(k - 1) * 2], y0 = pts[(k - 1) * 2 + 1], x1 = pts[k * 2], y1 = pts[k * 2 + 1];
+    const L = Math.hypot(x1 - x0, y1 - y0);
+    if (onSeg) rbPt(i, x1, y1); else { rbPt(i, x0, y0); rbPt(i, x1, y1); }
+    acc += L;
+    if (onSeg && acc > on) { onSeg = false; acc = 0; }
+    else if (!onSeg && acc > off) { onSeg = true; acc = 0; }
+  }
+  return i;
+}
+
+/* ═══════════════ the scalar field (vorticity · pressure), lattice → texture / ImageData ═══════════════ */
+const FIELD = { W: 0, H: 0, tex: null };
+function fieldAlloc() {
+  FIELD.W = LBM.W; FIELD.H = LBM.H;
+  FIELD.tex = new Uint8Array(LBM.W * LBM.H * 4);
+  if (typeof FB !== 'undefined' && FB.fld) { FB.fld.width = LBM.W; FB.fld.height = LBM.H; FB.fc = FB.fx.createImageData(LBM.W, LBM.H); }
+  PART.n = 0; partAlloc(S.w < 820 ? 400 : 560);
+}
+function buildField(toGL) {
+  const W = LBM.W, H = LBM.H, ux = LBM.ux, uy = LBM.uy, rho = LBM.rho, solid = LBM.solid;
+  const mode = S.mode;
+  const out = toGL ? FIELD.tex : (FB.fc ? FB.fc.data : null);
+  if (!out) return;
+  /* LIFT: pressure anomaly — a 5-point smoothing of ρ against its best linear fit along x
+     (removes the channel-wide pressure drop and the boundary checkerboard noise) */
+  let colRef = null, ps = null;
+  if (mode === 'lift') {
+    colRef = FIELD.colRef || (FIELD.colRef = new Float32Array(W));
+    ps = FIELD.ps || (FIELD.ps = new Float32Array(W * H));
+    let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let y = 0; y < H; y++) {
+      const yu = y + 1 >= H ? 0 : y + 1, yd = y > 0 ? y - 1 : H - 1;
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        if (solid[idx]) { ps[idx] = 1; continue; }
+        const xl = x > 0 ? x - 1 : 0, xr = x < W - 1 ? x + 1 : W - 1;
+        let v = 0.4 * rho[idx];
+        v += 0.15 * ((solid[y * W + xl] ? rho[idx] : rho[y * W + xl]) + (solid[y * W + xr] ? rho[idx] : rho[y * W + xr])
+                   + (solid[yu * W + x] ? rho[idx] : rho[yu * W + x]) + (solid[yd * W + x] ? rho[idx] : rho[yd * W + x]));
+        ps[idx] = v; n++; sx += x; sy += v; sxx += x * x; sxy += x * v;
+      }
+    }
+    const mx = sx / n, my = sy / n;
+    const slope = (sxy - n * mx * my) / Math.max(1e-6, sxx - n * mx * mx);
+    const icpt = my - slope * mx;
+    for (let x = 0; x < W; x++) colRef[x] = icpt + slope * x;
+  }
+  const g = mode === 'dye' ? 0.24 : (mode === 'lift' ? 0.52 : 0.74);
+  const wR = 198 * g, wG = 157 * g, wB = 107 * g, cR = 148 * g, cG = 156 * g, cB = 172 * g;
+  for (let y = 0; y < H; y++) {
+    const ey = smooth01(Math.min(y, H - 1 - y) / (H * 0.11));
+    const yU = y + 1 >= H ? 0 : y + 1, yD = y > 0 ? y - 1 : H - 1;
+    const row = y * W, rowU = yU * W, rowD = yD * W;
+    for (let x = 0; x < W; x++) {
+      const idx = row + x;
+      let warm = 0, cool = 0;
+      if (!solid[idx]) {
+        if (mode === 'lift') {
+          const t = Math.tanh((ps[idx] - colRef[x]) / 0.0046);
+          if (t > 0) warm = t; else cool = -t;
+        } else {
+          const xl = x > 0 ? x - 1 : 0, xr = x < W - 1 ? x + 1 : W - 1;
+          let w = (uy[row + xr] - uy[row + xl]) * 0.5 - (ux[rowU + x] - ux[rowD + x]) * 0.5;
+          if (solid[row + xl] || solid[row + xr] || solid[rowU + x] || solid[rowD + x]) w = 0;
+          const sc = mode === 'dye' ? 0.030 : 0.020;
+          const t = Math.tanh(w / sc) * (mode === 'dye' ? 0.32 : 1);
+          if (t > 0) warm = t; else cool = -t;
+        }
+      }
+      const e = smooth01(Math.min(x, W - 1 - x) / (W * 0.045)) * ey;
+      warm *= e; cool *= e;
+      /* screen row 0 is the top: lattice y grows upward on screen → write row H−1−y */
+      const o = ((H - 1 - y) * W + x) * 4;
+      if (toGL) {
+        out[o] = warm * 255; out[o + 1] = cool * 255; out[o + 2] = 0; out[o + 3] = 255;
+      } else {
+        let r = warm * wR + cool * cR, gg = warm * wG + cool * cG, b = warm * wB + cool * cB;
+        out[o] = r > 255 ? 255 : r; out[o + 1] = gg > 255 ? 255 : gg; out[o + 2] = b > 255 ? 255 : b; out[o + 3] = 255;
+      }
+    }
+  }
+}
+
+/* ═══════════════ dye / smoke tracers — Lagrangian filaments winding into the vortices ═══════════════ */
+const PART = {
+  n: 0, M: 16, trailSteps: 40, x: null, y: null, age: null, alive: null, head: null, cnt: null,
+  tx: null, ty: null, accSteps: 0, emitAcc: 0, emitPtr: 0
+};
+function partAlloc(n) {
+  PART.n = n;
+  PART.x = new Float32Array(n); PART.y = new Float32Array(n); PART.age = new Float32Array(n);
+  PART.alive = new Uint8Array(n); PART.head = new Int32Array(n); PART.cnt = new Int32Array(n);
+  PART.tx = new Float32Array(n * PART.M); PART.ty = new Float32Array(n * PART.M);
+  PART.accSteps = 0; PART.emitAcc = 0; PART.emitPtr = 0;
+}
+function partClear() { if (PART.alive) PART.alive.fill(0); PART.accSteps = 0; PART.emitAcc = 0; PART.emitPtr = 0; }
+function partSpawn(i) {
+  const { H, cx, cy, D } = LBM;
+  const span = Math.max(1.6, S.span * D);
+  const nz = clamp(Math.round(span / 1.4), 1, 22);
+  const k = (Math.random() * nz) | 0;
+  const jit = (Math.random() - 0.5) * Math.min(0.7, span / nz * 0.5);
+  let y = cy + (((k + 0.5) / nz) - 0.5) * span + jit;
+  y = clamp(y, 1.2, H - 2.2);
+  const x = 1.5 + Math.random() * 0.7;
+  PART.x[i] = x; PART.y[i] = y; PART.age[i] = 0; PART.alive[i] = 1;
+  PART.head[i] = 0; PART.cnt[i] = 1;
+  PART.tx[i * PART.M] = x; PART.ty[i * PART.M] = y;
+}
+function partStep(steps) {
+  if (!PART.n || steps <= 0) return;
+  const W = LBM.W, H = LBM.H, solid = LBM.solid, n = PART.n, M = PART.M;
+  /* emission: n particles over ~13 natural seconds */
+  PART.emitAcc += steps * n / (13.0 * KS_NAT);
+  while (PART.emitAcc >= 1) {
+    PART.emitAcc -= 1;
+    let tries = 0, i = PART.emitPtr;
+    while (tries < n && PART.alive[i]) { i++; if (i >= n) i = 0; tries++; }
+    if (tries < n) { partSpawn(i); PART.emitPtr = (i + 1) % n; }
+  }
+  const dNat = steps / KS_NAT;
+  for (let i = 0; i < n; i++) {
+    if (!PART.alive[i]) continue;
+    let x = PART.x[i], y = PART.y[i];
+    const v1 = lbmVelAt(x, y);
+    const mx = x + v1.u * steps * 0.5, my = y + v1.v * steps * 0.5;
+    const v2 = lbmVelAt(mx, my);
+    x += v2.u * steps; y += v2.v * steps;
+    y %= H; if (y < 0) y += H;
+    PART.age[i] += dNat;
+    const xi = clamp(x | 0, 0, W - 1), yi = clamp(y | 0, 0, H - 1);
+    if (x < 0.4 || x > W - 2.4 || PART.age[i] > 27 || solid[yi * W + xi]) { PART.alive[i] = 0; continue; }
+    PART.x[i] = x; PART.y[i] = y;
+  }
+  PART.accSteps += steps;
+  if (PART.accSteps >= PART.trailSteps) {
+    PART.accSteps %= PART.trailSteps;
+    for (let i = 0; i < n; i++) {
+      if (!PART.alive[i]) continue;
+      const h = (PART.head[i] + 1) % M;
+      PART.head[i] = h;
+      PART.tx[i * M + h] = PART.x[i]; PART.ty[i * M + h] = PART.y[i];
+      if (PART.cnt[i] < M) PART.cnt[i]++;
+    }
+  }
+}
+
+
+/* ═══════════════ layout — the wind tunnel window + two instrument panels (CSS px) ═══════════════ */
+const L = { valid: false, wide: false, stage: null, fx: 0, fy: 0, fw: 0, fh: 0, p1: null, p2: null };
+
+function layoutGrid(wide) { return wide ? KS_GRID_WIDE : KS_GRID_TALL; }
+
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const grid = layoutGrid(wide);
+  const asp = grid.W / grid.H;
+  L.valid = false; L.wide = wide; L.stage = st;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(36, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: 'cl' };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: S.mode === 'lift' ? 'fd' : 'stre' };
+  } else {
+    const m = 14, gap = 10;
+    const fw = Math.min(st.w - 2 * m, 540);
+    const fh = fw / asp;
+    const rest = st.h - fh - gap * 2;
+    let ph = clamp(rest / 2, 40, 104);
+    if (ph < 40) ph = Math.max(24, (st.h - fh - gap) / 2);
+    const totalH = fh + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - fw) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    L.p1 = { x: x0, y: y0 + fh + gap, w: fw, h: ph, kind: 'cl' };
+    L.p2 = { x: x0, y: y0 + fh + gap + ph + gap, w: fw, h: ph, kind: S.mode === 'lift' ? 'fd' : 'stre' };
+  }
+  L.valid = true;
+}
+
+/* ═══════════════ builders — everything is written into the display list in device px ═══════════════ */
+function arrowDL(x0, y0, x1, y1, w, pal, a, d) {
+  rbLine(w, pal, a, x0, y0, x1, y1);
+  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
+  if (len < 5 * d) return;
+  const ang = Math.atan2(dy, dx), hl = Math.min(9 * d, len * 0.42);
+  rbLine(w, pal, a, x1, y1, x1 - Math.cos(ang - 0.42) * hl, y1 - Math.sin(ang - 0.42) * hl);
+  rbLine(w, pal, a, x1, y1, x1 - Math.cos(ang + 0.42) * hl, y1 - Math.sin(ang + 0.42) * hl);
+}
+
+function buildParticles(fx, fy, sx, sy, d) {
+  const alphaBase = S.mode === 'dye' ? 0.12 : (S.mode === 'shed' ? 0.035 : 0);
+  if (alphaBase <= 0 || !PART.n) return;
+  const pal = S.mode === 'dye' ? 0 : 2, M = PART.M, n = PART.n;
+  for (let i = 0; i < n; i++) {
+    if (!PART.alive[i]) continue;
+    const cnt = PART.cnt[i]; if (cnt < 2) continue;
+    const a = alphaBase * Math.min(1, PART.age[i] / 0.35);
+    const r = rbStart(S.mode === 'dye' ? 0.85 : 0.7, pal, a);
+    if (r >= 0) DL.fl[r] = 1;
+    const h = PART.head[i], base = i * M;
+    for (let k = cnt - 1; k >= 0; k--) {
+      const q = (h - k + M) % M;
+      rbPt(r, fx + (PART.tx[base + q] + 0.5) * sx, fy + (LBM.H - 1 - PART.ty[base + q] + 0.5) * sy);
+    }
+  }
+}
+
+const ST_REF = [[20, 0], [43, 0], [47, 0.02], [50, 0.085], [56, 0.118], [66, 0.137], [80, 0.152], [100, 0.166], [130, 0.181], [170, 0.192], [200, 0.197], [250, 0.203]];
+function stRef(re) {
+  if (re <= ST_REF[0][0]) return 0;
+  for (let i = 1; i < ST_REF.length; i++) {
+    if (re <= ST_REF[i][0]) {
+      const a = ST_REF[i - 1], b = ST_REF[i];
+      return a[1] + (b[1] - a[1]) * (re - a[0]) / (b[0] - a[0]);
+    }
+  }
+  return ST_REF[ST_REF.length - 1][1];
+}
+
+function drawPanel(P, d) {
+  const x = P.x * d, y = P.y * d, w = P.w * d, h = P.h * d;
+  boxFrame(x, y, w, h, 0.30);
+  boxGrid(x, y, w, h, 4, 3, 0.055);
+  const px0 = x + 3 * d, pw = w - 6 * d, py0 = y + 3 * d, ph = h - 6 * d;
+
+  if (P.kind === 'cl') {
+    const mid = y + h / 2;
+    rbLine(1, 3, 0.16, x, mid, x + w, mid);
+    const tr = LBM.trace, n = tr.length, NTR = 260;
+    if (n >= 2) {
+      const step = pw / (NTR - 1);
+      const r = rbStart(1.25, 0, 0.90);
+      let lx = 0, ly = 0;
+      for (let k = 0; k < n; k++) {
+        const xx = px0 + pw - (n - 1 - k) * step;
+        const yy = mid - clamp(tr[k] / 1.6, -1, 1) * (ph * 0.5);
+        rbPt(r, xx, yy); lx = xx; ly = yy;
+      }
+      dlDot(lx, ly, 2.3 * d, 0, 0.95);
+      /* faint mirror tick at the zero line start */
+      rbLine(1, 2, 0.30, px0, mid, px0 + 5 * d, mid);
+    } else {
+      rbLine(1, 2, 0.22, px0, mid, px0 + 14 * d, mid);
+    }
+    return;
+  }
+
+  if (P.kind === 'stre') {
+    /* St–Re plane: x log Re 20–250, y St 0–0.4 */
+    const l0 = Math.log(20), l1 = Math.log(250);
+    const ux_ = (re) => clamp01((Math.log(re) - l0) / (l1 - l0));
+    const vy_ = (st) => clamp01(st / 0.4);
+    const pts = new Float32Array(72 * 2);
+    for (let k = 0; k < 72; k++) {
+      const re = Math.exp(l0 + (l1 - l0) * k / 71);
+      pts[k * 2] = px0 + ux_(re) * pw; pts[k * 2 + 1] = py0 + ph - vy_(stRef(re)) * ph;
+    }
+    rbDash(pts, 72, 1.15, 1, 0.62, 5.5 * d, 4.2 * d);
+    /* history dots */
+    for (let k = 0; k < LBM.hist.length; k++) {
+      const e = LBM.hist[k];
+      if (e.st <= 0.01) continue;
+      dlDot(px0 + ux_(e.re) * pw, py0 + ph - vy_(clamp(e.st, 0, 0.4)) * ph, 1.7 * d, 2, 0.62);
+    }
+    if (LBM.stValid) {
+      const mx = px0 + ux_(S.Re) * pw, my = py0 + ph - vy_(clamp(LBM.st, 0, 0.4)) * ph;
+      rbLine(1, 0, 0.22, mx, my, mx, py0 + ph);
+      dlDot(mx, my, 2.9 * d, 0, 0.97);
+    }
+    return;
+  }
+
+  if (P.kind === 'fd') {
+    /* f–D hyperbola: x D 6–22, y f 0–0.4 per natural second */
+    const ux_ = (Dv) => clamp01((Dv - 6) / 16);
+    const vy_ = (f) => clamp01(f / 0.4);
+    const pts = new Float32Array(64 * 2);
+    for (let k = 0; k < 64; k++) {
+      const Dv = 6 + 16 * k / 63;
+      const f = 0.19 * KS_U0 * KS_NAT / Dv;
+      pts[k * 2] = px0 + ux_(Dv) * pw; pts[k * 2 + 1] = py0 + ph - vy_(f) * ph;
+    }
+    rbDash(pts, 64, 1.15, 1, 0.62, 5.5 * d, 4.2 * d);
+    for (let k = 0; k < LBM.hist.length; k++) {
+      const e = LBM.hist[k];
+      if (!(e.st > 0.01)) continue;
+      const f = e.st * KS_U0 * KS_NAT / e.d;
+      dlDot(px0 + ux_(e.d) * pw, py0 + ph - vy_(clamp(f, 0, 0.4)) * ph, 1.7 * d, 2, 0.62);
+    }
+    if (LBM.stValid) {
+      const mx = px0 + ux_(S.D) * pw, my = py0 + ph - vy_(clamp(LBM.fHz, 0, 0.4)) * ph;
+      rbLine(1, 0, 0.22, mx, my, mx, py0 + ph);
+      dlDot(mx, my, 2.9 * d, 0, 0.97);
+    }
+  }
+}
+
+function buildScene() {
+  const d = VW.dpr;
+  const fx = L.fx * d, fy = L.fy * d, fw = L.fw * d, fh = L.fh * d;
+  const sx = fw / LBM.W, sy = fh / LBM.H;
+  buildParticles(fx, fy, sx, sy, d);
+  /* the cylinder */
+  const cxs = fx + (LBM.cx + 0.5) * sx, cys = fy + (LBM.H - 1 - LBM.cy + 0.5) * sy;
+  const rs = Math.max(2.5 * d, LBM.R * sx);
+  rbArc(cxs, cys, rs, rs, 0, TAU, 46, 1.35, 0, 0.92);
+  rbArc(cxs, cys, rs + 1.7 * d, rs + 1.7 * d, 0, TAU, 46, 0.8, 0, 0.22);
+  dlDot(cxs, cys, 1.5 * d, 1, 0.75);
+  /* wake axis hairline behind the cylinder */
+  rbLine(1, 3, 0.10, cxs, cys, fx + fw, cys);
+  /* LIFT: force arrows on the cylinder */
+  if (S.mode === 'lift' && LBM.warmLeft <= 0) {
+    const kc = 10.5 * sx;
+    const lx = clamp(LBM.cd, 0, 3) * kc, ly = clamp(LBM.cl, -2.2, 2.2) * kc;
+    rbLine(1, 4, 0.20, cxs - 6 * d, cys, cxs + 6 * d, cys);
+    arrowDL(cxs, cys, cxs + lx, cys, 1.5, 1, 0.95, d);
+    arrowDL(cxs, cys, cxs, cys - ly, 1.5, 0, 0.95, d);
+    dlDot(cxs + lx, cys, 2.0 * d, 1, 0.9);
+    dlDot(cxs, cys - ly, 2.0 * d, 0, 0.9);
+  }
+  drawPanel(L.p1, d);
+  drawPanel(L.p2, d);
+}
+
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════
+   A virtual wind tunnel in a dark room:
+     · WIND   — band-passed white noise: the tunnel breath; its gain and colour follow Re.
+     · HUM    — three low sines (55 · 82.5 · 110 Hz): the tunnel's body.
+     · TONE   — the aeolian tone of the cylinder: fundamental 147 × 12/D Hz with a soft 2nd/3rd
+                partial; its swell follows the lift (S.read.tone), so its beat is f = St·U/D.
+     · SHED   — one soft low puff each time a vortex leaves the cylinder, panned to its side.
+     · GLASS  — a short clean tone: a cylinder placed, a mode chosen, a slider settled.
+     · WHOOSH — a band-passed sweep: a mode change.
+     · CHORD  — a quiet harmonic triad: Re crossing the onset of shedding.
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null;
+  let windSrc = null, windBP = null, windG = null;
+  let humG = null, humOsc = [];
+  let toneG = null, toneOsc = [];
+  let whiteBuf = null, clickBuf = null;
+  let lastGlassT = -9, lastShedT = -9;
+
+  function mkPan(v) {
+    try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(v == null ? 0 : v, -1, 1); return p; } } catch (e) {}
+    return null;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.0, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.45;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    /* wind — band-passed noise */
+    whiteBuf = makeWhite(3.4); clickBuf = makeWhite(0.30);
+    windSrc = ac.createBufferSource(); windSrc.buffer = whiteBuf; windSrc.loop = true;
+    windBP = ac.createBiquadFilter(); windBP.type = 'bandpass'; windBP.frequency.value = 520; windBP.Q.value = 0.55;
+    windG = ac.createGain(); windG.gain.value = 0;
+    windSrc.connect(windBP); windBP.connect(windG); windG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.35; windG.connect(rs); rs.connect(revIn); }
+    windSrc.start();
+    /* hum — the body of the tunnel */
+    humG = ac.createGain(); humG.gain.value = 0; humG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.28 : 0.50);
+      o.connect(g); g.connect(humG); o.start(); humOsc.push(o);
+    });
+    /* aeolian tone — 147 × 12/D Hz, swelling with the lift */
+    toneG = ac.createGain(); toneG.gain.value = 0;
+    toneG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.55; toneG.connect(rs); rs.connect(revIn); }
+    [[1, 'sine', 0.60], [2.002, 'sine', 0.16], [3.006, 'triangle', 0.05]].forEach((p) => {
+      const o = ac.createOscillator(); o.type = p[1]; o.frequency.value = 147 * p[0];
+      const g = ac.createGain(); g.gain.value = p[2];
+      o.connect(g); g.connect(toneG); o.start(); toneOsc.push(o);
+    });
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  /* one soft low puff — a vortex leaving the cylinder */
+  function shed(pan, vol) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const now = performance.now(); if (now - lastShedT < 90) return; lastShedT = now;
+      const t0 = ac.currentTime, v = vol == null ? 0.06 : vol;
+      const base = (pan > 0 ? 74 : 98) * (1 + (Math.random() - 0.5) * 0.05);
+      const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(base * 1.5, t0); o.frequency.exponentialRampToValueAtTime(base * 0.72, t0 + 0.42);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.014); g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.95);
+      const pn = mkPan(pan);
+      if (pn) { o.connect(g); g.connect(pn); pn.connect(master); } else { o.connect(g); g.connect(master); }
+      const rs = ac.createGain(); rs.gain.value = 0.55; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 1.0);
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t0); lp.frequency.exponentialRampToValueAtTime(180, t0 + 0.30);
+      const g2 = ac.createGain(); g2.gain.setValueAtTime(0, t0); g2.gain.linearRampToValueAtTime(v * 0.55, t0 + 0.008); g2.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.40);
+      ns.connect(lp); lp.connect(g2);
+      if (pn) g2.connect(pn); else g2.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + 0.46);
+    } catch (e) {}
+  }
+  /* clean glass tone — a cylinder placed, a mode chosen */
+  function glass(freq, vol, pan, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol, D = dur == null ? 0.7 : dur;
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.55; out.connect(rs); rs.connect(revIn);
+      const parts = [[1, 1.0, 1.0], [2.004, 0.26, 0.62], [3.014, 0.10, 0.40]];
+      for (let k = 0; k < parts.length; k++) {
+        const f = freq * parts[k][0]; if (f > 12000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = Math.max(0.08, D * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime + (delay || 0), dd = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 500, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2000, t + dd);
+      const g = ac.createGain(); g.gain.value = 0;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.08 : vol, t + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dd);
+      ns.connect(bp); bp.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+      ns.start(t, Math.random() * 0.5); ns.stop(t + dd + 0.05);
+    } catch (e) {}
+  }
+  /* a harmonic triad — Re crossing the onset of shedding (root 0 = C, 1 = A) */
+  function chord(vol, pan, root) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.024 : vol;
+      const base = root === 1 ? 440 : 523.25;
+      const ratios = [1, 5 / 4, 3 / 2, 2];
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.9; out.connect(rs); rs.connect(revIn);
+      for (let k = 0; k < ratios.length; k++) {
+        const f = base * ratios[k]; if (f > 9000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = 1.5 / (1 + 0.35 * k);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v / (1 + 0.6 * k), t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  /* the latch — a setting turning over */
+  function observe(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.05 : vol;
+      const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(740, t0); o.frequency.exponentialRampToValueAtTime(370, t0 + 0.16);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.22);
+      const pn = mkPan(pan);
+      if (pn) { o.connect(g); g.connect(pn); pn.connect(master); } else { o.connect(g); g.connect(master); }
+      const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.26);
+    } catch (e) {}
+  }
+  /* a swept breath — dragging the cylinder through the flow */
+  function swirl(vol, f0, f1, dur, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, dd = dur || 0.32;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.4;
+      bp.frequency.setValueAtTime(f0 || 600, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 1800, t0 + dd);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol == null ? 0.05 : vol, t0 + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t0 + dd);
+      const pn = mkPan(pan);
+      ns.connect(bp); bp.connect(g);
+      if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + dd + 0.06);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; windG.gain.setTargetAtTime(0, t, 0.06); humG.gain.setTargetAtTime(0, t, 0.08); toneG.gain.setTargetAtTime(0, t, 0.06); } } catch (e) {}
+  }
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read;
+      const wind = clamp01(R.wind || 0), tone = clamp01(R.tone || 0);
+      windG.gain.setTargetAtTime(0.012 + 0.052 * wind, t, 0.3);
+      windBP.frequency.setTargetAtTime(340 + 760 * wind, t, 0.35);
+      humG.gain.setTargetAtTime(0.016 + 0.020 * wind, t, 0.4);
+      /* aeolian tone: pitch 147 × 12/D, swell follows the lift */
+      const f0 = 147 * 12 / clamp(S.D, KS_D_MIN, KS_D_MAX);
+      for (let i = 0; i < toneOsc.length; i++) toneOsc[i].frequency.setTargetAtTime(f0 * [1, 2.002, 3.006][i], t, 0.18);
+      toneG.gain.setTargetAtTime(0.085 * tone, t, 0.07);
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    shed: shed, glass: glass, whoosh: whoosh, chord: chord, observe: observe, swirl: swirl,
+    frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+
+/* ═══════════════ view: the free stage between the mode tabs and the dock (device px) ═══════════════ */
+const VW = { x0: 0, y0: 0, w: 0, h: 0, dpr: 1, cssW: 0, cssH: 0 };
+function setView(dpr) {
+  VW.dpr = dpr; VW.cssW = S.w; VW.cssH = Math.max(1, S.ui.bot - S.ui.top);
+  VW.x0 = 0; VW.y0 = S.ui.top * dpr; VW.w = Math.max(1, S.w * dpr); VW.h = VW.cssH * dpr;
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+const STAGE_LABEL = 'IMAGINARIUM 31 — 흐름이 남기는 소용돌이 줄 · Kármán Vortex Street 캔버스';
+const DIAG = { key: 'ks31_diag', sig: '' };
+const G = {
+  kind: 'none', pipe: 'none', gl: null, lost: false, err: null, hdr: false, hdrFallback: false, hdrWhy: null,
+  prog: {}, rt: null, rtOK: false, rtFails: [], attemptN: 0, attempts: [], ctxErr: null, lostAt: 0,
+  upgradeTimer: null, upgradeN: 0, lastTryAt: 0, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0),
+  geoVao: null, geoBuf: null, triVao: null, fldTex: null, fldW: 0, fldH: 0
+};
+
+/* ═══════════════ Canvas2D renderer — full-resolution vector strokes + offscreen bloom + field bitmap ═══════════════
+   iOS WKWebView may refuse WebGL2 outright (getContext('webgl2') returns null). This is a full second renderer
+   for the same three modes, not a placeholder:
+     · the main canvas stays at device resolution (dpr ≤ 2 → 780×1688 on a 390×844 phone), FB.block === 0;
+     · the vorticity / pressure field is a lattice-resolution ImageData scaled up once per frame with 'lighter';
+     · a ¼-resolution glow canvas holds thick, low-alpha strokes and dots drawn with 'lighter'; it is upscaled
+       once per frame beside a 1/12-resolution halo — that is the bloom;
+     · on top of that, 1–1.5 device-pixel anti-aliased strokes are drawn at full resolution.            */
+const FB = {
+  c: null, x: null, w: 0, h: 0, dpr: 2, glow: null, gx: null, gw: 0, gh: 0, gsc: 4,
+  soft: null, sx: null, sw: 0, sh: 0, fld: null, fx: null, fc: null,
+  bgGrad: null, frames: 0, ms: 16, ema: 16, block: 0, noGlow: false, tStep: null, tPaint: null, rawMs: 0
+};
+function fieldBind2D() {
+  if (!FB.fld) return;
+  if (FB.fld.width !== LBM.W || FB.fld.height !== LBM.H) {
+    FB.fld.width = LBM.W; FB.fld.height = LBM.H;
+    FB.fc = FB.fx.createImageData(LBM.W, LBM.H);
+  }
+}
+function start2D() {
+  if (G.kind === 'canvas2d') return;
+  const c2 = document.createElement('canvas');
+  c2.id = 'stage'; c2.setAttribute('aria-label', STAGE_LABEL);
+  const old = document.getElementById('stage');
+  if (old && old.parentNode) old.parentNode.replaceChild(c2, old); else { try { cv.replaceWith(c2); } catch (e) {} }
+  cv = c2;
+  G.kind = 'canvas2d'; G.gl = null; G.pipe = 'none';
+  FB.c = c2;
+  try { FB.x = c2.getContext('2d', { alpha: false }); } catch (e) { FB.x = null; }
+  FB.glow = document.createElement('canvas'); FB.gx = FB.glow.getContext('2d');
+  FB.soft = document.createElement('canvas'); FB.sx = FB.soft.getContext('2d');
+  FB.fld = document.createElement('canvas'); FB.fx = FB.fld.getContext('2d');
+  FB.fld.width = LBM.W; FB.fld.height = LBM.H;
+  FB.fc = FB.fx.createImageData(LBM.W, LBM.H);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(c2);
+  size2D();
+  setView(FB.dpr);
+}
+function size2D() {
+  if (!FB.c) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FB.dpr = dpr;
+  FB.w = Math.max(2, Math.round(S.w * dpr)); FB.h = Math.max(2, Math.round(S.h * dpr));
+  FB.c.width = FB.w; FB.c.height = FB.h;
+  FB.gsc = 4;
+  FB.gw = Math.max(2, Math.ceil(FB.w / FB.gsc)); FB.gh = Math.max(2, Math.ceil(FB.h / FB.gsc));
+  FB.glow.width = FB.gw; FB.glow.height = FB.gh;
+  FB.sw = Math.max(2, Math.ceil(FB.gw / 3)); FB.sh = Math.max(2, Math.ceil(FB.gh / 3));
+  FB.soft.width = FB.sw; FB.soft.height = FB.sh;
+  FB.frames = 0; FB.ms = 16; FB.ema = 16;
+  buildBgGrad();
+}
+function buildBgGrad() {
+  try {
+    const g = FB.x.createRadialGradient(FB.w * 0.5, FB.h * 0.44, 0, FB.w * 0.5, FB.h * 0.44, FB.h * 0.92);
+    g.addColorStop(0, 'rgb(19,18,17)'); g.addColorStop(0.54, 'rgb(12,11,9)'); g.addColorStop(1, 'rgb(10,9,8)');
+    FB.bgGrad = g;
+  } catch (e) { FB.bgGrad = null; }
+}
+
+const DOT_ORDER = new Int32Array(MAXD);
+const DOT_CNT = new Int32Array(16 * 32);
+const DOT_POS = new Int32Array(16 * 32);
+function drawList(ctx, wMul, aMul, dotMul, dotGrow, glowSkip) {
+  const d = VW.dpr, P = DL.P;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < DL.nR; i++) {
+    if (DL.fl[i]) continue;              /* tracer ribbons are batched separately in Canvas2D (drawParts2D) */
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i] * aMul; if (a <= 0.004) continue;
+    ctx.strokeStyle = 'rgba(' + PALCSS[DL.pal[i]] + ',' + (a > 1 ? 1 : a).toFixed(3) + ')';
+    ctx.lineWidth = Math.max(0.75, DL.wid[i] * d * wMul);
+    ctx.beginPath();
+    const o = DL.off[i] * 2;
+    ctx.moveTo(P[o], P[o + 1]);
+    for (let k = 1; k < n; k++) ctx.lineTo(P[o + k * 2], P[o + k * 2 + 1]);
+    ctx.stroke();
+  }
+  const nD = DL.nD; if (nD <= 0) return;
+  DOT_CNT.fill(0);
+  const D = DL.D;
+  const stepD = glowSkip ? 2 : 1;
+  for (let i = 0; i < nD; i += stepD) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    const pi = D[o + 3] | 0;
+    if (glowSkip && pi >= 8) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    DOT_CNT[pi * 32 + q]++;
+  }
+  let acc = 0;
+  for (let b = 0; b < 512; b++) { DOT_POS[b] = acc; acc += DOT_CNT[b]; }
+  if (acc === 0) return;
+  DOT_CNT.fill(0);
+  for (let i = 0; i < nD; i += stepD) {
+    const o = i * 5;
+    const a = D[o + 4] * aMul; if (a <= 0.004) continue;
+    const pi = D[o + 3] | 0;
+    if (glowSkip && pi >= 8) continue;
+    let q = (a * 31.999) | 0; if (q > 31) q = 31; if (q < 0) q = 0;
+    const b = pi * 32 + q;
+    DOT_ORDER[DOT_POS[b] + DOT_CNT[b]] = i; DOT_CNT[b]++;
+  }
+  for (let b = 0; b < 512; b++) {
+    const cnt = DOT_CNT[b]; if (!cnt) continue;
+    const pal = (b >> 5) & 7, q = b & 31;
+    const a = (q + 0.5) / 32;
+    ctx.fillStyle = 'rgba(' + PALCSS[pal] + ',' + Math.min(1, a).toFixed(3) + ')';
+    ctx.beginPath();
+    const base = DOT_POS[b];
+    for (let k = 0; k < cnt; k++) {
+      const o = DOT_ORDER[base + k] * 5;
+      const rad = Math.max(0.6, D[o + 2] * dotMul + (dotGrow || 0));
+      const x = D[o], y = D[o + 1];
+      ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, TAU);
+    }
+    ctx.fill();
+  }
+}
+
+/* Canvas2D tracer pass — all filaments batched by an age bucket into a handful of strokes */
+function drawParts2D(ctx, wMul, aMul, isGlow) {
+  if (!PART.n) return;
+  const mode = S.mode;
+  const alphaBase = mode === 'dye' ? 0.12 : (mode === 'shed' ? 0.035 : 0);
+  if (alphaBase <= 0) return;
+  const d = VW.dpr, fx = L.fx * d, fy = L.fy * d, sx = L.fw * d / LBM.W, sy = L.fh * d / LBM.H, Hm = LBM.H;
+  const col = mode === 'dye' ? PALCSS[0] : PALCSS[2];
+  const M = PART.M, n = PART.n, NB = isGlow ? 1 : 4;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(0.75, (isGlow ? 2.4 : 0.85) * d * (isGlow ? 1 : wMul));
+  const CH = 12;                          /* trails per stroke: short paths stroke much faster in software Skia */
+  for (let b = 0; b < NB; b++) {
+    const a = isGlow ? alphaBase * aMul : alphaBase * (b + 1) / 4;
+    ctx.strokeStyle = 'rgba(' + col + ',' + Math.min(1, a).toFixed(3) + ')';
+    let inPath = 0;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      if (!PART.alive[i]) continue;
+      const cnt = PART.cnt[i]; if (cnt < 2) continue;
+      const fade = Math.min(1, PART.age[i] / 0.35);
+      const bk = fade >= 0.999 ? 3 : Math.min(3, (fade * 4) | 0);
+      if (!isGlow && bk !== b) continue;
+      const h = PART.head[i], base = i * M;
+      for (let k = cnt - 1; k >= 0; k--) {
+        const q = (h - k + M) % M;
+        const X = fx + (PART.tx[base + q] + 0.5) * sx, Y = fy + (Hm - 1 - PART.ty[base + q] + 0.5) * sy;
+        if (k === cnt - 1) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      inPath++;
+      if (inPath >= CH) { ctx.stroke(); ctx.beginPath(); inPath = 0; }
+    }
+    if (inPath) ctx.stroke();
+  }
+}
+
+function paint2D() {
+  const x = FB.x; if (!x) return;
+  const W = FB.w, H = FB.h;
+  const T0 = performance.now();
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  if (FB.bgGrad) { x.fillStyle = FB.bgGrad; x.fillRect(0, 0, W, H); } else { x.fillStyle = '#0A0908'; x.fillRect(0, 0, W, H); }
+  /* the field bitmap, lattice resolution scaled up with 'lighter' */
+  buildField(false);
+  if (FB.fc && FB.fld) {
+    FB.fx.putImageData(FB.fc, 0, 0);
+    const d = VW.dpr;
+    x.save(); x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.drawImage(FB.fld, L.fx * d, L.fy * d, L.fw * d, L.fh * d);
+    x.restore();
+  }
+  const T1 = performance.now();
+  const gx = FB.gx, sx = FB.sx;
+  if (gx && sx && !FB.noGlow) {
+    gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 1;
+    gx.clearRect(0, 0, FB.gw, FB.gh);
+    gx.setTransform(1 / FB.gsc, 0, 0, 1 / FB.gsc, 0, 0);
+    gx.beginPath(); gx.rect(VW.x0, VW.y0, VW.w, VW.h); gx.clip();
+    gx.globalCompositeOperation = 'lighter';
+    drawList(gx, 3.0, 0.22, 2.0, 0.9, true);
+    drawParts2D(gx, 3.0, 0.22, true);
+    const T2 = performance.now();
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over';
+    sx.clearRect(0, 0, FB.sw, FB.sh); sx.imageSmoothingEnabled = true;
+    sx.drawImage(FB.glow, 0, 0, FB.sw, FB.sh);
+    x.save();
+    x.globalCompositeOperation = 'lighter'; x.imageSmoothingEnabled = true;
+    x.globalAlpha = 0.46; x.drawImage(FB.glow, 0, 0, W, H);
+    x.globalAlpha = 0.24; x.drawImage(FB.soft, 0, 0, W, H);
+    x.restore();
+    FB.t2 = T2 - T1;
+  }
+  const T3 = performance.now();
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  /* crisp pass — hairline strokes at device resolution, clipped to the stage */
+  x.save();
+  x.beginPath(); x.rect(VW.x0, VW.y0, VW.w, VW.h); x.clip();
+  x.globalCompositeOperation = 'lighter';
+  drawList(x, 1, 1, 1, 0, false);
+  drawParts2D(x, 1, 1, false);
+  x.restore();
+  const T4 = performance.now();
+  FB.tA = T1 - T0; FB.tB = T3 - T1; FB.tC = T4 - T3;
+  FB.frames++;
+}
+
+/* ═══════════════ WebGL2 renderer — additive field + geometry into HDR + bloom + tonemap ═══════════════ */
+const VS_GEO = `#version 300 es
+in vec2 aPos; in vec3 aCol; in vec2 aUV; in float aKind;
+out vec3 vCol; out vec2 vUV; out float vKind;
+void main(){ vCol = aCol; vUV = aUV; vKind = aKind; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FS_GEO = `#version 300 es
+precision highp float;
+in vec3 vCol; in vec2 vUV; in float vKind;
+out vec4 o;
+void main(){
+  float m = 1.0;
+  if (vKind < 0.5) {
+    float hw = vUV.y;
+    float dist = abs(vUV.x) * (hw + 0.5);
+    m = clamp(hw + 0.5 - dist, 0.0, 1.0);
+  } else {
+    float r2 = dot(vUV, vUV); m = exp(-r2 * 2.2) * (1.0 - smoothstep(0.78, 1.0, sqrt(r2)));
+  }
+  o = vec4(vCol * m, 1.0);
+}`;
+const VS_FIELD = `#version 300 es
+uniform vec4 uRect; uniform vec2 uRes; out vec2 vUV;
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  vUV = p * 0.5 + 0.5;
+  vec2 c0 = vec2(uRect.x / uRes.x * 2.0 - 1.0, 1.0 - uRect.y / uRes.y * 2.0);
+  vec2 cTR = vec2((uRect.x + uRect.z) / uRes.x * 2.0 - 1.0, c0.y);
+  vec2 cBL = vec2(c0.x, 1.0 - (uRect.y + uRect.w) / uRes.y * 2.0);
+  gl_Position = vec4(c0 + vUV.x * (cTR - c0) + vUV.y * (cBL - c0), 0.0, 1.0);
+}`;
+const FS_FIELD = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uField; uniform vec3 uWarm; uniform vec3 uCool; out vec4 o;
+void main(){
+  if (vUV.x < 0.0 || vUV.x > 1.0 || vUV.y < 0.0 || vUV.y > 1.0) discard;
+  vec3 f = texture(uField, vUV).rgb;
+  o = vec4(f.r * uWarm + f.g * uCool, 1.0);
+}`;
+const VS_QUAD = `#version 300 es
+out vec2 vUV;
+void main(){ vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0); vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS_PRE = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uTexel; uniform float uThresh; uniform float uKnee; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUV + vec2(-1.0, -1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, -1.0) * uTexel).rgb
+         + texture(uTex, vUV + vec2(-1.0, 1.0) * uTexel).rgb + texture(uTex, vUV + vec2(1.0, 1.0) * uTexel).rgb;
+  c *= 0.25;
+  float br = max(c.r, max(c.g, c.b));
+  float soft = clamp(br - uThresh + uKnee, 0.0, 2.0 * uKnee); soft = soft * soft / (4.0 * uKnee + 1e-4);
+  float contrib = max(soft, br - uThresh) / max(br, 1e-4);
+  o = vec4(c * contrib, 1.0);
+}`;
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uTex; uniform vec2 uStep; out vec4 o;
+void main(){
+  vec3 s = texture(uTex, vUV).rgb * 0.2270;
+  s += (texture(uTex, vUV + uStep * 1.3846).rgb + texture(uTex, vUV - uStep * 1.3846).rgb) * 0.3162;
+  s += (texture(uTex, vUV + uStep * 3.2308).rgb + texture(uTex, vUV - uStep * 3.2308).rgb) * 0.0703;
+  o = vec4(s, 1.0);
+}`;
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform sampler2D uScene; uniform sampler2D uB0; uniform sampler2D uB1; uniform sampler2D uB2;
+uniform vec2 uRes; uniform float uExpo; uniform float uBloom; uniform float uFade; uniform float uT; uniform vec4 uRect; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 q = (gl_FragCoord.xy - vec2(uRes.x * 0.5, uRes.y * 0.44)) / (uRes.y * 0.92);
+  float d = length(q);
+  vec3 bg = mix(vec3(0.075, 0.071, 0.066), vec3(0.039, 0.035, 0.031), smoothstep(0.0, 1.0, d));
+  vec3 sc = texture(uScene, vUV).rgb;
+  vec3 bl = texture(uB0, vUV).rgb * 0.62 + texture(uB1, vUV).rgb * 0.56 + texture(uB2, vUV).rgb * 0.46;
+  float msk = smoothstep(0.0, 10.0, gl_FragCoord.x - uRect.x) * smoothstep(0.0, 10.0, uRect.x + uRect.z - gl_FragCoord.x)
+            * smoothstep(0.0, 10.0, gl_FragCoord.y - uRect.y) * smoothstep(0.0, 10.0, uRect.y + uRect.w - gl_FragCoord.y);
+  vec3 c = bg + (sc + bl * uBloom) * uExpo * msk;
+  c = 1.0 - exp(-c);
+  vec3 bgT = 1.0 - exp(-bg);
+  c = mix(bgT, c, uFade);
+  c += (hash(gl_FragCoord.xy + uT) - 0.5) / 255.0;
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  let sh = null;
+  try { sh = gl.createShader(type); } catch (e) { sh = null; }
+  if (!sh) { G.err = (G.err ? G.err + ' | ' : '') + 'createShader null'; return null; }
+  try { gl.shaderSource(sh, src); gl.compileShader(sh); } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); return null; }
+  let ok = false;
+  try { ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'compile failed';
+    try { msg = String(gl.getShaderInfoLog(sh) || msg).slice(0, 280); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + msg;
+    try { gl.deleteShader(sh); } catch (e) {}
+    return null;
+  }
+  return sh;
+}
+function glProgram(vsSrc, fsSrc, name, attribs) {
+  const gl = G.gl;
+  const vs = glShader(gl, gl.VERTEX_SHADER, vsSrc);
+  if (!vs) { G.err = (name || 'prog') + '.vs: ' + (G.err || ''); return null; }
+  const fs = glShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!fs) { G.err = (name || 'prog') + ' fs: ' + (G.err || ''); try { gl.deleteShader(vs); } catch (e) {} return null; }
+  let p = null;
+  try {
+    p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs);
+    if (attribs) for (let i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+    gl.linkProgram(p);
+  } catch (e) { G.err = (G.err ? G.err + ' | ' : '') + String((e && e.message) || e); }
+  try { gl.deleteShader(vs); gl.deleteShader(fs); } catch (e) {}
+  if (!p) return null;
+  let ok = false;
+  try { ok = gl.getProgramParameter(p, gl.LINK_STATUS); } catch (e) { ok = false; }
+  if (!ok) {
+    let msg = 'link failed';
+    try { msg = String(gl.getProgramInfoLog(p) || msg).slice(0, 240); } catch (e) {}
+    G.err = (G.err ? G.err + ' | ' : '') + (name || 'prog') + ': ' + msg;
+    try { gl.deleteProgram(p); } catch (e) {}
+    return null;
+  }
+  const loc = {};
+  return { p: p, loc: function (n) { if (loc[n] === undefined) loc[n] = gl.getUniformLocation(p, n); return loc[n]; }, name: name };
+}
+function makeRT(w, h, kind) {
+  const gl = G.gl;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  try { while (gl.getError() !== gl.NO_ERROR) {} } catch (e) {}
+  if (kind === 1) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const e1 = gl.getError();
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  let st = -1;
+  try { st = gl.checkFramebufferStatus(gl.FRAMEBUFFER); } catch (e) { st = -1; }
+  const e2 = gl.getError();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const ok = e1 === 0 && e2 === 0 && st === gl.FRAMEBUFFER_COMPLETE;
+  if (!ok && G.rtFails.length < 10) G.rtFails.push('k' + kind + ':' + w + 'x' + h + ' e' + e1 + '/' + e2 + ' s' + st);
+  return { tex: tex, fbo: fbo, w: w, h: h, ok: ok };
+}
+function freeRT(rt) { if (!rt) return; const gl = G.gl; try { gl.deleteFramebuffer(rt.fbo); gl.deleteTexture(rt.tex); } catch (e) {} }
+function dropRTs() {
+  if (G.rt) {
+    if (G.rt.scene) freeRT(G.rt.scene);
+    if (G.rt.lv) for (let k = 0; k < G.rt.lv.length; k++) { const lv = G.rt.lv[k]; if (lv) { freeRT(lv.a); freeRT(lv.b); } }
+  }
+  G.rt = null; G.rtOK = false;
+}
+function resizeRT() {
+  if (G.kind !== 'webgl2' || !G.gl || (G.pipe !== 'full' && G.pipe !== 'direct')) return;
+  if (G.pipe !== 'full') { G.rtOK = true; return; }
+  const gl = G.gl;
+  const bw = Math.max(2, cv.width), bh = Math.max(2, cv.height);
+  dropRTs(); G.rtFails = [];
+  const build = (hdr) => {
+    const scene = makeRT(bw, bh, hdr ? 1 : 0);
+    const lv = []; let w = bw, h = bh, ok = scene.ok;
+    for (let k = 0; k < 3; k++) {
+      w = Math.max(4, w >> 1); h = Math.max(4, h >> 1);
+      const a = makeRT(w, h, hdr ? 1 : 0), b = makeRT(w, h, hdr ? 1 : 0);
+      ok = ok && a.ok && b.ok;
+      lv.push({ a: a, b: b, w: w, h: h });
+    }
+    return { scene: scene, lv: lv, ok: ok };
+  };
+  const drop = (t) => { freeRT(t.scene); for (let k = 0; k < t.lv.length; k++) { freeRT(t.lv[k].a); freeRT(t.lv[k].b); } };
+  let res = build(G.hdr);
+  if (!res.ok && G.hdr) {
+    const whyHdr = G.rtFails.slice(-3).join(', ');
+    drop(res); G.hdr = false; G.hdrFallback = true; G.hdrWhy = 'rt incomplete: ' + whyHdr;
+    res = build(false);
+  }
+  if (!res.ok) { drop(res); G.rtOK = false; if (!G.err) G.err = 'rt incomplete'; return; }
+  G.rt = res; G.rtOK = true;
+}
+
+function initGLResources() {
+  const gl = G.gl;
+  G.err = null; G.prog = {}; G.pipe = 'none'; G.rtOK = false;
+  if (!gl || (gl.isContextLost && gl.isContextLost())) { G.err = 'context lost'; return false; }
+  try {
+    G.geoVao = gl.createVertexArray();
+    gl.bindVertexArray(G.geoVao);
+    G.geoBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, GVB.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 20);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+    G.triVao = gl.createVertexArray();
+    gl.bindVertexArray(null);
+    G.fldTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, G.fldTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, LBM.W, LBM.H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    G.fldW = LBM.W; G.fldH = LBM.H;
+  } catch (e) { G.err = 'vao: ' + String((e && e.message) || e); return false; }
+  const geo = glProgram(VS_GEO, FS_GEO, 'geo', ['aPos', 'aCol', 'aUV', 'aKind']);
+  const fldp = glProgram(VS_FIELD, FS_FIELD, 'field');
+  const pre = glProgram(VS_QUAD, FS_PRE, 'pre');
+  const blur = glProgram(VS_QUAD, FS_BLUR, 'blur');
+  const comp = glProgram(VS_QUAD, FS_COMP, 'comp');
+  if (geo && fldp && pre && blur && comp) {
+    G.prog = { geo: geo, field: fldp, pre: pre, blur: blur, comp: comp };
+    G.pipe = 'full';
+    resizeRT();
+    if (G.rtOK) return true;
+    G.pipe = 'none';
+  } else {
+    for (const pr of [geo, fldp, pre, blur, comp]) { if (pr) { try { gl.deleteProgram(pr.p); } catch (e) {} } }
+  }
+  if (geo) {
+    G.prog = { geo: geo };
+    G.pipe = 'direct';
+    G.rtOK = true;
+    return true;
+  }
+  return false;
+}
+
+/* geometry builder — ribbons become per-segment quads with round-join overlap, dots become soft quads */
+const GVB = new Float32Array(340000 * 8);
+let gvbN = 0;
+function gvPush(x, y, r, g, b, u, v, kind) {
+  if (gvbN >= 340000) return;
+  const o = gvbN * 8, W = cv.width, H = cv.height;
+  GVB[o] = (x / W) * 2 - 1; GVB[o + 1] = 1 - (y / H) * 2;
+  GVB[o + 2] = r; GVB[o + 3] = g; GVB[o + 4] = b; GVB[o + 5] = u; GVB[o + 6] = v; GVB[o + 7] = kind;
+  gvbN++;
+}
+function glBuildGeo() {
+  gvbN = 0;
+  const P = DL.P, d = VW.dpr;
+  for (let i = 0; i < DL.nR; i++) {
+    const n = DL.len[i]; if (n < 2) continue;
+    const a = DL.alp[i]; if (a <= 0.004) continue;
+    const c = PAL[DL.pal[i]], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    const hw = Math.max(0.42, DL.wid[i] * d * 0.5);
+    const gw = hw + 0.5;
+    const o = DL.off[i];
+    let pLx = 0, pLy = 0, pRx = 0, pRy = 0, havePrev = false;
+    for (let k = 0; k < n; k++) {
+      const ix = P[(o + k) * 2], iy = P[(o + k) * 2 + 1];
+      const ax = k > 0 ? P[(o + k - 1) * 2] : ix, ay = k > 0 ? P[(o + k - 1) * 2 + 1] : iy;
+      const bx = k < n - 1 ? P[(o + k + 1) * 2] : ix, by = k < n - 1 ? P[(o + k + 1) * 2 + 1] : iy;
+      let t1x = ix - ax, t1y = iy - ay, t2x = bx - ix, t2y = by - iy;
+      const l1 = Math.hypot(t1x, t1y), l2 = Math.hypot(t2x, t2y);
+      if (!(l1 > 1e-4) && !(l2 > 1e-4)) continue;
+      if (l1 > 1e-4) { t1x /= l1; t1y /= l1; } else { t1x = t2x / (l2 || 1); t1y = t2y / (l2 || 1); }
+      if (l2 > 1e-4) { t2x /= l2; t2y /= l2; } else { t2x = t1x; t2y = t1y; }
+      let n1x = -t1y, n1y = t1x, n2x = -t2y, n2y = t2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-4) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const cs = Math.max(0.45, mx * n1x + my * n1y);
+      const sc = gw / cs;
+      let ex = 0, ey = 0;
+      if (k === 0) { ex = -t2x * gw * 0.7; ey = -t2y * gw * 0.7; }
+      else if (k === n - 1) { ex = t1x * gw * 0.7; ey = t1y * gw * 0.7; }
+      const cx = ix + ex, cy = iy + ey;
+      const lx = cx + mx * sc, ly = cy + my * sc, rx = cx - mx * sc, ry = cy - my * sc;
+      if (havePrev) {
+        gvPush(pLx, pLy, r, g, b, 1, hw, 0); gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+        gvPush(pRx, pRy, r, g, b, -1, hw, 0); gvPush(rx, ry, r, g, b, -1, hw, 0); gvPush(lx, ly, r, g, b, 1, hw, 0);
+      }
+      pLx = lx; pLy = ly; pRx = rx; pRy = ry; havePrev = true;
+    }
+  }
+  for (let i = 0; i < DL.nD; i++) {
+    const o = i * 5, x = DL.D[o], y = DL.D[o + 1], rr = Math.max(0.6, DL.D[o + 2]) * 1.35;
+    const a = DL.D[o + 4]; if (a <= 0.004) continue;
+    const c = PAL[(DL.D[o + 3] | 0) & 7], col = (a > 1 ? 1 : a) / 255;
+    const r = c[0] * col, g = c[1] * col, b = c[2] * col;
+    gvPush(x - rr, y - rr, r, g, b, -1, -1, 1); gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+    gvPush(x + rr, y - rr, r, g, b, 1, -1, 1); gvPush(x + rr, y + rr, r, g, b, 1, 1, 1); gvPush(x - rr, y + rr, r, g, b, -1, 1, 1);
+  }
+}
+function bindTex(gl, unit, tex, loc) {
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+  if (loc) gl.uniform1i(loc, unit);
+}
+function drawGeoGL(gl) {
+  glBuildGeo();
+  if (gvbN <= 0) return;
+  const pr = G.prog.geo;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.geoVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.geoBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, GVB.subarray(0, gvbN * 8), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, gvbN);
+  gl.bindVertexArray(null);
+}
+function drawFieldGL(gl) {
+  const pr = G.prog.field; if (!pr) return;
+  if (G.fldW !== LBM.W || G.fldH !== LBM.H) {
+    gl.bindTexture(gl.TEXTURE_2D, G.fldTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, LBM.W, LBM.H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    G.fldW = LBM.W; G.fldH = LBM.H;
+  }
+  buildField(true);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.fldTex);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, LBM.W, LBM.H, gl.RGBA, gl.UNSIGNED_BYTE, FIELD.tex);
+  const d = VW.dpr;
+  gl.useProgram(pr.p);
+  gl.bindVertexArray(G.triVao);
+  gl.uniform4f(pr.loc('uRect'), L.fx * d, L.fy * d, L.fw * d, L.fh * d);
+  gl.uniform2f(pr.loc('uRes'), cv.width, cv.height);
+  gl.uniform1i(pr.loc('uField'), 0);
+  const gm = S.mode === 'dye' ? 0.26 : (S.mode === 'lift' ? 0.60 : 0.80);
+  gl.uniform3f(pr.loc('uWarm'), 198 / 255 * gm, 157 / 255 * gm, 107 / 255 * gm);
+  gl.uniform3f(pr.loc('uCool'), 148 / 255 * gm, 156 / 255 * gm, 172 / 255 * gm);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+}
+function drawFull(gl) {
+  const sc = G.rt && G.rt.scene; if (!sc) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sc.fbo);
+  gl.viewport(0, 0, sc.w, sc.h);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawFieldGL(gl);
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  /* bloom: threshold → 3 blurred mips */
+  const Lv = G.rt.lv, pPre = G.prog.pre, pBlur = G.prog.blur;
+  gl.useProgram(pPre.p);
+  gl.bindVertexArray(G.triVao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, Lv[0].a.fbo); gl.viewport(0, 0, Lv[0].w, Lv[0].h);
+  bindTex(gl, 0, sc.tex, pPre.loc('uTex'));
+  gl.uniform2f(pPre.loc('uTexel'), 1 / sc.w, 1 / sc.h);
+  gl.uniform1f(pPre.loc('uThresh'), 0.34); gl.uniform1f(pPre.loc('uKnee'), 0.26);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pBlur.p);
+  for (let k = 0; k < 3; k++) {
+    const lv = Lv[k], spread = 0.6 + 0.55 * k;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.b.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.a.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), spread / lv.w, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lv.a.fbo); gl.viewport(0, 0, lv.w, lv.h);
+    bindTex(gl, 0, lv.b.tex, pBlur.loc('uTex'));
+    gl.uniform2f(pBlur.loc('uStep'), 0, spread / lv.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (k < 2) {
+      const nx = Lv[k + 1];
+      gl.useProgram(pPre.p);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, nx.a.fbo); gl.viewport(0, 0, nx.w, nx.h);
+      bindTex(gl, 0, lv.a.tex, pPre.loc('uTex'));
+      gl.uniform2f(pPre.loc('uTexel'), 1 / lv.w, 1 / lv.h);
+      gl.uniform1f(pPre.loc('uThresh'), 0.0); gl.uniform1f(pPre.loc('uKnee'), 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(pBlur.p);
+    }
+  }
+  const pC = G.prog.comp;
+  gl.useProgram(pC.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  bindTex(gl, 0, sc.tex, pC.loc('uScene'));
+  bindTex(gl, 1, Lv[0].a.tex, pC.loc('uB0'));
+  bindTex(gl, 2, Lv[1].a.tex, pC.loc('uB1'));
+  bindTex(gl, 3, Lv[2].a.tex, pC.loc('uB2'));
+  gl.uniform2f(pC.loc('uRes'), cv.width, cv.height);
+  gl.uniform4f(pC.loc('uRect'), VW.x0, cv.height - (VW.y0 + VW.h), VW.w, VW.h);
+  gl.uniform1f(pC.loc('uExpo'), G.hdr ? 1.16 : 0.70);
+  gl.uniform1f(pC.loc('uBloom'), 0.46);
+  gl.uniform1f(pC.loc('uFade'), clamp01(1 - S.fade));
+  gl.uniform1f(pC.loc('uT'), S.T);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindVertexArray(null);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function drawDirect(gl) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.SCISSOR_TEST);
+  gl.clearColor(0.039, 0.035, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(VW.x0), Math.round(cv.height - (VW.y0 + VW.h)), Math.round(VW.w), Math.round(VW.h));
+  drawFieldGL(gl);
+  drawGeoGL(gl);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+}
+function drawGL() {
+  const gl = G.gl;
+  if (!gl || G.lost || G.kind !== 'webgl2') return;
+  if (G.pipe === 'full') { if (!G.rtOK || !G.rt || !G.rt.scene) return; drawFull(gl); return; }
+  if (G.pipe === 'direct') drawDirect(gl);
+}
+
+/* ═══════════════ WebGL2 bring-up — context, canvas swap, retry (the proven 15–19 pattern) ═══════════════ */
+function freshStage() {
+  const c = document.createElement('canvas');
+  c.id = 'stage'; c.setAttribute('aria-label', STAGE_LABEL);
+  return c;
+}
+function attachCtxListeners(el) {
+  el.addEventListener('webglcontextlost', (e) => {
+    try { e.preventDefault(); } catch (err) {}
+    G.lost = true; G.lostAt = +S.T.toFixed(1);
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    G.upgradeTimer = setTimeout(() => {
+      G.upgradeTimer = null;
+      if (G.kind === 'webgl2' && G.lost) {
+        G.attempts.push('lost@' + G.lostAt + ' still lost → 2D');
+        teardownGL(); start2D(); scheduleUpgrade(1500);
+      }
+    }, 1600);
+  }, false);
+  el.addEventListener('webglcontextrestored', () => {
+    G.lost = false;
+    if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+    try {
+      G.err = null;
+      if (initGLResources()) { G.kind = 'webgl2'; resize(); writeDiag(true); }
+      else { teardownGL(); start2D(); scheduleUpgrade(1500); }
+    } catch (e) { G.err = String((e && e.message) || e); try { teardownGL(); } catch (e2) {} start2D(); scheduleUpgrade(1500); }
+  }, false);
+}
+function teardownGL() {
+  const gl = G.gl;
+  G.gl = null; G.prog = {}; G.lost = false;
+  G.geoVao = null; G.geoBuf = null; G.triVao = null; G.fldTex = null; G.fldW = 0; G.fldH = 0;
+  try { if (gl) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } } catch (e) {}
+  G.rt = null; G.rtOK = false; G.pipe = 'none';
+  if (G.kind === 'webgl2') G.kind = 'none';
+}
+function tryWebGL() {
+  G.attemptN++;
+  G.lastTryAt = (typeof performance !== 'undefined' ? performance.now() : 0);
+  G.err = null; G.ctxErr = null;
+  const tRel = (((G.lastTryAt - G.startedAt) / 1000)).toFixed(1);
+  const attrs = [
+    { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false },
+    { alpha: false }, null
+  ];
+  let gl = null, el = null;
+  const why = [];
+  for (let i = 0; i < attrs.length && !gl; i++) {
+    const c = freshStage();
+    let g = null, msg = '';
+    const onErr = (e) => { msg = String((e && e.statusMessage) || 'creation error').slice(0, 120); };
+    c.addEventListener('webglcontextcreationerror', onErr, false);
+    try { g = attrs[i] ? c.getContext('webgl2', attrs[i]) : c.getContext('webgl2'); } catch (e) { msg = String((e && e.message) || e).slice(0, 120); }
+    c.removeEventListener('webglcontextcreationerror', onErr, false);
+    if (!g) { why.push('ctx' + i + ':' + (msg || 'null')); continue; }
+    let lost0 = false; try { lost0 = !!(g.isContextLost && g.isContextLost()); } catch (e) {}
+    if (lost0) { why.push('ctx' + i + ':lost@creation'); try { const lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {} continue; }
+    gl = g; el = c;
+  }
+  if (!gl) {
+    G.ctxErr = why.join(' | ');
+    G.attempts.push(tRel + 's ' + G.ctxErr);
+    if (G.attempts.length > 8) G.attempts.shift();
+    return false;
+  }
+  let hdrOk = false, hdrWhy = '';
+  try { hdrOk = !!gl.getExtension('EXT_color_buffer_float'); if (!hdrOk) hdrWhy = 'EXT_color_buffer_float absent'; }
+  catch (e) { hdrOk = false; hdrWhy = String((e && e.message) || e).slice(0, 80); }
+  G.hdr = hdrOk; G.hdrWhy = hdrOk ? null : hdrWhy;
+  const prev = cv, prevKind = G.kind;
+  G.gl = gl; G.lost = false; G.kind = 'webgl2';
+  cv = el;
+  let ok = false;
+  try { ok = initGLResources(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (!ok) {
+    G.attempts.push(tRel + 's gl:' + (G.err || 'programs failed'));
+    if (G.attempts.length > 8) G.attempts.shift();
+    cv = prev;
+    teardownGL();
+    G.kind = prevKind;
+    return false;
+  }
+  try {
+    if (prev && prev.parentNode) prev.parentNode.replaceChild(el, prev);
+    else if (document.body) document.body.insertBefore(el, document.body.firstChild);
+  } catch (e) {}
+  attachCtxListeners(el);
+  if (typeof attachCanvasPointer === 'function') attachCanvasPointer(el);
+  G.attempts.push(tRel + 's ok:' + G.pipe + (G.hdr ? '+hdr' : '+ldr'));
+  if (G.attempts.length > 8) G.attempts.shift();
+  try { resize(); } catch (e) {}
+  writeDiag(true);
+  return true;
+}
+function scheduleUpgrade(delay) {
+  if (G.kind === 'webgl2') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (G.upgradeTimer) return;
+  G.upgradeTimer = setTimeout(() => {
+    G.upgradeTimer = null;
+    if (G.kind !== 'canvas2d') return;
+    G.upgradeN = (G.upgradeN || 0) + 1;
+    let ok = false;
+    try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+    if (ok) { G.upgradeN = 0; S.fade = Math.max(S.fade || 0, 0.55); }
+    else scheduleUpgrade(Math.min(12000, Math.max(600, delay * 2)));
+  }, Math.max(0, delay || 0));
+}
+function initGL() {
+  if (G.kind === 'webgl2') return true;
+  let ok = false;
+  try { ok = tryWebGL(); } catch (e) { ok = false; G.err = String((e && e.message) || e); }
+  if (ok) return true;
+  start2D();
+  scheduleUpgrade(1200);
+  return false;
+}
+
+/* ═══════════════ sizing & adaptive resolution ═══════════════ */
+function computeIdeal() {
+  const mobile = S.w < 820;
+  const budget = mobile ? 1350000 : 1300000;
+  return clamp(Math.sqrt(budget / Math.max(1, S.w * S.h * S.dpr * S.dpr)), 0.60, 1.0);
+}
+function computeFloor(ideal) { return Math.min(ideal, 0.80); }
+function applyScale() {
+  if (G.kind !== 'webgl2') return;
+  const q = S.q, sc = q.fixed != null ? q.fixed : q.scale;
+  const bw = Math.max(2, Math.round(S.w * S.dpr * sc)), bh = Math.max(2, Math.round(S.h * S.dpr * sc));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; resizeRT(); }
+}
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  const stageH = Math.max(120, bot - top);
+  S.ui.top = top; S.ui.bot = bot;
+  S.ui.bw = S.w; S.ui.bh = stageH;
+  S.ui.cx = S.w / 2; S.ui.cy = (top + bot) / 2;
+  S.ui.stageH = stageH; S.ui.A = S.w / stageH;
+}
+/* keep the lattice in step with the layout: a different wide/narrow grid is re-seeded */
+function ensureGrid() {
+  const grid = layoutGrid(L.wide);
+  if (LBM.W === grid.W && LBM.H === grid.H && LBM.f) return false;
+  lbmAlloc(grid.W, grid.H);
+  fieldAlloc();
+  partClear();
+  return true;
+}
+function resize() {
+  S.w = Math.max(1, window.innerWidth);
+  S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S.aspect = S.w / S.h;
+  measureUI();
+  planLayouts();
+  ensureGrid();
+  if (G.kind === 'webgl2') {
+    const fresh = computeIdeal();
+    S.q.ideal = fresh; S.q.floor = computeFloor(fresh);
+    if (S.q.fixed == null) S.q.scale = clamp(S.q.auto ? Math.min(S.q.scale || fresh, fresh) : fresh, S.q.floor, fresh);
+    if (!S.q.scale) S.q.scale = fresh;
+    S.q.warm = Math.max(S.q.warm, 24); S.q.n = 0;
+    applyScale();
+    setView(cv.width / Math.max(1, S.w));
+  } else if (G.kind === 'canvas2d') { size2D(); fieldBind2D(); setView(FB.dpr); }
+  if (G.kind === 'canvas2d') { FB.block = 0; }
+}
+
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const reRange = $('#reRange'), reVal = $('#reVal'), dRange = $('#dRange'), dVal = $('#dVal');
+const dyeRange = $('#dyeRange'), dyeVal = $('#dyeVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const key = c.a + '|' + c.b;
+  if (key === capCache) return;
+  capCache = key;
+  noteMain.textContent = c.a;
+  noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  const re = Math.round(S.Re), D = Math.round(S.D);
+  const stT = LBM.stValid ? LBM.st.toFixed(3) : '—';
+  const stT2 = LBM.stValid ? LBM.st.toFixed(2) : '—';
+  const fT = LBM.stValid ? LBM.fHz.toFixed(2) : '—';
+  const ampT = LBM.clAmp > 0.01 ? '±' + LBM.clAmp.toFixed(2) : '—';
+  const cdT = LBM.cd > 0.05 ? LBM.cd.toFixed(2) : '—';
+  const clT = fnum(LBM.cl, 2);
+  let main = '', hint = '';
+  if (S.mode === 'shed') {
+    if (compact) main = 'Re <b>' + re + '</b> · St <b>' + stT2 + '</b> · Cl <b>' + clT + '</b>';
+    else main = 'SHED · Re <b>' + re + '</b> · St <b>' + stT + '</b> · f <b>' + fT + ' /s</b> · Cl <b>' + ampT + '</b> · Cd <b>' + cdT + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG CYLINDER · TAP TO PLACE';
+  } else if (S.mode === 'lift') {
+    const Tt = LBM.stValid ? (2 * LBM.halfP / KS_NAT).toFixed(1) + ' s' : '—';
+    if (compact) main = 'D <b>' + D + '</b> · f <b>' + fT + '</b> · Cl <b>' + clT + '</b>';
+    else main = 'LIFT · D <b>' + D + '</b> · f <b>' + fT + ' /s</b> · T <b>' + Tt + '</b> · St <b>' + stT + '</b> · Cl <b>' + ampT + '</b> · Cd <b>' + cdT + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG CYLINDER · TAP TO PLACE';
+  } else {
+    if (compact) main = 'CURTAIN <b>' + S.span.toFixed(2) + ' D</b> · St <b>' + stT2 + '</b>';
+    else main = 'DYE · CURTAIN <b>' + S.span.toFixed(2) + ' D</b> · Re <b>' + re + '</b> · St <b>' + stT + '</b> · f <b>' + fT + ' /s</b> · Cl <b>' + ampT + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG CYLINDER · TAP TO PLACE';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return;
+  hudCache = key;
+  hudInter.innerHTML = main;
+  hudHint.textContent = hint;
+}
+function modeParam() {
+  if (S.mode === 'lift') return vFromD(S.D);
+  if (S.mode === 'dye') return vFromSpan(S.span);
+  return vFromRe(S.Re);
+}
+function modeValText() {
+  if (S.mode === 'lift') return 'D ' + Math.round(S.D);
+  if (S.mode === 'dye') return S.span.toFixed(2) + ' D';
+  return 'Re ' + Math.round(S.Re);
+}
+function paintMainVal() {
+  const t = modeValText();
+  if (mainVal.textContent !== t) mainVal.textContent = t;
+  const v = Math.round(modeParam() * 100);
+  if (+mainRange.value !== v) { mainRange.value = v; setRangeFill(mainRange); }
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function paintDrawerUI() {
+  reRange.value = Math.round(S.Re); reVal.textContent = String(Math.round(S.Re)); setRangeFill(reRange);
+  dRange.value = Math.round(S.D); dVal.textContent = String(Math.round(S.D)); setRangeFill(dRange);
+  const dv = Math.round(vFromSpan(S.span) * 220 + 20);
+  dyeRange.value = String(dv); dyeVal.textContent = S.span.toFixed(2) + ' D'; setRangeFill(dyeRange);
+}
+function paintMainUI() {
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  hudCache = '';
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  paintMainUI();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => {
+    const on = b.dataset.mode === S.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  timeBtns.forEach((b) => {
+    const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  configureMainSlider();
+  paintDrawerUI();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+/* ── parameter setters ── */
+let lastGlassT = -9;
+function setRe(re, silent) {
+  re = clamp(Math.round(re), KS_RE_MIN, KS_RE_MAX);
+  const prev = S.Re;
+  if (re === prev) return S.Re;
+  S.Re = re;
+  lbmSetRe(re);
+  LBM.lastCrossStep = -1; LBM.halfs = []; LBM.crossN = 0; LBM.prevState = 0;
+  LBM.clAmp = 0; LBM.clMax = LBM.cl; LBM.clMin = LBM.cl; LBM.stValid = false;
+  if (!silent) {
+    if (prev < KS_RE_CRIT && re >= KS_RE_CRIT) SND.chord(0.028, 0, 0);
+    if (S.tau - lastGlassT > 0.10) { lastGlassT = S.tau; SND.glass(260 + re * 1.1, 0.022, 0, 0.35, 0); }
+  }
+  reRange.value = String(re); reVal.textContent = String(re); setRangeFill(reRange);
+  paintMainUI(); paintDrawerUI();
+  return S.Re;
+}
+function setD(d, silent) {
+  d = clamp(Math.round(d), KS_D_MIN, KS_D_MAX);
+  if (d === S.D) return S.D;
+  S.D = d;
+  LBM.D = d; LBM.R = d / 2;
+  lbmRebuildSolid();
+  lbmSetRe(S.Re);
+  /* new diameter → new beat: restart period measurement, keep the flow */
+  LBM.lastCrossStep = -1; LBM.halfs = []; LBM.crossN = 0; LBM.prevState = 0;
+  LBM.clAmp = 0; LBM.clMax = LBM.cl; LBM.clMin = LBM.cl; LBM.stValid = false;
+  if (!silent && S.tau - lastGlassT > 0.10) { lastGlassT = S.tau; SND.glass(220 + d * 9, 0.024, 0, 0.4, 0); }
+  dRange.value = String(d); dVal.textContent = String(d); setRangeFill(dRange);
+  paintMainUI(); paintDrawerUI();
+  return S.D;
+}
+function setSpan(sp, silent) {
+  sp = clamp(+sp || KS_SPAN_DEF, KS_SPAN_MIN, KS_SPAN_MAX);
+  if (Math.abs(sp - S.span) < 1e-6) return S.span;
+  S.span = sp;
+  if (!silent && S.tau - lastGlassT > 0.10) { lastGlassT = S.tau; SND.glass(300 + 60 * sp, 0.018, 0, 0.3, 0); }
+  paintMainUI(); paintDrawerUI();
+  return S.span;
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v;
+  syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.max(S.fade, 0.30);
+  S.drag.down = false; S.drag.id = null; S.drag.onCyl = false;
+  S.lastAct = performance.now();
+  SND.shift();
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI();
+  measureUI();
+  planLayouts();
+}
+function resetScene() {
+  LBM.cx = LBM.cx0; LBM.cy = LBM.cy0;
+  LBM.D = S.D; LBM.R = S.D / 2;
+  lbmRebuildSolid();
+  lbmSetRe(S.Re);
+  lbmSeedStreet();
+  partClear();
+  LBM.hist = [];
+  S.fade = Math.max(S.fade, 0.30);
+  S.lastAct = performance.now();
+  syncUI(); measureUI(); planLayouts();
+  SND.shift();
+}
+function resetAll() {
+  S.Re = DEF.Re; S.D = DEF.D; S.span = DEF.span; S.timeScale = DEF.timeScale; S.note = DEF.note;
+  LBM.D = S.D; LBM.R = S.D / 2; LBM.cx = LBM.cx0; LBM.cy = LBM.cy0;
+  lbmRebuildSolid();
+  lbmSetRe(S.Re);
+  lbmSeedStreet();
+  partClear();
+  LBM.hist = [];
+  S.fade = Math.max(S.fade, 0.30);
+  syncUI(); measureUI(); planLayouts();
+  SND.shift();
+}
+
+/* ═══════════════ pointer interactions: drag the cylinder through the flow, tap to place it ═══════════════ */
+function cylScreen() {
+  return {
+    x: L.fx + (LBM.cx + 0.5) * L.fw / LBM.W,
+    y: L.fy + (LBM.H - 1 - LBM.cy + 0.5) * L.fh / LBM.H,
+    r: LBM.R * L.fw / LBM.W
+  };
+}
+function inField(sx, sy) {
+  return sx >= L.fx - 10 && sx <= L.fx + L.fw + 10 && sy >= L.fy - 10 && sy <= L.fy + L.fh + 10;
+}
+function pickCylinder(sx, sy) {
+  if (!inField(sx, sy)) return false;
+  const c = cylScreen(), dx = sx - c.x, dy = sy - c.y;
+  return Math.hypot(dx, dy) <= Math.max(c.r + 13, 24);
+}
+function moveCylinderTo(sx, sy, grabbed) {
+  const lx = (sx - L.fx) / L.fw * LBM.W, ly = LBM.H - 1 - (sy - L.fy) / L.fh * LBM.H;
+  let cx = grabbed ? lx + S.drag.gx : lx, cy = grabbed ? ly + S.drag.gy : ly;
+  cx = clamp(cx, LBM.W * 0.17, LBM.W * 0.54);
+  const pad = LBM.D * 1.7;
+  cy = clamp(cy, pad, LBM.H - pad);
+  if (Math.abs(cx - LBM.cx) < 0.35 && Math.abs(cy - LBM.cy) < 0.35) return false;
+  LBM.cx = cx; LBM.cy = cy;
+  lbmRebuildSolid();
+  LBM.lastCrossStep = -1; LBM.halfs = []; LBM.crossN = 0; LBM.prevState = 0;
+  LBM.clAmp = 0; LBM.clMax = LBM.cl; LBM.clMin = LBM.cl; LBM.stValid = false;
+  hudCache = '';
+  S.lastAct = performance.now();
+  return true;
+}
+function doTap(sx, sy) {
+  if (!inField(sx, sy)) return false;
+  const lx = (sx - L.fx) / L.fw * LBM.W, ly = LBM.H - 1 - (sy - L.fy) / L.fh * LBM.H;
+  let cx = clamp(lx, LBM.W * 0.17, LBM.W * 0.54);
+  const pad = LBM.D * 1.7;
+  let cy = clamp(ly, pad, LBM.H - pad);
+  LBM.cx = cx; LBM.cy = cy;
+  lbmRebuildSolid();
+  LBM.lastCrossStep = -1; LBM.halfs = []; LBM.crossN = 0; LBM.prevState = 0;
+  LBM.clAmp = 0; LBM.clMax = LBM.cl; LBM.clMin = LBM.cl; LBM.stValid = false;
+  S.tapN++; S.lastTapT = S.tau; S.lastAct = performance.now();
+  hudCache = '';
+  if (SND.on) SND.glass(430 + 2.2 * cy, 0.038, clamp((sx - S.w * 0.5) / S.w * 1.2, -0.8, 0.8), 0.65, 0);
+  return true;
+}
+const ptr = S.ptr, DR = S.drag;
+let lastDragSnd = -9;
+function attachCanvasPointer(el) {
+  if (!el || el.__ksPtr) return;
+  el.__ksPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.lx = e.clientX; DR.ly = e.clientY; DR.x0 = e.clientX; DR.y0 = e.clientY;
+    DR.t0 = performance.now(); DR.lastMoveReal = DR.t0; DR.moved = 0;
+    DR.onCyl = pickCylinder(e.clientX, e.clientY);
+    if (DR.onCyl) {
+      const lx = (e.clientX - L.fx) / L.fw * LBM.W, ly = LBM.H - 1 - (e.clientY - L.fy) / L.fh * LBM.H;
+      DR.gx = LBM.cx - lx; DR.gy = LBM.cy - ly;
+    }
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true; ptr.touch = e.pointerType === 'touch';
+    S.touchSticky = e.pointerType === 'touch';
+    S.lastAct = DR.t0;
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (e.pointerType === 'mouse' && !DR.down) S.touchSticky = false;
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const nowR = performance.now();
+      if (DR.moved > 5 && DR.onCyl) {
+        if (moveCylinderTo(e.clientX, e.clientY, true)) {
+          if (SND.on && S.tau - lastDragSnd > 0.16) {
+            lastDragSnd = S.tau;
+            SND.swirl(0.030, 420 + Math.random() * 260, 1300 + Math.random() * 700, 0.26, clamp((e.clientX - S.w * 0.5) / S.w * 1.2, -0.8, 0.8));
+          }
+        }
+        S.lastAct = nowR;
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY; DR.lastMoveReal = nowR;
+    } else if (!DR.down && e.pointerType === 'mouse') {
+      ptr.active = true; S.lastAct = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null; DR.onCyl = false;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; }
+  });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; DR.onCyl = false; });
+
+function nudgeMain(delta) {
+  let v = clamp01(modeParam() + delta);
+  if (S.mode === 'lift') setD(dFromV(v));
+  else if (S.mode === 'dye') setSpan(spanFromV(v));
+  else setRe(reFromV(v));
+  paintMainUI();
+  S.lastAct = performance.now();
+}
+function nudgeRe(delta) {
+  setRe(clamp(Math.round(S.Re) + delta, KS_RE_MIN, KS_RE_MAX));
+  S.lastAct = performance.now();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  if (S.mode === 'lift') setD(dFromV(v));
+  else if (S.mode === 'dye') setSpan(spanFromV(v));
+  else setRe(reFromV(v));
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  S.lastAct = performance.now();
+});
+reRange.addEventListener('input', () => { setRe(+reRange.value); S.lastAct = performance.now(); });
+dRange.addEventListener('input', () => { setD(+dRange.value); S.lastAct = performance.now(); });
+dyeRange.addEventListener('input', () => {
+  const v = clamp((+dyeRange.value - 20) / 220, 0, 1);
+  setSpan(spanFromV(v));
+  paintMainUI();
+  S.lastAct = performance.now();
+});
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('shed');
+  else if (e.key === '2') setMode('lift');
+  else if (e.key === '3') setMode('dye');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) nudgeRe(up ? 4 : -4);
+    else nudgeMain(up ? stp : -stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt;
+  S.T += dt;
+  S.tau += dt * S.timeScale;
+
+  if (S.touchSticky && !DR.down && (performance.now() - S.lastAct) > 6500) S.touchSticky = false;
+  const warming = LBM.warmLeft > 0;
+  if (!warming) {
+    if (S.fade > 0.001) S.fade *= Math.exp(-dt * 4.6); else S.fade = 0;
+  }
+
+  if (G.kind === 'webgl2' && S.q.auto && S.q.fixed == null) {
+    const q = S.q;
+    if (q.warm > 0) { q.warm--; q.ema = 16; q.n = 0; }
+    else {
+      q.ema += (Math.min(raw, 0.10) * 1000 - q.ema) * 0.15;
+      q.n++;
+      if (q.n >= 12) {
+        q.n = 0;
+        if (q.ema > 40) { if (q.scale > q.floor + 1e-4) { q.scale = Math.max(q.floor, q.scale * 0.86); applyScale(); } }
+        else if (q.ema < 24 && q.scale < q.ideal - 1e-4) { q.scale = Math.min(q.ideal, q.scale * 1.06); applyScale(); }
+      }
+    }
+  }
+
+  setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+  const tF0 = performance.now();
+  if (warming) {
+    /* fast-forward the seeded street before the first reveal: the stage stays dark meanwhile */
+    const wb = clamp(raw * 1000 * 0.72, 10, 60);
+    lbmWarm(wb);
+    if (LBM.warmLeft <= 0) S.fade = Math.max(S.fade, 0.85);
+    S.ready = true;
+    frameN++;
+    SND.frame(dt);
+    return;
+  } else {
+    const need = dt * S.timeScale * KS_NAT + (LBM.stepAcc || 0);
+    let n = Math.floor(need);
+    LBM.stepAcc = need - n;
+    if (n > 130) n = 130;
+    if (n > 0) {
+      for (let k = 0; k < n; k++) lbmStep();
+      lbmMeasure(n);
+      partStep(n);
+    }
+  }
+  dlBegin();
+  buildScene();
+  const tF1 = performance.now();
+  if (G.kind === 'webgl2') drawGL(); else if (G.kind === 'canvas2d') paint2D();
+  const tF2 = performance.now();
+  FB.tStep = FB.tStep == null ? (tF1 - tF0) : FB.tStep * 0.9 + (tF1 - tF0) * 0.1;
+  FB.tPaint = FB.tPaint == null ? (tF2 - tF1) : FB.tPaint * 0.9 + (tF2 - tF1) * 0.1;
+  FB.rawMs = raw * 1000;
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 5 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+  if (frameN % 10 === 0) writeDiag(false);
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode');
+    if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('re')) S.Re = clamp(Math.round(+qs.get('re')), KS_RE_MIN, KS_RE_MAX);
+    if (qs.has('d')) S.D = clamp(Math.round(+qs.get('d')), KS_D_MIN, KS_D_MAX);
+    if (qs.has('span')) S.span = clamp(+qs.get('span'), KS_SPAN_MIN, KS_SPAN_MAX);
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.has('q')) S.q.fixed = clamp(+qs.get('q'), 0.2, 1);
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.dpr = Math.min(window.devicePixelRatio || 1, 2); S.aspect = S.w / S.h;
+S.q.ideal = computeIdeal(); S.q.floor = computeFloor(S.q.ideal); S.q.scale = S.q.fixed != null ? S.q.fixed : S.q.ideal; S.q.warm = 30;
+measureUI();
+planLayouts();
+ensureGrid();
+initGL();
+attachCanvasPointer(cv);
+applyScale();
+if (G.kind === 'canvas2d') { size2D(); fieldBind2D(); setView(FB.dpr); }
+setView(G.kind === 'webgl2' ? (cv.width / Math.max(1, S.w)) : (G.kind === 'canvas2d' ? FB.dpr : 1));
+/* reflect any query values through the setters so the lattice matches */
+LBM.D = S.D; LBM.R = S.D / 2; lbmRebuildSolid(); lbmSetRe(S.Re);
+syncUI();
+measureUI();
+planLayouts();
+writeDiag(true);
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); capCache = ''; hudCache = ''; });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  S.q.warm = Math.max(S.q.warm, 20); S.q.n = 0; lastNow = performance.now();
+  if (G.kind === 'canvas2d') { G.upgradeN = 0; if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; } scheduleUpgrade(250); }
+  else if (G.kind === 'webgl2' && G.lost) {
+    G.attempts.push('lost@' + G.lostAt + ' → retry on visible'); teardownGL(); start2D(); scheduleUpgrade(400);
+  }
+});
+window.addEventListener('pointerdown', () => {
+  if (G.kind !== 'canvas2d') return;
+  if ((G.upgradeN || 0) >= 6) return;
+  if (performance.now() - (G.lastTryAt || 0) < 3000) return;
+  if (G.upgradeTimer) { clearTimeout(G.upgradeTimer); G.upgradeTimer = null; }
+  scheduleUpgrade(80);
+}, true);
+lastNow = performance.now();
+requestAnimationFrame(frame);
+setTimeout(() => { S.fade = Math.max(S.fade, 0.7); }, 60);
+
+/* ═══════════════ on-device diagnostics ═══════════════ */
+function rendererDiag(extra) {
+  let glRenderer = null;
+  try { if (G.gl) { const d = G.gl.getExtension('WEBGL_debug_renderer_info'); glRenderer = d ? G.gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : null; } } catch (e) {}
+  const o = {
+    v: 1, at: new Date().toISOString(), t: +(performance.now() / 1000).toFixed(1),
+    kind: G.kind, pipe: G.pipe, err: G.err ? String(G.err).slice(0, 300) : null, ctxErr: G.ctxErr || null,
+    hdr: !!G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+    programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+    attempts: (G.attempts || []).slice(-8), attemptN: G.attemptN || 0,
+    w: S.w, h: S.h, dpr: S.dpr, dprRaw: window.devicePixelRatio || 1, bw: cv ? cv.width : 0, bh: cv ? cv.height : 0,
+    scale: +(S.q.scale || 0).toFixed(3), lost: !!G.lost,
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames } : null,
+    gl: glRenderer, ua: (navigator.userAgent || '').slice(0, 200)
+  };
+  if (extra) Object.assign(o, extra);
+  return o;
+}
+function writeDiag(force) {
+  try {
+    const o = rendererDiag();
+    const sig = [o.kind, o.pipe, o.err, o.ctxErr, o.hdr, o.bw, o.bh, o.attemptN, o.lost].join('|');
+    if (!force && sig === DIAG.sig) return;
+    DIAG.sig = sig;
+    localStorage.setItem(DIAG.key, JSON.stringify(o));
+  } catch (e) {}
+}
+
+/* ═══════════════ quiet debug handle ═══════════════ */
+function getState() {
+  let alive = 0;
+  if (PART.alive) for (let i = 0; i < PART.n; i++) if (PART.alive[i]) alive++;
+  const rectC = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  return {
+    mode: S.mode, Re: S.Re, D: S.D, span: +S.span.toFixed(3), timeScale: S.timeScale, note: S.note, frameN: frameN,
+    tau: +S.tau.toFixed(3), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready, dpr: S.dpr, w: S.w, h: S.h,
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    read: { wind: +S.read.wind.toFixed(3), tone: +S.read.tone.toFixed(3), pulse: +S.read.pulse.toFixed(3) },
+    ptr: { x: ptr.x, y: ptr.y, over: ptr.over, active: ptr.active },
+    tapN: S.tapN, sound: SND.describe(),
+    renderer: {
+      kind: G.kind, pipe: G.pipe, lost: G.lost, err: G.err, hdr: G.hdr, hdrFallback: !!G.hdrFallback, hdrWhy: G.hdrWhy || null,
+      ctxErr: G.ctxErr || null, attempts: (G.attempts || []).slice(-6), attemptN: G.attemptN || 0,
+      programs: Object.keys(G.prog).filter((k) => !!G.prog[k]),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, scale: S.q.scale, ideal: S.q.ideal, floor: S.q.floor, fixed: S.q.fixed, ema: S.q.ema, warm: S.q.warm
+    },
+    fb: G.kind === 'canvas2d' ? { block: FB.block, bw: FB.w, bh: FB.h, gw: FB.gw, gh: FB.gh, frames: FB.frames, fldW: FB.fld ? FB.fld.width : 0, fldH: FB.fld ? FB.fld.height : 0, tA: FB.tA == null ? null : +FB.tA.toFixed(1), tB: FB.tB == null ? null : +FB.tB.toFixed(1), tC: FB.tC == null ? null : +FB.tC.toFixed(1) } : null,
+    dl: {
+      ribbons: DL.nR, points: DL.nP, dots: DL.nD,
+      tStep: FB.tStep == null ? null : +FB.tStep.toFixed(2), tPaint: FB.tPaint == null ? null : +FB.tPaint.toFixed(2), rawMs: FB.rawMs == null ? null : +FB.rawMs.toFixed(1)
+    },
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), p1: rectC(L.p1), p2: rectC(L.p2), stage: { y: +S.ui.top.toFixed(1), h: +S.ui.stageH.toFixed(1) } },
+    lbm: {
+      W: LBM.W, H: LBM.H, D: LBM.D, R: LBM.R, cx: +LBM.cx.toFixed(1), cy: +LBM.cy.toFixed(1), cx0: LBM.cx0, cy0: LBM.cy0,
+      Re: LBM.Re, nu: +LBM.nu.toFixed(5), tau: +LBM.tau.toFixed(4), omega: +LBM.omega.toFixed(4),
+      nStep: LBM.nStep, warmLeft: LBM.warmLeft, cl: +LBM.cl.toFixed(3), cd: +LBM.cd.toFixed(3), clAmp: +LBM.clAmp.toFixed(3),
+      st: +LBM.st.toFixed(4), fHz: +LBM.fHz.toFixed(4), halfP: +LBM.halfP.toFixed(1), crossN: LBM.crossN,
+      stValid: LBM.stValid, stAge: +LBM.stAge.toFixed(2), probeX: LBM.probeX, probeY: LBM.probeY,
+      histN: LBM.hist.length, histLast: LBM.hist.slice(-3).map((e) => ({ re: e.re, st: +e.st.toFixed(4), d: e.d })),
+      traceN: LBM.trace.length, partsN: PART.n, partsAlive: alive, span: S.span
+    }
+  };
+}
+
+window.__KS = {
+  S: S, DL: DL, G: G, SND: SND, LBM: LBM, L: L, PART: PART, FB: FB, FIELD: FIELD, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, moveCylinderTo: moveCylinderTo,
+  setRe: function (v, silent) { setRe(v, silent !== false); syncUI(); return S.Re; },
+  setD: function (v, silent) { setD(v, silent !== false); syncUI(); return S.D; },
+  setSpan: function (v, silent) { setSpan(v, silent !== false); syncUI(); return S.span; },
+  setCylinder: function (cx, cy) { LBM.cx = clamp(cx, LBM.W * 0.17, LBM.W * 0.54); LBM.cy = clamp(cy, LBM.D * 1.7, LBM.H - LBM.D * 1.7); lbmRebuildSolid(); return [LBM.cx, LBM.cy]; },
+  setQuality: function (q) { if (q == null) { S.q.fixed = null; S.q.ema = 16; S.q.n = 0; } else { S.q.fixed = clamp(+q, 0.2, 1); } applyScale(); return S.q.fixed; },
+  setAutoQ: function (on) { S.q.auto = !!on; S.q.fixed = null; if (on) { S.q.ema = 16; S.q.n = 0; S.q.warm = 20; } return S.q.auto; },
+  constants: { U0: KS_U0, NAT: KS_NAT, RE_MIN: KS_RE_MIN, RE_MAX: KS_RE_MAX, RE_CRIT: KS_RE_CRIT, D_MIN: KS_D_MIN, D_MAX: KS_D_MAX, SPAN_MIN: KS_SPAN_MIN, SPAN_MAX: KS_SPAN_MAX, WARM: KS_WARM },
+  diag: function () { return rendererDiag(); }, writeDiag: writeDiag, tryWebGL: tryWebGL
+};
+
+})();
+</script>
+</body>
+</html>
