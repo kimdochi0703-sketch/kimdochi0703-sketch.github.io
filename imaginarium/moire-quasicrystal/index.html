@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>32 · 두 겹의 무늬 · Moiré Quasicrystal — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 32 · 두 겹의 무늬 (Moiré Quasicrystal) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 같은 육각 격자 두 장을 비틀어 겹치면 어긋난 만큼 큰 무늬가 흐르고, 30°에서 12겹 대칭의 준결정이 된다. 비틀림(TWIST), 간격이 다른 두 눈금의 박동(BEAT), 회절 봉우리(FOURIER) 세 모드.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/moire-quasicrystal/">
+<meta property="og:title" content="32 · 두 겹의 무늬 · Moiré Quasicrystal — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="비틀어 겹친 두 육각 격자 — 30°에서 12겹 대칭 준결정이 되는 무늬(TWIST), 간격이 다른 두 눈금의 박동(BEAT), 회절 봉우리(FOURIER).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/moire-quasicrystal/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="32 · 두 겹의 무늬 · Moiré Quasicrystal — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="비틀어 겹친 두 육각 격자 — 30°에서 12겹 대칭 준결정이 되는 무늬(TWIST), 간격이 다른 두 눈금의 박동(BEAT), 회절 봉우리(FOURIER).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/moire-quasicrystal/#page", "url": "https://studio-ezy.com/imaginarium/moire-quasicrystal/", "name": "32 · 두 겹의 무늬 · Moiré Quasicrystal — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 32 · Moiré Quasicrystal — an interactive work by Lee Ji Hwan. Two identical hexagonal line gratings (three families of parallel lines, normal directions 90°, 150°, 210°, spacing h = a·√3/2) are laid over each other; twisting the upper layer by θ makes the difference wave k_A − k_B of the two lattices, with |q| = 2k·sin(θ/2), and a superlattice of period Λ = a/(2·sin(θ/2)). At θ = 30° the 36 difference vectors collapse onto one ring of radius 0.518k with twelve peaks spaced 30° apart — a dodecagonal quasicrystal, the same rotational order reported for 30°-twisted bilayer graphene (Ahn et al., Science 2018); near 1.1° lies the first magic angle of twisted bilayer graphene (Cao et al., Nature 2018). Three modes: TWIST (the two lattices in real space, with a computed diffraction map and the Λ(θ) law), BEAT (two one-dimensional gratings of pitch a and a(1+δ) whose beat period Λ = a(1+δ)/δ is read from the intensity envelope), FOURIER (the diffraction map in full and a polar plot of the first-order moiré peaks, which shows when the 12 peaks line up). Sound: two low tones f and f + b whose beat b follows the moiré wavenumber, so the spatial beat is heard as an acoustic beat.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 32 — 두 겹의 무늬 / MOIRÉ QUASICRYSTAL
+   격자 볼츠만(D2Q9)으로 푼 가상의 풍동. 같은 육각 선 격자 두 장을 비틀어 겹친다. 30°에서 12겹 대칭의 준결정.
+   · TWIST   — 두 격자의 겹침, DIFFRACTION 지도, Λ(θ) 곡선, TWIST θ 슬라이더
+   · BEAT    — 눈금 간격 a와 a(1+δ)의 박동, Λ = a(1+δ)/δ, PITCH δ 슬라이더
+   · FOURIER — 회절 지도 전면, 첫 고리 봉우리의 폴라 그림, TWIST θ 슬라이더
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+</style>
+
+</head>
+
+<body data-mode="twist">
+<canvas id="stage" aria-label="IMAGINARIUM 32 — 두 겹의 무늬 · Moiré Quasicrystal 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">32 · 두 겹의 무늬 · MOIRÉ QUASICRYSTAL</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="twist" aria-selected="true"><span class="sn">TWIST</span><span class="sm">두 겹의 비틀림 · 실공간</span></button>
+      <button class="shape" type="button" role="tab" data-mode="beat" aria-selected="false"><span class="sn">BEAT</span><span class="sm">눈금의 맥박 · 간격차</span></button>
+      <button class="shape" type="button" role="tab" data-mode="fourier" aria-selected="false"><span class="sn">FOURIER</span><span class="sm">회절 · 12겹 대칭</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">TWIST θ</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="65" aria-label="비틀림 각도">
+        <output id="mainVal" class="val" for="mainRange">30.0°</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>시간 팽창 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 팽창 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote">두 겹이 아주 천천히 미끄러지는 숨의 빠르기다. 자연 시간 1초에 위층이 격자 간격의 0.3배를 오가며, 무늬 전체가 그만큼 흘러간다. 소리의 박동도 이 시간을 함께 따른다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>비틀림 <span class="unit">TWIST</span><span class="sub">θ 0.1 – 60°</span></h3>
+      <div class="crow">
+        <span class="clab">θ</span>
+        <input id="twRange" class="rng" type="range" min="1" max="600" step="1" value="300" aria-label="비틀림 각도">
+        <span class="cval" id="twVal">30.0°</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnMagic" class="tbtn" type="button">1.1° 마법 각</button>
+        <button id="btnQuasi" class="tbtn" type="button">30° 준결정</button>
+      </div>
+      <p class="dnote">위층 격자를 아래층에 대해 비튼 각도다. 두 겹의 차이 파동 k<sub>A</sub> − k<sub>B</sub>의 크기는 |q| = 2k·sin(θ/2)이고, 무늬의 주기는 Λ = a/(2 sin(θ/2))다. 30°에서 36개의 차 벡터가 한 고리(0.518k)에 모여 30° 간격의 봉우리 12개가 된다 — 30° 비틀린 그래핀 이중층이 실제로 이런 12겹 준결정을 이룬다(Ahn et al., Science 2018). 1.1° 부근은 그래핀 이중층의 첫 마법 각으로, 그곳의 무늬 주기는 52a나 된다(Cao et al., Nature 2018). 화면을 끌어 위층을 직접 돌릴 수도 있다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>간격 차 <span class="unit">PITCH</span><span class="sub">δ 0.2 – 20%</span></h3>
+      <div class="crow">
+        <span class="clab">δ</span>
+        <input id="dpRange" class="rng cool" type="range" min="0" max="1000" step="1" value="500" aria-label="간격 차">
+        <span class="cval" id="dpVal">6.0%</span>
+      </div>
+      <p class="dnote">BEAT 모드에서 위층 눈금의 간격을 아래층보다 δ만큼 넓히는 값이다. 간격 a와 a(1+δ)인 두 줄 겹의 위상 차가 한 바퀴(2π)가 되는 거리가 박동 주기 Λ = a(1+δ)/δ다. δ를 절반으로 줄이면 무늬는 두 배로 커진다 — 무늬는 어긋남을 확대하는 렌즈 같은 것이다. 화면을 끌면 위층을 옆으로 밀 수 있다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>격자 간격 <span class="unit">LATTICE</span><span class="sub">a 16 – 64 px</span></h3>
+      <div class="crow">
+        <span class="clab">a</span>
+        <input id="aRange" class="rng" type="range" min="16" max="64" step="1" value="38" aria-label="격자 간격">
+        <span class="cval" id="aVal">38 px</span>
+      </div>
+      <p class="dnote">한 격자의 선 사이 간격 a(화면 픽셀)다. 세 가족의 평행선은 간격 h = a·√3/2로 법선 방향 90°, 150°, 210°를 향하고, 무늬의 실제 크기 Λ는 a에 비례해 커지거나 작아진다. 회절 지도는 a를 격자 단위로 재기 때문에 a를 바꾸어도 모양이 그대로다.</p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 위층의 비틀림·밀림·간격 차를 제자리로 돌린다. 전체 초기화는 시간 배율·격자 간격·해설까지 모두 되돌린다.</p>
+    </section>
+
+    <p class="dnote"><b>공통</b> — 같은 육각 선 격자 두 장을 겹친다. 한 장은 법선 방향 90°, 150°, 210°의 평행선 세 가족으로 된 삼각 격자이고 선 간격은 h = a·√3/2다(청동빛). 다른 한 장은 같은 격자를 중심 둘레로 θ만큼 비틀고(상아빛) 자연 시간에 맞춰 아주 조금씩 미끄러뜨린 것이다. 두 격자의 기본 파동 벡터 k<sub>A</sub>, k<sub>B</sub>(|k| = 4π/(a√3), 길이를 1로 재면 1.1547/a)의 차 k<sub>A</sub> − k<sub>B</sub>가 모아 놓은 낮은 진동수의 파동이 눈에 보이는 무늬다. 그 크기는 |q| = 2k·sin(θ/2), 주기는 Λ = a/(2 sin(θ/2))다. θ = 30°에서 차 벡터 36개는 반지름 0.518k의 한 고리 위 30° 간격 열두 자리로 모이고(12겹 대칭), 20°에서는 0.347k와 0.684k 두 고리로 갈라진다(6 + 6). 회절 지도는 이 36개의 차 벡터(+ 합 벡터) 자리에 폭 0.045k의 봉우리를 그린 것이고, 봉우리 수와 각도 간격은 매번 수치로 세어 「12-fold」인지 「6 + 6」인지 판정한다. <b>TWIST</b> — 두 격자의 겹침을 보고 오른쪽 위 회절 지도와 아래 Λ(θ) 곡선으로 주기와 대칭을 읽는다. TWIST 슬라이더(0.1–60°)를 움직이거나 화면을 끌어 위층을 돌린다. 30° 근처에서 「12-FOLD QUASICRYSTAL」 표시가 뜨고, 1.1° 근처에서 「MAGIC ANGLE」 표시와 함께 Λ가 52a까지 커진다. 탭하면 30°와 1.1°를 오간다. <b>BEAT</b> — 눈금 간격이 a와 a(1+δ)로 다른 두 1차원 줄 겹을 맞댄다. 두 겹의 기본 파동의 위상 차가 2π가 되는 거리마다 한 줄기의 밝은 띠가 서고, 그 간격 Λ = a(1+δ)/δ를 아래 단면 곡선 I(x)의 봉우리 사이에서 실제로 잰다. PITCH δ 슬라이더(0.2–20%)로 간격 차를 바꾸고 화면을 끌어 위층을 민다. 탭하면 δ 6%와 1%를 오간다. <b>FOURIER</b> — 회절 지도를 화면 가득 펼쳐 본다. 오른쪽 폴라 그림은 첫 번째 고리의 봉우리 각도를 그린 것으로, 30°에서만 열두 점이 30° 간격으로 나란히 서고 다른 각도에서는 두 육각형으로 갈라진다. TWIST 슬라이더와 드래그로 각도를 바꾼다. 소리는 두 저음(f = 130.8 Hz와 f + b)이고, 그 차이 b를 무늬의 파수 |q|에 비례하게 두었다 — 두 겹이 만드는 공간의 박동을 그대로 귀의 박동으로 옮긴 것이다. 방향키로 슬라이더를, Shift+방향키로 비틀림을, 1·2·3으로 모드를, S로 소리를 오간다.</p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOIRÉ QUASICRYSTAL ENGINE — two identical hexagonal line gratings, one twisted
+   by θ over the other. The beat of their fundamental waves k_A − k_B has
+   |q| = 2k·sin(θ/2) and period Λ = a / (2 sin(θ/2)). At θ = 30° the 36 difference
+   vectors collapse onto one ring (0.518 k) with twelve peaks 30° apart: a
+   dodecagonal quasicrystal — the rotational order of 30°-twisted bilayer graphene
+   (Ahn et al., Science 2018). Near 1.1° lies graphene's first magic angle (Cao
+   et al., Nature 2018).
+   · TWIST   — the two lattices (real space), DIFFRACTION map + Λ(θ) curve
+   · BEAT    — two 1-D combs of pitch a and a(1+δ): Λ = a(1+δ)/δ, read off I(x)
+   · FOURIER — the diffraction map full-frame + polar plot of the first ring
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PI = Math.PI, TAU = PI * 2;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (x) => (x < 0 ? 0 : (x > 1 ? 1 : x));
+const smooth01 = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const SQ3 = Math.sqrt(3);
+const RAD = PI / 180;
+
+const A_MIN = 16, A_MAX = 64, A_DEF = 38;                 // lattice constant a (CSS px)
+const TW_MIN = 0.1, TW_MAX = 60, TW_DEF = 30;             // twist θ (deg)
+const DL_MIN = 0.002, DL_MAX = 0.20, DL_DEF = 0.06;       // pitch mismatch δ
+const MAGIC = 1.1, QUASI = 30;
+const K0 = 2 / SQ3;                                        // |k| in cycles per a  (= 4π/(a√3) rad)
+const MODES = ['twist', 'beat', 'fourier'];
+const DEF = { mode: 'twist', tw: TW_DEF, delta: DL_DEF, a: A_DEF, timeScale: 1, note: true };
+
+const S = {
+  mode: DEF.mode, tw: DEF.tw, delta: DEF.delta, a: DEF.a, timeScale: DEF.timeScale, note: DEF.note,
+  slide: 0, shiftPx: 0, T: 0, tau: 0, fade: 0, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  drag: { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, touch: false, aPrev: 0, acc: 0, tw0: 0, slide0: 0 },
+  ptr: { x: -999, y: -999, over: false, active: false },
+  lastAct: -99, tapN: 0,
+  read: { beat: 1.0, lvl: 0.7 }
+};
+
+const twFromV = (v) => TW_MIN + (TW_MAX - TW_MIN) * Math.pow(clamp01(v), 1.6);
+const vFromTw = (t) => Math.pow(clamp01((t - TW_MIN) / (TW_MAX - TW_MIN)), 1 / 1.6);
+const dlFromV = (v) => DL_MIN * Math.pow(DL_MAX / DL_MIN, clamp01(v));
+const vFromDl = (d) => clamp01(Math.log(clamp(d, DL_MIN, DL_MAX) / DL_MIN) / Math.log(DL_MAX / DL_MIN));
+
+/* ═══════════════ captions (~300 chars) ═══════════════ */
+const CAPS = {
+  twist: {
+    a: '같은 육각 격자 두 장을 비틀어 겹치면, 어긋난 만큼이 천천히 흐르는 큰 무늬를 만든다. 30°에서 그 무늬는 12겹 대칭의 준결정이 된다.',
+    b: '두 겹의 차이 파동 kA − kB는 |q| = 2k·sin(θ/2)의 고리를 만들고, 무늬의 주기는 Λ = a/(2 sin(θ/2))다. 36개의 차 벡터는 θ = 30°에서 반지름 0.518k 한 고리에 모여 30° 간격의 봉우리 12개가 된다 — 30° 비틀린 그래핀 이중층이 실제로 12겹 준결정을 이룬다(Ahn et al., Science 2018). 1.1° 부근은 그래핀의 첫 마법 각이고(Cao et al., Nature 2018), 그곳의 Λ는 52a다.'
+  },
+  beat: {
+    a: '눈금 간격이 조금 다른 겹을 맞대면, 어긋남이 한 바퀴 쌓일 때마다 큰 띠 하나가 나타난다 — 무늬는 어긋남을 확대하는 렌즈처럼 보인다.',
+    b: '간격 a와 a(1+δ)인 두 줄 겹의 위상 차가 2π가 되는 거리가 박동 주기 Λ = a(1+δ)/δ다. δ 6%에서 Λ는 16.9a, δ 1%에서는 101a — 화면 폭의 몇 배가 되어 한 줄기도 들지 않는다. 아래 단면 곡선 I(x)의 봉우리 사이를 재어 Λ를 실제로 읽는다. 화면을 끌면 위층 눈금이 옆으로 미끄러지고 띠가 따라 흐른다.'
+  },
+  fourier: {
+    a: '빛을 쪼개면 두 겹의 무늬는 무수한 봉우리로 흩어진다. 30°에서 그 봉우리 열두 개가 한 고리에 30° 간격으로 나란히 선다.',
+    b: '두 겹의 기본 파동 벡터 kA, kB의 차 kA − kB가 회절 봉우리를 만든다. θ = 30°에서는 36개의 차 벡터가 반지름 0.518k 한 고리에 12개로 겹치고(12겹 대칭), 20°에서는 0.347k와 0.684k 두 고리로 갈라진다(6 + 6). 왼쪽 실제 무늬와 오른쪽 폴라 그림을 함께 보면 열두 점이 한 고리에 나란히 서는 순간이 보인다.'
+  }
+};
+const NOTE_LABEL = { twist: 'TWIST θ', beat: 'PITCH δ', fourier: 'TWIST θ' };
+const NOTE_ARIA = { twist: '비틀림 각도', beat: '간격 차', fourier: '비틀림 각도' };
+
+/* ═══════════════ measured quantities (diffraction peaks of k_A − k_B) ═══════════════ */
+const MEAS = { lam: 1.932, q: 0.5176, shellN: 12, shellR: 0.5176, fold: 12, foldTxt: '12-FOLD', angles: [], peaks: [], beatPx: 0, beatN: 0, peaksX: [] };
+
+function buildPeaks() {
+  const th = S.tw;
+  const A = [], B = [];
+  for (let i = 0; i < 6; i++) { const a = (90 + 60 * i) * RAD; A.push([Math.cos(a), Math.sin(a)]); const b = (90 + 60 * i + th) * RAD; B.push([Math.cos(b), Math.sin(b)]); }
+  const pts = [];
+  const add = (x, y) => {
+    const r = Math.hypot(x, y); if (r < 1e-4) return;
+    const ang = ((Math.atan2(y, x) / RAD) % 360 + 360) % 360;
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k];
+      if (Math.abs(p.r - r) > 5e-4 * p.r + 1e-6) continue;
+      let da = Math.abs(p.ang - ang); if (da > 180) da = 360 - da;
+      if (da < 0.5) return;                        // same peak (tolerance merges float-near copies)
+    }
+    pts.push({ x, y, r, ang });
+  };
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+    add(A[i][0] - B[j][0], A[i][1] - B[j][1]);   // difference — the moiré wave
+    add(A[i][0] + B[j][0], A[i][1] + B[j][1]);   // sum — second harmonic ring
+  }
+  pts.sort((p, q) => p.r - q.r);
+  MEAS.peaks = pts;
+  const rmin = pts.length ? pts[0].r : 0;
+  const shell = pts.filter((p) => p.r <= rmin * 1.012 + 1e-6);
+  const angs = shell.map((p) => p.ang).sort((p, q) => p - q);
+  let uniform = false, gapsOk = true;
+  if (angs.length >= 3) {
+    let gmin = 1e9, gmax = -1e9;
+    for (let i = 0; i < angs.length; i++) {
+      const nx = angs[(i + 1) % angs.length];
+      let g = nx - angs[i]; if (g <= 0) g += 360;
+      gmin = Math.min(gmin, g); gmax = Math.max(gmax, g);
+    }
+    const want = 360 / angs.length;
+    uniform = (gmax - gmin) < 1.6 && Math.abs((gmax + gmin) * 0.5 - want) < 1.6;
+  }
+  MEAS.shellN = angs.length; MEAS.shellR = rmin; MEAS.angles = angs;
+  MEAS.fold = uniform && angs.length >= 10 ? angs.length : 0;
+  MEAS.foldTxt = MEAS.fold ? MEAS.fold + '-FOLD' : (angs.length >= 12 ? '6 + 6' : (angs.length >= 6 ? '6 + 6' : angs.length + ''));
+  const q = 2 * Math.sin(S.tw * RAD / 2);
+  MEAS.q = q;
+  MEAS.lam = q > 1e-9 ? 1 / q : 1e9;
+}
+
+/* ═══════════════ diffraction map — |F(q)|² of the 36 difference + 36 sum vectors ═══════════════ */
+const DIFF = { n: 176, half: 2.05, view: 1.35, zview: 0.95, sigma: 0.042, cv: null, ctx: null, img: null, key: '' };
+function initDiff() {
+  DIFF.cv = document.createElement('canvas'); DIFF.cv.width = DIFF.n; DIFF.cv.height = DIFF.n;
+  DIFF.ctx = DIFF.cv.getContext('2d'); DIFF.img = DIFF.ctx.createImageData(DIFF.n, DIFF.n);
+}
+function ensureDiff(force) {
+  const key = S.tw.toFixed(2);
+  if (!force && key === DIFF.key) return;
+  DIFF.key = key;
+  const n = DIFF.n, d = DIFF.img.data, P = MEAS.peaks, np = P.length;
+  const sig2 = 2 * DIFF.sigma * DIFF.sigma, half = DIFF.half, step = 2 * half / n;
+  const bg = [10, 9, 8], br = [198, 157, 107], iv = [236, 231, 219];
+  let o = 0;
+  for (let i = 0; i < n; i++) {
+    const qy = half - (i + 0.5) * step;
+    for (let j = 0; j < n; j++) {
+      const qx = -half + (j + 0.5) * step;
+      let v = 0;
+      for (let p = 0; p < np; p++) {
+        const dx = qx - P[p].x, dy = qy - P[p].y;
+        const e = (dx * dx + dy * dy) / sig2;
+        if (e < 12) v += Math.exp(-e);
+      }
+      const t = clamp01(v / 0.80);
+      const b = Math.pow(t, 0.86);
+      const sm = smooth01((t - 0.42) / 0.46);
+      d[o++] = clamp(bg[0] + (br[0] - bg[0]) * b * (1 - sm) + (iv[0] - bg[0]) * b * sm, 0, 255) | 0;
+      d[o++] = clamp(bg[1] + (br[1] - bg[1]) * b * (1 - sm) + (iv[1] - bg[1]) * b * sm, 0, 255) | 0;
+      d[o++] = clamp(bg[2] + (br[2] - bg[2]) * b * (1 - sm) + (iv[2] - bg[2]) * b * sm, 0, 255) | 0;
+      d[o++] = 255;
+    }
+  }
+  DIFF.ctx.putImageData(DIFF.img, 0, 0);
+}
+
+/* ═══════════════ real-space thumbnail for FOURIER mode (lattice units, a = 1) ═══════════════ */
+const REAL = { nx: 150, ny: 96, span: 6.6, cv: null, ctx: null, img: null, key: '' };
+function initReal() {
+  REAL.cv = document.createElement('canvas'); REAL.cv.width = REAL.nx; REAL.cv.height = REAL.ny;
+  REAL.ctx = REAL.cv.getContext('2d'); REAL.img = REAL.ctx.createImageData(REAL.nx, REAL.ny);
+}
+function hexLayerScalar(x, y, ang, a, sh) {
+  const c = Math.cos(ang), s = Math.sin(ang);
+  const u = c * x + s * y - sh, v = -s * x + c * y;
+  const h = a * SQ3 / 2, lw = 0.034 * a;
+  let I = 0;
+  for (let k = 0; k < 3; k++) {
+    const fa = (90 + 60 * k) * RAD;
+    let t = ((u * Math.cos(fa) + v * Math.sin(fa)) / h + 0.5) % 1; if (t < 0) t += 1;
+    const d = Math.abs(t - 0.5) * h;
+    const e = d / lw; I += Math.exp(-e * e);
+  }
+  return I;
+}
+function ensureReal(force) {
+  const key = S.tw.toFixed(2);
+  if (!force && key === REAL.key) return;
+  REAL.key = key;
+  const nx = REAL.nx, ny = REAL.ny, d = REAL.img.data;
+  const sx = REAL.span, sy = REAL.span * ny / nx;
+  const bg = [10, 9, 8], br = [198, 157, 107], iv = [236, 231, 219];
+  let o = 0;
+  for (let i = 0; i < ny; i++) {
+    const y = ((i + 0.5) / ny - 0.5) * sy;
+    for (let j = 0; j < nx; j++) {
+      const x = ((j + 0.5) / nx - 0.5) * sx;
+      const IA = hexLayerScalar(x, y, 0, 1, 0), IB = hexLayerScalar(x, y, S.tw * RAD, 1, 0);
+      const t = clamp01(0.72 * IA + 0.60 * IB);
+      const b = Math.pow(t, 0.9), sm = smooth01((t - 0.5) / 0.45);
+      d[o++] = clamp(bg[0] + (br[0] - bg[0]) * b * (1 - sm) + (iv[0] - bg[0]) * b * sm, 0, 255) | 0;
+      d[o++] = clamp(bg[1] + (br[1] - bg[1]) * b * (1 - sm) + (iv[1] - bg[1]) * b * sm, 0, 255) | 0;
+      d[o++] = clamp(bg[2] + (br[2] - bg[2]) * b * (1 - sm) + (iv[2] - bg[2]) * b * sm, 0, 255) | 0;
+      d[o++] = 255;
+    }
+  }
+  REAL.ctx.putImageData(REAL.img, 0, 0);
+}
+
+/* ═══════════════ BEAT — the intensity envelope cos 2π(x/a − (x−s)/a(1+δ)), peaks measured ═══════════════ */
+function measureBeat() {
+  const a = S.a, d = S.delta, a2 = a * (1 + d), sh = S.shiftPx;
+  const W = S.w, N = 480, xs = new Float32Array(N + 1), es = new Float32Array(N + 1);
+  for (let i = 0; i <= N; i++) {
+    const x = i / N * W;
+    xs[i] = x;
+    es[i] = 0.5 + 0.5 * Math.cos(TAU * (x / a - (x - sh) / a2));
+  }
+  const pk = [];
+  for (let i = 1; i < N; i++) {
+    if (es[i] > 0.86 && es[i] >= es[i - 1] && es[i] > es[i + 1]) {
+      const d0 = es[i - 1], d1 = es[i], d2 = es[i + 1];
+      const den = (d0 - 2 * d1 + d2);
+      const off = den !== 0 ? 0.5 * (d0 - d2) / den : 0;
+      pk.push(xs[i] + off * (W / N));
+    }
+  }
+  MEAS.peaksX = pk;
+  MEAS.beatN = pk.length;
+  if (pk.length >= 2) {
+    let s = 0; for (let i = 1; i < pk.length; i++) s += pk[i] - pk[i - 1];
+    MEAS.beatPx = s / (pk.length - 1);
+  } else MEAS.beatPx = 0;
+  MEAS.beatA = MEAS.beatPx / a;
+}
+
+/* ═══════════════ layout — the stage + two instrument panels (CSS px) ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, p1: null, p2: null };
+function panelKinds() {
+  if (S.mode === 'twist') return ['diff', 'lambda'];
+  if (S.mode === 'beat') return ['delta', 'profile'];
+  return ['real', 'polar'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 2.0 : 1.58;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = 14, gap = 10;
+    const fw = Math.min(st.w - 2 * m, 540);
+    const fh = fw / asp;
+    const rest = st.h - fh - gap * 2;
+    let ph = clamp(rest / 2, 40, 124);
+    if (ph < 40) ph = Math.max(24, (st.h - fh - gap) / 2);
+    const totalH = fh + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - fw) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    L.p1 = { x: x0, y: y0 + fh + gap, w: fw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0, y: y0 + fh + gap + ph + gap, w: fw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+}
+
+/* ═══════════════ renderer state ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 32 — 두 겹의 무늬 · Moiré Quasicrystal 캔버스';
+const G = { kind: 'none', gl: null, prog: null, u: {}, tex: null, texKey: '', err: null, lost: false, attempts: [], wLine: 1.02, startedAt: (typeof performance !== 'undefined' ? performance.now() : 0) };
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, revIn = null, revOut = null;
+  let humG = null, humOsc = [], pairG = null, oscA = null, oscB = null, oscA2 = null, oscB2 = null, airG = null, whiteBuf = null;
+  const FA = 130.81;
+  let lastGlassT = -9;
+
+  function mkPan(v) {
+    try { if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(v == null ? 0 : v, -1, 1); return p; } } catch (e) {}
+    return null;
+  }
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.45;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.2);
+    /* hum — the body of the room */
+    humG = ac.createGain(); humG.gain.value = 0; humG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.28 : 0.50);
+      o.connect(g); g.connect(humG); o.start(); humOsc.push(o);
+    });
+    /* pair — two layers: f and f + b (and an octave above); b follows the moiré wavenumber */
+    pairG = ac.createGain(); pairG.gain.value = 0; pairG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.5; pairG.connect(rs); rs.connect(revIn); }
+    oscA = ac.createOscillator(); oscA.type = 'sine'; oscA.frequency.value = FA;
+    oscB = ac.createOscillator(); oscB.type = 'sine'; oscB.frequency.value = FA + 1.2;
+    oscA2 = ac.createOscillator(); oscA2.type = 'sine'; oscA2.frequency.value = 2 * FA;
+    oscB2 = ac.createOscillator(); oscB2.type = 'sine'; oscB2.frequency.value = 2 * FA + 2.4;
+    [[oscA, 0.55], [oscB, 0.55], [oscA2, 0.22], [oscB2, 0.20]].forEach((p) => { const g = ac.createGain(); g.gain.value = p[1]; p[0].connect(g); g.connect(pairG); p[0].start(); });
+    /* air — faint band-passed noise */
+    const air = ac.createBufferSource(); air.buffer = whiteBuf; air.loop = true;
+    const airBP = ac.createBiquadFilter(); airBP.type = 'bandpass'; airBP.frequency.value = 620; airBP.Q.value = 0.5;
+    airG = ac.createGain(); airG.gain.value = 0;
+    air.connect(airBP); airBP.connect(airG); airG.connect(master);
+    air.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.74, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  function glass(freq, vol, pan, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), v = vol == null ? 0.05 : vol, D = dur == null ? 0.7 : dur;
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.55; out.connect(rs); rs.connect(revIn);
+      const parts = [[1, 1.0, 1.0], [2.004, 0.26, 0.62], [3.014, 0.10, 0.40]];
+      for (let k = 0; k < parts.length; k++) {
+        const f = freq * parts[k][0]; if (f > 11000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = Math.max(0.08, D * parts[k][2]);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * parts[k][1], t0 + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, delay) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime + (delay || 0), dd = dur || 0.6;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 500, t); bp.frequency.exponentialRampToValueAtTime(f1 || 2000, t + dd);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol == null ? 0.08 : vol, t + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + dd);
+      ns.connect(bp); bp.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.4; g.connect(rs); rs.connect(revIn);
+      ns.start(t, Math.random() * 0.5); ns.stop(t + dd + 0.05);
+    } catch (e) {}
+  }
+  /* a harmonic chord — twelve-fold alignment found, or the magic angle */
+  function chord(vol, pan, root) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.024 : vol;
+      const base = root === 1 ? 392.0 : 523.25;
+      const ratios = [1, 5 / 4, 3 / 2, 2];
+      const out = ac.createGain(); out.gain.value = 1;
+      const pn = mkPan(pan);
+      if (pn) { out.connect(pn); pn.connect(master); } else out.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.9; out.connect(rs); rs.connect(revIn);
+      for (let k = 0; k < ratios.length; k++) {
+        const f = base * ratios[k]; if (f > 9000) continue;
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); const dd = 1.6 / (1 + 0.35 * k);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v / (1 + 0.6 * k), t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0004, t0 + dd);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dd + 0.05);
+      }
+    } catch (e) {}
+  }
+  /* a soft knock — the angle snapping onto 30° or 1.1° */
+  function knock(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 0.05 : vol;
+      const o = ac.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(660, t0); o.frequency.exponentialRampToValueAtTime(330, t0 + 0.16);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0004, t0 + 0.24);
+      const pn = mkPan(pan);
+      if (pn) { o.connect(g); g.connect(pn); pn.connect(master); } else { o.connect(g); g.connect(master); }
+      const rs = ac.createGain(); rs.gain.value = 0.5; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.28);
+    } catch (e) {}
+  }
+  /* a swept breath — dragging the upper sheet */
+  function swirl(vol, f0, f1, dur, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, dd = dur || 0.3;
+      const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2;
+      bp.frequency.setValueAtTime(f0 || 600, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 1800, t0 + dd);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol == null ? 0.04 : vol, t0 + dd * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t0 + dd);
+      const pn = mkPan(pan);
+      ns.connect(bp); bp.connect(g);
+      if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master);
+      ns.start(t0, Math.random() * 1.0); ns.stop(t0 + dd + 0.06);
+    } catch (e) {}
+  }
+  function shift() {
+    try { if (api.on && ac) { const t = ac.currentTime; pairG.gain.setTargetAtTime(0, t, 0.06); humG.gain.setTargetAtTime(0, t, 0.08); airG.gain.setTargetAtTime(0, t, 0.06); } } catch (e) {}
+  }
+  function frame() {
+    if (!api.on || !ac) return;
+    api.state = ac.state;
+    if (ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, R = S.read;
+      const b = clamp(R.beat || 1.2, 0.25, 8), lvl = clamp01(R.lvl || 0.6);
+      oscA.frequency.setTargetAtTime(FA, t, 0.15);
+      oscB.frequency.setTargetAtTime(FA + b, t, 0.15);
+      oscA2.frequency.setTargetAtTime(2 * FA, t, 0.15);
+      oscB2.frequency.setTargetAtTime(2 * (FA + b), t, 0.15);
+      pairG.gain.setTargetAtTime(0.052 * (0.55 + 0.45 * lvl), t, 0.3);
+      humG.gain.setTargetAtTime(0.020 + 0.012 * lvl, t, 0.4);
+      airG.gain.setTargetAtTime(0.007 + 0.010 * lvl, t, 0.4);
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, swirl: swirl,
+    frame: frame, shift: shift,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null, beat: +S.read.beat.toFixed(3) }; }
+  };
+})();
+
+/* ═══════════════ WebGL2 — analytic field, one full-screen triangle ═══════════════ */
+const VS = `#version 300 es
+precision highp float;
+void main(){
+  vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+uniform float uDpr, uFx, uFy, uFW, uFH, uH, uA, uTheta, uShift, uDelta, uW, uFade, uMode, uViewHalf, uTexHalf;
+uniform sampler2D uTex;
+out vec4 o;
+float gline(float d, float w){
+  float c = d / w;
+  float core = exp(-c * c);
+  float h = d / (w * 4.6);
+  return core + 0.13 * exp(-h * h);
+}
+float hexLayer(vec2 p, float ang, float a, float sh){
+  float c = cos(ang), s = sin(ang);
+  vec2 q = vec2(c * p.x + s * p.y - sh, -s * p.x + c * p.y);
+  float h = a * 0.8660254;
+  float I = 0.0;
+  for (int k = 0; k < 3; k++) {
+    float fa = radians(90.0 + 60.0 * float(k));
+    float t = (q.x * cos(fa) + q.y * sin(fa)) / h;
+    float f = fract(t + 0.5) - 0.5;
+    I += gline(abs(f) * h, uW);
+  }
+  return I;
+}
+float comb(float x, float pitch, float off){
+  float t = (x - off) / pitch;
+  float f = fract(t + 0.5) - 0.5;
+  return gline(abs(f) * pitch, uW);
+}
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  float xCss = fc.x / uDpr, yCss = uH - fc.y / uDpr;
+  vec3 bg = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 col = bg;
+  if (xCss >= uFx - 0.5 && xCss <= uFx + uFW + 0.5 && yCss >= uFy - 0.5 && yCss <= uFy + uFH + 0.5) {
+    vec2 p = vec2(xCss - (uFx + 0.5 * uFW), yCss - (uFy + 0.5 * uFH));
+    if (uMode < 0.5) {
+      float IA = hexLayer(p, 0.0, uA, 0.0);
+      float IB = hexLayer(p, uTheta, uA, uShift);
+      col += vec3(0.776, 0.616, 0.420) * IA * 0.70 + vec3(0.925, 0.906, 0.859) * IB * 0.56;
+    } else if (uMode < 1.5) {
+      float IA = comb(p.x, uA, 0.0);
+      float IB = comb(p.x, uA * (1.0 + uDelta), uShift);
+      col += vec3(0.776, 0.616, 0.420) * IA * 0.72 + vec3(0.925, 0.906, 0.859) * IB * 0.58;
+    } else {
+      float R = 0.5 * min(uFW, uFH);
+      vec2 q = p / R * uViewHalf;
+      if (abs(q.x) <= uViewHalf && abs(q.y) <= uViewHalf) {
+        vec2 uv = vec2(q.x, -q.y) / (2.0 * uTexHalf) + 0.5;
+        vec3 c = texture(uTex, uv).rgb;
+        float rad = length(p) / R;
+        col = bg + (c - bg) * (1.0 - smoothstep(0.80, 0.99, rad));
+      }
+    }
+    vec2 vp = vec2(p.x / (0.5 * uFW), p.y / (0.5 * uFH));
+    float vg = clamp(1.0 - 0.22 * dot(vp, vp), 0.56, 1.0);
+    col = bg + (col - bg) * vg * uFade;
+  }
+  o = vec4(col, 1.0);
+}`;
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 240)); }
+  return sh;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.kind = 'canvas2d'; G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    const vs = glShader(gl, gl.VERTEX_SHADER, VS), fs = glShader(gl, gl.FRAGMENT_SHADER, FS);
+    const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(prog) || 'link').slice(0, 240));
+    G.gl = gl; G.prog = prog;
+    ['uDpr', 'uFx', 'uFy', 'uFW', 'uFH', 'uH', 'uA', 'uTheta', 'uShift', 'uDelta', 'uW', 'uFade', 'uMode', 'uViewHalf', 'uTexHalf', 'uTex'].forEach((n) => { G.u[n] = gl.getUniformLocation(prog, n); });
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    G.tex = tex; G.texKey = '';
+    gl.useProgram(prog);
+    gl.uniform1i(G.u.uTex, 0);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.bindVertexArray(gl.createVertexArray());
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true; G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      fallbackTo2D();
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 240); G.attempts.push('prog-fail');
+    try { gl.getExtension('WEBGL_lose_context') && gl.getExtension('WEBGL_lose_context').loseContext(); } catch (e2) {}
+    G.kind = 'canvas2d';
+    return false;
+  }
+}
+function uploadDiff() {
+  const gl = G.gl; if (!gl || !DIFF.cv) return;
+  try {
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, DIFF.cv);
+    G.texKey = DIFF.key;
+  } catch (e) { G.err = String((e && e.message) || e).slice(0, 160); }
+}
+function drawGL() {
+  const gl = G.gl; if (!gl || G.lost || !G.prog) return;
+  if (G.texKey !== DIFF.key) uploadDiff();
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.useProgram(G.prog);
+  const u = G.u;
+  gl.uniform1f(u.uDpr, S.dpr);
+  gl.uniform1f(u.uFx, L.fx);
+  gl.uniform1f(u.uFy, L.fy);
+  gl.uniform1f(u.uFW, Math.max(1, L.fw));
+  gl.uniform1f(u.uFH, Math.max(1, L.fh));
+  gl.uniform1f(u.uH, S.h);
+  gl.uniform1f(u.uA, S.a);
+  gl.uniform1f(u.uTheta, S.tw * RAD);
+  gl.uniform1f(u.uShift, S.shiftPx);
+  gl.uniform1f(u.uDelta, S.delta);
+  gl.uniform1f(u.uW, G.wLine);
+  gl.uniform1f(u.uFade, S.fade);
+  gl.uniform1f(u.uMode, S.mode === 'twist' ? 0 : (S.mode === 'beat' ? 1 : 2));
+  gl.uniform1f(u.uViewHalf, S.mode === 'fourier' ? DIFF.zview : DIFF.view);
+  gl.uniform1f(u.uTexHalf, DIFF.half);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function fallbackTo2D() {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null; G.kind = 'canvas2d'; G.gl = null; G.prog = null;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+  } catch (e) { G.err = String((e && e.message) || e).slice(0, 160); }
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+
+/* ═══════════════ Canvas2D — full-resolution vector line gratings + shared overlay ═══════════════ */
+function strokeFamilies(ctx, cx, cy, twistRad, shift, h, col, lw) {
+  const R = 0.5 * Math.hypot(L.fw, L.fh) + S.a * 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(twistRad); ctx.translate(shift, 0);
+  for (let k = 0; k < 3; k++) {
+    ctx.save(); ctx.rotate((60 * k) * RAD);
+    ctx.beginPath();
+    const km = Math.ceil(R / h);
+    for (let m = -km; m <= km; m++) { const y = m * h; ctx.moveTo(-R, y); ctx.lineTo(R, y); }
+    ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function paint2D() {
+  if (!c2) c2 = cv.getContext('2d');
+  const ctx = c2; if (!ctx) return;
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.fillStyle = '#0A0908'; ctx.fillRect(0, 0, S.w, S.h);
+  const g = ctx.createRadialGradient(S.w / 2, S.h * 0.44, 0, S.w / 2, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  g.addColorStop(0, '#131211'); g.addColorStop(0.54, '#0C0B09'); g.addColorStop(1, '#0A0908');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S.w, S.h);
+  if (!L.valid) return;
+  const fx = L.fx, fy = L.fy, fw = L.fw, fh = L.fh, cx = fx + fw / 2, cy = fy + fh / 2, top = fy, bot = fy + fh;
+  ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
+  ctx.fillStyle = '#0C0B09'; ctx.fillRect(fx, fy, fw, fh);
+  if (S.mode === 'fourier') {
+    const sz = Math.min(fw, fh);
+    const n = DIFF.n, vw = DIFF.zview / DIFF.half;          // source half-extent as a fraction of the texture
+    const s0 = n * (0.5 - 0.5 * vw), sw = n * vw;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(DIFF.cv, s0, s0, sw, sw, cx - sz / 2, cy - sz / 2, sz, sz);
+  } else {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'butt';
+    const colA = 'rgba(198,157,107,' + (0.60 * S.fade).toFixed(3) + ')';
+    const colB = 'rgba(236,231,219,' + (0.50 * S.fade).toFixed(3) + ')';
+    if (S.mode === 'twist') {
+      const h = S.a * SQ3 / 2;
+      strokeFamilies(ctx, cx, cy, 0, 0, h, colA, 1.05);
+      strokeFamilies(ctx, cx, cy, S.tw * RAD, S.shiftPx, h, colB, 1.05);
+    } else {
+      // BEAT — vertical combs, pitch a and a(1+δ)
+      const pitchA = S.a, pitchB = S.a * (1 + S.delta);
+      const draw = (pitch, off, col) => {
+        ctx.beginPath();
+        const k0 = Math.floor((fx - cx - off) / pitch) - 1, k1 = Math.ceil((fx + fw - cx - off) / pitch) + 1;
+        for (let k = k0; k <= k1; k++) { const x = cx + off + k * pitch; ctx.moveTo(x, top); ctx.lineTo(x, bot); }
+        ctx.lineWidth = 1.05; ctx.strokeStyle = col; ctx.stroke();
+      };
+      draw(pitchA, 0, colA); draw(pitchB, S.shiftPx, colB);
+    }
+  }
+  ctx.restore();
+  paintOverlay(ctx);
+}
+
+/* ═══════════════ overlay — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', BRONZE_D = 'rgba(198,157,107,.55)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tsans(ctx, s, x, y, size, col, align, weight) {
+  ctx.font = (weight || 500) + ' ' + size + 'px ' + SANS; ctx.fillStyle = col || INK2;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.stroke();
+}
+function lamTxt(l) { return l >= 100 ? l.toFixed(0) : (l >= 10 ? l.toFixed(1) : l.toFixed(2)); }
+
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx; ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  paintStageNotes(ctx);
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '500 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.max(w1, w2) + 26, h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.88)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) tsans(ctx, sub, cx, y + 30, 10.5, 'rgba(236,231,219,.84)', 'center', 400);
+  ctx.restore();
+  return h;
+}
+
+function paintStageNotes(ctx) {
+  const fx = L.fx, fy = L.fy, fw = L.fw, fh = L.fh, top = fy, bot = fy + fh, cx = fx + fw / 2, cy = fy + fh / 2;
+  const small = S.w < 560;
+  if (S.mode === 'twist' || S.mode === 'fourier') {
+    const dQ = Math.abs(S.tw - QUASI), dM = Math.abs(S.tw - MAGIC);
+    if (dQ < 0.31) chip(ctx, cx, top + 10, '12-FOLD QUASICRYSTAL · ' + S.tw.toFixed(1) + '°', small ? null : '두 겹의 육각 격자가 30°에서 12겹 대칭의 준결정을 이룬다', 'rgba(198,157,107,.62)');
+    else if (dM < 0.16) chip(ctx, cx, top + 10, 'MAGIC ANGLE · ' + S.tw.toFixed(1) + '°', small ? null : '그래핀 이중층의 첫 마법 각 — Λ ' + lamTxt(MEAS.lam) + ' a', 'rgba(236,231,219,.5)');
+  }
+  if (S.mode === 'twist') {
+    // superlattice bracket on the stage
+    const px = MEAS.lam * S.a;
+    const y = bot - 22;
+    const maxW = Math.min(fw * 0.62, 640);
+    const txt = 'Λ  ' + lamTxt(MEAS.lam) + ' a' + (px >= 40 && px <= maxW ? '  ·  ' + Math.round(px) + ' px' : '');
+    if (px > 30 && px <= maxW) {
+      hline(ctx, cx - px / 2, y, cx + px / 2, y, 'rgba(236,231,219,.46)', 1);
+      hline(ctx, cx - px / 2, y - 4, cx - px / 2, y + 4, 'rgba(236,231,219,.46)', 1);
+      hline(ctx, cx + px / 2, y - 4, cx + px / 2, y + 4, 'rgba(236,231,219,.46)', 1);
+      tmono(ctx, txt, cx, y - 8, 9, INK3, 'center');
+    } else {
+      tmono(ctx, txt + (px > maxW ? '  ›  화면보다 큼' : ''), cx, y, 9, INK3, 'center');
+    }
+    // legend
+    const lx = fx + 14, ly = bot - 16;
+    hline(ctx, lx, ly - 3, lx + 14, ly - 3, BRONZE, 1.4);
+    tmono(ctx, 'A  0°', lx + 19, ly, 8.5, BRONZE);
+    hline(ctx, lx, ly + 10, lx + 14, ly + 10, 'rgba(236,231,219,.85)', 1.4);
+    tmono(ctx, 'B  ' + S.tw.toFixed(1) + '°', lx + 19, ly + 13, 8.5, INK2);
+  } else if (S.mode === 'beat') {
+    const pk = MEAS.peaksX, y = bot - 22;
+    let a0 = null, a1 = null;
+    for (let i = 0; i < pk.length; i++) { if (pk[i] > fx + 6 && pk[i] < fx + fw - 6) { if (a0 == null) a0 = pk[i]; else { a1 = pk[i]; break; } } }
+    if (a0 != null && a1 != null && (a1 - a0) <= fw * 0.96) {
+      hline(ctx, a0, y, a1, y, 'rgba(236,231,219,.46)', 1);
+      hline(ctx, a0, y - 4, a0, y + 4, 'rgba(236,231,219,.46)', 1);
+      hline(ctx, a1, y - 4, a1, y + 4, 'rgba(236,231,219,.46)', 1);
+      tmono(ctx, 'Λ  ' + Math.round(a1 - a0) + ' px  ·  ' + lamTxt((a1 - a0) / S.a) + ' a', (a0 + a1) / 2, y - 8, 9, INK3, 'center');
+    } else {
+      const bl = Math.round(MEAS.beatPx > 0 ? MEAS.beatPx : S.a * (1 + S.delta) / S.delta);
+      tmono(ctx, small ? ('Λ  ' + bl + ' px  — 화면보다 길다') : ('Λ  ' + bl + ' px  — 한 줄기 폭이 화면보다 길다'), cx, small ? bot - 8 : y, 9, INK3, 'center');
+    }
+    const lx = fx + 14, ly = top + 16;
+    hline(ctx, lx, ly - 3, lx + 14, ly - 3, BRONZE, 1.4);
+    tmono(ctx, 'A  a ' + Math.round(S.a) + ' px', lx + 19, ly, 8.5, BRONZE);
+    hline(ctx, lx, ly + 10, lx + 14, ly + 10, 'rgba(236,231,219,.85)', 1.4);
+    tmono(ctx, 'B  a(1+δ) ' + (S.a * (1 + S.delta)).toFixed(1) + ' px', lx + 19, ly + 13, 8.5, INK2);
+  } else {
+    // FOURIER — ring + ticks at the first-shell peaks
+    const sz = Math.min(fw, fh);
+    const rr = (MEAS.q / DIFF.zview) * (sz / 2);
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, rr), 0, TAU);
+    ctx.setLineDash([3, 4]); ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(236,231,219,.42)'; ctx.stroke(); ctx.setLineDash([]);
+    for (let i = 0; i < MEAS.angles.length; i++) {
+      const a = MEAS.angles[i] * RAD;
+      const r0 = rr + 4, r1 = rr + 11;
+      hline(ctx, cx + Math.cos(a) * r0, cy - Math.sin(a) * r0, cx + Math.cos(a) * r1, cy - Math.sin(a) * r1, 'rgba(198,157,107,.85)', 1.2);
+    }
+    tmono(ctx, '|q| = 2k·sin(θ/2) = ' + MEAS.q.toFixed(3) + ' k  ·  ' + MEAS.shellN + ' peaks', cx, cy + rr + (rr > sz * 0.42 ? -12 : 24), 9, INK3, 'center');
+    // centre
+    hline(ctx, cx - 6, cy, cx + 6, cy, INK4, 1); hline(ctx, cx, cy - 6, cx, cy + 6, INK4, 1);
+  }
+}
+
+/* ── panel frame ── */
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+function paintPanel(ctx, p) {
+  ctx.save();
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+  if (p.kind === 'diff') panelDiff(ctx, p);
+  else if (p.kind === 'lambda') panelLambda(ctx, p);
+  else if (p.kind === 'delta') panelDelta(ctx, p);
+  else if (p.kind === 'profile') panelProfile(ctx, p);
+  else if (p.kind === 'real') panelReal(ctx, p);
+  else if (p.kind === 'polar') panelPolar(ctx, p);
+  ctx.restore();
+}
+
+function panelDiff(ctx, r) {
+  const inn = panelHead(ctx, r, 'DIFFRACTION  |F(q)|²', MEAS.foldTxt);
+  const sz = Math.min(inn.w, inn.h) - 1;
+  const cx = inn.x + inn.w / 2, cy = inn.y + inn.h / 2;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(DIFF.cv, cx - sz / 2, cy - sz / 2, sz, sz);
+  const rr = (MEAS.q / DIFF.view) * (sz / 2);
+  ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.5, rr), 0, TAU);
+  ctx.setLineDash([2, 3]); ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(236,231,219,.5)'; ctx.stroke(); ctx.setLineDash([]);
+  if (MEAS.fold >= 10) {
+    for (let i = 0; i < MEAS.angles.length; i++) {
+      const a = MEAS.angles[i] * RAD;
+      hline(ctx, cx + Math.cos(a) * (rr - 3.5), cy - Math.sin(a) * (rr - 3.5), cx + Math.cos(a) * (rr + 3.5), cy - Math.sin(a) * (rr + 3.5), 'rgba(198,157,107,.9)', 1);
+    }
+  }
+  hline(ctx, cx - 4, cy, cx + 4, cy, INK4, 0.8); hline(ctx, cx, cy - 4, cx, cy + 4, INK4, 0.8);
+  // q-axis scale (small)
+  tmono(ctx, '|q| ≤ ' + DIFF.view + ' k', cx - sz / 2 + 1, cy + sz / 2 - 2, 7, INK4, 'left');
+}
+
+function panelLambda(ctx, r) {
+  const inn = panelHead(ctx, r, 'SUPERLATTICE  Λ/a = 1 / 2 sin(θ/2)', 'Λ ' + lamTxt(MEAS.lam) + ' a');
+  const x0 = inn.x + 26, x1 = inn.x + inn.w - 6, y0 = inn.y + 2, y1 = inn.y + inn.h - 14;
+  const X = (t) => x0 + (t / 60) * (x1 - x0);
+  const Y = (L) => y1 - (Math.log(clamp(L, 1, 60)) / Math.log(60)) * (y1 - y0);
+  // horizontal grid
+  [1, 2, 5, 10, 20, 50].forEach((g) => {
+    hline(ctx, x0, Y(g), x1, Y(g), HAIR_S, 1);
+    tmono(ctx, String(g), x0 - 4, Y(g) + 2.5, 7, INK4, 'right');
+  });
+  // x ticks
+  [0, 15, 30, 45, 60].forEach((t) => {
+    hline(ctx, X(t), y1, X(t), y1 + 3, HAIR, 1);
+    tmono(ctx, t + '°', X(t), y1 + 11, 7.2, INK4, 'center');
+  });
+  // special angles
+  hline(ctx, X(MAGIC), Y(60), X(MAGIC), y1, 'rgba(236,231,219,.22)', 1);
+  hline(ctx, X(QUASI), y0, X(QUASI), y1, 'rgba(198,157,107,.26)', 1);
+  // curve
+  ctx.beginPath();
+  let first = true;
+  for (let t = 1.0; t <= 60.001; t += 0.25) {
+    const Lv = 1 / (2 * Math.sin(t * RAD / 2));
+    if (Lv > 60) continue;
+    const px = X(t), py = Y(Lv);
+    if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(198,157,107,.78)'; ctx.setLineDash([]); ctx.stroke();
+  // marks
+  ctx.beginPath(); ctx.arc(X(MAGIC), Y(1 / (2 * Math.sin(MAGIC * RAD / 2))), 2.2, 0, TAU); ctx.fillStyle = 'rgba(236,231,219,.65)'; ctx.fill();
+  tmono(ctx, '1.1°', X(MAGIC) + 5, y0 + 12, 7.2, INK3, 'left');
+  ctx.beginPath(); ctx.arc(X(QUASI), Y(1 / (2 * Math.sin(QUASI * RAD / 2))), 2.2, 0, TAU); ctx.fillStyle = 'rgba(198,157,107,.95)'; ctx.fill();
+  tmono(ctx, '30°', X(QUASI) + 6, y0 + 12, 7.2, BRONZE, 'left');
+  // current point
+  const cxp = X(clamp(S.tw, 0, 60)), cyp = Y(clamp(MEAS.lam, 1, 60));
+  hline(ctx, cxp, cyp, cxp, y1, 'rgba(236,231,219,.28)', 1);
+  ctx.beginPath(); ctx.arc(cxp, cyp, 2.8, 0, TAU); ctx.fillStyle = INK1; ctx.fill();
+}
+
+function panelDelta(ctx, r) {
+  const inn = panelHead(ctx, r, 'BEAT PERIOD  Λ/a = (1+δ)/δ', 'Λ ' + lamTxt((1 + S.delta) / S.delta) + ' a');
+  const x0 = inn.x + 26, x1 = inn.x + inn.w - 8, y0 = inn.y + 2, y1 = inn.y + inn.h - 14;
+  const lx0 = Math.log(DL_MIN), lx1 = Math.log(DL_MAX), ly0 = 0, ly1 = Math.log(500);
+  const X = (d) => x0 + (Math.log(clamp(d, DL_MIN, DL_MAX)) - lx0) / (lx1 - lx0) * (x1 - x0);
+  const Y = (L) => y1 - (Math.log(clamp(L, 1, 500)) - ly0) / (ly1 - ly0) * (y1 - y0);
+  [1, 10, 100].forEach((g) => { hline(ctx, x0, Y(g), x1, Y(g), HAIR_S, 1); tmono(ctx, String(g), x0 - 4, Y(g) + 2.5, 7, INK4, 'right'); });
+  [[0.002, '0.2%'], [0.01, '1%'], [0.02, '2%'], [0.1, '10%'], [0.2, '20%']].forEach((tk) => {
+    hline(ctx, X(tk[0]), y1, X(tk[0]), y1 + 3, HAIR, 1);
+    tmono(ctx, tk[1], X(tk[0]), y1 + 11, 7.2, INK4, 'center');
+  });
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const d = DL_MIN * Math.pow(DL_MAX / DL_MIN, i / 60);
+    const Lv = (1 + d) / d, px = X(d), py = Y(Lv);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(198,157,107,.78)'; ctx.setLineDash([]); ctx.stroke();
+  const cxp = X(S.delta), cyp = Y((1 + S.delta) / S.delta);
+  hline(ctx, cxp, cyp, cxp, y1, 'rgba(236,231,219,.28)', 1);
+  ctx.beginPath(); ctx.arc(cxp, cyp, 2.8, 0, TAU); ctx.fillStyle = INK1; ctx.fill();
+}
+
+function panelProfile(ctx, r) {
+  const inn = panelHead(ctx, r, 'ENVELOPE  I(x) = cos 2π(x/a − (x−s)/a(1+δ))', MEAS.beatPx > 0 ? 'Λ ' + Math.round(MEAS.beatPx) + ' px' : 'Λ > ' + Math.round(S.w) + ' px');
+  const a = S.a, d = S.delta, a2 = a * (1 + d), sh = S.shiftPx, W = S.w;
+  const N = Math.max(120, Math.round(inn.w));
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const x = i / N * W;
+    const e = 0.5 + 0.5 * Math.cos(TAU * (x / a - (x - sh) / a2));
+    const px = inn.x + (i / N) * inn.w, py = inn.y + inn.h - 2 - e * (inn.h - 6);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(236,231,219,.78)'; ctx.setLineDash([]); ctx.stroke();
+  // baseline
+  hline(ctx, inn.x, inn.y + inn.h - 2, inn.x + inn.w, inn.y + inn.h - 2, HAIR_S, 1);
+  // peaks
+  for (let i = 0; i < MEAS.peaksX.length; i++) {
+    const px = inn.x + (MEAS.peaksX[i] / W) * inn.w;
+    hline(ctx, px, inn.y + inn.h - 2, px, inn.y + inn.h + 3, BRONZE, 1.2);
+  }
+}
+
+function panelReal(ctx, r) {
+  const inn = panelHead(ctx, r, 'REAL SPACE  두 겹의 격자', 'θ ' + S.tw.toFixed(1) + '°');
+  const w = inn.w, h = inn.h - 1;
+  const ar = REAL.nx / REAL.ny;
+  let dw = w, dh = dw / ar; if (dh > h) { dh = h; dw = dh * ar; }
+  const dx = inn.x + (w - dw) / 2, dy = inn.y + (h - dh) / 2;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(REAL.cv, dx, dy, dw, dh);
+  ctx.strokeStyle = HAIR_S; ctx.lineWidth = 1; ctx.strokeRect(dx + 0.5, dy + 0.5, dw - 1, dh - 1);
+  tmono(ctx, '6.6 a', dx + 3, dy + dh - 3, 7, INK4, 'left');
+}
+
+function panelPolar(ctx, r) {
+  const inn = panelHead(ctx, r, 'PEAK ANGLES  |q| / k', MEAS.fold ? MEAS.fold + '-fold' : MEAS.foldTxt);
+  const cx = inn.x + inn.w / 2, cy = inn.y + inn.h / 2 + 1;
+  const R = Math.max(14, Math.min(inn.w, inn.h) / 2 - 5);
+  const rmax = 0.9;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.lineWidth = 0.9; ctx.setLineDash([]); ctx.strokeStyle = HAIR; ctx.stroke();
+  [0.25, 0.5, 0.75].forEach((f) => { ctx.beginPath(); ctx.arc(cx, cy, R * f / rmax, 0, TAU); ctx.lineWidth = 0.7; ctx.strokeStyle = HAIR_S; ctx.stroke(); });
+  hline(ctx, cx - R, cy, cx + R, cy, HAIR_S, 0.8); hline(ctx, cx, cy - R, cx, cy + R, HAIR_S, 0.8);
+  const P = MEAS.peaks;
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i]; if (p.r > rmax) continue;
+    const a = p.ang * RAD, rd = p.r / rmax * R;
+    const big = p.r <= MEAS.shellR * 1.012;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rd, cy - Math.sin(a) * rd, big ? 2.2 : 1.3, 0, TAU);
+    ctx.fillStyle = big ? 'rgba(236,231,219,.95)' : 'rgba(198,157,107,.65)'; ctx.fill();
+  }
+  tmono(ctx, '0.9k', cx + R - 1, cy + 9, 6.8, INK4, 'right');
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const twRange = $('#twRange'), twVal = $('#twVal'), dpRange = $('#dpRange'), dpVal = $('#dpVal'), aRange = $('#aRange'), aVal = $('#aVal');
+const btnMagic = $('#btnMagic'), btnQuasi = $('#btnQuasi');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+const timeBtns = $$('#timeSeg button');
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  const p = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'twist') {
+    if (compact) main = 'θ <b>' + S.tw.toFixed(1) + '°</b> · Λ <b>' + lamTxt(MEAS.lam) + ' a</b> · <b>' + MEAS.foldTxt + '</b>';
+    else main = 'TWIST · θ <b>' + S.tw.toFixed(1) + '°</b> · Λ <b>' + lamTxt(MEAS.lam) + ' a</b> · 회절 <b>' + MEAS.foldTxt + '</b> · beat <b>' + S.read.beat.toFixed(2) + ' Hz</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO TURN · TAP 30° ↔ 1.1°';
+  } else if (S.mode === 'beat') {
+    const lam = (1 + S.delta) / S.delta;
+    if (compact) main = 'δ <b>' + (S.delta * 100).toFixed(1) + '%</b> · Λ <b>' + lamTxt(lam) + ' a</b>';
+    else main = 'BEAT · δ <b>' + (S.delta * 100).toFixed(1) + '%</b> · Λ <b>' + lamTxt(lam) + ' a</b> · 측정 <b>' + (MEAS.beatPx > 0 ? Math.round(MEAS.beatPx) + ' px' : '—') + '</b> · beat <b>' + S.read.beat.toFixed(2) + ' Hz</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO SLIDE · TAP 6% ↔ 1%';
+  } else {
+    if (compact) main = 'θ <b>' + S.tw.toFixed(1) + '°</b> · <b>' + MEAS.foldTxt + '</b>';
+    else main = 'FOURIER · θ <b>' + S.tw.toFixed(1) + '°</b> · q <b>' + MEAS.q.toFixed(3) + ' k</b> · peaks <b>' + MEAS.shellN + '</b> · <b>' + MEAS.foldTxt + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO TURN · TAP 30° ↔ 1.1°';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function modeParam() {
+  if (S.mode === 'beat') return vFromDl(S.delta);
+  return vFromTw(S.tw);
+}
+function modeValText() {
+  if (S.mode === 'beat') return (S.delta * 100).toFixed(1) + '%';
+  return S.tw.toFixed(1) + '°';
+}
+function paintMainVal() {
+  const t = modeValText();
+  if (mainVal.textContent !== t) mainVal.textContent = t;
+  const v = Math.round(modeParam() * 100);
+  if (+mainRange.value !== v) { mainRange.value = v; setRangeFill(mainRange); }
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function paintDrawerUI() {
+  twRange.value = Math.round(S.tw * 10); twVal.textContent = S.tw.toFixed(1) + '°'; setRangeFill(twRange);
+  dpRange.value = Math.round(vFromDl(S.delta) * 1000); dpVal.textContent = (S.delta * 100).toFixed(1) + '%'; setRangeFill(dpRange);
+  aRange.value = String(Math.round(S.a)); aVal.textContent = Math.round(S.a) + ' px'; setRangeFill(aRange);
+}
+function paintMainUI() {
+  mainRange.value = Math.round(modeParam() * 100);
+  mainVal.textContent = modeValText();
+  setRangeFill(mainRange);
+  hudCache = '';
+}
+function configureMainSlider() {
+  mainSlab.textContent = NOTE_LABEL[S.mode];
+  mainRange.setAttribute('aria-label', NOTE_ARIA[S.mode]);
+  paintMainUI();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach((b) => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach((b) => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  configureMainSlider();
+  paintDrawerUI();
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud();
+  paintSoundUI();
+}
+
+/* ── parameter setters ── */
+let lastGlassT = -9;
+function afterAngleChange(prevTw) {
+  buildPeaks();
+  ensureDiff(false);
+  if (S.mode === 'fourier') ensureReal(false);
+  const dQ = Math.abs(S.tw - QUASI), dM = Math.abs(S.tw - MAGIC);
+  const was12 = MEAS.fold === 12;
+  refreshHud();
+  if (SND.on) {
+    if (Math.abs(prevTw - S.tw) > 1e-9) {
+      if (was12 && dQ < 0.31 && Math.abs(prevTw - QUASI) > 1e-9) SND.chord(0.03, 0, 0);
+      else if (dM < 0.16 && Math.abs(prevTw - MAGIC) > 1e-9) SND.chord(0.026, 0, 1);
+    }
+  }
+}
+function setTw(tw, silent, fromDrag) {
+  tw = clamp(+tw || 0, TW_MIN, TW_MAX);
+  if (!silent) {
+    if (Math.abs(tw - QUASI) < 0.30) tw = QUASI;
+    else if (Math.abs(tw - MAGIC) < 0.085) tw = MAGIC;
+  }
+  tw = Math.round(tw * 10) / 10;
+  if (Math.abs(tw - S.tw) < 1e-9) return S.tw;
+  const prev = S.tw; S.tw = tw;
+  afterAngleChange(prev);
+  if (!silent && S.tau - lastGlassT > 0.09) {
+    lastGlassT = S.tau;
+    if (SND.on) SND.glass(240 + S.tw * 6.5, 0.016, 0, 0.28, 0);
+  }
+  twRange.value = String(Math.round(S.tw * 10)); twVal.textContent = S.tw.toFixed(1) + '°'; setRangeFill(twRange);
+  if (S.mode !== 'beat') paintMainUI(); else refreshHud();
+  return S.tw;
+}
+function setDelta(d, silent) {
+  d = clamp(+d || DL_DEF, DL_MIN, DL_MAX);
+  if (Math.abs(d - S.delta) < 1e-9) return S.delta;
+  const prev = S.delta; S.delta = d;
+  if (!silent && S.tau - lastGlassT > 0.09) { lastGlassT = S.tau; if (SND.on) SND.glass(300 - 500 * S.delta, 0.014, 0, 0.26, 0); }
+  dpRange.value = String(Math.round(vFromDl(S.delta) * 1000)); dpVal.textContent = (S.delta * 100).toFixed(1) + '%'; setRangeFill(dpRange);
+  if (S.mode === 'beat') paintMainUI();
+  return S.delta;
+}
+function setA(a, silent) {
+  a = clamp(Math.round(+a || A_DEF), A_MIN, A_MAX);
+  if (a === S.a) return S.a;
+  S.a = a;
+  if (!silent && S.tau - lastGlassT > 0.09) { lastGlassT = S.tau; if (SND.on) SND.glass(180 + a * 4, 0.014, 0, 0.26, 0); }
+  aRange.value = String(S.a); aVal.textContent = S.a + ' px'; setRangeFill(aRange);
+  return S.a;
+}
+function setTimeScale(v) {
+  v = clamp(+v, 0.25, 4);
+  if (Math.abs(S.timeScale - v) < 1e-9) return;
+  S.timeScale = v; syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  S.fade = Math.min(S.fade, 0.35);
+  S.drag.down = false; S.drag.id = null;
+  S.lastAct = performance.now();
+  SND.shift(); SND.whoosh(0.075, 420, 2100, 0.42);
+  if (m === 'fourier') ensureReal(true);
+  syncUI(); measureUI(); planLayouts();
+}
+function resetScene() {
+  S.slide = 0;
+  S.tw = (S.mode === 'beat') ? TW_DEF : TW_DEF; S.delta = DL_DEF;
+  buildPeaks(); ensureDiff(true); REAL.key = '';
+  S.fade = Math.min(S.fade, 0.35);
+  S.lastAct = performance.now();
+  syncUI(); measureUI(); planLayouts();
+  SND.shift();
+}
+function resetAll() {
+  S.mode = DEF.mode; S.tw = DEF.tw; S.delta = DEF.delta; S.a = DEF.a; S.timeScale = DEF.timeScale; S.note = DEF.note; S.slide = 0;
+  buildPeaks(); ensureDiff(true); REAL.key = '';
+  S.fade = 0.2;
+  syncUI(); measureUI(); planLayouts();
+  SND.shift();
+}
+
+/* ═══════════════ pointer — drag to turn the upper sheet (TWIST/FOURIER) or slide it (BEAT), tap 30° ↔ 1.1° ═══════════════ */
+const DR = S.drag, ptr = S.ptr;
+let lastDragSnd = -9;
+function stageCenter() { return { cx: L.fx + L.fw / 2, cy: L.fy + L.fh / 2 }; }
+function inStage(x, y) { return x >= L.fx - 6 && x <= L.fx + L.fw + 6 && y >= L.fy - 6 && y <= L.fy + L.fh + 6; }
+function doTap(x, y) {
+  if (!inStage(x, y)) return false;
+  S.tapN++; S.lastAct = performance.now();
+  if (S.mode === 'beat') {
+    const toShort = S.delta > 0.03;
+    setDelta(toShort ? 0.01 : 0.06, false);
+    if (SND.on) SND.glass(toShort ? 520 : 392, 0.034, clamp((x - S.w * 0.5) / S.w * 1.2, -0.8, 0.8), 0.6, 0);
+  } else {
+    const toMagic = Math.abs(S.tw - QUASI) < 0.5;
+    setTw(toMagic ? MAGIC : QUASI, true);
+    if (SND.on) SND.glass(toMagic ? 440 : 587.3, 0.036, clamp((x - S.w * 0.5) / S.w * 1.2, -0.8, 0.8), 0.65, 0);
+  }
+  refreshHud();
+  return true;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__mqPtr) return;
+  el.__mqPtr = true;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    const c = stageCenter();
+    DR.down = true; DR.id = e.pointerId; DR.touch = e.pointerType === 'touch';
+    DR.x0 = e.clientX; DR.y0 = e.clientY; DR.lx = e.clientX; DR.ly = e.clientY; DR.moved = 0;
+    DR.aPrev = Math.atan2(e.clientY - c.cy, e.clientX - c.cx); DR.acc = 0; DR.tw0 = S.tw; DR.slide0 = S.slide;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.over = true;
+    S.lastAct = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    ptr.over = true; ptr.x = e.clientX; ptr.y = e.clientY;
+    if (DR.down && e.pointerId === DR.id) {
+      const dx = e.clientX - DR.lx, dy = e.clientY - DR.ly;
+      DR.moved += Math.abs(dx) + Math.abs(dy);
+      const c = stageCenter();
+      if (DR.moved > 4) {
+        if (S.mode === 'beat') {
+          S.slide = DR.slide0 + (e.clientX - DR.x0);
+          if (SND.on && S.tau - lastDragSnd > 0.14) { lastDragSnd = S.tau; SND.swirl(0.026, 500 + Math.random() * 200, 1200 + Math.random() * 500, 0.24, clamp((e.clientX - S.w * 0.5) / S.w * 1.2, -0.8, 0.8)); }
+        } else {
+          const aNow = Math.atan2(e.clientY - c.cy, e.clientX - c.cx);
+          let da = aNow - DR.aPrev; while (da > PI) da -= TAU; while (da < -PI) da += TAU;
+          DR.aPrev = aNow; DR.acc += da / RAD;
+          if (Math.abs(DR.acc) > 0.35) {
+            setTw(DR.tw0 + DR.acc, false, true);
+            if (SND.on && S.tau - lastDragSnd > 0.14) { lastDragSnd = S.tau; SND.swirl(0.024, 480 + Math.random() * 200, 1100 + Math.random() * 600, 0.22, clamp((e.clientX - S.w * 0.5) / S.w * 1.2, -0.8, 0.8)); }
+          }
+        }
+        S.lastAct = performance.now();
+      }
+      DR.lx = e.clientX; DR.ly = e.clientY;
+    } else if (e.pointerType === 'mouse') { ptr.active = true; S.lastAct = performance.now(); }
+  });
+  const endPtr = (e) => {
+    if (e.pointerId !== DR.id) return;
+    const wasDown = DR.down, moved = DR.moved;
+    DR.down = false; DR.id = null;
+    if (e.pointerType === 'touch' || DR.touch) { ptr.active = false; ptr.over = false; }
+    S.lastAct = performance.now();
+    if (wasDown && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !DR.down) { ptr.active = false; ptr.over = false; } });
+  el.addEventListener('pointerenter', () => { ptr.over = true; });
+}
+window.addEventListener('blur', () => { DR.down = false; DR.id = null; });
+
+function nudgeMain(delta) {
+  const v = clamp01(modeParam() + delta);
+  if (S.mode === 'beat') setDelta(dlFromV(v));
+  else setTw(twFromV(v));
+  paintMainUI(); S.lastAct = performance.now();
+}
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach((b) => b.addEventListener('click', () => setTimeScale(+b.dataset.time)));
+mainRange.addEventListener('input', () => {
+  const v = clamp(+mainRange.value, 0, 100) / 100;
+  if (S.mode === 'beat') setDelta(dlFromV(v)); else setTw(twFromV(v));
+  mainVal.textContent = modeValText(); setRangeFill(mainRange); S.lastAct = performance.now();
+});
+twRange.addEventListener('input', () => { setTw(+twRange.value / 10); S.lastAct = performance.now(); });
+dpRange.addEventListener('input', () => { setDelta(dlFromV(+dpRange.value / 1000)); S.lastAct = performance.now(); });
+aRange.addEventListener('input', () => { setA(+aRange.value); S.lastAct = performance.now(); });
+btnMagic.addEventListener('click', () => { setTw(MAGIC); paintMainUI(); });
+btnQuasi.addEventListener('click', () => { setTw(QUASI); paintMainUI(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('twist');
+  else if (e.key === '2') setMode('beat');
+  else if (e.key === '3') setMode('fourier');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const stp = 0.04, up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) { setTw(clamp(S.tw + (up ? 1 : -1), TW_MIN, TW_MAX)); paintMainUI(); }
+    else nudgeMain(up ? stp : -stp);
+    S.lastAct = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts();
+  if (G.kind === 'canvas2d') c2 = null;
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function computeRead() {
+  let b;
+  if (S.mode === 'beat') b = 0.35 + 5.2 * Math.pow(clamp01(S.delta / DL_MAX), 0.6);
+  else b = 0.35 + 5.2 * Math.pow(Math.sin(S.tw * RAD / 2), 0.8);
+  S.read.beat = clamp(b, 0.25, 8);
+  S.read.lvl = 0.45 + 0.4 * clamp01(S.mode === 'beat' ? S.delta / DL_MAX * 2 : S.tw / 60);
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt; S.tau += dt * S.timeScale;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  S.shiftPx = S.slide + S.a * 0.35 * Math.sin(S.tau * TAU / 12 + 0.5);
+  computeRead();
+  if (S.mode === 'beat') measureBeat();
+  if (G.kind === 'webgl2') { drawGL(); paintOverlay(ictx); } else if (G.kind === 'canvas2d') paint2D();
+  SND.frame(dt);
+  S.ready = true;
+  frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('tw')) S.tw = clamp(+qs.get('tw'), TW_MIN, TW_MAX);
+    if (qs.has('d')) S.delta = clamp(+qs.get('d'), DL_MIN, DL_MAX);
+    if (qs.has('a')) S.a = clamp(Math.round(+qs.get('a')), A_MIN, A_MAX);
+    if (qs.has('time')) S.timeScale = clamp(+qs.get('time'), 0.5, 2);
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+readQuery();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+initDiff(); initReal();
+buildPeaks(); ensureDiff(true); ensureReal(true);
+sizeCanvas();
+const glOK = initGL();
+if (!glOK) { c2 = cv.getContext('2d'); ink.style.display = 'none'; }
+measureUI(); planLayouts();
+attachCanvasPointer(cv);
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  return {
+    mode: S.mode, tw: S.tw, delta: +S.delta.toFixed(5), a: S.a, timeScale: S.timeScale, note: S.note, frameN: frameN,
+    tau: +S.tau.toFixed(3), T: +S.T.toFixed(2), fade: +S.fade.toFixed(3), ready: S.ready, dpr: S.dpr, w: S.w, h: S.h,
+    slide: +S.slide.toFixed(2), shiftPx: +S.shiftPx.toFixed(2),
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    measure: { lam: +MEAS.lam.toFixed(4), q: +MEAS.q.toFixed(4), shellN: MEAS.shellN, shellR: +MEAS.shellR.toFixed(4), fold: MEAS.fold, foldTxt: MEAS.foldTxt, beatPx: +MEAS.beatPx.toFixed(2), beatN: MEAS.beatN, angles: MEAS.angles.slice(0, 14), peaks: MEAS.peaks.length },
+    read: { beat: +S.read.beat.toFixed(3), lvl: +S.read.lvl.toFixed(3) },
+    tapN: S.tapN, sound: SND.describe(),
+    renderer: {
+      kind: G.kind, lost: G.lost, err: G.err, attempts: G.attempts.slice(-6),
+      bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, inkBw: ink ? ink.width : 0, inkBh: ink ? ink.height : 0, texKey: G.texKey, wLine: G.wLine
+    },
+    diff: { n: DIFF.n, key: DIFF.key, half: DIFF.half, view: DIFF.view },
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), p1: rect(L.p1), p2: rect(L.p2), stage: { y: +S.ui.top.toFixed(1), h: +S.ui.stageH.toFixed(1) } }
+  };
+}
+window.__MQ = {
+  S: S, MEAS: MEAS, L: L, G: G, SND: SND, DIFF: DIFF, getState: getState,
+  setMode: setMode, setTw: function (v, silent) { setTw(v, silent !== false); syncUI(); return S.tw; },
+  setDelta: function (v, silent) { setDelta(v, silent !== false); syncUI(); return S.delta; },
+  setA: function (v, silent) { setA(v, silent !== false); syncUI(); return S.a; },
+  resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer, doTap: doTap, setTimeScale: setTimeScale,
+  constants: { A_MIN: A_MIN, A_MAX: A_MAX, TW_MIN: TW_MIN, TW_MAX: TW_MAX, DL_MIN: DL_MIN, DL_MAX: DL_MAX, MAGIC: MAGIC, QUASI: QUASI, K0: K0 }
+};
+
+})();
+
+</script>
+</body>
+</html>
