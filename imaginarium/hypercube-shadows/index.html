@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>36 · 4차원의 단면과 그림자 · Hypercube Shadows — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 36 · 4차원의 단면과 그림자 (Hypercube Shadows) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 4차원 정다포체(정팔포체·정십육포체·정이십사포체)를 여섯 회전 평면으로 돌려 투영하고, W = w₀ 초평면으로 실제로 잘라 3차원 다면체 단면을 보고, 정팔포체의 여덟 정육면체를 3차원 전개도(달리의 십자가)로 접고 편다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/hypercube-shadows/">
+<meta property="og:title" content="36 · 4차원의 단면과 그림자 · Hypercube Shadows — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="네 번째 축을 돌리면 그림자가 뒤집힌다 — 4차원 정다포체의 투영(PROJECTION), 초평면 단면(SLICE), 3차원 십자가 전개(UNFOLD).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/hypercube-shadows/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="36 · 4차원의 단면과 그림자 · Hypercube Shadows — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="4차원 정다포체의 투영 · 초평면 단면 · 3차원 십자가 전개 — 세 개의 무대로 빛나는 그림자를 본다.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/hypercube-shadows/#page", "url": "https://studio-ezy.com/imaginarium/hypercube-shadows/", "name": "36 · 4차원의 단면과 그림자 · Hypercube Shadows — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 36 · Hypercube Shadows — an interactive work by Lee Ji Hwan. The vertices, edges, faces and cells of the three regular 4-polytopes (8-cell tesseract: 16 vertices, 32 edges, 24 square faces, 8 cubic cells; 16-cell: 8, 24, 32 triangles, 16 tetrahedral cells; 24-cell: 24, 96, 96 triangles, 24 octahedral cells) are rotated by real 4D rotation matrices in the six rotation planes XY, XZ, YZ, XW, YW, ZW and projected from 4D to 3D in perspective, p₃ = (x, y, z)·d/(d − w). Three modes: PROJECTION — the 4-polytope tumbles through W-plane rotations (XW, YW, ZW) so its 3D shadow turns inside out; a W-DEPTH oscilloscope traces the fourth coordinate w(t) of tracked vertices and a panel shows the six rotation-plane phase angles in real time. SLICE — the hyperplane W = w₀ actually cuts the 4-polytope: every 3D cell (a cube, tetrahedron or octahedron) is intersected with the hyperplane, producing the true 3D polyhedral cross-section (for the tesseract cut along a vertex diagonal: point → tetrahedron → truncated tetrahedron → octahedron → truncated tetrahedron → tetrahedron → point; cut along a cell axis: a cube throughout), rendered filled with its vertices, edges, 3-volume profile V(w₀) and vertex/edge counts. UNFOLD — the eight cubes of the tesseract are hinged in 4D and folded from the 3D net (Dalí's cross, 8 cubes in a cross with one longer arm) at φ = 0 to the tesseract at φ = 100% (dihedral angle 180° − 90°φ), with a panel of each cell's 4D normal angle (0°, 90°φ for the six neighbours, 180°φ for the opposite cell). WebGL2 renderer and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis — six rotating-plane voices, a slice tone that swells with cross-section volume, and eight cell voices that join as the net folds.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+
+<style>
+/*
+   IMAGINARIUM · 36 — 4차원의 단면과 그림자 / HYPERCUBE SHADOWS
+   4차원 정다포체(8-cell 정팔포체 · 16-cell 정십육포체 · 24-cell 정이십사포체)의 정점·모서리·면·셀을
+   여섯 회전 평면(XY, XZ, YZ, XW, YW, ZW)의 4×4 회전 행렬로 돌려 4D→3D 원근 투영(d/(d−w))하거나
+   W = w₀ 초평면으로 실제 절단하고, 정팔포체의 여덟 정육면체를 3차원 전개도(달리의 십자가)로 접고 편다.
+   · PROJECTION — 여섯 회전 평면, W-DEPTH 오실로스코프, 위상 패널
+   · SLICE      — 초평면 교차 단면(다면체) 채움 + 부피 프로파일 + 꼭짓점·모서리 수 패널
+   · UNFOLD     — 8개 정육면체의 4차원 경첩 접기(0→100%) + 4D 법선 각도 패널
+   WebGL2(선 쿼드·반투명 면·점) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   (UI 셸은 34·35번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+/* ── 36 · Hypercube Shadows additions (nothing above this line is changed from the 34/35 shell) ── */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:50px; background:transparent; border:0; border-radius:0; padding:0 4px;
+  color:var(--ink-3); font:400 12.5px/1.15 var(--kr-serif); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:500 8.5px/1 var(--mono); color:var(--ink-4); letter-spacing:.11em; }
+.seg2 button:hover{ color:var(--ink-2); }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{
+  content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+#polySeg button{ font-size:12.5px; }
+#polySeg button span{ font:400 8.5px/1 var(--sans); letter-spacing:.01em; margin-top:5px; }
+@media (max-width: 430px){
+  #modeTabs .shape[data-mode="projection"] .sn{ letter-spacing:.05em; }
+  #modeTabs .shape .sm{ font-size:6.8px; letter-spacing:-.01em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:9px; letter-spacing:.02em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+
+<body data-mode="projection">
+<canvas id="stage" aria-label="IMAGINARIUM 36 — 4차원의 단면과 그림자 · Hypercube Shadows 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">36 · 4차원의 단면과 그림자 · HYPERCUBE SHADOWS</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="projection" aria-selected="true"><span class="sn">PROJECTION</span><span class="sm">투영 · 여섯 개의 회전</span></button>
+      <button class="shape" type="button" role="tab" data-mode="slice" aria-selected="false"><span class="sn">SLICE</span><span class="sm">단면 · W = w₀의 방</span></button>
+      <button class="shape" type="button" role="tab" data-mode="unfold" aria-selected="false"><span class="sn">UNFOLD</span><span class="sm">전개 · 3차원 십자가</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">SPIN · 회전 속도</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="회전 속도">
+        <output id="mainVal" class="val" for="mainRange">×1.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec">
+      <h3>다포체 <span class="unit">POLYTOPE</span><span class="sub">4D REGULAR</span></h3>
+      <div class="seg3" id="polySeg" role="group" aria-label="4차원 정다포체">
+        <button type="button" data-poly="tesseract" class="is-on" aria-pressed="true">8-CELL<span>정팔포체</span></button>
+        <button type="button" data-poly="cell16" aria-pressed="false">16-CELL<span>정십육포체</span></button>
+        <button type="button" data-poly="cell24" aria-pressed="false">24-CELL<span>정이십사포체</span></button>
+      </div>
+      <p class="dnote" id="polyNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>시간 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>절단 방향 <span class="unit">SLICE AXIS</span><span class="sub">SLICE</span></h3>
+      <div class="seg2" id="axisSeg" role="group" aria-label="초평면의 방향">
+        <button type="button" data-axis="0" class="is-on" aria-pressed="true"><span id="axisLab0">대각선</span><span id="axisSub0">DIAGONAL</span></button>
+        <button type="button" data-axis="1" aria-pressed="false"><span id="axisLab1">축</span><span id="axisSub1">AXIS</span></button>
+      </div>
+      <p class="dnote" id="axisNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>화각 <span class="unit">FIELD OF VIEW</span><span class="sub">30 – 90°</span></h3>
+      <div class="crow">
+        <span class="clab">FOV</span>
+        <input id="fovRange" class="rng" type="range" min="30" max="90" step="1" value="46" aria-label="화각">
+        <span class="cval" id="fovVal">46°</span>
+      </div>
+      <p class="dnote" id="fovNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>진행과 시선 <span class="unit">FLOW · VIEW</span><span class="sub">PLAY · LOOK</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 회전</span></button>
+        <button id="btnViewReset" class="tbtn" type="button">시선 초기화</button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드의 시간·시선을 처음으로 되돌린다. 전체 초기화는 정팔포체·×1.0·화각 46°·해설까지 되돌리고 PROJECTION 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 36 — 4차원의 단면과 그림자 / HYPERCUBE SHADOWS
+   세 개의 4차원 정다포체 — 8-cell(tesseract) · 16-cell · 24-cell —
+   · PROJECTION — 여섯 회전 평면(XY·XZ·YZ·XW·YW·ZW)의 4D 회전 행렬 → 4D→3D 원근 투영 p₃ = (x,y,z)·d/(d−w)
+   · SLICE      — W = w₀ 초평면과 3차원 셀(정육면체·정사면체·정팔면체)의 실제 교차로 얻는 3차원 다면체 단면
+   · UNFOLD     — 정팔포체의 여덟 정육면체를 4차원 경첩으로 0→100% 접어 3차원 전개도(달리의 십자가)로 펴기
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const MODES = ['projection', 'slice', 'unfold'];
+const POLYS = ['tesseract', 'cell16', 'cell24'];
+const FOV_MIN = 30, FOV_MAX = 90, FOV_DEF = 46;
+const LOOK_YAW_MAX = 1.30, LOOK_PITCH_MAX = 1.10;      // radians (~75°, 63°)
+const D4 = 2.6;                // 4D camera distance along W for PROJECTION
+const D4U = 16.0;              // 4D camera distance along W for UNFOLD (tesseract coords ±1..2)
+const WIN = 6.0;               // oscilloscope rolling window (spin-time seconds)
+const SPEED_MAX = 2.0;         // ×0.0 – ×2.0
+const W_AMP = 0.92, W_OM = 0.22, W_PH = -0.33;      // SLICE auto sweep: 0.92·sin(0.22·t − 0.33)
+const F_OM = 0.35, F_PH = 1.145;                    // UNFOLD auto fold: 0.5 − 0.5·cos(0.35·t + 1.145)
+const VIEW_DEF = { projection: [0.55, 0.30], slice: [0.55, 0.28], unfold: [0.62, 0.26] };
+
+const S = {
+  mode: 'projection', poly: 'tesseract', axisIdx: 0,
+  wRel: 0.42, fold: 0.42,
+  timeScale: 1, flow: true, note: true,
+  look: { yaw: VIEW_DEF.projection[0], pitch: VIEW_DEF.projection[1] },
+  tlook: { yaw: VIEW_DEF.projection[0], pitch: VIEW_DEF.projection[1] },
+  fov: FOV_DEF,
+  spinT: 0, sweepT: 0, foldT: 0,
+  T: 0, fade: 0, ready: false, dt: 0.016,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null
+};
+
+/* ── tiny 4D vector helpers ── */
+const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+const norm4 = (v) => { const l = Math.hypot(v[0], v[1], v[2], v[3]) || 1; return [v[0] / l, v[1] / l, v[2] / l, v[3] / l]; };
+const lerp4 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+
+/* ═══════════════ 4D regular polytopes — vertices, edges, 2-faces, 3-cells ═══════════════ */
+const S2 = Math.SQRT2;
+const POLY = {};
+
+(function buildPolytopes() {
+  /* 8-cell (tesseract, 정팔포체): 16 vertices (±0.5)^4 · 32 edges · 24 square faces · 8 cubic cells */
+  {
+    const V = [], idx = {};
+    for (let b = 0; b < 16; b++) {
+      const v = [0, 1, 2, 3].map(k => ((b >> k) & 1) ? 0.5 : -0.5);
+      idx[v.map(x => Math.round(x * 2)).join(',')] = V.length; V.push(v);
+    }
+    const E = [];
+    for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) {
+      let d = 0; for (let k = 0; k < 4; k++) if (V[i][k] !== V[j][k]) d++;
+      if (d === 1) E.push([i, j]);
+    }
+    const F = [];
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) {
+      const o = [0, 1, 2, 3].filter(c => c !== a && c !== b);
+      for (let s1 = 0; s1 < 2; s1++) for (let s2 = 0; s2 < 2; s2++) {
+        const cyc = [[0, 0], [1, 0], [1, 1], [0, 1]];
+        F.push(cyc.map(xy => {
+          const p = [0, 0, 0, 0];
+          p[a] = xy[0] ? 0.5 : -0.5; p[b] = xy[1] ? 0.5 : -0.5;
+          p[o[0]] = s1 ? 0.5 : -0.5; p[o[1]] = s2 ? 0.5 : -0.5;
+          return idx[p.map(x => Math.round(x * 2)).join(',')];
+        }));
+      }
+    }
+    const cells = [];
+    for (let k = 0; k < 4; k++) for (let s = 0; s < 2; s++) {
+      const c = []; for (let i = 0; i < 16; i++) if (V[i][k] === (s ? 0.5 : -0.5)) c.push(i);
+      cells.push(c);
+    }
+    POLY.tesseract = { key: 'tesseract', V, E, F, cells, cellKo: '정육면체', cellEn: 'cube', nameKo: '정팔포체', nameEn: '8-CELL · TESSERACT' };
+  }
+  /* 16-cell (정십육포체): 8 vertices ±e_i · 24 edges · 32 triangular faces · 16 tetrahedral cells */
+  {
+    const V = [], idx = {};
+    for (let i = 0; i < 4; i++) for (let s = 0; s < 2; s++) {
+      const v = [0, 0, 0, 0]; v[i] = s ? 1 : -1;
+      idx[i + ':' + (s ? 1 : -1)] = V.length; V.push(v);
+    }
+    const E = [];
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+      let dp = 0; for (let k = 0; k < 4; k++) dp += V[i][k] * V[j][k];
+      if (Math.abs(dp) < 1e-9) E.push([i, j]);
+    }
+    const F = [];
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) for (let c = b + 1; c < 4; c++) {
+      for (let sa = 0; sa < 2; sa++) for (let sb = 0; sb < 2; sb++) for (let sc = 0; sc < 2; sc++) {
+        F.push([idx[a + ':' + (sa ? 1 : -1)], idx[b + ':' + (sb ? 1 : -1)], idx[c + ':' + (sc ? 1 : -1)]]);
+      }
+    }
+    const cells = [];
+    for (let m = 0; m < 16; m++) cells.push([0, 1, 2, 3].map(i => idx[i + ':' + (((m >> i) & 1) ? 1 : -1)]));
+    POLY.cell16 = { key: 'cell16', V, E, F, cells, cellKo: '정사면체', cellEn: 'tetrahedron', nameKo: '정십육포체', nameEn: '16-CELL' };
+  }
+  /* 24-cell (정이십사포체): 24 vertices (±1,±1,0,0)/√2 · 96 edges · 96 triangles · 24 octahedral cells */
+  {
+    const V = [], idx = {};
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) for (let sa = 0; sa < 2; sa++) for (let sb = 0; sb < 2; sb++) {
+      const v = [0, 0, 0, 0]; v[a] = (sa ? 1 : -1) / S2; v[b] = (sb ? 1 : -1) / S2;
+      idx[a + ',' + b + ',' + (sa ? 1 : -1) + ',' + (sb ? 1 : -1)] = V.length; V.push(v);
+    }
+    const E = [];
+    for (let i = 0; i < 24; i++) for (let j = i + 1; j < 24; j++) {
+      let dp = 0; for (let k = 0; k < 4; k++) dp += V[i][k] * V[j][k];
+      if (Math.abs(dp - 0.5) < 1e-9) E.push([i, j]);
+    }
+    const adj = Array.from({ length: 24 }, () => new Uint8Array(24));
+    E.forEach(e => { adj[e[0]][e[1]] = adj[e[1]][e[0]] = 1; });
+    const F = [];
+    for (let i = 0; i < 24; i++) for (let j = i + 1; j < 24; j++) if (adj[i][j]) for (let k = j + 1; k < 24; k++) if (adj[i][k] && adj[j][k]) F.push([i, j, k]);
+    const cells = [];
+    for (let i = 0; i < 4; i++) for (let s = 0; s < 2; s++) {
+      const sg = s ? 1 : -1, c = [];
+      for (let n = 0; n < 24; n++) if (Math.abs(V[n][i] - sg / S2) < 1e-9) c.push(n);
+      cells.push(c);
+    }
+    for (let m = 0; m < 8; m++) {
+      const sg = [1, ((m >> 0) & 1) ? 1 : -1, ((m >> 1) & 1) ? 1 : -1, ((m >> 2) & 1) ? 1 : -1];
+      const cp = [], cn = [];
+      for (let n = 0; n < 24; n++) {
+        let dp = 0; for (let k = 0; k < 4; k++) dp += sg[k] * V[n][k];
+        if (Math.abs(dp - S2) < 1e-9) cp.push(n);
+        if (Math.abs(dp + S2) < 1e-9) cn.push(n);
+      }
+      cells.push(cp); cells.push(cn);
+    }
+    POLY.cell24 = { key: 'cell24', V, E, F, cells, cellKo: '정팔면체', cellEn: 'octahedron', nameKo: '정이십사포체', nameEn: '24-CELL' };
+  }
+  /* derived: cell edge lists + 4D cell normals (null vector of the cell's affine hull) */
+  for (const key of POLYS) {
+    const P = POLY[key];
+    P.cellSets = P.cells.map(c => new Set(c));
+    P.cellEdges = P.cells.map((c, ci) => P.E.filter(e => P.cellSets[ci].has(e[0]) && P.cellSets[ci].has(e[1])));
+    P.cellN = P.cells.map((c, ci) => {
+      const pts = c.map(i => P.V[i]);
+      const bs = [];
+      for (let i = 1; i < pts.length && bs.length < 3; i++) {
+        let d = [pts[i][0] - pts[0][0], pts[i][1] - pts[0][1], pts[i][2] - pts[0][2], pts[i][3] - pts[0][3]];
+        for (const b of bs) { const t = dot4(d, b); d = [d[0] - t * b[0], d[1] - t * b[1], d[2] - t * b[2], d[3] - t * b[3]]; }
+        const l = Math.hypot(d[0], d[1], d[2], d[3]); if (l > 1e-7) bs.push([d[0] / l, d[1] / l, d[2] / l, d[3] / l]);
+      }
+      for (let k = 0; k < 4; k++) {
+        let w = [0, 0, 0, 0]; w[k] = 1;
+        for (const b of bs) { const t = dot4(w, b); w = [w[0] - t * b[0], w[1] - t * b[1], w[2] - t * b[2], w[3] - t * b[3]]; }
+        const l = Math.hypot(w[0], w[1], w[2], w[3]);
+        if (l > 1e-6) return [w[0] / l, w[1] / l, w[2] / l, w[3] / l];
+      }
+      return [0, 0, 0, 1];
+    });
+  }
+})();
+
+/* ── two slicing directions per polytope ── */
+const AXES = {
+  tesseract: [
+    { n: norm4([1, 1, 1, 1]), lab: '대각선', sub: 'DIAGONAL', short: 'diag' },
+    { n: [0, 0, 0, 1], lab: '축', sub: 'AXIS', short: 'axis' }
+  ],
+  cell16: [
+    { n: norm4([1, 1, 1, 1]), lab: '셀 대각선', sub: 'CELL DIAG', short: 'celldiag' },
+    { n: [0, 0, 0, 1], lab: '축', sub: 'AXIS', short: 'axis' }
+  ],
+  cell24: [
+    { n: norm4([1, 1, 0, 0]), lab: '정점', sub: 'VERTEX', short: 'vertex' },
+    { n: norm4([1, 1, 1, 1]), lab: '셀 대각선', sub: 'CELL DIAG', short: 'celldiag' }
+  ]
+};
+function basisFor(n) {
+  const es = [];
+  for (let k = 0; k < 4 && es.length < 3; k++) {
+    let v = [0, 0, 0, 0]; v[k] = 1;
+    for (const e of es) { const t = dot4(v, e); v = [v[0] - t * e[0], v[1] - t * e[1], v[2] - t * e[2], v[3] - t * e[3]]; }
+    const t = dot4(v, n); v = [v[0] - t * n[0], v[1] - t * n[1], v[2] - t * n[2], v[3] - t * n[3]];
+    const l = Math.hypot(v[0], v[1], v[2], v[3]);
+    if (l > 1e-7) es.push([v[0] / l, v[1] / l, v[2] / l, v[3] / l]);
+  }
+  return es;
+}
+
+/* ── name lookup for the 3D cross-sections (key: V,E,face-side multiset) ── */
+const SEC_NAMES = {
+  '4,6,3x4': ['정사면체', 'Tetrahedron'],
+  '12,18,3x4|6x4': ['잘린 정사면체', 'Truncated Tetrahedron'],
+  '6,12,3x8': ['정팔면체', 'Octahedron'],
+  '8,12,4x6': ['정육면체', 'Cube'],
+  '12,24,3x8|4x6': ['육팔면체', 'Cuboctahedron'],
+  '24,36,4x6|6x8': ['잘린 정팔면체', 'Truncated Octahedron'],
+  '32,48,4x6|6x12': ['사각 6 · 육각 12의 18면체', '18-hedron (6 squares, 12 hexagons)'],
+  '14,24,4x12': ['마름모십이면체', 'Rhombic Dodecahedron']
+};
+function classifySection(sec) {
+  const cnt = {};
+  for (const s of sec.ft) cnt[s] = (cnt[s] || 0) + 1;
+  const k = Object.keys(cnt).sort((a, b) => a - b).map(s => s + 'x' + cnt[s]).join('|');
+  const key = sec.nV + ',' + sec.nE + ',' + k;
+  const hit = SEC_NAMES[key];
+  if (hit) { sec.nameKo = hit[0]; sec.nameEn = hit[1]; sec.nameKey = key; }
+  else if (sec.nF === 0) { const edge = Math.abs(sec.wRel) > 0.9999; sec.nameKo = edge ? '한 점 (경계)' : '빈 단면'; sec.nameEn = edge ? 'Point (boundary)' : 'Empty'; sec.nameKey = ''; }
+  else { sec.nameKo = sec.nF + '면체'; sec.nameEn = sec.nF + '-hedron'; sec.nameKey = key; }
+  return sec;
+}
+
+/* ── the real cross-section: intersect every 3D cell of the 4-polytope with W = w₀ ── */
+function sectionAt(pk, ai, wRel) {
+  const P = POLY[pk], ax = AXES[pk][ai];
+  const w0 = wRel * ax.wmax, vw = ax.w, es = ax.basis;
+  const polygons = [];
+  for (let ci = 0; ci < P.cells.length; ci++) {
+    const ce = P.cellEdges[ci], pts4 = [];
+    for (let ei = 0; ei < ce.length; ei++) {
+      const a = ce[ei][0], b = ce[ei][1];
+      const wa = vw[a] - w0, wb = vw[b] - w0;
+      const oa = wa > 1e-9, ob = wb > 1e-9;          // strictly on the far side of W = w0
+      const za = wa >= -1e-9, zb = wb >= -1e-9;      // on the plane or above
+      if (!oa && !ob) {
+        if (za && zb) { addUniq4(pts4, P.V[a]); addUniq4(pts4, P.V[b]); }   // the whole edge lies in W = w0
+      } else if (oa !== ob) {
+        addUniq4(pts4, lerp4(P.V[a], P.V[b], clamp(wa / (wa - wb), 0, 1)));
+      }
+    }
+    if (pts4.length < 3) continue;
+    const P3 = pts4.map(p => [dot4(p, es[0]), dot4(p, es[1]), dot4(p, es[2])]);
+    const n4 = P.cellN[ci];
+    const nr = [dot4(n4, es[0]), dot4(n4, es[1]), dot4(n4, es[2])];
+    const nl = Math.hypot(nr[0], nr[1], nr[2]); if (nl < 1e-7) continue;
+    nr[0] /= nl; nr[1] /= nl; nr[2] /= nl;
+    let cx = 0, cy = 0, cz = 0; for (const p of P3) { cx += p[0]; cy += p[1]; cz += p[2]; }
+    cx /= P3.length; cy /= P3.length; cz /= P3.length;
+    let ux = P3[0][0] - cx, uy = P3[0][1] - cy, uz = P3[0][2] - cz;
+    const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
+    let vx = nr[1] * uz - nr[2] * uy, vy = nr[2] * ux - nr[0] * uz, vz = nr[0] * uy - nr[1] * ux;
+    const vl = Math.hypot(vx, vy, vz); if (vl < 1e-7) continue;
+    vx /= vl; vy /= vl; vz /= vl;
+    const angs = P3.map(p => Math.atan2((p[0] - cx) * vx + (p[1] - cy) * vy + (p[2] - cz) * vz, (p[0] - cx) * ux + (p[1] - cy) * uy + (p[2] - cz) * uz));
+    const ord = P3.map((p, i) => i).sort((i, j) => angs[i] - angs[j]);
+    polygons.push(ord.map(i => P3[i]));
+  }
+  const base = { w0, wmax: ax.wmax, wRel };
+  if (!polygons.length) return classifySection(Object.assign(base, { verts: [], polys: [], polyNrm: [], polyCen: [], polyArea: [], edges: [], nV: 0, nE: 0, nF: 0, vol: 0, area: 0, ft: [] }));
+  const verts = [];
+  const vid = (p) => {
+    for (let i = 0; i < verts.length; i++) { const q = verts[i]; const dx = p[0] - q[0], dy = p[1] - q[1], dz = p[2] - q[2]; if (dx * dx + dy * dy + dz * dz < 1e-10) return i; }
+    verts.push(p); return verts.length - 1;
+  };
+  const polyIds = [], edges = new Map(), ft = [], seenPoly = new Set();
+  for (const P3 of polygons) {
+    const ids = [];
+    for (const p of P3) { const id = vid(p); if (!ids.length || ids[ids.length - 1] !== id) ids.push(id); }
+    if (ids.length > 1 && ids[0] === ids[ids.length - 1]) ids.pop();
+    if (ids.length < 3) continue;
+    const pkey = ids.slice().sort((a, b) => a - b).join(',');
+    if (seenPoly.has(pkey)) continue;
+    seenPoly.add(pkey);
+    polyIds.push(ids); ft.push(ids.length);
+    for (let i = 0; i < ids.length; i++) {
+      const a = ids[i], b = ids[(i + 1) % ids.length];
+      edges.set(a < b ? a + ',' + b : b + ',' + a, a < b ? [a, b] : [b, a]);
+    }
+  }
+  let Cx = 0, Cy = 0, Cz = 0; for (const v of verts) { Cx += v[0]; Cy += v[1]; Cz += v[2]; }
+  Cx /= verts.length; Cy /= verts.length; Cz /= verts.length;
+  let vol = 0, area = 0; const polyNrm = [], polyCen = [], polyArea = [];
+  for (const ids of polyIds) {
+    let nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0;
+    const L = ids.length;
+    for (let i = 0; i < L; i++) {
+      const a = verts[ids[i]], b = verts[ids[(i + 1) % L]];
+      nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]);
+      cx += a[0]; cy += a[1]; cz += a[2];
+    }
+    const al = Math.hypot(nx, ny, nz) / 2;
+    const cc = [cx / L, cy / L, cz / L];
+    if (al < 1e-12) { polyNrm.push([0, 0, 1]); polyCen.push(cc); polyArea.push(0); continue; }
+    const nrm = [nx / (2 * al), ny / (2 * al), nz / (2 * al)];
+    const h = Math.abs((cc[0] - Cx) * nrm[0] + (cc[1] - Cy) * nrm[1] + (cc[2] - Cz) * nrm[2]);
+    area += al; vol += al * h / 3;
+    polyNrm.push(nrm); polyCen.push(cc); polyArea.push(al);
+  }
+  ft.sort((a, b) => a - b);
+  return classifySection(Object.assign(base, {
+    verts, polys: polyIds, polyNrm, polyCen, polyArea, edges: Array.from(edges.values()),
+    nV: verts.length, nE: edges.size, nF: polyIds.length, vol, area, ft
+  }));
+}
+function addUniq4(arr, p) {
+  for (let i = 0; i < arr.length; i++) { const q = arr[i]; if (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) + Math.abs(p[3] - q[3]) < 1e-6) return; }
+  arr.push(p);
+}
+
+/* ── per-axis data: w of every vertex, wmax, slice basis, and the 121-sample profiles ── */
+const PROF_N = 120;
+function profRel(i) { return -1 + (2 * i + 1) / PROF_N; }     // bin midpoints: never exactly 0, ±0.5, ±1
+(function initAxes() {
+  for (const pk of POLYS) for (const ax of AXES[pk]) {
+    ax.basis = basisFor(ax.n);
+    ax.w = POLY[pk].V.map(v => dot4(v, ax.n));
+    ax.wmax = Math.max.apply(null, ax.w.map(Math.abs));
+    const prof = { N: PROF_N, V: new Array(PROF_N), E: new Array(PROF_N), F: new Array(PROF_N), vol: new Array(PROF_N), vmax: 0, vmaxAt: 0, vmaxRel: 0 };
+    for (let i = 0; i < PROF_N; i++) {
+      const wr = profRel(i);
+      const sec = sectionAt(pk, AXES[pk].indexOf(ax), wr);
+      prof.V[i] = sec.nV; prof.E[i] = sec.nE; prof.F[i] = sec.nF; prof.vol[i] = sec.vol;
+      if (sec.vol > prof.vmax) { prof.vmax = sec.vol; prof.vmaxAt = i; prof.vmaxRel = wr; }
+    }
+    prof.vmax = prof.vmax || 1;
+    ax.profile = prof;
+  }
+})();
+let _secCache = { key: '', wRel: NaN, sec: null };
+function getAxis() { return AXES[S.poly][S.axisIdx]; }
+function getSection(wRel) {
+  const wr = wRel == null ? S.wRel : wRel;
+  if (S.mode !== 'slice') return null;
+  const key = S.poly + '|' + S.axisIdx + '|' + Math.round(wr * 1e5);
+  if (_secCache.key === key) return _secCache.sec;
+  _secCache = { key: key, sec: sectionAt(S.poly, S.axisIdx, wr) };
+  return _secCache.sec;
+}
+
+/* ═══════════════ 4D rotations — the six rotation planes ═══════════════ */
+const PLANES = [
+  { id: 'XY', i: 0, j: 1, om: 0.115, ph: 0.40, wplane: false },
+  { id: 'XZ', i: 0, j: 2, om: -0.085, ph: 1.90, wplane: false },
+  { id: 'YZ', i: 1, j: 2, om: 0.150, ph: 3.10, wplane: false },
+  { id: 'XW', i: 0, j: 3, om: 0.420, ph: 0.20, wplane: true },
+  { id: 'YW', i: 1, j: 3, om: 0.310, ph: 1.70, wplane: true },
+  { id: 'ZW', i: 2, j: 3, om: 0.370, ph: 2.90, wplane: true }
+];
+function planeAngle(k) { const p = PLANES[k]; return p.ph + p.om * S.spinT; }
+function planeMod(k) { const a = planeAngle(k) % TAU; return a < 0 ? a + TAU : a; }
+function rotate4(v, angs) {
+  let a = v[0], b = v[1], c = v[2], d = v[3];
+  for (let k = 0; k < 6; k++) {
+    const P = PLANES[k], th = angs[k], cs = Math.cos(th), sn = Math.sin(th);
+    const xi = P.i === 0 ? a : (P.i === 1 ? b : c);
+    const xj = P.j === 1 ? b : (P.j === 2 ? c : d);
+    const ni = xi * cs - xj * sn, nj = xi * sn + xj * cs;
+    if (P.i === 0) a = ni; else if (P.i === 1) b = ni; else c = ni;
+    if (P.j === 1) b = nj; else if (P.j === 2) c = nj; else d = nj;
+  }
+  return [a, b, c, d];
+}
+function allAngles() { return PLANES.map((p, k) => planeAngle(k)); }
+
+/* ── W-DEPTH oscilloscope trace: four tracked vertices' w(t) ── */
+const TRACK = { tesseract: [0, 5, 10, 15], cell16: [0, 2, 5, 7], cell24: [0, 5, 11, 18] };
+const TRACE_COL = ['rgba(198,157,107,.95)', 'rgba(236,231,219,.92)', 'rgba(180,174,164,.9)', 'rgba(128,158,204,.92)'];
+const TRACE_COL_RGB = [[0.78, 0.62, 0.42], [0.93, 0.91, 0.86], [0.71, 0.68, 0.64], [0.50, 0.62, 0.80]];
+const TR = { poly: '', samples: [], lastSpin: -1e9 };
+function traceReset() {
+  TR.poly = S.poly; TR.samples = []; TR.lastSpin = -1e9;
+  const tEnd = S.spinT, t0 = tEnd - WIN;
+  const N = 110;
+  for (let i = 0; i <= N; i++) {
+    const tt = t0 + (tEnd - t0) * i / N;
+    TR.samples.push(traceSample(tt));
+  }
+  TR.lastSpin = tEnd;
+}
+function traceSample(tt) {
+  const P = POLY[S.poly], ids = TRACK[S.poly];
+  const baseT = S.spinT; S.spinT = tt; const angs = allAngles(); S.spinT = baseT;
+  const w = ids.map(i => rotate4(P.V[i], angs)[3]);
+  return { t: tt, w: w };
+}
+function traceStep() {
+  if (TR.poly !== S.poly) traceReset();
+  const t = S.spinT;
+  if (t - TR.lastSpin < 0.045 && t >= TR.lastSpin) return;
+  if (t < TR.lastSpin) { traceReset(); return; }
+  TR.samples.push(traceSample(t));
+  TR.lastSpin = t;
+  const cut = t - WIN;
+  while (TR.samples.length && TR.samples[0].t < cut) TR.samples.shift();
+}
+
+/* ═══════════════ UNFOLD — the eight cubes of the tesseract hinged in 4D (Dalí's cross) ═══════════════ */
+const UF = (() => {
+  const names = ['BASE', '+X', '−X', '+Y', '−Y', '+Z', '−Z', 'OPP'];
+  const parent = [-1, 0, 0, 0, 0, 0, 0, 4];                               // 6 arms on BASE; OPP hinges on the −Y arm
+  const hingeU = [null, [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0]];
+  const hingeH = [null, [1, 0, 0, 0], [-1, 0, 0, 0], [0, 1, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, -1, 0], [0, -3, 0, 0]];
+  const flatC = [[0, 0, 0, 0], [2, 0, 0, 0], [-2, 0, 0, 0], [0, 2, 0, 0], [0, -2, 0, 0], [0, 0, 2, 0], [0, 0, -2, 0], [0, -4, 0, 0]];
+  const corner = [];
+  for (let b = 0; b < 8; b++) corner.push([(b & 1) ? 1 : -1, (b & 2) ? 1 : -1, (b & 4) ? 1 : -1]);
+  const edges = [];
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+    let d = 0; for (let k = 0; k < 3; k++) if (corner[i][k] !== corner[j][k]) d++;
+    if (d === 1) edges.push([i, j]);
+  }
+  const faces = [];
+  for (let a = 0; a < 3; a++) for (let s = 0; s < 2; s++) {
+    const o = [0, 1, 2].filter(k => k !== a);
+    const cyc = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    faces.push(cyc.map(uv => (s << a) | (uv[0] << o[0]) | (uv[1] << o[1])));
+  }
+  const colors = [[0.93, 0.91, 0.86], [0.78, 0.62, 0.42], [0.71, 0.68, 0.64], [0.58, 0.66, 0.78], [0.78, 0.51, 0.41], [0.62, 0.71, 0.61], [0.67, 0.62, 0.76], [0.86, 0.77, 0.49]];
+  return { names, parent, hingeU, hingeH, flatC, corner, edges, faces, colors };
+})();
+function rotHinge4(p, h, u, th) {
+  const qx = p[0] - h[0], qy = p[1] - h[1], qz = p[2] - h[2], qw = p[3] - h[3];
+  const a = qx * u[0] + qy * u[1] + qz * u[2], b = qw;
+  const cs = Math.cos(th), sn = Math.sin(th);
+  const a2 = a * cs - b * sn, b2 = a * sn + b * cs, da = a2 - a;
+  return [h[0] + qx + da * u[0], h[1] + qy + da * u[1], h[2] + qz + da * u[2], h[3] + b2];
+}
+function foldPoint(ci, p, th) {
+  let c = ci, q = p;
+  while (c !== 0) { q = rotHinge4(q, UF.hingeH[c], UF.hingeU[c], th); c = UF.parent[c]; }
+  return q;
+}
+function buildUnfold(fold) {
+  const th = fold * PI / 2, cells = [];
+  for (let ci = 0; ci < 8; ci++) {
+    const fc = UF.flatC[ci];
+    const verts4 = UF.corner.map(c => foldPoint(ci, [fc[0] + c[0], fc[1] + c[1], fc[2] + c[2], 0], th));
+    const cen4 = foldPoint(ci, fc, th);
+    const e4 = foldPoint(ci, [fc[0], fc[1], fc[2], 1], th);
+    const n4 = [e4[0] - cen4[0], e4[1] - cen4[1], e4[2] - cen4[2], e4[3] - cen4[3]];
+    cells.push({ verts4, cen4, angle: Math.acos(clamp(n4[3], -1, 1)) / DEG, normal4: n4 });
+  }
+  return { fold, th, cells, dihedral: 180 - 90 * fold };
+}
+
+/* ═══════════════ SOUND — Web Audio synthesis (silent until a tap enables it) ═══════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function shift() { /* timbre change handled in frame */ }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.05, drone = 0.03;
+      if (S.mode === 'projection') {
+        for (let k = 0; k < 6; k++) {
+          const th = planeAngle(k), P = PLANES[k], wgt = 0.5 + 0.5 * Math.cos(th);
+          gains[k] = (P.wplane ? 0.050 : 0.020) * (0.28 + 0.72 * wgt);
+          freqs[k] = VF[k] * (1 + 0.004 * Math.sin(th));
+        }
+        pad = 0.075; drone = 0.036;
+      } else if (S.mode === 'slice') {
+        const prof = getAxis().profile;
+        const sec = LAST.sec;
+        const vr = prof && prof.vmax ? clamp01((sec ? sec.vol : 0) / prof.vmax) : 0;
+        const f0 = 130.81 * Math.pow(2, 0.5 * S.wRel);
+        gains[0] = 0.035 + 0.085 * vr; freqs[0] = f0;
+        gains[1] = 0.020 + 0.060 * vr; freqs[1] = f0 * 1.5;
+        gains[2] = 0.010 + 0.035 * vr; freqs[2] = f0 * 2.0;
+        pad = 0.04; drone = 0.024 + 0.020 * (1 - vr);
+      } else {
+        for (let k = 0; k < 8; k++) {
+          const th = k / 8 * 0.9;
+          const a = clamp01((S.fold - th) / 0.22);
+          gains[k] = 0.034 * (a * a * (3 - 2 * a));
+          freqs[k] = VF[k] * (1 + 0.03 * S.fold * k / 7);
+        }
+        pad = 0.09; drone = 0.03;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, shift: shift, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null };
+function panelKinds() {
+  if (S.mode === 'projection') return ['wdepth', 'planes'];
+  if (S.mode === 'slice') return ['profile', 'counts'];
+  return ['normals', 'dihedral'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  L.valid = true;
+}
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 36 — 4차원의 단면과 그림자 · Hypercube Shadows 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], lines: [], dots: [] };
+const LAST = { sec: null, uf: null, labels: [], wAll: null, wRange: { lo: 0, hi: 0 }, fit: null };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+
+const RGB = {
+  FAR: [0.50, 0.60, 0.79], NEAR: [0.82, 0.655, 0.445]
+};
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+
+/* ── camera & fit ── */
+const CAM = { cy: 1, sy: 0, cp: 1, sp: 0, tanHalf: 0.42, Dc: 3.0, fill: 0.80 };
+function updateCam() {
+  CAM.cy = Math.cos(S.look.yaw); CAM.sy = Math.sin(S.look.yaw);
+  CAM.cp = Math.cos(S.look.pitch); CAM.sp = Math.sin(S.look.pitch);
+  CAM.tanHalf = Math.tan(S.fov * DEG / 2);
+  CAM.fill = S.mode === 'unfold' ? 0.86 : 0.80;
+  CAM.Dc = 1 / (CAM.fill * CAM.tanHalf);
+}
+const FIT = { cx: 0, cy: 0, cz: 0, R: 1, init: false };
+function resetFit() { FIT.init = false; }
+function beginFit(p3) {
+  const n = p3.length || 1;
+  let cx = 0, cy = 0, cz = 0;
+  for (let i = 0; i < n; i++) { cx += p3[i][0]; cy += p3[i][1]; cz += p3[i][2]; }
+  cx /= n; cy /= n; cz /= n;
+  let r2 = 0;
+  for (let i = 0; i < n; i++) { const dx = p3[i][0] - cx, dy = p3[i][1] - cy, dz = p3[i][2] - cz, d2 = dx * dx + dy * dy + dz * dz; if (d2 > r2) r2 = d2; }
+  const R = Math.sqrt(r2) || 1;
+  if (!FIT.init) { FIT.cx = cx; FIT.cy = cy; FIT.cz = cz; FIT.R = R; FIT.init = true; }
+  else {
+    const k = 1 - Math.exp(-(S.dt || 0.016) * 5.5);
+    FIT.cx += (cx - FIT.cx) * k; FIT.cy += (cy - FIT.cy) * k; FIT.cz += (cz - FIT.cz) * k; FIT.R += (R - FIT.R) * k;
+  }
+  LAST.fit = { cx: +FIT.cx.toFixed(3), R: +FIT.R.toFixed(3) };
+}
+function projPt(qx, qy, qz) {
+  const x1 = qx * CAM.cy - qz * CAM.sy;
+  const z1 = qx * CAM.sy + qz * CAM.cy;
+  const y2 = CAM.cp * qy + CAM.sp * z1;
+  const z2 = -CAM.sp * qy + CAM.cp * z1;
+  const depth = CAM.Dc - z2;
+  const f = (L.sz * 0.5) / (depth * CAM.tanHalf);
+  return { x: L.cx + x1 * f, y: L.cy - y2 * f, depth: depth };
+}
+function fitToScreen(p) { return projPt((p[0] - FIT.cx) / FIT.R, (p[1] - FIT.cy) / FIT.R, (p[2] - FIT.cz) / FIT.R); }
+function viewZDir(nx, ny, nz) {
+  const z1 = nx * CAM.sy + nz * CAM.cy;
+  return -CAM.sp * ny + CAM.cp * z1;
+}
+
+/* ═══════════════ scene builders → DL (same maths for WebGL2 and Canvas2D) ═══════════════ */
+function sceneProjection() {
+  const P = POLY[S.poly];
+  const angs = allAngles();
+  const nv = P.V.length;
+  const wv = new Array(nv), p3 = new Array(nv);
+  for (let i = 0; i < nv; i++) {
+    const r = rotate4(P.V[i], angs); wv[i] = r[3];
+    const k = D4 / (D4 - r[3]);
+    p3[i] = [r[0] * k, r[1] * k, r[2] * k];
+  }
+  LAST.wAll = wv;
+  let lo = 1e9, hi = -1e9; for (let i = 0; i < nv; i++) { if (wv[i] < lo) lo = wv[i]; if (wv[i] > hi) hi = wv[i]; }
+  LAST.wRange = { lo: lo, hi: hi };
+  beginFit(p3);
+  const scr = p3.map(fitToScreen);
+  // faces, far → near
+  const fl = [];
+  for (let fi = 0; fi < P.F.length; fi++) {
+    const f = P.F[fi]; let ds = 0, ws = 0;
+    for (let q = 0; q < f.length; q++) { ds += scr[f[q]].depth; ws += wv[f[q]]; }
+    fl.push({ f: f, d: ds / f.length, w: ws / f.length });
+  }
+  fl.sort((a, b) => b.d - a.d);
+  for (let q = 0; q < fl.length; q++) {
+    const fc = fl[q], t = clamp01(fc.w * 0.5 + 0.5);
+    const pts = fc.f.map(i => [scr[i].x, scr[i].y]);
+    let a2 = 0; for (let i = 0; i < pts.length; i++) { const A = pts[i], B = pts[(i + 1) % pts.length]; a2 += A[0] * B[1] - B[0] * A[1]; }
+    const face = Math.abs(a2) > 1e-3 ? (a2 > 0 ? 1.0 : 0.74) : 0.5;
+    const col = mix3(RGB.FAR, RGB.NEAR, t);
+    DL.fills.push({ pts: pts, col: [col[0], col[1], col[2], (0.040 + 0.085 * t) * face] });
+  }
+  for (let e = 0; e < P.E.length; e++) {
+    const a = P.E[e][0], b = P.E[e][1], t = clamp01((wv[a] + wv[b]) * 0.25 + 0.5);
+    const col = mix3(RGB.FAR, RGB.NEAR, t);
+    DL.lines.push({ x1: scr[a].x, y1: scr[a].y, x2: scr[b].x, y2: scr[b].y, col: [col[0], col[1], col[2], 0.38 + 0.54 * t], w: 1.10 + 0.85 * t });
+  }
+  for (let i = 0; i < nv; i++) {
+    const t = clamp01(wv[i] * 0.5 + 0.5), col = mix3(RGB.FAR, RGB.NEAR, t);
+    DL.dots.push({ x: scr[i].x, y: scr[i].y, r: 1.45 + 0.95 * t, col: [col[0], col[1], col[2], 0.55 + 0.42 * t] });
+  }
+}
+
+function sceneSlice() {
+  const sec = getSection(); LAST.sec = sec;
+  if (!sec || !sec.nV) return;
+  beginFit(sec.verts);
+  const scr = sec.verts.map(fitToScreen);
+  const fl = [];
+  for (let pi = 0; pi < sec.polys.length; pi++) {
+    const ids = sec.polys[pi]; let ds = 0;
+    for (let q = 0; q < ids.length; q++) ds += scr[ids[q]].depth;
+    const nz = viewZDir(sec.polyNrm[pi][0], sec.polyNrm[pi][1], sec.polyNrm[pi][2]);
+    fl.push({ pi: pi, d: ds / ids.length, nz: nz });
+  }
+  fl.sort((a, b) => b.d - a.d);
+  for (let q = 0; q < fl.length; q++) {
+    const fc = fl[q], ids = sec.polys[fc.pi];
+    const pts = ids.map(i => [scr[i].x, scr[i].y]);
+    const front = fc.nz > 0, an = Math.abs(fc.nz);
+    const col = front ? [0.90, 0.83, 0.71] : [0.58, 0.49, 0.38];
+    const alpha = front ? 0.125 + 0.085 * an : 0.040 + 0.030 * an;
+    DL.fills.push({ pts: pts, col: [col[0], col[1], col[2], alpha] });
+  }
+  for (let e = 0; e < sec.edges.length; e++) {
+    const a = sec.edges[e][0], b = sec.edges[e][1];
+    const zm = (scr[a].depth + scr[b].depth) * 0.5;
+    const near = clamp01(1 - (zm - (CAM.Dc - 1)) / 2);
+    const c = mix3([0.70, 0.66, 0.60], [0.96, 0.92, 0.84], near);
+    DL.lines.push({ x1: scr[a].x, y1: scr[a].y, x2: scr[b].x, y2: scr[b].y, col: [c[0], c[1], c[2], 0.68 + 0.27 * near], w: 1.30 + 0.55 * near });
+  }
+  for (let i = 0; i < sec.nV; i++) {
+    const near = clamp01(1 - (scr[i].depth - (CAM.Dc - 1)) / 2);
+    DL.dots.push({ x: scr[i].x, y: scr[i].y, r: 1.9 + 0.6 * near, col: [0.88, 0.73, 0.52, 0.92] });
+  }
+}
+
+function sceneUnfold() {
+  const uf = buildUnfold(S.fold); LAST.uf = uf;
+  const p3 = new Array(64);
+  let idx = 0;
+  for (let ci = 0; ci < 8; ci++) {
+    const vs = uf.cells[ci].verts4;
+    for (let vi = 0; vi < 8; vi++) {
+      const v = vs[vi], k = D4U / (D4U - v[3]);
+      p3[idx++] = [v[0] * k, v[1] * k, v[2] * k];
+    }
+  }
+  beginFit(p3);
+  const scr = new Array(64);
+  for (let i = 0; i < 64; i++) scr[i] = fitToScreen(p3[i]);
+  const fl = [];
+  for (let ci = 0; ci < 8; ci++) for (let fi = 0; fi < 6; fi++) {
+    const f = UF.faces[fi], base = ci * 8;
+    let ds = 0; for (let q = 0; q < 4; q++) ds += scr[base + f[q]].depth;
+    const pts = f.map(i => [scr[base + i].x, scr[base + i].y]);
+    let a2 = 0; for (let q = 0; q < 4; q++) { const A = pts[q], B = pts[(q + 1) % 4]; a2 += A[0] * B[1] - B[0] * A[1]; }
+    fl.push({ ci: ci, d: ds / 4, pts: pts, face: a2 > 0 ? 1.0 : 0.66 });
+  }
+  fl.sort((a, b) => b.d - a.d);
+  for (let q = 0; q < fl.length; q++) {
+    const fc = fl[q], c = UF.colors[fc.ci];
+    DL.fills.push({ pts: fc.pts, col: [c[0], c[1], c[2], (0.040 + 0.050 * fc.face)] });
+  }
+  for (let ci = 0; ci < 8; ci++) {
+    const c = UF.colors[ci], base = ci * 8;
+    for (let e = 0; e < 12; e++) {
+      const a = UF.edges[e][0], b = UF.edges[e][1], A = scr[base + a], B = scr[base + b];
+      const near = clamp01(1 - ((A.depth + B.depth) * 0.5 - (CAM.Dc - 1)) / 2);
+      DL.lines.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y, col: [c[0], c[1], c[2], 0.55 + 0.40 * near], w: 1.15 + 0.60 * near });
+    }
+    for (let vi = 0; vi < 8; vi++) {
+      const s = scr[base + vi];
+      DL.dots.push({ x: s.x, y: s.y, r: 1.45, col: [c[0], c[1], c[2], 0.82] });
+    }
+  }
+  LAST.labels.length = 0;
+  if (L.sz >= 210) {
+    for (let ci = 0; ci < 8; ci++) {
+      const c4 = uf.cells[ci].cen4, k = D4U / (D4U - c4[3]);
+      const s = fitToScreen([c4[0] * k, c4[1] * k, c4[2] * k]);
+      if (s.x < L.sx + 14 || s.x > L.sx + L.sz - 14 || s.y < L.sy + 16 || s.y > L.sy + L.sz - 14) continue;
+      LAST.labels.push({ x: s.x, y: s.y, text: UF.names[ci], col: UF.colors[ci] });
+    }
+  }
+}
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(80000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let i = 0; i < DL.lines.length; i++) { const ln = DL.lines[i]; if (Math.hypot(ln.x2 - ln.x1, ln.y2 - ln.y1) >= 1e-4) nOther += 6; }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let li = 0; li < DL.lines.length; li++) {
+    const ln = DL.lines[li];
+    const dx = ln.x2 - ln.x1, dy = ln.y2 - ln.y1, len = Math.hypot(dx, dy);
+    if (len < 1e-4) continue;
+    const nx = -dy / len, ny = dx / len, hw = Math.max(0.55, ln.w * 0.5), c = ln.col, al = c[3];
+    const ax = ln.x1 + nx * hw, ay = ln.y1 + ny * hw, bx = ln.x1 - nx * hw, by = ln.y1 - ny * hw;
+    const cx = ln.x2 + nx * hw, cy = ln.y2 + ny * hw, ex = ln.x2 - nx * hw, ey = ln.y2 - ny * hw;
+    geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let i = 0; i < DL.lines.length; i++) {
+    const ln = DL.lines[i];
+    c.beginPath(); c.moveTo(ln.x1, ln.y1); c.lineTo(ln.x2, ln.y2);
+    c.strokeStyle = rgbaA(ln.col, ln.col[3] * 0.14); c.lineWidth = ln.w * 3.6; c.stroke();
+  }
+  for (let i = 0; i < DL.lines.length; i++) {
+    const ln = DL.lines[i];
+    c.beginPath(); c.moveTo(ln.x1, ln.y1); c.lineTo(ln.x2, ln.y2);
+    c.strokeStyle = rgba(ln.col); c.lineWidth = ln.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    c.beginPath(); c.arc(d.x, d.y, d.r * 2.8, 0, TAU); c.fillStyle = rgbaA(d.col, d.col[3] * 0.20); c.fill();
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = rgba(d.col); c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function signed(v, d) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '500 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(L.sz - 12, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ── PROJECTION · W-DEPTH oscilloscope ── */
+function panelWDepth(ctx, r) {
+  const rg = LAST.wRange;
+  const inn = panelHead(ctx, r, 'W-DEPTH · 정점의 w(t) 오실로스코프', 'w ' + signed(rg.lo, 2) + '…' + signed(rg.hi, 2));
+  const x0 = inn.x + 18, x1 = inn.x + inn.w - 36;
+  const y0 = inn.y + 7, y1 = inn.y + inn.h - 13;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const WM = 1.12;
+  const Y = (w) => y1 - (w + WM) / (2 * WM) * (y1 - y0);
+  const t1 = S.spinT, t0 = t1 - WIN;
+  const X = (t) => x0 + clamp01((t - t0) / WIN) * (x1 - x0);
+  [1, 0, -1].forEach(v => {
+    hline(ctx, x0, Y(v), x1, Y(v), v === 0 ? HAIR : HAIR_S, 1);
+    tmono(ctx, v > 0 ? '+1' : (v < 0 ? '−1' : '0'), x0 - 4, Y(v) + 2.6, 6.6, INK4, 'right');
+  });
+  const s0 = Math.ceil(t0);
+  for (let ts = s0; ts <= t1; ts++) hline(ctx, X(ts), y0, X(ts), y1, HAIR_S, 1);
+  tmono(ctx, '−6s', x0, y1 + 10, 6.4, INK4, 'left');
+  tmono(ctx, 'now', x1, y1 + 10, 6.4, INK4, 'right');
+  if (TR.samples.length > 1) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+    for (let k = 0; k < 4; k++) {
+      ctx.beginPath();
+      for (let i = 0; i < TR.samples.length; i++) {
+        const s = TR.samples[i], px = X(s.t), py = Y(s.w[k]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = TRACE_COL[k]; ctx.lineWidth = 1.25; ctx.setLineDash([]); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    ctx.restore();
+    const last = TR.samples[TR.samples.length - 1];
+    for (let k = 0; k < 4; k++) dot(ctx, X(last.t), Y(last.w[k]), 2.1, TRACE_COL[k]);
+  }
+  // live histogram of all vertices' w (right strip)
+  const hx0 = x1 + 10, hx1 = inn.x + inn.w - 1, NB = 16;
+  const cnt = new Array(NB).fill(0);
+  if (LAST.wAll) for (let i = 0; i < LAST.wAll.length; i++) cnt[clamp(Math.floor((LAST.wAll[i] + 1) / 2 * NB), 0, NB - 1)]++;
+  let cm = 1; for (let b = 0; b < NB; b++) if (cnt[b] > cm) cm = cnt[b];
+  for (let b = 0; b < NB; b++) {
+    const yb = y1 - (b + 1) / NB * (y1 - y0), hh = Math.max(1, (y1 - y0) / NB - 1.2);
+    ctx.fillStyle = 'rgba(198,157,107,.55)';
+    ctx.fillRect(hx0, yb, (hx1 - hx0) * cnt[b] / cm, hh);
+  }
+  if (inn.h > 78) {
+    for (let k = 0; k < 4; k++) { dot(ctx, x0 + 6 + k * 24, y0 + 4, 1.6, TRACE_COL[k]); tmono(ctx, 'v' + (k + 1), x0 + 10 + k * 24, y0 + 7, 6.4, TRACE_COL[k], 'left'); }
+  }
+}
+
+/* ── PROJECTION · six rotation-plane phases ── */
+function panelPlanes(ctx, r) {
+  const inn = panelHead(ctx, r, 'ROTATION PLANES · 여섯 회전 평면의 위상', 'θ = φ + ω·t');
+  const rh = Math.min(34, inn.h / 6);
+  const compact = rh < 13.5;
+  const fs = Math.max(6.4, Math.min(8.4, rh * 0.74));
+  for (let k = 0; k < 6; k++) {
+    const P = PLANES[k], th = planeAngle(k), mod = planeMod(k);
+    const yc = inn.y + (k + 0.5) * rh;
+    const acc = P.wplane ? 'rgba(198,157,107,.95)' : 'rgba(236,231,219,.86)';
+    const dim = P.wplane ? 'rgba(198,157,107,.70)' : 'rgba(236,231,219,.50)';
+    const base = yc + Math.min(3, rh * 0.32);
+    tmono(ctx, P.id, inn.x + 1, base, fs, acc, 'left');
+    let bx0;
+    if (compact) {
+      bx0 = inn.x + 34;
+    } else {
+      tmono(ctx, P.wplane ? 'W' : '3D', inn.x + 23, base, 6.2, INK4, 'left');
+      const dx = inn.x + 60, rad = Math.min(rh * 0.36, 9.5);
+      ctx.beginPath(); ctx.arc(dx, yc, rad, 0, TAU); ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.stroke();
+      const tx = dx + Math.cos(-th) * rad, ty = yc + Math.sin(-th) * rad;
+      hline(ctx, dx, yc, tx, ty, acc, 1.3); dot(ctx, tx, ty, 1.7, acc);
+      bx0 = dx + rad + 12;
+    }
+    const bx1 = inn.x + inn.w - 44;
+    hline(ctx, bx0, yc, bx1, yc, HAIR_S, 1);
+    const px = bx0 + (bx1 - bx0) * mod / TAU;
+    ctx.fillStyle = dim; ctx.fillRect(bx0, yc - Math.min(2, rh * 0.14), Math.max(0, px - bx0), Math.min(4, rh * 0.28));
+    hline(ctx, px, yc - Math.min(4.5, rh * 0.32), px, yc + Math.min(4.5, rh * 0.32), acc, 1);
+    tmono(ctx, (mod / DEG).toFixed(1) + '°', inn.x + inn.w, base, Math.max(6.6, Math.min(8.0, fs)), acc, 'right');
+  }
+}
+
+/* ── SLICE · volume profile V(w₀) ── */
+function panelProfile(ctx, r) {
+  const sec = LAST.sec, ax = getAxis(), prof = ax.profile;
+  const inn = panelHead(ctx, r, 'CROSS-SECTION · 단면의 크기 V(w₀)', 'V ' + (sec ? sec.vol.toFixed(3) : '0.000'));
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 12, y1 = inn.y + inn.h - 14;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const vmax = prof.vmax || 1;
+  const X = (wr) => x0 + (wr + 1) / 2 * (x1 - x0);
+  const Y = (v) => y1 - clamp01(v / (vmax * 1.05)) * (y1 - y0);
+  [-1, 0, 1].forEach(wr => {
+    hline(ctx, X(wr), y0, X(wr), y1, HAIR_S, 1);
+    tmono(ctx, signed(wr * ax.wmax, 2), X(wr), y1 + 11, 6.7, INK4, wr === -1 ? 'left' : (wr === 1 ? 'right' : 'center'));
+  });
+  hline(ctx, x0, y1, x1, y1, HAIR, 1);
+  ctx.beginPath(); ctx.moveTo(X(-1), y1);
+  for (let i = 0; i < prof.N; i++) ctx.lineTo(X(profRel(i)), Y(prof.vol[i]));
+  ctx.lineTo(X(1), y1); ctx.closePath();
+  ctx.fillStyle = 'rgba(198,157,107,.13)'; ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i < prof.N; i++) { const px = X(profRel(i)), py = Y(prof.vol[i]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.4; ctx.setLineDash([]); ctx.lineJoin = 'round'; ctx.stroke();
+  const wr = clamp(S.wRel, -1, 1);
+  hline(ctx, X(wr), y0, X(wr), y1, 'rgba(198,157,107,.9)', 1);
+  dot(ctx, X(wr), Y(sec ? sec.vol : 0), 2.6, BRONZE);
+  if (inn.h > 56) {
+    tmono(ctx, 'V 최대 ' + vmax.toFixed(3) + ' (w₀ ' + signed(prof.vmaxRel * ax.wmax, 2) + ')', x1, y0 + 2, 6.9, INK3, 'right');
+    if (sec) tmono(ctx, '겉넓이 A ' + sec.area.toFixed(2), x0 + 3, y0 + 2, 6.9, INK4, 'left');
+  }
+}
+
+/* ── SLICE · vertex & edge counts vs w₀ ── */
+function panelCounts(ctx, r) {
+  const sec = LAST.sec, ax = getAxis(), prof = ax.profile;
+  const inn = panelHead(ctx, r, 'VERTICES · EDGES · 꼭짓점·모서리 수', sec ? ('n ' + sec.nV + ' · e ' + sec.nE + ' · f ' + sec.nF) : 'n 0');
+  const x0 = inn.x + 2, x1 = inn.x + inn.w - 2;
+  const y0 = inn.y + 12, y1 = inn.y + inn.h - 14;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  let ymax = 1; for (let i = 0; i < prof.N; i++) { if (prof.V[i] > ymax) ymax = prof.V[i]; if (prof.E[i] > ymax) ymax = prof.E[i]; }
+  const X = (wr) => x0 + (wr + 1) / 2 * (x1 - x0);
+  const Y = (v) => y1 - v / (ymax * 1.05) * (y1 - y0);
+  [-1, 0, 1].forEach(wr => { hline(ctx, X(wr), y0, X(wr), y1, HAIR_S, 1); tmono(ctx, signed(wr * ax.wmax, 2), X(wr), y1 + 11, 6.7, INK4, wr === -1 ? 'left' : (wr === 1 ? 'right' : 'center')); });
+  hline(ctx, x0, y1, x1, y1, HAIR, 1);
+  const series = [['V', 'rgba(236,231,219,.92)'], ['E', 'rgba(198,157,107,.92)']];
+  for (let si = 0; si < 2; si++) {
+    const arr = prof[series[si][0]];
+    ctx.beginPath();
+    for (let i = 0; i < prof.N; i++) {
+      const px = X(profRel(i)), py = Y(arr[i]);
+      if (i === 0) ctx.moveTo(px, py); else { ctx.lineTo(X(profRel(i - 1)), Y(arr[i - 1])); ctx.lineTo(px, py); }
+    }
+    ctx.strokeStyle = series[si][1]; ctx.lineWidth = 1.35; ctx.setLineDash([]); ctx.lineJoin = 'round'; ctx.stroke();
+  }
+  const wr = clamp(S.wRel, -1, 1);
+  hline(ctx, X(wr), y0, X(wr), y1, 'rgba(198,157,107,.9)', 1);
+  if (sec) {
+    dot(ctx, X(wr), Y(sec.nV), 2.4, 'rgba(236,231,219,.95)');
+    dot(ctx, X(wr), Y(sec.nE), 2.4, BRONZE);
+  }
+  tmono(ctx, '— n 꼭짓점', x0 + 2, y0 + 2, 6.8, 'rgba(236,231,219,.80)', 'left');
+  if (inn.w > 150) tmono(ctx, '— e 모서리', x0 + 58, y0 + 2, 6.8, BRONZE, 'left');
+}
+
+/* ── UNFOLD · 4D normal angle of each cell ── */
+function panelNormals(ctx, r) {
+  const uf = LAST.uf;
+  const inn = panelHead(ctx, r, 'CELL NORMALS · 4D 법선 각도', 'φ ' + Math.round(S.fold * 100) + '%');
+  const showTicks = inn.h / 8 > 31;
+  const rh = (inn.h - (showTicks ? 11 : 0)) / 8;
+  for (let k = 0; k < 8; k++) {
+    const yc = inn.y + (k + 0.5) * rh;
+    const c = UF.colors[k], cs = rgbaA(c, 0.95);
+    ctx.fillStyle = cs; ctx.fillRect(inn.x, yc - 2.5, 5, 5);
+    tmono(ctx, UF.names[k], inn.x + 9, yc + 2.5, 7.4, INK2, 'left');
+    const bx0 = inn.x + 42, bx1 = inn.x + inn.w - 42;
+    hline(ctx, bx0, yc, bx1, yc, HAIR_S, 1);
+    const ang = uf ? uf.cells[k].angle : 0, px = bx0 + (bx1 - bx0) * ang / 180;
+    hline(ctx, bx0, yc, px, yc, cs, 1.7);
+    dot(ctx, px, yc, 1.9, cs);
+    tmono(ctx, ang.toFixed(1) + '°', inn.x + inn.w, yc + 2.5, 7.4, INK2, 'right');
+  }
+  if (showTicks) {
+    const ty = inn.y + inn.h - 1;
+    tmono(ctx, '0°', inn.x + 42, ty, 6.2, INK4, 'center');
+    tmono(ctx, '90°', inn.x + 42 + (inn.w - 84) * 0.5, ty, 6.2, INK4, 'center');
+    tmono(ctx, '180°', inn.x + inn.w - 42, ty, 6.2, INK4, 'center');
+  }
+}
+
+/* ── UNFOLD · dihedral angle between neighbouring cells ── */
+function panelDihedral(ctx, r) {
+  const phi = clamp01(S.fold), dih = 180 - 90 * phi;
+  const inn = panelHead(ctx, r, 'DIHEDRAL · 이웃한 두 셀의 각도', 'θ ' + dih.toFixed(1) + '°');
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - 14;
+  const innerH = y1 - y0;
+  if (innerH < 8) return;
+  // left: hinge diagram (two cells meeting at the hinge, seen in the plane (x, w))
+  const showDia = inn.w >= 190 && innerH >= 34;
+  const dx0 = inn.x + 6, dx1 = showDia ? inn.x + Math.min(150, inn.w * 0.42) : inn.x;
+  if (showDia) {
+    const hx = dx0 + Math.min(56, (dx1 - dx0) * 0.42), hy = inn.y + innerH * 0.66 + 4;
+    const Lb = Math.min(46, (dx1 - dx0) * 0.42, innerH * 0.72);
+    const th = phi * PI / 2;
+    // parent cell: hinge → left
+    hline(ctx, hx, hy, hx - Lb, hy, 'rgba(236,231,219,.80)', 1.6);
+    dot(ctx, hx - Lb, hy, 2.0, 'rgba(236,231,219,.9)');
+    // child cell: hinge → (cos th, −sin th)
+    const cxp = hx + Lb * Math.cos(th), cyp = hy - Lb * Math.sin(th);
+    hline(ctx, hx, hy, cxp, cyp, 'rgba(198,157,107,.95)', 1.6);
+    dot(ctx, cxp, cyp, 2.0, 'rgba(198,157,107,1)');
+    dot(ctx, hx, hy, 2.2, BRONZE);
+    // arc from the parent ray (angle π) down to the child ray (angle −th)
+    ctx.beginPath(); ctx.arc(hx, hy, Lb * 0.46, PI, TAU - th, true);
+    ctx.strokeStyle = 'rgba(236,231,219,.55)'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]);
+    tmono(ctx, '기준 셀', hx - Lb, hy + 11, 6.4, INK4, 'left');
+    tmono(ctx, '이웃 셀', Math.min(dx1 - 26, cxp + 4), cyp - 5, 6.4, INK4, 'left');
+    tmono(ctx, '180° − 90°·φ', dx0, inn.y + innerH + 9, 6.4, INK4, 'left');
+  }
+  // right: θ(φ) curve
+  const x0 = (showDia ? dx1 + 8 : inn.x) + 16, x1 = inn.x + inn.w - 2;
+  if (x1 - x0 < 60) return;
+  const Y = (a) => y1 - (a - 80) / 115 * innerH;
+  const X = (f) => x0 + f * (x1 - x0);
+  [90, 135, 180].forEach(a => {
+    hline(ctx, x0, Y(a), x1, Y(a), HAIR_S, 1);
+    tmono(ctx, a + '°', x0 - 3, Y(a) + 2.4, 6.4, INK4, 'right');
+  });
+  [0, 0.5, 1].forEach(f => {
+    hline(ctx, X(f), y0, X(f), y1, HAIR_S, 1);
+    tmono(ctx, Math.round(f * 100) + '%', X(f), y1 + 10, 6.4, INK4, f === 0 ? 'left' : (f === 1 ? 'right' : 'center'));
+  });
+  hline(ctx, x0, y1, x1, y1, HAIR, 1);
+  hline(ctx, X(0), Y(180), X(1), Y(90), 'rgba(236,231,219,.92)', 1.4);
+  hline(ctx, X(phi), y0, X(phi), y1, 'rgba(198,157,107,.9)', 1);
+  dot(ctx, X(phi), Y(dih), 2.6, BRONZE);
+}
+
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'wdepth') panelWDepth(ctx, p);
+  else if (p.kind === 'planes') panelPlanes(ctx, p);
+  else if (p.kind === 'profile') panelProfile(ctx, p);
+  else if (p.kind === 'counts') panelCounts(ctx, p);
+  else if (p.kind === 'normals') panelNormals(ctx, p);
+  else if (p.kind === 'dihedral') panelDihedral(ctx, p);
+}
+
+function paintChip(ctx) {
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+  if (S.mode === 'projection') {
+    const P = POLY[S.poly], wr = LAST.wRange;
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('PROJECTION · ' + P.nameEn.split(' · ')[0]) : ('PROJECTION · ' + P.nameEn.split(' · ')[0] + ' · w ' + signed(wr.lo, 2) + '…' + signed(wr.hi, 2)),
+      small ? null : (P.V.length + ' 정점 · ' + P.E.length + ' 모서리 · ' + P.F.length + ' 면 — W축 회전이 안팎을 뒤집는다'), 'rgba(198,157,107,.62)');
+  } else if (S.mode === 'slice') {
+    const sec = LAST.sec; if (!sec) return;
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('SLICE · w₀ ' + signed(sec.w0, 2)) : ('SLICE · w₀ ' + signed(sec.w0, 3) + ' · n ' + sec.nV + ' · e ' + sec.nE + ' · f ' + sec.nF),
+      small ? null : (sec.nameKo + ' · ' + sec.nameEn + (sec.nV ? ' — V ' + sec.vol.toFixed(3) : '')), 'rgba(198,157,107,.62)');
+  } else {
+    const u = LAST.uf; if (!u) return;
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('UNFOLD · ' + Math.round(S.fold * 100) + '%') : ('UNFOLD · φ ' + Math.round(S.fold * 100) + '% · 이면각 ' + u.dihedral.toFixed(1) + '°'),
+      small ? null : (S.fold < 0.02 ? '달리의 십자가 — 3차원 전개도' : (S.fold > 0.98 ? '정팔포체 — [−1,1]³×[0,2]로 다 접힘' : '여덟 정육면체가 4차원 경첩으로 접히는 중')), 'rgba(198,157,107,.62)');
+  }
+}
+function paintLegend(ctx) {
+  const bx = L.sx + 14, by = L.sy + L.sz - 16;
+  if (S.mode === 'projection') {
+    if (L.sz < 300) return;
+    ctx.fillStyle = 'rgba(209,167,113,.95)'; ctx.fillRect(bx, by - 7, 8, 8);
+    tmono(ctx, 'W +1 · 가까운 면 (청동)', bx + 13, by, 8, INK2);
+    ctx.fillStyle = 'rgba(128,153,201,.95)'; ctx.fillRect(bx, by + 6, 8, 8);
+    tmono(ctx, 'W −1 · 먼 면 (은청)', bx + 13, by + 13, 8, INK2);
+  } else if (S.mode === 'slice') {
+    if (L.sz < 250) return;
+    tmono(ctx, '● 꼭짓점 · ─ 모서리 · 반투명 면 = 3차원 단면', bx, by, 8, INK3);
+  } else {
+    if (L.sz < 250) return;
+    tmono(ctx, 'φ 0% 전개도 · 50% 접히는 중 · 100% 정팔포체', bx, by, 8, INK3);
+  }
+}
+function paintSliceRuler(ctx) {
+  if (L.sz < 220) return;
+  const y = L.sy + L.sz - 32, x0 = L.sx + 22, x1 = L.sx + L.sz - 22;
+  const wm = getAxis().wmax;
+  hline(ctx, x0, y, x1, y, HAIR, 1);
+  for (let i = 0; i <= 4; i++) {
+    const wr = -1 + i / 2, x = x0 + (wr + 1) / 2 * (x1 - x0);
+    hline(ctx, x, y - (i % 2 ? 2.5 : 4.5), x, y + 2, HAIR, 1);
+    if (i % 2 === 0) tmono(ctx, signed(wr * wm, 2), x, y + 12, 6.6, INK4, i === 0 ? 'left' : (i === 4 ? 'right' : 'center'));
+  }
+  const px = x0 + (clamp(S.wRel, -1, 1) + 1) / 2 * (x1 - x0);
+  hline(ctx, px, y - 8, px, y + 4, BRONZE, 1.4);
+  dot(ctx, px, y, 2.3, BRONZE);
+  tmono(ctx, 'w₀ ' + signed(S.wRel * wm, 2), px + (S.wRel > 0.55 ? -7 : 7), y - 9, 7.2, BRONZE, S.wRel > 0.55 ? 'right' : 'left');
+}
+function paintUnfoldLabels(ctx) {
+  if (!LAST.labels.length) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(L.sx, L.sy, L.sz, L.sz); ctx.clip();
+  for (let i = 0; i < LAST.labels.length; i++) {
+    const lb = LAST.labels[i];
+    if (lb.x < L.sx + 16 || lb.x > L.sx + L.sz - 16 || lb.y < L.sy + 16 || lb.y > L.sy + L.sz - 16) continue;
+    dot(ctx, lb.x - 7, lb.y - 2.5, 2.0, rgbaA(lb.col, 0.95));
+    tmono(ctx, lb.text, lb.x - 1.5, lb.y + 0.8, 7.6, 'rgba(10,9,8,.8)', 'left');
+    tmono(ctx, lb.text, lb.x - 2.2, lb.y, 7.6, rgbaA(lb.col, 0.95), 'left');
+  }
+  ctx.restore();
+}
+
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  if (S.mode === 'slice') paintSliceRuler(ctx);
+  if (S.mode === 'unfold') paintUnfoldLabels(ctx);
+  paintChip(ctx);
+  paintLegend(ctx);
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const polyBtns = $$('#polySeg button');
+const axisBtns = $$('#axisSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const fovRange = $('#fovRange'), fovVal = $('#fovVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab'), btnViewReset = $('#btnViewReset');
+const polyNote = $('#polyNote'), timeNote = $('#timeNote'), axisNote = $('#axisNote'), fovNote = $('#fovNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const axisLab0 = $('#axisLab0'), axisLab1 = $('#axisLab1'), axisSub0 = $('#axisSub0'), axisSub1 = $('#axisSub1');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+const CAPS = {
+  projection: {
+    a: '네 번째 축을 돌리면, 4차원 입체의 그림자가 뒤집힌다. 바깥이 안으로, 안이 밖으로.',
+    b: '정팔포체(정점 16·모서리 32·정사각형 면 24·큐브 셀 8)를 여섯 회전 평면 XY·XZ·YZ·XW·YW·ZW에서 동시에 돌린 뒤 W = 2.6인 눈금자로 3차원에 비춘다 — p₃ = (x,y,z)·d/(d−w). W평면(XW·YW·ZW)이 돌 때마다 먼 셀이 가까워지고 안쪽 큐브가 바깥으로 뒤집힌다. 왼쪽 패널은 정점 네 개의 w(t) 오실로스코프와 w 분포, 오른쪽은 여섯 평면의 위상을 실시간으로 그린다. 끌어서 시선을 돌리고, 누르면 처음 시점으로 돌아온다.'
+  },
+  slice: {
+    a: '4차원 입체를 W = w₀ 초평면으로 자른다. 그 단면은 진짜 3차원 다면체다.',
+    b: '정팔포체를 꼭짓점 대각선으로 자르면 w₀ > 0.5에서 정사면체, 0.5 > w₀ > 0에서 잘린 정사면체(삼각형 4+육각형 4), w₀ = 0에서 정팔면체가 된다. 단면은 4차원 셀(3차원 입체)과 초평면의 실제 교차로 계산하고, 꼭짓점·모서리·면·부피·겉넓이도 매 순간 다시 잰다. 축 방향으로 자르면 w₀와 무관하게 정육면체 그대로다. 슬라이더로 w₀를 옮기고, 자동 통과를 켜면 초평면이 입체를 통과한다.'
+  },
+  unfold: {
+    a: '4차원 정팔포체의 여덟 정육면체를 3차원 십자가로 펼친다. 달리의 십자가다.',
+    b: '여덟 정육면체는 4차원에서 2차원 면을 경첩 삼아 90°씩 꺾여 있다. 접힘 φ = 0%면 여덟 큐브가 w = 0 초평면에 나란히 누운 3차원 전개도(달리의 십자가)이고, 100%면 이웃한 셀이 90°로 서며 [−1,1]³×[0,2] 정팔포체로 접힌다. 이면각은 180° − 90°φ. 오른쪽 패널은 셀마다의 4차원 법선이 기준 셀 법선과 이루는 각 — 기준 0°, 여섯 이웃 90°φ, 반대쪽 셀 180°φ — 을 보여 준다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 세 4차원 정다포체는 외접 반지름 1로 맞췄다. <b>8-cell 정팔포체(tesseract)</b>는 정점 16(±0.5)⁴·모서리 32·정사각형 면 24·정육면체 셀 8; <b>16-cell 정십육포체</b>는 정점 8(±eᵢ)·모서리 24·삼각형 면 32·정사면체 셀 16; <b>24-cell 정이십사포체</b>는 정점 24((±1,±1,0,0)/√2)·모서리 96·삼각형 면 96·정팔면체 셀 24. 회전은 여섯 평면의 4×4 행렬을 XY → XZ → YZ → XW → YW → ZW 순서로 곱한다: xᵢ′ = xᵢ cosθ − xⱼ sinθ, xⱼ′ = xᵢ sinθ + xⱼ cosθ, θ = φ + ω·t. <b>PROJECTION</b> — 4D→3D 원근 투영 p₃ = (x,y,z)·d/(d−w), d = 2.6; w가 클수록 커진다. <b>SLICE</b> — 4차원 셀마다 그 모서리가 W = w₀를 지나는 점을 모아 셀 평면 위에서 각도 순으로 이으면 단면의 면이 된다. 정팔포체 대각선: 정사면체 → 잘린 정사면체 → (w₀=0) 정팔면체 → 잘린 정사면체 → 정사면체, 축: 정육면체(부피 1). 16-cell 셀 대각선: 육팔면체, 축: 정팔면체. 24-cell 정점: 정육면체(|w₀|>0.5)와 32정점 18면체(|w₀|<0.5), 셀 대각선: 잘린 정팔면체. <b>UNFOLD</b> — 경첩은 면, 회전은 (바깥 법선, W) 평면의 90°φ; 이면각 180° − 90°φ. <b>소리</b> — Web Audio 자체 합성. PROJECTION은 여섯 평면이 각자 한 음을 돌리고, SLICE는 단면 부피만큼 소리가 부풀며, UNFOLD는 여덟 셀이 차례로 합류한다. <b>조작</b> — 방향키로 주 슬라이더, Shift+방향키로 화각, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=slice&amp;poly=cell24&amp;axis=1&amp;w=0.3&amp;fold=0.5&amp;speed=1&amp;flow=0&amp;fov=46 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'projection') {
+    const P = POLY[S.poly], wr = LAST.wRange;
+    if (compact) main = S.poly.toUpperCase() + ' · w <b>' + signed(wr.lo, 2) + '</b>…<b>' + signed(wr.hi, 2) + '</b>';
+    else main = 'PROJECTION · ' + P.nameEn + ' · w <b>' + signed(wr.lo, 2) + '…' + signed(wr.hi, 2) + '</b> · ' + P.V.length + ' V · ' + P.E.length + ' E · ' + P.F.length + ' F · θ<sub>XW</sub> <b>' + (planeMod(3) / DEG).toFixed(0) + '°</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO LOOK · TAP TO RESET VIEW';
+  } else if (S.mode === 'slice') {
+    const sec = LAST.sec, ax = getAxis();
+    if (!sec) return;
+    if (compact) main = 'w₀ <b>' + signed(sec.w0, 2) + '</b> · n <b>' + sec.nV + '</b> · e <b>' + sec.nE + '</b>';
+    else main = 'SLICE · ' + POLY[S.poly].nameEn + ' · ' + ax.sub + ' · w₀ <b>' + signed(sec.w0, 3) + '</b> · n <b>' + sec.nV + '</b> · e <b>' + sec.nE + '</b> · f <b>' + sec.nF + '</b> · V <b>' + sec.vol.toFixed(3) + '</b>';
+    hint = compact ? 'DRAG · TAP' : 'DRAG TO LOOK · TAP TO RESET VIEW';
+  } else {
+    const u = LAST.uf;
+    if (!u) return;
+    if (compact) main = 'φ <b>' + Math.round(S.fold * 100) + '%</b> · θ <b>' + u.dihedral.toFixed(0) + '°</b>';
+    else main = 'UNFOLD · 8-CELL · φ <b>' + Math.round(S.fold * 100) + '%</b> · 이면각 <b>' + u.dihedral.toFixed(1) + '°</b> · 기준 법선 <b>0°</b> · 이웃 법선 <b>' + (90 * S.fold).toFixed(1) + '°</b>';
+    hint = compact ? 'SLIDE · TAP' : 'DRAG TO LOOK · SLIDE TO FOLD · TAP TO RESET';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'projection') return { v: clamp01(S.timeScale / SPEED_MAX), txt: '×' + S.timeScale.toFixed(2), label: 'SPIN · 회전 속도', aria: '회전 속도' };
+  if (S.mode === 'slice') return { v: clamp01((S.wRel + 1) / 2), txt: signed(S.wRel * getAxis().wmax, 3), label: 'W₀ · 절단면', aria: '절단면 위치' };
+  return { v: clamp01(S.fold), txt: Math.round(S.fold * 100) + '%', label: 'UNFOLD · 접기 φ', aria: '접힘 정도' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function syncMainSlider() { mainRange.value = String(Math.round(mainInfo().v * 100)); setRangeFill(mainRange); }
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  polyBtns.forEach(b => { const on = b.dataset.poly === S.poly; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  axisBtns.forEach(b => { const on = +b.dataset.axis === S.axisIdx; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const axs = AXES[S.poly];
+  axisLab0.textContent = axs[0].lab; axisSub0.textContent = axs[0].sub;
+  axisLab1.textContent = axs[1].lab; axisSub1.textContent = axs[1].sub;
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.mode === 'projection' ? '자동 회전' : (S.mode === 'slice' ? '자동 통과' : '자동 접기');
+  mainSlab.textContent = info.label;
+  mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(info.v * 100));
+  mainVal.textContent = info.txt; setRangeFill(mainRange);
+  fovRange.value = String(S.fov); fovVal.textContent = S.fov.toFixed(0) + '°'; setRangeFill(fovRange);
+  const P = POLY[S.poly];
+  polyNote.textContent = P.nameKo + ' · ' + P.nameEn + ' — 정점 ' + P.V.length + ' · 모서리 ' + P.E.length + ' · 면 ' + P.F.length + ' · 셀 ' + P.cells.length + '(' + P.cellKo + '). ' + (S.mode === 'unfold' ? 'UNFOLD 무대는 정팔포체 고정이다 — 다른 다포체를 고르면 PROJECTION으로 돌아간다.' : '모서리는 두 정점이 한 좌표만 다른 쌍이고, 면과 셀은 정점 목록에서 실제로 세었다.');
+  timeNote.textContent = '×1.0에서 W평면 XW가 1초에 24.1°, YW가 17.8°, ZW가 21.2° 돈다. SLICE의 자동 통과(0.22 rad/s)와 UNFOLD의 자동 접기(0.35 rad/s)도 이 배율을 따른다. 주 슬라이더로도 ×0.00–×2.00을 정할 수 있다.';
+  axisNote.textContent = '초평면 W = w₀의 법선 n을 고른다. 지금 ' + S.poly + ': 「' + axs[0].lab + '」 n = (' + axs[0].n.map(x => x.toFixed(2)).join(', ') + ') · 「' + axs[1].lab + '」 n = (' + axs[1].n.map(x => x.toFixed(2)).join(', ') + '). w₀ = wRel · wmax, 지금 wmax = ' + getAxis().wmax.toFixed(3) + '.';
+  fovNote.textContent = '화각 FOV는 3D 카메라의 시야각이다(기본 46°). 좁히면 망원경처럼 커지고, 넓히면 원근이 강해진다.';
+  flowNote.textContent = S.mode === 'projection' ? '자동 회전을 끄면 여섯 평면의 위상이 멈춘다(주 슬라이더 0도 같은 효과). 무대를 끌면 시선이 돌고, 누르면 처음 시점으로 돌아온다.' : (S.mode === 'slice' ? '자동 통과를 켜면 초평면이 w₀ = 0.92·sin(0.22t − 0.33)로 입체를 왕복한다. 주 슬라이더를 움직이면 자동 통과가 꺼지고 w₀를 직접 잡는다.' : '자동 접기를 켜면 φ = 0.5 − 0.5·cos(0.35t + 1.145)로 전개도와 정팔포체 사이를 오간다. 주 슬라이더를 움직이면 자동 접기가 꺼지고 φ를 직접 잡는다.');
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ── setters ── */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  syncMainSlider();
+  hudCache = '';
+  return S.timeScale;
+}
+function setFov(v) {
+  v = clamp(isFinite(+v) ? +v : FOV_DEF, FOV_MIN, FOV_MAX);
+  v = Math.round(v);
+  if (Math.abs(v - S.fov) < 1e-9) return S.fov;
+  S.fov = v; fovRange.value = String(v); fovVal.textContent = v.toFixed(0) + '°'; setRangeFill(fovRange);
+  return S.fov;
+}
+function setWRel(v, isUser) {
+  S.wRel = clamp(isFinite(+v) ? +v : 0, -1, 1);
+  if (isUser) { S.flow = false; syncUI(); }
+  return S.wRel;
+}
+function setFold(v, isUser) {
+  S.fold = clamp(isFinite(+v) ? +v : 0, 0, 1);
+  if (isUser) { S.flow = false; syncUI(); }
+  return S.fold;
+}
+function resyncFlowTime() {
+  if (S.mode === 'slice') {
+    const a = Math.asin(clamp(S.wRel / W_AMP, -1, 1));
+    let t = (a - W_PH) / W_OM; const per = TAU / W_OM;
+    while (t < 0) t += per;
+    S.sweepT = t;
+  } else if (S.mode === 'unfold') {
+    const ang = Math.acos(clamp(1 - 2 * S.fold, -1, 1));
+    let t = (ang - F_PH) / F_OM; const per = TAU / F_OM;
+    while (t < 0) t += per;
+    S.foldT = t;
+  }
+}
+function applyMainV(v, user) {
+  v = clamp01(v);
+  if (S.mode === 'projection') { setTimeScale(v * SPEED_MAX); }
+  else if (S.mode === 'slice') { if (user) S.flow = false; S.wRel = clamp(v * 2 - 1, -1, 1); if (user) syncUI(); }
+  else { if (user) S.flow = false; S.fold = clamp01(v); if (user) syncUI(); }
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta, true); }
+function resetCamera() {
+  const d = VIEW_DEF[S.mode] || VIEW_DEF.projection;
+  S.tlook.yaw = d[0]; S.tlook.pitch = d[1];
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+const FLOW_MEM = { projection: true, slice: true, unfold: true };
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  FLOW_MEM[S.mode] = S.flow;
+  S.mode = m;
+  S.flow = FLOW_MEM[m] !== false;
+  if (m === 'unfold') S.poly = 'tesseract';
+  resetCamera(); resetFit(); _secCache.key = '';
+  TR.poly = ''; traceReset();
+  SND.shift(); SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function setPoly(p) {
+  if (!p || POLYS.indexOf(p) < 0) return;
+  S.poly = p; S.axisIdx = 0;
+  if (S.mode === 'unfold') S.mode = 'projection';
+  resetCamera(); resetFit(); _secCache.key = '';
+  TR.poly = ''; traceReset();
+  SND.glass(330 + 90 * POLYS.indexOf(p), 0.02, 0.3);
+  S.lastInteract = performance.now();
+  syncUI(); planLayouts();
+}
+function setAxis(i) {
+  i = i ? 1 : 0;
+  if (S.axisIdx === i) return;
+  S.axisIdx = i; resetFit(); _secCache.key = '';
+  SND.glass(i ? 440 : 330, 0.02, 0.3);
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function resetScene() {
+  resetCamera(); resetFit(); _secCache.key = '';
+  if (S.mode === 'projection') { S.spinT = 0; TR.poly = ''; traceReset(); }
+  else if (S.mode === 'slice') { S.sweepT = 0; if (S.flow) S.wRel = W_AMP * Math.sin(W_PH); else S.wRel = 0.42; }
+  else { S.foldT = 0; if (S.flow) S.fold = 0.5 - 0.5 * Math.cos(F_PH); else S.fold = 0.42; }
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function resetAll() {
+  S.mode = 'projection'; S.poly = 'tesseract'; S.axisIdx = 0;
+  S.timeScale = 1; S.fov = FOV_DEF; S.note = true; S.flow = true;
+  FLOW_MEM.projection = FLOW_MEM.slice = FLOW_MEM.unfold = true;
+  S.spinT = 0; S.sweepT = 0; S.foldT = 0; S.wRel = 0.42; S.fold = 0.42;
+  resetCamera(); resetFit(); _secCache.key = '';
+  TR.poly = ''; traceReset();
+  SND.shift();
+  syncUI(); planLayouts();
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0 };
+function doTap(x, y) {
+  if (!L.valid) return false;
+  const inStage = x >= L.sx && x <= L.sx + L.sz && y >= L.sy && y <= L.sy + L.sz;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inStage) return false;
+  resetCamera(); if (SND.on) SND.knock(0.03, 170);
+  return true;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__hsPtr) return;
+  el.__hsPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0; }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (P.moved > 4) {
+      S.tlook.yaw = clamp(S.tlook.yaw - dx * 0.0042, -LOOK_YAW_MAX, LOOK_YAW_MAX);
+      S.tlook.pitch = clamp(S.tlook.pitch - dy * 0.0034, -LOOK_PITCH_MAX, LOOK_PITCH_MAX);
+      S.lastInteract = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+polyBtns.forEach(b => b.addEventListener('click', () => setPoly(b.dataset.poly)));
+axisBtns.forEach(b => b.addEventListener('click', () => setAxis(+b.dataset.axis)));
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100, true); S.lastInteract = performance.now(); });
+fovRange.addEventListener('input', () => { setFov(+fovRange.value); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => {
+  S.flow = !S.flow;
+  if (S.flow) resyncFlowTime();
+  syncUI();
+  SND.glass(S.flow ? 440 : 300, 0.02, 0.3);
+});
+btnViewReset.addEventListener('click', () => { resetCamera(); S.lastInteract = performance.now(); });
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('projection');
+  else if (e.key === '2') setMode('slice');
+  else if (e.key === '3') setMode('unfold');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    if (e.shiftKey || e.altKey) { setFov(S.fov + (up ? 4 : -4)); }
+    else nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() { sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const k = 1 - Math.exp(-dt * 9);
+  S.look.yaw += (S.tlook.yaw - S.look.yaw) * k;
+  S.look.pitch += (S.tlook.pitch - S.look.pitch) * k;
+  const dtS = dt * S.timeScale;
+  if (S.mode === 'projection') {
+    if (S.flow) S.spinT += dtS;
+    traceStep();
+  } else if (S.mode === 'slice') {
+    if (S.flow) { S.sweepT += dtS; S.wRel = W_AMP * Math.sin(W_OM * S.sweepT + W_PH); }
+  } else {
+    if (S.flow) { S.foldT += dtS; S.fold = 0.5 - 0.5 * Math.cos(F_OM * S.foldT + F_PH); }
+  }
+  updateCam();
+  DL.fills.length = 0; DL.lines.length = 0; DL.dots.length = 0; LAST.labels.length = 0;
+  if (L.valid) {
+    if (S.mode === 'projection') sceneProjection();
+    else if (S.mode === 'slice') sceneSlice();
+    else sceneUnfold();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); if ((S.mode === 'slice' || S.mode === 'unfold') && S.flow) syncMainSlider(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    const p = qs.get('poly'); if (p && POLYS.indexOf(p) >= 0) S.poly = p;
+    if (qs.has('axis')) S.axisIdx = (+qs.get('axis') ? 1 : 0);
+    if (qs.has('w')) { S.wRel = clamp(+qs.get('w'), -1, 1); S.flow = false; }
+    if (qs.has('fold')) { S.fold = clamp(+qs.get('fold'), 0, 1); S.flow = false; }
+    if (qs.has('speed')) S.timeScale = clamp(+qs.get('speed'), 0, SPEED_MAX);
+    if (qs.has('fov')) S.fov = clamp(+qs.get('fov'), FOV_MIN, FOV_MAX);
+    if (qs.has('t')) { const t = Math.max(0, +qs.get('t') || 0); S.spinT = t; S.sweepT = t; S.foldT = t; }
+    if (qs.has('flow')) S.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') S.note = false;
+    if (qs.has('look')) {
+      const a = qs.get('look').split(',');
+      S.tlook.yaw = S.look.yaw = clamp((+a[0] || 0) * DEG, -LOOK_YAW_MAX, LOOK_YAW_MAX);
+      S.tlook.pitch = S.look.pitch = clamp((+a[1] || 0) * DEG, -LOOK_PITCH_MAX, LOOK_PITCH_MAX);
+      S.lookSet = true;
+    }
+    if (S.mode === 'unfold') S.poly = 'tesseract';
+  } catch (e) {}
+}
+readQuery();
+if (S.flow) {
+  if (S.mode === 'slice') S.wRel = W_AMP * Math.sin(W_OM * S.sweepT + W_PH);
+  if (S.mode === 'unfold') S.fold = 0.5 - 0.5 * Math.cos(F_OM * S.foldT + F_PH);
+}
+const d0 = VIEW_DEF[S.mode] || VIEW_DEF.projection;
+if (!S.lookSet) { S.tlook.yaw = S.look.yaw = d0[0]; S.tlook.pitch = S.look.pitch = d0[1]; }
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+traceReset();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const P = POLY[S.poly], ax = getAxis(), sec = LAST.sec;
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  return {
+    mode: S.mode, poly: S.poly, axisIdx: S.axisIdx, axisShort: ax.short, axisLab: ax.lab, wmax: +ax.wmax.toFixed(4),
+    wRel: +S.wRel.toFixed(4), w0: +(S.wRel * ax.wmax).toFixed(4), fold: +S.fold.toFixed(4),
+    timeScale: S.timeScale, flow: S.flow, note: S.note, fov: S.fov,
+    look: { yaw: +S.look.yaw.toFixed(4), pitch: +S.look.pitch.toFixed(4) }, tlook: { yaw: +S.tlook.yaw.toFixed(4), pitch: +S.tlook.pitch.toFixed(4) },
+    spinT: +S.spinT.toFixed(2), sweepT: +S.sweepT.toFixed(2), foldT: +S.foldT.toFixed(2), T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    anglesDeg: PLANES.map((p, k) => +(planeMod(k) / DEG).toFixed(1)),
+    wRange: { lo: +LAST.wRange.lo.toFixed(3), hi: +LAST.wRange.hi.toFixed(3) }, traceN: TR.samples.length,
+    profile: { N: ax.profile.N, vmax: +ax.profile.vmax.toFixed(4), vmaxRel: +ax.profile.vmaxRel.toFixed(3) },
+    sec: sec ? { nV: sec.nV, nE: sec.nE, nF: sec.nF, vol: +sec.vol.toFixed(4), area: +sec.area.toFixed(4), ft: sec.ft, nameKo: sec.nameKo, nameEn: sec.nameEn, nameKey: sec.nameKey, w0: +sec.w0.toFixed(4) } : null,
+    counts: { V: P.V.length, E: P.E.length, F: P.F.length, cells: P.cells.length },
+    unfold: LAST.uf ? { fold: +LAST.uf.fold.toFixed(4), dihedral: +LAST.uf.dihedral.toFixed(2), angles: LAST.uf.cells.map(c => +c.angle.toFixed(2)), centers: LAST.uf.cells.map(c => c.cen4.map(x => +x.toFixed(3))), labels: LAST.labels.map(lb => lb.text) } : null,
+    layout: { valid: L.valid, wide: L.wide, fx: +L.fx.toFixed(1), fy: +L.fy.toFixed(1), fw: +L.fw.toFixed(1), fh: +L.fh.toFixed(1), sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, lines: DL.lines.length, dots: DL.dots.length },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__HS = {
+  S: S, L: L, G: G, SND: SND, getState: getState,
+  setMode: setMode, setPoly: setPoly, setAxis: setAxis, setTimeScale: setTimeScale, setFov: setFov,
+  setWRel: function (v) { return setWRel(v, true); }, setFold: function (v) { return setFold(v, true); },
+  setFlow: function (on) { S.flow = !!on; if (S.flow) resyncFlowTime(); syncUI(); return S.flow; },
+  setLook: function (yawDeg, pitchDeg) { S.tlook.yaw = clamp((yawDeg || 0) * DEG, -LOOK_YAW_MAX, LOOK_YAW_MAX); S.tlook.pitch = clamp((pitchDeg || 0) * DEG, -LOOK_PITCH_MAX, LOOK_PITCH_MAX); S.look.yaw = S.tlook.yaw; S.look.pitch = S.tlook.pitch; return [S.look.yaw, S.look.pitch]; },
+  resetScene: resetScene, resetAll: resetAll, resetCamera: resetCamera, openDrawer: openDrawer,
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  probeSection: function (poly, axisIdx, wRel) {
+    const s = sectionAt(poly, axisIdx, wRel);
+    return { nV: s.nV, nE: s.nE, nF: s.nF, vol: +s.vol.toFixed(4), area: +s.area.toFixed(4), ft: s.ft, nameKo: s.nameKo, nameEn: s.nameEn, nameKey: s.nameKey, w0: +s.w0.toFixed(4), wmax: +s.wmax.toFixed(4) };
+  },
+  probeUnfold: function (fold) {
+    const u = buildUnfold(fold);
+    return { dihedral: +u.dihedral.toFixed(3), angles: u.cells.map(c => +c.angle.toFixed(3)), centers: u.cells.map(c => c.cen4.map(x => +x.toFixed(4))) };
+  },
+  constants: { MODES: MODES, POLYS: POLYS, FOV_DEF: FOV_DEF, D4: D4, D4U: D4U, WIN: WIN, SPEED_MAX: SPEED_MAX, W_AMP: W_AMP, W_OM: W_OM, W_PH: W_PH, F_OM: F_OM, F_PH: F_PH }
+};
+
+})();
+
+</script>
+</body>
+</html>
