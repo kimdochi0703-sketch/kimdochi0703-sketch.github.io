@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>49 · 스스로 무늬가 되는 판 · 얼룩, 관, 무리 · Spots, Tubes, and Flocks That Draw Themselves — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 49 · 스스로 무늬가 되는 판 · 얼룩, 관, 무리 (Spots, Tubes, and Flocks That Draw Themselves) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. ACT I · SPOT: 그레이–스콧 반응–확산 판(240 × 300 · dx = dt = 1 · 9점 라플라시안 직교 0.2 · 대각 0.05 · D_u 1.0 · D_v 0.5 · 8스텝/프레임, 프리셋 CORAL 0.0545/0.062 · MITOSIS 0.0367/0.0649 · MAZE 0.029/0.057 · SPOTS 0.03/0.062). 손가락으로 누른 자리에 씨앗(u 0.25 · v 0.5)이 떨어지고, 씨앗이 없으면 판은 균일한 채로 남는다 — NO SEED → NO PATTERN. 튜링 계기: m = μ_b/μ_a, r = D_b/D_a, 임계 비율 r_c = m(1+√2)², 임계 파장 λ_c = 2π(r/m)^{1/4}, 성장률 σ(k²) 곡선 위의 불안정 띠 [λ_−, λ_+] 와 가장 빨리 자라는 파장 λ_max · 성장률 σ_max, HOMOGENEOUS · STABLE / UNSTABLE. ACT II · TUBE: 25 × 25 격자 그래프(625 마디 · 1,200 모서리) 위의 테로–코바야시–나카가키 포아즈이유 유체 관 모델 — dD/dt = f(|Q|) − D, f = (I₀|Q|)^γ/(1 + (I₀|Q|)^γ), δt = 0.05, I₀ 2.0(0.1–4.0), γ 1.8(1.0–2.5). 식량 마디(기본 6개, 최대 12개) 사이에서 압력 방정식 Σ(D_ij/L_ij)(p_i − p_j) = ±1 을 공역구배법으로 풀고, 흐르는 관은 굵어지고 흐르지 않는 관은 사라진다. CUT 으로 관 하나를 끊으면 주변 관이 우회로를 낸다. 판독: 총 길이 TL/TL_MST · 평균 거리 MD/MD_MST · 고장 분단율 FT, 도쿄 철도망 기준선(TL 1.8 · MD 0.85 · FT 4%, Tero 2010)과 비교. ACT III · FLOCK: N = 1,200(모바일 600)·ρ = 0.4·r = 1·v₀ = 0.10 빅세크 입자 — θ ← arg Σ e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2], η 0–6 rad, 문헌 표시선 η_c(∞) = 2.9 ± 0.05(Vicsek 1995). 레이놀즈 보이드 세 힘(분리 0.4 r · 1.5 · 정렬 r · 1.0 · 응집 r · 0.6)과 TOPOLOGICAL k = 7 최근접 이웃 토글, 질서 변수 φ 와 극선 히스토그램, NO LEADER, 포식자 반발점과 QUENCH. Canvas 2D + typed arrays, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/emergent-forms/">
+<meta property="og:title" content="49 · 스스로 무늬가 되는 판 · 얼룩, 관, 무리 · Spots, Tubes, and Flocks That Draw Themselves — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="세 개의 막 — 그레이–스콧 반응–확산 판과 튜링 계기(SPOT), 테로의 점균 관망(포아즈이유 유체 관 · TL/MD/FT)(TUBE), 빅세크의 무리와 보이드 · 위상적 k=7 이웃(FLOCK). 지휘자 없이 스스로 그려지는 질서를 손으로 만지는 실험.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/emergent-forms/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="49 · 스스로 무늬가 되는 판 · 얼룩, 관, 무리 · Spots, Tubes, and Flocks That Draw Themselves — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="세 개의 막 — 그레이–스콧 반응–확산 판과 튜링 계기(SPOT), 테로의 점균 관망(TUBE), 빅세크의 무리와 보이드(FLOCK).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/emergent-forms/#page", "url": "https://studio-ezy.com/imaginarium/emergent-forms/", "name": "49 · 스스로 무늬가 되는 판 · 얼룩, 관, 무리 · Spots, Tubes, and Flocks That Draw Themselves — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 49 · Spots, Tubes, and Flocks That Draw Themselves — an interactive work by Lee Ji Hwan. Three acts of self-drawn order. ACT I · SPOT: Gray–Scott reaction–diffusion plate (240 × 300 desktop / 180 × 225 mobile; dx = 1, dt = 1, 9-point Laplacian orth 0.2 diag 0.05, D_u = 1.0, D_v = 0.5, 8 steps per frame; presets CORAL 0.0545/0.062, MITOSIS 0.0367/0.0649, MAZE 0.029/0.057, SPOTS 0.03/0.062). Touch seeds u = 0.25, v = 0.5; with no seed the plate stays uniform ('NO SEED → NO PATTERN'). Turing gauge: m = μ_b/μ_a, r = D_b/D_a, critical ratio r_c = m(1+√2)², critical wavelength λ_c = 2π(r/m)^{1/4}; the growth-rate curve σ(k²) carries the unstable band [λ−, λ+], the fastest-growing wavelength λ_max and growth rate σ_max, with HOMOGENEOUS · STABLE / UNSTABLE. ACT II · TUBE: Tero–Kobayashi–Nakagaki Poiseuille tube model on a 25 × 25 grid graph (625 nodes, 1,200 edges): dD/dt = f(|Q|) − D, f = (I₀|Q|)^γ/(1 + (I₀|Q|)^γ), δt = 0.05, I₀ = 2.0 (0.1–4.0), γ = 1.8 (1.0–2.5); pressure equation Σ(D_ij/L_ij)(p_i − p_j) = ±1 solved by conjugate gradient; 6 food nodes by default (max 12), tap to add, drag to move; CUT mode severs one edge and the surrounding tubes grow a bypass. Readouts: total length TL/TL_MST, mean distance MD/MD_MST, fault tolerance FT, against the Tokyo rail reference (TL 1.8, MD 0.85, FT 4%; Tero 2010). ACT III · FLOCK: Vicsek particles, N = 1,200 (600 mobile), ρ = 0.4, r = 1, v₀ = 0.10 per update, 30 updates/s: θ ← arg Σ e^{iθ_j} + Δθ, Δθ uniform in [−η/2, η/2], η 0–6 rad, literature marker η_c(∞) = 2.9 ± 0.05 (Vicsek 1995). Reynolds boids toggle (separation 0.4 r · 1.5, alignment r · 1.0, cohesion r · 0.6), TOPOLOGICAL k = 7 neighbours toggle, order parameter φ, polar histogram, 'NO LEADER', a hawk repulsion point while pressing, and QUENCH. Canvas 2D with typed arrays, no external JS; Web Audio synthesis (off by default).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 49 — 스스로 무늬가 되는 판 · 얼룩, 관, 무리 / SPOTS, TUBES, AND FLOCKS THAT DRAW THEMSELVES
+   (UI 셸은 34~48번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   세 막 — SPOT(그레이–스콧 반응–확산 판 · 튜링 계기), TUBE(테로의 점균 관망),
+   FLOCK(빅세크 · 보이드 · 위상적 k=7). 모두 스스로 그려지는 질서를 손으로 만진다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+/* ── 49 · Spots, Tubes, and Flocks That Draw Themselves — additions on top of the 34–48 shell ── */
+#modeTabs .shape .sn{ letter-spacing:.06em; }
+
+/* act-scoped controls in the dock */
+body[data-mode="spot"] .abtn[data-for="tube"],
+body[data-mode="spot"] .abtn[data-for="flock"],
+body[data-mode="tube"] .abtn[data-for="spot"],
+body[data-mode="tube"] .abtn[data-for="flock"],
+body[data-mode="flock"] .abtn[data-for="spot"],
+body[data-mode="flock"] .abtn[data-for="tube"]{ display:none; }
+body[data-mode="spot"] .dsec[data-for="tube"],
+body[data-mode="spot"] .dsec[data-for="flock"],
+body[data-mode="tube"] .dsec[data-for="spot"],
+body[data-mode="tube"] .dsec[data-for="flock"],
+body[data-mode="flock"] .dsec[data-for="spot"],
+body[data-mode="flock"] .dsec[data-for="tube"]{ display:none; }
+
+.actrow{ display:flex; gap:6px; margin:0 0 3px; }
+.abtn{
+  position:relative; flex:1 1 0; min-width:0; height:38px; padding:0 3px;
+  border:1px solid var(--hair); border-radius:0; background:transparent;
+  color:var(--ink-2); font:500 10px/1 var(--mono); letter-spacing:.06em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.abtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.36); }
+.abtn:active{ opacity:.55; }
+.abtn.is-on{ color:rgba(var(--ink),.97); border-color:rgba(var(--ink),.52); }
+.abtn.is-dim{ opacity:.42; }
+.abtn:disabled{ opacity:.32; cursor:default; }
+@media (min-width:820px){ .actrow .abtn{ font-size:10px; height:40px; } .dockcol{ max-width:1060px; } .dockcol .note{ max-width:940px; } }
+@media (max-width:430px){
+  #modeTabs .shape .sn{ font-size:9.0px; letter-spacing:.02em; }
+  #modeTabs .shape .sm{ font-size:6.2px; letter-spacing:-.02em; }
+  .abtn{ font-size:8.4px; letter-spacing:.02em; height:36px; }
+}
+@media (max-width:374px){
+  #modeTabs .shape .sn{ font-size:8.4px; }
+  .abtn{ font-size:7.8px; }
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--hair); border-radius:0; margin-top:6px; }
+.seg2 button{ position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em; cursor:pointer; touch-action:manipulation; white-space:nowrap; transition:color .3s var(--ease); }
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:12%; right:12%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+.seg2.seg4{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg2.seg4 button:nth-child(3){ border-left:0; }
+.seg2.seg4 button:nth-child(n+3){ border-top:1px solid var(--hair-soft); }
+.seg2.seg4 button{ font-size:12px; letter-spacing:.04em; }
+.seg2.seg4 button span{ font-size:8.4px; letter-spacing:.01em; }
+</style>
+</head>
+<body data-mode="spot">
+<canvas id="stage" aria-label="IMAGINARIUM 49 — 스스로 무늬가 되는 판 · 얼룩, 관, 무리 · Spots, Tubes, and Flocks That Draw Themselves 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">49 · 얼룩, 관, 무리 · SPOTS, TUBES, AND FLOCKS THAT DRAW THEMSELVES</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="실험의 세 막">
+      <button class="shape is-on" type="button" role="tab" data-mode="spot" aria-selected="true"><span class="sn">ACT I · SPOT</span><span class="sm">얼룩이 스스로 번진다</span></button>
+      <button class="shape" type="button" role="tab" data-mode="tube" aria-selected="false"><span class="sn">ACT II · TUBE</span><span class="sm">관이 최단의 길을 남긴다</span></button>
+      <button class="shape" type="button" role="tab" data-mode="flock" aria-selected="false"><span class="sn">ACT III · FLOCK</span><span class="sm">지휘자 없이 방향이 태어난다</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="actrow" id="actRow">
+        <button id="btnPresetCoral" class="abtn is-on" data-for="spot" data-preset="coral" type="button">CORAL</button>
+        <button id="btnPresetMitosis" class="abtn" data-for="spot" data-preset="mitosis" type="button">MITOSIS</button>
+        <button id="btnPresetMaze" class="abtn" data-for="spot" data-preset="maze" type="button">MAZE</button>
+        <button id="btnPresetSpots" class="abtn" data-for="spot" data-preset="spots" type="button">SPOTS</button>
+        <button id="btnUniform" class="abtn" data-for="spot" type="button">UNIFORM</button>
+        <button id="btnNewSeed" class="abtn" data-for="spot" type="button">NEW SEED</button>
+
+        <button id="btnCut" class="abtn" data-for="tube" type="button">CUT</button>
+        <button id="btnTubeReset" class="abtn" data-for="tube" type="button">RESET</button>
+        <button id="btnFood6" class="abtn" data-for="tube" type="button">FOOD 6</button>
+        <button id="btnFood1" class="abtn" data-for="tube" type="button">FOOD 1</button>
+
+        <button id="btnBoids" class="abtn" data-for="flock" type="button">BOIDS</button>
+        <button id="btnTopo" class="abtn" data-for="flock" type="button">TOPOLOGICAL</button>
+        <button id="btnQuench" class="abtn" data-for="flock" type="button">QUENCH</button>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">FEED F · 먹이</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="1000" step="1" value="0" aria-label="주 슬라이더">
+        <output id="mainVal" class="val" for="mainRange">0.0545</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+
+    <section class="dsec" data-for="spot">
+      <h3>프리셋 <span class="unit">PRESET · F · k</span><span class="sub">피어슨의 산호 부근</span></h3>
+      <div class="seg2 seg4" id="presetSeg" role="group" aria-label="그레이–스콧 프리셋">
+        <button type="button" data-preset="coral" class="is-on" aria-pressed="true">CORAL<span>0.0545 · 0.062</span></button>
+        <button type="button" data-preset="mitosis" aria-pressed="false">MITOSIS<span>0.0367 · 0.0649</span></button>
+        <button type="button" data-preset="maze" aria-pressed="false">MAZE<span>0.029 · 0.057</span></button>
+        <button type="button" data-preset="spots" aria-pressed="false">SPOTS<span>0.03 · 0.062</span></button>
+      </div>
+      <p class="dnote">프리셋을 바꾸면 판은 균일 상태 (u = 1, v = 0)로 돌아가고 새 씨앗이 떨어진다 — CORAL · MAZE 는 가운데 씨앗 하나, MITOSIS · SPOTS 는 씨앗 30개를 흩뿌린다(이 두 점무늬는 씨앗 하나로는 자라지 못하고 죽는다). <b>UNIFORM</b> 은 씨앗 없이 균일한 판만 남긴다.</p>
+    </section>
+
+    <section class="dsec" data-for="spot">
+      <h3>반응–확산 <span class="unit">FEED F · KILL k</span><span class="sub">∂u/∂t = D_u∇²u − uv² + F(1−u)</span></h3>
+      <div class="crow">
+        <span class="clab">F</span>
+        <input id="spotFRange" class="rng" type="range" min="0.015" max="0.075" step="0.0005" value="0.0545" aria-label="먹이 F">
+        <span class="cval" id="spotFVal">0.0545</span>
+      </div>
+      <div class="crow">
+        <span class="clab">k</span>
+        <input id="spotKRange" class="rng" type="range" min="0.035" max="0.075" step="0.0005" value="0.062" aria-label="소멸 k">
+        <span class="cval" id="spotKVal">0.0620</span>
+      </div>
+      <div class="crow">
+        <span class="clab">R</span>
+        <input id="seedRange" class="rng" type="range" min="4" max="10" step="1" value="8" aria-label="씨앗 반지름(칸)">
+        <span class="cval" id="seedVal">8</span>
+      </div>
+      <p class="dnote">판은 240 × 300칸(모바일 180 × 225), dx = dt = 1, 9점 라플라시안(직교 0.2 · 대각 0.05), D_u = 1.0 · D_v = 0.5, 프레임당 8스텝(모바일 6). 씨앗은 u = 0.25, v = 0.5, 가장자리에 ±1% 잡음. 오른쪽 F · k · R 은 슬라이더입니다.</p>
+      <div class="btnrow">
+        <button id="btnUniform2" class="tbtn" type="button">UNIFORM — 씨앗 없이</button>
+        <button id="btnNewSeed2" class="tbtn" type="button">NEW SEED — 새 씨앗</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="spot">
+      <h3>튜링 계기 <span class="unit">TURING GAUGE · m · r</span><span class="sub">기어러–마인하르트</span></h3>
+      <div class="crow">
+        <span class="clab">m</span>
+        <input id="mRange" class="rng" type="range" min="1" max="3" step="0.01" value="2" aria-label="m = μ_b/μ_a">
+        <span class="cval" id="mVal">2.00</span>
+      </div>
+      <div class="crow">
+        <span class="clab">r</span>
+        <input id="rRange" class="rng" type="range" min="1" max="30" step="0.1" value="16" aria-label="r = D_b/D_a">
+        <span class="cval" id="rVal">16.0</span>
+      </div>
+      <p class="dnote">임계 비율 <b>r_c = m(1+√2)²</b>. r &lt; r_c 이면 균일 상태는 안정(HOMOGENEOUS · STABLE), r &gt; r_c 이면 불안정(UNSTABLE)해 확산이 균일함을 깨뜨린다. 임계 파장 <b>λ_c = 2π(r/m)<sup>1/4</sup></b>, 가장 빨리 자라는 파장 λ_max 와 성장률 σ_max 는 σ(k²) 곡선의 꼭대기다. 파장 단위는 √(D_a/μ_a), 성장률 단위는 μ_a.</p>
+    </section>
+
+    <section class="dsec" data-for="tube">
+      <h3>유체 관 모델 <span class="unit">I₀ · γ</span><span class="sub">테로–고바야시–나카가키 2007 · 2010</span></h3>
+      <div class="crow">
+        <span class="clab">I₀</span>
+        <input id="i0Range" class="rng" type="range" min="0.1" max="4.0" step="0.05" value="2.0" aria-label="I₀ 유입">
+        <span class="cval" id="i0Val">2.00</span>
+      </div>
+      <div class="crow">
+        <span class="clab">γ</span>
+        <input id="gammaRange" class="rng" type="range" min="1.0" max="2.5" step="0.01" value="1.8" aria-label="γ">
+        <span class="cval" id="gammaVal">1.80</span>
+      </div>
+      <p class="dnote">dD/dt = f(|Q|) − D, <b>f = (I₀|Q|)^γ / (1 + (I₀|Q|)^γ)</b>, δt = 0.05. 압력 방정식 Σ_j (D_ij/L_ij)(p_i − p_j) = +1(원천) · −1(침하) · 0(내부) 를 공역구배법(워밍 스타트)으로 풀고, 유량 Q_ij = (D_ij/L_ij)(p_i − p_j). I₀ 를 키우면 우회로가 늘어 장애에 강해지고 값은 비싸진다(총 길이 ↑).</p>
+    </section>
+
+    <section class="dsec" data-for="tube">
+      <h3>식량 마디 <span class="unit">FOOD</span><span class="sub">탭 추가 · 드래그 이동 · 최대 12</span></h3>
+      <div class="btnrow">
+        <button id="btnFood6b" class="tbtn" type="button">6 FOOD</button>
+        <button id="btnFood1b" class="tbtn" type="button">1 FOOD</button>
+      </div>
+      <p class="dnote">식량 마디는 상아색 마름모. 하나만 있으면 원천과 침하가 같아 흐름이 없고, 관은 모두 가늘어져 사라진다. 맨 위의 <b>CUT</b> 버튼을 켜고 관을 누르면 그 관이 잠시 D → 0.001 로 끊어지고 주변 관이 곧 우회로를 낸다.</p>
+    </section>
+
+    <section class="dsec" data-for="flock">
+      <h3>모델 <span class="unit">MODEL</span><span class="sub">VICSEK 1995 · REYNOLDS 1987</span></h3>
+      <div class="seg2" id="flockModeSeg" role="group" aria-label="무리 모델">
+        <button type="button" data-flockmode="vicsek" class="is-on" aria-pressed="true">VICSEK<span>평균 방향 + 각도 잡음</span></button>
+        <button type="button" data-flockmode="boids" aria-pressed="false">BOIDS<span>분리 1.5 · 정렬 1.0 · 응집 0.6</span></button>
+      </div>
+      <p class="dnote">빅세크: θ_i ← arg Σ e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2]. 보이드: 분리(반지름 0.4 r, w 1.5) · 정렬(r, w 1.0) · 응집(r, w 0.6) — 레이놀즈의 세 조타 힘.</p>
+    </section>
+
+    <section class="dsec" data-for="flock">
+      <h3>이웃 <span class="unit">NEIGHBOURS</span><span class="sub">r = 1 · k = 7</span></h3>
+      <div class="seg2" id="topoSeg" role="group" aria-label="이웃 규칙">
+        <button type="button" data-topo="metric" class="is-on" aria-pressed="true">METRIC<span>반경 r 안의 모든 이웃</span></button>
+        <button type="button" data-topo="topological" aria-pressed="false">TOPOLOGICAL<span>최근접 7이웃 (k = 7)</span></button>
+      </div>
+      <p class="dnote">Ballerini 등 2008: 찌르레기 떼는 거리 안의 모든 새가 아니라 <b>최근접 6~7마리</b>와 상호작용한다. TOPOLOGICAL 을 켜면 밀도가 달라져도 이웃 수가 일정하게 유지된다.</p>
+    </section>
+
+    <section class="dsec" data-for="flock">
+      <h3>각도 잡음 <span class="unit">NOISE η</span><span class="sub">0 – 6 rad · η_c(∞) 2.9 ± 0.05</span></h3>
+      <div class="crow">
+        <span class="clab">η</span>
+        <input id="etaRange" class="rng" type="range" min="0" max="6" step="0.05" value="1.2" aria-label="각도 잡음 η (rad)">
+        <span class="cval" id="etaVal">1.20</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnQuench2" class="tbtn" type="button">QUENCH — η 0.20 급랭</button>
+      </div>
+      <p class="dnote">N = 1,200(모바일 600), ρ = 0.4, r = 1, v₀ = 0.10 r / 업데이트, 30회/초. Vicsek 1995 는 ρ = 0.4 에서 무한 크기 문턱 η_c(∞) = 2.9 ± 0.05 를 얻었다. 이 판의 N = 1,200 은 작아서 문턱이 그보다 왼쪽(η ≈ 1.2 부근)에 뭉개진다. <b>QUENCH</b> 는 η 를 0.20 으로 급랭시키고, 질서 φ 가 0.85 를 넘을 때까지(최대 4,000 업데이트) 500회/초로 빠르게 진행해 질서를 태어나게 한다. 화면을 누르고 있으면 그 자리에 매(hawk) 반발점이 생긴다.</p>
+    </section>
+
+    <section class="dsec" data-for="spot tube flock">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 막의 값(프리셋·F·k·씨앗 반지름·m·r / 식량·I₀·γ / η·모델·이웃)을 처음 자리로 되돌린다. 전체 초기화는 해설·사운드까지 되돌리고 ACT I · SPOT 으로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 49 — 스스로 무늬가 되는 판 · 얼룩, 관, 무리
+                       SPOTS, TUBES, AND FLOCKS THAT DRAW THEMSELVES
+   세 개의 막 — 모두 "아무도 지휘하지 않는데 질서가 생기는 자리" 위에 서 있다.
+     · ACT I · SPOT — 그레이–스콧 반응–확산 판(240 × 300 데스크톱 / 180 × 225 모바일,
+                dx = dt = 1, 9점 라플라시안 직교 0.2 · 대각 0.05, D_u = 1.0, D_v = 0.5,
+                프레임당 8스텝 · 모바일 6). (u, v) = (1, 0) 은 선형적으로 안정한 균일 상태다.
+                손가락으로 누른 자리에 씨앗(u 0.25, v 0.5)이 떨어지고, 씨앗이 없으면 판은
+                "NO SEED → NO PATTERN" 으로 균일하게 남는다. 프리셋 CORAL · MITOSIS · MAZE · SPOTS.
+                튜링 계기: 기어러–마인하르트의 조건 r_c = m(1+√2)², λ_c = 2π(r/m)^{1/4}.
+                성장률 σ(k²) = (−B + √(B²−4C))/2, B = (1+r)k² + (m−1), C = rk⁴ + (m−r)k² + m.
+                곡선 위에 불안정 띠 [λ_−, λ_+], 가장 빨리 자라는 파장 λ_max 와 성장률 σ_max,
+                HOMOGENEOUS · STABLE / UNSTABLE. 판독: COVERAGE(v > 0.2) · DOMINANT λ(2D FFT).
+     · ACT II · TUBE — 25 × 25 격자 그래프(625 마디 · 1,200 모서리) 위의 테로–고바야시–나카가키
+                포아즈이유 유체 관 모델. 식량 마디 6개(가운데 + 주위 5개; 탭 추가 · 드래그 이동,
+                최대 12개). 매 스텝 식량 둘을 원천(s)·침하(t)로 골라 압력 방정식
+                Σ_j (D_ij/L_ij)(p_i − p_j) = +1 (s) · −1 (t) · 0 (내부), p_t = 0 을 공역구배법
+                (자코비 전조건 · 워밍 스타트)으로 푼다. 유량 Q_ij = (D_ij/L_ij)(p_i − p_j),
+                적응 D ← (D + δt·f(|Q|)) / (1 + δt), f = (I₀|Q|)^γ / (1 + (I₀|Q|)^γ),
+                δt = 0.05, I₀ = 2.0(0.1–4.0), γ = 1.8(1.0–2.5), D ∈ [0.001, 2.0].
+                CUT: 관 하나를 잠시 D → 0.001 로 끊으면 주변 관이 우회로를 낸다.
+                판독: TL/TL_MST · MD/MD_MST · FT — 도쿄 철도망 기준선(1.8 · 0.85 · 4%).
+     · ACT III · FLOCK — 빅세크 입자 N = 1,200(모바일 600), ρ = 0.4, r = 1, v₀ = 0.10 r/업데이트,
+                30회/초. θ_i ← arg Σ_{j∈N_i} e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2] 균일, η 0–6 rad,
+                문헌 표시선 η_c(∞) = 2.9 ± 0.05 (Vicsek 1995, ρ = 0.4). TOPOLOGICAL 토글은
+                최근접 7이웃(k = 7, Ballerini 2008)만 본다. BOIDS 토글은 레이놀즈의 세 힘 —
+                분리(0.4 r, 1.5) · 정렬(r, 1.0) · 응집(r, 0.6). 질서 변수 φ = |(1/N)Σe^{iθ}|,
+                극선 히스토그램, "NO LEADER", 누르면 매(hawk) 반발점, QUENCH 는 η 0.20 급랭.
+   Canvas 2D + typed arrays (외부 JS 0). 소리는 Web Audio 자체 합성 — 기본 꺼짐, 첫 조작에서
+   [SOUND] 또는 [TAP TO LISTEN 소리를 켜기] 를 누르면 켜진다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+/* ── utils ── */
+const TAU = Math.PI * 2, PI = Math.PI;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+function fmtNum(n, d) { return (n < 0 ? '−' : '') + Math.abs(n).toFixed(d == null ? 2 : d); }
+function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function wrapAngle(a) { a = (a + PI) % TAU; if (a < 0) a += TAU; return a - PI; }
+
+/* ── palette (34–48 다크 룸 토큰) ── */
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.56)', INK4 = 'rgba(236,231,219,.42)';
+const HAIR = 'rgba(236,231,219,.14)', HAIRS = 'rgba(236,231,219,.08)';
+const BRONZE = '#C69D6B', SILVER = '#B4AEA4', SLATE = '#6A686E', IVORY = '#ECE7DB';
+const AMBER = 'rgba(226,167,96,.95)';
+const AMBER_DIM = 'rgba(226,167,96,.55)';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+
+/* ── global state ── */
+const MODES = ['spot', 'tube', 'flock'];
+const S = {
+  mode: 'spot', note: true, T: 0, dt: 0.016, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, msg: '', msgT: 0,
+  visited: { spot: false, tube: false, flock: false },
+  startedAt: 0
+};
+const L = { valid: false, wide: false, main: null, p1: null, p2: null, plate: null, grid: null, box: null };
+
+function panelKinds() {
+  if (S.mode === 'spot') return ['spotpanel', 'turing'];
+  if (S.mode === 'tube') return ['tubemetrics', 'tubemodel'];
+  return ['flockorder', 'flockrose'];
+}
+function spotSubRect() {
+  const m = L.main; if (!m) return null;
+  const capH = 22, padX = L.wide ? 16 : 6, padY = L.wide ? 10 : 2;
+  const availW = Math.max(40, m.w - padX * 2), availH = Math.max(40, m.h - capH - padY);
+  let h = Math.min(availH, availW * 1.25), w = h / 1.25;
+  if (w > availW) { w = availW; h = w * 1.25; }
+  const x = m.x + (m.w - w) / 2, y = m.y + padY + Math.max(0, (availH - h) / 2);
+  return { x: x, y: y, w: w, h: h, capY: y + h + 15 };
+}
+function squareSubRect() {
+  const m = L.main; if (!m) return null;
+  const capH = 22, pad = L.wide ? 14 : 4;
+  const side = Math.max(40, Math.min(m.w - pad * 2, m.h - capH - pad));
+  const x = m.x + (m.w - side) / 2, y = m.y + pad + Math.max(0, (m.h - capH - pad - side) / 2);
+  return { x: x, y: y, w: side, h: side, capY: y + side + 15 };
+}
+function computeSubRects() {
+  L.plate = spotSubRect();
+  L.grid = squareSubRect();
+  L.box = squareSubRect();
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.25;
+  const kinds = panelKinds();
+  L.wide = wide; L.valid = false;
+  if (wide) {
+    const m = 28, gap = 24;
+    const availH = Math.max(90, st.h - 10);
+    const pw = clamp(st.w * 0.30, 300, 470);
+    const fwMax = st.w - 2 * m - pw - gap;
+    const fh = availH;
+    const fw = fwMax;
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + 8;
+    L.main = { x: x0, y: y0, w: fw, h: fh - 4 };
+    const px0 = x0 + fw + gap;
+    const ph = (fh - gap) / 2;
+    L.p1 = { x: px0, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: px0, y: y0 + ph + gap, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = L.wide ? 12 : (S.w < 380 ? 8 : 12), gap = 8;
+    const areaW = Math.min(st.w - 2 * m, 560);
+    const areaX = st.x + (st.w - areaW) / 2;
+    const mh = Math.max(110, Math.min(st.h * 0.50, areaW * 0.88));
+    L.main = { x: areaX, y: st.y + 2, w: areaW, h: mh };
+    const py = st.y + 2 + mh + gap;
+    const ph = Math.max(48, st.h - mh - gap - 4);
+    const pw = (areaW - gap) / 2;
+    L.p1 = { x: areaX, y: py, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: areaX + pw + gap, y: py, w: pw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+  computeSubRects();
+}
+
+/* ── canvas & text helpers ── */
+let cv = null, ctx = null, bgCv = null, bgKey = '';
+function rgba(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + clamp01(a).toFixed(3) + ')'; }
+function tmono(ctx, s, x, y, size, col, align, spacing) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  if (spacing) { try { ctx.letterSpacing = spacing + 'px'; } catch (e) {} }
+  ctx.fillText(s, x, y);
+  if (spacing) { try { ctx.letterSpacing = '0px'; } catch (e) {} }
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function dashLine(ctx, x0, y0, x1, y1, col, w, dash) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.setLineDash(dash || [3, 3]); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); ctx.setLineDash([]);
+}
+function strokePath(ctx, pts, col, w, dash) {
+  if (!pts.length) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.setLineDash(dash || []); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function fillPath(ctx, pts, col) {
+  if (pts.length < 3) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 20, w: r.w - 4, h: r.h - 24 };
+}
+function kvRow(ctx, x, y, w, k, v, opt) {
+  opt = opt || {};
+  const fs = opt.fs || 8.2, fv = opt.fv || 9.4;
+  tmono(ctx, k, x, y, fs, opt.kcol || INK3, 'left');
+  tmono(ctx, v, x + w, y, fv, opt.vcol || INK1, 'right');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · SPOT — Gray–Scott plate
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SPOT_PRESETS = {
+  coral:   { F: 0.0545, k: 0.062,  label: 'CORAL' },
+  mitosis: { F: 0.0367, k: 0.0649, label: 'MITOSIS' },
+  maze:    { F: 0.029,  k: 0.057,  label: 'MAZE' },
+  spots:   { F: 0.03,   k: 0.062,  label: 'SPOTS' }
+};
+const SPOT_ORDER = ['coral', 'mitosis', 'maze', 'spots'];
+const GS = {
+  W: 0, H: 0, N: 0, u: null, v: null, u2: null, v2: null,
+  off: null, octx: null, img: null, px32: null, px8: null,
+  lutR: null, lutG: null, lutB: null,
+  F: 0.0545, k: 0.062, preset: 'coral', seedR: 8, steps: 8,
+  coverage: 0, covPrev: 0, growth: 0, frontFrac: 0, dominant: 0, domAt: -9,
+  stepsDone: 0, seeded: false, rng: null, ready: false, mobile: false,
+  lastDomCov: 0
+};
+
+function buildSpotLUT() {
+  const R = new Float32Array(513), G = new Float32Array(513), B = new Float32Array(513);
+  const stops = [
+    [0.00, 10, 9, 8],
+    [0.20, 42, 29, 20],
+    [0.45, 106, 75, 46],
+    [0.70, 198, 157, 107],
+    [0.90, 236, 231, 219],
+    [1.00, 255, 253, 245]
+  ];
+  for (let i = 0; i <= 512; i++) {
+    const p = i / 512;
+    const Lq = Math.pow(p, 0.72);
+    let s = 0;
+    while (s < stops.length - 2 && Lq > stops[s + 1][0]) s++;
+    const a = stops[s], b = stops[s + 1];
+    const t = clamp01((Lq - a[0]) / Math.max(1e-6, b[0] - a[0]));
+    R[i] = lerp(a[1], b[1], t); G[i] = lerp(a[2], b[2], t); B[i] = lerp(a[3], b[3], t);
+  }
+  GS.lutR = R; GS.lutG = G; GS.lutB = B;
+}
+function initSpot() {
+  const mobile = S.w < 820;
+  if (GS.ready && GS.mobile === mobile) return;
+  GS.mobile = mobile;
+  GS.W = mobile ? 180 : 240;
+  GS.H = mobile ? 225 : 300;
+  GS.N = GS.W * GS.H;
+  GS.u = new Float32Array(GS.N); GS.v = new Float32Array(GS.N);
+  GS.u2 = new Float32Array(GS.N); GS.v2 = new Float32Array(GS.N);
+  GS.off = document.createElement('canvas'); GS.off.width = GS.W; GS.off.height = GS.H;
+  GS.octx = GS.off.getContext('2d');
+  GS.img = GS.octx.createImageData(GS.W, GS.H);
+  GS.px32 = new Uint32Array(GS.img.data.buffer);
+  GS.steps = mobile ? 6 : 8;
+  GS.rng = mulberry32(4901);
+  if (!GS.lutR) buildSpotLUT();
+  GS.ready = true;
+  spotUniform(false);
+  seedForPreset();
+}
+function spotUniform(show) {
+  GS.u.fill(1); GS.v.fill(0); GS.u2.fill(1); GS.v2.fill(0);
+  GS.seeded = false; GS.coverage = 0; GS.covPrev = 0; GS.growth = 0; GS.frontFrac = 0;
+  GS.dominant = 0; GS.stepsDone = 0; GS.domAt = S.T;
+  if (show) showMsg('UNIFORM — 씨앗 없음. (1, 0)은 선형적으로 안정하다.', 2.2);
+}
+function placeSeed(cx, cy, r) {
+  if (!GS.ready) return;
+  const W = GS.W, H = GS.H, rng = GS.rng || Math.random;
+  const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(H - 1, Math.ceil(cy + r));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > r * r) continue;
+      const edge = d2 > (r - 1.5) * (r - 1.5);
+      const e = edge ? (rng() * 2 - 1) * 0.01 : 0;
+      const i = y * W + x;
+      GS.u[i] = clamp(0.25 + e, 0, 1); GS.v[i] = clamp(0.5 + e * 2, 0, 1);
+    }
+  }
+  GS.seeded = true;
+}
+/* 프리셋에 맞는 씨앗 — CORAL · MAZE 는 가운데 한 점, MITOSIS · SPOTS 는 씨앗 30개를 흩뿌린다.
+   (MITOSIS · SPOTS 의 점무늬는 씨앗 하나로는 자라지 못하고 죽는다 — 여럿이 있어야 산다.) */
+function seedForPreset() {
+  const nm = GS.preset;
+  if (nm === 'mitosis' || nm === 'spots') {
+    const rng = GS.rng || Math.random, W = GS.W, H = GS.H;
+    for (let i = 0; i < 30; i++) {
+      const x = (0.07 + 0.86 * rng()) * W, y = (0.07 + 0.86 * rng()) * H;
+      placeSeed(x, y, 4 + (rng() < 0.5 ? 1 : 0));
+    }
+  } else {
+    placeSeed(GS.W / 2, GS.H / 2, GS.seedR);
+  }
+}
+function spotStep() {
+  const W = GS.W, H = GS.H, u = GS.u, v = GS.v, u2 = GS.u2, v2 = GS.v2;
+  const F = GS.F, k = GS.k, Fk = F + k;
+  for (let y = 1; y < H - 1; y++) {
+    const r0 = (y - 1) * W, r1 = y * W, r2 = (y + 1) * W;
+    for (let x = 1; x < W - 1; x++) {
+      const i = r1 + x;
+      const uc = u[i], vc = v[i];
+      const uvv = uc * vc * vc;
+      const lu = 0.2 * (u[i - 1] + u[i + 1] + u[r0 + x] + u[r2 + x]) + 0.05 * (u[r0 + x - 1] + u[r0 + x + 1] + u[r2 + x - 1] + u[r2 + x + 1]) - uc;
+      const lv = 0.2 * (v[i - 1] + v[i + 1] + v[r0 + x] + v[r2 + x]) + 0.05 * (v[r0 + x - 1] + v[r0 + x + 1] + v[r2 + x - 1] + v[r2 + x + 1]) - vc;
+      u2[i] = uc + lu - uvv + F * (1 - uc);
+      v2[i] = vc + 0.5 * lv + uvv - Fk * vc;
+    }
+  }
+  /* Neumann (반사) 경계 — 가장자리는 이웃을 그대로 복사 */
+  for (let x = 1; x < W - 1; x++) {
+    u2[x] = u2[W + x]; u2[(H - 1) * W + x] = u2[(H - 2) * W + x];
+    v2[x] = v2[W + x]; v2[(H - 1) * W + x] = v2[(H - 2) * W + x];
+  }
+  for (let y = 1; y < H - 1; y++) {
+    const a = y * W;
+    u2[a] = u2[a + 1]; u2[a + W - 1] = u2[a + W - 2];
+    v2[a] = v2[a + 1]; v2[a + W - 1] = v2[a + W - 2];
+  }
+  /* corners */
+  u2[0] = u2[1]; u2[W - 1] = u2[W - 2];
+  u2[(H - 1) * W] = u2[(H - 1) * W + 1]; u2[(H - 1) * W + W - 1] = u2[(H - 1) * W + W - 2];
+  v2[0] = v2[1]; v2[W - 1] = v2[W - 2];
+  v2[(H - 1) * W] = v2[(H - 1) * W + 1]; v2[(H - 1) * W + W - 1] = v2[(H - 1) * W + W - 2];
+  const tu = GS.u; GS.u = u2; GS.u2 = tu;
+  const tv = GS.v; GS.v = v2; GS.v2 = tv;
+  GS.stepsDone++;
+}
+function spotAdvance(n) { for (let i = 0; i < n; i++) spotStep(); }
+
+function spotRender() {
+  const W = GS.W, H = GS.H, N = GS.N, u = GS.u, v = GS.v, Fk = GS.F + GS.k;
+  const px = GS.px32, lutR = GS.lutR, lutG = GS.lutG, lutB = GS.lutB;
+  let cov = 0, front = 0;
+  for (let i = 0; i < N; i++) {
+    const vv = v[i];
+    if (vv <= 0.0005) { px[i] = 0xFF08090A; continue; }
+    let idx = (vv / 0.42 * 512) | 0; if (idx > 512) idx = 512; if (idx < 0) idx = 0;
+    let r = lutR[idx], g = lutG[idx], b = lutB[idx];
+    const uu = u[i];
+    const gr = uu * vv * vv - Fk * vv;
+    if (gr > 0.0008) {
+      const gf = clamp01(gr * 7.0) * 0.62;
+      r = Math.min(255, r + (255 - 0) * gf * 0.55);
+      g = Math.min(255, g + 158 * gf * 0.55);
+      b = Math.min(255, b + 56 * gf * 0.55);
+      front++;
+    }
+    if (vv > 0.2) cov++;
+    px[i] = 0xFF000000 | ((b | 0) << 16) | ((g | 0) << 8) | (r | 0);
+  }
+  GS.octx.putImageData(GS.img, 0, 0);
+  GS.coverage = cov / N;
+  GS.frontFrac = front / N;
+  const dCov = Math.max(0, GS.coverage - GS.covPrev);
+  GS.growth = lerp(GS.growth, dCov * 60, 0.08);
+  GS.covPrev = GS.coverage;
+}
+
+/* ── 2D FFT (128 × 128) → DOMINANT λ (cells) ── */
+function fft1(re, im, n, off, stride) {
+  // in-place radix-2 Cooley–Tukey on a strided line
+  let j = 0;
+  for (let i = 1; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const a = off + i * stride, b = off + j * stride;
+      let t = re[a]; re[a] = re[b]; re[b] = t;
+      t = im[a]; im[a] = im[b]; im[b] = t;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -TAU / len, wr0 = Math.cos(ang), wi0 = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let wr = 1, wi = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = off + (i + k) * stride, b = off + (i + k + len / 2) * stride;
+        const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi;
+        re[a] += xr; im[a] += xi;
+        const nwr = wr * wr0 - wi * wi0; wi = wr * wi0 + wi * wr0; wr = nwr;
+      }
+    }
+  }
+}
+function computeDominantLambda() {
+  if (!GS.ready || GS.coverage < 0.004) return 0;
+  const N = 128, W = GS.W, H = GS.H, v = GS.v;
+  const cx0 = Math.max(0, ((W - N) >> 1)), cy0 = Math.max(0, ((H - N) >> 1));
+  const re = new Float32Array(N * N), im = new Float32Array(N * N);
+  let mean = 0;
+  for (let y = 0; y < N; y++) {
+    const sy = Math.min(H - 1, cy0 + y);
+    for (let x = 0; x < N; x++) {
+      const sx = Math.min(W - 1, cx0 + x);
+      const val = v[sy * W + sx];
+      mean += val;
+      re[y * N + x] = val;
+    }
+  }
+  mean /= N * N;
+  for (let y = 0; y < N; y++) {
+    const wy = 0.5 - 0.5 * Math.cos(TAU * y / (N - 1));
+    for (let x = 0; x < N; x++) {
+      const wx = 0.5 - 0.5 * Math.cos(TAU * x / (N - 1));
+      re[y * N + x] = (re[y * N + x] - mean) * wx * wy;
+    }
+  }
+  for (let y = 0; y < N; y++) fft1(re, im, N, y * N, 1);
+  for (let x = 0; x < N; x++) fft1(re, im, N, x, N);
+  const NB = 64;
+  const P = new Float64Array(NB), C = new Float64Array(NB);
+  for (let ky = 0; ky < N; ky++) {
+    const fy = (ky <= N / 2 ? ky : ky - N) / N;
+    for (let kx = 0; kx < N; kx++) {
+      const fx = (kx <= N / 2 ? kx : kx - N) / N;
+      const f = Math.sqrt(fx * fx + fy * fy);
+      const bi = Math.round(f * N);
+      if (bi < 1 || bi >= NB) continue;
+      const p = re[ky * N + kx] * re[ky * N + kx] + im[ky * N + kx] * im[ky * N + kx];
+      P[bi] += p; C[bi] += 1;
+    }
+  }
+  let bi = 0, bp = -1;
+  for (let i = 4; i < 48; i++) {
+    if (C[i] < 1) continue;
+    const avg = P[i] / C[i];
+    if (avg > bp) { bp = avg; bi = i; }
+  }
+  if (bi < 3 || bi > 46) return 0;
+  const a = (P[bi - 1] / Math.max(1, C[bi - 1])), b = P[bi] / C[bi], c = (P[bi + 1] / Math.max(1, C[bi + 1]));
+  const den = (a - 2 * b + c);
+  let delta = 0;
+  if (Math.abs(den) > 1e-12) delta = clamp(0.5 * (a - c) / den, -0.5, 0.5);
+  const fpeak = (bi + delta) / N;        /* cycles per cell */
+  if (fpeak <= 0) return 0;
+  return 1 / fpeak;                        /* wavelength in cells */
+}
+
+/* ── Turing gauge (Gierer–Meinhardt linear stability) ── */
+const TU = { m: 2.0, r: 16.0, calc: null, dirty: true };
+const TU_SIG = new Float32Array(161);
+function sigmaX(m, r, x) {
+  const B = (1 + r) * x + (m - 1);
+  const C = r * x * x + (m - r) * x + m;
+  const D = B * B - 4 * C;
+  if (D < 0) return -B / 2;
+  return (-B + Math.sqrt(D)) / 2;
+}
+function sigmaLam(m, r, lam) { const k = TAU / lam; return sigmaX(m, r, k * k); }
+function turingCalc(m, r) {
+  const rc = m * (1 + Math.SQRT2) * (1 + Math.SQRT2);
+  const lamC = TAU * Math.pow(r / m, 0.25);
+  const stable = r <= rc;
+  let band = null, lamMax = 0, sigMax = 0;
+  if (!stable) {
+    const disc = (m - r) * (m - r) - 4 * r * m;
+    if (disc > 0) {
+      const sq = Math.sqrt(disc);
+      const xlo = ((r - m) - sq) / (2 * r), xhi = ((r - m) + sq) / (2 * r);
+      if (xlo > 0 && xhi > 0) {
+        band = [TAU / Math.sqrt(xhi), TAU / Math.sqrt(xlo)];
+        let bx = xlo, bs = -1e9;
+        const NS = 200;
+        for (let i = 0; i <= NS; i++) {
+          const x = xlo + (xhi - xlo) * i / NS, s = sigmaX(m, r, x);
+          if (s > bs) { bs = s; bx = x; }
+        }
+        let lo = Math.max(xlo, bx - (xhi - xlo) / NS), hi = Math.min(xhi, bx + (xhi - xlo) / NS);
+        for (let k = 0; k < 44; k++) {
+          const a = lo + (hi - lo) * 0.382, b = lo + (hi - lo) * 0.618;
+          if (sigmaX(m, r, a) < sigmaX(m, r, b)) lo = a; else hi = b;
+        }
+        const xm = (lo + hi) / 2;
+        lamMax = TAU / Math.sqrt(xm); sigMax = sigmaX(m, r, xm);
+      }
+    }
+  }
+  return { m: m, r: r, rc: rc, lamC: lamC, stable: stable, band: band, lamMax: lamMax, sigMax: sigMax };
+}
+function turingUpdate(force) {
+  if (!TU.dirty && !force) return TU.calc;
+  TU.calc = turingCalc(TU.m, TU.r); TU.dirty = false;
+  return TU.calc;
+}
+
+/* ── SPOT panels ── */
+function panelSpot(ctx, p) {
+  const c = GS; const sm = p.w < 290;
+  const fs = sm ? 7.2 : 8.2, fv = sm ? 8.4 : 9.5, rh = sm ? 12.6 : 15.5;
+  const inn = panelHead(ctx, p, 'GRAY–SCOTT PLATE  ·  u,v', (SPOT_PRESETS[c.preset] || { label: 'CUSTOM' }).label);
+  let y = inn.y + 8;
+  if (inn.h > 40) {
+    kvRow(ctx, inn.x, y, inn.w, 'FEED  F', c.F.toFixed(4), { fs: fs, fv: fv }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'KILL  k', c.k.toFixed(4), { fs: fs, fv: fv }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'COVERAGE  v>0.2', (c.coverage * 100).toFixed(1) + ' %', { fs: fs, fv: fv, vcol: c.coverage > 0.001 ? IVORY : INK3 }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'DOMINANT λ', c.dominant > 0 ? c.dominant.toFixed(1) + ' cells' : '—', { fs: fs, fv: fv }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'STEPS', fmtInt(c.stepsDone), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'FRONT  g > 0', (c.frontFrac * 100).toFixed(1) + ' %', { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'GRID · STEPS/FRAME', c.W + ' × ' + c.H + ' · ' + c.steps, { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'SEED', c.seeded ? 'PLACED' : 'NONE', { fs: fs, fv: fv, vcol: c.seeded ? INK2 : BRONZE }); y += rh;
+    /* coverage bar */
+    const bw = inn.w, bx = inn.x, by = y + 2;
+    if (by < p.y + p.h - 14) {
+      hline(ctx, bx, by, bx + bw, by, HAIRS, 1);
+      hline(ctx, bx, by, bx + bw * clamp01(c.coverage), by, BRONZE, 1.5);
+      const sTick = sm ? 6.2 : 6.8;
+      tmono(ctx, '0', bx, by + 9, sTick, INK4, 'left');
+      tmono(ctx, '50', bx + bw * 0.5, by + 9, sTick, INK4, 'center');
+      tmono(ctx, '100%', bx + bw, by + 9, sTick, INK4, 'right');
+      y = by + 20;
+    }
+    if (p.y + p.h - y > 26) {
+      tmono(ctx, 'NO SEED → NO PATTERN', inn.x, p.y + p.h - 14, sm ? 6.4 : 7.4, c.coverage < 0.0005 ? AMBER : INK4, 'left', 1.2);
+      if (p.y + p.h - y > 40) {
+        tmono(ctx, '(1,0) LINEARLY STABLE · FINITE SEED REQUIRED', inn.x, p.y + p.h - 5, sm ? 5.4 : 6.2, INK4, 'left');
+      }
+    }
+  }
+}
+
+function panelTuring(ctx, p) {
+  const t = turingUpdate();
+  const sm = p.w < 300;
+  const inn = panelHead(ctx, p, 'TURING GAUGE  ·  σ(k²)', 'r_c ' + t.rc.toFixed(3));
+  const narrow = p.w < 300;
+  let px, py, pw, ph, tx, ty, tw;
+  if (narrow) {
+    px = inn.x; py = inn.y + 4; pw = inn.w; ph = Math.max(42, Math.min(inn.h * 0.40, 86));
+    tx = inn.x; ty = py + ph + 12; tw = inn.w;
+  } else {
+    px = inn.x; py = inn.y + 6; pw = Math.min(inn.w * 0.44, 230); ph = Math.max(40, inn.h - 16);
+    tx = inn.x + pw + 18; ty = inn.y + 10; tw = inn.w - pw - 18;
+  }
+  /* plot */
+  const lamMin = 4, lamMax = Math.max(34, t.band ? t.band[1] * 1.06 : 34);
+  let sMin = 0, sMax = 0.02;
+  const NP = 160, sig = TU_SIG;
+  for (let i = 0; i <= NP; i++) {
+    const lam = lamMin + (lamMax - lamMin) * i / NP;
+    const s = sigmaLam(t.m, t.r, lam);
+    sig[i] = s; if (s < sMin) sMin = s; if (s > sMax) sMax = s;
+  }
+  if (sMin > -0.02) sMin = -0.02;
+  sMin *= 1.12; sMax = Math.max(sMax * 1.18, 0.02);
+  const toX = (lam) => px + (lam - lamMin) / (lamMax - lamMin) * pw;
+  const toY = (s) => py + ph - (s - sMin) / (sMax - sMin) * ph;
+  /* zero line */
+  hline(ctx, px, toY(0), px + pw, toY(0), HAIRS, 1);
+  /* unstable band */
+  if (t.band) {
+    const bx0 = toX(t.band[0]), bx1 = toX(t.band[1]);
+    const gy0 = toY(0), gy1 = py;
+    ctx.fillStyle = 'rgba(198,157,107,.10)';
+    ctx.fillRect(bx0, Math.min(gy0, gy1), Math.max(0, bx1 - bx0), Math.abs(gy0 - gy1));
+    hline(ctx, bx0, gy0, bx1, gy0, 'rgba(198,157,107,.35)', 1);
+  }
+  /* curve */
+  ctx.beginPath();
+  for (let i = 0; i <= NP; i++) {
+    const x = toX(lamMin + (lamMax - lamMin) * i / NP), y = toY(clamp(sig[i], sMin, sMax));
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.setLineDash([]); ctx.lineWidth = 1.15; ctx.strokeStyle = BRONZE; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  /* λ_c line */
+  if (t.lamC <= lamMax) {
+    const xc = toX(t.lamC);
+    dashLine(ctx, xc, py, xc, py + ph, 'rgba(180,174,164,.50)', 1, [2, 3]);
+    tmono(ctx, 'λ_c ' + t.lamC.toFixed(1), xc + 3, py + ph - 3, sm ? 5.6 : 6.6, SILVER, 'left');
+  }
+  /* λ_max dot */
+  if (t.band && t.lamMax) {
+    const xm = toX(t.lamMax), ym = toY(t.sigMax);
+    dot(ctx, xm, ym, sm ? 2.0 : 2.4, IVORY);
+    hline(ctx, xm, ym, xm, toY(0), 'rgba(236,231,219,.28)', 1);
+    if (!narrow) tmono(ctx, 'λ_max', xm - 5, ym - 5, 6.6, INK2, 'right');
+  }
+  /* x ticks */
+  const ticks = [5, 10, 20, 30];
+  for (let i = 0; i < ticks.length; i++) {
+    const tv = ticks[i]; if (tv > lamMax) continue;
+    const x = toX(tv);
+    hline(ctx, x, py + ph, x, py + ph + 3, HAIRS, 1);
+    tmono(ctx, String(tv), x, py + ph + 10, sm ? 5.6 : 6.4, INK4, 'center');
+  }
+  hline(ctx, px, py + ph + 0.5, px + pw, py + ph + 0.5, HAIRS, 1);
+  tmono(ctx, 'λ', px + pw, py - 2 + 0, sm ? 5.8 : 6.8, INK4, 'right');
+  tmono(ctx, 'σ', px, py + 6, sm ? 5.8 : 6.8, INK4, 'left');
+
+  /* rows */
+  const fs = sm ? 6.9 : 8.2, fv = sm ? 8.0 : 9.3, rh = sm ? 11.6 : 15.2;
+  let y = ty;
+  kvRow(ctx, tx, y, tw, 'm = μ_b/μ_a', t.m.toFixed(2), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'r = D_b/D_a', t.r.toFixed(2), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'r_c = m(1+√2)²', t.rc.toFixed(3), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'STATUS', t.stable ? 'HOMOGENEOUS · STABLE' : 'UNSTABLE', { fs: fs, fv: fv, vcol: t.stable ? SLATE : BRONZE }); y += rh;
+  kvRow(ctx, tx, y, tw, 'λ_c = 2π(r/m)^¼', t.lamC.toFixed(2), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  if (t.band) {
+    kvRow(ctx, tx, y, tw, 'λ_max · σ_max', t.lamMax.toFixed(2) + ' · ' + t.sigMax.toFixed(4), { fs: fs, fv: fv, vcol: IVORY }); y += rh;
+    kvRow(ctx, tx, y, tw, 'UNSTABLE BAND', t.band[0].toFixed(2) + ' – ' + t.band[1].toFixed(2), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  } else {
+    kvRow(ctx, tx, y, tw, 'UNSTABLE BAND', '—  (r ≤ r_c)', { fs: fs, fv: fv, vcol: INK3 }); y += rh;
+    kvRow(ctx, tx, y, tw, 'λ_max · σ_max', '—', { fs: fs, fv: fv, vcol: INK3 }); y += rh;
+  }
+  if (!narrow && p.y + p.h - y > 16) {
+    tmono(ctx, 'σ(k²) = (−B + √(B²−4C))/2 · B=(1+r)k²+(m−1) · C=rk⁴+(m−r)k²+m', tx, p.y + p.h - 6, 5.8, INK4, 'left');
+  }
+}
+
+function sceneSpot(ctx) {
+  const c = GS;
+  if (!c.ready) return;
+  const steps = c.steps;
+  for (let s = 0; s < steps; s++) spotStep();
+  spotRender();
+  const pr = L.plate;
+  if (!pr) return;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(c.off, pr.x, pr.y, pr.w, pr.h);
+  ctx.strokeStyle = 'rgba(236,231,219,.13)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(pr.x) + 0.5, Math.round(pr.y) + 0.5, Math.round(pr.w) - 1, Math.round(pr.h) - 1);
+  /* caption under the plate */
+  const noSeed = c.coverage < 0.0005;
+  tmono(ctx, 'NO SEED → NO PATTERN', pr.x + pr.w / 2, pr.capY, 8.2, noSeed ? AMBER : INK4, 'center', 1.6);
+  /* tiny corner label in plate */
+  tmono(ctx, c.W + ' × ' + c.H + ' · ' + c.steps + ' steps / frame', pr.x + 6, pr.y + 12, 6.4, 'rgba(236,231,219,.30)', 'left');
+  /* dominant lambda update (every 0.8 s) */
+  if (S.T - c.domAt > 0.8) {
+    c.domAt = S.T;
+    const dl = computeDominantLambda();
+    if (dl > 0) c.dominant = dl;
+    else if (c.coverage < 0.004) c.dominant = 0;
+  }
+}
+
+/* message drawn near the top of the stage */
+function drawMsg(ctx) {
+  if (S.msgT <= 0) return;
+  const a = clamp01(S.msgT / 0.4);
+  ctx.globalAlpha = a;
+  tmono(ctx, S.msg, S.w / 2, (L.main ? L.main.y + 10 : 80), 8.4, AMBER, 'center', 1.2);
+  ctx.globalAlpha = 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · TUBE — Tero–Kobayashi–Nakagaki Poiseuille tube network
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TB = {
+  W: 25, H: 25, N: 625, E: 1200,
+  EU: null, EV: null, adjStart: null, nodeEdges: null,
+  D: null, p: null, Q: null, diag: null, b: null, rv: null, zv: null, pzv: null, Ap: null,
+  foods: [], defaultFoods: [[12, 12], [9, 4], [15, 22], [10, 3], [16, 17], [19, 8]], maxFoods: 12,
+  I0: 2.0, gamma: 1.8, dt: 0.05, dmin: 0.001, dmax: 2.0, thr: 0.05,
+  cutMode: false, cutUntil: null,
+  pairA: -1, pairB: -1, holdLeft: 0, holdN: 4,
+  rng: null, cgIters: 0, cgRes: 0, steps: 0,
+  activeEdges: 0, sumD: 0, qmax: 0,
+  metrics: null, metricsAt: -9, metricsDirty: true,
+  drag: -1, hoverEdge: -1, flashE: -1, flashT: -9,
+  gridCv: null, gridKey: '', built: false, ready: false
+};
+
+function tubeBuildGraph() {
+  const W = TB.W, H = TB.H, N = TB.N;
+  const EU = [], EV = [];
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (x < W - 1) { EU.push(i); EV.push(i + 1); }
+      if (y < H - 1) { EU.push(i); EV.push(i + W); }
+    }
+  }
+  TB.E = EU.length;
+  TB.EU = Int16Array.from(EU); TB.EV = Int16Array.from(EV);
+  const cnt = new Int16Array(N);
+  for (let e = 0; e < TB.E; e++) { cnt[EU[e]]++; cnt[EV[e]]++; }
+  TB.adjStart = new Int32Array(N + 1);
+  for (let i = 0; i < N; i++) TB.adjStart[i + 1] = TB.adjStart[i] + cnt[i];
+  TB.nodeEdges = new Int16Array(TB.E * 2);
+  const fill = new Int16Array(N);
+  for (let e = 0; e < TB.E; e++) {
+    const a = EU[e], b = EV[e];
+    TB.nodeEdges[TB.adjStart[a] + fill[a]++] = e;
+    TB.nodeEdges[TB.adjStart[b] + fill[b]++] = e;
+  }
+  TB.D = new Float64Array(TB.E); TB.Q = new Float64Array(TB.E);
+  TB.p = new Float64Array(N); TB.diag = new Float64Array(N);
+  TB.b = new Float64Array(N); TB.rv = new Float64Array(N); TB.zv = new Float64Array(N);
+  TB.pzv = new Float64Array(N); TB.Ap = new Float64Array(N);
+  TB.cutUntil = new Float64Array(TB.E);
+  TB._seen = new Uint8Array(N); TB._dist = new Int16Array(N); TB._queue = new Int16Array(N);
+  TB.built = true;
+}
+function tubeNode(x, y) { return y * TB.W + x; }
+function tubeNodeXY(i) { return [i % TB.W, (i / TB.W) | 0]; }
+function initTube() {
+  if (!TB.built) tubeBuildGraph();
+  if (!TB.rng) TB.rng = mulberry32(4902);
+  TB.foods = TB.defaultFoods.map(function (p) { return tubeNode(p[0], p[1]); });
+  TB.ready = true;
+  tubeResetNetwork(false);
+}
+function tubeResetNetwork(show) {
+  const rng = TB.rng || (TB.rng = mulberry32(4902));
+  for (let e = 0; e < TB.E; e++) TB.D[e] = 0.5 + rng() * 0.5;
+  TB.p.fill(0); TB.Q.fill(0); TB.cutUntil.fill(0);
+  TB.steps = 0; TB.holdLeft = 0; TB.pairA = -1; TB.pairB = -1;
+  TB.cgIters = 0; TB.cgRes = 0; TB.qmax = 0; TB.sumD = 0; TB.activeEdges = TB.E;
+  TB.metricsDirty = true; TB.metricsAt = -9; TB.hoverEdge = -1; TB.flashE = -1;
+  if (show) showMsg('TUBE RESET — 전도도 0.5–1.0 난수에서 다시', 2.0);
+}
+
+/* pressure solve: Σ_j c_ij (p_i − p_j) = +1 at s, 0 elsewhere (t fixed at 0) */
+function tubeSolve(s, t) {
+  const N = TB.N, E = TB.E, EU = TB.EU, EV = TB.EV, D = TB.D;
+  const diag = TB.diag, b = TB.b, rv = TB.rv, zv = TB.zv, pzv = TB.pzv, Ap = TB.Ap, x = TB.p;
+  for (let i = 0; i < N; i++) { diag[i] = 0; b[i] = 0; }
+  for (let e = 0; e < E; e++) { const c = D[e]; diag[EU[e]] += c; diag[EV[e]] += c; }
+  b[s] = 1.0;
+  x[t] = 0;
+  for (let i = 0; i < N; i++) {
+    if (i === t) { rv[i] = 0; continue; }
+    let ax = diag[i] * x[i];
+    const s0 = TB.adjStart[i], s1 = TB.adjStart[i + 1];
+    for (let k = s0; k < s1; k++) {
+      const e = TB.nodeEdges[k];
+      const o = EU[e] === i ? EV[e] : EU[e];
+      ax -= D[e] * x[o];
+    }
+    rv[i] = b[i] - ax;
+  }
+  let rz = 0;
+  for (let i = 0; i < N; i++) {
+    if (i === t) { zv[i] = 0; continue; }
+    zv[i] = rv[i] / (diag[i] > 1e-9 ? diag[i] : 1e-9);
+    pzv[i] = zv[i]; rz += rv[i] * zv[i];
+  }
+  let res = 0;
+  for (let i = 0; i < N; i++) res += rv[i] * rv[i];
+  res = Math.sqrt(res);
+  let it = 0;
+  const maxIt = 240, tol = 1e-8;
+  while (it < maxIt && res > tol) {
+    it++;
+    /* Ap = A · pz */
+    for (let i = 0; i < N; i++) Ap[i] = diag[i] * pzv[i];
+    for (let e = 0; e < E; e++) {
+      const a = EU[e], bb = EV[e], c = D[e];
+      Ap[a] -= c * pzv[bb]; Ap[bb] -= c * pzv[a];
+    }
+    Ap[t] = 0;
+    let pAp = 0;
+    for (let i = 0; i < N; i++) pAp += pzv[i] * Ap[i];
+    if (pAp <= 0) break;
+    const alpha = rz / pAp;
+    for (let i = 0; i < N; i++) { x[i] += alpha * pzv[i]; rv[i] -= alpha * Ap[i]; }
+    rv[t] = 0;
+    res = 0;
+    for (let i = 0; i < N; i++) res += rv[i] * rv[i];
+    res = Math.sqrt(res);
+    if (res <= tol) break;
+    let rz2 = 0;
+    for (let i = 0; i < N; i++) {
+      if (i === t) { zv[i] = 0; continue; }
+      zv[i] = rv[i] / (diag[i] > 1e-9 ? diag[i] : 1e-9);
+      rz2 += rv[i] * zv[i];
+    }
+    const beta = rz2 / rz;
+    for (let i = 0; i < N; i++) pzv[i] = zv[i] + beta * pzv[i];
+    rz = rz2;
+  }
+  x[t] = 0;
+  TB.cgIters = it; TB.cgRes = res;
+  /* flows */
+  const Q = TB.Q;
+  for (let e = 0; e < E; e++) Q[e] = D[e] * (x[EU[e]] - x[EV[e]]);
+}
+function tubeAdapt() {
+  const E = TB.E, D = TB.D, Q = TB.Q, I0 = TB.I0, gam = TB.gamma, dt = TB.dt;
+  const now = S.T;
+  let qmax = 0, sumD = 0, nActive = 0;
+  for (let e = 0; e < E; e++) {
+    const q = Math.abs(Q[e]);
+    if (q > qmax) qmax = q;
+    let x = I0 * q;
+    let f = 0;
+    if (x > 0) { const p = Math.pow(x, gam); f = p / (1 + p); }
+    let d = (D[e] + dt * f) / (1 + dt);
+    if (d < TB.dmin) d = TB.dmin; else if (d > TB.dmax) d = TB.dmax;
+    if (now < TB.cutUntil[e]) d = TB.dmin;
+    D[e] = d;
+    sumD += d;
+    if (d > TB.thr) nActive++;
+  }
+  TB.qmax = qmax; TB.sumD = sumD; TB.activeEdges = nActive;
+}
+function tubeStepSim() {
+  const k = TB.foods.length;
+  if (k < 2) {
+    /* no source–sink pair: no flow — conductances simply decay */
+    const E = TB.E, D = TB.D, dt = TB.dt;
+    let sumD = 0, nActive = 0;
+    for (let e = 0; e < E; e++) {
+      let d = D[e] / (1 + dt);
+      if (d < TB.dmin) d = TB.dmin;
+      if (S.T < TB.cutUntil[e]) d = TB.dmin;
+      D[e] = d; sumD += d; if (d > TB.thr) nActive++;
+    }
+    TB.Q.fill(0); TB.qmax = 0; TB.sumD = sumD; TB.activeEdges = nActive; TB.cgIters = 0; TB.cgRes = 0;
+    TB.pairA = -1; TB.pairB = -1;
+    TB.steps++;
+    return;
+  }
+  if (TB.holdLeft <= 0) {
+    const rng = TB.rng;
+    let a = (rng() * k) | 0, b = (rng() * (k - 1)) | 0;
+    if (b >= a) b++;
+    TB.pairA = a; TB.pairB = b; TB.holdLeft = TB.holdN;
+  }
+  tubeSolve(TB.foods[TB.pairA], TB.foods[TB.pairB]);
+  tubeAdapt();
+  TB.holdLeft--;
+  TB.steps++;
+}
+
+/* ── metrics: TL / MD / FT ── */
+function mstOfFoods(foodNodes) {
+  const k = foodNodes.length;
+  const pts = foodNodes.map(tubeNodeXY);
+  const INF = 1e9;
+  const used = new Uint8Array(k), dist = new Float64Array(k).fill(INF), par = new Int16Array(k).fill(-1);
+  dist[0] = 0;
+  let total = 0;
+  for (let it = 0; it < k; it++) {
+    let u = -1, best = INF;
+    for (let i = 0; i < k; i++) if (!used[i] && dist[i] < best) { best = dist[i]; u = i; }
+    if (u < 0) break;
+    used[u] = 1; total += best;
+    for (let v = 0; v < k; v++) {
+      if (used[v]) continue;
+      const d = Math.abs(pts[u][0] - pts[v][0]) + Math.abs(pts[u][1] - pts[v][1]);
+      if (d < dist[v]) { dist[v] = d; par[v] = u; }
+    }
+  }
+  /* MD_MST: pairwise distances on the MST (Manhattan weights) */
+  let mdSum = 0, mdN = 0;
+  for (let s = 0; s < k; s++) {
+    const td = new Float64Array(k).fill(-1);
+    td[s] = 0;
+    /* relax along tree (k small): Bellman style via repeated scans */
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let v = 0; v < k; v++) {
+        if (par[v] < 0) continue;
+        const u = par[v], w = Math.abs(pts[u][0] - pts[v][0]) + Math.abs(pts[u][1] - pts[v][1]);
+        if (td[u] >= 0 && td[v] < 0) { td[v] = td[u] + w; changed = true; }
+        if (td[v] >= 0 && td[u] < 0) { td[u] = td[v] + w; changed = true; }
+      }
+    }
+    for (let t = 0; t < k; t++) if (t !== s) { mdSum += td[t]; mdN++; }
+  }
+  return { total: total, md: mdN ? mdSum / mdN : 0, par: par };
+}
+function tubeBFS(src, skipEdge, D) {
+  const N = TB.N, EU = TB.EU, EV = TB.EV, adjStart = TB.adjStart, nodeEdges = TB.nodeEdges;
+  const seen = TB._seen, dist = TB._dist, q = TB._queue;
+  seen.fill(0); dist.fill(-1);
+  let h = 0, t = 0;
+  seen[src] = 1; dist[src] = 0; q[t++] = src;
+  while (h < t) {
+    const u = q[h++];
+    const s0 = adjStart[u], s1 = adjStart[u + 1];
+    for (let k = s0; k < s1; k++) {
+      const e = nodeEdges[k];
+      if (e === skipEdge) continue;
+      if (D[e] <= TB.thr) continue;
+      const o = EU[e] === u ? EV[e] : EU[e];
+      if (!seen[o]) { seen[o] = 1; dist[o] = dist[u] + 1; q[t++] = o; }
+    }
+  }
+  return dist;
+}
+function tubeMetricsNow() {
+  const foods = TB.foods, k = foods.length, E = TB.E, D = TB.D;
+  const out = { k: k, TL: 0, TLmst: 0, TLr: 0, MD: 0, MDmst: 0, MDr: 0, FT: 0, allConn: false, connPairs: 0, totalPairs: 0, nActive: 0, cutEdges: 0, bridgeCount: 0 };
+  let nActive = 0, sumD = 0, dmax = 0;
+  for (let e = 0; e < E; e++) { const d = D[e]; sumD += d; if (d > dmax) dmax = d; if (d > TB.thr) nActive++; }
+  out.nActive = nActive; out.sumD = sumD; out.dmax = dmax;
+  if (k < 2) { out.TL = nActive; out.TLr = 0; out.MDr = 0; out.FT = 0; return out; }
+  const mst = mstOfFoods(foods);
+  out.TL = nActive; out.TLmst = mst.total; out.TLr = mst.total > 0 ? nActive / mst.total : 0;
+  out.MDmst = mst.md;
+  /* BFS from every food */
+  const totPairs = k * (k - 1);
+  let conn = 0, mdSum = 0;
+  for (let a = 0; a < k; a++) {
+    const dist = tubeBFS(foods[a], -1, D);
+    for (let b = 0; b < k; b++) {
+      if (b === a) continue;
+      if (dist[foods[b]] >= 0) { conn++; mdSum += dist[foods[b]]; }
+    }
+  }
+  out.connPairs = conn; out.totalPairs = totPairs; out.allConn = (conn === totPairs);
+  out.MD = conn ? mdSum / conn : 0;
+  out.MDr = mst.md > 0 ? out.MD / mst.md : 0;
+  /* FT: fraction of active edges whose removal disconnects any food node */
+  let bad = 0, bridges = 0;
+  for (let e = 0; e < E; e++) {
+    if (D[e] <= TB.thr) continue;
+    const dist = tubeBFS(foods[0], e, D);
+    let ok = true;
+    for (let b = 1; b < k; b++) if (dist[foods[b]] < 0) { ok = false; break; }
+    if (!ok) { bad++; bridges++; }
+  }
+  out.bridgeCount = bridges;
+  out.FT = nActive > 0 ? bad / nActive : 0;
+  return out;
+}
+function tubeMetricsUpdate(force) {
+  if (!force && !TB.metricsDirty && S.T - TB.metricsAt < 0.45) return TB.metrics;
+  TB.metrics = tubeMetricsNow();
+  TB.metricsAt = S.T; TB.metricsDirty = false;
+  return TB.metrics;
+}
+
+/* ── food / cut interactions ── */
+function tubeNodeAt(x, y) {
+  const r = L.grid; if (!r) return -1;
+  const cell = r.w / TB.W;
+  const fx = (x - r.x) / cell - 0.5, fy = (y - r.y) / cell - 0.5;
+  if (fx < -0.75 || fy < -0.75 || fx > TB.W - 0.25 || fy > TB.H - 0.25) return -1;
+  const ix = clamp(Math.round(fx), 0, TB.W - 1), iy = clamp(Math.round(fy), 0, TB.H - 1);
+  return tubeNode(ix, iy);
+}
+function tubeFoodIndexAt(x, y) {
+  const r = L.grid; if (!r) return -1;
+  const cell = r.w / TB.W;
+  for (let i = 0; i < TB.foods.length; i++) {
+    const n = TB.foods[i], pts = tubeNodeXY(n);
+    const cx = r.x + (pts[0] + 0.5) * cell, cy = r.y + (pts[1] + 0.5) * cell;
+    if (Math.hypot(x - cx, y - cy) <= Math.max(10, cell * 0.62)) return i;
+  }
+  return -1;
+}
+function tubeNearestEdge(x, y) {
+  const r = L.grid; if (!r) return -1;
+  const cell = r.w / TB.W;
+  let best = -1, bd = 1e9;
+  for (let e = 0; e < TB.E; e++) {
+    if (TB.D[e] <= TB.thr * 0.5) continue;
+    const a = tubeNodeXY(TB.EU[e]), b = tubeNodeXY(TB.EV[e]);
+    const ax = r.x + (a[0] + 0.5) * cell, ay = r.y + (a[1] + 0.5) * cell;
+    const bx = r.x + (b[0] + 0.5) * cell, by = r.y + (b[1] + 0.5) * cell;
+    const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+    let t = ((x - ax) * vx + (y - ay) * vy) / l2;
+    t = clamp(t, 0, 1);
+    const d = Math.hypot(x - (ax + vx * t), y - (ay + vy * t));
+    if (d < bd) { bd = d; best = e; }
+  }
+  const lim = Math.max(11, cell * 0.55);
+  return bd <= lim ? best : -1;
+}
+function tubeCutEdge(e, secs) {
+  if (e < 0) return;
+  TB.cutUntil[e] = S.T + (secs == null ? 6 : secs);
+  TB.D[e] = TB.dmin;
+  TB.flashE = e; TB.flashT = S.T;
+  TB.metricsDirty = true;
+  showMsg('CUT — 관을 끊었다. 주변 관이 우회로를 낼 것이다.', 2.0);
+  if (typeof SND !== 'undefined') SND.tick(0.03, 240, 0.09);
+}
+function tubeAddFood(node) {
+  if (node < 0) return false;
+  if (TB.foods.indexOf(node) >= 0) return false;
+  if (TB.foods.length >= TB.maxFoods) { showMsg('식량 마디는 최대 ' + TB.maxFoods + '개', 1.6); return false; }
+  TB.foods.push(node);
+  TB.metricsDirty = true;
+  if (typeof SND !== 'undefined') SND.tick(0.025, 520, 0.06);
+  return true;
+}
+function tubeSetFoods(list) {
+  TB.foods = list.slice();
+  TB.metricsDirty = true;
+  if (TB.foods.length < 2) { TB.pairA = -1; TB.pairB = -1; TB.Q.fill(0); }
+  if (typeof SND !== 'undefined') SND.tick(0.025, 420, 0.06);
+}
+function tubePointerDown(x, y) {
+  const r = L.grid; if (!r) return false;
+  if (x < r.x - 6 || x > r.x + r.w + 6 || y < r.y - 6 || y > r.y + r.h + 6) return false;
+  if (TB.cutMode) {
+    const e = tubeNearestEdge(x, y);
+    if (e >= 0) tubeCutEdge(e);
+    else showMsg('CUT — 관 위를 눌러야 끊긴다', 1.4);
+    return true;
+  }
+  const fi = tubeFoodIndexAt(x, y);
+  if (fi >= 0) { TB.drag = fi; return true; }
+  const node = tubeNodeAt(x, y);
+  if (node >= 0) tubeAddFood(node);
+  return true;
+}
+function tubePointerMove(x, y) {
+  if (TB.cutMode) { TB.hoverEdge = tubeNearestEdge(x, y); }
+  else TB.hoverEdge = -1;
+  if (TB.drag >= 0) {
+    const node = tubeNodeAt(x, y);
+    if (node >= 0 && (TB.foods.indexOf(node) < 0 || TB.foods[TB.drag] === node)) {
+      if (TB.foods[TB.drag] !== node) { TB.foods[TB.drag] = node; TB.metricsDirty = true; }
+    }
+  }
+}
+function tubePointerUp() { TB.drag = -1; }
+
+/* ── TUBE drawing ── */
+function ensureTubeGrid(side, dpr) {
+  const key = Math.round(side) + ':' + dpr;
+  if (TB.gridCv && TB.gridKey === key) return TB.gridCv;
+  const c = document.createElement('canvas');
+  c.width = Math.max(2, Math.round(side * dpr)); c.height = Math.max(2, Math.round(side * dpr));
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cell = side / TB.W;
+  g.strokeStyle = 'rgba(236,231,219,.045)'; g.lineWidth = 1; g.setLineDash([]);
+  g.beginPath();
+  for (let e = 0; e < TB.E; e++) {
+    const a = tubeNodeXY(TB.EU[e]), b = tubeNodeXY(TB.EV[e]);
+    g.moveTo((a[0] + 0.5) * cell, (a[1] + 0.5) * cell);
+    g.lineTo((b[0] + 0.5) * cell, (b[1] + 0.5) * cell);
+  }
+  g.stroke();
+  TB.gridCv = c; TB.gridKey = key;
+  return c;
+}
+function tubeColor(t) {
+  /* t: 0 → deep umber, 0.5 → bronze, 1 → ivory */
+  let r, g, b;
+  if (t < 0.5) { const u = t / 0.5; r = lerp(64, 198, u); g = lerp(46, 157, u); b = lerp(28, 107, u); }
+  else { const u = (t - 0.5) / 0.5; r = lerp(198, 236, u); g = lerp(157, 231, u); b = lerp(107, 219, u); }
+  return [r | 0, g | 0, b | 0];
+}
+function diamond(ctx, x, y, r, fill, stroke) {
+  ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke(); }
+}
+
+function sceneTube(ctx) {
+  if (!TB.ready) return;
+  const g = L.grid; if (!g) return;
+  /* simulation: one adaptation step per frame */
+  tubeStepSim();
+  tubeMetricsUpdate(false);
+  const m = TB.metrics || tubeMetricsUpdate(true);
+  const side = g.w, cell = side / TB.W;
+
+  /* cached faint grid */
+  const gridCv = ensureTubeGrid(side, S.dpr);
+  ctx.drawImage(gridCv, g.x, g.y, side, side);
+
+  const D = TB.D, Q = TB.Q, EU = TB.EU, EV = TB.EV;
+  const dpr = S.dpr;
+  /* tubes */
+  ctx.lineCap = 'round';
+  for (let e = 0; e < TB.E; e++) {
+    const d = D[e];
+    if (d <= 0.012) continue;
+    const dn = clamp01(d / 0.6);
+    const ua = EU[e], ub = EV[e];
+    const x1 = g.x + ((ua % 25) + 0.5) * cell, y1 = g.y + (((ua / 25) | 0) + 0.5) * cell;
+    const x2 = g.x + ((ub % 25) + 0.5) * cell, y2 = g.y + (((ub / 25) | 0) + 0.5) * cell;
+    const col = tubeColor(dn);
+    const alpha = 0.16 + 0.80 * dn;
+    const lw = Math.max(0.7, cell * (0.055 + 0.165 * Math.sqrt(dn)));
+    ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha.toFixed(3) + ')';
+    ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  /* flow pulses — 밝은 맥박, 속도 ∝ |Q|, 4초 호흡 */
+  const qmax = Math.max(1e-6, Math.max(TB.qmax, 1e-3));
+  const breathe = 0.62 + 0.38 * Math.sin(TAU * S.T / 4.0);
+  for (let e = 0; e < TB.E; e++) {
+    const q = Q[e]; if (!q) continue;
+    const qn = clamp01(Math.abs(q) / qmax);
+    if (qn < 0.08 || D[e] <= 0.02) continue;
+    const ua = EU[e], ub = EV[e];
+    const x1 = g.x + ((ua % 25) + 0.5) * cell, y1 = g.y + (((ua / 25) | 0) + 0.5) * cell;
+    const x2 = g.x + ((ub % 25) + 0.5) * cell, y2 = g.y + (((ub / 25) | 0) + 0.5) * cell;
+    let ph = (S.T * (0.22 + 1.9 * qn) + e * 0.173) % 1;
+    if (q < 0) ph = 1 - ph;
+    const px = lerp(x1, x2, ph), py = lerp(y1, y2, ph);
+    const pr = Math.max(0.9, cell * (0.07 + 0.07 * qn));
+    const pa = (0.25 + 0.70 * qn) * breathe;
+    ctx.fillStyle = 'rgba(255,250,236,' + pa.toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.fill();
+  }
+  /* cut flash */
+  if (TB.flashE >= 0 && S.T - TB.flashT < 0.8) {
+    const e = TB.flashE;
+    const x1 = g.x + ((EU[e] % 25) + 0.5) * cell, y1 = g.y + (((EU[e] / 25) | 0) + 0.5) * cell;
+    const x2 = g.x + ((EV[e] % 25) + 0.5) * cell, y2 = g.y + (((EV[e] / 25) | 0) + 0.5) * cell;
+    const al = 1 - (S.T - TB.flashT) / 0.8;
+    ctx.strokeStyle = 'rgba(226,167,96,' + (0.9 * al).toFixed(3) + ')';
+    ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  /* hover edge in CUT mode */
+  if (TB.cutMode && TB.hoverEdge >= 0) {
+    const e = TB.hoverEdge;
+    const x1 = g.x + ((EU[e] % 25) + 0.5) * cell, y1 = g.y + (((EU[e] / 25) | 0) + 0.5) * cell;
+    const x2 = g.x + ((EV[e] % 25) + 0.5) * cell, y2 = g.y + (((EV[e] / 25) | 0) + 0.5) * cell;
+    ctx.strokeStyle = 'rgba(226,167,96,.85)'; ctx.lineWidth = 2.4; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  /* food nodes — ivory diamonds; source amber ring, sink slate ring */
+  for (let i = 0; i < TB.foods.length; i++) {
+    const n = TB.foods[i], pts = tubeNodeXY(n);
+    const fx = g.x + (pts[0] + 0.5) * cell, fy = g.y + (pts[1] + 0.5) * cell;
+    const r = Math.max(4.2, cell * 0.30);
+    diamond(ctx, fx, fy, r + 3, null, 'rgba(236,231,219,.20)');
+    diamond(ctx, fx, fy, r, '#ECE7DB', 'rgba(10,9,8,.75)');
+    if (i === TB.pairA) { ctx.strokeStyle = AMBER; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(fx, fy, r + 6.5, 0, TAU); ctx.stroke(); }
+    if (i === TB.pairB) { ctx.strokeStyle = 'rgba(180,174,164,.85)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(fx, fy, r + 6.5, 0, TAU); ctx.stroke(); }
+  }
+  /* frame */
+  ctx.strokeStyle = 'rgba(236,231,219,.10)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(g.x) + 0.5, Math.round(g.y) + 0.5, Math.round(side) - 1, Math.round(side) - 1);
+  /* caption under the grid */
+  const capY = g.capY;
+  if (TB.cutMode) tmono(ctx, 'CUT — 관을 누르면 6초 동안 끊긴다 · 주변 관이 우회로를 낸다', g.x + g.w / 2, capY, 8.0, AMBER, 'center', 1.0);
+  else tmono(ctx, 'TAP: FOOD · DRAG: MOVE · CUT: SEVER · FOOD ' + TB.foods.length + ' / ' + TB.maxFoods, g.x + g.w / 2, capY, 7.6, INK4, 'center', 1.0);
+  /* corner label */
+  tmono(ctx, '25 × 25 · 625 N · ' + TB.E + ' E', g.x + 4, g.y + 12, 6.4, 'rgba(236,231,219,.30)', 'left');
+}
+
+/* ── TUBE panels ── */
+function refBar(ctx, x, y, w, val, ref, scaleMax, fmt, refTxt, sm) {
+  const fs = sm ? 6.9 : 8.2, fv = sm ? 9.2 : 11.0;
+  tmono(ctx, fmt.label, x, y, fs, INK3, 'left');
+  tmono(ctx, fmt.val, x + w, y, fv, INK1, 'right');
+  const yb = y + (sm ? 7 : 9);
+  hline(ctx, x, yb, x + w, yb, HAIRS, 1);
+  const vx = x + w * clamp01(val / scaleMax);
+  if (val > 0) hline(ctx, x, yb, vx, yb, BRONZE, 2);
+  dot(ctx, vx, yb, sm ? 1.8 : 2.2, IVORY);
+  const rx = x + w * clamp01(ref / scaleMax);
+  hline(ctx, rx, yb - 3, rx, yb + 3, 'rgba(180,174,164,.85)', 1);
+  if (refTxt) tmono(ctx, refTxt, rx, yb + 9, sm ? 5.4 : 6.2, INK4, rx > x + w - 34 ? 'right' : 'center');
+  return yb + (sm ? 15 : 18);
+}
+function panelTubeMetrics(ctx, p) {
+  const m = TB.metrics || tubeMetricsUpdate(true);
+  const sm = p.w < 290;
+  const inn = panelHead(ctx, p, 'PHYSARUM NETWORK  ·  TL · MD · FT', TB.foods.length + ' FOOD');
+  let y = inn.y + 10;
+  const fs = sm ? 6.9 : 8.2;
+  if (TB.foods.length < 2) {
+    tmono(ctx, 'NO FLOW — 식량이 하나면 원천과 침하가 없다', inn.x, y + 4, sm ? 6.8 : 8.0, AMBER, 'left');
+    y += sm ? 16 : 20;
+  }
+  if (!m || !m.k || m.k < 2) {
+    tmono(ctx, '—', inn.x, y + 6, 10, INK3, 'left');
+    return;
+  }
+  const bh = sm ? 33 : 40;
+  refBar(ctx, inn.x, y, inn.w, m.TLr, 1.8, 3.0, { label: 'TL / TL_MST · 총 길이', val: m.TLr.toFixed(2) }, 'TOKYO 1.8', sm);
+  y += bh;
+  refBar(ctx, inn.x, y, inn.w, m.MDr, 0.85, 1.5, { label: 'MD / MD_MST · 평균 거리', val: m.MDr.toFixed(2) }, 'TOKYO 0.85', sm);
+  y += bh;
+  refBar(ctx, inn.x, y, inn.w, m.FT, 0.04, 1.0, { label: 'FT · 고장 분단율', val: (m.FT * 100).toFixed(1) + ' %' }, 'TOKYO 4%', sm);
+  y += bh;
+  const rh = sm ? 11.4 : 14.4;
+  if (p.y + p.h - y > 14) {
+    kvRow(ctx, inn.x, y, inn.w, 'TL ' + m.TL + ' edges · MST ' + m.TLmst, 'MD ' + m.MD.toFixed(1) + ' / ' + m.MDmst.toFixed(1), { fs: sm ? 6.4 : 7.6, fv: sm ? 6.8 : 8.0, kcol: INK3, vcol: INK3 }); y += rh;
+    kvRow(ctx, inn.x, y, inn.w, 'FT bridges ' + m.bridgeCount + ' / ' + m.nActive, m.allConn ? 'CONNECTED' : m.connPairs + '/' + m.totalPairs + ' pairs', { fs: sm ? 6.4 : 7.6, fv: sm ? 6.8 : 8.0, kcol: INK3, vcol: m.allConn ? INK2 : AMBER_DIM }); y += rh;
+  }
+  if (p.y + p.h - y > 14) {
+    tmono(ctx, 'Tero et al. 2010 · Tokyo rail 1.8 · 0.85 · 4%', inn.x, p.y + p.h - 6, sm ? 5.2 : 6.0, INK4, 'left');
+  }
+}
+function panelTubeModel(ctx, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(ctx, p, 'POISEUILLE TUBE  ·  dD/dt = f(|Q|) − D', 'δt 0.05');
+  const fs = sm ? 6.9 : 8.2, fv = sm ? 8.0 : 9.3, rh = sm ? 11.6 : 15.0;
+  let y = inn.y + 8;
+  if (p.y + p.h - y > 26) {
+    tmono(ctx, 'f = (I₀|Q|)^γ / (1 + (I₀|Q|)^γ)', inn.x, y, sm ? 6.6 : 8.0, INK2, 'left');
+    y += rh;
+  }
+  kvRow(ctx, inn.x, y, inn.w, 'I₀ · γ', TB.I0.toFixed(2) + ' · ' + TB.gamma.toFixed(2), { fs: fs, fv: fv }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, 'FOODS', String(TB.foods.length), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, 'ACTIVE  (D > 0.05)', String(TB.activeEdges), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, 'ΣD · D max', TB.sumD.toFixed(1) + ' · ' + (TB.metrics ? TB.metrics.dmax.toFixed(2) : '—'), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, '|Q| max', TB.qmax.toFixed(3), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, 'CG it · res', TB.cgIters + ' · ' + (TB.cgRes > 0 ? TB.cgRes.toExponential(1) : '0'), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, inn.x, y, inn.w, 'STEPS · hold', fmtInt(TB.steps) + ' · ' + TB.holdN, { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  if (p.y + p.h - y > 14) {
+    tmono(ctx, 'CG: Jacobi-preconditioned, warm start · p_t = 0', inn.x, p.y + p.h - 6, sm ? 5.2 : 6.0, INK4, 'left');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · FLOCK — Vicsek / Boids / topological k = 7
+   ═══════════════════════════════════════════════════════════════════════════ */
+const FL = {
+  N: 0, rho: 0.4, r: 1.0, v0: 0.10, eta: 1.2, k: 7,
+  boids: false, topo: false,
+  L: 0, nc: 0, cw: 0,
+  px: null, py: null, th: null, head: null, next: null, cs: null, sn: null, ncos: null, nsin: null,
+  bin: null, hist: null, phi: 0, meanX: 1, meanY: 0,
+  acc: 0, baseRate: 30, burstLeft: 0, burstRate: 300,
+  phiHist: null, phiHead: 0, phiCount: 0, phiHistAt: -9,
+  hawk: false, hx: 0, hy: 0, hawkR: 6,
+  rng: null, updates: 0, ready: false, mobile: false,
+  topD: null, topJ: null
+};
+
+function initFlock(force) {
+  const mobile = S.w < 820;
+  if (FL.ready && FL.mobile === mobile && !force) return;
+  FL.mobile = mobile;
+  FL.N = mobile ? 600 : 1200;
+  FL.L = Math.sqrt(FL.N / FL.rho);
+  FL.nc = Math.max(1, Math.floor(FL.L / FL.r));
+  FL.cw = FL.L / FL.nc;
+  const N = FL.N;
+  FL.px = new Float32Array(N); FL.py = new Float32Array(N); FL.th = new Float32Array(N);
+  FL.head = new Int32Array(FL.nc * FL.nc); FL.next = new Int32Array(N);
+  FL.cs = new Float32Array(N); FL.sn = new Float32Array(N);
+  FL.ncos = new Float32Array(N); FL.nsin = new Float32Array(N);
+  FL.bin = new Uint8Array(N); FL.hist = new Float32Array(36);
+  FL.phiHist = new Float32Array(72); FL.phiHead = 0; FL.phiCount = 0; FL.phiHistAt = -9;
+  FL.topD = new Float64Array(7); FL.topJ = new Int32Array(7);
+  if (!FL.binCol) {
+    FL.binCol = [];
+    for (let b = 0; b < 36; b++) { const c = flockBinColor(b); FL.binCol.push('rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',.82)'); }
+  }
+  if (!FL.rng) FL.rng = mulberry32(4903);
+  FL.ready = true;
+  flockSeedParticles();
+}
+function flockSeedParticles() {
+  const rng = FL.rng, N = FL.N, L = FL.L;
+  for (let i = 0; i < N; i++) { FL.px[i] = rng() * L; FL.py[i] = rng() * L; FL.th[i] = rng() * TAU; }
+  FL.hist.fill(0); FL.phi = 0; FL.updates = 0; FL.acc = 0; FL.burstLeft = 0;
+  FL.phiHead = 0; FL.phiCount = 0; FL.phiHist.fill(0); FL.hawk = false;
+  flockMetrics();
+}
+
+function flockUpdate() {
+  const N = FL.N, L = FL.L, nc = FL.nc, cw = FL.cw, r = FL.r, r2 = r * r;
+  const px = FL.px, py = FL.py, th = FL.th, head = FL.head, next = FL.next, cs = FL.cs, sn = FL.sn;
+  const rng = FL.rng, eta = FL.eta, v0 = FL.v0, half = L * 0.5;
+  /* spatial hash */
+  head.fill(-1);
+  for (let i = 0; i < N; i++) {
+    let cx = (px[i] / cw) | 0; if (cx >= nc) cx = nc - 1; if (cx < 0) cx = 0;
+    let cy = (py[i] / cw) | 0; if (cy >= nc) cy = nc - 1; if (cy < 0) cy = 0;
+    const c = cx * nc + cy; next[i] = head[c]; head[c] = i;
+  }
+  for (let i = 0; i < N; i++) { cs[i] = Math.cos(th[i]); sn[i] = Math.sin(th[i]); }
+  const ncos = FL.ncos, nsin = FL.nsin;
+  const boids = FL.boids, topo = FL.topo;
+  const hawk = FL.hawk, hx = FL.hx, hy = FL.hy, hawkR = FL.hawkR, hawkR2 = hawkR * hawkR;
+
+  if (!boids) {
+    /* ── Vicsek ── */
+    for (let i = 0; i < N; i++) {
+      const xi = px[i], yi = py[i];
+      let cx = (xi / cw) | 0; if (cx >= nc) cx = nc - 1; if (cx < 0) cx = 0;
+      let cy = (yi / cw) | 0; if (cy >= nc) cy = nc - 1; if (cy < 0) cy = 0;
+      let sc = 0, ss = 0;
+      if (!topo) {
+        for (let dx = -1; dx <= 1; dx++) {
+          let nx = cx + dx; if (nx < 0) nx += nc; else if (nx >= nc) nx -= nc;
+          for (let dy = -1; dy <= 1; dy++) {
+            let ny = cy + dy; if (ny < 0) ny += nc; else if (ny >= nc) ny -= nc;
+            let j = head[nx * nc + ny];
+            while (j >= 0) {
+              let ddx = px[j] - xi, ddy = py[j] - yi;
+              if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+              if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+              if (ddx * ddx + ddy * ddy < r2) { sc += cs[j]; ss += sn[j]; }
+              j = next[j];
+            }
+          }
+        }
+      } else {
+        /* topological: k = 7 nearest neighbours including self */
+        const topD = FL.topD, topJ = FL.topJ;
+        for (let q = 0; q < 7; q++) { topD[q] = 1e18; topJ[q] = -1; }
+        topD[0] = 0; topJ[0] = i;
+        const R3 = (3.05 * cw), R3sq = R3 * R3;
+        for (let dx = -3; dx <= 3; dx++) {
+          let nx = cx + dx; if (nx < 0) nx += nc; else if (nx >= nc) nx -= nc;
+          for (let dy = -3; dy <= 3; dy++) {
+            let ny = cy + dy; if (ny < 0) ny += nc; else if (ny >= nc) ny -= nc;
+            let j = head[nx * nc + ny];
+            while (j >= 0) {
+              if (j !== i) {
+                let ddx = px[j] - xi, ddy = py[j] - yi;
+                if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+                if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+                const d2 = ddx * ddx + ddy * ddy;
+                if (d2 < R3sq && d2 < topD[6]) {
+                  let m = 6;
+                  while (m > 0 && d2 < topD[m - 1]) { topD[m] = topD[m - 1]; topJ[m] = topJ[m - 1]; m--; }
+                  topD[m] = d2; topJ[m] = j;
+                }
+              }
+              j = next[j];
+            }
+          }
+        }
+        for (let q = 0; q < 7; q++) { const j = topJ[q]; if (j >= 0) { sc += cs[j]; ss += sn[j]; } }
+      }
+      const ang = Math.atan2(ss, sc);
+      ncos[i] = Math.cos(ang); nsin[i] = Math.sin(ang);
+    }
+    /* apply: heading + noise, hawk parting */
+    for (let i = 0; i < N; i++) {
+      let a = Math.atan2(nsin[i], ncos[i]) + eta * (rng() - 0.5);
+      if (hawk) {
+        let ddx = px[i] - hx, ddy = py[i] - hy;
+        if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+        if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+        const d2 = ddx * ddx + ddy * ddy;
+        if (d2 < hawkR2) {
+          const d = Math.sqrt(d2) + 1e-6;
+          const away = Math.atan2(ddy, ddx);
+          const diff = wrapAngle(away - a);
+          const st = (1 - d / hawkR) * 0.55;
+          a += clamp(diff, -st, st);
+          px[i] += (ddx / d) * 0.10 * (1 - d / hawkR);
+          py[i] += (ddy / d) * 0.10 * (1 - d / hawkR);
+        }
+      }
+      th[i] = a;
+      px[i] += v0 * Math.cos(a); py[i] += v0 * Math.sin(a);
+      if (px[i] < 0) px[i] += L; else if (px[i] >= L) px[i] -= L;
+      if (py[i] < 0) py[i] += L; else if (py[i] >= L) py[i] -= L;
+    }
+  } else {
+    /* ── Reynolds Boids: separation · alignment · cohesion (+ noise, hawk) ── */
+    const W_SEP = 1.5, W_ALI = 1.0, W_COH = 0.6, SEP_R = 0.4 * r, SEP_R2 = SEP_R * SEP_R;
+    for (let i = 0; i < N; i++) {
+      const xi = px[i], yi = py[i];
+      let cx = (xi / cw) | 0; if (cx >= nc) cx = nc - 1; if (cx < 0) cx = 0;
+      let cy = (yi / cw) | 0; if (cy >= nc) cy = nc - 1; if (cy < 0) cy = 0;
+      let sepX = 0, sepY = 0, aliX = 0, aliY = 0, cohX = 0, cohY = 0, nN = 0;
+      /* collect neighbours (metric: 3×3 cells within r; topological: k-1 nearest via top-7) */
+      if (!topo) {
+        for (let dx = -1; dx <= 1; dx++) {
+          let nx = cx + dx; if (nx < 0) nx += nc; else if (nx >= nc) nx -= nc;
+          for (let dy = -1; dy <= 1; dy++) {
+            let ny = cy + dy; if (ny < 0) ny += nc; else if (ny >= nc) ny -= nc;
+            let j = head[nx * nc + ny];
+            while (j >= 0) {
+              if (j !== i) {
+                let ddx = px[j] - xi, ddy = py[j] - yi;
+                if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+                if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+                const d2 = ddx * ddx + ddy * ddy;
+                if (d2 < r2) {
+                  nN++;
+                  aliX += cs[j]; aliY += sn[j];
+                  cohX += ddx; cohY += ddy;
+                  if (d2 < SEP_R2) { const inv = 1 / (d2 + 0.0025); sepX -= ddx * inv; sepY -= ddy * inv; }
+                }
+              }
+              j = next[j];
+            }
+          }
+        }
+      } else {
+        const topD = FL.topD, topJ = FL.topJ;
+        for (let q = 0; q < 7; q++) { topD[q] = 1e18; topJ[q] = -1; }
+        topD[0] = 0; topJ[0] = i;
+        const R3 = (3.05 * cw), R3sq = R3 * R3;
+        for (let dx = -3; dx <= 3; dx++) {
+          let nx = cx + dx; if (nx < 0) nx += nc; else if (nx >= nc) nx -= nc;
+          for (let dy = -3; dy <= 3; dy++) {
+            let ny = cy + dy; if (ny < 0) ny += nc; else if (ny >= nc) ny -= nc;
+            let j = head[nx * nc + ny];
+            while (j >= 0) {
+              if (j !== i) {
+                let ddx = px[j] - xi, ddy = py[j] - yi;
+                if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+                if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+                const d2 = ddx * ddx + ddy * ddy;
+                if (d2 < R3sq && d2 < topD[6]) {
+                  let m = 6;
+                  while (m > 0 && d2 < topD[m - 1]) { topD[m] = topD[m - 1]; topJ[m] = topJ[m - 1]; m--; }
+                  topD[m] = d2; topJ[m] = j;
+                }
+              }
+              j = next[j];
+            }
+          }
+        }
+        for (let q = 1; q < 7; q++) {
+          const j = topJ[q]; if (j < 0) continue;
+          let ddx = px[j] - xi, ddy = py[j] - yi;
+          if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+          if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+          const d2 = topD[q];
+          nN++;
+          aliX += cs[j]; aliY += sn[j];
+          cohX += ddx; cohY += ddy;
+          if (d2 < SEP_R2) { const inv = 1 / (d2 + 0.0025); sepX -= ddx * inv; sepY -= ddy * inv; }
+        }
+      }
+      let desX = 0, desY = 0;
+      if (nN > 0) {
+        let m = Math.hypot(sepX, sepY);
+        if (m > 1e-9) { desX += W_SEP * sepX / m; desY += W_SEP * sepY / m; }
+        m = Math.hypot(aliX, aliY);
+        if (m > 1e-9) { desX += W_ALI * aliX / m; desY += W_ALI * aliY / m; }
+        m = Math.hypot(cohX, cohY);
+        if (m > 1e-9) { desX += W_COH * cohX / m; desY += W_COH * cohY / m; }
+      }
+      if (hawk) {
+        let ddx = xi - hx, ddy = yi - hy;
+        if (ddx > half) ddx -= L; else if (ddx < -half) ddx += L;
+        if (ddy > half) ddy -= L; else if (ddy < -half) ddy += L;
+        const d2 = ddx * ddx + ddy * ddy;
+        if (d2 < hawkR2) {
+          const d = Math.sqrt(d2) + 1e-6;
+          const w = 2.6 * (1 - d / hawkR);
+          desX += (ddx / d) * w; desY += (ddy / d) * w;
+        }
+      }
+      let a = th[i];
+      if (desX !== 0 || desY !== 0) {
+        const want = Math.atan2(desY, desX);
+        a += clamp(wrapAngle(want - a), -0.28, 0.28) * 0.55;
+      }
+      a += eta * (rng() - 0.5);
+      th[i] = a;
+      px[i] += v0 * Math.cos(a); py[i] += v0 * Math.sin(a);
+      if (px[i] < 0) px[i] += L; else if (px[i] >= L) px[i] -= L;
+      if (py[i] < 0) py[i] += L; else if (py[i] >= L) py[i] -= L;
+    }
+  }
+  FL.updates++;
+}
+function flockMetrics() {
+  const N = FL.N, th = FL.th, hist = FL.hist;
+  if (!N) return;
+  hist.fill(0);
+  let c = 0, s = 0;
+  for (let i = 0; i < N; i++) {
+    const a = th[i];
+    c += Math.cos(a); s += Math.sin(a);
+    let b = (a / TAU) * 36; b = b | 0; if (b < 0) b += 36; if (b > 35) b = 35;
+    FL.bin[i] = b; hist[b]++;
+  }
+  FL.phi = Math.hypot(c, s) / N;
+  FL.meanX = c; FL.meanY = s;
+}
+function flockPushHist() {
+  if (!FL.phiHist) return;
+  FL.phiHist[FL.phiHead] = FL.phi;
+  FL.phiHead = (FL.phiHead + 1) % FL.phiHist.length;
+  if (FL.phiCount < FL.phiHist.length) FL.phiCount++;
+  FL.phiHistAt = S.T;
+}
+function flockStepAccum(dt) {
+  const rate = FL.burstLeft > 0 ? FL.burstRate : FL.baseRate;
+  FL.acc += dt * rate;
+  let n = 0;
+  while (FL.acc >= 1 && n < 16) {
+    flockUpdate(); FL.acc -= 1; n++;
+    if (FL.burstLeft > 0) {
+      FL.burstLeft--;
+      if (FL.burstLeft > 0 && FL.burstLeft % 200 === 0) {
+        flockMetrics();
+        if (FL.phi > 0.85) FL.burstLeft = 1;   /* 다음 업데이트에서 끝난다 */
+      } else if (FL.burstLeft <= 0) {
+        FL.acc = 0;
+        showMsg('QUENCH 끝 — φ ' + FL.phi.toFixed(3) + ' · η ' + FL.eta.toFixed(2), 2.2);
+      }
+    }
+  }
+  if (FL.acc > 4) FL.acc = 0;
+  flockMetrics();
+  if (S.T - FL.phiHistAt > 0.35) flockPushHist();
+}
+function flockRun(n) { for (let i = 0; i < n; i++) flockUpdate(); flockMetrics(); }
+
+function flockQuench() {
+  FL.eta = 0.2; syncSlidersFromState();
+  FL.burstLeft = 4000; FL.burstRate = 500; FL.acc = 0;
+  showMsg('QUENCH — η 0.20 · 급랭', 2.2);
+  SND.tick(0.03, 180, 0.12);
+}
+function flockPointerDown(x, y) {
+  const b = L.box; if (!b) return false;
+  if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) return false;
+  FL.hawk = true; FL.hx = clamp((x - b.x) / b.w, 0, 0.9999) * FL.L; FL.hy = clamp((y - b.y) / b.h, 0, 0.9999) * FL.L;
+  if (typeof SND !== 'undefined') SND.tick(0.02, 240, 0.05);
+  return true;
+}
+function flockPointerMove(x, y) {
+  if (!FL.hawk) return;
+  const b = L.box; if (!b) return;
+  FL.hx = clamp((x - b.x) / b.w, 0, 0.9999) * FL.L; FL.hy = clamp((y - b.y) / b.h, 0, 0.9999) * FL.L;
+}
+function flockPointerUp() { FL.hawk = false; }
+
+function flockBinColor(b) {
+  const ang = (b + 0.5) / 36 * TAU - PI * 0.75;
+  const t = 0.5 + 0.5 * Math.cos(ang);
+  return [lerp(198, 236, t) | 0, lerp(157, 231, t) | 0, lerp(107, 219, t) | 0];
+}
+
+function sceneFlock(ctx) {
+  if (!FL.ready) return;
+  const b = L.box; if (!b) return;
+  flockStepAccum(S.dt);
+  const side = b.w, sc = side / FL.L;
+  const N = FL.N, px = FL.px, py = FL.py, cs = FL.cs, sn = FL.sn;
+  /* recompute unit headings from current th (cs/sn updated at last update; keep consistent) */
+  for (let i = 0; i < N; i++) { cs[i] = Math.cos(FL.th[i]); sn[i] = Math.sin(FL.th[i]); }
+  ctx.fillStyle = 'rgba(236,231,219,.012)';
+  ctx.fillRect(b.x, b.y, side, side);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(b.x, b.y, side, side); ctx.clip();
+  const len = Math.max(3.4, side * 0.0115);
+  for (let bb = 0; bb < 36; bb++) {
+    if (FL.hist[bb] < 1) continue;
+    ctx.strokeStyle = FL.binCol[bb];
+    ctx.lineWidth = Math.max(1.0, side / 340);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      if (FL.bin[i] !== bb) continue;
+      const x = b.x + px[i] * sc, y = b.y + py[i] * sc;
+      ctx.moveTo(x, y); ctx.lineTo(x + cs[i] * len, y + sn[i] * len);
+    }
+    ctx.stroke();
+  }
+  /* hawk */
+  if (FL.hawk) {
+    const hx = b.x + FL.hx * sc, hy = b.y + FL.hy * sc, hr = FL.hawkR * sc;
+    ctx.strokeStyle = AMBER; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.arc(hx, hy, hr, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(hx - 5, hy); ctx.lineTo(hx + 5, hy); ctx.moveTo(hx, hy - 5); ctx.lineTo(hx, hy + 5); ctx.stroke();
+    tmono(ctx, 'HAWK', hx + 8, hy - 6, 7, AMBER, 'left', 1.4);
+  }
+  ctx.restore();
+  /* soft scrim behind the bottom label */
+  const grd = ctx.createLinearGradient(0, b.y + side - 34, 0, b.y + side);
+  grd.addColorStop(0, 'rgba(10,9,8,0)'); grd.addColorStop(1, 'rgba(10,9,8,.82)');
+  ctx.fillStyle = grd; ctx.fillRect(b.x + 1, b.y + side - 34, side - 2, 33);
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(b.x) + 0.5, Math.round(b.y) + 0.5, Math.round(side) - 1, Math.round(side) - 1);
+  tmono(ctx, 'NO LEADER', b.x + side / 2, b.y + side - 10, 8.4, 'rgba(236,231,219,.70)', 'center', 2.6);
+  const capY = b.capY;
+  if (FL.hawk) tmono(ctx, 'HAWK — 누르고 있는 자리에서 무리가 갈라진다', b.x + side / 2, capY, 7.8, AMBER, 'center', 0.8);
+  else tmono(ctx, (FL.topo ? 'TOPOLOGICAL · k = 7' : 'METRIC · r = 1') + ' · N ' + fmtInt(N) + ' · ' + (FL.boids ? 'BOIDS' : 'VICSEK') + ' · 30 upd/s · PRESS: HAWK', b.x + side / 2, capY, (S.w < 660 ? 6.8 : 7.4), INK4, 'center', 0.6);
+}
+
+/* ── FLOCK panels ── */
+function panelFlockOrder(ctx, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(ctx, p, sm ? 'ORDER PARAMETER  ·  φ' : 'ORDER PARAMETER  ·  φ = |(1/N) Σ e^{iθ}|', FL.boids ? 'BOIDS' : 'VICSEK');
+  const fs = sm ? 6.9 : 8.2, fv = sm ? 8.0 : 9.3;
+  let y = inn.y + 4;
+  const bigSize = sm ? 21 : 30;
+  tserif(ctx, FL.phi.toFixed(2), inn.x, y + bigSize * 0.86, bigSize, IVORY, 'left');
+  tmono(ctx, 'φ', inn.x + (sm ? 44 : 62), y + (sm ? 9 : 12), sm ? 6.4 : 7.4, INK4, 'left');
+  tmono(ctx, 'NO LEADER', inn.x + inn.w, y + (sm ? 9 : 12), sm ? 5.8 : 7.0, INK3, 'right', sm ? 0.4 : 1.4);
+  y += bigSize * 0.95 + 2;
+  /* φ bar 0..1 */
+  hline(ctx, inn.x, y, inn.x + inn.w, y, HAIRS, 1);
+  hline(ctx, inn.x, y, inn.x + inn.w * clamp01(FL.phi), y, BRONZE, 2);
+  dot(ctx, inn.x + inn.w * clamp01(FL.phi), y, 2.0, IVORY);
+  tmono(ctx, '0', inn.x, y + 9, sm ? 5.4 : 6.2, INK4, 'left');
+  tmono(ctx, '0.5', inn.x + inn.w * 0.5, y + 9, sm ? 5.4 : 6.2, INK4, 'center');
+  tmono(ctx, '1', inn.x + inn.w, y + 9, sm ? 5.4 : 6.2, INK4, 'right');
+  y += sm ? 15 : 18;
+  /* φ history sparkline */
+  const histH = sm ? 22 : 32;
+  if (p.y + p.h - y > histH + 40) {
+    const hw = inn.w;
+    hline(ctx, inn.x, y, inn.x + hw, y, HAIRS, 1);
+    hline(ctx, inn.x, y + histH, inn.x + hw, y + histH, HAIRS, 1);
+    const cnt = FL.phiCount, cap = FL.phiHist.length;
+    if (cnt > 1) {
+      ctx.beginPath();
+      for (let k = 0; k < cnt; k++) {
+        const idx = (FL.phiHead - cnt + k + cap * 2) % cap;
+        const v = clamp01(FL.phiHist[idx]);
+        const x = inn.x + hw * (k / (cap - 1)), yy = y + histH - v * histH;
+        if (k === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.strokeStyle = 'rgba(198,157,107,.85)'; ctx.lineWidth = 1.1; ctx.setLineDash([]); ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    tmono(ctx, 'φ history · last ~25 s', inn.x, y + histH + 9, sm ? 5.2 : 6.0, INK4, 'left');
+    y += histH + (sm ? 14 : 18);
+  }
+  /* η gauge 0..6 with literature marker η_c(∞)=2.9 */
+  if (p.y + p.h - y > 26) {
+    const gy = y + 8;
+    hline(ctx, inn.x, gy, inn.x + inn.w, gy, HAIRS, 1);
+    const xx = inn.x + inn.w * clamp01(FL.eta / 6);
+    hline(ctx, inn.x, gy, xx, gy, 'rgba(180,174,164,.8)', 2);
+    const xc = inn.x + inn.w * (2.9 / 6);
+    dashLine(ctx, xc, gy - 5, xc, gy + 5, 'rgba(236,231,219,.6)', 1, [2, 2]);
+    tmono(ctx, 'η_c(∞) 2.9', xc + 3, gy - 5, sm ? 5.2 : 6.0, INK3, 'left');
+    dot(ctx, xx, gy, 2.4, IVORY);
+    tmono(ctx, 'η ' + FL.eta.toFixed(2), inn.x, gy + 13, sm ? 6.6 : 7.6, INK2, 'left');
+    tmono(ctx, '6', inn.x + inn.w, gy + 13, sm ? 5.2 : 6.0, INK4, 'right');
+    y = gy + 16;
+  }
+  if (p.y + p.h - y > 14) {
+    tmono(ctx, sm ? ('N ' + fmtInt(FL.N) + ' · 문턱 ≈ 1.2 · η_c(∞) 2.9') : ('N ' + fmtInt(FL.N) + ' · finite-size threshold ≈ 1.2 (Vicsek η_c(∞) 2.9, ρ 0.4)'), inn.x, p.y + p.h - 6, sm ? 5.0 : 5.9, INK4, 'left');
+  }
+}
+function panelFlockRose(ctx, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(ctx, p, 'ORIENTATION  ·  방향 분포', FL.topo ? 'k = 7' : 'r = 1');
+  const narrow = p.w < 290;
+  let cx, cy, R;
+  if (narrow) {
+    R = Math.max(20, Math.min(inn.w * 0.30, inn.h * 0.24));
+    cx = inn.x + inn.w / 2; cy = inn.y + R + 4;
+  } else {
+    R = Math.max(26, Math.min(inn.h * 0.42, inn.w * 0.24));
+    cx = inn.x + R + 8; cy = inn.y + inn.h * 0.5;
+  }
+  /* polar histogram: 36 bins, sqrt area scaling */
+  let mx = 1e-9;
+  for (let b = 0; b < 36; b++) if (FL.hist[b] > mx) mx = FL.hist[b];
+  ctx.strokeStyle = 'rgba(236,231,219,.16)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.5, 0, TAU); ctx.strokeStyle = 'rgba(236,231,219,.08)'; ctx.stroke();
+  hline(ctx, cx - R, cy, cx + R, cy, HAIRS, 1); hline(ctx, cx, cy - R, cx, cy + R, HAIRS, 1);
+  for (let b = 0; b < 36; b++) {
+    const cnt = FL.hist[b]; if (cnt < 1) continue;
+    const fr = cnt / FL.N, rlen = R * Math.pow(fr / (mx / FL.N), 0.5);
+    const a = ((b + 0.5) / 36) * TAU - PI / 2;
+    const x1 = cx + Math.cos(a) * 2, y1 = cy + Math.sin(a) * 2;
+    const x2 = cx + Math.cos(a) * rlen, y2 = cy + Math.sin(a) * rlen;
+    ctx.strokeStyle = 'rgba(198,157,107,' + (0.35 + 0.6 * Math.sqrt(fr / (mx / FL.N))).toFixed(2) + ')';
+    ctx.lineWidth = Math.max(1.4, TAU * R / 36 * 0.55);
+    ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  /* mean direction vector */
+  const ma = Math.atan2(FL.meanY, FL.meanX);
+  const ml = R * clamp01(FL.phi);
+  ctx.strokeStyle = 'rgba(236,231,219,.9)'; ctx.lineWidth = 1.4; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ma) * ml, cy + Math.sin(ma) * ml); ctx.stroke();
+  dot(ctx, cx + Math.cos(ma) * ml, cy + Math.sin(ma) * ml, 2.0, IVORY);
+  tmono(ctx, 'θ', cx, cy - R - 4, sm ? 5.6 : 6.4, INK4, 'center');
+
+  const fs = sm ? 6.9 : 8.2, fv = sm ? 8.0 : 9.3, rh = sm ? 11.2 : 14.4;
+  let tx, ty, tw;
+  if (narrow) { tx = inn.x; ty = cy + R + 12; tw = inn.w; }
+  else { tx = inn.x + R * 2 + 20; ty = inn.y + 10; tw = inn.w - R * 2 - 20; }
+  let y = ty;
+  kvRow(ctx, tx, y, tw, 'φ', FL.phi.toFixed(3), { fs: fs, fv: fv, vcol: IVORY }); y += rh;
+  kvRow(ctx, tx, y, tw, 'N · k', fmtInt(FL.N) + ' · ' + (FL.topo ? '7' : 'r'), { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'η', FL.eta.toFixed(2) + ' rad', { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'MODE', FL.boids ? 'BOIDS' : 'VICSEK', { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'NEIGHBOURS', FL.topo ? 'TOPOLOGICAL' : 'METRIC', { fs: fs, fv: fv, vcol: INK2 }); y += rh;
+  kvRow(ctx, tx, y, tw, 'UPDATES', (FL.burstLeft > 0 ? 'burst ' : '') + fmtInt(FL.updates), { fs: fs, fv: fv, vcol: INK3 }); y += rh;
+  if (p.y + p.h - y > 14) {
+    tmono(ctx, 'θ 분포 36칸 · 화살표 = 평균 방향 (길이 ∝ φ)', tx, p.y + p.h - 6, sm ? 5.0 : 5.9, INK4, 'left');
+  }
+}
+
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'spotpanel') panelSpot(ctx, p);
+  else if (p.kind === 'turing') panelTuring(ctx, p);
+  else if (p.kind === 'tubemetrics') panelTubeMetrics(ctx, p);
+  else if (p.kind === 'tubemodel') panelTubeModel(ctx, p);
+  else if (p.kind === 'flockorder') panelFlockOrder(ctx, p);
+  else if (p.kind === 'flockrose') panelFlockRose(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio 자체 합성 (기본 OFF)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, whiteBuf = null;
+  /* SPOT */
+  let spDrone1 = null, spDrone2 = null, spDroneG = null, spFricSrc = null, spFricF = null, spFricG = null;
+  /* TUBE */
+  let tbFlowSrc = null, tbFlowF = null, tbFlowG = null, tbOsc = null, tbOscG = null;
+  /* FLOCK */
+  let flVoices = [], flGains = [];
+  let lastFric = -9, lastBubble = -9;
+  let secSm = new Float32Array(8);
+
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.35;
+    master.connect(comp); comp.connect(ac.destination);
+    whiteBuf = makeWhite(2.5);
+    /* SPOT: low bronze drone + dry friction noise */
+    spDrone1 = ac.createOscillator(); spDrone1.type = 'sine'; spDrone1.frequency.value = 55;
+    spDrone2 = ac.createOscillator(); spDrone2.type = 'sine'; spDrone2.frequency.value = 82.4;
+    spDroneG = ac.createGain(); spDroneG.gain.value = 0;
+    spDrone1.connect(spDroneG); spDrone2.connect(spDroneG); spDroneG.connect(master);
+    spDrone1.start(); spDrone2.start();
+    spFricSrc = ac.createBufferSource(); spFricSrc.buffer = whiteBuf; spFricSrc.loop = true;
+    spFricF = ac.createBiquadFilter(); spFricF.type = 'bandpass'; spFricF.frequency.value = 1500; spFricF.Q.value = 1.1;
+    spFricG = ac.createGain(); spFricG.gain.value = 0;
+    spFricSrc.connect(spFricF); spFricF.connect(spFricG); spFricG.connect(master); spFricSrc.start();
+    /* TUBE: low flow noise + breathing sine */
+    tbFlowSrc = ac.createBufferSource(); tbFlowSrc.buffer = whiteBuf; tbFlowSrc.loop = true;
+    tbFlowF = ac.createBiquadFilter(); tbFlowF.type = 'lowpass'; tbFlowF.frequency.value = 260; tbFlowF.Q.value = 0.7;
+    tbFlowG = ac.createGain(); tbFlowG.gain.value = 0;
+    tbFlowSrc.connect(tbFlowF); tbFlowF.connect(tbFlowG); tbFlowG.connect(master); tbFlowSrc.start();
+    tbOsc = ac.createOscillator(); tbOsc.type = 'sine'; tbOsc.frequency.value = 73.4;
+    tbOscG = ac.createGain(); tbOscG.gain.value = 0;
+    tbOsc.connect(tbOscG); tbOscG.connect(master); tbOsc.start();
+    /* FLOCK: 8-voice chord, one voice per direction sector */
+    const freqs = [130.81, 146.83, 174.61, 196.00, 220.00, 261.63, 293.66, 329.63];
+    for (let i = 0; i < 8; i++) {
+      const o = ac.createOscillator(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = freqs[i];
+      const g = ac.createGain(); g.gain.value = 0;
+      o.connect(g); g.connect(master); o.start();
+      flVoices.push(o); flGains.push(g);
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.85, t, 0.2);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.1); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function tick(vol, freq, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 560, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.025 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.06));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.06) + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.4, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.05, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function frictionBurst(vol) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = whiteBuf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
+      bp.frequency.setValueAtTime(1100 + Math.random() * 1300, t0);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.03, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + 0.12);
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const spot = S.mode === 'spot', tube = S.mode === 'tube', flock = S.mode === 'flock';
+      /* SPOT */
+      if (spot) {
+        const g = clamp01(Math.sqrt(Math.max(0, GS.growth) * 4));
+        spDroneG.gain.setTargetAtTime(0.025 + 0.34 * g, t, 0.18);
+        spDrone1.frequency.setTargetAtTime(55 + 16 * clamp01(GS.coverage * 2.5), t, 0.4);
+        spDrone2.frequency.setTargetAtTime(82.4 + 24 * clamp01(GS.coverage * 2.5), t, 0.4);
+        spFricG.gain.setTargetAtTime(0.005 + 0.12 * g, t, 0.15);
+        if (g > 0.10 && S.T - lastFric > 0.26) { frictionBurst(0.02 + 0.03 * g); lastFric = S.T; }
+      } else { spDroneG.gain.setTargetAtTime(0, t, 0.12); spFricG.gain.setTargetAtTime(0, t, 0.12); }
+      /* TUBE */
+      if (tube) {
+        const br = 0.5 + 0.5 * Math.sin(TAU * S.T / 4.0);
+        tbFlowG.gain.setTargetAtTime(0.06 + 0.20 * br, t, 0.18);
+        tbFlowF.frequency.setTargetAtTime(170 + 300 * br, t, 0.25);
+        tbOscG.gain.setTargetAtTime(0.03 + 0.08 * br, t, 0.2);
+        tbOsc.frequency.setTargetAtTime(73.4 + 6 * br, t, 0.3);
+        if (S.T - lastBubble > 1.05) { tick(0.012, 500 + Math.random() * 700, 0.07); lastBubble = S.T; }
+      } else { tbFlowG.gain.setTargetAtTime(0, t, 0.12); tbOscG.gain.setTargetAtTime(0, t, 0.12); }
+      /* FLOCK — 8 sectors of direction → 8 voices, loudness follows φ */
+      if (flock) {
+        const gains = new Float32Array(8);
+        for (let b = 0; b < 36; b++) { const sec = Math.min(7, Math.floor(b / 4.5)); gains[sec] += FL.hist[b] / Math.max(1, FL.N); }
+        const k = 0.10 + 0.90 * FL.phi;
+        for (let i = 0; i < 8; i++) {
+          secSm[i] = lerp(secSm[i], gains[i], 0.08);
+          flGains[i].gain.setTargetAtTime(clamp(secSm[i] * 0.34 * k, 0, 0.16), t, 0.15);
+        }
+      } else { for (let i = 0; i < 8; i++) flGains[i].gain.setTargetAtTime(0, t, 0.12); }
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    tick: tick, whoosh: whoosh, frictionBurst: frictionBurst, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DOM & UI
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const listenCue = $('#listenCue');
+const btnUniform = $('#btnUniform'), btnNewSeed = $('#btnNewSeed'), btnUniform2 = $('#btnUniform2'), btnNewSeed2 = $('#btnNewSeed2');
+const btnCut = $('#btnCut'), btnTubeReset = $('#btnTubeReset'), btnFood6 = $('#btnFood6'), btnFood1 = $('#btnFood1');
+const btnFood6b = $('#btnFood6b'), btnFood1b = $('#btnFood1b');
+const btnBoids = $('#btnBoids'), btnTopo = $('#btnTopo'), btnQuench = $('#btnQuench'), btnQuench2 = $('#btnQuench2');
+const presetBtns = $$('#presetSeg button');
+const presetDockBtns = $$('#actRow .abtn[data-preset]');
+const spotFRange = $('#spotFRange'), spotKRange = $('#spotKRange'), seedRange = $('#seedRange');
+const spotFVal = $('#spotFVal'), spotKVal = $('#spotKVal'), seedVal = $('#seedVal');
+const mRange = $('#mRange'), rRange = $('#rRange'), mVal = $('#mVal'), rVal = $('#rVal');
+const i0Range = $('#i0Range'), gammaRange = $('#gammaRange'), i0Val = $('#i0Val'), gammaVal = $('#gammaVal');
+const etaRange = $('#etaRange'), etaVal = $('#etaVal');
+const flockModeBtns = $$('#flockModeSeg button'), topoBtns = $$('#topoSeg button');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const commonNote = $('#commonNote');
+
+/* captions */
+const CAPS = {
+  spot: {
+    a: '아무도 그리지 않았는데, 판이 스스로 얼룩이 된다.',
+    b: '균일한 판은 그레이–스콧의 (1, 0) — 선형적으로 안정하다. 씨앗을 놓지 않으면 아무 일도 일어나지 않는다. 판을 누르면 그 자리에 씨앗이 떨어지고, F와 k가 산호·미로·점을 자라게 한다. 오른쪽 튜링 계기는 억제제가 활성화제보다 r = D_b/D_a 배 빨리 퍼져야 한다는 조건 r > r_c = m(1+√2)² 을 잰다. 문턱을 넘으면 균일함은 스스로 무너지고, 무늬의 간격은 판의 크기가 아니라 반응과 확산이 정한다.',
+    bs: '균일한 판은 그레이–스콧의 (1, 0) — 선형적으로 안정하다. 판을 누르면 그 자리에 씨앗이 떨어지고, F와 k가 산호·미로·점을 자라게 한다. 오른쪽 튜링 계기는 r > r_c = m(1+√2)² 이면 균일함이 스스로 무너진다는 것을 보여 준다.'
+  },
+  tube: {
+    a: '짧은 길은 선택된 것이 아니라, 남은 것이다.',
+    b: '흐르는 관은 굵어지고, 흐르지 않는 관은 사라진다: dD/dt = f(|Q|) − D, f = (I₀|Q|)^γ/(1+(I₀|Q|)^γ). 상아색 마름모(식량)를 누르면 추가되고 끌면 옮겨진다. CUT 모드에서 관 하나를 끊으면 주변 관이 곧 우회로를 낸다. 오른쪽 판독은 총 길이 TL·평균 거리 MD·고장 분단율 FT 를 도쿄 철도망 기준선과 견준다.',
+    bs: '흐르는 관은 굵어지고, 흐르지 않는 관은 사라진다: dD/dt = f(|Q|) − D. 식량 마름모를 누르면 추가되고 끌면 옮겨진다. CUT 로 관 하나를 끊으면 주변 관이 우회로를 낸다. TL · MD · FT 를 도쿄 철도망 기준선과 견준다.'
+  },
+  flock: {
+    a: '방향은 누구도 정하지 않았다. 소음의 문턱에서 스스로 태어났다.',
+    b: '각 입자는 반경 r 안 이웃의 평균 방향을 따르고 조금 흔들린다: θ ← arg Σ e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2]. 소음 η를 낮추면 질서 φ → 1, 높이면 φ → 0. TOPOLOGICAL 은 거리 대신 최근접 7이웃(k=7)만 본다. 화면을 누르면 매(hawk)가 떼를 가른다. QUENCH 는 η를 0.20으로 급랭시킨다.',
+    bs: 'θ ← arg Σ e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2]. 소음 η를 낮추면 φ → 1, 높이면 φ → 0. TOPOLOGICAL 은 최근접 7이웃(k=7)만 본다. 화면을 누르면 매(hawk), QUENCH 는 η 0.20 급랭.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — Imaginarium 49 《스스로 무늬가 되는 판 · 얼룩, 관, 무리》. 세 막 모두 "아무도 지휘하지 않는데 질서가 생기는 자리"를 손으로 만진다. ' +
+  '<b>SPOT</b> — 그레이–스콧: ∂u/∂t = D_u∇²u − uv² + F(1−u), ∂v/∂t = D_v∇²v + uv² − (F+k)v. 240 × 300칸(모바일 180 × 225), dx = dt = 1, 9점 라플라시안(직교 0.2 · 대각 0.05), D_u = 1.0, D_v = 0.5, 반사 경계, 프레임당 8스텝(모바일 6). 프리셋 CORAL 0.0545/0.062 · MITOSIS 0.0367/0.0649 · MAZE 0.029/0.057 · SPOTS 0.03/0.062. 프리셋을 고르면 CORAL · MAZE 는 가운데 씨앗 하나, MITOSIS · SPOTS 는 씨앗 30개를 흩뿌린다(이 두 점무늬는 씨앗 하나로는 자라지 못하고 죽는다). COVERAGE = v > 0.2 인 칸의 비율, DOMINANT λ = 가운데 128 × 128 창의 2D FFT 로 잰 우세 파장(칸). 튜링 계기: m = μ_b/μ_a, r = D_b/D_a, r_c = m(1+√2)², λ_c = 2π(r/m)^{1/4}, σ(k²) = (−B + √(B²−4C))/2, B = (1+r)k² + (m−1), C = rk⁴ + (m−r)k² + m — 띠 [λ_−, λ_+] 와 그 꼭대기(λ_max, σ_max). ' +
+  '<b>TUBE</b> — 25 × 25 격자(625 마디 · 1,200 모서리), 식량 6개(중앙 + 주위 5개, 최대 12개). 압력 방정식 Σ_j (D_ij/L_ij)(p_i − p_j) = +1(원천) · 0(내부), p_t = 0 을 자코비 전조건 공역구배법(워밍 스타트, tol 10⁻⁸, 최대 240회)으로 푼다. Q_ij = (D_ij/L_ij)(p_i − p_j), D ← (D + δt·f(|Q|))/(1 + δt), f = (I₀|Q|)^γ/(1 + (I₀|Q|)^γ), δt = 0.05, I₀ = 2.0(0.1–4.0), γ = 1.8(1.0–2.5), D ∈ [0.001, 2.0], 매 스텝 식량 둘을 무작위 원천·침하로 4스텝씩 유지. TL = D > 0.05 인 모서리 수, TL_MST = 식량 마디들의 맨해튼 최소 신장 트리 길이; MD = 식량 쌍들의 지지망 최단 거리 평균, MD_MST = 같은 쌍들의 MST 나무 거리 평균; FT = 지지 모서리 하나를 무작위로 끊었을 때 식량이 분리되는 비율. 기준선: 도쿄 철도망 TL 1.8 · MD 0.85 · FT 4%(Tero 등 2010). CUT 은 그 모서리를 6초 동안 D = 0.001 로 붙잡는다. ' +
+  '<b>FLOCK</b> — 빅세크: N = 1,200(모바일 600), ρ = 0.4, r = 1, v₀ = 0.10 r/업데이트, 30회/초, 주기 경계, 공간 해시(셀 크기 r). θ_i ← arg Σ_{j∈N_i} e^{iθ_j} + Δθ, Δθ ∈ [−η/2, η/2] 균일, η 0–6 rad(기본 1.2). TOPOLOGICAL: 최근접 7이웃(k = 7, 자기 포함). BOIDS: 분리(0.4 r · 1.5) · 정렬(r · 1.0) · 응집(r · 0.6), 한 업데이트 회전 제한 ±0.28 rad × 0.55 + 잡음. φ = |(1/N) Σ e^{iθ}|, 극선 히스토그램 36칸. 스크린을 누르는 동안 그 자리에 반경 6 r 의 매(hawk) 반발점. QUENCH = η 0.20 으로 급랭 · 최대 4,000 업데이트를 500회/초로 진행(φ ≥ 0.85 면 일찍 멈춘다). 문헌 표시선 η_c(∞) = 2.9 ± 0.05(Vicsek 1995, ρ = 0.4) — N = 1,200 의 유한 크기 문턱은 η ≈ 1.2 부근. ' +
+  '<b>소리</b> — Web Audio 자체 합성, 기본 OFF. SOUND 버튼 또는 첫 화면 조작에서 켜진다. SPOT: 성장 속도에 따른 낮은 청동 드론 + 마른 마찰음. TUBE: 4초 호흡의 낮은 유동음. FLOCK: φ에 따라 커지는 8성부 화음(방향 8구획의 비율이 각 성부의 세기). ' +
+  '<b>조작</b> — 주 슬라이더: F · I₀ · η. 1·2·3 막, S 소리, Esc 드로어, 방향키 주 슬라이더. 주소에 ?mode=spot|tube|flock&note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshNotes() {
+  const c = CAPS[S.mode];
+  const b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = c.a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = b;
+  if (commonNote) commonNote.innerHTML = COMMON_NOTE;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'spot') {
+    if (compact) main = 'F <b>' + GS.F.toFixed(4) + '</b> · k <b>' + GS.k.toFixed(4) + '</b> · COVERAGE <b>' + (GS.coverage * 100).toFixed(1) + '%</b> · λ <b>' + (GS.dominant > 0 ? GS.dominant.toFixed(1) : '—') + '</b>';
+    else main = 'SPOT · F <b>' + GS.F.toFixed(4) + '</b> · k <b>' + GS.k.toFixed(4) + '</b> · <b>' + presetLabel() + '</b> · COVERAGE <b>' + (GS.coverage * 100).toFixed(1) + '%</b> · DOMINANT λ <b>' + (GS.dominant > 0 ? GS.dominant.toFixed(1) : '—') + '</b> cells · STEPS <b>' + fmtInt(GS.stepsDone) + '</b>';
+    hint = compact ? (GS.coverage < 0.0005 ? 'TAP: 씨앗' : 'DRAG: 씨앗 · SLIDER: F') : 'TAP · DRAG : 씨앗 놓기 · SLIDER : FEED F · UNIFORM = 씨앗 없이';
+  } else if (S.mode === 'tube') {
+    const m = TB.metrics;
+    if (compact) main = 'I₀ <b>' + TB.I0.toFixed(2) + '</b> · γ <b>' + TB.gamma.toFixed(2) + '</b> · TL <b>' + (m ? m.TLr.toFixed(2) : '—') + '</b> · MD <b>' + (m ? m.MDr.toFixed(2) : '—') + '</b> · FT <b>' + (m ? (m.FT * 100).toFixed(0) + '%' : '—') + '</b>';
+    else main = 'TUBE · I₀ <b>' + TB.I0.toFixed(2) + '</b> · γ <b>' + TB.gamma.toFixed(2) + '</b> · FOOD <b>' + TB.foods.length + '</b> · TL/TL_MST <b>' + (m ? m.TLr.toFixed(2) : '—') + '</b> · MD/MD_MST <b>' + (m ? m.MDr.toFixed(2) : '—') + '</b> · FT <b>' + (m ? (m.FT * 100).toFixed(1) + '%' : '—') + '</b>';
+    hint = compact ? (TB.cutMode ? 'CUT: 관 누르기' : 'TAP: 식량 · DRAG: 이동') : (TB.cutMode ? 'CUT MODE : 관을 누르면 끊긴다' : 'TAP : 식량 추가 · DRAG : 이동 · CUT : 관 끊기 · SLIDER : I₀');
+  } else {
+    if (compact) main = 'η <b>' + FL.eta.toFixed(2) + '</b> · φ <b>' + FL.phi.toFixed(2) + '</b> · <b>' + (FL.boids ? 'BOIDS' : 'VICSEK') + '</b> · <b>' + (FL.topo ? 'k7' : 'r1') + '</b>';
+    else main = 'FLOCK · η <b>' + FL.eta.toFixed(2) + '</b> rad · φ <b>' + FL.phi.toFixed(3) + '</b> · N <b>' + fmtInt(FL.N) + '</b> · <b>' + (FL.boids ? 'BOIDS' : 'VICSEK') + '</b> · <b>' + (FL.topo ? 'TOPOLOGICAL k=7' : 'METRIC r=1') + '</b> · UPD <b>' + fmtInt(FL.updates) + '</b>';
+    hint = compact ? 'PRESS: 매(hawk) · SLIDER: η' : 'PRESS : HAWK · SLIDER : NOISE η · QUENCH = 급랭';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function presetLabel() { return (SPOT_PRESETS[GS.preset] || { label: 'CUSTOM' }).label; }
+function mainInfo() {
+  if (S.mode === 'spot') return { v: (GS.F - 0.015) / 0.06, txt: GS.F.toFixed(4), label: 'FEED F · 먹이', aria: '먹이 F' };
+  if (S.mode === 'tube') return { v: (TB.I0 - 0.1) / 3.9, txt: TB.I0.toFixed(2), label: 'I₀ · 유입', aria: 'I₀ 유입' };
+  return { v: FL.eta / 6, txt: FL.eta.toFixed(2) + ' rad', label: 'NOISE η · 각도 잡음', aria: '각도 잡음 η (rad)' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncSlidersFromState() {
+  mainSlab.textContent = mainInfo().label; mainRange.setAttribute('aria-label', mainInfo().aria);
+  mainRange.value = String(Math.round(clamp01(mainInfo().v) * 1000));
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+  spotFRange.value = String(GS.F); spotFVal.textContent = GS.F.toFixed(4); setRangeFill(spotFRange);
+  spotKRange.value = String(GS.k); spotKVal.textContent = GS.k.toFixed(4); setRangeFill(spotKRange);
+  seedRange.value = String(GS.seedR); seedVal.textContent = String(GS.seedR); setRangeFill(seedRange);
+  mRange.value = String(TU.m); mVal.textContent = TU.m.toFixed(2); setRangeFill(mRange);
+  rRange.value = String(TU.r); rVal.textContent = TU.r.toFixed(1); setRangeFill(rRange);
+  i0Range.value = String(TB.I0); i0Val.textContent = TB.I0.toFixed(2); setRangeFill(i0Range);
+  gammaRange.value = String(TB.gamma); gammaVal.textContent = TB.gamma.toFixed(2); setRangeFill(gammaRange);
+  etaRange.value = String(FL.eta); etaVal.textContent = FL.eta.toFixed(2); setRangeFill(etaRange);
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  presetBtns.forEach(b => { const on = b.dataset.preset === GS.preset; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  presetDockBtns.forEach(b => { const on = b.dataset.preset === GS.preset; b.classList.toggle('is-on', on); });
+  btnCut.classList.toggle('is-on', TB.cutMode); btnCut.setAttribute('aria-pressed', TB.cutMode ? 'true' : 'false');
+  btnBoids.classList.toggle('is-on', FL.boids); btnBoids.setAttribute('aria-pressed', FL.boids ? 'true' : 'false');
+  btnTopo.classList.toggle('is-on', FL.topo); btnTopo.setAttribute('aria-pressed', FL.topo ? 'true' : 'false');
+  flockModeBtns.forEach(b => { const on = (b.dataset.flockmode === 'boids') === FL.boids; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  topoBtns.forEach(b => { const on = (b.dataset.topo === 'topological') === FL.topo; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  syncSlidersFromState();
+  refreshNotes();
+  hudCache = ''; capCache = '';
+  refreshHud(); paintMainVal(); paintSoundUI();
+}
+
+/* ── setters & actions ── */
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function matchPreset() {
+  for (let i = 0; i < SPOT_ORDER.length; i++) {
+    const p = SPOT_PRESETS[SPOT_ORDER[i]];
+    if (Math.abs(p.F - GS.F) < 6e-5 && Math.abs(p.k - GS.k) < 1e-6) return SPOT_ORDER[i];
+  }
+  return 'custom';
+}
+function setSpotF(v) { GS.F = clamp(Math.round(v * 1e5) / 1e5, 0.015, 0.075); GS.preset = matchPreset(); syncSlidersFromState(); }
+function setSpotK(v) { GS.k = clamp(Math.round(v * 10000) / 10000, 0.035, 0.075); GS.preset = matchPreset(); syncSlidersFromState(); }
+function setTuring(m, r) {
+  TU.m = clamp(Math.round(m * 100) / 100, 1, 3);
+  TU.r = clamp(Math.round(r * 10) / 10, 1, 30);
+  TU.dirty = true;
+  syncSlidersFromState();
+}
+function setTubeI0(v) { TB.I0 = clamp(Math.round(v * 20) / 20, 0.1, 4.0); syncSlidersFromState(); }
+function setTubeGamma(v) { TB.gamma = clamp(Math.round(v * 100) / 100, 1.0, 2.5); syncSlidersFromState(); }
+function setFlockEta(v) { FL.eta = clamp(Math.round(v * 20) / 20, 0, 6); syncSlidersFromState(); }
+function applyMainV(t) {
+  t = clamp01(t);
+  if (S.mode === 'spot') setSpotF(0.015 + t * 0.06);
+  else if (S.mode === 'tube') setTubeI0(0.1 + t * 3.9);
+  else setFlockEta(t * 6);
+  S.lastInteract = performance.now();
+}
+function nudgeMain(d) { applyMainV(mainInfo().v + d); }
+function applyPreset(name) {
+  const p = SPOT_PRESETS[name]; if (!p) return;
+  GS.preset = name; GS.F = p.F; GS.k = p.k;
+  spotUniform(false);
+  seedForPreset();
+  syncSlidersFromState(); syncUI();
+  showMsg('PRESET ' + p.label + ' — F ' + p.F.toFixed(4) + ' · k ' + p.k.toFixed(4), 1.8);
+  SND.tick(0.025, 460, 0.06);
+}
+function doUniform() { spotUniform(true); syncUI(); SND.tick(0.02, 300, 0.07); }
+function doNewSeed() {
+  spotUniform(false); seedForPreset(); GS.domAt = S.T - 9;
+  showMsg((GS.preset === 'mitosis' || GS.preset === 'spots') ? 'NEW SEED — 씨앗 30개를 흩뿌렸다' : 'NEW SEED — 가운데에 씨앗 하나', 1.6);
+  syncUI(); SND.tick(0.025, 420, 0.06);
+}
+function toggleCut() { TB.cutMode = !TB.cutMode; if (!TB.cutMode) TB.hoverEdge = -1; syncUI(); SND.tick(0.02, TB.cutMode ? 300 : 420, 0.06); }
+function tubeFood6() { TB.foods = TB.defaultFoods.map(function (p) { return tubeNode(p[0], p[1]); }); tubeResetNetwork(false); showMsg('6 FOOD — 가운데 + 주위 5개에서 다시', 1.8); syncUI(); }
+function tubeFood1() { TB.foods = [tubeNode(12, 12)]; TB.pairA = -1; TB.pairB = -1; TB.Q.fill(0); TB.metricsDirty = true; showMsg('1 FOOD — 흐름이 없다. 관이 사라진다.', 2.0); syncUI(); }
+function tubeDoReset() { tubeResetNetwork(true); syncUI(); }
+function toggleBoids() { FL.boids = !FL.boids; syncUI(); SND.tick(0.02, FL.boids ? 360 : 440, 0.06); }
+function toggleTopo() { FL.topo = !FL.topo; syncUI(); SND.tick(0.02, FL.topo ? 520 : 400, 0.06); }
+
+function resetScene() {
+  if (S.mode === 'spot') {
+    GS.preset = 'coral'; GS.F = 0.0545; GS.k = 0.062; GS.seedR = 8;
+    TU.m = 2.0; TU.r = 16.0; TU.dirty = true;
+    spotUniform(false); seedForPreset();
+  } else if (S.mode === 'tube') {
+    TB.I0 = 2.0; TB.gamma = 1.8; TB.cutMode = false;
+    TB.foods = TB.defaultFoods.map(function (p) { return tubeNode(p[0], p[1]); });
+    tubeResetNetwork(false);
+  } else {
+    FL.eta = 1.2; FL.boids = false; FL.topo = false;
+    flockSeedParticles();
+  }
+  showMsg('장면 초기화', 1.4);
+  syncUI();
+}
+function resetAll() {
+  GS.preset = 'coral'; GS.F = 0.0545; GS.k = 0.062; GS.seedR = 8;
+  TU.m = 2.0; TU.r = 16.0; TU.dirty = true;
+  spotUniform(false); seedForPreset();
+  TB.I0 = 2.0; TB.gamma = 1.8; TB.cutMode = false;
+  TB.foods = TB.defaultFoods.map(function (p) { return tubeNode(p[0], p[1]); });
+  tubeResetNetwork(false);
+  FL.eta = 1.2; FL.boids = false; FL.topo = false; flockSeedParticles();
+  S.note = true;
+  if (SND.on) SND.disable();
+  setMode('spot');
+  showMsg('전체 초기화', 1.4);
+  syncUI();
+}
+function setMode(m) {
+  if (MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  if (m === 'flock') initFlock();
+  if (m === 'tube') { if (!TB.ready) initTube(); TB.metricsDirty = true; }
+  if (m === 'spot') initSpot();
+  syncUI(); measureUI(); planLayouts();
+}
+
+/* ── drawer ── */
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  scrim.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) { drawer.removeAttribute('inert'); } else { drawer.setAttribute('inert', ''); }
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+
+/* ── canvas pointer ── */
+const PTR = { down: false, id: null, kind: '', lastX: 0, lastY: 0 };
+function canvasPos(e) {
+  const r = cv.getBoundingClientRect();
+  return [e.clientX - r.left, e.clientY - r.top];
+}
+function doTap(x, y) {
+  S.tapN++;
+  S.lastInteract = performance.now();
+  if (S.mode === 'spot') {
+    const pr = L.plate; if (!pr) return;
+    if (x < pr.x || x > pr.x + pr.w || y < pr.y || y > pr.y + pr.h) return;
+    seedAtPointer(x, y);
+    SND.tick(0.025, 500, 0.05);
+  } else if (S.mode === 'tube') {
+    tubePointerDown(x, y);
+  } else if (S.mode === 'flock') {
+    flockPointerDown(x, y);
+  }
+}
+function seedAtPointer(x, y) {
+  const pr = L.plate; if (!pr) return;
+  const cx = clamp((x - pr.x) / pr.w * GS.W, 0, GS.W), cy = clamp((y - pr.y) / pr.h * GS.H, 0, GS.H);
+  placeSeed(cx, cy, GS.seedR);
+}
+function attachPointer(el) {
+  el.addEventListener('pointerdown', (e) => {
+    if (drawer.classList.contains('is-open')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    const p = canvasPos(e);
+    PTR.down = true; PTR.id = e.pointerId; PTR.lastX = p[0]; PTR.lastY = p[1];
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    doTap(p[0], p[1]);
+    if (S.mode === 'flock') PTR.kind = 'hawk';
+    else if (S.mode === 'spot') PTR.kind = 'seed';
+    else PTR.kind = 'tube';
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const p = canvasPos(e);
+    if (S.mode === 'tube' && !PTR.down) tubePointerMove(p[0], p[1]);
+    if (S.mode === 'flock' && FL.hawk) flockPointerMove(p[0], p[1]);
+    if (!PTR.down) return;
+    if (PTR.id !== null && e.pointerId !== PTR.id) return;
+    if (S.mode === 'spot') { seedAtPointer(p[0], p[1]); }
+    else if (S.mode === 'tube') { tubePointerMove(p[0], p[1]); }
+    else if (S.mode === 'flock') { flockPointerMove(p[0], p[1]); }
+    PTR.lastX = p[0]; PTR.lastY = p[1];
+  });
+  function endPtr(e) {
+    if (!PTR.down) return;
+    PTR.down = false; PTR.id = null; PTR.kind = '';
+    if (S.mode === 'tube') tubePointerUp();
+    if (S.mode === 'flock') flockPointerUp();
+  }
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+  el.addEventListener('pointerleave', (e) => { if (S.mode === 'tube' && !PTR.down) { TB.hoverEdge = -1; } });
+}
+window.addEventListener('blur', () => { PTR.down = false; PTR.id = null; PTR.kind = ''; if (FL.hawk) FL.hawk = false; });
+
+/* ── events ── */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); SND.unlock(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+
+presetBtns.forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+presetDockBtns.forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+btnUniform.addEventListener('click', doUniform); btnUniform2.addEventListener('click', doUniform);
+btnNewSeed.addEventListener('click', doNewSeed); btnNewSeed2.addEventListener('click', doNewSeed);
+spotFRange.addEventListener('input', () => { setSpotF(+spotFRange.value); });
+spotKRange.addEventListener('input', () => { setSpotK(+spotKRange.value); });
+seedRange.addEventListener('input', () => { GS.seedR = clamp(Math.round(+seedRange.value), 4, 10); seedVal.textContent = String(GS.seedR); setRangeFill(seedRange); });
+mRange.addEventListener('input', () => { setTuring(+mRange.value, TU.r); });
+rRange.addEventListener('input', () => { setTuring(TU.m, +rRange.value); });
+
+btnCut.addEventListener('click', toggleCut);
+btnTubeReset.addEventListener('click', tubeDoReset);
+btnFood6.addEventListener('click', tubeFood6); btnFood6b.addEventListener('click', tubeFood6);
+btnFood1.addEventListener('click', tubeFood1); btnFood1b.addEventListener('click', tubeFood1);
+i0Range.addEventListener('input', () => setTubeI0(+i0Range.value));
+gammaRange.addEventListener('input', () => setTubeGamma(+gammaRange.value));
+
+btnBoids.addEventListener('click', toggleBoids);
+btnTopo.addEventListener('click', toggleTopo);
+btnQuench.addEventListener('click', flockQuench); btnQuench2.addEventListener('click', flockQuench);
+flockModeBtns.forEach(b => b.addEventListener('click', () => { const want = b.dataset.flockmode === 'boids'; if (FL.boids !== want) toggleBoids(); }));
+topoBtns.forEach(b => b.addEventListener('click', () => { const want = b.dataset.topo === 'topological'; if (FL.topo !== want) toggleTopo(); }));
+etaRange.addEventListener('input', () => setFlockEta(+etaRange.value));
+
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 1000); });
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(dir * 0.04);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('spot');
+  else if (e.key === '2') setMode('tube');
+  else if (e.key === '3') setMode('flock');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); }
+  else if (e.key === 'q' || e.key === 'Q') { if (S.mode === 'flock') flockQuench(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04); S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout / background ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+}
+function buildBg() {
+  const bw = cv.width, bh = cv.height;
+  bgCv = document.createElement('canvas'); bgCv.width = bw; bgCv.height = bh;
+  const g = bgCv.getContext('2d');
+  const grad = g.createRadialGradient(bw * 0.5, bh * 0.44, 0, bw * 0.5, bh * 0.44, Math.max(bw, bh) * 0.72);
+  grad.addColorStop(0, '#131211'); grad.addColorStop(0.54, '#0C0B09'); grad.addColorStop(1, '#0A0908');
+  g.fillStyle = grad; g.fillRect(0, 0, bw, bh);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function resize() {
+  sizeCanvas();
+  initSpot(); initFlock();
+  measureUI(); planLayouts();
+  bgKey = ''; TB.gridKey = '';
+  syncUI();
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+  if (!L.valid) planLayouts();
+  if (!bgCv || bgKey !== S.w + 'x' + S.h + 'x' + S.dpr) buildBg();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  if (S.mode === 'spot') sceneSpot(ctx);
+  else if (S.mode === 'tube') sceneTube(ctx);
+  else sceneFlock(ctx);
+  paintPanel(ctx, L.p1); paintPanel(ctx, L.p2);
+  drawMsg(ctx);
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+cv = document.getElementById('stage');
+ctx = cv.getContext('2d');
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.note === false) S.note = false;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.startedAt = performance.now();
+sizeCanvas();
+initSpot(); initTube(); initFlock();
+attachPointer(cv);
+measureUI(); planLayouts();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  turingUpdate();
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const sub = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1) } : null;
+  const mm = TB.metrics || null;
+  return {
+    mode: S.mode, note: S.note, T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    spot: {
+      W: GS.W, H: GS.H, F: GS.F, k: GS.k, preset: GS.preset, seedR: GS.seedR, steps: GS.steps,
+      coverage: +GS.coverage.toFixed(5), growth: +GS.growth.toFixed(5), frontFrac: +GS.frontFrac.toFixed(5),
+      dominant: +GS.dominant.toFixed(3), stepsDone: GS.stepsDone, seeded: GS.seeded
+    },
+    turing: TU.calc ? {
+      m: TU.calc.m, r: TU.calc.r, rc: +TU.calc.rc.toFixed(4), lamC: +TU.calc.lamC.toFixed(4), stable: TU.calc.stable,
+      band: TU.calc.band ? [+TU.calc.band[0].toFixed(3), +TU.calc.band[1].toFixed(3)] : null,
+      lamMax: +TU.calc.lamMax.toFixed(4), sigMax: +TU.calc.sigMax.toFixed(5),
+      status: TU.calc.stable ? 'HOMOGENEOUS · STABLE' : 'UNSTABLE'
+    } : null,
+    tube: {
+      foods: TB.foods.slice(), foodXY: TB.foods.map(tubeNodeXY), I0: TB.I0, gamma: TB.gamma, dt: TB.dt, steps: TB.steps,
+      activeEdges: TB.activeEdges, sumD: +TB.sumD.toFixed(3), qmax: +TB.qmax.toFixed(4), cgIters: TB.cgIters, cgRes: TB.cgRes,
+      cutMode: TB.cutMode, pairA: TB.pairA, pairB: TB.pairB,
+      metrics: mm ? {
+        TL: mm.TL, TLmst: mm.TLmst, TLr: +mm.TLr.toFixed(3), MD: +mm.MD.toFixed(3), MDmst: +mm.MDmst.toFixed(3), MDr: +mm.MDr.toFixed(3),
+        FT: +mm.FT.toFixed(4), bridgeCount: mm.bridgeCount, nActive: mm.nActive, allConn: mm.allConn,
+        connPairs: mm.connPairs, totalPairs: mm.totalPairs
+      } : null
+    },
+    flock: {
+      N: FL.N, L: +FL.L.toFixed(3), nc: FL.nc, rho: FL.rho, r: FL.r, v0: FL.v0, eta: FL.eta, k: FL.k,
+      boids: FL.boids, topo: FL.topo, phi: +FL.phi.toFixed(4), updates: FL.updates, burstLeft: FL.burstLeft,
+      hawk: FL.hawk, hist: Array.from(FL.hist)
+    },
+    msg: S.msgT > 0 ? S.msg : '',
+    layout: {
+      valid: L.valid, wide: L.wide,
+      main: sub(L.main), p1: rect(L.p1), p2: rect(L.p2), plate: sub(L.plate), grid: sub(L.grid), box: sub(L.box)
+    },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    renderer: { kind: 'canvas2d', bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__G49 = {
+  S: S, L: L, GS: GS, TU: TU, TB: TB, FL: FL, SND: SND, PTR: PTR, getState: getState,
+  setMode: setMode, setSpotF: setSpotF, setSpotK: setSpotK, setTuring: setTuring,
+  applyMainV: applyMainV, nudgeMain: nudgeMain, applyPreset: applyPreset, spotUniform: spotUniform, placeSeed: placeSeed, seedForPreset: seedForPreset,
+  spotStep: spotStep, spotAdvance: spotAdvance, spotRender: spotRender, computeDominantLambda: computeDominantLambda,
+  turingCalc: turingCalc, sigmaX: sigmaX, sigmaLam: sigmaLam, turingUpdate: turingUpdate,
+  setTubeI0: setTubeI0, setTubeGamma: setTubeGamma, tubeResetNetwork: tubeResetNetwork, tubeCutEdge: tubeCutEdge,
+  tubeSetFoods: tubeSetFoods, tubeAddFood: tubeAddFood, tubeMetricsNow: tubeMetricsNow, tubeMetricsUpdate: tubeMetricsUpdate,
+  tubeStepSim: tubeStepSim, tubeSolve: tubeSolve, tubeFood6: tubeFood6, tubeFood1: tubeFood1, toggleCut: toggleCut,
+  setFlockEta: setFlockEta, flockRun: flockRun, flockQuench: flockQuench, toggleBoids: toggleBoids, toggleTopo: toggleTopo,
+  flockMetrics: flockMetrics, flockSeedParticles: flockSeedParticles,
+  doTap: doTap, doUniform: doUniform, doNewSeed: doNewSeed, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll,
+  draw2D: function () {}, paintPanel: paintPanel
+};
+})();
+
+</script>
+</body>
+</html>
