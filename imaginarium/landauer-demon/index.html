@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>42 · 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer &amp; Maxwell's Demon — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 42 · 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 (Landauer &amp; Maxwell's Demon) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 두 방 사이의 셔터 문으로 빠른 입자와 느린 입자를 갈라 놓는 맥스웰의 도깨비(DEMON), 16비트 기억이 가득 차면 비트를 지우며 최소 kT ln 2의 열을 토해 내는 란다우어의 원리(ERASURE), 열평형에서는 앞뒤로만 요동하고 알짜 회전이 0이지만 온도차가 생기면 짐을 들어 올리는 파인만 래칫(RATCHET) 세 무대.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/landauer-demon/">
+<meta property="og:title" content="42 · 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer &amp; Maxwell's Demon — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="빠른 입자와 느린 입자를 가르는 문, 1비트를 지우는 값 kT ln 2, 열평형에서는 돌지 않는 톱니 — 정보와 열의 세 무대.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/landauer-demon/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="42 · 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer &amp; Maxwell's Demon — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="도깨비의 문 · 1비트를 지우는 열 Q ≥ kT ln 2 · 파인만의 래칫 — 세 개의 무대.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/landauer-demon/#page", "url": "https://studio-ezy.com/imaginarium/landauer-demon/", "name": "42 · 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer & Maxwell's Demon — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 42 · Landauer & Maxwell's Demon — an interactive work by Lee Ji Hwan. DEMON: a two-chamber box of N = 100 elastic hard-disk gas particles (fast ivory, slow bronze, threshold v*) divided by a wall with a shutter door; a Maxwell demon opens the door only for particles above the speed threshold v* heading left to right and below it heading right to left, cooling the left chamber and heating the right. Every particle that reaches the door aperture is one measurement recorded as one bit of a 16-bit register (1 = let through, 0 = turned away). Panels: TEMPERATURES (T_L and T_R traces) and CHAMBER ENTROPY (gas entropy change ΔS_gas against the bit register). Tapping the stage cycles the door between DEMON, OPEN and SHUT. ERASURE: the same gas and register; a full register stops the demon; erasing the register releases at least kT ln 2 of heat per bit, so every recorded bit commits ln 2 of erasure entropy and ΔS_total = ΔS_gas + ΔS_erase stays ≥ 0. After erasure the wall opens so the gas mixes back, and the cycle repeats. The main slider sets the erasure temperature T (k_B T ln 2 per bit). Panels: SECOND LAW BUDGET (ΔS_gas vs ΔS_erase vs ΔS_total bars and cumulative traces) and HEAT PER BIT (histogram of single-bit heat Q ≥ kT ln 2). RATCHET: Feynman's ratchet — a paddle wheel in a bath at T1 drives a pawl-and-ratchet gear in a bath at T2 lifting a load W. Forward steps occur at rate ν0 exp(−(ε + W)/T1), backward slips when the pawl is thermally lifted at rate ν0 exp(−ε/T2); at T2 = T1 with W = 0 the wheel only rocks (zero net rotation), while T2 < T1 turns it forward with efficiency η = W/(W + ε), reaching the Carnot value 1 − T2/T1 at stall. Panels: NET ROTATION (θ(t) trace and net angular velocity) and THERMAL EFFICIENCY (efficiency against T2/T1 with the Carnot line). WebGL2 renderer (gradient background, batched line quads, translucent fills, dots) and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 42 — 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 / LANDAUER & MAXWELL'S DEMON
+   (UI 셸은 34~41번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 42 · Landauer & Maxwell's Demon additions (nothing above this line is changed from the 34–41 shell) ── */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:50px; background:transparent; border:0; border-radius:0; padding:0 4px;
+  color:var(--ink-3); font:400 12.5px/1.15 var(--kr-serif); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button + button:nth-child(3){ border-left:0; }
+.seg2 button:nth-child(n+3){ border-top:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:500 8.5px/1 var(--mono); color:var(--ink-4); letter-spacing:.07em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+#capSeg button, #doorSeg button, #t2Seg button{ font-family:var(--serif); letter-spacing:.05em; font-size:12px; }
+#capSeg button span, #doorSeg button span, #t2Seg button span{ font-family:var(--sans); font-size:8.2px; letter-spacing:.01em; margin-top:5px; }
+#doorSeg button{ font-family:var(--kr-serif); font-size:12px; }
+#t2Seg button{ font-size:11.5px; }
+#capSeg button.is-on::after, #doorSeg button.is-on::after, #t2Seg button.is-on::after{ left:12%; right:12%; }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="demon"] .dsec[data-for="erasure"],
+body[data-mode="demon"] .dsec[data-for="ratchet"],
+body[data-mode="erasure"] .dsec[data-for="demon"],
+body[data-mode="erasure"] .dsec[data-for="ratchet"],
+body[data-mode="ratchet"] .dsec[data-for="demon"],
+body[data-mode="ratchet"] .dsec[data-for="erasure"],
+body[data-mode="ratchet"] .dsec[data-for="gas"]{ display:none; }
+
+.srow.is-idle{ opacity:.42; }
+
+@media (max-width: 430px){
+  .brandmeta .sub{ font-size:6.2px; letter-spacing:0; }
+  #modeTabs .shape .sn{ font-size:10px; letter-spacing:.015em; }
+  #modeTabs .shape .sm{ font-size:6.6px; letter-spacing:-.02em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:8.6px; letter-spacing:0; }
+  #modeTabs .shape .sm{ font-size:6.0px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+
+<body data-mode="demon">
+<canvas id="stage" aria-label="IMAGINARIUM 42 — 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer &amp; Maxwell's Demon 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">42 · 정보를 지우는 열 · 란다우어 &amp; 도깨비 · LANDAUER</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="demon" aria-selected="true"><span class="sn">DEMON</span><span class="sm">빠른 것과 느린 것을 가르는 문 · 도깨비</span></button>
+      <button class="shape" type="button" role="tab" data-mode="erasure" aria-selected="false"><span class="sn">ERASURE</span><span class="sm">1비트를 지울 때마다 · 란다우어</span></button>
+      <button class="shape" type="button" role="tab" data-mode="ratchet" aria-selected="false"><span class="sn">RATCHET</span><span class="sm">열평형에서는 돌지 않는 톱니 · 래칫</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">v* · 빠름/느림 문턱</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="46" aria-label="빠름/느림 문턱">
+        <output id="mainVal" class="val" for="mainRange">v* 0.52</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="demon">
+      <h3>도깨비의 문 · 맥스웰의 도깨비 <span class="unit">DEMON</span><span class="sub">문 · v*</span></h3>
+      <div class="seg3" id="doorSeg" role="group" aria-label="셔터 문">
+        <button type="button" data-door="auto" class="is-on" aria-pressed="true">자동<span>도깨비가 여닫는다</span></button>
+        <button type="button" data-door="open" aria-pressed="false">열림<span>모두 지나간다</span></button>
+        <button type="button" data-door="shut" aria-pressed="false">닫힘<span>아무도 못 지난다</span></button>
+      </div>
+      <p class="dnote" id="doorNote"></p>
+    </section>
+
+    <section class="dsec" data-for="erasure">
+      <h3>지우기 · 란다우어의 원리 <span class="unit">ERASURE</span><span class="sub">T · ERASE</span></h3>
+      <div class="btnrow">
+        <button id="btnErase" class="tbtn" type="button">지우기 · ERASE NOW</button>
+        <button id="btnAuto" class="tbtn is-on" type="button" aria-pressed="true">자동 지우기</button>
+      </div>
+      <p class="dnote" id="erNote"></p>
+    </section>
+
+    <section class="dsec" data-for="gas">
+      <h3>도깨비의 기억 <span class="unit">REGISTER</span><span class="sub">8 · 16 · 32 bit</span></h3>
+      <div class="seg3" id="capSeg" role="group" aria-label="기억 용량">
+        <button type="button" data-cap="8" aria-pressed="false">8 bit<span>금방 찬다</span></button>
+        <button type="button" data-cap="16" class="is-on" aria-pressed="true">16 bit<span>기본 레지스터</span></button>
+        <button type="button" data-cap="32" aria-pressed="false">32 bit<span>오래 기억한다</span></button>
+      </div>
+      <p class="dnote" id="capNote"></p>
+    </section>
+
+    <section class="dsec" data-for="ratchet">
+      <h3>멈춤쇠 온도 · T₂ <span class="unit">PAWL BATH</span><span class="sub">T₁ 1.00</span></h3>
+      <div class="seg2" id="t2Seg" role="group" aria-label="멈춤쇠 온도 빠른 선택">
+        <button type="button" data-t2="0.45" aria-pressed="false">차가운 멈춤쇠<span>T₂ 0.45 · 잘 돌아간다</span></button>
+        <button type="button" data-t2="0.60" class="is-on" aria-pressed="true">열기관<span>T₂ 0.60 · 기본</span></button>
+        <button type="button" data-t2="1.00" aria-pressed="false">열평형<span>T₂ 1.00 · 알짜 0 (W 0)</span></button>
+        <button type="button" data-t2="1.20" aria-pressed="false">뜨거운 멈춤쇠<span>T₂ 1.20 · 거꾸로 돈다</span></button>
+      </div>
+      <div class="crow">
+        <span class="clab">W</span>
+        <input id="wRange" class="rng" type="range" min="0" max="85" step="1" value="30" aria-label="짐">
+        <span class="cval" id="wVal">0.30</span>
+      </div>
+      <p class="dnote" id="rtNote"></p>
+      <div class="btnrow">
+        <button id="btnEquil" class="tbtn" type="button">평형 확인 · W 0 · T₂ 1.00</button>
+        <button id="btnEngine" class="tbtn" type="button">열기관 · W 0.30 · T₂ 0.60</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 진행</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드만 처음으로 되돌린다. 전체 초기화는 문턱·기억 용량·지우기 온도·자동 지우기·짐·T₂·시간 배율·해설까지 되돌리고 DEMON 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 42 — 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 / LANDAUER & MAXWELL'S DEMON
+   세 개의 무대 —
+   · DEMON    — 두 방(왼쪽·오른쪽)에 N = 100 개의 탄성 강체 기체 입자. 빠른 입자(상아)와 느린 입자(청동)를
+                문턱 v* 로 가른다. 벽 가운데 작은 셔터 문이 있고, 도깨비는 문으로 다가오는 입자를 재어
+                왼→오 는 v ≥ v* 인 빠른 입자만, 오→왼 은 v < v* 인 느린 입자만 통과시킨다.
+                문 구멍에 닿는 입자 하나하나가 측정 한 번 — 결과는 16비트 레지스터에 한 비트로 기록된다
+                (1 = 통과시킴, 0 = 돌려보냄). 왼쪽은 차가워지고 오른쪽은 뜨거워진다.
+                T_L·T_R(t) 와 기체 엔트로피 ΔS_gas(t)·기억 비트를 실시간으로 그린다.
+                무대를 누르면 문을 자동(도깨비)→열림→닫힘 으로 돌려 직접 여닫을 수 있다.
+   · ERASURE  — 같은 기체, 같은 레지스터. 기억이 가득 차면 도깨비는 멈춘다. 비트를 지우면 한 비트마다
+                최소 Q ≥ k_B T ln 2 의 열이 기체 밖(온도 T 의 욕조)으로 나간다 — 기록된 비트 하나가
+                지우기 엔트로피 ln 2 를 예약하므로 ΔS_total = ΔS_gas + ΔS_erase ≥ 0 이 언제나 성립한다.
+                지운 뒤 벽이 통째로 열려 기체가 다시 섞이고, 도깨비가 새로 재기 시작한다.
+                SECOND LAW BUDGET(ΔS_gas · ΔS_erase · ΔS_total 막대와 누적 곡선)와
+                HEAT PER BIT(단일 비트 열 Q 의 분포, Q ≥ kT ln 2)를 그린다.
+   · RATCHET  — 파인만의 래칫. 왼쪽 방 T₁ = 1.00 의 paddle 바퀴가 축으로 오른쪽 방 T₂ 의 톱니바퀴를 돌리고,
+                멈춤쇠(pawl)가 거꾸로 도는 것을 막는다. 앞으로 한 칸은 ν₀ exp(−(ε+W)/T₁), 뒤로 미끄러짐은
+                멈춤쇠가 T₂ 의 열 요동으로 들릴 때 ν₀ exp(−ε/T₂). T₂ = T₁, W = 0 이면 앞뒤 요동만 하고
+                알짜 회전은 0, T₂ < T₁ 이면 한 방향으로 돌며 짐 W 를 들어 올린다.
+                효율 η = W/(W+ε), 멈춤(정지 하중)에서 카르노 1 − T₂/T₁ 에 닿는다.
+                NET ROTATION(θ(t), 알짜 각속도)과 THERMAL EFFICIENCY(T₂/T₁ 대비 효율)를 그린다.
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const wrapPi = (a) => { a = a % TAU; if (a > PI) a -= TAU; else if (a <= -PI) a += TAU; return a; };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const LN2 = Math.LN2;
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seed) {
+  const f = mulberry32(seed >>> 0);
+  return {
+    u: f,
+    gauss() { let u1 = 0; while (u1 === 0) u1 = f(); const u2 = f(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(TAU * u2); }
+  };
+}
+
+const MODES = ['demon', 'erasure', 'ratchet'];
+const SPEED_MAX = 2.0;
+
+/* ── shared gas constants ── */
+const GAS_N = 100;
+const GAS_V0 = 0.42;                 // thermal speed scale at T = 1  (box-width units / s)
+const GAS_RP = 0.0105;               // hard-disk radius (box-width units)
+const GAS_DOORH = 0.075;             // half height of the shutter aperture
+const GAS_DT = 1 / 120;             // integration substep (sim s)
+const GAS_TAU = 0.25;                // thermometer EMA (sim s)
+const VS_MIN = 0.28, VS_MAX = 0.85, VS_DEF = 0.50;
+const ER_TMIN = 0.30, ER_TMAX = 2.00, ER_TDEF = 1.00;
+const ER_EXCESS = 0.45;              // mean irreversible excess per bit, in units of k_B T ln 2
+const ER_PAUSE = 0.55;               // pause at "full" before the automatic erase
+const ER_MIX_MIN = 1.0, ER_MIX_MAX = 8.0;
+const ER_SAMPLE_MAX = 420;
+const CAP_DEF = 16, CAP_LIST = [8, 16, 32];
+const HIST_MAX = 300, HIST_DT = 0.1; // 30 s of traces
+const GAS_SEED = 0x42EF;
+
+/* ── ratchet constants ── */
+const RT_EPS = 1.0;                  // pawl tooth barrier ε (k_B T₀)
+const RT_NU0 = 16.0;                 // attempt rate (1/s)
+const RT_T1 = 1.00;                  // paddle bath temperature (fixed)
+const RT_T2MIN = 0.25, RT_T2MAX = 1.25, RT_T2DEF = 0.60;
+const RT_WMAX = 0.85, RT_WDEF = 0.30;
+const RT_TEETH = 12, RT_DTH = TAU / RT_TEETH;
+const RT_HOIST = 4 * PI;             // the weight is hoisted (re-spooled) every 2 turns
+const RT_RING = 44;                  // rolling window for the net angular rate (samples of 0.1 s)
+const RT_NGAS = 30;                  // decorative bath particles
+
+const S = {
+  mode: 'demon',
+  timeScale: 1, flow: true, note: true,
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null,
+  seenErasure: false, seenRatchet: false
+};
+
+/* ═══════════════ the shared gas: two chambers, shutter door, hard disks ═══════════════ */
+const GS = {
+  A: 0.86,                           // box height in box-width units (set from the layout per mode)
+  vs: VS_DEF,
+  phase: 'sort',                     // 'sort' | 'full' | 'erase' | 'mix'
+  phaseT: 0,
+  manual: 0,                         // 0 = demon (auto), 1 = open, 2 = shut   (DEMON mode)
+  doorAmt: 0, doorFlash: 0, wantDoor: false,
+  x: new Float32Array(GAS_N), y: new Float32Array(GAS_N),
+  vx: new Float32Array(GAS_N), vy: new Float32Array(GAS_N),
+  side: new Int8Array(GAS_N), E: new Float32Array(GAS_N),
+  EL0: 1, ER0: 1, ET: 2, TL0: 1, TR0: 1,
+  TL: 1, TR: 1,                      // thermometer (EMA)
+  nL: GAS_N / 2, dS: 0,
+  seed: GAS_SEED, seeds: 0,
+  lastPass: 0, lastPassSide: 0, passFlashX: 0
+};
+
+const REG = {
+  cap: CAP_DEF, n: 0,
+  bits: new Uint8Array(32), flash: new Float32Array(32),
+  ghost: new Uint8Array(32), ghostN: 0
+};
+
+const ER = {
+  T: ER_TDEF, auto: true,
+  written: 0, erased: 0, cycles: 0,
+  samples: [],
+  dSg: 0, dSe: 0, dSt: 0, minTotal: 0, maxSwing: 0,
+  eraseFlash: 0, rings: [],
+  lastEraseBits: 0, lastEraseQ: 0, heatCum: 0,
+  bitFlash: 0, bitFlashVal: 0
+};
+
+/* trace rings (0.1 s sim samples) */
+const HS = {
+  TL: new Float32Array(HIST_MAX), TR: new Float32Array(HIST_MAX),
+  dSg: new Float32Array(HIST_MAX), dSe: new Float32Array(HIST_MAX), dSt: new Float32Array(HIST_MAX),
+  head: 0, fill: 0, tAcc: 0
+};
+
+function gasInit(seed) {
+  const rn = makeRng(seed == null ? GS.seed : seed);
+  const half = GAS_N / 2, A = GS.A;
+  for (let i = 0; i < GAS_N; i++) {
+    if (i < half) { GS.x[i] = 2 * GAS_RP + rn.u() * (0.5 - 4 * GAS_RP); GS.side[i] = -1; }
+    else { GS.x[i] = 0.5 + 2 * GAS_RP + rn.u() * (0.5 - 4 * GAS_RP); GS.side[i] = 1; }
+    GS.y[i] = 2 * GAS_RP + rn.u() * (A - 4 * GAS_RP);
+    GS.vx[i] = rn.gauss() * GAS_V0; GS.vy[i] = rn.gauss() * GAS_V0;
+  }
+  /* balance each chamber to exactly T = 1 so the two rooms start in equilibrium (T_L0 = T_R0 = 1) */
+  for (let pass = 0; pass < 2; pass++) {
+    const sg = pass === 0 ? -1 : 1;
+    let e = 0;
+    for (let i = 0; i < GAS_N; i++) if (GS.side[i] === sg) e += GS.vx[i] * GS.vx[i] + GS.vy[i] * GS.vy[i];
+    if (e > 1e-9) {
+      const k = Math.sqrt(2 * GAS_V0 * GAS_V0 * half / e);
+      for (let i = 0; i < GAS_N; i++) if (GS.side[i] === sg) { GS.vx[i] *= k; GS.vy[i] *= k; }
+    }
+  }
+  for (let i = 0; i < GAS_N; i++) GS.E[i] = (GS.vx[i] * GS.vx[i] + GS.vy[i] * GS.vy[i]) / (2 * GAS_V0 * GAS_V0);
+  let eL = 0, eR = 0;
+  for (let i = 0; i < GAS_N; i++) { if (GS.side[i] < 0) eL += GS.E[i]; else eR += GS.E[i]; }
+  GS.EL0 = eL; GS.ER0 = eR; GS.ET = eL + eR;
+  GS.TL0 = eL / half; GS.TR0 = eR / half;
+  GS.TL = GS.TL0; GS.TR = GS.TR0;
+  GS.nL = half;
+  GS.phase = 'sort'; GS.phaseT = 0; GS.manual = 0;
+  GS.doorAmt = 0; GS.doorFlash = 0; GS.wantDoor = false;
+  REG.n = 0; REG.ghostN = 0; REG.flash.fill(0);
+  ER.written = 0; ER.erased = 0; ER.cycles = 0; ER.samples.length = 0;
+  ER.dSg = 0; ER.dSe = 0; ER.dSt = 0; ER.minTotal = 0; ER.maxSwing = 0;
+  ER.eraseFlash = 0; ER.rings.length = 0; ER.lastEraseBits = 0; ER.lastEraseQ = 0;
+  ER.heatCum = 0; ER.bitFlash = 0;
+  HS.head = 0; HS.fill = 0; HS.tAcc = 0;
+  GS.dS = 0;
+}
+
+/* keep the gas inside the box when its aspect changes (mode switch / resize) */
+function gasSetA(Anew) {
+  Anew = clamp(Anew, 0.30, 1.20);
+  if (Math.abs(Anew - GS.A) < 1e-4) return;
+  const k = Anew / GS.A;
+  for (let i = 0; i < GAS_N; i++) GS.y[i] = clamp(GS.y[i] * k, GAS_RP, Anew - GAS_RP);
+  GS.A = Anew;
+}
+
+/* gas entropy change relative to the initial two-chamber state (k_B = 1, nats)
+   S = Σ_i N_i [ ln(V/N_i) + 1 + ln T_i ]  (2D ideal gas, V_i equal halves) */
+function gasCalc() {
+  let eL = 0, nL = 0;
+  for (let i = 0; i < GAS_N; i++) {
+    const e = (GS.vx[i] * GS.vx[i] + GS.vy[i] * GS.vy[i]) / (2 * GAS_V0 * GAS_V0);
+    GS.E[i] = e;
+    if (GS.side[i] < 0) { nL++; eL += e; }
+  }
+  const nR = GAS_N - nL, eR = GS.ET - eL;
+  const Tl = nL > 0 ? eL / nL : 0, Tr = nR > 0 ? eR / nR : 0;
+  let s = 0;
+  if (nL > 0) s += nL * Math.log(GAS_N / (2 * nL)) + nL * Math.log(eL / nL);
+  if (nR > 0) s += nR * Math.log(GAS_N / (2 * nR)) + nR * Math.log(eR / nR);
+  s -= (GAS_N / 2) * Math.log(GS.TL0 * GS.TR0);
+  GS.nL = nL; GS.dS = s;
+  return { nL: nL, nR: nR, Tl: Tl, Tr: Tr, dS: s };
+}
+
+function regWrite(val) {
+  if (REG.n >= REG.cap) return;
+  const i = REG.n;
+  REG.bits[i] = val ? 1 : 0;
+  REG.flash[i] = 1;
+  REG.n++;
+  ER.written++;
+  ER.dSe = ER.written * LN2;
+  ER.bitFlash = 1; ER.bitFlashVal = val ? 1 : 0;
+  if (val) GS.doorFlash = 1;
+  if (REG.n >= REG.cap) { GS.phase = 'full'; GS.phaseT = 0; }
+  onBitEvent(val, i);
+}
+
+/* one integration substep of the gas (sim seconds) */
+function gasStep(h) {
+  const A = GS.A, RP = GAS_RP, DH = GAS_DOORH;
+  const x = GS.x, y = GS.y, vx = GS.vx, vy = GS.vy, side = GS.side;
+  const cap = REG.cap, full = REG.n >= cap;
+  const sortOn = (GS.phase === 'sort') && (GS.manual === 0) && !full;
+  const openFull = (GS.phase === 'mix') || (GS.manual === 1);
+  const mid = A / 2;
+  let want = false;
+  for (let i = 0; i < GAS_N; i++) {
+    const x0 = x[i], y0 = y[i];
+    let nx = x0 + vx[i] * h, ny = y0 + vy[i] * h;
+    if (ny < RP) { ny = 2 * RP - ny; vy[i] = Math.abs(vy[i]); }
+    else if (ny > A - RP) { ny = 2 * (A - RP) - ny; vy[i] = -Math.abs(vy[i]); }
+    if (nx < RP) { nx = 2 * RP - nx; vx[i] = Math.abs(vx[i]); }
+    else if (nx > 1 - RP) { nx = 2 * (1 - RP) - nx; vx[i] = -Math.abs(vx[i]); }
+    if ((x0 - 0.5) * (nx - 0.5) < 0) {
+      const sf = side[i];
+      if (openFull) {
+        side[i] = -sf;
+        GS.lastPass = 1; GS.lastPassSide = sf;
+      } else {
+        const yc = (nx !== x0) ? y0 + (ny - y0) * ((0.5 - x0) / (nx - x0)) : ny;
+        const inDoor = Math.abs(yc - mid) < DH;
+        let passed = false, eligible = false;
+        if (inDoor && sortOn) {
+          const sp = Math.hypot(vx[i], vy[i]);
+          eligible = (sf < 0) ? (sp >= GS.vs) : (sp < GS.vs);
+          regWrite(eligible ? 1 : 0);
+          if (eligible) passed = true;
+        }
+        if (passed) { side[i] = -sf; GS.lastPass = 1; GS.lastPassSide = sf; }
+        else { vx[i] = -vx[i]; nx = sf < 0 ? 0.5 - RP * 0.75 : 0.5 + RP * 0.75; }
+      }
+    }
+    if (sortOn && Math.abs(nx - 0.5) < 0.085 && Math.abs(ny - mid) < DH + RP) {
+      const toward = (side[i] < 0 && vx[i] > 0) || (side[i] > 0 && vx[i] < 0);
+      if (toward) {
+        const sp = Math.hypot(vx[i], vy[i]);
+        if ((side[i] < 0 && sp >= GS.vs) || (side[i] > 0 && sp < GS.vs)) want = true;
+      }
+    }
+    x[i] = nx; y[i] = ny;
+  }
+  GS.wantDoor = want;
+  /* hard-disk collisions (equal mass, elastic) */
+  const d2max = 4 * RP * RP;
+  for (let i = 0; i < GAS_N; i++) {
+    const xi = x[i], yi = y[i], si = side[i];
+    for (let j = i + 1; j < GAS_N; j++) {
+      if (!openFull && side[j] !== si) continue;
+      const dx = x[j] - xi, dy = y[j] - yi;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= d2max || d2 < 1e-12) continue;
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+      const vn = (vx[j] - vx[i]) * nx + (vy[j] - vy[i]) * ny;
+      if (vn < 0) {
+        vx[i] += vn * nx; vy[i] += vn * ny;
+        vx[j] -= vn * nx; vy[j] -= vn * ny;
+        const ov = (2 * RP - d) / 2;
+        x[i] -= nx * ov; y[i] -= ny * ov;
+        x[j] += nx * ov; y[j] += ny * ov;
+      }
+    }
+  }
+  /* keep every disk inside its chamber (unless the wall stands open) */
+  for (let i = 0; i < GAS_N; i++) {
+    if (!openFull) {
+      if (side[i] < 0 && x[i] >= 0.5) { x[i] = 0.5 - RP; vx[i] = -Math.abs(vx[i]); }
+      else if (side[i] > 0 && x[i] <= 0.5) { x[i] = 0.5 + RP; vx[i] = Math.abs(vx[i]); }
+    }
+    if (x[i] < RP) { x[i] = RP; vx[i] = Math.abs(vx[i]); }
+    else if (x[i] > 1 - RP) { x[i] = 1 - RP; vx[i] = -Math.abs(vx[i]); }
+    if (y[i] < RP) { y[i] = RP; vy[i] = Math.abs(vy[i]); }
+    else if (y[i] > A - RP) { y[i] = A - RP; vy[i] = -Math.abs(vy[i]); }
+  }
+}
+
+/* erase the register: every bit that was written dumps at least k_B T ln 2 as heat */
+function doErase() {
+  const bits = REG.n;
+  if (bits <= 0) return false;
+  const T = ER.T, base = T * LN2;
+  for (let k = 0; k < bits; k++) {
+    let u = Math.random(); if (u < 1e-9) u = 1e-9;
+    const ex = -Math.log(1 - u) * ER_EXCESS;        // irreversible excess, Exp(mean ER_EXCESS)
+    ER.samples.push(base * (1 + ex));
+  }
+  if (ER.samples.length > ER_SAMPLE_MAX) ER.samples.splice(0, ER.samples.length - ER_SAMPLE_MAX);
+  REG.ghostN = bits;
+  for (let i = 0; i < bits; i++) REG.ghost[i] = REG.bits[i];
+  REG.n = 0;
+  ER.erased += bits; ER.cycles++;
+  ER.lastEraseBits = bits;
+  ER.lastEraseQ = bits * base;
+  ER.heatCum += bits * base;
+  ER.eraseFlash = 1;
+  ER.rings.push({ life: 1, bits: bits });
+  if (ER.rings.length > 4) ER.rings.shift();
+  GS.phase = 'erase'; GS.phaseT = 0;
+  onEraseEvent(bits);
+  return true;
+}
+
+function pushHist() {
+  const k = HS.head;
+  HS.TL[k] = GS.TL; HS.TR[k] = GS.TR;
+  HS.dSg[k] = GS.dS;
+  HS.dSe[k] = ER.dSe;
+  HS.dSt[k] = GS.dS + ER.dSe;
+  HS.head = (k + 1) % HIST_MAX;
+  if (HS.fill < HIST_MAX) HS.fill++;
+}
+
+/* advance the two-chamber gas world by dtS sim-seconds (runs in DEMON and ERASURE) */
+function gasUpdate(dtS) {
+  if (dtS > 0) {
+    let rem = dtS, guard = 0;
+    while (rem > 1e-6 && guard < 10) { const h = Math.min(GAS_DT, rem); gasStep(h); rem -= h; guard++; }
+    const c = gasCalc();
+    const k = 1 - Math.exp(-dtS / GAS_TAU);
+    GS.TL += (c.Tl - GS.TL) * k; GS.TR += (c.Tr - GS.TR) * k;
+    const dtarget = (GS.wantDoor || GS.manual === 1) ? 1 : 0;
+    GS.doorAmt += (dtarget - GS.doorAmt) * Math.min(1, dtS * 22);
+    GS.doorFlash *= Math.exp(-dtS * 6.0);
+    ER.bitFlash *= Math.exp(-dtS * 9.0);
+    ER.eraseFlash *= Math.exp(-dtS * 3.1);
+    for (let i = 0; i < REG.cap; i++) REG.flash[i] *= Math.exp(-dtS * 6.0);
+    for (let i = ER.rings.length - 1; i >= 0; i--) {
+      ER.rings[i].life -= dtS * 1.25;
+      if (ER.rings[i].life <= 0) ER.rings.splice(i, 1);
+    }
+    GS.phaseT += dtS;
+    if (GS.phase === 'full') {
+      if (S.mode === 'erasure' && ER.auto && GS.phaseT > ER_PAUSE) doErase();
+    } else if (GS.phase === 'erase') {
+      if (GS.phaseT > 0.50) { GS.phase = 'mix'; GS.phaseT = 0; }
+    } else if (GS.phase === 'mix') {
+      if (GS.phaseT > 1.2 && GS.dS > -0.60 && Math.abs(GS.TL - GS.TR) < 0.10) { GS.phase = 'sort'; GS.phaseT = 0; }
+      else if (GS.phaseT > 3.4) { GS.phase = 'sort'; GS.phaseT = 0; }
+    }
+    if (GS.manual === 1 && GS.phase === 'sort' && GS.dS > -0.35 && Math.abs(GS.TL - GS.TR) < 0.07) {
+      /* manual open lets the gas settle back to equilibrium with the demon asleep */
+    }
+    ER.dSe = ER.written * LN2;
+    ER.dSg = GS.dS;
+    ER.dSt = GS.dS + ER.dSe;
+    if (ER.dSt < ER.minTotal) ER.minTotal = ER.dSt;
+    if (ER.dSt > ER.maxSwing) ER.maxSwing = ER.dSt;
+    HS.tAcc += dtS;
+    if (HS.tAcc >= HIST_DT) {
+      HS.tAcc -= HIST_DT;
+      pushHist();
+    }
+  }
+}
+
+/* manual door (DEMON mode): 0 demon → 1 open → 2 shut → 0 */
+function cycleManual() {
+  GS.manual = (GS.manual + 1) % 3;
+  GS.phaseT = 0;
+  if (GS.manual !== 0 && GS.phase === 'full') { /* stays full; door just opens/closes */ }
+  return GS.manual;
+}
+function setManual(m) {
+  if (m !== 0 && m !== 1 && m !== 2) return GS.manual;
+  GS.manual = m; GS.phaseT = 0;
+  return GS.manual;
+}
+
+/* ═══════════════ RATCHET — Feynman's paddle wheel, pawl and ratchet ═══════════════ */
+const RT = {
+  T1: RT_T1, T2: RT_T2DEF, W: RT_WDEF,
+  theta: 0,                          // wheel angle from the counted steps (rad)
+  jit: 0,                            // sub-tooth thermal rocking (rad)
+  fwd: 0, bwd: 0,
+  flash: 0, pawlLift: 0, kick: 0,
+  hoists: 0, hoistFlash: 0,
+  rateF: 0, rateB: 0,
+  hist: new Float32Array(HIST_MAX), histT: new Float32Array(HIST_MAX),
+  head: 0, fill: 0, tAcc: 0,
+  omega: 0, omegaShow: 0,
+  gx: new Float32Array(RT_NGAS), gy: new Float32Array(RT_NGAS),
+  gvx: new Float32Array(RT_NGAS), gvy: new Float32Array(RT_NGAS),
+  seed: 1
+};
+
+function rtRates() {
+  const f = RT_NU0 * Math.exp(-(RT_EPS + RT.W) / RT.T1);
+  const b = RT_NU0 * Math.exp(-RT_EPS / RT.T2);
+  RT.rateF = f; RT.rateB = b;
+  return { f: f, b: b };
+}
+/* initialise the decorative bath particles inside the left chamber (stage-normalised [0,1]²) */
+function rtGasInit(seed) {
+  const rn = makeRng(seed == null ? 0x5241 + RT.seed : seed);
+  for (let i = 0; i < RT_NGAS; i++) {
+    RT.gx[i] = 0.050 + rn.u() * 0.30;
+    RT.gy[i] = 0.060 + rn.u() * 0.88;
+    const a = rn.u() * TAU, sp = (0.10 + 0.16 * Math.sqrt(-2 * Math.log(1 - rn.u() * 0.999)));
+    RT.gvx[i] = Math.cos(a) * sp; RT.gvy[i] = Math.sin(a) * sp;
+  }
+}
+function rtReset(seed) {
+  RT.theta = 0; RT.jit = 0; RT.fwd = 0; RT.bwd = 0;
+  RT.flash = 0; RT.pawlLift = 0; RT.kick = 0; RT.hoists = 0; RT.hoistFlash = 0;
+  RT.head = 0; RT.fill = 0; RT.tAcc = 0;
+  RT.omega = 0; RT.omegaShow = 0;
+  RT.seed = (RT.seed + 1) | 0;
+  rtGasInit(seed == null ? null : seed);
+  rtRates();
+  rtPushHist();
+}
+function rtPushHist() {
+  const k = RT.head;
+  RT.hist[k] = RT.theta; RT.histT[k] = S.tS;
+  RT.head = (k + 1) % HIST_MAX;
+  if (RT.fill < HIST_MAX) RT.fill++;
+}
+/* net angular rate from the rolling window */
+function rtOmegaNow() {
+  const n = RT.fill;
+  if (n < 2) return 0;
+  const w = Math.min(n - 1, RT_RING);
+  const iNow = (RT.head - 1 + HIST_MAX) % HIST_MAX;
+  const iOld = (RT.head - 1 - w + HIST_MAX * 2) % HIST_MAX;
+  const dt = RT.histT[iNow] - RT.histT[iOld];
+  if (dt <= 0) return 0;
+  return (RT.hist[iNow] - RT.hist[iOld]) / dt;
+}
+function rtStep(dir) {
+  RT.theta += dir * RT_DTH;
+  if (dir > 0) { RT.fwd++; RT.flash = 1; RT.jit += RT_DTH * 0.12; }
+  else { RT.bwd++; RT.pawlLift = 1; RT.jit -= RT_DTH * 0.10; }
+  const h = Math.floor(RT.theta / RT_HOIST);
+  if (h > RT.hoists) { RT.hoists = h; RT.hoistFlash = 1; onHoistEvent(); }
+}
+function rtUpdate(dtS) {
+  if (dtS <= 0) return;
+  rtRates();
+  let rem = dtS, guard = 0, ticked = 0;
+  while (rem > 1e-6 && guard < 14) {
+    const h = Math.min(0.02, rem); rem -= h; guard++;
+    if (Math.random() < RT.rateF * h) { rtStep(1); ticked |= 1; }
+    if (Math.random() < RT.rateB * h) { rtStep(-1); ticked |= 2; }
+  }
+  if (ticked) onRatchetTick(ticked);
+  /* sub-tooth thermal rocking: Ornstein–Uhlenbeck */
+  const tau = 0.16, sig = 0.105 * RT_DTH * Math.sqrt(RT.T1);
+  const hh = Math.min(dtS, 0.04), e1 = Math.exp(-hh / tau);
+  let g6 = 0; for (let k = 0; k < 6; k++) g6 += Math.random();
+  RT.jit = RT.jit * e1 + sig * Math.sqrt(Math.max(0, 1 - e1 * e1)) * (g6 - 3) * 1.4142;
+  RT.jit = clamp(RT.jit, -0.46 * RT_DTH, 0.46 * RT_DTH);
+  RT.flash *= Math.exp(-dtS * 7.0);
+  RT.pawlLift *= Math.exp(-dtS * 5.5);
+  RT.hoistFlash *= Math.exp(-dtS * 3.0);
+  RT.kick *= Math.exp(-dtS * 5.0);
+  /* decorative bath particles */
+  const pcx = 0.2010, pcy = 0.5000, pR = 0.152, bx0 = 0.040, bx1 = 0.362, by0 = 0.040, by1 = 0.960;
+  for (let i = 0; i < RT_NGAS; i++) {
+    let px = RT.gx[i] + RT.gvx[i] * dtS, py = RT.gy[i] + RT.gvy[i] * dtS;
+    if (px < bx0) { px = 2 * bx0 - px; RT.gvx[i] = Math.abs(RT.gvx[i]); }
+    else if (px > bx1) { px = 2 * bx1 - px; RT.gvx[i] = -Math.abs(RT.gvx[i]); }
+    if (py < by0) { py = 2 * by0 - py; RT.gvy[i] = Math.abs(RT.gvy[i]); }
+    else if (py > by1) { py = 2 * by1 - py; RT.gvy[i] = -Math.abs(RT.gvy[i]); }
+    const dx = px - pcx, dy = py - pcy, d = Math.hypot(dx, dy);
+    if (d < pR && d > 1e-5) {
+      const nx = dx / d, ny = dy / d, vn = RT.gvx[i] * nx + RT.gvy[i] * ny;
+      if (vn < 0) { RT.gvx[i] -= 2 * vn * nx; RT.gvy[i] -= 2 * vn * ny; }
+      px = pcx + nx * (pR + 0.001); py = pcy + ny * (pR + 0.001);
+    }
+    RT.gx[i] = px; RT.gy[i] = py;
+  }
+  RT.tAcc += dtS;
+  if (RT.tAcc >= HIST_DT) { RT.tAcc -= HIST_DT; rtPushHist(); RT.omega = rtOmegaNow(); }
+  RT.omegaShow = RT.omega;
+}
+function rtStallW() { return RT_EPS * (RT.T1 / RT.T2 - 1); }     // reversible stall load W_s
+function rtEtaStatic() { return RT.W / (RT.W + RT_EPS); }       // η = W/(W+ε)
+function rtCarnot() { return RT.T2 < RT.T1 ? 1 - RT.T2 / RT.T1 : 0; }
+function rtRunning() { return RT.rateF > RT.rateB; }
+function rtRatioStall() { return RT_EPS / (RT_EPS + RT.W); }   // r_s = T₂/T₁ below which the engine lifts W
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'demon') return ['temperatures', 'chamberentropy'];
+  if (S.mode === 'erasure') return ['secondlaw', 'heatperbit'];
+  return ['netrotation', 'efficiency'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.54)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 46, 170);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  const pad = Math.max(7, Math.round(L.sz * 0.030));
+  L.mx0 = L.sx + pad; L.my0 = L.sy + pad; L.mw = Math.max(1, L.sz - 2 * pad); L.mh = L.mw;
+  L.valid = true;
+}
+/* arena (ax, ay ∈ [0,1], ay up) → screen px */
+function A2S(ax, ay) { return [L.mx0 + ax * L.mw, L.my0 + (1 - ay) * L.mh]; }
+function S2A(px, py) { return [(px - L.mx0) / L.mw, 1 - (py - L.my0) / L.mh]; }
+/* world y ∈ [−1,1] → arena ay */
+const WY2A = (wy) => (wy + 1) / 2;
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 42 — 정보를 지우는 열 · 란다우어와 맥스웰의 도깨비 · Landauer & Maxwell\'s Demon 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    c.beginPath(); c.arc(d.x, d.y, d.r * 1.75, 0, TAU); c.fillStyle = rgbaA(d.col, d.col[3] * 0.13); c.fill();
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = rgba(d.col); c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  const maxW = L.sz - 8;
+  let tSize = 9.5;
+  ctx.font = '500 ' + tSize + 'px ' + MONO;
+  let w1 = ctx.measureText(title).width;
+  if (w1 + 26 > maxW) {
+    tSize = Math.max(6.4, 9.5 * (maxW - 26) / w1);
+    ctx.font = '500 ' + tSize + 'px ' + MONO;
+    w1 = ctx.measureText(title).width;
+  }
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(maxW, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, tSize, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   scene geometry — shared by the WebGL2 DL, the Canvas2D fallback and the overlay text
+   ═══════════════════════════════════════════════════════════════════════ */
+function chipHeight() { return (S.w < 560 || L.sz < 300) ? 23 : 37; }
+function gasBoxGeom() {
+  const s = L.sz;
+  const top = L.sy + 9 + chipHeight() + 8;
+  const bx = L.sx + 0.035 * s, bw = 0.93 * s;
+  if (S.mode === 'erasure') return { x: bx, y: top, w: bw, h: 0.480 * s };
+  return { x: bx, y: top, w: bw, h: (L.sy + s - 0.028 * s) - top };
+}
+function erRegisterGeom() {
+  const box = gasBoxGeom(), s = L.sz;
+  const two = s < 360;
+  const rows = two ? 2 : 1, cols = two ? 8 : 16;
+  const y = box.y + box.h + 0.052 * s;
+  const ch = (two ? 0.060 : 0.078) * s, rowGap = 0.012 * s;
+  return { x: box.x, y: y, w: box.w, rows: rows, cols: cols, cw: box.w / cols, ch: ch, rowGap: rowGap, two: two, totalH: rows * ch + (rows - 1) * rowGap };
+}
+function ratGeom() {
+  const s = L.sz;
+  const topPx = 9 + chipHeight() + 8;
+  const sq = Math.max(120, s - topPx - 0.015 * s);
+  const ox = L.sx + (s - sq) / 2, oy = L.sy + topPx;
+  return {
+    sq: sq, ox: ox, oy: oy,
+    l: { x0: 0.030, x1: 0.372, y0: 0.030, y1: 0.970 },
+    r: { x0: 0.628, x1: 0.970, y0: 0.030, y1: 0.970 },
+    ax: 0.500, axY: 0.500,
+    pcx: 0.2010, pcy: 0.500, pR: 0.145,
+    rcx: 0.7990, rcy: 0.500, rR: 0.104,
+    drum: 0.028,
+    pawl: { x: 0.906, y: 0.165, ang: 58 * DEG, reach: 1.035 },
+    wgt: { x: 0.531, w: 0.070, h: 0.086, yLow: 0.790, yHigh: 0.590 }
+  };
+}
+function pushArcPts(cx, cy, R, a0, a1, segs) {
+  const pts = [];
+  for (let k = 0; k <= segs; k++) { const a = a0 + (a1 - a0) * k / segs; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+  return pts;
+}
+function pushCircle(cx, cy, R, col, w) {
+  if (R < 0.5) return;
+  const segs = R > 120 ? 96 : (R > 40 ? 48 : 20);
+  pushPoly(pushArcPts(cx, cy, R, 0, TAU, segs), col, w);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   GAS scene — two chambers, shutter door, hard-disk particles (DEMON & ERASURE)
+   ═══════════════════════════════════════════════════════════════════════ */
+function sceneGas() {
+  const box = gasBoxGeom(), bw = box.w, A = GS.A, sc = bw;
+  const C_IV = [0.925, 0.906, 0.859], C_BR = [0.776, 0.616, 0.42], C_SL = [0.40, 0.41, 0.46];
+  /* box frame */
+  pushPoly([[box.x, box.y], [box.x + box.w, box.y], [box.x + box.w, box.y + box.h], [box.x, box.y + box.h], [box.x, box.y]], [C_IV[0], C_IV[1], C_IV[2], 0.14], 1.0);
+  /* faint chamber wash: cool bronze on the left, warm ivory on the right, growing with the split */
+  const split = clamp01((GS.TR - GS.TL) / 0.5);
+  if (split > 0.01) {
+    const my = box.y + box.h - 1, mx = box.x + 0.5 * bw;
+    pushFill([[box.x + 1, box.y + 1], [mx - 1, box.y + 1], [mx - 1, my], [box.x + 1, my]], [C_BR[0], C_BR[1], C_BR[2], 0.060 * split]);
+    pushFill([[mx + 1, box.y + 1], [box.x + box.w - 1, box.y + 1], [box.x + box.w - 1, my], [mx + 1, my]], [C_IV[0], C_IV[1], C_IV[2], 0.045 * split]);
+  }
+  const midX = box.x + 0.5 * bw;
+  const openFull = (GS.phase === 'mix') || (GS.manual === 1);
+  const mid = A / 2;
+  const doorY0 = box.y + (mid - GAS_DOORH) * sc, doorY1 = box.y + (mid + GAS_DOORH) * sc;
+  if (openFull) {
+    const st = 0.070 * sc;
+    pushSeg(midX, box.y, midX, box.y + st, [C_IV[0], C_IV[1], C_IV[2], 0.24], 1.4);
+    pushSeg(midX, box.y + box.h - st, midX, box.y + box.h, [C_IV[0], C_IV[1], C_IV[2], 0.24], 1.4);
+  } else {
+    pushSeg(midX, box.y, midX, doorY0, [C_IV[0], C_IV[1], C_IV[2], 0.36], 1.6);
+    pushSeg(midX, doorY1, midX, box.y + box.h, [C_IV[0], C_IV[1], C_IV[2], 0.36], 1.6);
+    const da = clamp01(GS.doorAmt);
+    pushSeg(midX, doorY0, midX, doorY1, [C_IV[0], C_IV[1], C_IV[2], 0.30 * (1 - da)], 1.2);
+    if (da > 0.02) {
+      pushSeg(midX - 3.5, doorY0, midX + 3.5, doorY0, [C_BR[0], C_BR[1], C_BR[2], 0.90 * da], 1.8);
+      pushSeg(midX - 3.5, doorY1, midX + 3.5, doorY1, [C_BR[0], C_BR[1], C_BR[2], 0.90 * da], 1.8);
+      /* the sliding leaves part from the middle */
+      const half = (GAS_DOORH - 0.006) * sc * da;
+      pushSeg(midX, doorY0, midX, doorY0 + half, [C_BR[0], C_BR[1], C_BR[2], 0.55 * da], 1.2);
+      pushSeg(midX, doorY1, midX, doorY1 - half, [C_BR[0], C_BR[1], C_BR[2], 0.55 * da], 1.2);
+    }
+    if (GS.doorFlash > 0.02) pushSeg(midX, doorY0, midX, doorY1, [C_IV[0], C_IV[1], C_IV[2], 0.50 * GS.doorFlash], 2.8);
+  }
+  /* particles: fast = ivory, slow = bronze (threshold v*) */
+  const rpx = clamp(GAS_RP * sc, 1.5, 6.4);
+  const vs = GS.vs;
+  for (let i = 0; i < GAS_N; i++) {
+    const px = box.x + GS.x[i] * bw, py = box.y + GS.y[i] * sc;
+    const sp = Math.hypot(GS.vx[i], GS.vy[i]);
+    if (sp >= vs) pushDot(px, py, rpx, [C_IV[0], C_IV[1], C_IV[2], 0.94]);
+    else pushDot(px, py, rpx * 0.86, [C_BR[0], C_BR[1], C_BR[2], 0.74]);
+  }
+  return box;
+}
+
+/* ERASURE: the 16-bit demon register and the heat that leaves it */
+function sceneErasure() {
+  const box = sceneGas();
+  const rg = erRegisterGeom(), s = L.sz;
+  const C_IV = [0.925, 0.906, 0.859], C_BR = [0.776, 0.616, 0.42], C_SL = [0.42, 0.42, 0.46];
+  const ef = clamp01(ER.eraseFlash);
+  for (let idx = 0; idx < REG.cap; idx++) {
+    const row = Math.floor(idx / rg.cols), col = idx % rg.cols;
+    const x = rg.x + col * rg.cw + 1, y = rg.y + row * (rg.ch + rg.rowGap), w = rg.cw - 2, h = rg.ch;
+    const filled = idx < REG.n;
+    const fl = filled ? clamp01(REG.flash[idx]) : 0;
+    const val = filled ? REG.bits[idx] : 0;
+    /* outline */
+    pushPoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], [C_IV[0], C_IV[1], C_IV[2], filled ? 0.34 : 0.13], 1.0);
+    if (filled) {
+      const colr = val ? C_IV : C_SL;
+      const a = (val ? 0.16 : 0.14) + 0.45 * fl;
+      pushFill([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], [colr[0], colr[1], colr[2], Math.min(0.8, a)]);
+    }
+    if (ef > 0.02) pushPoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], [C_BR[0], C_BR[1], C_BR[2], 0.8 * ef], 1.2);
+  }
+  /* heat rings leaving the register toward the bath */
+  const hcy = rg.y + rg.totalH + Math.max(14, (L.sy + s - (rg.y + rg.totalH)) * 0.52);
+  for (let i = 0; i < ER.rings.length; i++) {
+    const ring = ER.rings[i], life = clamp01(ring.life);
+    const R = (1 - life) * 0.30 * s + 0.025 * s;
+    pushCircle(L.cx, hcy, R, [C_BR[0], C_BR[1], C_BR[2], 0.55 * life], 1.5);
+    pushCircle(L.cx, hcy, R * 0.72, [C_IV[0], C_IV[1], C_IV[2], 0.28 * life], 1.0);
+  }
+  ER._heatY = hcy;
+  return box;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RATCHET scene — paddle wheel (T₁), ratchet gear + pawl (T₂), the load W
+   ═══════════════════════════════════════════════════════════════════════ */
+function sceneRatchet() {
+  const g = ratGeom(), sq = g.sq, ox = g.ox, oy = g.oy;
+  const X = (u) => ox + u * sq, Y = (u) => oy + u * sq;
+  const C_IV = [0.925, 0.906, 0.859], C_BR = [0.776, 0.616, 0.42], C_SL = [0.60, 0.60, 0.63];
+  const th = RT.theta + RT.jit;
+  /* chambers */
+  pushPoly([[X(g.l.x0), Y(g.l.y0)], [X(g.l.x1), Y(g.l.y0)], [X(g.l.x1), Y(g.l.y1)], [X(g.l.x0), Y(g.l.y1)], [X(g.l.x0), Y(g.l.y0)]], [C_IV[0], C_IV[1], C_IV[2], 0.14], 1.0);
+  pushPoly([[X(g.r.x0), Y(g.r.y0)], [X(g.r.x1), Y(g.r.y0)], [X(g.r.x1), Y(g.r.y1)], [X(g.r.x0), Y(g.r.y1)], [X(g.r.x0), Y(g.r.y0)]], [C_IV[0], C_IV[1], C_IV[2], 0.14], 1.0);
+  /* axle across the gap */
+  pushSeg(X(g.l.x1), Y(g.axY), X(g.r.x0), Y(g.axY), [C_IV[0], C_IV[1], C_IV[2], 0.30], 1.6);
+  /* drum (string spool) */
+  pushCircle(X(g.ax), Y(g.axY), g.drum * sq, [C_IV[0], C_IV[1], C_IV[2], 0.50], 1.3);
+  for (let k = 0; k < 4; k++) {
+    const a = th * 0.5 + k * PI / 2;
+    pushSeg(X(g.ax) + Math.cos(a) * g.drum * sq * 0.25, Y(g.axY) - Math.sin(a) * g.drum * sq * 0.25,
+      X(g.ax) + Math.cos(a) * g.drum * sq * 0.92, Y(g.axY) - Math.sin(a) * g.drum * sq * 0.92, [C_IV[0], C_IV[1], C_IV[2], 0.45], 1.0);
+  }
+  /* the string and the hanging weight */
+  const frac = ((RT.theta / RT_HOIST) % 1 + 1) % 1;
+  const wy = lerp(g.wgt.yLow, g.wgt.yHigh, frac);
+  const wx = g.wgt.x, ww = g.wgt.w, wh = g.wgt.h;
+  pushSeg(X(g.ax + g.drum), Y(g.axY), X(wx), Y(wy), [C_IV[0], C_IV[1], C_IV[2], 0.46], 1.1);
+  pushPoly([[X(wx - ww / 2), Y(wy)], [X(wx + ww / 2), Y(wy)], [X(wx + ww / 2), Y(wy + wh)], [X(wx - ww / 2), Y(wy + wh)], [X(wx - ww / 2), Y(wy)]], [C_IV[0], C_IV[1], C_IV[2], 0.62], 1.4);
+  /* hatch on the weight */
+  for (let k = 1; k < 4; k++) pushSeg(X(wx - ww / 2) + (X(wx + ww / 2) - X(wx - ww / 2)) * k / 4, Y(wy + 0.012), X(wx - ww / 2) + (X(wx + ww / 2) - X(wx - ww / 2)) * k / 4, Y(wy + wh - 0.012), [C_IV[0], C_IV[1], C_IV[2], 0.16], 0.8);
+  if (RT.hoistFlash > 0.02) pushCircle(X(wx), Y(wy + wh / 2), (0.06 + 0.10 * (1 - RT.hoistFlash)) * sq, [C_BR[0], C_BR[1], C_BR[2], 0.5 * RT.hoistFlash], 1.3);
+  /* bath particles in the left chamber */
+  const pr = clamp(0.0075 * sq, 1.5, 4.0);
+  for (let i = 0; i < RT_NGAS; i++) {
+    const sp = Math.hypot(RT.gvx[i], RT.gvy[i]);
+    const rad = pr * clamp(0.65 + sp * 1.4, 0.7, 1.5);
+    pushDot(X(RT.gx[i]), Y(RT.gy[i]), rad, [C_IV[0], C_IV[1], C_IV[2], 0.52 + 0.35 * clamp01(sp * 2.2)]);
+  }
+  /* paddle wheel: 8 vanes on the axle */
+  const pcx = X(g.pcx), pcy = Y(g.pcy), pR = g.pR * sq;
+  pushCircle(pcx, pcy, pR, [C_IV[0], C_IV[1], C_IV[2], 0.12], 1.0);
+  for (let k = 0; k < 8; k++) {
+    const a = th + k * PI / 4;
+    pushSeg(pcx + Math.cos(a) * 0.030 * sq, pcy - Math.sin(a) * 0.030 * sq, pcx + Math.cos(a) * pR * 0.94, pcy - Math.sin(a) * pR * 0.94, [C_IV[0], C_IV[1], C_IV[2], 0.62], 2.2);
+    pushDot(pcx + Math.cos(a) * pR * 0.94, pcy - Math.sin(a) * pR * 0.94, clamp(pR * 0.022, 1.2, 2.6), [C_IV[0], C_IV[1], C_IV[2], 0.62]);
+  }
+  pushDot(pcx, pcy, clamp(pR * 0.11, 2.2, 5.0), [C_IV[0], C_IV[1], C_IV[2], 0.85]);
+  /* ratchet gear: 12 sawteeth (ramp rises smoothly for forward CCW turns, cliff blocks backward) */
+  const rcx = X(g.rcx), rcy = Y(g.rcy), rR = g.rR * sq, rB = 0.80 * rR;
+  const pts = [];
+  for (let k = 0; k < RT_TEETH; k++) {
+    const a0 = th + (k + 0.15) * RT_DTH, a1 = a0 + RT_DTH;
+    pts.push([rcx + Math.cos(a0) * rR, rcy - Math.sin(a0) * rR]);
+    pts.push([rcx + Math.cos(a1) * rB, rcy - Math.sin(a1) * rB]);
+  }
+  pts.push(pts[0]);
+  pushPoly(pts, [C_IV[0], C_IV[1], C_IV[2], 0.66], 1.4);
+  pushCircle(rcx, rcy, rR * 0.32, [C_IV[0], C_IV[1], C_IV[2], 0.20], 1.0);
+  pushDot(rcx, rcy, clamp(rR * 0.085, 1.8, 4.0), [C_IV[0], C_IV[1], C_IV[2], 0.78]);
+  if (RT.flash > 0.02) {
+    /* pawl-click burst at the contact point */
+    const a = g.pawl.ang;
+    const cxp = rcx + Math.cos(a) * rR * 1.02, cyp = rcy - Math.sin(a) * rR * 1.02;
+    const rr = (0.02 + 0.05 * (1 - RT.flash)) * sq;
+    pushCircle(cxp, cyp, rr, [C_BR[0], C_BR[1], C_BR[2], 0.55 * RT.flash], 1.3);
+  }
+  /* pawl — colour follows the pawl bath T₂, lifted briefly on backward slips */
+  const wt = clamp01((RT.T2 - 0.45) / 0.75);
+  const pcol = [lerp(C_BR[0], C_IV[0], wt), lerp(C_BR[1], C_IV[1], wt), lerp(C_BR[2], C_IV[2], wt), 0.86];
+  const px0 = X(g.pawl.x), py0 = Y(g.pawl.y);
+  const tipR = rR * g.pawl.reach;
+  const tx = rcx + Math.cos(g.pawl.ang) * tipR, ty = rcy - Math.sin(g.pawl.ang) * tipR;
+  const lift = clamp01(RT.pawlLift);
+  const al = -0.22 * lift - 0.05;
+  const vx = tx - px0, vy = ty - py0;
+  const t2x = px0 + vx * Math.cos(al) - vy * Math.sin(al), t2y = py0 + vx * Math.sin(al) + vy * Math.cos(al);
+  pushSeg(px0, py0, t2x, t2y, pcol, 2.4);
+  pushDot(px0, py0, clamp(sq * 0.006, 1.6, 3.4), pcol);
+  pushDot(t2x, t2y, clamp(sq * 0.0045, 1.3, 2.8), pcol);
+  /* warm glow of the hot bath (paddle chamber) when T₁ > T₂ */
+  if (RT.T2 < RT.T1) {
+    const warm = clamp01((RT.T1 - RT.T2) / 0.6);
+    pushCircle(pcx, pcy, pR * 1.02, [C_BR[0], C_BR[1], C_BR[2], 0.16 * warm], 1.0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — DEMON · TEMPERATURES
+   ═══════════════════════════════════════════════════════════════════════ */
+function drawHistTrace(ctx, q, arr, yOf, col, w, dash) {
+  const n = HS.fill, H = HIST_MAX;
+  if (n < 2) return;
+  ctx.beginPath();
+  for (let k = 0; k < n; k++) {
+    const idx = (HS.head - n + k + H * 2) % H;
+    const x = q.x + q.w * (1 - (n - 1 - k) / (H - 1));
+    const y = yOf(arr[idx]);
+    if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  if (dash) ctx.setLineDash(dash); else ctx.setLineDash([]);
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+  const li = (HS.head - 1 + H) % H;
+  dot(ctx, q.x + q.w, yOf(arr[li]), w > 1.1 ? 2.2 : 1.8, col);
+}
+function panelTemperatures(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'TEMPERATURES', 'T_L ' + GS.TL.toFixed(2) + ' · T_R ' + GS.TR.toFixed(2));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 30) return;
+  const yMin = 0.35, yMax = 1.75;
+  const lx = compact ? 15 : 20, bx = compact ? 8 : 13;
+  const q = { x: p.x + lx, y: p.y + (compact ? 4 : 7), w: p.w - lx - 4, h: p.h - (compact ? 4 : 7) - bx - 1 };
+  if (q.h < 8) return;
+  const yOf = (v) => q.y + q.h - (clamp(v, yMin, yMax) - yMin) / (yMax - yMin) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, yOf(1), q.x + q.w, yOf(1), 'rgba(236,231,219,.20)', 1);
+  /* shade the region between the two curves very lightly: hot above, cold below is visible by colour alone */
+  drawHistTrace(ctx, q, HS.TR, yOf, 'rgba(236,231,219,.86)', compact ? 1.0 : 1.25);
+  drawHistTrace(ctx, q, HS.TL, yOf, 'rgba(198,157,107,.92)', compact ? 1.0 : 1.25);
+  if (!compact) {
+    tmono(ctx, '1.5', q.x - 3, yOf(1.5) + 2, 5.8, INK4, 'right');
+    tmono(ctx, '1.0', q.x - 3, yOf(1.0) + 2, 5.8, INK4, 'right');
+    tmono(ctx, '0.5', q.x - 3, yOf(0.5) + 2, 5.8, INK4, 'right');
+    dot(ctx, q.x + 3, q.y + 8, 1.8, 'rgba(236,231,219,.86)');
+    tmono(ctx, 'T_R', q.x + 8, q.y + 10, 6.0, INK2, 'left');
+    dot(ctx, q.x + 33, q.y + 8, 1.8, 'rgba(198,157,107,.92)');
+    tmono(ctx, 'T_L', q.x + 38, q.y + 10, 6.0, INK2, 'left');
+    tmono(ctx, '최근 30 s', q.x + q.w - 1, q.y + q.h + 10, 6.0, INK4, 'right');
+    tmono(ctx, 'T = k_B⁻¹⟨E⟩', q.x + 1, q.y + q.h + 10, 6.0, INK4, 'left');
+  } else {
+    tmono(ctx, '1.0', q.x - 3, yOf(1.0) + 2, 5.4, INK4, 'right');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — DEMON · CHAMBER ENTROPY (ΔS_gas trace + the bit register)
+   ═══════════════════════════════════════════════════════════════════════ */
+function drawBitStrip(ctx, x, y, w, h, cap) {
+  const cw = w / cap;
+  for (let i = 0; i < cap; i++) {
+    const cx = x + i * cw + 1, cwid = cw - 2;
+    const filled = i < REG.n;
+    ctx.strokeStyle = filled ? 'rgba(236,231,219,.42)' : 'rgba(236,231,219,.14)';
+    ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.strokeRect(Math.round(cx) + 0.5, Math.round(y) + 0.5, Math.round(cwid) - 1, Math.round(h) - 1);
+    if (filled) {
+      const val = REG.bits[i], fl = clamp01(REG.flash[i]);
+      ctx.fillStyle = val ? 'rgba(236,231,219,' + (0.16 + 0.45 * fl).toFixed(3) + ')' : 'rgba(106,104,110,' + (0.20 + 0.45 * fl).toFixed(3) + ')';
+      ctx.fillRect(cx, y, cwid, h);
+      const fs = Math.min(h * 0.62, cw * 0.62);
+      ctx.font = '500 ' + fs.toFixed(1) + 'px ' + MONO;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = val ? 'rgba(236,231,219,.96)' : 'rgba(198,157,107,.80)';
+      ctx.fillText(val ? '1' : '0', cx + cwid / 2, y + h / 2 + fs * 0.06);
+    }
+  }
+  ctx.textBaseline = 'alphabetic';
+}
+function panelChamberEntropy(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'CHAMBER ENTROPY', 'ΔS ' + signed(GS.dS, 2) + ' k_B · MEM ' + REG.n + '/' + REG.cap);
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 30) return;
+  const stripH = compact ? 16 : 22, stripGap = compact ? 5 : 8;
+  const q = { x: p.x + (compact ? 15 : 20), y: p.y + (compact ? 3 : 5), w: p.w - (compact ? 15 : 20) - 4, h: p.h - (compact ? 3 : 5) - stripH - stripGap };
+  if (q.h < 10) return;
+  let lo = 0;
+  for (let k = 0; k < HS.fill; k++) { const idx = (HS.head - 1 - k + HS.fill * 2) % HIST_MAX; if (HS.dSg[idx] < lo) lo = HS.dSg[idx]; }
+  const yMin = Math.min(-2.5, lo * 1.12), yMax = 0.4;
+  const yOf = (v) => q.y + q.h - (clamp(v, yMin, yMax) - yMin) / (yMax - yMin) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, yOf(0), q.x + q.w, yOf(0), 'rgba(236,231,219,.22)', 1);
+  drawHistTrace(ctx, q, HS.dSg, yOf, 'rgba(198,157,107,.94)', compact ? 1.0 : 1.3);
+  if (!compact) {
+    tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.8, INK4, 'right');
+    if (yMin < -5) tmono(ctx, minus(Math.round(yMin * 10) / 10, 0), q.x - 3, q.y + q.h + 2, 5.8, INK4, 'right');
+    if (yMin < -5) tmono(ctx, minus(Math.round(yMin * 5) / 10, 1), q.x - 3, yOf(yMin / 2) + 2, 5.8, INK4, 'right');
+    tmono(ctx, 'ΔS_gas(t) · 최근 30 s', q.x + 2, q.y + 9, 6.0, INK4, 'left');
+  }
+  /* the bit register strip */
+  const sy = p.y + p.h - stripH;
+  if (!compact) tmono(ctx, 'DEMON MEMORY', p.x + 1, sy - 4, 5.8, INK3, 'left');
+  tmono(ctx, REG.n + ' / ' + REG.cap + ' bit', p.x + p.w - 1, sy - 4, 5.8, INK2, 'right');
+  drawBitStrip(ctx, p.x, sy, p.w, stripH, REG.cap);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — ERASURE · SECOND LAW BUDGET
+   ═══════════════════════════════════════════════════════════════════════ */
+function panelSecondLaw(ctx, r) {
+  const compact = r.h < 150;
+  const dSg = ER.dSg, dSe = ER.dSe, dSt = ER.dSt;
+  const in0 = panelHead(ctx, r, 'SECOND LAW BUDGET', 'ΔS_total ' + signed(dSt, 2) + ' k_B');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 24) return;
+  const M = Math.max(4.0, Math.max(Math.abs(dSg), Math.abs(dSe), Math.abs(dSt)) * 1.05);
+  const rows = 3, rowH = compact ? Math.min(11, (p.h - 2) / 3) : 12, rowGap = compact ? Math.min(3, (p.h - 2 - rows * rowH) / 2) : 5;
+  const labW = compact ? 44 : 50, valW = compact ? 44 : 52;
+  const bx0 = p.x + labW, bx1 = p.x + p.w - valW, bz = bx0 + (bx1 - bx0) * 0.42;
+  const negW = bz - bx0, posW = bx1 - bz;
+  const label = ['ΔS_gas', 'ΔS_erase', 'ΔS_total'];
+  const vals = [dSg, dSe, dSt];
+  const cols = ['rgba(198,157,107,.92)', 'rgba(236,231,219,.86)', 'rgba(236,231,219,.96)'];
+  for (let i = 0; i < 3; i++) {
+    const y = p.y + 2 + i * (rowH + rowGap);
+    tmono(ctx, label[i], p.x + 1, y + rowH - 2, compact ? 5.8 : 6.4, i === 2 ? INK1 : INK3, 'left');
+    /* zero axis */
+    hline(ctx, bz, y, bz, y + rowH, 'rgba(236,231,219,.28)', 1);
+    const v = vals[i];
+    if (i < 2) {
+      if (v < 0) { const wpx = Math.min(negW, -v / M * negW); ctx.fillStyle = cols[i]; ctx.globalAlpha = 0.86; ctx.fillRect(bz - wpx, y + 1, wpx, rowH - 2); ctx.globalAlpha = 1; }
+      else { const wpx = Math.min(posW, v / M * posW); ctx.fillStyle = cols[i]; ctx.globalAlpha = 0.86; ctx.fillRect(bz, y + 1, wpx, rowH - 2); ctx.globalAlpha = 1; }
+    } else {
+      const wpx = Math.min(posW, Math.abs(v) / M * posW);
+      if (v >= 0) { ctx.fillStyle = cols[i]; ctx.globalAlpha = 0.95; ctx.fillRect(bz, y + 1, wpx, rowH - 2); ctx.globalAlpha = 1; }
+      else { ctx.fillStyle = 'rgba(198,157,107,.9)'; ctx.fillRect(bz - Math.min(negW, -v / M * negW), y + 1, Math.min(negW, -v / M * negW), rowH - 2); }
+    }
+    tmono(ctx, signed(v, 2), p.x + p.w - 1, y + rowH - 2, compact ? 5.8 : 6.4, i === 2 ? 'rgba(236,231,219,.98)' : INK2, 'right');
+  }
+  if (compact) return;
+  /* cumulative traces below the bars */
+  const ty = p.y + 2 + rows * rowH + (rows - 1) * rowGap + 8;
+  const q = { x: p.x + 20, y: ty, w: p.w - 24, h: p.y + p.h - ty - 13 };
+  if (q.h < 16) return;
+  let hi = 1, lo = -1;
+  for (let k = 0; k < HS.fill; k++) {
+    const idx = (HS.head - 1 - k + HS.fill * 2) % HIST_MAX;
+    if (HS.dSt[idx] > hi) hi = HS.dSt[idx];
+    if (HS.dSe[idx] > hi) hi = HS.dSe[idx];
+    if (HS.dSg[idx] < lo) lo = HS.dSg[idx];
+  }
+  hi = Math.ceil((hi + 0.4) * 2) / 2; lo = Math.floor((lo - 0.4) * 2) / 2;
+  const yOf = (v) => q.y + q.h - (clamp(v, lo, hi) - lo) / (hi - lo) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, yOf(0), q.x + q.w, yOf(0), 'rgba(236,231,219,.20)', 1);
+  drawHistTrace(ctx, q, HS.dSe, yOf, 'rgba(180,174,164,.70)', 1.0, [2.5, 2.5]);
+  drawHistTrace(ctx, q, HS.dSt, yOf, 'rgba(236,231,219,.90)', 1.3);
+  drawHistTrace(ctx, q, HS.dSg, yOf, 'rgba(198,157,107,.94)', 1.2);
+  tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.8, INK4, 'right');
+  tmono(ctx, '+' + hi.toFixed(1), q.x - 3, yOf(hi) + 5, 5.8, INK4, 'right');
+  tmono(ctx, minus(lo, 1), q.x - 3, yOf(lo) + 1, 5.8, INK4, 'right');
+  tmono(ctx, '누적 · 최근 30 s', q.x + 2, q.y + 8, 5.8, INK4, 'left');
+  tmono(ctx, 'ΔS_total ≥ 0', q.x + q.w - 1, q.y + 8, 5.8, INK3, 'right');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — ERASURE · HEAT PER BIT (histogram of Q, all ≥ k_B T ln 2)
+   ═══════════════════════════════════════════════════════════════════════ */
+function panelHeatPerBit(ctx, r) {
+  const compact = r.h < 150;
+  const thr = ER.T * LN2;
+  const in0 = panelHead(ctx, r, 'HEAT PER BIT', 'Q ≥ k_B T ln 2 = ' + thr.toFixed(2) + ' · n ' + ER.samples.length);
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 26) return;
+  const SM = ER.samples, n = SM.length;
+  let mx = 1;
+  for (let i = 0; i < n; i++) if (SM[i] > mx) mx = SM[i];
+  const EMAX = Math.min(10, Math.max(3.8, Math.max(thr * 3.0, mx * 1.06)));
+  const NB = compact ? 24 : 30;
+  const bx = compact ? 8 : 11, by = compact ? 5 : 8, bbot = compact ? 9 : 13;
+  const q = { x: p.x + bx, y: p.y + by, w: p.w - bx - 4, h: p.h - by - bbot - 1 };
+  if (q.h < 12) return;
+  const bins = new Array(NB).fill(0);
+  for (let i = 0; i < n; i++) { const b = Math.floor(SM[i] / EMAX * NB); if (b >= 0 && b < NB) bins[b]++; }
+  let bmax = 1; for (let i = 0; i < NB; i++) if (bins[i] > bmax) bmax = bins[i];
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  const bw = q.w / NB;
+  for (let i = 0; i < NB; i++) {
+    if (!bins[i]) continue;
+    const hh = (bins[i] / bmax) * (q.h - 4);
+    const x = q.x + i * bw + 0.5;
+    ctx.fillStyle = 'rgba(236,231,219,.62)';
+    ctx.fillRect(x, q.y + q.h - hh, Math.max(1, bw - 1.2), hh);
+  }
+  /* threshold line k_B T ln 2 */
+  const xT = q.x + clamp(thr / EMAX, 0, 1) * q.w;
+  hline(ctx, xT, q.y, xT, q.y + q.h, 'rgba(198,157,107,.92)', 1.4);
+  /* mean */
+  if (n > 0) {
+    let sum = 0; for (let i = 0; i < n; i++) sum += SM[i];
+    const mean = sum / n;
+    const xM = q.x + clamp(mean / EMAX, 0, 1) * q.w;
+    ctx.save(); ctx.setLineDash([2, 2]); hline(ctx, xM, q.y + 2, xM, q.y + q.h, 'rgba(180,174,164,.55)', 1); ctx.restore();
+  }
+  tmono(ctx, 'k_BT ln 2', xT + (xT > q.x + q.w * 0.72 ? -3 : 3), q.y + 9, compact ? 5.4 : 6.0, 'rgba(198,157,107,.95)', xT > q.x + q.w * 0.72 ? 'right' : 'left');
+  tmono(ctx, '0', q.x, q.y + q.h + (compact ? 8 : 10), 5.8, INK4, 'center');
+  tmono(ctx, EMAX.toFixed(1) + ' k_B T₀', q.x + q.w, q.y + q.h + (compact ? 8 : 10), 5.8, INK4, 'right');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — RATCHET · NET ROTATION
+   ═══════════════════════════════════════════════════════════════════════ */
+function panelNetRotation(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'NET ROTATION', 'ω̄ ' + signed(RT.omegaShow, 2) + ' rad/s');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 30) return;
+  const lx = compact ? 15 : 20, bx = compact ? 8 : 13;
+  const q = { x: p.x + lx, y: p.y + (compact ? 4 : 7), w: p.w - lx - 4, h: p.h - (compact ? 4 : 7) - bx - 1 };
+  if (q.h < 8) return;
+  const n = RT.fill, H = HIST_MAX;
+  let a = 1.0;
+  for (let k = 0; k < n; k++) { const idx = (RT.head - 1 - k + H * 2) % H; const v = Math.abs(RT.hist[idx]); if (v > a) a = v; }
+  a *= 1.12;
+  const yOf = (v) => q.y + q.h - (clamp(v, -a, a) + a) / (2 * a) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, yOf(0), q.x + q.w, yOf(0), 'rgba(236,231,219,.24)', 1);
+  if (n >= 2) {
+    ctx.beginPath();
+    for (let k = 0; k < n; k++) {
+      const idx = (RT.head - n + k + H * 2) % H;
+      const x = q.x + q.w * (1 - (n - 1 - k) / (H - 1));
+      const y = yOf(RT.hist[idx]);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.setLineDash([]); ctx.strokeStyle = 'rgba(236,231,219,.88)'; ctx.lineWidth = compact ? 1.0 : 1.25;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    const li = (RT.head - 1 + H) % H;
+    dot(ctx, q.x + q.w, yOf(RT.hist[li]), compact ? 1.8 : 2.3, 'rgba(236,231,219,.97)');
+  }
+  if (!compact) {
+    tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.8, INK4, 'right');
+    tmono(ctx, '+' + Math.round(a / DEG) + '°', q.x - 3, q.y + 5, 5.8, INK4, 'right');
+    tmono(ctx, '−' + Math.round(a / DEG) + '°', q.x - 3, q.y + q.h - 1, 5.8, INK4, 'right');
+    tmono(ctx, '앞 ' + RT.fwd + ' · 뒤 ' + RT.bwd + ' 칸', q.x + 2, q.y + 9, 6.0, INK3, 'left');
+    tmono(ctx, 'θ(t) · ' + (RT.theta / TAU).toFixed(2) + ' 회전 · 최근 30 s', q.x + 2, q.y + q.h + 10, 6.0, INK4, 'left');
+  } else {
+    tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.4, INK4, 'right');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS — RATCHET · THERMAL EFFICIENCY
+   ═══════════════════════════════════════════════════════════════════════ */
+function panelEfficiency(ctx, r) {
+  const compact = r.h < 150;
+  const ratio = RT.T2 / RT.T1;
+  const run = rtRunning();
+  const etaS = rtEtaStatic(), car = rtCarnot(), rs = rtRatioStall();
+  const right = run ? ('η ' + etaS.toFixed(2) + ' · Carnot ' + car.toFixed(2)) : (ratio > 1 ? '거꾸로 돈다 · 엔진 아님' : (RT.W > 0 ? '멈춤 — 짐이 무겁다' : '평형 · 알짜 0'));
+  const in0 = panelHead(ctx, r, 'THERMAL EFFICIENCY', right);
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 30) return;
+  const lx = compact ? 15 : 20, bx = compact ? 10 : 16, by = compact ? 5 : 8;
+  const q = { x: p.x + lx, y: p.y + by, w: p.w - lx - 4, h: p.h - by - bx - 1 };
+  if (q.h < 10) return;
+  const rMax = 1.30, eMax = 1.06;
+  const xOf = (v) => q.x + clamp(v, 0, rMax) / rMax * q.w;
+  const yOf = (v) => q.y + q.h - clamp(v, 0, eMax) / eMax * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, xOf(1), q.y, xOf(1), q.y + q.h, 'rgba(236,231,219,.16)', 1);
+  hline(ctx, q.x, yOf(1), q.x + q.w, yOf(1), HAIR_S, 1);
+  /* Carnot line η = 1 − T₂/T₁ */
+  hline(ctx, xOf(0), yOf(1), xOf(1), yOf(0), 'rgba(236,231,219,.72)', 1.4);
+  ctx.save(); ctx.setLineDash([2.5, 2.5]); hline(ctx, xOf(1), yOf(0), xOf(rMax), yOf(0), 'rgba(236,231,219,.30)', 1); ctx.restore();
+  /* operating curve for this load: η = W/(W+ε) while the engine turns (r < r_s), else 0 */
+  ctx.save(); ctx.setLineDash([]);
+  hline(ctx, xOf(0), yOf(etaS), xOf(Math.min(rs, rMax)), yOf(etaS), 'rgba(198,157,107,.95)', 1.7);
+  ctx.setLineDash([2.5, 2.5]);
+  hline(ctx, xOf(rs), yOf(etaS), xOf(rs), yOf(0), 'rgba(198,157,107,.62)', 1.0);
+  if (rs < rMax) hline(ctx, xOf(rs), yOf(0), xOf(rMax), yOf(0), 'rgba(198,157,107,.50)', 1.6);
+  ctx.restore();
+  /* current point */
+  const etaNow = run ? etaS : 0;
+  const cx = xOf(ratio), cy = yOf(etaNow);
+  ctx.save(); ctx.setLineDash([2, 2]);
+  hline(ctx, cx, cy, cx, yOf(0), 'rgba(236,231,219,.34)', 1);
+  hline(ctx, q.x, cy, cx, cy, 'rgba(236,231,219,.26)', 1);
+  ctx.restore();
+  dot(ctx, cx, cy, compact ? 2.6 : 3.2, 'rgba(236,231,219,.98)');
+  if (!compact) {
+    tmono(ctx, '1.0', q.x - 3, yOf(1) + 4, 5.8, INK4, 'right');
+    tmono(ctx, '0.5', q.x - 3, yOf(0.5) + 2, 5.8, INK4, 'right');
+    tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.8, INK4, 'right');
+    tmono(ctx, '0', xOf(0), q.y + q.h + 10, 5.8, INK4, 'center');
+    tmono(ctx, '0.5', xOf(0.5), q.y + q.h + 10, 5.8, INK4, 'center');
+    tmono(ctx, '1.0', xOf(1), q.y + q.h + 10, 5.8, INK4, 'center');
+    tmono(ctx, 'T₂ / T₁', q.x + q.w, q.y + q.h + 10, 5.8, INK3, 'right');
+    tmono(ctx, 'Carnot 1 − T₂/T₁', xOf(0.06), yOf(0.93) + 1, 5.8, 'rgba(236,231,219,.72)', 'left');
+    tmono(ctx, 'η = W/(W+ε)', xOf(0.03), yOf(etaS) - 4, 5.8, 'rgba(198,157,107,.95)', 'left');
+    tmono(ctx, 'r_s ' + rs.toFixed(2), xOf(rs) + 3, yOf(0) - 4, 5.8, 'rgba(198,157,107,.85)', 'left');
+  } else {
+    tmono(ctx, '1', q.x - 3, yOf(1) + 4, 5.4, INK4, 'right');
+    tmono(ctx, '0', q.x - 3, yOf(0) + 2, 5.4, INK4, 'right');
+    tmono(ctx, 'T₂/T₁', q.x + q.w, q.y + q.h + 9, 5.4, INK4, 'right');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   overlay — frame, chip, labels, panels
+   ═══════════════════════════════════════════════════════════════════════ */
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'demon') {
+    const doorWord = GS.manual === 0 ? 'AUTO' : (GS.manual === 1 ? 'OPEN' : 'SHUT');
+    const head = (GS.phase === 'full')
+      ? ('DEMON · MEMORY ' + REG.n + '/' + REG.cap + ' FULL · ' + doorWord)
+      : ('DEMON · T_L ' + GS.TL.toFixed(2) + ' · T_R ' + GS.TR.toFixed(2) + ' · MEM ' + REG.n + '/' + REG.cap + ' · ' + doorWord);
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('DEMON · T_L ' + GS.TL.toFixed(2) + ' T_R ' + GS.TR.toFixed(2)) : head,
+      small ? null : (GS.phase === 'full' ? '기억이 가득 찼다 — ERASURE 무대로 가서 지우면 그만큼의 열이 난다' : '도깨비가 빠른 입자는 오른쪽으로, 느린 입자는 왼쪽으로 — 문을 누르면 직접 여닫는다'),
+      'rgba(198,157,107,.62)');
+    const box = gasBoxGeom();
+    if (L.sz >= 270) {
+      tmono(ctx, 'COLD · T_L ' + GS.TL.toFixed(2), box.x + 2, box.y + box.h - 8, 6.2, 'rgba(198,157,107,.88)', 'left');
+      tmono(ctx, 'HOT · T_R ' + GS.TR.toFixed(2), box.x + box.w - 2, box.y + box.h - 8, 6.2, 'rgba(236,231,219,.86)', 'right');
+      if (GS.phase === 'sort' && GS.manual === 0) {
+        const ly = box.y + (GS.A / 2 - GAS_DOORH) * box.w - 6;
+        tmono(ctx, 'SHUTTER · v* ' + GS.vs.toFixed(2), box.x + box.w / 2, Math.max(box.y + 10, ly), 5.8, INK3, 'center');
+      } else {
+        tmono(ctx, GS.manual === 1 ? 'DOOR OPEN' : (GS.manual === 2 ? 'DOOR SHUT' : (GS.phase === 'mix' ? 'WALL OPEN' : '')), box.x + box.w / 2, box.y + 12, 5.8, 'rgba(198,157,107,.85)', 'center');
+      }
+    }
+    if (ER.bitFlash > 0.03 && L.sz >= 270) {
+      const bx = box.x + box.w / 2, by = box.y + (GS.A / 2) * box.w;
+      tmono(ctx, ER.bitFlashVal ? '1 · PASS' : '0 · DENY', bx + (ER.bitFlashVal ? 12 : -12), by + (GS.A / 2 < 0.4 ? 14 : -14), 6.0, ER.bitFlashVal ? 'rgba(236,231,219,' + (0.9 * ER.bitFlash).toFixed(2) + ')' : 'rgba(198,157,107,' + (0.9 * ER.bitFlash).toFixed(2) + ')', ER.bitFlashVal ? 'left' : 'right');
+    }
+  } else if (S.mode === 'erasure') {
+    const ph = GS.phase;
+    const phWord = ph === 'sort' ? ('SORT · MEM ' + REG.n + '/' + REG.cap) : (ph === 'full' ? ('FULL — ' + (ER.auto ? '곧 지운다' : '눌러서 지운다')) : (ph === 'erase' ? 'ERASE' : 'MIX'));
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('ERASURE · ' + phWord) : ('ERASURE · T ' + ER.T.toFixed(2) + ' · ' + phWord + ' · ΔS_total ' + signed(ER.dSt, 1)),
+      small ? null : (ph === 'full' ? '기억이 가득 찼다 — ERASE: 16 비트를 지우면 16 k_B T ln 2 의 열이 기체 밖으로 나간다' :
+        (ph === 'erase' ? '지우는 중 — 기록된 비트 하나마다 최소 k_B T ln 2 씩 열이 욕조로 나간다' :
+          (ph === 'mix' ? '벽이 통째로 열려 기체가 다시 섞인다 — 엔트로피가 제자리로 돌아온다' : '기록 한 비트마다 지우기 몫 k_B ln 2 가 장부에 오른다 — 무대를 누르면 바로 지운다'))),
+      'rgba(198,157,107,.62)');
+    const rg = erRegisterGeom(), s = L.sz;
+    /* register label */
+    tmono(ctx, 'DEMON MEMORY', rg.x + 1, rg.y - 5, 6.2, INK3, 'left');
+    tmono(ctx, (ph === 'mix' ? '비어 있음' : (REG.n + ' / ' + REG.cap + ' bit')), rg.x + rg.w - 1, rg.y - 5, 6.2, INK2, 'right');
+    /* digits: live bits and the fading ghosts of the erased bits */
+    const cw = rg.cols === rg.cw ? 0 : rg.cw, fs = Math.min(rg.ch * 0.60, rg.cw * 0.58);
+    for (let idx = 0; idx < REG.cap; idx++) {
+      const row = Math.floor(idx / rg.cols), col = idx % rg.cols;
+      const cx = rg.x + col * rg.cw + rg.cw / 2, cy = rg.y + row * (rg.ch + rg.rowGap) + rg.ch / 2;
+      ctx.font = '500 ' + fs.toFixed(1) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (idx < REG.n) {
+        ctx.fillStyle = REG.bits[idx] ? 'rgba(236,231,219,.96)' : 'rgba(198,157,107,.86)';
+        ctx.fillText(REG.bits[idx] ? '1' : '0', cx, cy + fs * 0.06);
+      } else if (ER.eraseFlash > 0.02 && idx < REG.ghostN) {
+        ctx.fillStyle = 'rgba(236,231,219,' + (0.86 * clamp01(ER.eraseFlash)).toFixed(3) + ')';
+        ctx.fillText(REG.ghost[idx] ? '1' : '0', cx, cy + fs * 0.06);
+      }
+    }
+    ctx.textBaseline = 'alphabetic';
+    /* heat read-out below the register */
+    const hy = ER._heatY || (rg.y + rg.totalH + 0.10 * s);
+    if (ER.eraseFlash > 0.02) {
+      const efa = clamp01(ER.eraseFlash);
+      tkrs(ctx, 'ERASE · ' + ER.lastEraseBits + ' bits', L.cx, hy - 5, Math.max(8, Math.min(13, s * 0.028)), 'rgba(236,231,219,' + (0.95 * efa).toFixed(2) + ')', 'center');
+      tmono(ctx, 'Q = ' + ER.lastEraseQ.toFixed(2) + ' k_B T  =  ' + ER.lastEraseBits + ' × k_B T ln 2', L.cx, hy + 12, Math.max(6.4, Math.min(7.4, s * 0.0165)), 'rgba(198,157,107,' + (0.95 * efa).toFixed(2) + ')', 'center');
+    } else if (L.sz >= 260) {
+      tkrs(ctx, ph === 'mix' ? '기체가 다시 섞인다' : (ph === 'full' ? '기억이 가득 찼다 — 무대를 누르면 지운다' : '한 비트를 지우는 값은 k_B T ln 2'), L.cx, hy - 5, Math.min(11.5, s * 0.024), INK3, 'center');
+      tmono(ctx, 'HEAT → BATH (T ' + ER.T.toFixed(2) + ') · 누적 Q ' + ER.heatCum.toFixed(2) + ' k_B T', L.cx, hy + 12, Math.min(7.0, s * 0.0155), INK4, 'center');
+    } else {
+      tmono(ctx, 'Q → BATH · 누적 ' + ER.heatCum.toFixed(1) + ' k_B T', L.cx, hy + 3, 6.2, INK4, 'center');
+    }
+  } else {
+    const g = ratGeom(), sq = g.sq, X = (u) => g.ox + u * sq, Y = (u) => g.oy + u * sq;
+    const st = rtRunning() ? ('앞 ' + RT.rateF.toFixed(1) + '/s · 뒤 ' + RT.rateB.toFixed(1) + '/s') : (RT.T2 > RT.T1 ? '뜨거운 멈춤쇠 — 거꾸로 돈다' : '평형 — 알짜 회전 0');
+    chip(ctx, L.cx, L.sy + 9, tiny ? ('RATCHET · T₂ ' + RT.T2.toFixed(2) + ' · W ' + RT.W.toFixed(2)) : ('RATCHET · T₁ ' + RT.T1.toFixed(2) + ' · T₂ ' + RT.T2.toFixed(2) + ' · W ' + RT.W.toFixed(2) + ' · ' + st),
+      small ? null : (RT.T2 < RT.T1 ? '왼쪽 paddle 은 T₁, 오른쪽 멈춤쇠는 T₂ — T₂ 가 차가우면 톱니가 한 방향으로만 돌며 짐을 들어 올린다' :
+        (RT.T2 > RT.T1 ? '멈춤쇠가 더 뜨겁다 — 열 요동으로 걸쇠가 들려 바퀴는 뒤로 돈다' : '두 욕조의 온도가 같다 — 톱니는 앞뒤로만 흔들리고 알짜 회전은 0')),
+      'rgba(198,157,107,.62)');
+    if (L.sz >= 260) {
+      tmono(ctx, 'T₁ ' + RT.T1.toFixed(2) + ' · PADDLE', X(g.l.x0) + 2, Y(g.l.y1) - 5, 6.2, 'rgba(198,157,107,.88)', 'left');
+      tmono(ctx, 'T₂ ' + RT.T2.toFixed(2) + ' · PAWL', X(g.r.x1) - 2, Y(g.r.y1) - 5, 6.2, RT.T2 > RT.T1 ? 'rgba(236,231,219,.86)' : 'rgba(198,157,107,.88)', 'right');
+      const frac = ((RT.theta / RT_HOIST) % 1 + 1) % 1;
+      const wy = lerp(g.wgt.yLow, g.wgt.yHigh, frac);
+      tmono(ctx, 'W ' + RT.W.toFixed(2), X(g.wgt.x), Y(wy + g.wgt.h) + 10, 6.0, INK2, 'center');
+      if (RT.hoists > 0) tmono(ctx, 'HOIST ×' + RT.hoists, X(g.ax), Y(g.axY) + g.drum * sq + 11, 5.8, INK4, 'center');
+    }
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'temperatures') panelTemperatures(ctx, p);
+  else if (p.kind === 'chamberentropy') panelChamberEntropy(ctx, p);
+  else if (p.kind === 'secondlaw') panelSecondLaw(ctx, p);
+  else if (p.kind === 'heatperbit') panelHeatPerBit(ctx, p);
+  else if (p.kind === 'netrotation') panelNetRotation(ctx, p);
+  else if (p.kind === 'efficiency') panelEfficiency(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices)
+   ═══════════════════════════════════════════════════════════════════════ */
+const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.045, drone = 0.03;
+      if (S.mode === 'demon' || S.mode === 'erasure') {
+        const split = clamp01(Math.abs(GS.TR - GS.TL) / 0.45), load = clamp01(REG.n / REG.cap);
+        freqs[0] = 110.0; freqs[1] = 165.0; freqs[2] = 220.0; freqs[3] = 277.18;
+        freqs[4] = 330.0; freqs[5] = 440.0; freqs[6] = 220.0 * (1 + 0.030 * load); freqs[7] = 660.0;
+        gains[0] = 0.050; gains[1] = 0.040; gains[2] = 0.030 + 0.030 * split; gains[3] = 0.022 * split;
+        gains[4] = 0.032 * split; gains[5] = 0.016 * split * split; gains[6] = 0.012 + 0.028 * load; gains[7] = 0.012 * split * split * load;
+        pad = 0.036 + 0.032 * split; drone = 0.030;
+      } else {
+        const nrm = clamp((RT.rateF - RT.rateB) / 3.0, -1, 1), an = Math.abs(nrm);
+        freqs[0] = 130.81; freqs[1] = 196.0; freqs[2] = 261.63; freqs[3] = 392.0;
+        freqs[4] = 523.25; freqs[5] = 293.66; freqs[6] = 146.83; freqs[7] = 587.33;
+        gains[0] = 0.050; gains[1] = 0.030 + 0.020 * an; gains[2] = 0.026 + 0.022 * an; gains[3] = 0.020 * an * an;
+        gains[4] = 0.024 * Math.max(0, nrm); gains[5] = 0.024 * Math.max(0, -nrm); gains[6] = 0.022; gains[7] = 0.010 * an * an;
+        pad = 0.038 + 0.022 * an; drone = 0.028;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* simulation → sound hooks (called from the core) */
+function onBitEvent(val) {
+  SND.tick(val ? 0.016 : 0.009, val ? 1040 : 720, 0.045, val ? 0.16 : -0.16);
+}
+function onEraseEvent(bits) {
+  SND.whoosh(0.065, 280, 1500, 0.55);
+  SND.knock(0.045, 110);
+  SND.glass(330, 0.022, 0.7);
+}
+function onHoistEvent() {
+  SND.glass(523.25, 0.028, 0.5);
+  SND.knock(0.028, 140);
+}
+function onRatchetTick(mask) {
+  const cold = clamp01((RT.T1 - RT.T2) / 0.7);
+  if (mask & 1) SND.tick(0.016, 620 + 260 * cold, 0.035, 0.22);
+  if (mask & 2) SND.tick(0.013, 300, 0.04, -0.22);
+}
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const doorBtns = $$('#doorSeg button');
+const capBtns = $$('#capSeg button');
+const t2Btns = $$('#t2Seg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const wRange = $('#wRange'), wVal = $('#wVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnErase = $('#btnErase'), btnAuto = $('#btnAuto'), btnEquil = $('#btnEquil'), btnEngine = $('#btnEngine');
+const doorNote = $('#doorNote'), erNote = $('#erNote'), capNote = $('#capNote'), rtNote = $('#rtNote');
+const timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  demon: {
+    a: '두 방 사이에 작은 문 하나가 있다. 도깨비는 문으로 다가오는 입자의 빠르기를 재어, 빠른 것은 오른쪽으로 느린 것은 왼쪽으로만 지나보낸다. 왼쪽은 차가워지고 오른쪽은 뜨거워진다.',
+    b: '두 방에 100개의 탄성 강체 입자가 들어 있다. 상아빛은 문턱 v* 보다 빠른 입자, 청동빛은 느린 입자다. 입자가 문 구멍에 닿을 때마다 도깨비는 한 번 재고, 그 결과를 기억(기본 16비트)에 한 비트로 적는다 — 1 = 통과, 0 = 돌려보냄. 기체의 엔트로피 ΔS_gas = Σ N_i [ln(N/(2N_i)) + ln T_i] − 기준값 은 두 방이 고르게 섞여 있던 처음(0)에서 얼마나 줄었는지 보여 준다. 무대를 누르면 문이 자동→열림→닫힘으로 바뀐다. 기억이 가득 차면 도깨비는 멈춘다 — ERASURE 무대로 가서 지우면 된다.',
+    bs: '100개의 탄성 입자(상아 = v* 보다 빠름, 청동 = 느림)가 든 두 방. 문 구멍에 닿는 입자마다 도깨비는 한 번 재어 결과를 기억에 한 비트로 적는다(1 통과, 0 거절). ΔS_gas 는 처음 섞여 있던 상태(0)에서 얼마나 줄었는지다. 무대를 누르면 문이 자동→열림→닫힘으로 바뀌고, 기억이 가득 차면 도깨비는 멈춘다 — ERASURE 무대로 가서 지운다.'
+  },
+  erasure: {
+    a: '기억이 가득 찼다. 도깨비가 적어 둔 비트를 지우는 순간, 비트 하나마다 적어도 k_B T ln 2 의 열이 기체 밖으로 빠져나간다.',
+    b: '기록된 비트 하나는 지우기 몫 k_B ln 2 를 장부에 올린다 — ΔS_erase = 기록한 비트 수 × ln 2. 기체가 잃은 ΔS_gas 는 비트 하나가 품을 수 있는 ln 2 를 넘지 못하므로 ΔS_total = ΔS_gas + ΔS_erase 는 언제나 0 이상이다. 기억이 가득 차면(또는 무대를 누르면) 비트가 지워지며, 비트마다 Q ≥ k_B T ln 2 의 열이 욕조로 나간다 — 아래 히스토그램이 지금까지 지운 비트들의 열 Q 다. 지운 뒤 벽이 통째로 열려 기체가 다시 섞이면 도깨비가 새로 재기 시작한다. 주 슬라이더 T 는 지우기 온도다.',
+    bs: '기록한 비트 하나가 지우기 몫 k_B ln 2 를 장부에 올린다(ΔS_erase). 기체가 잃은 ΔS_gas 는 비트가 품을 수 있는 ln 2 를 넘지 못하므로 ΔS_total = ΔS_gas + ΔS_erase ≥ 0. 가득 차거나 무대를 누르면 비트가 지워지며 비트마다 Q ≥ k_B T ln 2 의 열이 욕조로 나간다 — 아래 히스토그램이 그 Q 다. 지운 뒤 벽이 열려 다시 섞이면 처음부터 다시 잰다. 주 슬라이더 T 는 지우기 온도.'
+  },
+  ratchet: {
+    a: '열평형에서는 돌지 않는 톱니. 두 욕조의 온도가 같으면 바퀴는 앞뒤로 조금씩 흔들리기만 한다. 한쪽이 차가워지는 순간, 톱니는 한 방향으로만 돌며 짐을 들어 올린다.',
+    b: '왼쪽 paddle 바퀴는 T₁ = 1.00 욕조에, 오른쪽 12니 톱니바퀴와 멈춤쇠는 T₂ 욕조에 닿아 있다. 톱니는 앞으로는 완만한 비탈이라 밀고 올라가지만, 뒤로는 깎아지른 면이라 멈춤쇠가 T₂ 의 열 요동으로 들려야만 미끄러진다. 한 칸 앞으로 ν₀ exp(−(ε+W)/T₁), 뒤로 ν₀ exp(−ε/T₂). T₂ = T₁ 이고 짐 W = 0 이면 두 비율이 같아 알짜 회전은 0, 앞뒤 요동만 남는다. T₂ < T₁ 이면 바퀴가 짐을 들어 올리고, 효율 η = W/(W+ε) 는 멈춤 하중 W_s = ε(T₁/T₂ − 1) 에서 카르노 1 − T₂/T₁ 에 닿는다. T₂ > T₁ 이면 거꾸로 돈다.',
+    bs: '왼쪽 paddle 은 T₁ = 1.00, 오른쪽 톱니와 멈춤쇠는 T₂. 앞으로는 ν₀ exp(−(ε+W)/T₁), 뒤로는 멈춤쇠가 T₂ 의 열 요동으로 들릴 때 ν₀ exp(−ε/T₂). T₂ = T₁, W = 0 이면 알짜 회전은 0 — 앞뒤 요동만 남는다. T₂ < T₁ 이면 짐을 들어 올리고 효율 η = W/(W+ε) 는 멈춤 하중에서 카르노 1 − T₂/T₁ 에 닿는다. T₂ > T₁ 이면 거꾸로 돈다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 상아빛은 빠른(뜨거운) 쪽, 청동빛은 느린(차가운) 쪽이다. ' +
+  '<b>DEMON</b> — N = 100 탄성 강체 원판(반지름 0.0105, 상자 너비 1), 처음 T = 1 인 2D 맥스웰 분포(vx·vy ~ N(0, 0.42²)), 문 구멍 반높이 0.075. 문턱 v* 는 0.28–0.85. 문 구멍에 닿는 입자는 통과 여부와 상관없이 한 비트로 적힌다(1 = 통과, 0 = 돌려보냄). ' +
+  '<b>ERASURE</b> — ΔS_erase = 기록한 비트 수 × ln 2 (누적), ΔS_gas = Σ_i N_i [ln(N/(2N_i)) + ln T_i] − (N/2) ln(T_L0·T_R0) (k_B = 1, nats). 한 비트의 열 Q = k_B T ln 2 ×(1 + ξ), ξ ~ Exp(평균 0.45) — 지우기 온도 T 는 0.30–2.00. 기억 용량 8·16·32비트(바꾸면 판을 새로 시작). 자동 지우기는 가득 찬 뒤 0.55 s 후에 지우고, 그 뒤 벽을 통째로 열어 기체가 섞이면 다시 시작한다. ' +
+  '<b>RATCHET</b> — ε = 1, ν₀ = 16/s, T₁ = 1.00 고정, T₂ 0.25–1.25, 짐 W 0–0.85. 앞 칸 ν₀ exp(−(ε+W)/T₁), 뒤 칸 ν₀ exp(−ε/T₂). 효율 η = W/(W+ε) (앞으로 돌 때), 카르노 1 − T₂/T₁ (T₂ &lt; T₁), 멈춤 하중 W_s = ε(T₁/T₂ − 1), 앞으로 도는 한계 온도비 r_s = ε/(ε+W). ' +
+  '<b>조작</b> — 방향키/휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=demon&amp;vs=0.52 / ?mode=erasure&amp;t=1&amp;cap=16 / ?mode=ratchet&amp;t2=0.6&amp;w=0.3&amp;speed=1&amp;flow=0&amp;note=0 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const a = c.a, b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = a; noteSub.textContent = b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'demon') {
+    const dw = GS.manual === 0 ? 'AUTO' : (GS.manual === 1 ? 'OPEN' : 'SHUT');
+    if (compact) main = 'T_L <b>' + GS.TL.toFixed(2) + '</b> · T_R <b>' + GS.TR.toFixed(2) + '</b> · ΔS <b>' + minus(GS.dS, 1) + '</b> · <b>' + REG.n + '</b>/' + REG.cap;
+    else main = 'DEMON · N 100 · T_L <b>' + GS.TL.toFixed(2) + '</b> · T_R <b>' + GS.TR.toFixed(2) + '</b> · ΔS_gas <b>' + signed(GS.dS, 2) + '</b> k_B · MEM <b>' + REG.n + '</b>/' + REG.cap + ' · DOOR ' + dw + (GS.phase === 'full' ? ' · FULL' : '');
+    hint = compact ? 'TAP: DOOR' : 'TAP STAGE: DOOR AUTO → OPEN → SHUT';
+  } else if (S.mode === 'erasure') {
+    if (compact) main = 'ΔS_gas <b>' + signed(ER.dSg, 1) + '</b> · erase <b>' + signed(ER.dSe, 1) + '</b> · total <b>' + signed(ER.dSt, 1) + '</b>';
+    else main = 'ERASURE · T <b>' + ER.T.toFixed(2) + '</b> · k_BT ln 2 <b>' + (ER.T * LN2).toFixed(3) + '</b> · ΔS_gas <b>' + signed(ER.dSg, 2) + '</b> · ΔS_erase <b>' + signed(ER.dSe, 2) + '</b> · ΔS_total <b>' + signed(ER.dSt, 2) + '</b> ≥ 0 · Q <b>' + ER.heatCum.toFixed(2) + '</b> · ' + ER.cycles + '회';
+    hint = compact ? 'TAP: ERASE' : 'TAP STAGE: ERASE NOW · SLIDER: ERASE TEMPERATURE T';
+  } else {
+    if (compact) main = 'T₂ <b>' + RT.T2.toFixed(2) + '</b> · ω̄ <b>' + signed(RT.omegaShow, 2) + '</b> rad/s · η ' + (rtRunning() ? rtEtaStatic().toFixed(2) : '0');
+    else main = 'RATCHET · T₁ 1.00 · T₂ <b>' + RT.T2.toFixed(2) + '</b> · W <b>' + RT.W.toFixed(2) + '</b> · f <b>' + RT.rateF.toFixed(2) + '</b>/s · b <b>' + RT.rateB.toFixed(2) + '</b>/s · ω̄ <b>' + signed(RT.omegaShow, 2) + '</b> rad/s · η ' + (rtRunning() ? rtEtaStatic().toFixed(2) : '0') + ' · Carnot ' + rtCarnot().toFixed(2);
+    hint = compact ? 'TAP: POKE' : 'TAP STAGE: POKE THE WHEEL';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'demon') return { v: (GS.vs - VS_MIN) / (VS_MAX - VS_MIN), txt: 'v* ' + GS.vs.toFixed(2), label: 'v* · 빠름/느림 문턱', aria: '빠름/느림 문턱' };
+  if (S.mode === 'erasure') return { v: (ER.T - ER_TMIN) / (ER_TMAX - ER_TMIN), txt: 'T ' + ER.T.toFixed(2), label: 'T · 지우기 온도', aria: '지우기 온도' };
+  return { v: (RT.T2 - RT_T2MIN) / (RT_T2MAX - RT_T2MIN), txt: 'T₂ ' + RT.T2.toFixed(2), label: 'T₂ · 멈춤쇠 온도', aria: '멈춤쇠 온도' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  doorBtns.forEach(b => { const on = (b.dataset.door === (GS.manual === 0 ? 'auto' : (GS.manual === 1 ? 'open' : 'shut'))); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  capBtns.forEach(b => { const on = +b.dataset.cap === REG.cap; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  t2Btns.forEach(b => { const on = Math.abs(+b.dataset.t2 - RT.T2) < 0.004; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = '자동 진행';
+  btnAuto.classList.toggle('is-on', ER.auto);
+  btnAuto.setAttribute('aria-pressed', ER.auto ? 'true' : 'false');
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  wRange.value = String(Math.round(RT.W * 100)); wVal.textContent = RT.W.toFixed(2); setRangeFill(wRange);
+  /* drawer notes */
+  doorNote.innerHTML = '문 상태 — <b>' + (GS.manual === 0 ? '자동 (도깨비)' : (GS.manual === 1 ? '열림' : '닫힘')) + '</b>. 자동이면 문 구멍에 닿는 입자를 재어 왼→오 는 v* 이상(빠름), 오→왼 은 v* 미만(느림)만 통과시킨다. 「열림」은 아무나 지나가게 두어 두 방이 다시 섞이고, 「닫힘」은 문을 막는다. 무대를 눌러도 같은 순서로 바뀐다. 지금 v* = <b>' + GS.vs.toFixed(2) + '</b> — 이보다 빠른 입자가 상아빛, 느린 입자가 청동빛. 기억 <b>' + REG.n + ' / ' + REG.cap + '</b>비트.';
+  erNote.innerHTML = '지금 <b>기록 ' + ER.written + ' 비트 · 지운 비트 ' + ER.erased + ' · ' + ER.cycles + '번 지움</b>. ΔS_erase = 기록한 비트 × ln 2 = <b>' + signed(ER.dSe, 2) + '</b>, ΔS_gas = <b>' + signed(ER.dSg, 2) + '</b>, ΔS_total = <b>' + signed(ER.dSt, 2) + '</b> k_B ≥ 0. 지우기 온도 <b>T ' + ER.T.toFixed(2) + '</b> → 비트당 최소 열 k_B T ln 2 = <b>' + (ER.T * LN2).toFixed(3) + '</b>. 「자동 지우기」를 끄면 가득 찬 뒤 멈춰 서서 누를 때까지 기다린다 — 「지우기」는 차든 말든 지금까지 적힌 비트를 바로 지운다.';
+  capNote.innerHTML = '도깨비의 기억 <b>' + REG.cap + '비트</b> — 문 구멍에 닿는 입자마다 한 비트가 적힌다 (1 통과 / 0 거절). 가득 차면 도깨비는 멈춘다. 용량을 바꾸면 기체와 장부를 처음부터 다시 시작한다.';
+  const thr = ER.T * LN2;
+  rtNote.innerHTML = 'T₂ <b>' + RT.T2.toFixed(2) + '</b> (T₁ 1.00) · 짐 W <b>' + RT.W.toFixed(2) + '</b>. 앞 칸 ν₀ e^{−(ε+W)/T₁} = <b>' + RT.rateF.toFixed(2) + '</b>/s, 뒤 칸 ν₀ e^{−ε/T₂} = <b>' + RT.rateB.toFixed(2) + '</b>/s → 알짜 <b>' + signed(RT.rateF - RT.rateB, 2) + '</b> 칸/s. 효율 η = W/(W+ε) = <b>' + (RT.W > 0 ? rtEtaStatic().toFixed(3) : '0') + '</b>, 카르노 1 − T₂/T₁ = <b>' + rtCarnot().toFixed(3) + '</b>, 멈춤 하중 W_s = <b>' + rtStallW().toFixed(2) + '</b>, 엔진이 앞으로 도는 한계 r_s = T₂/T₁ &lt; <b>' + rtRatioStall().toFixed(2) + '</b>. T₂ 를 1.00 으로, W 를 0 으로 놓으면 알짜 회전이 0 이 된다.';
+  timeNote.textContent = '×1.0 에서 기체 입자는 초당 약 0.35(상자 너비)를 달리고 래칫은 초당 몇 칸씩 딸깍인다. ×2.0 은 두 배로 빠르게, ×0.5 는 천천히 보여 준다.';
+  flowNote.textContent = '자동 진행을 끄면 기체도 래칫도 지금 자리에서 멈춘다 — 멈춰 세워 문 하나, 비트 하나를 들여다보고 다시 켜서 이어 갈 수 있다.';
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function setVs(v) {
+  GS.vs = clamp(isFinite(+v) ? +v : VS_DEF, VS_MIN, VS_MAX);
+  mainVal.textContent = mainInfo().txt; syncMainSlider();
+  return GS.vs;
+}
+function setErT(v) {
+  ER.T = clamp(isFinite(+v) ? +v : ER_TDEF, ER_TMIN, ER_TMAX);
+  mainVal.textContent = mainInfo().txt; syncMainSlider();
+  return ER.T;
+}
+function setCap(c) {
+  c = +c;
+  if (CAP_LIST.indexOf(c) < 0) return REG.cap;
+  if (c === REG.cap) return REG.cap;
+  REG.cap = c;
+  GS.seeds++;
+  gasInit(GS.seed + GS.seeds * 17 + 3);
+  syncUI(); planLayouts();
+  const b = gasBoxGeom(); gasSetA(b.h / b.w);
+  SND.knock(0.03, 170); SND.glass(330, 0.02, 0.35);
+  return REG.cap;
+}
+function setT2(v) {
+  RT.T2 = clamp(isFinite(+v) ? +v : RT_T2DEF, RT_T2MIN, RT_T2MAX);
+  rtRates(); syncUI();
+  return RT.T2;
+}
+function setW(v) {
+  RT.W = clamp(isFinite(+v) ? +v : RT_WDEF, 0, RT_WMAX);
+  rtRates(); syncUI();
+  return RT.W;
+}
+function equil() {
+  RT.T2 = RT.T1; RT.W = 0; rtRates(); rtReset();
+  syncUI(); S.flow = true;
+  SND.glass(330, 0.025, 0.4);
+  S.lastInteract = performance.now();
+  return true;
+}
+function engineOn() {
+  RT.T2 = RT_T2DEF; RT.W = RT_WDEF; rtRates(); rtReset();
+  syncUI(); S.flow = true;
+  SND.glass(440, 0.025, 0.4);
+  S.lastInteract = performance.now();
+  return true;
+}
+function toggleAuto() {
+  ER.auto = !ER.auto; syncUI();
+  SND.tick(0.03, ER.auto ? 660 : 440, 0.06);
+  if (ER.auto && GS.phase === 'full') GS.phaseT = 0;
+  return ER.auto;
+}
+function eraseNow() {
+  if (REG.n <= 0) return false;
+  const ok = doErase();
+  syncUI();
+  return ok;
+}
+function applyMainV(v) {
+  v = clamp01(v);
+  if (S.mode === 'demon') setVs(VS_MIN + v * (VS_MAX - VS_MIN));
+  else if (S.mode === 'erasure') setErT(ER_TMIN + v * (ER_TMAX - ER_TMIN));
+  else setT2(RT_T2MIN + v * (RT_T2MAX - RT_T2MIN));
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta); }
+function syncMainSlider() {
+  mainRange.value = String(Math.round(clamp01(mainInfo().v) * 100));
+  setRangeFill(mainRange);
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+const FLOW_MEM = { demon: true, erasure: true, ratchet: true };
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  FLOW_MEM[S.mode] = S.flow;
+  S.mode = m;
+  S.flow = FLOW_MEM[m] !== false;
+  if (m === 'erasure') S.seenErasure = true;
+  if (m === 'ratchet') S.seenRatchet = true;
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  planLayouts();
+  if (m !== 'ratchet') { const b = gasBoxGeom(); gasSetA(b.h / b.w); }
+  syncUI(); measureUI(); planLayouts();
+  if (m !== 'ratchet') { const b = gasBoxGeom(); gasSetA(b.h / b.w); }
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  if (S.mode === 'ratchet') { rtReset(); }
+  else {
+    GS.seeds++;
+    gasInit(GS.seed + GS.seeds * 17 + 3);
+    const b = gasBoxGeom(); gasSetA(b.h / b.w);
+  }
+  S.flow = true;
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function resetAll() {
+  S.mode = 'demon'; S.timeScale = 1; S.note = true; S.flow = true;
+  FLOW_MEM.demon = FLOW_MEM.erasure = FLOW_MEM.ratchet = true;
+  GS.vs = VS_DEF; REG.cap = CAP_DEF; ER.T = ER_TDEF; ER.auto = true;
+  RT.T2 = RT_T2DEF; RT.W = RT_WDEF; RT.T1 = RT_T1;
+  GS.seed = GAS_SEED; GS.seeds = 0;
+  planLayouts();
+  const b = gasBoxGeom(); gasSetA(b.h / b.w);
+  gasInit(GAS_SEED);
+  rtReset(0x5241);
+  syncUI(); measureUI(); planLayouts();
+  if (L.valid) { const b2 = gasBoxGeom(); gasSetA(b2.h / b2.w); }
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0 };
+function inStage(px, py) { return L.valid && px >= L.sx && px <= L.sx + L.sz && py >= L.sy && py <= L.sy + L.sz; }
+function doTap(px, py) {
+  if (!L.valid) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (S.mode === 'demon') {
+    if (!inStage(px, py)) return false;
+    cycleManual(); syncUI();
+    SND.knock(0.03, GS.manual === 1 ? 210 : (GS.manual === 2 ? 130 : 170)); SND.tick(0.025, 620, 0.05);
+    S.lastInteract = performance.now();
+    return true;
+  }
+  if (S.mode === 'erasure') {
+    if (!inStage(px, py)) return false;
+    const ok = eraseNow();
+    if (ok) { S.lastInteract = performance.now(); }
+    return ok;
+  }
+  /* ratchet: poke the wheel */
+  if (!inStage(px, py)) return false;
+  RT.kick = 1; RT.jit += (Math.random() * 2 - 1) * 0.30 * RT_DTH;
+  SND.knock(0.03, 200); SND.tick(0.025, 480, 0.05);
+  S.lastInteract = performance.now();
+  return true;
+}
+function doDrag(px, py) { /* nothing to drag: the three stages are driven by the demon, the erase and the baths */ }
+function endDrag() { }
+function attachCanvasPointer(el) {
+  if (!el || el.__ldPtr) return;
+  el.__ldPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0;
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (P.moved > 5) { doDrag(e.clientX, e.clientY); S.lastInteract = performance.now(); }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    else if (was) endDrag();
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; endDrag(); });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+doorBtns.forEach(b => b.addEventListener('click', () => {
+  setManual(b.dataset.door === 'auto' ? 0 : (b.dataset.door === 'open' ? 1 : 2));
+  syncUI(); SND.tick(0.03, b.dataset.door === 'open' ? 660 : (b.dataset.door === 'shut' ? 440 : 560), 0.06);
+}));
+capBtns.forEach(b => b.addEventListener('click', () => { setCap(+b.dataset.cap); syncUI(); }));
+t2Btns.forEach(b => b.addEventListener('click', () => { setT2(+b.dataset.t2); SND.glass(330 + (+b.dataset.t2) * 180, 0.025, 0.35); }));
+wRange.addEventListener('input', () => { setW(+wRange.value / 100); S.lastInteract = performance.now(); });
+btnErase.addEventListener('click', () => { const ok = eraseNow(); if (!ok) SND.tick(0.02, 380, 0.05); });
+btnAuto.addEventListener('click', toggleAuto);
+btnEquil.addEventListener('click', equil);
+btnEngine.addEventListener('click', engineOn);
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100); syncUI(); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => {
+  S.flow = !S.flow;
+  syncUI();
+  SND.glass(S.flow ? 440 : 300, 0.02, 0.3);
+});
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('demon');
+  else if (e.key === '2') setMode('erasure');
+  else if (e.key === '3') setMode('ratchet');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts(); bgKey = '';
+  if (S.mode !== 'ratchet' && L.valid) { const b = gasBoxGeom(); gasSetA(b.h / b.w); }
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+  const adv = S.flow ? dtS : 0;
+
+  if (S.mode === 'ratchet') rtUpdate(adv);
+  else gasUpdate(adv);
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'ratchet') sceneRatchet();
+    else if (S.mode === 'erasure') sceneErasure();
+    else sceneGas();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, speed: null, vs: null, t: null, cap: null, t2: null, w: null, flow: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.has('speed')) out.speed = +qs.get('speed');
+    if (qs.has('vs')) out.vs = +qs.get('vs');
+    if (qs.has('t')) out.t = +qs.get('t');
+    if (qs.has('cap')) out.cap = +qs.get('cap');
+    if (qs.has('t2')) out.t2 = +qs.get('t2');
+    if (qs.has('w')) out.w = +qs.get('w');
+    if (qs.has('flow')) out.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.vs != null && isFinite(Q.vs)) GS.vs = clamp(Q.vs, VS_MIN, VS_MAX);
+if (Q.t != null && isFinite(Q.t)) ER.T = clamp(Q.t, ER_TMIN, ER_TMAX);
+if (Q.cap != null && CAP_LIST.indexOf(+Q.cap) >= 0) REG.cap = +Q.cap;
+if (Q.t2 != null && isFinite(Q.t2)) RT.T2 = clamp(Q.t2, RT_T2MIN, RT_T2MAX);
+if (Q.w != null && isFinite(Q.w)) RT.W = clamp(Q.w, 0, RT_WMAX);
+if (Q.speed != null && isFinite(Q.speed)) S.timeScale = clamp(Q.speed, 0.5, 2);
+if (Q.flow === false) S.flow = false;
+if (Q.note === false) S.note = false;
+FLOW_MEM.demon = FLOW_MEM.erasure = FLOW_MEM.ratchet = true;
+if (!S.flow) FLOW_MEM[S.mode] = false;
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+if (S.mode !== 'ratchet' && L.valid) { const b = gasBoxGeom(); GS.A = clamp(b.h / b.w, 0.30, 1.20); }
+gasInit(GAS_SEED);
+rtReset(0x5241);
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); measureUI(); planLayouts(); if (S.mode !== 'ratchet' && L.valid) { const b = gasBoxGeom(); gasSetA(b.h / b.w); } });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); measureUI(); planLayouts(); if (S.mode !== 'ratchet' && L.valid) { const b = gasBoxGeom(); gasSetA(b.h / b.w); } }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const bx = L.valid ? gasBoxGeom() : null;
+  let samplesMin = null, samplesMean = null;
+  if (ER.samples.length) {
+    let lo = 1e9, sum = 0;
+    for (let i = 0; i < ER.samples.length; i++) { const q = ER.samples[i]; if (q < lo) lo = q; sum += q; }
+    samplesMin = +lo.toFixed(4); samplesMean = +(sum / ER.samples.length).toFixed(4);
+  }
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    gas: {
+      A: +GS.A.toFixed(4), vs: +GS.vs.toFixed(3), phase: GS.phase, phaseT: +GS.phaseT.toFixed(2), manual: GS.manual,
+      nL: GS.nL, nR: GAS_N - GS.nL, TL: +GS.TL.toFixed(3), TR: +GS.TR.toFixed(3), TL0: +GS.TL0.toFixed(3), TR0: +GS.TR0.toFixed(3),
+      dS: +GS.dS.toFixed(3), written: ER.written, erased: ER.erased, cycles: ER.cycles, bits: REG.n, cap: REG.cap,
+      dSe: +ER.dSe.toFixed(3), dSt: +ER.dSt.toFixed(3), minTotal: +ER.minTotal.toFixed(3),
+      auto: ER.auto, T: +ER.T.toFixed(3), thr: +(ER.T * LN2).toFixed(4), samples: ER.samples.length, samplesMin: samplesMin, samplesMean: samplesMean,
+      heatCum: +ER.heatCum.toFixed(3), lastEraseBits: ER.lastEraseBits, histFill: HS.fill, doorAmt: +GS.doorAmt.toFixed(2),
+      box: bx ? { x: +bx.x.toFixed(1), y: +bx.y.toFixed(1), w: +bx.w.toFixed(1), h: +bx.h.toFixed(1) } : null
+    },
+    ratchet: {
+      T1: RT.T1, T2: +RT.T2.toFixed(3), W: +RT.W.toFixed(3), theta: +RT.theta.toFixed(3), rev: +(RT.theta / TAU).toFixed(3),
+      fwd: RT.fwd, bwd: RT.bwd, omega: +RT.omegaShow.toFixed(3), rateF: +RT.rateF.toFixed(3), rateB: +RT.rateB.toFixed(3),
+      net: +(RT.rateF - RT.rateB).toFixed(3), eta: rtRunning() ? +rtEtaStatic().toFixed(3) : 0, carnot: +rtCarnot().toFixed(3),
+      stallW: +rtStallW().toFixed(3), rs: +rtRatioStall().toFixed(3), running: rtRunning(), hoists: RT.hoists, histFill: RT.fill
+    },
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__LD = {
+  S: S, L: L, G: G, GS: GS, REG: REG, ER: ER, RT: RT, HS: HS, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, setVs: setVs, setErT: setErT, setCap: setCap, setT2: setT2, setW: setW,
+  setManual: setManual, cycleManual: cycleManual, doErase: doErase, eraseNow: eraseNow, toggleAuto: toggleAuto,
+  equil: equil, engine: engineOn, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, doDrag: doDrag, draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  gasBoxGeom: gasBoxGeom, erRegisterGeom: erRegisterGeom, ratGeom: ratGeom,
+  rtRates: rtRates, rtOmegaNow: rtOmegaNow, rtEtaStatic: rtEtaStatic, rtCarnot: rtCarnot, rtStallW: rtStallW, rtRatioStall: rtRatioStall, rtRunning: rtRunning,
+  constants: { MODES: MODES, GAS_N: GAS_N, GAS_V0: GAS_V0, GAS_RP: GAS_RP, GAS_DOORH: GAS_DOORH, VS_MIN: VS_MIN, VS_MAX: VS_MAX, VS_DEF: VS_DEF, ER_TMIN: ER_TMIN, ER_TMAX: ER_TMAX, ER_TDEF: ER_TDEF, ER_EXCESS: ER_EXCESS, CAP_DEF: CAP_DEF, CAP_LIST: CAP_LIST, HIST_MAX: HIST_MAX, RT_EPS: RT_EPS, RT_NU0: RT_NU0, RT_T1: RT_T1, RT_T2MIN: RT_T2MIN, RT_T2MAX: RT_T2MAX, RT_T2DEF: RT_T2DEF, RT_WMAX: RT_WMAX, RT_WDEF: RT_WDEF, RT_TEETH: RT_TEETH, RT_HOIST: RT_HOIST, LN2: LN2, SPEED_MAX: SPEED_MAX }
+};
+
+})();
+</script>
+</body>
+</html>
