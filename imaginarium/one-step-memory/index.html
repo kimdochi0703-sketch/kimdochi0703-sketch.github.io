@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · What One Step of Memory Carries — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 (What One Step of Memory Carries) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. ACT I · CHAIN(마르코프): 8방향 연쇄 16×16 = 256 화살, STAY s 0–1(0.05 간격, 기본 0.60), SLIP ε ∈ {0, 0.001, 0.01, 0.05, 0.2}, P(stay) = (1−ε)s + ε/8, h = −Σ P log₂P = 1.3710(ε 0) / 1.4332(ε 0.01) bit/step, λ₂ = (1−ε)[s + (1−s)/√2] = 0.8828 / 0.8740, TV(n) 0.17511 · 0.04994 · 0.01436 · 0.00119 · 2.34×10⁻⁶ (ε 0, n = 10·20·30·50·100), Kac 1/π = 8.000, MEMORY OFF → h = 3.000, s = 1/3 → log₂3 = 1.584963. ACT II · TYPICAL(섀넌): 100 타일, p 0.01–0.50(기본 0.20), H(p) = 0.7219 bit, 2^(nH) = 5.39×10²¹, 전형적 비율 4.26×10⁻⁹, σ = 8.00 bit, 띠 [64.19, 80.19], C(100,20) = 5.3598×10²⁰, P(K=20) = 9.93%, P(|K−20| ≤ 8) = 96.74%. ACT III · INCOMPRESSIBLE(콜모고로프): 512비트 32×16, FAIR · BIASED 0.2 · MARKOV 0.8 · PERIODIC · FIBONACCI · MIDDLE-SQUARE(17,578걸음에 0) · PI, deflate 69 · 67 · 67 · 6 · 28 · 69 · 69 B, 세는 벽 2⁻⁶⁴ = 5.42×10⁻²⁰ · 2⁻¹²⁸ = 2.94×10⁻³⁹ · 2⁶⁴−1 = 1.8447×10¹⁹ · 2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵. Canvas 2D, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/one-step-memory/">
+<meta property="og:title" content="53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · What One Step of Memory Carries — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="세 개의 막 — 연쇄(마르코프의 한 칸 기억), 전형(섀넌의 AEP), 압축 불가능(콜모고로프의 세는 벽). 우연은 어디에 있는가.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/one-step-memory/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · What One Step of Memory Carries — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="세 개의 막 — CHAIN(마르코프) · TYPICAL(섀넌) · INCOMPRESSIBLE(콜모고로프). 우연은 과정에 있는가, 결과에 있는가.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/one-step-memory/#page", "url": "https://studio-ezy.com/imaginarium/one-step-memory/", "name": "53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · What One Step of Memory Carries — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 53 · What One Step of Memory Carries — an interactive work by Lee Ji Hwan. Three acts on chance. ACT I · CHAIN (Markov): an 8-direction chain of 16x16 = 256 arrows; STAY s 0–1 (step 0.05, default 0.60), SLIP eps in {0, 0.001, 0.01, 0.05, 0.2}; P(stay) = (1-eps)s + eps/8; h = 1.3710 (eps 0) / 1.4332 (eps 0.01) bits/step; lambda2 = (1-eps)[s + (1-s)/sqrt2] = 0.8828 / 0.8740; TV(n) 0.17511, 0.04994, 0.01436, 0.00119, 2.34e-6 at n = 10, 20, 30, 50, 100 (eps 0); Kac 1/pi = 8.000; MEMORY OFF -> h = 3.000; s = 1/3 -> log2 3 = 1.584963. ACT II · TYPICAL (Shannon): 100 tiles, p 0.01–0.50 (default 0.20); H(p) = 0.7219 bit; 2^(nH) = 5.39e21; typical share 4.26e-9; sigma = 8.00 bits; band [64.19, 80.19]; C(100,20) = 5.3598e20; P(K=20) = 9.93%; P(|K-20| <= 8) = 96.74%. ACT III · INCOMPRESSIBLE (Kolmogorov): 512 bits as 32x16 dots; FAIR, BIASED 0.2, MARKOV 0.8, PERIODIC, FIBONACCI, MIDDLE-SQUARE (zero at step 17,578), PI; deflate-raw 69, 67, 67, 6, 28, 69, 69 bytes; counting wall 2^-64 = 5.42e-20, 2^-128 = 2.94e-39, 2^64-1 = 1.8447e19, 2^-448 ~ 1.38e-135. Canvas 2D only, no external JS; Web Audio synthesis (off by default).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 53 — 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 / WHAT ONE STEP OF MEMORY CARRIES
+   (UI 셸은 34~52번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   세 막 — CHAIN(마르코프의 한 칸 기억 · λ₂ · TV(n) · Kac의 8걸음),
+   TYPICAL(섀넌의 AEP · 2^{nH} · 전형적 집합), INCOMPRESSIBLE(콜모고로프의 압축 불가능한 한 줄 · 세는 벽).
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 58px; width:58px; font:500 9.5px/1 var(--mono); letter-spacing:.08em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.crow .cval{
+  flex:0 0 52px; width:52px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3, .seg4{
+  display:grid; border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg3 button, .seg4 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button, .seg4 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span, .seg4 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover, .seg4 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on, .seg4 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span, .seg4 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after, .seg4 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+.seg4 button{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; }
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .seg4 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* ── 53 · What One Step of Memory Carries — additions on top of the 34–52 shell ── */
+#modeTabs .shape .sn{ letter-spacing:.05em; }
+
+/* the plate begins right under the tabs — keep the header veil short so its top stays legible */
+.hud-top::before{ height:138px; }
+@media (min-width:820px){ .hud-top::before{ height:150px; } }
+
+/* act-scoped controls in the dock: chain / typical / incompressible */
+body[data-mode="chain"] .abtn[data-for="typical"], body[data-mode="chain"] .abtn[data-for="incomp"],
+body[data-mode="typical"] .abtn[data-for="chain"], body[data-mode="typical"] .abtn[data-for="incomp"],
+body[data-mode="incompressible"] .abtn[data-for="chain"], body[data-mode="incompressible"] .abtn[data-for="typical"]{ display:none; }
+
+body[data-mode="chain"] .dsec[data-for="typical"], body[data-mode="chain"] .dsec[data-for="incomp"],
+body[data-mode="typical"] .dsec[data-for="chain"], body[data-mode="typical"] .dsec[data-for="incomp"],
+body[data-mode="incompressible"] .dsec[data-for="chain"], body[data-mode="incompressible"] .dsec[data-for="typical"]{ display:none; }
+
+body[data-mode="incompressible"] .srow{ display:none; }
+
+/* act buttons (same quiet hairline box as 49–52) */
+.actrow{ display:flex; gap:6px; margin:0 0 3px; flex-wrap:wrap; }
+.abtn{
+  position:relative; flex:1 1 auto; min-width:62px; height:38px; padding:0 3px;
+  border:1px solid var(--hair); border-radius:0; background:transparent;
+  color:var(--ink-2); font:500 10px/1 var(--mono); letter-spacing:.06em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.abtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.36); }
+.abtn:active{ opacity:.55; }
+.abtn.is-on{ color:rgba(var(--ink),.97); border-color:rgba(var(--ink),.52); }
+.abtn:disabled{ opacity:.32; cursor:default; }
+.abtn.eps{ flex:0 1 auto; min-width:36px; padding:0 4px; font-size:9px; letter-spacing:.02em; }
+.abtn.long{ flex:1.35 1 auto; }
+@media (min-width:820px){
+  .actrow .abtn{ font-size:10px; height:40px; }
+  .dockcol{ max-width:1060px; }
+  .dockcol .note{ max-width:940px; }
+}
+@media (max-width:430px){
+  .actrow{ gap:4px; }
+  .abtn{ font-size:8.2px; letter-spacing:.01em; height:36px; min-width:44px; padding:0 2px; }
+  .abtn.long{ font-size:7.4px; letter-spacing:0; }
+  .abtn.eps{ min-width:30px; font-size:8px; padding:0 2px; }
+}
+@media (max-width:374px){
+  .abtn{ font-size:7.6px; }
+  .abtn.long{ font-size:6.8px; }
+}
+
+/* five-way segmented control (SLIP ε) */
+.seg5{
+  display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg5 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 11.5px/1 var(--mono); letter-spacing:.04em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg5 button + button{ border-left:1px solid var(--hair-soft); }
+.seg5 button:hover{ color:var(--ink-2); }
+.seg5 button.is-on{ color:rgba(var(--ink),.97); }
+.seg5 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+.seg5 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg5 button.is-on span{ color:var(--ink-3); }
+@media (prefers-reduced-motion: reduce){ .seg5 button{ transition:none; } }
+
+/* narrow screens — the third tab (INCOMPRESSIBLE) takes a little more of the hairline */
+@media (max-width: 520px){
+  #modeTabs{ grid-template-columns:0.92fr 0.92fr 1.52fr; }
+  #modeTabs .shape .sn{ font-size:8.8px; letter-spacing:.01em; }
+  #modeTabs .shape .sm{ font-size:7px; letter-spacing:0; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:7.8px; }
+}
+</style>
+</head>
+<body data-mode="chain">
+<canvas id="stage" aria-label="IMAGINARIUM 53 — 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · What One Step of Memory Carries 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">53 · 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능 · WHAT ONE STEP OF MEMORY CARRIES</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="실험의 세 막">
+      <button class="shape is-on" type="button" role="tab" data-mode="chain" aria-selected="true"><span class="sn">ACT I · CHAIN</span><span class="sm">연쇄 — 마르코프</span></button>
+      <button class="shape" type="button" role="tab" data-mode="typical" aria-selected="false"><span class="sn">ACT II · TYPICAL</span><span class="sm">전형 — 섀넌</span></button>
+      <button class="shape" type="button" role="tab" data-mode="incompressible" aria-selected="false"><span class="sn">ACT III · INCOMPRESSIBLE</span><span class="sm">압축 불가능 — 콜모고로프</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="actrow" id="actRow">
+        <button class="abtn" data-act="chain:step" data-for="chain" type="button">STEP</button>
+        <button class="abtn long" data-act="chain:step8" data-for="chain" type="button">STEP ×8</button>
+        <button class="abtn" data-act="chain:auto" data-for="chain" type="button" aria-pressed="false">AUTO</button>
+        <button class="abtn" data-act="chain:reset" data-for="chain" type="button">RESET</button>
+        <button class="abtn is-on" data-act="chain:memory" data-for="chain" type="button" aria-pressed="true">MEMORY ON</button>
+        <button class="abtn eps" data-act="chain:eps0" data-for="chain" type="button">ε0</button>
+        <button class="abtn eps" data-act="chain:eps1" data-for="chain" type="button">ε.001</button>
+        <button class="abtn eps is-on" data-act="chain:eps2" data-for="chain" type="button">ε.01</button>
+        <button class="abtn eps" data-act="chain:eps3" data-for="chain" type="button">ε.05</button>
+        <button class="abtn eps" data-act="chain:eps4" data-for="chain" type="button">ε.2</button>
+
+        <button class="abtn" data-act="typical:flip100" data-for="typical" type="button">FLIP 100</button>
+        <button class="abtn" data-act="typical:auto" data-for="typical" type="button" aria-pressed="false">AUTO</button>
+        <button class="abtn" data-act="typical:reset" data-for="typical" type="button">RESET</button>
+
+        <button class="abtn is-on" data-act="incomp:fair" data-for="incomp" type="button">FAIR</button>
+        <button class="abtn" data-act="incomp:biased" data-for="incomp" type="button">BIASED .2</button>
+        <button class="abtn" data-act="incomp:markov" data-for="incomp" type="button">MARKOV .8</button>
+        <button class="abtn" data-act="incomp:periodic" data-for="incomp" type="button">PERIODIC</button>
+        <button class="abtn" data-act="incomp:fib" data-for="incomp" type="button">FIBONACCI</button>
+        <button class="abtn" data-act="incomp:midsq" data-for="incomp" type="button">MIDDLE SQ</button>
+        <button class="abtn" data-act="incomp:pi" data-for="incomp" type="button">PI</button>
+        <button class="abtn" data-act="incomp:compress" data-for="incomp" type="button">COMPRESS</button>
+        <button class="abtn" data-act="incomp:rerun" data-for="incomp" type="button">RERUN</button>
+      </div>
+      <div class="srow" id="srow">
+        <label class="slab" id="mainSlab" for="mainRange">STAY s · 제자리</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="20" step="1" value="12" aria-label="주 슬라이더">
+        <output id="mainVal" class="val" for="mainRange">0.60</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+
+    <section class="dsec" data-for="chain">
+      <h3>마르코프의 판 <span class="unit">ACT I · CHAIN</span><span class="sub">마르코프</span></h3>
+      <p class="dnote">8방향 화살 <b>16 × 16 = 256개</b>가 뱀 읽기 순서로 놓인다. 한 걸음에 <b>제자리 s</b>, <b>±45°</b>가 각각 (1−s)/2, 그리고 <b>ε</b>의 확률로 규칙을 벗어나 8방향 가운데 아무 방향이나 고른다(미끄러짐). 한 행의 엔트로피가 곧 엔트로피율 <b>h = −Σ P log₂ P</b>이고, 기억이 걷히는 속도는 <b>λ₂ = (1−ε)[s + (1−s)/√2]</b>, 시험 분포까지의 거리는 <b>TV(n) = ½ Σ |(Pⁿ)₀d − 1/8|</b>다.</p>
+      <p class="dnote">화살의 밝기는 그 걸음의 <b>놀라움 −log₂ P</b>다 — 제자리 <b>0.30</b>, 회전 <b>0.78</b>, 미끄러짐 <b>1.00</b>. 8 × 8 규칙 표의 밝기는 P_ij / 0.59525다. <b>MEMORY OFF</b>는 기억 없이 8방향을 균일하게 뽑는다 — 매 걸음 <b>h = 3.000</b>비트(log₂ 8). <b>Kac</b>: 정상분포 π_d = 1/8이므로 어느 방향으로 돌아오는 평균 걸음은 <b>1/π = 8.000</b>이다.</p>
+      <div class="btnrow">
+        <button class="tbtn" data-act="chain:step" type="button">STEP — 한 걸음</button>
+        <button class="tbtn" data-act="chain:step8" type="button">STEP ×8</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="chain:auto" type="button">AUTO — 초당 8걸음</button>
+        <button class="tbtn" data-act="chain:reset" type="button">RESET</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="chain:memory" type="button">MEMORY ON / OFF</button>
+      </div>
+      <p class="dnote" style="margin-top:12px"><b>SLIP ε</b> — 규칙이 한 번 미끄러지는 확률. 미끄러질 때는 8방향 중 아무 방향이나 고르므로, 그 밖의 다섯 방향도 ε/8씩 켜진다(규칙 표의 희미한 다섯 칸).</p>
+      <div class="seg5" role="group" aria-label="SLIP ε">
+        <button data-act="chain:eps0" type="button">0</button>
+        <button data-act="chain:eps1" type="button">0.001</button>
+        <button data-act="chain:eps2" type="button">0.01</button>
+        <button data-act="chain:eps3" type="button">0.05</button>
+        <button data-act="chain:eps4" type="button">0.2</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="chain">
+      <h3>기준값 — h · λ₂ <span class="unit">STAY s × SLIP ε</span><span class="sub">s = 0.60 · ε = 0.01</span></h3>
+      <p class="dnote"><b>h(s, 0) = H_b(s) + (1 − s)</b> — s = 1/3에서 최대 <b>log₂ 3 = 1.584963</b>비트, s = 1 → 0. h(s, 0.01): 1.00 → 0.0970 · 0.90 → 0.6435 · <b>0.60 → 1.4332</b> · 1/3 → 1.6443 · 0.20 → 1.5822 · 0.00 → 1.0756. ε = 0: 0.0000 · 0.5690 · <b>1.3710</b> · 1.5850 · 1.5219 · 1.0000.</p>
+      <p class="dnote">λ₂ (ε = 0.01): 0.9900 · 0.9610 · <b>0.8740</b> · 0.7967 · 0.7580 · 0.7000. λ₂ (ε = 0): 1.0000 · 0.9707 · <b>0.8828</b> · 0.8047 · 0.7657 · 0.7071. 기억 없는 균일 8방향은 h = log₂ 8 = <b>3.000</b>비트다.</p>
+      <p class="dnote"><b>TV(n), s = 0.60</b> — ε = 0: n = 10 <b>0.17511</b> · 20 <b>0.04994</b> · 30 <b>0.01436</b> · 50 <b>0.00119</b> · 100 <b>2.34×10⁻⁶</b>. ε = 0.01: <b>0.15837</b> · <b>0.04085</b> · <b>0.01062</b> · <b>0.000719</b> · ~1×10⁻⁶. ε = 0.05: 0.10485 · 0.01790 · 0.00308 · 0.00009. ε = 0.2: 0.01880 · 0.00058 · 0.00002 · ~0.</p>
+    </section>
+
+    <section class="dsec" data-for="typical">
+      <h3>섀넌의 판 <span class="unit">ACT II · TYPICAL</span><span class="sub">섀넌</span></h3>
+      <p class="dnote">100개의 타일(10 × 10)이 각각 확률 <b>p</b>로 앞면(상아빛)이 된다. 그 한 줄의 확률은 <b>P(x) = p^k (1−p)^(100−k)</b>, 놀라움은 <b>−log₂ P(x)</b>다. 엔트로피 <b>H(p) = −p log₂ p − (1−p) log₂ (1−p)</b>이라면, 전형적인 줄은 <b>2^(nH)</b>개이고 하나의 확률은 <b>2^(−nH)</b>, 전체 2¹⁰⁰ 가운데 차지하는 몫은 <b>2^(−n(1−H))</b>다.</p>
+      <p class="dnote">놀라움의 띠는 <b>nH ± σ</b>, <b>σ = √(n p (1−p)) · |log₂((1−p)/p)|</b> — p = 0.20, n = 100에서 σ = 4 × 2 = <b>8.00비트</b>, 띠 <b>[64.19, 80.19]</b>비트(2σ = 16비트면 [56.19, 88.19]). 앞면 수 k의 몫은 <b>P(K = k) = C(100, k) p^k (1−p)^(100−k)</b>이다.</p>
+      <div class="btnrow">
+        <button class="tbtn" data-act="typical:flip100" type="button">FLIP 100 — 100개를 새로</button>
+        <button class="tbtn" data-act="typical:auto" type="button">AUTO</button>
+        <button class="tbtn" data-act="typical:reset" type="button">RESET</button>
+      </div>
+      <p class="dnote" style="margin-top:12px">타일을 누르면 그 한 장만 뒤집힌다 — k와 −log₂ P(x)가 따라 움직인다.</p>
+    </section>
+
+    <section class="dsec" data-for="typical">
+      <h3>기준값 — n = 100 <span class="unit">H(p) · 2^(nH)</span><span class="sub">p = 0.50 · 0.20 · 0.10 · 0.01</span></h3>
+      <p class="dnote">p = 0.50 → H <b>1.0000</b> · 2¹⁰⁰ = 1.268×10³⁰ · 2⁻¹⁰⁰ = 7.89×10⁻³¹ · 전형적 비율 1. p = 0.20 → H <b>0.7219</b> · 2⁷²·¹⁹ = 5.39×10²¹ · 2⁻⁷²·¹⁹ · 비율 <b>4.26×10⁻⁹</b>. p = 0.10 → H <b>0.4690</b> · 2⁴⁶·⁹⁰ = 1.31×10¹⁴ · 비율 1.04×10⁻¹⁶. p = 0.01 → H <b>0.0808</b> · 2⁸·⁰⁸ = 2.70×10² · 비율 2.13×10⁻²⁸.</p>
+      <p class="dnote">p = 0.20: C(100, 20) = <b>5.3598×10²⁰</b> · log₂ C(100, 20) = 68.8608 · P(K = 20) = <b>9.93%</b> · P(|K − 20| ≤ 8) = <b>96.74%</b>. 가장 확률이 큰 한 줄(k = 20)의 놀라움은 20 log₂ 5 + 80 log₂(5/4) = <b>72.19비트</b>이고, 그런 줄이 5.36×10²⁰개 있어도 k = 20의 전체 몫은 9.93%뿐이다. 편향 동전 p = 0.2로 100번 던지면 원래 100비트가 72.19비트로 줄고, 전형적 줄 5.4×10²¹개는 전체 1.268×10³⁰개의 10억분의 4다.</p>
+    </section>
+
+    <section class="dsec" data-for="incomp">
+      <h3>콜모고로프의 판 <span class="unit">ACT III · INCOMPRESSIBLE</span><span class="sub">콜모고로프</span></h3>
+      <p class="dnote">512비트(64바이트)를 32열 × 16행의 점으로 그린다 — 1은 상아빛, 0은 어두운 청동빛. <b>COMPRESS</b>는 브라우저 내장 deflate-raw로 압축해 원래 64바이트와 견준다. <b>K(x) 상한</b>은 "이 줄을 출력하는 가장 짧은 프로그램의 길이"가 아니라, 우리가 실제로 만들어 낸 가장 짧은 설명의 길이다 — 압축기가 줄였다는 것은 보여 줄 수 있어도, 줄일 수 없다는 것은 증명할 수 없다.</p>
+      <p class="dnote">일곱 생성기는 모두 결정적이다. <b>FAIR</b>: xorshift32, 씨앗 0x1F123BB5, 매번 최상위 비트. <b>BIASED 0.2</b>: 같은 xorshift32, x &lt; 858,993,459이면 1. <b>MARKOV 0.8</b>: 같은 xorshift32로 u &lt; 0.8이면 유지, 아니면 뒤집기(b₀ = 1). <b>PERIODIC</b>: 01 반복. <b>FIBONACCI</b>: 0 → 01, 1 → 0 치환의 길이 512 단어. <b>MIDDLE-SQUARE</b>: 1,111,111,111에서 출발, 제곱 → 가운데 10자리, 그 숫자의 홀짝을 비트로 — <b>17,578걸음 만에 0</b>. <b>PI</b>: π − 3의 이진 전개 첫 512비트.</p>
+      <div class="btnrow">
+        <button class="tbtn" data-act="incomp:compress" type="button">COMPRESS — deflate-raw</button>
+        <button class="tbtn" data-act="incomp:rerun" type="button">RERUN — 새 512비트</button>
+      </div>
+      <p class="dnote" style="margin-top:12px">RERUN은 FAIR · MARKOV · BIASED에서만 씨앗을 바꾼다 — PERIODIC · FIBONACCI · MIDDLE-SQUARE · PI는 씨앗이 아니라 규칙이 정하는 줄이라 늘 같다.</p>
+    </section>
+
+    <section class="dsec" data-for="incomp">
+      <h3>기준값 — 일곱 줄 <span class="unit">FIRST 16 BITS · DEFLATE · K</span><span class="sub">64 B 가운데</span></h3>
+      <p class="dnote"><b>FAIR</b> 0101011111111110 · deflate <b>69</b>바이트 — 전형적: K ≥ 448일 확률 1 − 2⁻⁶⁴. <b>BIASED 0.2</b> 0010000000000001 · <b>67</b> — 엔트로피 72.2%(512비트 중 369.6비트). <b>MARKOV 0.8</b> 1110001000100111 · <b>67</b> — 엔트로피율 H(0.2) = 0.7219비트/비트. <b>PERIODIC</b> 0101010101010101 · <b>6</b> — K = O(log n). <b>FIBONACCI</b> 0100101001001010 · <b>28</b> — 치환 두 개, K는 작다. <b>MIDDLE-SQUARE</b> 1010101001101011 · <b>69</b> — K ≤ 약 40비트. <b>PI</b> 0010010000111111 · <b>69</b> — K ≤ O(1).</p>
+      <p class="dnote"><b>세는 벽</b> — 2⁵¹² = 1.34×10¹⁵⁴ 개의 줄 가운데, 길이 512 − c보다 짧은 프로그램으로 만들 수 있는 것은 많아야 2^(512−c)개다. c = 64 → 2⁻⁶⁴ = <b>5.42×10⁻²⁰</b>; c = 128 → 2⁻¹²⁸ = <b>2.94×10⁻³⁹</b>. 길이 64비트 미만의 프로그램은 2⁶⁴ − 1 = <b>1.8447×10¹⁹</b>개뿐이고, 전체 512비트 문자열 1.34×10¹⁵⁴개와 견주면 <b>2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵</b>이다.</p>
+    </section>
+
+    <section class="dsec" data-for="chain typical incompressible">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 막의 값(CHAIN: STAY 0.60 · ε 0.01 · MEMORY ON · n 0 / TYPICAL: p 0.20 · 새 100장 / INCOMPRESSIBLE: FAIR · RUN 1 · 압축 전)을 처음 자리로 되돌린다. 전체 초기화는 해설·사운드까지 되돌리고 ACT I · CHAIN으로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 53 — 한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능
+                       WHAT ONE STEP OF MEMORY CARRIES
+   세 개의 막 — 우연은 어디에 있는가.
+     · ACT I · CHAIN  (마르코프)   8방향 화살 16 × 16 = 256개, 한 칸의 기억.
+         P(stay) = (1−ε)s + ε/8, P(±1) = (1−ε)(1−s)/2 + ε/8, P(other 5) = ε/8.
+         h = −Σ P log₂P : s 0.60 → 1.3710 (ε=0) · 1.4332 (ε=0.01); s = 1/3 → log₂3 = 1.584963.
+         λ₂ = (1−ε)[s + (1−s)/√2] : 0.8828 → 0.8740.  TV(n) = ½Σ|(Pⁿ)₀d − 1/8|.
+         Kac: E[T_d] = 1/π_d = 8.000.  밝기 b(s): 0.30 · 0.78 · 1.00.
+     · ACT II · TYPICAL (섀넌)    100개의 타일 (10 × 10), 앞면 상아 · 뒷면 청동.
+         H(p) = −p log₂p − (1−p)log₂(1−p) : p 0.20 → 0.7219 bit → 2^(nH) = 5.39×10²¹,
+         전형적 비율 2^(−n(1−H)) = 4.26×10⁻⁹, σ = √(npq)|log₂(q/p)| = 8.00 bit → 띠 [64.19, 80.19].
+         C(100,20) = 5.3598×10²⁰ → P(K=20) = 9.93% · P(|K−20| ≤ 8) = 96.74%.
+     · ACT III · INCOMPRESSIBLE (콜모고로프)   512비트 = 32 × 16 점, 64바이트.
+         FAIR xorshift32 0x1F123BB5 → 0101011111111110 · deflate 69 B;
+         BIASED 0.2 → 0010000000000001 · 67 · MARKOV 0.8 → 1110001000100111 · 67 ·
+         PERIODIC → 6 · FIBONACCI → 28 · MIDDLE-SQUARE → 69 (17,578걸음 만에 0) · π−3 → 69.
+         세는 벽: 2⁻⁶⁴ = 5.42×10⁻²⁰ · 2⁻¹²⁸ = 2.94×10⁻³⁹ · 2⁶⁴−1 = 1.8447×10¹⁹ · 2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐) —
+   [SOUND] 버튼 또는 첫 캔버스 조작에서 켜진다(AudioContext.state === 'running').
+   ═══════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+const TAU = Math.PI * 2, PI = Math.PI;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '−': '⁻', '-': '⁻' };
+function sup(n) { return String(n).split('').map(function (c) { return SUP[c] || c; }).join(''); }
+function sci(x, sig) {
+  if (x === 0) return '0';
+  const sg = sig || 4;
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  let m = x / Math.pow(10, e);
+  let s = m.toFixed(sg - 1);
+  if (Math.abs(parseFloat(s)) >= 10) { s = (m / 10).toFixed(sg - 1); return s + '×10' + sup(e + 1); }
+  return s + '×10' + sup(e);
+}
+function fmtTv(v) {
+  if (!(v > 0)) return '0';
+  if (v >= 1e-3) return v.toFixed(5);
+  if (v >= 1e-4) return v.toFixed(6);
+  return sci(v, 3);
+}
+
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.56)', INK4 = 'rgba(236,231,219,.42)';
+const HAIR = 'rgba(236,231,219,.14)', HAIRS = 'rgba(236,231,219,.08)';
+const BRONZE = '#C69D6B', SILVER = '#B4AEA4', SLATE = '#6A686E', IVORY = '#ECE7DB';
+const AMBER = 'rgba(226,167,96,.95)';
+const SERIF = '"Cormorant Garamond",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif';
+
+/* 83–84번의 색 램프 — 밝기가 곧 놀라움의 눈금이다 */
+const RAMP = [[0.00, 53, 41, 31], [0.35, 106, 75, 46], [0.65, 165, 124, 80], [0.85, 198, 157, 107], [1.00, 243, 236, 221]];
+function rampRGB(b) {
+  b = clamp01(b);
+  for (let i = 1; i < RAMP.length; i++) {
+    if (b <= RAMP[i][0]) {
+      const a = RAMP[i - 1], c = RAMP[i];
+      const t = (b - a[0]) / (c[0] - a[0] || 1);
+      return [Math.round(lerp(a[1], c[1], t)), Math.round(lerp(a[2], c[2], t)), Math.round(lerp(a[3], c[3], t))];
+    }
+  }
+  return [243, 236, 221];
+}
+function rampCol(b, a) {
+  const c = rampRGB(b);
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')';
+}
+
+/* ── global state ── */
+const MODES = ['chain', 'typical', 'incompressible'];
+const S = {
+  mode: 'chain', note: true, T: 0, dt: 0.016, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, msg: '', msgT: 0,
+  visited: { chain: false, typical: false, incompressible: false },
+  startedAt: 0
+};
+const L = { valid: false, wide: false, main: null, p1: null, p2: null, plate: null };
+const PL_W = 520, PL_H = 760;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio 자체 합성 (기본 OFF · 외부 음원 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null, last: '' };
+  let ac = null, master = null, comp = null, whiteBuf = null;
+  let droneOsc = null, droneG = null, droneF = null;
+
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.35;
+    master.connect(comp); comp.connect(ac.destination);
+    whiteBuf = makeWhite(2.5);
+    /* INCOMPRESSIBLE — 아주 작은 드론 (압축이 줄지 않을 때) */
+    droneOsc = ac.createOscillator(); droneOsc.type = 'triangle'; droneOsc.frequency.value = 52;
+    droneF = ac.createBiquadFilter(); droneF.type = 'lowpass'; droneF.frequency.value = 160; droneF.Q.value = 0.8;
+    droneG = ac.createGain(); droneG.gain.value = 0;
+    droneOsc.connect(droneF); droneF.connect(droneG); droneG.connect(master); droneOsc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.85, t, 0.2);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.1); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ok() { return api.on && ac && ac.state === 'running'; }
+
+  /* CHAIN — 짧은 틱, 놀라움에 따라 음높이가 오른다 */
+  function tick(vol, freq, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 440, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.03 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.06));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.06) + 0.05);
+      api.last = 'tick';
+    } catch (e) {}
+  }
+  /* TYPICAL — 마른 톡, 100번의 뒤집힘을 100개의 톡으로 (when은 초 단위 지연) */
+  function tok(vol, when) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime + (when || 0);
+      const src = ac.createBufferSource(); src.buffer = whiteBuf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 3.2;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.03 : vol, t0 + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0, Math.random() * 1.5, 0.05); src.stop(t0 + 0.06);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(880, t0); o.frequency.exponentialRampToValueAtTime(420, t0 + 0.03);
+      og.gain.setValueAtTime(0, t0); og.gain.linearRampToValueAtTime((vol == null ? 0.03 : vol) * 0.45, t0 + 0.002);
+      og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+      o.connect(og); og.connect(master); o.start(t0); o.stop(t0 + 0.06);
+      api.last = 'tok';
+    } catch (e) {}
+  }
+  /* INCOMPRESSIBLE — 낮은 숨: 압축이 줄어들면 그만큼 작아진다 */
+  function breath(level, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, D = dur || 1.1;
+      const src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 150 + 260 * clamp01(level);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(Math.max(0.008, 0.22 * clamp01(level)), t0 + 0.16);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + D + 0.05);
+      api.last = 'breath';
+    } catch (e) {}
+  }
+  /* INCOMPRESSIBLE — 줄지 않을 때의 아주 작은 드론 */
+  function drone(level) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, L = clamp01(level) * 0.05;
+      droneG.gain.cancelScheduledValues(t0);
+      droneG.gain.setValueAtTime(droneG.gain.value || 0, t0);
+      droneG.gain.linearRampToValueAtTime(L, t0 + 0.25);
+      droneG.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6);
+      api.last = 'drone';
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try { api.state = ac.state; } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    tick: tick, tok: tok, breath: breath, drone: drone, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, last: api.last, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · CHAIN — 마르코프의 판 (한 칸의 기억 · h · λ₂ · TV(n) · Kac)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CH_EPS = [0, 0.001, 0.01, 0.05, 0.2];
+const CH_EPS_TXT = ['0', '0.001', '0.01', '0.05', '0.2'];
+const CH_W = 16, CH_CELLS = 256;
+const CH_SEED = 0x53A11CE;
+const CH = {
+  s: 0.60, epsIdx: 2, memory: true,
+  n: 0, d: 0, hist: [], lastS: null, lastKind: '', lastFrom: 0,
+  counts: { stay: 0, turn: 0, slip: 0 },
+  auto: false, autoAcc: 0, totalBits: 0, pulse: 0,
+  rng: mulberry32(CH_SEED)
+};
+let CH_CACHE = { key: '', row: null, h: 0, lam: 0, tv: null };
+
+function chRow(s, eps) {
+  const a = (1 - eps) * s + eps / 8;
+  const b = (1 - eps) * (1 - s) / 2 + eps / 8;
+  const c = eps / 8;
+  return [a, b, c, c, c, c, c, b];
+}
+function chEntropy(P) { let h = 0; for (let i = 0; i < 8; i++) if (P[i] > 0) h -= P[i] * Math.log2(P[i]); return h; }
+function chLambda(s, eps) { return (1 - eps) * (s + (1 - s) * Math.SQRT1_2); }
+function chParams() {
+  const eps = CH_EPS[CH.epsIdx];
+  const key = CH.s.toFixed(2) + '|' + eps + '|' + (CH.memory ? 1 : 0);
+  if (CH_CACHE.key !== key) {
+    const P = chRow(CH.s, eps);
+    CH_CACHE = { key: key, row: P, h: chEntropy(P), lam: chLambda(CH.s, eps), tv: null };
+  }
+  return CH_CACHE;
+}
+/* TV(n) = ½ Σ_d |(Pⁿ)₀d − 1/8| ; 순환행렬이라 첫 행만 굴린다 */
+const TV_SERIES = new Map();
+function tvSeries(s, eps, nmax) {
+  const key = s.toFixed(4) + '|' + eps + '|' + nmax;
+  const hit = TV_SERIES.get(key);
+  if (hit) return hit;
+  const P = chRow(s, eps);
+  const out = new Float64Array(nmax + 1);
+  let row = [1, 0, 0, 0, 0, 0, 0, 0];
+  out[0] = 0.875;
+  for (let n = 1; n <= nmax; n++) {
+    const nr = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (let j = 0; j < 8; j++) {
+      let v = 0;
+      for (let i = 0; i < 8; i++) v += row[i] * P[(j - i + 8) & 7];
+      nr[j] = v;
+    }
+    row = nr;
+    let tv = 0;
+    for (let j = 0; j < 8; j++) tv += Math.abs(row[j] - 0.125);
+    out[n] = tv / 2;
+  }
+  if (TV_SERIES.size > 64) TV_SERIES.clear();
+  TV_SERIES.set(key, out);
+  return out;
+}
+function tvAt(s, eps, n) {
+  if (n <= 0) return 0.875;
+  const t = tvSeries(s, eps, Math.min(n, 1024));
+  return t[Math.min(n, 1024)];
+}
+function chTvNow() {
+  if (!CH.memory) return CH.n === 0 ? 0.875 : 0;
+  return tvAt(CH.s, CH_EPS[CH.epsIdx], CH.n);
+}
+/* 놀라움 s를 밝기로 옮긴다 (83–84번의 조각별 선형 법칙) */
+function chBright(s) {
+  if (!(s > 0)) return 0.30;
+  if (s <= 0.7484) return 0.30;
+  if (s <= 2.3273) return 0.30 + 0.48 * (s - 0.7484) / (2.3273 - 0.7484);
+  return clamp01(0.78 + 0.22 * (s - 2.3273) / (9.6439 - 2.3273));
+}
+function chReset() {
+  CH.n = 0; CH.d = 0; CH.hist = [{ d: 0, s: null, kind: '' }];
+  CH.lastS = null; CH.lastKind = ''; CH.lastFrom = 0;
+  CH.counts = { stay: 0, turn: 0, slip: 0 };
+  CH.totalBits = 0; CH.pulse = 0; CH.rng = mulberry32(CH_SEED);
+  CH.autoAcc = 0;
+}
+function chStep(silent) {
+  const eps = CH_EPS[CH.epsIdx];
+  let nd, surp, kind;
+  if (!CH.memory) {
+    nd = Math.floor(CH.rng() * 8) & 7;
+    surp = 3;
+    const delta = (nd - CH.d + 8) & 7;
+    kind = delta === 0 ? 'stay' : (delta === 1 || delta === 7 ? 'turn' : 'slip');
+  } else {
+    const P = chParams().row;
+    const r = CH.rng();
+    if (r < eps) {
+      nd = Math.floor(CH.rng() * 8) & 7;
+    } else {
+      const r2 = CH.rng();
+      if (r2 < CH.s) nd = CH.d;
+      else nd = (CH.d + (r2 < CH.s + (1 - CH.s) / 2 ? 1 : 7)) & 7;
+    }
+    const delta = (nd - CH.d + 8) & 7;
+    surp = -Math.log2(P[delta]);
+    kind = delta === 0 ? 'stay' : (delta === 1 || delta === 7 ? 'turn' : 'slip');
+  }
+  CH.lastFrom = CH.d;
+  CH.d = nd; CH.n++;
+  CH.lastS = surp; CH.lastKind = kind;
+  CH.counts[kind]++;
+  CH.totalBits += surp;
+  CH.hist.push({ d: nd, s: surp, kind: kind });
+  if (CH.hist.length > 1040) CH.hist.splice(0, CH.hist.length - 1040);
+  CH.pulse = 1;
+  if (!silent) chSound(kind, surp);
+  return { d: nd, s: surp, kind: kind };
+}
+function chSound(kind, surp) {
+  if (kind === 'stay') return;
+  const f = 300 * Math.pow(2, clamp(surp, 0, 12) * 0.25);
+  SND.tick(kind === 'slip' ? 0.05 : 0.03, f, kind === 'slip' ? 0.09 : 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · TYPICAL — 섀넌의 판 (AEP · 2^(nH) · 전형적인 줄)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TY_N = 100;
+const BIG_C = [];   /* C(100, k), BigInt */
+(function () {
+  let v = 1n;
+  for (let k = 0; k <= 100; k++) { if (k > 0) v = v * BigInt(101 - k) / BigInt(k); BIG_C[k] = v; }
+})();
+const TY = {
+  p: 0.20, bits: new Uint8Array(TY_N), k: 0,
+  anim: new Float32Array(TY_N), delay: new Float32Array(TY_N),
+  auto: false, autoT: 0, flips: 0, rng: mulberry32(0x7A128),
+  pmf: null, pmfP: -1
+};
+function tyBinEntropy(p) { if (p <= 0 || p >= 1) return 0; return -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p)); }
+function tyPmf(p) {
+  if (TY.pmfP === p && TY.pmf) return TY.pmf;
+  const out = new Float64Array(101);
+  for (let k = 0; k <= 100; k++) out[k] = Number(BIG_C[k]) * Math.pow(p, k) * Math.pow(1 - p, 100 - k);
+  TY.pmf = out; TY.pmfP = p;
+  return out;
+}
+function tyStats() {
+  const p = TY.p, q = 1 - p, n = 100;
+  const H = tyBinEntropy(p);
+  const nH = n * H;
+  const sd = Math.sqrt(n * p * q);
+  const sigma = sd * Math.abs(Math.log2(q / p));
+  const pmf = tyPmf(p);
+  const lo = Math.max(0, Math.ceil(n * p - 2 * sd)), hi = Math.min(100, Math.floor(n * p + 2 * sd));
+  let bandP = 0; for (let k = lo; k <= hi; k++) bandP += pmf[k];
+  let peakK = 0; for (let k = 1; k <= 100; k++) if (pmf[k] > pmf[peakK]) peakK = k;
+  let pmfMax = 0; for (let k = 0; k <= 100; k++) if (pmf[k] > pmfMax) pmfMax = pmf[k];
+  return {
+    p: p, H: H, nH: nH, twoNH: Math.pow(2, nH), pString: Math.pow(2, -nH),
+    share: Math.pow(2, -n * (1 - H)), sigma: sigma, bandLo: nH - sigma, bandHi: nH + sigma,
+    mean: n * p, sd: sd, bandK: [lo, hi], bandP: bandP, peakK: peakK, pmf: pmf, pmfMax: pmfMax
+  };
+}
+function tySurprisal() {
+  const k = TY.k, p = TY.p, q = 1 - p;
+  return -(k * Math.log2(p) + (100 - k) * Math.log2(q));
+}
+function tyRecount() { let k = 0; for (let i = 0; i < TY_N; i++) k += TY.bits[i]; TY.k = k; }
+function tyFlip100(silent) {
+  const p = TY.p;
+  let k = 0;
+  for (let i = 0; i < TY_N; i++) {
+    const b = TY.rng() < p ? 1 : 0;
+    TY.bits[i] = b; k += b;
+    TY.anim[i] = 1; TY.delay[i] = i * 0.0055;
+  }
+  TY.k = k; TY.flips++;
+  if (!silent) tyFlipSound();
+  hudCache = '';
+}
+function tyFlipSound() {
+  for (let i = 0; i < TY_N; i++) SND.tok(0.022, i * 0.011);
+}
+function tyToggleTile(i) {
+  if (i < 0 || i >= TY_N) return;
+  TY.bits[i] = TY.bits[i] ? 0 : 1;
+  TY.anim[i] = 1; TY.delay[i] = 0;
+  tyRecount();
+  SND.tok(0.03, 0);
+  hudCache = '';
+}
+function tyReset() {
+  TY.p = 0.20; TY.rng = mulberry32(0x7A128); TY.flips = 0; TY.autoT = 0;
+  TY.pmfP = -1; TY.anim.fill(0); TY.delay.fill(0);
+  tyFlip100(true);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · INCOMPRESSIBLE — 콜모고로프의 판 (512비트 · deflate-raw · 세는 벽)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const IN_GENS = ['fair', 'biased', 'markov', 'periodic', 'fib', 'midsq', 'pi'];
+const IN_LABEL = { fair: 'FAIR', biased: 'BIASED 0.2', markov: 'MARKOV 0.8', periodic: 'PERIODIC', fib: 'FIBONACCI', midsq: 'MIDDLE-SQUARE', pi: 'PI' };
+const IN_FIRST16 = {};   /* 첫 16비트 — 일곱 생성기에서 실제로 뽑아 채운다 (inBuildFirst16) */
+const IN_REF = { fair: 69, biased: 67, markov: 67, periodic: 6, fib: 28, midsq: 69, pi: 69 };
+const IN_KNOTE = {
+  fair: 'typical · K ≥ 448 with probability 1 − 2⁻⁶⁴',
+  biased: 'entropy 72.2% (369.6 of 512 bits) — just above the entropy floor',
+  markov: 'entropy rate H(0.2) = 0.7219 bit/bit',
+  periodic: 'K = O(log n)',
+  fib: 'two substitutions build it — K is small',
+  midsq: 'K ≤ ≈40 bits — a 10-digit seed + middle square',
+  pi: 'K ≤ O(1) — a program that computes π'
+};
+const IN = { gen: 'fair', variant: 0, bits: new Uint8Array(512), ones: 0, compressed: null, method: '', busy: false, token: 0, changedT: -9 };
+
+function xs32(x) {
+  x = x >>> 0;
+  x ^= (x << 13) >>> 0; x = x >>> 0;
+  x ^= x >>> 17; x = x >>> 0;
+  x ^= (x << 5) >>> 0; x = x >>> 0;
+  return x >>> 0;
+}
+function inSeedFor(variant) { return (0x1F123BB5 + Math.imul(variant, 0x9E3779B9)) >>> 0; }
+let PI_BITS = null;
+function piBits512() {
+  if (PI_BITS) return PI_BITS;
+  const PREC = 512 + 96;
+  const ONE = 1n << BigInt(PREC);
+  function atanInv(xi) {
+    const x = BigInt(xi);
+    let term = ONE / x, sum = term, sign = -1n, k = 1n;
+    const x2 = x * x;
+    while (true) {
+      term = term / x2;
+      if (term === 0n) break;
+      sum += sign * (term / (2n * k + 1n));
+      sign = -sign; k++;
+    }
+    return sum;
+  }
+  const pi = 16n * atanInv(5) - 4n * atanInv(239);
+  const frac = pi - 3n * ONE;
+  const bits = new Uint8Array(512);
+  for (let i = 0; i < 512; i++) bits[i] = Number((frac >> BigInt(PREC - 1 - i)) & 1n);
+  PI_BITS = bits;
+  return bits;
+}
+let MIDSQ_ZERO = -1;
+function midsqZeroStep() {
+  if (MIDSQ_ZERO >= 0) return MIDSQ_ZERO;
+  let x = 1111111111n, n = 0;
+  while (x !== 0n && n < 200000) {
+    const sq = (x * x).toString().padStart(20, '0');
+    x = BigInt(sq.slice(5, 15)); n++;
+  }
+  MIDSQ_ZERO = n;
+  return n;
+}
+function inGen(key, variant) {
+  const bits = new Uint8Array(512), seed = inSeedFor(variant || 0);
+  if (key === 'fair') {
+    let x = seed;
+    for (let i = 0; i < 512; i++) { x = xs32(x); bits[i] = (x >>> 31) & 1; }
+  } else if (key === 'biased') {
+    let x = seed;
+    for (let i = 0; i < 512; i++) { x = xs32(x); bits[i] = x < 858993459 ? 1 : 0; }
+  } else if (key === 'markov') {
+    let x = xs32(seed), b = 1; bits[0] = 1;
+    for (let i = 1; i < 512; i++) { x = xs32(x); const u = x / 4294967296; if (u >= 0.8) b = 1 - b; bits[i] = b; }
+  } else if (key === 'periodic') {
+    for (let i = 0; i < 512; i++) bits[i] = i & 1;
+  } else if (key === 'fib') {
+    let w = '0';
+    while (w.length < 512) { let s = ''; for (let i = 0; i < w.length; i++) s += w[i] === '0' ? '01' : '0'; w = s; }
+    for (let i = 0; i < 512; i++) bits[i] = w.charCodeAt(i) === 49 ? 1 : 0;
+  } else if (key === 'midsq') {
+    let x = 1111111111n;
+    for (let i = 0; i < 512; i++) {
+      bits[i] = Number(x & 1n);
+      const sq = (x * x).toString().padStart(20, '0');
+      x = BigInt(sq.slice(5, 15));
+    }
+  } else if (key === 'pi') {
+    const pb = piBits512();
+    for (let i = 0; i < 512; i++) bits[i] = pb[i];
+  }
+  return bits;
+}
+function first16Str(bits) { let s = ''; for (let i = 0; i < 16; i++) s += bits[i] ? '1' : '0'; return s; }
+function bitsToBytes(bits) {
+  const out = new Uint8Array(64);
+  for (let i = 0; i < 512; i++) if (bits[i]) out[i >> 3] |= 1 << (7 - (i & 7));
+  return out;
+}
+function lz77Compress(src) {
+  const out = [];
+  let bitBuf = 0, bitCnt = 0;
+  function putBit(b) { bitBuf = (bitBuf << 1) | b; bitCnt++; if (bitCnt === 8) { out.push(bitBuf & 255); bitBuf = 0; bitCnt = 0; } }
+  function putBits(v, k) { for (let j = k - 1; j >= 0; j--) putBit((v >> j) & 1); }
+  const n = src.length;
+  let i = 0;
+  while (i < n) {
+    let bestLen = 0, bestDist = 0;
+    const start = Math.max(0, i - 255);
+    for (let j = start; j < i; j++) {
+      let l = 0;
+      while (l < 18 && i + l < n && src[j + l] === src[i + l]) l++;
+      if (l > bestLen) { bestLen = l; bestDist = i - j; }
+    }
+    if (bestLen >= 3) { putBit(1); putBits(bestDist - 1, 8); putBits(bestLen - 3, 5); i += bestLen; }
+    else { putBit(0); putBits(src[i], 8); i++; }
+  }
+  if (bitCnt > 0) out.push((bitBuf << (8 - bitCnt)) & 255);
+  return new Uint8Array(out);
+}
+async function deflateRaw(bytes) {
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const w = cs.writable.getWriter();
+      const wp = w.write(bytes); const cp = w.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      await wp; await cp;
+      return { bytes: new Uint8Array(buf), method: 'deflate-raw' };
+    } catch (e) { /* fall through */ }
+  }
+  return { bytes: lz77Compress(bytes), method: 'lz77' };
+}
+let IN_PROMISE = null;
+function incompCompress() {
+  if (IN_PROMISE) return IN_PROMISE;
+  const tk = IN.token;
+  IN.busy = true; hudCache = '';
+  const bytes = bitsToBytes(IN.bits);
+  IN_PROMISE = deflateRaw(bytes).then(function (res) {
+    IN_PROMISE = null; IN.busy = false;
+    if (tk !== IN.token) return null;
+    IN.compressed = res.bytes.length; IN.method = res.method; IN.changedT = S.T;
+    if (res.bytes.length < 64) SND.breath(0.15 + 0.85 * (res.bytes.length / 64), 1.2);
+    else SND.drone(0.06);
+    hudCache = ''; syncUIlight();
+    return { bytes: IN.compressed, method: IN.method };
+  }).catch(function () { IN_PROMISE = null; IN.busy = false; IN.method = 'error'; return null; });
+  return IN_PROMISE;
+}
+function inLoad(key, variant) {
+  IN.gen = key; if (variant != null) IN.variant = variant;
+  IN.token++;
+  IN.bits = inGen(key, IN.variant);
+  IN.ones = 0; for (let i = 0; i < 512; i++) IN.ones += IN.bits[i];
+  IN.compressed = null; IN.method = ''; IN.busy = false; IN.changedT = S.T;
+  hudCache = '';
+}
+function inBuildFirst16() {
+  for (let i = 0; i < IN_GENS.length; i++) { const k = IN_GENS[i]; IN_FIRST16[k] = first16Str(inGen(k, 0)); }
+}
+function inRerun() {
+  if (IN.gen !== 'fair' && IN.gen !== 'markov' && IN.gen !== 'biased') {
+    showMsg('RERUN IS ONLY FOR FAIR · MARKOV · BIASED', 1.6);
+    return false;
+  }
+  inLoad(IN.gen, IN.variant + 1);
+  syncUIlight();
+  return true;
+}
+
+inBuildFirst16();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LAYOUT — plate 520 × 760 in every act; p1 / p2 panels beside (wide) or below (narrow)
+   ═══════════════════════════════════════════════════════════════════════════ */
+function panelKinds() {
+  if (S.mode === 'chain') return ['chainpanel', 'chaintable'];
+  if (S.mode === 'typical') return ['typpanel', 'typtable'];
+  return ['incomppanel', 'incomptable'];
+}
+function aspectRect(m, asp, capH, padX, padY) {
+  const availW = Math.max(40, m.w - padX * 2), availH = Math.max(40, m.h - capH - padY);
+  let w = Math.min(availW, availH * asp), h = w / asp;
+  const x = m.x + (m.w - w) / 2, y = m.y + padY + Math.max(0, (availH - h) / 2);
+  return { x: x, y: y, w: w, h: h, capY: y + h + 16 };
+}
+function computeSubRects() {
+  L.plate = aspectRect(L.main, PL_W / PL_H, 24, L.wide ? 16 : 8, L.wide ? 8 : 2);
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.25;
+  const kinds = panelKinds();
+  L.wide = wide; L.valid = false;
+  if (wide) {
+    const m = 28, gap = 24;
+    const availH = Math.max(90, st.h - 10);
+    const pw = clamp(st.w * 0.30, 300, 470);
+    const fw = st.w - 2 * m - pw - gap;
+    const fh = availH;
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + 8;
+    L.main = { x: x0, y: y0, w: fw, h: fh - 4 };
+    const px0 = x0 + fw + gap;
+    const ph = (fh - gap) / 2;
+    L.p1 = { x: px0, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: px0, y: y0 + ph + gap, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = S.w < 380 ? 8 : 12, gap = 8;
+    const areaW = Math.min(st.w - 2 * m, 560);
+    const areaX = st.x + (st.w - areaW) / 2;
+    let mh = Math.min(st.h * 0.62, (areaW - 12) * (PL_H / PL_W) + 30);
+    mh = Math.max(130, Math.min(mh, st.h - 110));
+    L.main = { x: areaX, y: st.y + 2, w: areaW, h: mh };
+    const py = st.y + 2 + mh + gap;
+    const ph = Math.max(48, st.h - mh - gap - 4);
+    const pw = (areaW - gap) / 2;
+    L.p1 = { x: areaX, y: py, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: areaX + pw + gap, y: py, w: pw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+  computeSubRects();
+}
+
+/* ── canvas & text helpers ── */
+let cv = null, ctx = null, bgCv = null, bgKey = '';
+function tmono(ctx, s, x, y, size, col, align, spacing) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  if (spacing) { try { ctx.letterSpacing = spacing + 'px'; } catch (e) {} }
+  ctx.fillText(s, x, y);
+  if (spacing) { try { ctx.letterSpacing = '0px'; } catch (e) {} }
+}
+function tserif(ctx, s, x, y, size, col, align, italic) {
+  ctx.font = (italic ? 'italic ' : '') + '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function ring(ctx, x, y, r, col, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); }
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 20, w: r.w - 4, h: r.h - 24 };
+}
+function kvRow(ctx, x, y, w, k, v, opt) {
+  opt = opt || {};
+  const fs = opt.fs || 8.2, fv = opt.fv || 9.4;
+  tmono(ctx, k, x, y, fs, opt.kcol || INK3, 'left');
+  tmono(ctx, v, x + w, y, fv, opt.vcol || INK1, 'right');
+}
+function drawMsg(ctx) {
+  if (S.msgT <= 0) return;
+  const a = clamp01(S.msgT / 0.4);
+  ctx.globalAlpha = a;
+  const pr = L.plate;
+  const my = pr ? pr.y + (34 / PL_H) * pr.h : (L.main ? L.main.y + 10 : 80);
+  const fs = S.w < 560 ? 7.2 : 8.4;
+  tmono(ctx, S.msg, S.w / 2, my, fs, AMBER, 'center', S.w < 560 ? 0.6 : 1.2);
+  ctx.globalAlpha = 1;
+}
+function wrapText(ctx, text, x, y, maxW, lh, font, col, align) {
+  const words = String(text).split(' '); let line = '', yy = y;
+  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); yy += lh; line = words[i]; }
+    else line = test;
+  }
+  if (line) { ctx.fillText(line, x, yy); yy += lh; }
+  return yy;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLATES — logical 520 × 760, drawn in plate-local coordinates
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CH_RULE = { x0: 174, y0: 54, cs: 18, gap: 4 };
+const CH_GRID = { x0: 50, y0: 262, pitch: 28 };
+const TY_TILE = { x0: 57.5, y0: 62, cell: 36, pitch: 41 };
+const IN_GRID = { x0: 27.5, y0: 110, pitch: 15 };
+
+function chSnake(i) {
+  const r = (i / CH_W) | 0, q = i % CH_W;
+  return { r: r, c: (r & 1) ? (CH_W - 1 - q) : q };
+}
+function drawArrow1(g, cx, cy, d, b, newest, pulse) {
+  const th = d * PI / 4 - PI / 2;
+  const ux = Math.cos(th), uy = Math.sin(th);
+  const L = 10.0;
+  const tx = cx - ux * L, ty = cy - uy * L, hx = cx + ux * L, hy = cy + uy * L;
+  g.lineCap = 'round';
+  g.strokeStyle = rampCol(b, 0.06 + 0.16 * b); g.lineWidth = 5.4;
+  g.beginPath(); g.moveTo(tx, ty); g.lineTo(hx, hy); g.stroke();
+  g.strokeStyle = rampCol(b, 0.34 + 0.66 * b); g.lineWidth = 1.65;
+  g.beginPath(); g.moveTo(tx, ty); g.lineTo(hx, hy); g.stroke();
+  const a1 = th + PI * 150 / 180, a2 = th - PI * 150 / 180;
+  g.beginPath();
+  g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a1) * 5.2, hy + Math.sin(a1) * 5.2);
+  g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a2) * 5.2, hy + Math.sin(a2) * 5.2);
+  g.stroke();
+  g.lineCap = 'butt';
+  if (newest && pulse > 0) {
+    g.strokeStyle = 'rgba(243,236,221,' + (0.5 * pulse) + ')'; g.lineWidth = 1;
+    g.beginPath(); g.arc(cx, cy, 6.5 + 7 * (1 - pulse), 0, TAU); g.stroke();
+  }
+}
+function renderChainPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const row = CH.memory ? chParams().row : [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125];
+  /* header */
+  tmono(g, smallP ? 'CHAIN' : 'ACT I · CHAIN', 16, 26, (smallP ? 7.2 : 8.4) * S1, INK3, 'left', 1.2 * S1);
+  const hdrR = smallP
+    ? ('s ' + CH.s.toFixed(2) + ' · ε ' + CH_EPS_TXT[CH.epsIdx] + (CH.memory ? '' : ' · OFF'))
+    : ('STAY ' + CH.s.toFixed(2) + ' · SLIP ε ' + CH_EPS_TXT[CH.epsIdx] + ' · MEMORY ' + (CH.memory ? 'ON' : 'OFF'));
+  tmono(g, hdrR, 504, 26, (smallP ? 6.8 : 8.0) * S1, CH.memory ? INK3 : AMBER, 'right', 0.7 * S1);
+  /* 8 × 8 rule table */
+  const R = CH_RULE;
+  tmono(g, 'RULE P · 8 × 8', R.x0, R.y0 - 7, 6.4 * S1, INK4, 'left', 0.5 * S1);
+  if (!smallP) tmono(g, 'NOW ↓ · NEXT →', R.x0 + 172, R.y0 - 7, 5.8 * S1, INK4, 'right', 0.3 * S1);
+  for (let i = 0; i < 8; i++) {
+    for (let j = 0; j < 8; j++) {
+      const pij = row[(j - i + 8) & 7];
+      const b = 0.08 + 0.92 * Math.min(1, pij / 0.59525);
+      const x = R.x0 + j * (R.cs + R.gap), y = R.y0 + i * (R.cs + R.gap);
+      g.fillStyle = rampCol(b);
+      if (g.roundRect) { g.beginPath(); g.roundRect(x, y, R.cs, R.cs, 2); g.fill(); }
+      else g.fillRect(x, y, R.cs, R.cs);
+    }
+  }
+  /* current row tick */
+  const ry = R.y0 + CH.d * (R.cs + R.gap);
+  g.fillStyle = BRONZE; g.fillRect(R.x0 - 9, ry + R.cs / 2 - 1, 5, 2);
+  /* last transition cell */
+  if (CH.n > 0) {
+    const fx = R.x0 + CH.d * (R.cs + R.gap), fy = R.y0 + CH.lastFrom * (R.cs + R.gap);
+    g.strokeStyle = 'rgba(243,236,221,.92)'; g.lineWidth = 1.3;
+    g.strokeRect(fx - 1.4, fy - 1.4, R.cs + 2.8, R.cs + 2.8);
+  }
+  /* line under the table */
+  if (CH.n > 0) {
+    const lastTxt = smallP
+      ? ('LAST ' + CH.lastFrom + '→' + CH.d + ' · ' + (CH.lastS == null ? '—' : CH.lastS.toFixed(4)))
+      : ('LAST ' + CH.lastFrom + ' → ' + CH.d + ' · −log₂P ' + (CH.lastS == null ? '—' : CH.lastS.toFixed(4) + ' bit'));
+    tmono(g, lastTxt, 260, 243, (smallP ? 6.0 : 6.4) * S1, INK3, 'center', 0.4 * S1);
+  } else {
+    tmono(g, smallP ? 'TAP TO WALK' : 'STEP OR TAP TO WALK · d₀ = 0', 260, 243, 6.4 * S1, INK4, 'center', 0.4 * S1);
+  }
+  /* 16 × 16 arrows — the last 256 steps in snake reading order */
+  const hist = CH.hist, Lh = hist.length;
+  const start = Math.max(0, Lh - CH_CELLS), shown = Math.min(CH_CELLS, Lh);
+  for (let i = 0; i < CH_CELLS; i++) {
+    const sn = chSnake(i);
+    const cx = CH_GRID.x0 + sn.c * CH_GRID.pitch, cy = CH_GRID.y0 + sn.r * CH_GRID.pitch;
+    if (i >= shown) { dot(g, cx, cy, 0.9, 'rgba(236,231,219,.10)'); continue; }
+    const e = hist[start + i];
+    const newest = (i === shown - 1);
+    if (e.s == null) { drawArrow1(g, cx, cy, e.d, 0.30, newest, newest ? CH.pulse : 0); }
+    else { drawArrow1(g, cx, cy, e.d, chBright(e.s), newest, newest ? CH.pulse : 0); }
+  }
+  /* bottom line */
+  hline(g, 16, 706, 504, 706, HAIRS, 1);
+  tmono(g, smallP ? ('n ' + CH.n + ' · ' + CH.totalBits.toFixed(2) + ' bit') : ('n ' + CH.n + ' · BITS ' + CH.totalBits.toFixed(2) + ' · d ' + CH.d), 16, 726, 6.8 * S1, INK3, 'left', 0.4 * S1);
+  tmono(g, smallP ? '1/π 8.000' : 'RETURN 1/π = 8.000', 504, 726, 6.8 * S1, INK3, 'right', 0.4 * S1);
+}
+
+/* ── ACT II · TYPICAL plate ── */
+function tyTileRect(i) {
+  const r = (i / 10) | 0, c = i % 10;
+  return { x: TY_TILE.x0 + c * TY_TILE.pitch, y: TY_TILE.y0 + r * TY_TILE.pitch, w: TY_TILE.cell, h: TY_TILE.cell };
+}
+function renderTypPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const st = tyStats();
+  const surp = tySurprisal();
+  tmono(g, smallP ? 'TYPICAL' : 'ACT II · TYPICAL', 16, 26, (smallP ? 7.2 : 8.4) * S1, INK3, 'left', 1.2 * S1);
+  tmono(g, smallP ? ('p ' + TY.p.toFixed(2) + ' · k ' + TY.k) : ('p ' + TY.p.toFixed(2) + ' · n 100 · k ' + TY.k), 504, 26, (smallP ? 6.8 : 8.0) * S1, INK3, 'right', 0.7 * S1);
+  /* 10 × 10 tiles */
+  for (let i = 0; i < TY_N; i++) {
+    const r = tyTileRect(i);
+    const a = TY.anim[i];
+    const sx = a > 0 ? Math.max(0.06, Math.abs(Math.cos((1 - a) * PI))) : 1;
+    const w = r.w * sx, x = r.x + (r.w - w) / 2;
+    if (TY.bits[i] === 1) {
+      g.fillStyle = 'rgba(243,236,221,.90)'; g.fillRect(x, r.y, w, r.h);
+      g.strokeStyle = 'rgba(248,242,230,.55)'; g.lineWidth = 1; g.strokeRect(x + 0.5, r.y + 0.5, Math.max(0.5, w - 1), r.h - 1);
+    } else {
+      g.fillStyle = 'rgba(198,157,107,.17)'; g.fillRect(x, r.y, w, r.h);
+      g.strokeStyle = 'rgba(198,157,107,.46)'; g.lineWidth = 1; g.strokeRect(x + 0.5, r.y + 0.5, Math.max(0.5, w - 1), r.h - 1);
+      if (w > 14) dot(g, x + w / 2, r.y + r.h / 2, 1.5, 'rgba(198,157,107,.72)');
+    }
+  }
+  /* P(K = k) */
+  const cx0 = 44, cx1 = 476, cy0 = 498, cy1 = 596;
+  const kx = function (k) { return cx0 + (k / 100) * (cx1 - cx0); };
+  const py = function (v) { return cy1 - (v / st.pmfMax) * (cy1 - cy0); };
+  g.fillStyle = 'rgba(198,157,107,.07)';
+  g.fillRect(kx(st.bandK[0] - 0.5), cy0, kx(st.bandK[1] + 0.5) - kx(st.bandK[0] - 0.5), cy1 - cy0);
+  g.beginPath(); g.moveTo(kx(0), cy1);
+  for (let k = 0; k <= 100; k++) g.lineTo(kx(k), py(st.pmf[k]));
+  g.lineTo(kx(100), cy1); g.closePath();
+  g.fillStyle = 'rgba(236,231,219,.05)'; g.fill();
+  g.beginPath();
+  for (let k = 0; k <= 100; k++) { const X = kx(k), Y = py(st.pmf[k]); if (k === 0) g.moveTo(X, Y); else g.lineTo(X, Y); }
+  g.strokeStyle = 'rgba(236,231,219,.44)'; g.lineWidth = 1; g.stroke();
+  /* mean line */
+  g.setLineDash([1.5, 3]); g.strokeStyle = 'rgba(198,157,107,.55)'; g.lineWidth = 0.9;
+  g.beginPath(); g.moveTo(kx(st.mean), cy0); g.lineTo(kx(st.mean), cy1); g.stroke(); g.setLineDash([]);
+  /* current k */
+  const kxp = kx(TY.k);
+  g.strokeStyle = 'rgba(243,236,221,.85)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(kxp, cy1); g.lineTo(kxp, py(st.pmf[TY.k])); g.stroke();
+  dot(g, kxp, py(st.pmf[TY.k]), 2.6, '#F3ECDD');
+  hline(g, cx0, cy1, cx1, cy1, HAIR, 1);
+  tmono(g, 'P(K = k)', cx0, cy0 - 9, 6.4 * S1, INK4, 'left', 0.4 * S1);
+  const halfBand = st.bandK[1] - st.mean;
+  tmono(g, 'P(|K − ' + st.mean.toFixed(0) + '| ≤ ' + halfBand.toFixed(0) + ') = ' + (st.bandP * 100).toFixed(2) + '%', cx1, cy0 - 9, 6.4 * S1, INK3, 'right', 0.3 * S1);
+  tmono(g, '0', cx0, cy1 + 11, 5.6 * S1, INK4, 'left', 0);
+  tmono(g, '50', (cx0 + cx1) / 2, cy1 + 11, 5.6 * S1, INK4, 'center', 0);
+  tmono(g, '100', cx1, cy1 + 11, 5.6 * S1, INK4, 'right', 0);
+  /* surprisal strip */
+  const sy = 654;
+  const axMax = Math.max(100, Math.ceil((st.nH + 3 * st.sigma) / 50) * 50);
+  const bx = function (v) { return cx0 + clamp(v, 0, axMax) / axMax * (cx1 - cx0); };
+  g.fillStyle = 'rgba(198,157,107,.16)';
+  g.fillRect(bx(st.bandLo), sy - 5, Math.max(1, bx(st.bandHi) - bx(st.bandLo)), 10);
+  hline(g, cx0, sy, cx1, sy, HAIR, 1);
+  g.strokeStyle = 'rgba(198,157,107,.92)'; g.lineWidth = 1.3;
+  g.beginPath(); g.moveTo(bx(st.nH), sy - 10); g.lineTo(bx(st.nH), sy + 10); g.stroke();
+  g.strokeStyle = 'rgba(243,236,221,.95)'; g.lineWidth = 1.3;
+  g.beginPath(); g.moveTo(bx(surp), sy - 13); g.lineTo(bx(surp), sy + 13); g.stroke();
+  dot(g, bx(surp), sy, 2.8, '#F3ECDD');
+  tmono(g, '−log₂ P(x)', cx0, sy - 17, 6.4 * S1, INK4, 'left', 0.4 * S1);
+  tmono(g, smallP ? ('nH ' + st.nH.toFixed(2) + ' · σ ' + st.sigma.toFixed(2)) : ('BAND  nH ± σ = [' + st.bandLo.toFixed(2) + ', ' + st.bandHi.toFixed(2) + '] · nH ' + st.nH.toFixed(2) + ' · σ ' + st.sigma.toFixed(2)), cx1, sy - 17, 6.3 * S1, INK3, 'right', 0.3 * S1);
+  for (let i = 0; i <= 4; i++) {
+    const v = (axMax * i) / 4;
+    tmono(g, (v % 1 === 0 ? String(v) : v.toFixed(0)), cx0 + (i / 4) * (cx1 - cx0), sy + 19, 5.6 * S1, INK4, i === 0 ? 'left' : (i === 4 ? 'right' : 'center'), 0);
+  }
+  /* bottom line */
+  hline(g, 16, 706, 504, 706, HAIRS, 1);
+  tmono(g, smallP ? ('k ' + TY.k + ' · ' + surp.toFixed(2) + ' bit') : ('k ' + TY.k + ' · −log₂P(x) ' + surp.toFixed(2) + ' bit · nH ' + st.nH.toFixed(2) + ' bit'), 16, 726, 6.8 * S1, INK3, 'left', 0.4 * S1);
+  tmono(g, (smallP ? '' : 'SHARE ') + (st.share > 0.9999 ? '1' : sci(st.share, 3)), 504, 726, 6.8 * S1, INK3, 'right', 0.4 * S1);
+}
+
+/* ── ACT III · INCOMPRESSIBLE plate ── */
+function renderIncompPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const f16 = first16Str(IN.bits);
+  tmono(g, smallP ? 'INCOMPRESSIBLE' : 'ACT III · INCOMPRESSIBLE', 16, 26, (smallP ? 7.2 : 8.4) * S1, INK3, 'left', 1.2 * S1);
+  tmono(g, smallP ? (IN_LABEL[IN.gen] + ' · 64 B') : (IN_LABEL[IN.gen] + ' · RUN ' + (IN.variant + 1) + ' · 512 BIT · 64 B'), 504, 26, (smallP ? 6.8 : 8.0) * S1, INK3, 'right', 0.7 * S1);
+  /* first 16 bits */
+  if (smallP) {
+    tmono(g, f16.slice(0, 8) + ' ' + f16.slice(8), 16, 54, 10.0 * S1, INK1, 'left', 1.0 * S1);
+  } else {
+    tmono(g, 'FIRST 16 BITS · t = 0…15', 16, 52, 6.2 * S1, INK4, 'left', 0.5 * S1);
+    tmono(g, f16.slice(0, 8) + ' ' + f16.slice(8), 16, 70, 11.5 * S1, INK1, 'left', 1.2 * S1);
+    tmono(g, '1 = ivory · 0 = dark bronze', 504, 70, 6.0 * S1, INK4, 'right', 0.3 * S1);
+  }
+  /* 32 × 16 dots */
+  for (let i = 0; i < 512; i++) {
+    const c = i % 32, r = (i / 32) | 0;
+    const x = IN_GRID.x0 + c * IN_GRID.pitch, y = IN_GRID.y0 + r * IN_GRID.pitch;
+    if (IN.bits[i]) {
+      dot(g, x, y, 6.0, 'rgba(243,236,221,.07)');
+      dot(g, x, y, 3.7, 'rgba(243,236,221,.95)');
+    } else {
+      dot(g, x, y, 2.0, 'rgba(126,92,56,.82)');
+    }
+  }
+  /* compression */
+  hline(g, 16, 358, 504, 358, HAIRS, 1);
+  const comp = IN.compressed;
+  tmono(g, 'COMPRESSED · ' + (IN.method ? IN.method.toUpperCase() : 'DEFLATE-RAW'), 16, 374, 6.4 * S1, INK4, 'left', 0.5 * S1);
+  tserif(g, comp == null ? (IN.busy ? '…' : '—') : (comp + ' B'), 16, 404, 24 * S1, INK1, 'left');
+  tmono(g, comp == null ? (smallP ? 'PRESS COMPRESS' : 'OF 64 B · PRESS COMPRESS') : (smallP ? ('RATIO ' + (comp / 64).toFixed(3)) : ('OF 64 B · RATIO ' + (comp / 64).toFixed(3))), 96, 404, 7.4 * S1, INK3, 'left', 0.4 * S1);
+  const bx0 = 16, bw = 384; /* 0..80 bytes */
+  const bpx = bw / 80;
+  g.fillStyle = 'rgba(236,231,219,.11)'; g.fillRect(bx0, 418, 64 * bpx, 10);
+  g.strokeStyle = 'rgba(236,231,219,.16)'; g.lineWidth = 1; g.strokeRect(bx0 + 0.5, 418.5, 64 * bpx - 1, 9);
+  if (!smallP) tmono(g, '64 B ORIGINAL', bx0 + 64 * bpx + 8, 427, 5.8 * S1, INK4, 'left', 0.3 * S1);
+  if (comp != null) {
+    const w = Math.min(comp, 80) * bpx;
+    g.fillStyle = comp <= 64 ? 'rgba(198,157,107,.86)' : 'rgba(226,167,96,.92)';
+    g.fillRect(bx0, 434, Math.max(1.5, w), 10);
+    if (!smallP) tmono(g, comp + ' B ' + (comp <= 64 ? 'COMPRESSED' : 'GREW — NO SHORTER'), bx0 + w + 8, 443, 5.8 * S1, comp <= 64 ? BRONZE : AMBER, 'left', 0.3 * S1);
+  }
+  /* K bound phrase */
+  const kline = smallP
+    ? (comp == null ? ('K(x) ≤ —') : ('K(x) ≤ ' + comp + ' B + O(1)'))
+    : (comp == null ? ('K(x) ≤ — · ' + IN_KNOTE[IN.gen]) : ('K(x) ≤ ' + comp + ' bytes + O(1) · ' + IN_KNOTE[IN.gen]));
+  wrapText(g, kline, 16, 470, 488, 10.5 * S1, '500 ' + (6.4 * S1) + 'px ' + MONO, INK2, 'left');
+  /* counting wall */
+  hline(g, 16, 498, 504, 498, HAIRS, 1);
+  tmono(g, 'THE COUNTING WALL', 16, 514, 6.6 * S1, INK3, 'left', 0.8 * S1);
+  const lx = 16, lfs = 6.2 * S1;
+  if (smallP) {
+    tmono(g, '2⁵¹² = 1.34×10¹⁵⁴', lx, 534, lfs, INK2, 'left', 0.2 * S1);
+    tmono(g, '2⁻⁶⁴ = 5.42×10⁻²⁰ · 2⁻¹²⁸ = 2.94×10⁻³⁹', lx, 550, lfs, INK1, 'left', 0.2 * S1);
+    tmono(g, '2⁶⁴−1 = 1.8447×10¹⁹ · 2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵', lx, 566, lfs, INK2, 'left', 0.2 * S1);
+  } else {
+    tmono(g, '2⁵¹² = 1.34×10¹⁵⁴ STRINGS  ·  2⁶⁴ − 1 = 1.8447×10¹⁹ PROGRAMS < 64 BITS', lx, 533, lfs, INK2, 'left', 0.2 * S1);
+    tmono(g, 'STRINGS WITH A PROGRAM SHORTER THAN 512 − c  :  AT MOST 2^(512−c)', lx, 549, lfs, INK2, 'left', 0.2 * S1);
+    tmono(g, 'c 64 → 2⁻⁶⁴ = 5.42×10⁻²⁰        c 128 → 2⁻¹²⁸ = 2.94×10⁻³⁹', lx, 565, lfs, INK1, 'left', 0.2 * S1);
+    tmono(g, 'ALL PROGRAMS < 64 BITS COVER 2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵ OF ALL 512-BIT STRINGS', lx, 581, lfs, INK2, 'left', 0.2 * S1);
+  }
+  /* 0..512 bits bar */
+  const gx0 = 16, gx1 = 504, gy = 636;
+  hline(g, gx0, gy, gx1, gy, HAIR, 1);
+  g.fillStyle = 'rgba(198,157,107,.75)';
+  g.fillRect(gx0, gy - 4, (64 / 512) * (gx1 - gx0), 8);
+  g.fillStyle = 'rgba(198,157,107,.28)';
+  g.fillRect(gx0 + (64 / 512) * (gx1 - gx0), gy - 2, (64 / 512) * (gx1 - gx0), 4);
+  [0, 64, 128, 256, 512].forEach(function (b, i) {
+    const x = gx0 + (b / 512) * (gx1 - gx0);
+    hline(g, x, gy - 7, x, gy + 7, 'rgba(236,231,219,.32)', 1);
+    tmono(g, String(b), x, gy + 20, 5.6 * S1, INK4, i === 0 ? 'left' : (i === 4 ? 'right' : 'center'), 0);
+  });
+  if (!smallP) {
+    tmono(g, 'PROGRAM LENGTH → 512 BITS', gx0, gy - 14, 5.8 * S1, INK4, 'left', 0.4 * S1);
+    tmono(g, 'each 1-BIT longer program DOUBLES the count', gx1, gy - 14, 5.8 * S1, INK4, 'right', 0.3 * S1);
+    tmono(g, 'YOU CANNOT PROVE A LINE IS INCOMPRESSIBLE BY COMPRESSING IT — ONLY THAT IT DID NOT SHRINK HERE', 260, 678, 5.8 * S1, INK4, 'center', 0.3 * S1);
+  }
+  /* bottom line */
+  hline(g, 16, 706, 504, 706, HAIRS, 1);
+  tmono(g, smallP ? '2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵' : '2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵ · 2⁶⁴ − 1 = 1.8447×10¹⁹', 16, 726, 6.8 * S1, INK3, 'left', 0.4 * S1);
+  tmono(g, IN.gen === 'midsq' ? (smallP ? ('ZERO ' + fmtInt(midsqZeroStep())) : ('ZERO AT STEP ' + fmtInt(midsqZeroStep()))) : (smallP ? ('K · ' + IN_LABEL[IN.gen]) : ('K BOUND · ' + IN_LABEL[IN.gen])), 504, 726, 6.8 * S1, INK3, 'right', 0.4 * S1);
+}
+/* ── plate dispatch ── */
+function drawPlate(c2) {
+  const pr = L.plate; if (!pr) return;
+  c2.save();
+  c2.beginPath(); c2.rect(pr.x, pr.y, pr.w, pr.h); c2.clip();
+  c2.translate(pr.x, pr.y); c2.scale(pr.w / PL_W, pr.h / PL_H);
+  if (S.mode === 'chain') renderChainPlate(c2, pr);
+  else if (S.mode === 'typical') renderTypPlate(c2, pr);
+  else renderIncompPlate(c2, pr);
+  c2.restore();
+  c2.strokeStyle = 'rgba(236,231,219,.13)'; c2.lineWidth = 1; c2.setLineDash([]);
+  c2.strokeRect(Math.round(pr.x) + 0.5, Math.round(pr.y) + 0.5, Math.round(pr.w) - 1, Math.round(pr.h) - 1);
+  const small = pr.w < 250;
+  let cap = 'ONE STEP IS MOST OF THE WAY.';
+  if (S.mode === 'typical') cap = 'ALMOST ALL OF THE CHANCE LIVES IN ALMOST NONE OF THE STRINGS.';
+  else if (S.mode === 'incompressible') cap = "YOU CAN SHOW IT SHRINKS. YOU CANNOT SHOW IT WON'T.";
+  tmono(c2, cap, pr.x + pr.w / 2, pr.capY, (small ? 7.1 : 8.6) * (S.mode === 'typical' || S.mode === 'incompressible' ? 0.88 : 1), INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PANELS — live readouts & tables beside (wide) or under (narrow) the plate
+   ═══════════════════════════════════════════════════════════════════════════ */
+function paintPanel(c2, p) {
+  if (!p) return;
+  switch (p.kind) {
+    case 'chainpanel': panelChain(c2, p); break;
+    case 'chaintable': panelChainTable(c2, p); break;
+    case 'typpanel': panelTyp(c2, p); break;
+    case 'typtable': panelTypTable(c2, p); break;
+    case 'incomppanel': panelIncomp(c2, p); break;
+    case 'incomptable': panelIncompTable(c2, p); break;
+  }
+}
+
+/* ── ACT I · CHAIN readout ── */
+function panelChain(c2, p) {
+  const sm = p.w < 290;
+  const eps = CH_EPS[CH.epsIdx];
+  const c = chParams();
+  const h = CH.memory ? c.h : 3;
+  const lam = CH.memory ? c.lam : null;
+  const inn = panelHead(c2, p, 'MARKOV · 한 칸의 기억', 'n = ' + CH.n);
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('h = ' + h.toFixed(4), inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2('h · bit/step', h.toFixed(4), { fs: fs, fv: fv, vcol: BRONZE });
+  row2('λ₂', lam == null ? '—' : lam.toFixed(4));
+  row2(sm ? 'TV(n)' : 'TV(n) · ½Σ|(Pⁿ)₀d − 1/8|', fmtTv(chTvNow()));
+  row2('THIS STEP', CH.lastS == null ? '—' : CH.lastS.toFixed(4) + ' bit');
+  row2(sm ? 'STRAIGHT · TURN' : 'STRAIGHT · TURN · SLIP', CH.counts.stay + ' · ' + CH.counts.turn + (sm ? '' : ' · ' + CH.counts.slip));
+  if (sm) row2('SLIP · n', CH.counts.slip + ' · ' + CH.n);
+  row2('TOTAL BITS', CH.totalBits.toFixed(2) + ' bit');
+  row2('RETURN · 1/π', '8.000');
+  row2(sm ? 'STAY · ε · MEM' : 'STAY s · SLIP ε · MEMORY', CH.s.toFixed(2) + ' · ' + CH_EPS_TXT[CH.epsIdx] + ' · ' + (CH.memory ? 'ON' : 'OFF'));
+  if (p.y + p.h - y > 12) tmono(c2, CH.memory ? ('MEMORY DECAYS ×' + lam.toFixed(4) + ' PER STEP') : 'NO MEMORY — EVERY STEP IS 3.000 BIT', inn.x, p.y + p.h - 6, sm ? 5.4 : 6.8, INK4, 'left', 0.4);
+}
+
+/* ── ACT I · CHAIN — TV(n) ── */
+function panelChainTable(c2, p) {
+  const sm = p.w < 290;
+  const eps = CH_EPS[CH.epsIdx];
+  const inn = panelHead(c2, p, 'TV(n) · 잊는 속도', 's ' + CH.s.toFixed(2) + ' · ε ' + CH_EPS_TXT[CH.epsIdx]);
+  const fs = sm ? (p.w < 160 ? 5.2 : 5.8) : 7.8, rh = sm ? 11.2 : 13.8;
+  let y = inn.y + (sm ? 6 : 8);
+  const rows = 5, nums = [10, 20, 30, 50, 100];
+  const tableH = rh * (rows + 2) + 4;
+  const canChart = (p.h - (y - p.y)) > tableH + (sm ? 56 : 84);
+  if (canChart) {
+    const chH = Math.min((p.h - (y - p.y) - tableH - 16), sm ? 84 : 138);
+    const x0 = inn.x + (sm ? 22 : 30), x1 = inn.x + inn.w, y0 = y + 4, y1 = y0 + chH;
+    const X = function (n) { return x0 + (n / 100) * (x1 - x0); };
+    const Y = function (v) { const lg = Math.log10(Math.max(v, 1e-7)); return y1 - ((lg + 6) / 6) * (y1 - y0); };
+    for (let d = 0; d >= -6; d--) {
+      const yy = Y(Math.pow(10, d));
+      hline(c2, x0, yy, x1, yy, d === 0 ? HAIR : HAIRS, 1);
+      tmono(c2, d === 0 ? '1' : ('10' + sup(d)), x0 - 4, yy + 2.2, sm ? 5.0 : 6.0, INK4, 'right', 0);
+    }
+    [0, 50, 100].forEach(function (n) { tmono(c2, String(n), X(n), y1 + 9, sm ? 5.0 : 5.8, INK4, n === 0 ? 'left' : (n === 100 ? 'right' : 'center'), 0); });
+    if (eps > 0) {
+      const ref = tvSeries(CH.s, 0, 100);
+      c2.beginPath();
+      for (let n = 1; n <= 100; n++) { const xx = X(n), yy = Y(ref[n]); if (n === 1) c2.moveTo(xx, yy); else c2.lineTo(xx, yy); }
+      c2.strokeStyle = 'rgba(236,231,219,.24)'; c2.lineWidth = 0.9; c2.setLineDash([2, 2.5]); c2.stroke(); c2.setLineDash([]);
+    }
+    const cur = tvSeries(CH.s, eps, 100);
+    c2.beginPath();
+    for (let n = 1; n <= 100; n++) { const xx = X(n), yy = Y(cur[n]); if (n === 1) c2.moveTo(xx, yy); else c2.lineTo(xx, yy); }
+    c2.strokeStyle = 'rgba(198,157,107,.95)'; c2.lineWidth = 1.4; c2.stroke();
+    if (CH.n >= 1) {
+      const nn = Math.min(CH.n, 100);
+      dot(c2, X(nn), Y(cur[nn]), 2.8, '#F3ECDD');
+      ring(c2, X(nn), Y(cur[nn]), 5.4, 'rgba(243,236,221,.5)', 0.9);
+    }
+    tmono(c2, eps > 0 ? 'ε now — · ref ε 0 ---' : 'ε 0', x0, y0 - 2, sm ? 5.2 : 6.0, INK4, 'left', 0.2);
+    y = y1 + 20;
+  }
+  /* numeric rows — on narrow panels the five columns start right of the ε label so the first value never touches it */
+  const cols = sm ? [0.27, 0.4525, 0.635, 0.8175, 1.0] : [0.20, 0.40, 0.60, 0.80, 1.0];
+  tmono(c2, 'n', inn.x, y, fs, INK4, 'left', 0.4);
+  nums.forEach(function (n, i) { tmono(c2, String(n), inn.x + inn.w * cols[i], y, fs, INK4, 'right', 0); });
+  y += rh;
+  tmono(c2, eps > 0 ? ('ε ' + CH_EPS_TXT[CH.epsIdx]) : 'ε 0', inn.x, y, fs, BRONZE, 'left', 0);
+  nums.forEach(function (n, i) { tmono(c2, fmtTv(tvAt(CH.s, eps, n)), inn.x + inn.w * cols[i], y, fs, INK1, 'right', 0); });
+  y += rh;
+  if (eps > 0) {
+    tmono(c2, 'ε 0', inn.x, y, fs, INK3, 'left', 0);
+    nums.forEach(function (n, i) { tmono(c2, fmtTv(tvAt(CH.s, 0, n)), inn.x + inn.w * cols[i], y, fs, INK3, 'right', 0); });
+    y += rh;
+  }
+  y += 4;
+  const lines = sm
+    ? ['TV(n) = ½ Σ |(Pⁿ)₀d − 1/8|', 'λ₂ = (1−ε)[s + (1−s)/√2]', 'Kac: E[T] = 1/π = 8.000']
+    : ['TV(n) = ½ Σ_d |(Pⁿ)₀d − 1/8| — 8방향 균일에서 떨어진 거리', 'λ₂ = (1−ε)[s + (1−s)/√2] — 기억이 걷히는 속도', 'Kac: E[T_d] = 1/π_d = 8.000 걸음', 'h = −Σ P log₂P — 한 행의 엔트로피 (행이 같아 h = 엔트로피율)'];
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 8) break;
+    tmono(c2, lines[i], inn.x, y + 4, sm ? 5.6 : 7.0, i === 0 ? INK3 : INK4, 'left', 0.1);
+    y += (sm ? 9.2 : 12.4);
+  }
+}
+
+/* ── ACT II · TYPICAL readout ── */
+function panelTyp(c2, p) {
+  const sm = p.w < 290;
+  const st = tyStats();
+  const surp = tySurprisal();
+  const inn = panelHead(c2, p, 'SHANNON · 전형적인 줄', 'p = ' + TY.p.toFixed(2));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('H(p) = ' + st.H.toFixed(4) + ' bit', inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2(sm ? 'nH' : 'nH = 100 · H', st.nH.toFixed(2) + ' bit', { fs: fs, fv: fv, vcol: BRONZE });
+  row2(sm ? '2^(nH)' : '2^(nH) · 전형적인 줄', sci(st.twoNH, 4));
+  row2(sm ? '2^(−nH)' : '2^(−nH) · 한 줄의 확률', sci(st.pString, 4));
+  row2(sm ? 'SHARE' : '전형적 비율 2^(−n(1−H))', st.share > 0.9999 ? '1' : sci(st.share, 4));
+  row2(sm ? 'σ · BAND' : 'σ · 띠 nH ± σ', st.sigma.toFixed(2) + ' · [' + st.bandLo.toFixed(2) + ', ' + st.bandHi.toFixed(2) + ']');
+  row2(sm ? 'k · SURPRISAL' : 'k · −log₂ P(x)', TY.k + ' · ' + surp.toFixed(2) + ' bit');
+  row2(sm ? 'C(100, k)' : 'C(100, ' + TY.k + ')', sci(Number(BIG_C[TY.k]), 5));
+  row2(sm ? 'P(K = k)' : 'P(K = ' + TY.k + ')', (st.pmf[TY.k] * 100).toFixed(3) + '%');
+  row2(sm ? 'P(K = ⌊np⌋)' : 'P(K = ⌊np⌋ = ' + st.peakK + ')', (st.pmf[st.peakK] * 100).toFixed(2) + '%');
+  row2(sm ? 'P(|K−np| ≤ 2√npq)' : 'P(|K − np| ≤ 2√(npq))', (st.bandP * 100).toFixed(2) + '%');
+  row2('FLIPS', String(TY.flips) + (TY.auto ? ' · AUTO' : ''), { fs: fs, fv: fv, kcol: INK4, vcol: INK3 });
+  if (p.y + p.h - y > 12) tmono(c2, 'ALMOST ALL OF THE CHANCE, ALMOST NONE OF THE STRINGS.', inn.x, p.y + p.h - 6, sm ? 5.0 : 6.6, INK4, 'left', 0.3);
+}
+
+/* ── ACT II · TYPICAL — AEP table ── */
+function panelTypTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'AEP · n = 100', 'H(p) · 2^(nH) · share');
+  const fs = sm ? 6.0 : 7.6, fh = sm ? 5.6 : 6.8, rh = sm ? 11.4 : 14.0;
+  let y = inn.y + (sm ? 8 : 10);
+  const ps = [0.50, 0.20, 0.10, 0.01];
+  const cols = sm ? [0, 0.40, 0.72, 1.0] : [0, 0.24, 0.58, 1.0];
+  tmono(c2, 'p', inn.x, y, fh, INK4, 'left', 0.4);
+  tmono(c2, 'H(p)', inn.x + inn.w * cols[1], y, fh, INK4, 'right', 0.2);
+  tmono(c2, '2^(nH)', inn.x + inn.w * cols[2], y, fh, INK4, 'right', 0.2);
+  tmono(c2, 'share', inn.x + inn.w, y, fh, INK4, 'right', 0.2);
+  y += rh;
+  ps.forEach(function (pv) {
+    const h = tyBinEntropy(pv), two = Math.pow(2, 100 * h), share = Math.pow(2, -100 * (1 - h));
+    const on = Math.abs(pv - TY.p) < 0.005;
+    tmono(c2, pv.toFixed(2), inn.x, y, fs, on ? INK1 : INK3, 'left', 0);
+    tmono(c2, h.toFixed(4), inn.x + inn.w * cols[1], y, fs, on ? INK1 : INK3, 'right', 0);
+    tmono(c2, sci(two, 4), inn.x + inn.w * cols[2], y, fs, on ? INK1 : INK3, 'right', 0);
+    tmono(c2, share > 0.9999 ? '1' : sci(share, 3), inn.x + inn.w, y, fs, on ? BRONZE : INK3, 'right', 0);
+    y += rh;
+  });
+  y += sm ? 3 : 6;
+  const lines = sm
+    ? ['H(p) = −p log₂p − (1−p)log₂(1−p)', 'p 0.20: C(100,20) = 5.3598×10²⁰', 'P(K=20) = 9.93% · P(|K−20|≤8) = 96.74%', 'σ = 8.00 bit · 띠 [64.19, 80.19]', '한 줄 2⁻⁷²·¹⁹ = 72.19 bit']
+    : ['H(p) = −p log₂ p − (1−p) log₂ (1−p)   ·   전형적 비율 = 2^(−n(1−H))', 'p = 0.20, n = 100: H 0.7219 bit · 2^(nH) = 5.39×10²¹ · 2^(−nH) = 2⁻⁷²·¹⁹', 'C(100, 20) = 5.3598×10²⁰ · log₂ C(100, 20) = 68.8608 · P(K = 20) = 9.93%', 'P(|K − 20| ≤ 8) = 96.74% · σ = √(npq)|log₂(q/p)| = 8.00 bit · 띠 [64.19, 80.19]', '가장 확률이 큰 한 줄의 놀라움 = 20 log₂5 + 80 log₂(5/4) = 72.19 bit'];
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 8) break;
+    if (sm) { y = wrapText(c2, lines[i], inn.x, y + 7, inn.w, fs + 2.6, '500 ' + fs + 'px ' + MONO, i === 0 ? INK3 : INK4, 'left'); }
+    else { tmono(c2, lines[i], inn.x, y + 8, 7.2, i === 0 ? INK3 : INK4, 'left', 0.1); y += 12.6; }
+  }
+}
+
+/* ── ACT III · INCOMPRESSIBLE readout ── */
+function panelIncomp(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'KOLMOGOROV · 512 비트', IN_LABEL[IN.gen]);
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  const comp = IN.compressed;
+  c2.fillText(comp == null ? '64 B → —' : ('64 B → ' + comp + ' B'), inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2(sm ? 'FIRST 16' : 'FIRST 16 BITS', first16Str(IN.bits));
+  row2(sm ? 'ONES' : 'ONES · 1의 수', IN.ones + ' / 512');
+  row2(sm ? 'COMPRESSED' : 'COMPRESSED · 64 B 중', comp == null ? (IN.busy ? '…' : '— · press COMPRESS') : (comp + ' B'), { fs: fs, fv: fv, vcol: comp == null ? INK3 : (comp <= 64 ? BRONZE : AMBER) });
+  row2('RATIO', comp == null ? '—' : (comp / 64).toFixed(3));
+  row2(sm ? 'METHOD' : 'METHOD', IN.method ? IN.method : 'deflate-raw', { fs: fs, fv: fv, kcol: INK4, vcol: INK3 });
+  row2('RUN · SEED', String(IN.variant + 1));
+  if (IN.gen === 'midsq') row2('ZERO STEP', fmtInt(midsqZeroStep()));
+  if (p.y + p.h - y > 12) {
+    wrapText(c2, 'K(x) ≤ ' + (comp == null ? '—' : comp + ' B') + ' + O(1) — ' + IN_KNOTE[IN.gen], inn.x, y + 4, inn.w, sm ? 8.6 : 11.2, '500 ' + (sm ? 5.8 : 7.0) + 'px ' + MONO, INK3, 'left');
+  }
+}
+
+/* ── ACT III · INCOMPRESSIBLE — seven lines table ── */
+function panelIncompTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'SEVEN LINES · deflate', '64 B 중');
+  const fs = sm ? 6.0 : 7.6, fh = sm ? 5.6 : 6.8, rh = sm ? 11.4 : 13.8;
+  let y = inn.y + (sm ? 8 : 10);
+  const cols = sm ? [0, 1.0] : [0, 0.42, 0.68, 1.0];
+  tmono(c2, 'GEN', inn.x, y, fh, INK4, 'left', 0.4);
+  if (!sm) tmono(c2, 'FIRST 16', inn.x + inn.w * cols[1], y, fh, INK4, 'right', 0.2);
+  tmono(c2, sm ? 'REF' : 'LIVE', inn.x + inn.w * cols[2], y, fh, INK4, 'right', 0.2);
+  tmono(c2, sm ? 'B' : 'REF', inn.x + inn.w, y, fh, INK4, 'right', 0.2);
+  y += rh;
+  IN_GENS.forEach(function (gk) {
+    const on = gk === IN.gen;
+    tmono(c2, IN_LABEL[gk], inn.x, y, fs, on ? INK1 : INK3, 'left', 0);
+    if (!sm) tmono(c2, IN_FIRST16[gk], inn.x + inn.w * cols[1], y, fs, on ? INK2 : INK4, 'right', 0);
+    if (!sm) tmono(c2, on ? (IN.compressed == null ? (IN.busy ? '…' : '—') : String(IN.compressed)) : '', inn.x + inn.w * cols[2], y, fs, on ? BRONZE : INK3, 'right', 0);
+    tmono(c2, String(IN_REF[gk]), inn.x + inn.w, y, fs, on ? INK1 : INK3, 'right', 0);
+    y += rh;
+  });
+  y += sm ? 3 : 6;
+  const lines = sm
+    ? ['2⁵¹² = 1.34×10¹⁵⁴', '2⁻⁶⁴ = 5.42×10⁻²⁰', '2⁻¹²⁸ = 2.94×10⁻³⁹', '2⁶⁴−1 = 1.8447×10¹⁹', '2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵']
+    : ['세는 벽 — 길이 512 − c보다 짧은 프로그램으로 만들 수 있는 줄은 많아야 2^(512−c)개', 'c = 64 → 2⁻⁶⁴ = 5.42×10⁻²⁰  ·  c = 128 → 2⁻¹²⁸ = 2.94×10⁻³⁹', '길이 64비트 미만의 프로그램 2⁶⁴ − 1 = 1.8447×10¹⁹ · 전체 2⁵¹² = 1.34×10¹⁵⁴의', '2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵ — 전형적인 줄은 압축되지 않는다', 'K(x) = 그 줄을 출력하는 가장 짧은 프로그램의 길이 — 계산으로 확정할 수 없다'];
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 8) break;
+    if (sm) { tmono(c2, lines[i], inn.x, y + 7, fs, i < 4 ? INK3 : INK4, 'left', 0); y += fs + 4.6; }
+    else { tmono(c2, lines[i], inn.x, y + 8, 7.2, i === 0 ? INK3 : INK4, 'left', 0.1); y += 12.6; }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UI WIRING
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal'), srow = $('#srow');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const listenCue = $('#listenCue');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const commonNote = $('#commonNote');
+const actEls = $$('[data-act]');
+
+const CAPS = {
+  chain: {
+    a: '한 걸음의 기억만 남겨도 다음은 절반 넘게 정해진다. 그리고 기억이 걷히는 속도는 숫자 하나로 정해진다.',
+    b: '8방향 연쇄 — 제자리 s, ±45°가 각각 (1−s)/2, 그리고 확률 ε로 규칙이 미끄러져 8방향 중 아무 방향이나 고른다. 한 행의 엔트로피가 곧 엔트로피율 h다: STAY 0.60 · ε 0 → 1.3710비트/걸음(기억 없는 3비트의 45.7%), ε 0.01 → 1.4332. λ₂ = (1−ε)[s + (1−s)/√2] = 0.8828 → 0.8740 — 30걸음이면 처음 방향의 기억은 TV 0.01436(ε 0) / 0.01062(ε 0.01)만 남는다. 화살 하나하나의 밝기는 그 걸음의 놀라움 −log₂P다: 제자리 0.30 · 회전 0.78 · 미끄러짐 1.00. Kac: 정상분포 π_d = 1/8이므로 어느 방향으로든 돌아오는 평균 걸음은 1/π = 8.000이다. MEMORY OFF면 매 걸음 h = 3.000비트.',
+    bs: 'h 1.3710 (ε 0) · 1.4332 (ε 0.01) · λ₂ 0.8828 · 0.8740. TV 10 → 0.17511 · 0.01436 (30) · 0.00119 (50). 밝기 0.30 · 0.78 · 1.00. Kac 1/π = 8.000. MEMORY OFF → h 3.000.'
+  },
+  typical: {
+    a: '거의 모든 줄은 거의 아무 확률도 갖지 않는다. 그러나 거의 모든 확률은 그 아주 적은 줄들 안에 있다.',
+    b: 'p = 0.20, n = 100: H(p) = 0.7219비트, 전형적인 줄 2^(nH) = 5.39×10²¹개 — 전체 2¹⁰⁰ = 1.268×10³⁰의 4.26×10⁻⁹다. 한 줄의 확률 2^(−nH) = 2⁻⁷²·¹⁹, 놀라움의 띠는 nH ± σ, σ = √(np(1−p))·|log₂((1−p)/p)| = 4 × 2 = 8.00비트 → [64.19, 80.19]. 앞면 수 k = 20을 이루는 줄은 C(100, 20) = 5.3598×10²⁰개, 그 몫 P(K = 20) = 9.93%; k가 20 ± 8(2√(npq)) 안에 들 확률은 96.74%다. p = 0.50 → H 1.0000 · 비율 1; p = 0.10 → 0.4690 · 1.04×10⁻¹⁶; p = 0.01 → 0.0808 · 2.13×10⁻²⁸.',
+    bs: 'H(0.2) 0.7219 bit · 2^(nH) 5.39×10²¹ · share 4.26×10⁻⁹ · σ 8.00 bit · 띠 [64.19, 80.19] · C(100,20) 5.3598×10²⁰ · P(K=20) 9.93% · P(|K−20|≤8) 96.74%.'
+  },
+  incompressible: {
+    a: '압축기가 줄인 것은 보여 줄 수 있다. 줄이지 못할 것을 보여 줄 수는 없다.',
+    b: '512비트(64바이트)가 32 × 16개의 점이다(1 = 상아빛, 0 = 어두운 청동빛). FAIR(xorshift32, 씨앗 0x1F123BB5)의 첫 16비트 0101011111111110 → deflate 69바이트; BIASED 0.2 → 67 · MARKOV 0.8 → 67 · PERIODIC(01 반복) → 6(K = O(log n)) · FIBONACCI → 28 · MIDDLE-SQUARE(1,111,111,111에서 제곱 → 가운데 10자리 → 홀짝) → 69, 17,578걸음 만에 0 · PI(π − 3) → 69, K ≤ O(1). 세는 벽: 2⁵¹² = 1.34×10¹⁵⁴개의 줄 가운데 512 − c비트보다 짧은 프로그램으로 만들 수 있는 것은 많아야 2^(512−c)개다 — c = 64이면 2⁻⁶⁴ = 5.42×10⁻²⁰, c = 128이면 2⁻¹²⁸ = 2.94×10⁻³⁹. 64비트 미만의 프로그램 2⁶⁴ − 1 = 1.8447×10¹⁹개는 전체의 2⁻⁴⁴⁸ ≈ 1.38×10⁻¹³⁵다.',
+    bs: 'FAIR 69 B · BIASED 67 · MARKOV 67 · PERIODIC 6 · FIB 28 · MIDDLE-SQ 69 · PI 69. 2⁻⁶⁴ 5.42×10⁻²⁰ · 2⁻¹²⁸ 2.94×10⁻³⁹ · 2⁶⁴−1 1.8447×10¹⁹ · 2⁻⁴⁴⁸ 1.38×10⁻¹³⁵.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — Imaginarium 53 《한 칸만 기억하는 연쇄 · 연쇄, 전형, 압축 불가능》. 세 막은 우연이 어디에 있는지를 손으로 만진다: 연쇄(마르코프의 한 칸 기억과 λ₂ · TV), 전형(섀넌의 AEP와 2^(nH)), 압축 불가능(콜모고로프의 K와 세는 벽). ' +
+  '<b>CHAIN</b> — 8방향 화살 16 × 16 = 256개, 뱀 읽기 순서. 한 걸음에 제자리 s, ±45° 각 (1−s)/2, 그리고 확률 ε의 미끄러짐(8방향 균일). 판독: h = −Σ P log₂P(엔트로피율) · λ₂ = (1−ε)[s + (1−s)/√2] · TV(n) = ½Σ|(Pⁿ)₀d − 1/8| · THIS STEP = −log₂P(이번 전이) · STRAIGHT / TURN / SLIP · RETURN = 1/π = 8.000(Kac). STEP · STEP ×8 · AUTO(초당 8걸음) · RESET · MEMORY ON/OFF · SLIP ε (0 · 0.001 · 0.01 · 0.05 · 0.2). ' +
+  '<b>TYPICAL</b> — 100개의 타일(10 × 10). p 0.01–0.50. FLIP 100 · AUTO · 타일 탭으로 한 장씩. 판독: H(p) · nH · 2^(nH) · 2^(−nH) · 전형적 비율 2^(−n(1−H)) · σ = √(npq)|log₂(q/p)|와 띠 nH ± σ · k · −log₂P(x) · C(100, k) · P(K = k) · P(|K − np| ≤ 2√(npq)). ' +
+  '<b>INCOMPRESSIBLE</b> — 512비트 = 32 × 16개의 점(64바이트). 일곱 생성기 FAIR · BIASED 0.2 · MARKOV 0.8 · PERIODIC · FIBONACCI · MIDDLE-SQUARE · PI, 그리고 COMPRESS(브라우저 내장 deflate-raw, 없으면 내장 LZ77)와 RERUN(FAIR · MARKOV · BIASED만). 판독: 압축 후 바이트 수(64바이트 대비) · RATIO · K(x) 상한 문구 · 세는 벽 2⁻⁶⁴ · 2⁻¹²⁸ · 2⁻⁴⁴⁸. ' +
+  '<b>소리</b> — Web Audio 자체 합성, 기본 OFF. SOUND 버튼 또는 첫 캔버스 조작에서 켜진다(AudioContext.state === \'running\'). CHAIN: 방향이 뒤집힐 때마다 짧은 틱, 놀라움이 클수록 음이 높다. TYPICAL: 100번의 뒤집힘을 100개의 마른 톡으로. INCOMPRESSIBLE: 압축이 줄어들면 낮은 숨이 그만큼 줄고, 줄지 않으면 아주 작은 드론. ' +
+  '<b>조작</b> — 주 슬라이더: STAY s(CHAIN) · p(TYPICAL). 1·2·3 막, S 소리, Esc 드로어, 방향키 주 슬라이더. 주소에 ?mode=chain|typical|incompressible&note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshNotes() {
+  const c = CAPS[S.mode];
+  const b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = c.a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = b;
+  if (commonNote) commonNote.innerHTML = COMMON_NOTE;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'chain') {
+    const c = chParams();
+    const h = CH.memory ? c.h : 3;
+    const lam = CH.memory ? c.lam : null;
+    const tv = chTvNow();
+    main = compact
+      ? 'h <b>' + h.toFixed(4) + '</b> · λ₂ <b>' + (lam == null ? '—' : lam.toFixed(4)) + '</b> · TV <b>' + fmtTv(tv) + '</b> · n <b>' + CH.n + '</b>'
+      : 'CHAIN · s <b>' + CH.s.toFixed(2) + '</b> · ε <b>' + CH_EPS_TXT[CH.epsIdx] + '</b> · MEMORY <b>' + (CH.memory ? 'ON' : 'OFF') + '</b> · h <b>' + h.toFixed(4) + '</b> bit/step · λ₂ <b>' + (lam == null ? '—' : lam.toFixed(4)) + '</b> · TV(n) <b>' + fmtTv(tv) + '</b> · THIS STEP <b>' + (CH.lastS == null ? '—' : CH.lastS.toFixed(4)) + '</b> · STRAIGHT <b>' + CH.counts.stay + '</b> · TURN <b>' + CH.counts.turn + '</b> · SLIP <b>' + CH.counts.slip + '</b> · RETURN <b>8.000</b>';
+    hint = compact ? '탭: 한 걸음 · SLIDER: STAY s' : 'TAP : 한 걸음 · STEP · STEP ×8 · AUTO · SLIDER : STAY s · SLIP ε · MEMORY';
+  } else if (S.mode === 'typical') {
+    const st = tyStats();
+    const surp = tySurprisal();
+    main = compact
+      ? 'H <b>' + st.H.toFixed(4) + '</b> · k <b>' + TY.k + '</b> · −log₂P <b>' + surp.toFixed(2) + '</b> · share <b>' + (st.share > 0.9999 ? '1' : sci(st.share, 3)) + '</b>'
+      : 'TYPICAL · p <b>' + TY.p.toFixed(2) + '</b> · H(p) <b>' + st.H.toFixed(4) + '</b> bit · nH <b>' + st.nH.toFixed(2) + '</b> · 2^(nH) <b>' + sci(st.twoNH, 4) + '</b> · 공유 <b>' + (st.share > 0.9999 ? '1' : sci(st.share, 4)) + '</b> · σ <b>' + st.sigma.toFixed(2) + '</b> · k <b>' + TY.k + '</b> · −log₂P(x) <b>' + surp.toFixed(2) + '</b>';
+    hint = compact ? '탭: 타일 뒤집기 · SLIDER: p' : 'TAP : 타일 뒤집기 · FLIP 100 · AUTO · SLIDER : p';
+  } else {
+    const comp = IN.compressed;
+    main = compact
+      ? '<b>' + IN_LABEL[IN.gen] + '</b> · <b>' + (comp == null ? '—' : comp + ' B') + '</b> / 64 B'
+      : 'INCOMPRESSIBLE · <b>' + IN_LABEL[IN.gen] + '</b> · 512 bit (64 B) · ONES <b>' + IN.ones + '</b> · COMPRESSED <b>' + (comp == null ? (IN.busy ? '…' : '—') : comp + ' B') + '</b> · RATIO <b>' + (comp == null ? '—' : (comp / 64).toFixed(3)) + '</b> · <b>' + (IN.method || 'deflate-raw') + '</b> · K ≥ / ≤ : ' + IN_KNOTE[IN.gen];
+    hint = compact ? 'COMPRESS · 7 생성기' : 'COMPRESS : deflate-raw · RERUN : FAIR · MARKOV · BIASED · 7 GENERATORS';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'chain') return { show: true, min: 0, max: 20, step: 1, ks: 1, raw: Math.round(CH.s * 20), txt: CH.s.toFixed(2), label: 'STAY s · 제자리', aria: 'STAY s (제자리 확률)' };
+  if (S.mode === 'typical') return { show: true, min: 1, max: 50, step: 1, ks: 1, raw: Math.round(TY.p * 100), txt: TY.p.toFixed(2), label: 'p · 앞면 확률', aria: '앞면 확률 p' };
+  return { show: false, min: 0, max: 1, step: 1, ks: 1, raw: 0, txt: '', label: '', aria: '' };
+}
+function paintMainVal() {
+  const mi = mainInfo(); if (!mi.show) return;
+  if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncSlidersFromState() {
+  const mi = mainInfo();
+  srow.classList.toggle('is-off', !mi.show);
+  if (mi.show) {
+    if (mainRange.min !== String(mi.min)) mainRange.min = String(mi.min);
+    if (mainRange.max !== String(mi.max)) mainRange.max = String(mi.max);
+    if (mainRange.step !== String(mi.step)) mainRange.step = String(mi.step);
+    if (mainSlab.textContent !== mi.label) mainSlab.textContent = mi.label;
+    mainRange.setAttribute('aria-label', mi.aria);
+    if (+mainRange.value !== mi.raw) mainRange.value = String(mi.raw);
+    if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+    setRangeFill(mainRange);
+  }
+}
+function syncActBtns() {
+  actEls.forEach(function (el) {
+    const a = el.dataset.act;
+    let on = null, press = null;
+    if (a === 'chain:auto') { on = CH.auto; press = true; }
+    else if (a === 'chain:memory') { on = CH.memory; press = true; }
+    else if (a.indexOf('chain:eps') === 0) { on = CH.epsIdx === +a.slice(9); press = false; }
+    else if (a === 'typical:auto') { on = TY.auto; press = true; }
+    else if (a.indexOf('incomp:') === 0 && IN_GENS.indexOf(a.slice(7)) >= 0) { on = IN.gen === a.slice(7); press = false; }
+    if (on !== null) {
+      el.classList.toggle('is-on', !!on);
+      if (press) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (a.indexOf('chain:eps') === 0) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  });
+  /* memory label */
+  actEls.forEach(function (el) { if (el.dataset.act === 'chain:memory') el.textContent = CH.memory ? 'MEMORY ON' : 'MEMORY OFF'; });
+}
+function syncUIlight() {
+  document.body.dataset.mode = S.mode;
+  syncActBtns();
+  syncSlidersFromState();
+  hudCache = '';
+  refreshHud(); paintMainVal();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(function (b) { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note); btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  syncActBtns();
+  syncSlidersFromState();
+  refreshNotes();
+  hudCache = '';
+  refreshHud(); paintMainVal(); paintSoundUI();
+  measureUI(); planLayouts();
+}
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function chSetStay(v) {
+  v = clamp(Math.round(v * 20) / 20, 0, 1);
+  if (CH.s === v) return;
+  CH.s = v; hudCache = '';
+}
+function chSetEpsIdx(i) {
+  i = clamp(Math.round(i), 0, CH_EPS.length - 1);
+  if (CH.epsIdx === i) return;
+  CH.epsIdx = i; hudCache = '';
+}
+function chSetMemory(b) {
+  CH.memory = !!b; hudCache = '';
+  showMsg(CH.memory ? 'MEMORY ON — ONE STEP REMEMBERS' : 'MEMORY OFF — UNIFORM 8 · h 3.000', 1.4);
+}
+function tySetP(v) {
+  v = clamp(Math.round(v * 100) / 100, 0.01, 0.50);
+  if (TY.p === v) return;
+  TY.p = v; TY.pmfP = -1; hudCache = '';
+}
+function applyMain(raw) {
+  raw = Math.round(raw);
+  if (S.mode === 'chain') chSetStay(raw / 20);
+  else if (S.mode === 'typical') tySetP(raw / 100);
+  S.lastInteract = performance.now();
+  syncSlidersFromState(); hudCache = ''; refreshHud(); paintMainVal();
+}
+function nudgeMain(d) { const mi = mainInfo(); if (!mi.show) return; applyMain(clamp(mi.raw + d * mi.ks, mi.min, mi.max)); }
+function doAct(a) {
+  if (!a) return;
+  switch (a) {
+    case 'chain:step': chStep(); syncUIlight(); return;
+    case 'chain:step8': for (let i = 0; i < 8; i++) chStep(); syncUIlight(); return;
+    case 'chain:auto': CH.auto = !CH.auto; CH.autoAcc = 0; syncUIlight(); return;
+    case 'chain:reset': chReset(); showMsg('CHAIN RESET · n 0 · d₀ 0', 1.4); syncUIlight(); return;
+    case 'chain:memory': chSetMemory(!CH.memory); syncUIlight(); return;
+    case 'chain:eps0': chSetEpsIdx(0); syncUIlight(); return;
+    case 'chain:eps1': chSetEpsIdx(1); syncUIlight(); return;
+    case 'chain:eps2': chSetEpsIdx(2); syncUIlight(); return;
+    case 'chain:eps3': chSetEpsIdx(3); syncUIlight(); return;
+    case 'chain:eps4': chSetEpsIdx(4); syncUIlight(); return;
+    case 'typical:flip100': tyFlip100(); syncUIlight(); return;
+    case 'typical:auto': TY.auto = !TY.auto; TY.autoT = 0; syncUIlight(); return;
+    case 'typical:reset': tyReset(); showMsg('TYPICAL RESET · p 0.20 · 100 TILES', 1.4); syncUIlight(); return;
+    case 'incomp:fair': case 'incomp:biased': case 'incomp:markov': case 'incomp:periodic': case 'incomp:fib': case 'incomp:midsq': case 'incomp:pi':
+      inLoad(a.slice(7), 0); syncUIlight(); return;
+    case 'incomp:compress': incompCompress(); syncUIlight(); return;
+    case 'incomp:rerun': inRerun(); return;
+  }
+}
+function setMode(m) {
+  if (MODES.indexOf(m) < 0 || S.mode === m) return;
+  CH.auto = false; TY.auto = false;
+  S.mode = m; S.visited[m] = true;
+  syncUI();
+}
+function resetScene() {
+  if (S.mode === 'chain') { chReset(); CH.s = 0.60; CH.epsIdx = 2; CH.memory = true; CH.auto = false; showMsg('CHAIN RESET · STAY 0.60 · ε 0.01 · n 0', 1.6); }
+  else if (S.mode === 'typical') { TY.auto = false; tyReset(); showMsg('TYPICAL RESET · p 0.20 · 100 TILES', 1.6); }
+  else { inLoad('fair', 0); showMsg('INCOMPRESSIBLE RESET · FAIR · RUN 1', 1.6); }
+  S.msgT = 1.6;
+  syncUIlight();
+}
+function resetAll() {
+  SND.disable();
+  S.note = true;
+  CH.auto = false; TY.auto = false;
+  CH.s = 0.60; CH.epsIdx = 2; CH.memory = true; chReset();
+  tyReset();
+  inLoad('fair', 0);
+  S.mode = 'chain';
+  openDrawer(false);
+  syncUI();
+  showMsg('ALL RESET', 1.4);
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  scrim.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) { drawer.removeAttribute('inert'); } else { drawer.setAttribute('inert', ''); }
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+/* ── pointer ── */
+const PTR = { down: false, id: null };
+function canvasPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function tapPlate(lx, ly) {
+  if (!L.plate) return;
+  if (S.mode === 'chain') {
+    if (lx >= 0 && lx <= PL_W && ly >= 0 && ly <= PL_H) { chStep(); syncUIlight(); }
+  } else if (S.mode === 'typical') {
+    const c = Math.floor((lx - TY_TILE.x0) / TY_TILE.pitch), r = Math.floor((ly - TY_TILE.y0) / TY_TILE.pitch);
+    if (c >= 0 && c < 10 && r >= 0 && r < 10) {
+      const fx = (lx - TY_TILE.x0) - c * TY_TILE.pitch, fy = (ly - TY_TILE.y0) - r * TY_TILE.pitch;
+      if (fx <= TY_TILE.cell && fy <= TY_TILE.cell) { tyToggleTile(r * 10 + c); syncUIlight(); }
+    }
+  }
+}
+function attachPointer(el) {
+  el.addEventListener('pointerdown', function (e) {
+    S.tapN++;
+    if (!SND.on) { SND.enable(); SND.unlock(); paintSoundUI(); }
+    PTR.down = true; PTR.id = e.pointerId;
+    S.lastInteract = performance.now();
+    const p = canvasPos(e), pr = L.plate;
+    if (!pr) return;
+    const lx = ((p[0] - pr.x) / pr.w) * PL_W, ly = ((p[1] - pr.y) / pr.h) * PL_H;
+    tapPlate(lx, ly);
+  });
+  el.addEventListener('pointerup', function () { PTR.down = false; PTR.id = null; });
+  el.addEventListener('pointercancel', function () { PTR.down = false; PTR.id = null; });
+}
+window.addEventListener('blur', function () { PTR.down = false; PTR.id = null; });
+
+/* ── wiring ── */
+tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+btnNote.addEventListener('click', function () { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', function () { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', function () { SND.enable(); SND.unlock(); paintSoundUI(); });
+btnDrawer.addEventListener('click', function () { openDrawer(!drawer.classList.contains('is-open')); });
+btnCloseDrawer.addEventListener('click', function () { openDrawer(false); });
+scrim.addEventListener('click', function () { openDrawer(false); });
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', function () { resetScene(); });
+btnResetAll.addEventListener('click', function () { resetAll(); });
+actEls.forEach(function (el) { el.addEventListener('click', function () { doAct(el.dataset.act); }); });
+mainRange.addEventListener('input', function () { applyMain(+mainRange.value); });
+window.addEventListener('wheel', function (e) {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  const mi = mainInfo(); if (!mi.show) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  applyMain(mi.raw + dir * mi.ks);
+}, { passive: false });
+window.addEventListener('keydown', function (e) {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('chain');
+  else if (e.key === '2') setMode('typical');
+  else if (e.key === '3') setMode('incompressible');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const mi = mainInfo(); if (!mi.show) return;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 1 : -1); S.lastInteract = performance.now();
+    e.preventDefault();
+  }
+});
+
+/* ═══════════════ sizing / layout / background ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+}
+function buildBg() {
+  const bw = cv.width, bh = cv.height;
+  bgCv = document.createElement('canvas'); bgCv.width = bw; bgCv.height = bh;
+  const g = bgCv.getContext('2d');
+  const grad = g.createRadialGradient(bw * 0.5, bh * 0.44, 0, bw * 0.5, bh * 0.44, Math.max(bw, bh) * 0.72);
+  grad.addColorStop(0, '#131211'); grad.addColorStop(0.54, '#0C0B09'); grad.addColorStop(1, '#0A0908');
+  g.fillStyle = grad; g.fillRect(0, 0, bw, bh);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function resize() {
+  sizeCanvas();
+  measureUI(); planLayouts();
+  bgKey = '';
+  syncUI();
+}
+
+/* ═══════════════ act frames ═══════════════ */
+function chFrame(dt) {
+  if (CH.pulse > 0) CH.pulse = Math.max(0, CH.pulse - dt * 4);
+  if (CH.auto && S.mode === 'chain') {
+    CH.autoAcc += dt;
+    let guard = 0;
+    while (CH.autoAcc >= 0.125 && guard < 4) { CH.autoAcc -= 0.125; chStep(); guard++; }
+    if (CH.autoAcc > 0.5) CH.autoAcc = 0;
+  }
+}
+function tyFrame(dt) {
+  for (let i = 0; i < TY_N; i++) {
+    if (TY.delay[i] > 0) TY.delay[i] = Math.max(0, TY.delay[i] - dt);
+    else if (TY.anim[i] > 0) TY.anim[i] = Math.max(0, TY.anim[i] - dt / 0.30);
+  }
+  if (TY.auto && S.mode === 'typical') {
+    TY.autoT += dt;
+    if (TY.autoT >= 1.6) { TY.autoT = 0; tyFlip100(); syncUIlight(); }
+  }
+}
+function inFrame(dt) { /* reveal/timings stay static — no continuous state */ }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+  if (!L.valid) planLayouts();
+  if (!bgCv || bgKey !== S.w + 'x' + S.h + 'x' + S.dpr) buildBg();
+  chFrame(dt); tyFrame(dt); inFrame(dt);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  drawPlate(ctx);
+  paintPanel(ctx, L.p1); paintPanel(ctx, L.p2);
+  drawMsg(ctx);
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+cv = document.getElementById('stage');
+ctx = cv.getContext('2d');
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.note === false) S.note = false;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.startedAt = performance.now();
+sizeCanvas();
+chReset();
+tyReset();
+inLoad('fair', 0);
+attachPointer(cv);
+measureUI(); planLayouts(); syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(function () { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', function () { resize(); });
+window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = function (r) { return r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null; };
+  const c = chParams();
+  const eps = CH_EPS[CH.epsIdx];
+  const ts = tyStats();
+  const chain = {
+    s: CH.s, eps: eps, epsIdx: CH.epsIdx, memory: CH.memory, n: CH.n, d: CH.d,
+    h: CH.memory ? c.h : 3, lambda2: CH.memory ? c.lam : null, tv: chTvNow(),
+    thisStep: CH.lastS, lastKind: CH.lastKind, lastFrom: CH.lastFrom,
+    counts: { stay: CH.counts.stay, turn: CH.counts.turn, slip: CH.counts.slip },
+    totalBits: CH.totalBits, ret: 8, auto: CH.auto, row: Array.from(chRow(CH.s, eps)),
+    histLen: CH.hist.length, hist: CH.hist.slice(-256).map(function (e) { return { d: e.d, s: e.s, kind: e.kind }; })
+  };
+  const typical = {
+    p: TY.p, k: TY.k, bits: Array.from(TY.bits), H: ts.H, nH: ts.nH, twoNH: ts.twoNH, pString: ts.pString,
+    share: ts.share, sigma: ts.sigma, bandLo: ts.bandLo, bandHi: ts.bandHi, mean: ts.mean, sd: ts.sd,
+    bandK: ts.bandK, bandP: ts.bandP, peakK: ts.peakK, pk: ts.pmf[TY.k], peakP: ts.pmf[ts.peakK],
+    surprisal: tySurprisal(), auto: TY.auto, flips: TY.flips, C: String(BIG_C[TY.k]), C20: String(BIG_C[20])
+  };
+  const incomp = {
+    gen: IN.gen, label: IN_LABEL[IN.gen], variant: IN.variant, ones: IN.ones, first16: first16Str(IN.bits),
+    compressed: IN.compressed, method: IN.method, busy: IN.busy,
+    ratio: IN.compressed == null ? null : IN.compressed / 64,
+    zeroStep: IN.gen === 'midsq' ? midsqZeroStep() : null,
+    bits: Array.from(IN.bits)
+  };
+  return {
+    mode: S.mode, note: S.note, T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h,
+    tapN: S.tapN || 0, msg: S.msg, ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    layout: { valid: L.valid, wide: L.wide, main: rect(L.main), p1: rect(L.p1), p2: rect(L.p2), plate: rect(L.plate) },
+    sound: SND.describe(), chain: chain, typical: typical, incomp: incomp
+  };
+}
+window.__G53 = {
+  version: 53,
+  getState: getState,
+  setMode: setMode, resetScene: resetScene, resetAll: resetAll,
+  chSetStay: function (s) { chSetStay(s); syncUIlight(); },
+  chSetEpsIdx: function (i) { chSetEpsIdx(i); syncUIlight(); },
+  chSetMemory: function (b) { chSetMemory(b); syncUIlight(); },
+  chStep: function () { chStep(); syncUIlight(); },
+  chStep8: function () { for (let i = 0; i < 8; i++) chStep(); syncUIlight(); },
+  chToggleAuto: function () { CH.auto = !CH.auto; CH.autoAcc = 0; syncUIlight(); },
+  chReset: function () { chReset(); syncUIlight(); },
+  chMath: function (s, eps) {
+    const P = chRow(s, eps);
+    return { h: chEntropy(P), lambda2: chLambda(s, eps), row: Array.from(P), tv: [10, 20, 30, 50, 100].map(function (n) { return tvAt(s, eps, n); }) };
+  },
+  tvAt: tvAt,
+  tySetP: function (p) { tySetP(p); syncUIlight(); },
+  tyFlip100: function () { tyFlip100(); syncUIlight(); },
+  tyToggleAuto: function () { TY.auto = !TY.auto; TY.autoT = 0; syncUIlight(); },
+  tySetBit: function (i, b) { TY.bits[i] = b ? 1 : 0; TY.anim[i] = 1; TY.delay[i] = 0; tyRecount(); hudCache = ''; syncUIlight(); },
+  tyStats: function (p) {
+    const H = tyBinEntropy(p), pmf = tyPmf(p), n = 100, sd = Math.sqrt(n * p * (1 - p));
+    const lo = Math.max(0, Math.ceil(n * p - 2 * sd)), hi = Math.min(100, Math.floor(n * p + 2 * sd));
+    let bandP = 0; for (let k = lo; k <= hi; k++) bandP += pmf[k];
+    let peakK = 0; for (let k = 1; k <= 100; k++) if (pmf[k] > pmf[peakK]) peakK = k;
+    return { p: p, H: H, nH: n * H, twoNH: Math.pow(2, n * H), pString: Math.pow(2, -n * H), share: Math.pow(2, -n * (1 - H)),
+      sigma: sd * Math.abs(Math.log2((1 - p) / p)), bandLo: n * H - sd * Math.abs(Math.log2((1 - p) / p)), bandHi: n * H + sd * Math.abs(Math.log2((1 - p) / p)),
+      bandP: bandP, peakK: peakK, pk: pmf[peakK], bandK: [lo, hi] };
+  },
+  tyC: function (k) { return String(BIG_C[k]); },
+  inSetGen: function (key, variant) { inLoad(key, variant || 0); syncUIlight(); },
+  inCompress: function () { return incompCompress(); },
+  inRerun: inRerun,
+  inBits: function (key, variant) { return Array.from(inGen(key, variant || 0)); },
+  inFirst16: function (key, variant) { return first16Str(inGen(key, variant || 0)); },
+  inLz77: function () { return lz77Compress(bitsToBytes(IN.bits)); },
+  midsqZeroStep: midsqZeroStep,
+  soundToggle: function () { const r = SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); return r; },
+  refresh: function () { syncUIlight(); }
+};
+})();
+
+</script>
+</body>
+</html>
