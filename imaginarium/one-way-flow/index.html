@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · What Only Flows One Way — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 (What Only Flows One Way) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. ACT I · COUNT(볼츠만): N ∈ {16, 32, 64, 128}개의 동전 — C(N, N/2)·ln C·2⁻ᴺ·2ᴺ ÷ 60 s; N = 128에서 C(128, 64) = 2.3951×10³⁷, ln C = 86.0691, ⟨k(t)⟩ = N/2 + (N/2)(1 − 2/N)^t (t = 64·128·256·512 → 87.36·72.53·65.14·64.02); FLIP · AUTO · REVERSE(로슈미트 — k = N으로 정확히 복귀) · NOISE n(k = N − n, ŝ 0.0564·0.148·0.325). ACT II · EAT(슈뢰딩거): 피보나치 단어 길이 34(최소 주기 21, p(n) = n + 1, 엔트로피 0.9597 bit), p_wrong = r/(2r + m), σ_export = m·p·L·k_B ln 2 — m/r = 0 → 34.000 bit, ∞ → 23.567 k_B/s. ACT III · DISSIPATE(프리고진): Ra 0–4000, 자유–자유 Ra_c = 657.511(k_c 2.2214) / 단단–단단 Ra_c = 1707.762(k_c 3.1163), Nu = 1 + 2(r − 1)/r, σ/σ_cond = Nu, 중립 곡선 (π² + k²)³/k². Canvas 2D, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/one-way-flow/">
+<meta property="og:title" content="52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · What Only Flows One Way — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="세 개의 막 — 경우의 수(볼츠만의 S = k_B ln W), 먹이(슈뢰딩거의 비주기적 결정과 음의 엔트로피), 소산(프리고진의 베나르 대류와 소산 구조). 시간은 왜 한쪽으로만 흐르는가, 그리고 그 흐름 한가운데서 질서는 어떻게 서는가.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/one-way-flow/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · What Only Flows One Way — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="세 개의 막 — COUNT(볼츠만) · EAT(슈뢰딩거) · DISSIPATE(프리고진). 시간의 화살은 힘이 아니라 셈에서 온다.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/one-way-flow/#page", "url": "https://studio-ezy.com/imaginarium/one-way-flow/", "name": "52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · What Only Flows One Way — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 52 · What Only Flows One Way — an interactive work by Lee Ji Hwan. Three acts on the arrow of time. ACT I · COUNT (Boltzmann): S = k_B ln W. N ∈ {16, 32, 64, 128} coins; C(N, N/2) · ln C · 2^-N · 2^N/60 s (N = 128: C(128,64) = 2.3951e37, ln C = 86.0691; <k(t)> = N/2 + (N/2)(1 - 2/N)^t = 87.36, 72.53, 65.14, 64.02 at t = 64, 128, 256, 512). FLIP, AUTO, REVERSE (Loschmidt reversal returns exactly to k = N), NOISE n leaves k = N - n with residual S/S_max 0.0564, 0.148, 0.325. ACT II · EAT (Schrodinger): a Fibonacci aperiodic crystal of length 34 — least period 21, p(n) = n + 1, letter entropy 0.9597 bit; p_wrong = r/(2r + m); sigma_export = m p L k_B ln 2 (m/r = 0 -> 34.000 bit, DEAD — EQUILIBRIUM; m/r -> infinity -> 34 ln 2 = 23.567 k_B/s). ACT III · DISSIPATE (Prigogine): Ra 0–4000, free–free Ra_c = 27 pi^4/4 = 657.511 at k_c = 2.2214, rigid–rigid Ra_c = 1707.762 at k_c = 3.1163; Nu = 1 + 2(r - 1)/r; sigma/sigma_cond = Nu; neutral curve (pi^2 + k^2)^3/k^2; water 20 C, 10 mm: dT_c = 0.121 K, lambda_c = 20.16 mm. Canvas 2D only, no external JS; Web Audio synthesis (off by default).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/*
+   IMAGINARIUM · 52 — 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 / WHAT ONLY FLOWS ONE WAY
+   (UI 셸은 34~51번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   세 막 — COUNT(볼츠만의 경우의 수 · 로슈미트의 시간 반전),
+   EAT(슈뢰딩거의 비주기적 결정 · 음의 엔트로피), DISSIPATE(프리고진의 베나르 대류 · 소산 구조).
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 58px; width:58px; font:500 9.5px/1 var(--mono); letter-spacing:.08em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.crow .cval{
+  flex:0 0 52px; width:52px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3, .seg4{
+  display:grid; border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg3 button, .seg4 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button, .seg4 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span, .seg4 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover, .seg4 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on, .seg4 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span, .seg4 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after, .seg4 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+.seg4 button{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; }
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .seg4 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* ── 52 · What Only Flows One Way — additions on top of the 34–51 shell ── */
+#modeTabs .shape .sn{ letter-spacing:.05em; }
+
+/* the plate begins right under the tabs — keep the header veil short so its top stays legible */
+.hud-top::before{ height:138px; }
+@media (min-width:820px){ .hud-top::before{ height:150px; } }
+
+/* act-scoped controls in the dock: count / eat / dissipate */
+body[data-mode="count"] .abtn[data-for="eat"], body[data-mode="count"] .abtn[data-for="diss"],
+body[data-mode="eat"] .abtn[data-for="count"], body[data-mode="eat"] .abtn[data-for="diss"],
+body[data-mode="dissipate"] .abtn[data-for="count"], body[data-mode="dissipate"] .abtn[data-for="eat"]{ display:none; }
+
+body[data-mode="count"] .dsec[data-for="eat"], body[data-mode="count"] .dsec[data-for="diss"],
+body[data-mode="eat"] .dsec[data-for="count"], body[data-mode="eat"] .dsec[data-for="diss"],
+body[data-mode="dissipate"] .dsec[data-for="count"], body[data-mode="dissipate"] .dsec[data-for="eat"]{ display:none; }
+
+/* act buttons (same quiet hairline box as 49–51) */
+.actrow{ display:flex; gap:6px; margin:0 0 3px; flex-wrap:wrap; }
+.abtn{
+  position:relative; flex:1 1 auto; min-width:62px; height:38px; padding:0 3px;
+  border:1px solid var(--hair); border-radius:0; background:transparent;
+  color:var(--ink-2); font:500 10px/1 var(--mono); letter-spacing:.06em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.abtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.36); }
+.abtn:active{ opacity:.55; }
+.abtn.is-on{ color:rgba(var(--ink),.97); border-color:rgba(var(--ink),.52); }
+.abtn:disabled{ opacity:.32; cursor:default; }
+.abtn.is-dim{ opacity:.34; }
+@media (min-width:820px){
+  .actrow .abtn{ font-size:10px; height:40px; }
+  .dockcol{ max-width:1060px; }
+  .dockcol .note{ max-width:940px; }
+}
+@media (max-width:430px){
+  .actrow{ gap:4px; }
+  .abtn{ font-size:8.2px; letter-spacing:.01em; height:36px; min-width:40px; padding:0 2px; }
+  .abtn.long{ font-size:7.4px; letter-spacing:0; }
+}
+@media (max-width:374px){
+  .abtn{ font-size:7.6px; }
+  .abtn.long{ font-size:6.8px; }
+}
+</style>
+</head>
+<body data-mode="count">
+<canvas id="stage" aria-label="IMAGINARIUM 52 — 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · What Only Flows One Way 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">52 · 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산 · WHAT ONLY FLOWS ONE WAY</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="실험의 세 막">
+      <button class="shape is-on" type="button" role="tab" data-mode="count" aria-selected="true"><span class="sn">ACT I · COUNT</span><span class="sm">경우의 수 — 볼츠만</span></button>
+      <button class="shape" type="button" role="tab" data-mode="eat" aria-selected="false"><span class="sn">ACT II · EAT</span><span class="sm">먹이 — 슈뢰딩거</span></button>
+      <button class="shape" type="button" role="tab" data-mode="dissipate" aria-selected="false"><span class="sn">ACT III · DISSIPATE</span><span class="sm">소산 — 프리고진</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="actrow" id="actRow">
+        <button class="abtn" data-act="count:n16" data-for="count" type="button">16</button>
+        <button class="abtn" data-act="count:n32" data-for="count" type="button">32</button>
+        <button class="abtn" data-act="count:n64" data-for="count" type="button">64</button>
+        <button class="abtn is-on" data-act="count:n128" data-for="count" type="button">128</button>
+        <button class="abtn" data-act="count:flip" data-for="count" type="button">FLIP</button>
+        <button class="abtn long" data-act="count:flip16" data-for="count" type="button">FLIP ×16</button>
+        <button class="abtn" data-act="count:auto" data-for="count" type="button" aria-pressed="false">AUTO</button>
+        <button class="abtn" data-act="count:reverse" data-for="count" type="button">REVERSE</button>
+
+        <button class="abtn is-on" data-act="eat:aperiodic" data-for="eat" type="button" aria-pressed="true">APERIODIC</button>
+        <button class="abtn" data-act="eat:periodic" data-for="eat" type="button" aria-pressed="false">PERIODIC</button>
+
+        <button class="abtn" data-act="diss:free" data-for="diss" type="button" aria-pressed="false">FREE–FREE</button>
+        <button class="abtn is-on" data-act="diss:rigid" data-for="diss" type="button" aria-pressed="true">RIGID–RIGID</button>
+        <button class="abtn long" id="btnDepth" data-act="diss:depth" data-for="diss" type="button">DEPTH · 10 mm</button>
+      </div>
+      <div class="srow" id="srow">
+        <label class="slab" id="mainSlab" for="mainRange">NOISE n · 교란</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="3" step="1" value="0" aria-label="주 슬라이더">
+        <output id="mainVal" class="val" for="mainRange">0</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+
+    <section class="dsec" data-for="count">
+      <h3>볼츠만의 판 <span class="unit">ACT I · COUNT</span><span class="sub">볼츠만</span></h3>
+      <p class="dnote">동전 <b>N</b>개가 모두 앞면(k = N)에서 출발한다. 무작위로 하나씩 뒤집으면 앞면의 수 k는 가장 많은 경우의 수 <b>C(N, N/2)</b> 쪽으로 간다 — 시간의 화살은 힘이 아니라 셈이다. <b>FLIP</b>은 동전 하나를, <b>FLIP ×16</b>은 열여섯 번을 뒤집는다. <b>AUTO</b>는 초당 16번. <b>REVERSE</b>는 지금까지의 기록을 역순으로 되돌려 <b>k = N</b>으로 정확히 돌아간다 — 로슈미트의 시간 반전. <b>NOISE n</b>은 되돌리기 도중 길 잃은 뒤집기를 n번 섞는다.</p>
+      <div class="seg4" role="group" aria-label="동전 수 N">
+        <button data-act="count:n16" type="button">16</button>
+        <button data-act="count:n32" type="button">32</button>
+        <button data-act="count:n64" type="button">64</button>
+        <button data-act="count:n128" type="button">128</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="count:flip" type="button">FLIP ×1</button>
+        <button class="tbtn" data-act="count:flip16" type="button">FLIP ×16</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="count:auto" type="button">AUTO — 초당 16번</button>
+        <button class="tbtn" data-act="count:reverse" type="button">REVERSE — 시간 반전</button>
+      </div>
+      <p class="dnote" style="margin-top:12px"><b>NOISE n</b> — 되돌리기가 끝난 뒤 길 잃은 뒤집기 n번이 남는다. 최종 k = N − n, 남는 엔트로피 ŝ<sub>n</sub> = ln C(N, N − n) / ln C(N, N/2):</p>
+      <div class="seg4" role="group" aria-label="교란 NOISE n">
+        <button data-act="count:noise0" type="button">0</button>
+        <button data-act="count:noise1" type="button">1</button>
+        <button data-act="count:noise3" type="button">3</button>
+        <button data-act="count:noise8" type="button">8</button>
+      </div>
+      <p class="dnote">N = 128에서 n = 1 → k = 127 · ŝ = <b>0.0564</b>; n = 3 → k = 125 · ŝ = <b>0.148</b>; n = 8 → k = 120 · ŝ = <b>0.325</b>. 한 번 길을 잃으면 그 몫만큼은 돌아오지 않는다 — 그리고 그 뒤로는 다시 가장 많은 쪽으로 굴러간다.</p>
+    </section>
+
+    <section class="dsec" data-for="count">
+      <h3>기준값 <span class="unit">COUNT</span><span class="sub">N = 16 · 32 · 64 · 128</span></h3>
+      <p class="dnote"><b>C(16, 8) = 12,870</b> · ln 9.4627 · 2⁻¹⁶ = 1.5259×10⁻⁵ · 2¹⁶ ÷ 60 s = 1,092 s(18.2분). <b>C(32, 16) = 601,080,390</b> · ln 20.214 · 2⁻³² = 2.3283×10⁻¹⁰ · 2.27년. <b>C(64, 32) = 1.8326×10¹⁸</b> · ln 42.052 · 2⁻⁶⁴ = 5.4210×10⁻²⁰ · 97.4억 년. <b>C(128, 64) = 2.3951×10³⁷</b> · ln 86.069 · 2⁻¹²⁸ = 2.9387×10⁻³⁹ · 1.797×10²⁹ 년.</p>
+      <p class="dnote">기대 곡선 ⟨k(t)⟩ = N/2 + (N/2)(1 − 2/N)<sup>t</sup> — N = 128에서 t = 64 → 87.36, 128 → 72.53, 256 → 65.14, 512 → 64.02. k의 표준편차 √N/2, 상대 폭 1/√N: 25.00% → 17.68% → 12.50% → 8.84%. <b>화살은 경우의 수가 많을수록 더 날카로워진다.</b></p>
+    </section>
+
+    <section class="dsec" data-for="eat">
+      <h3>슈뢰딩거의 판 <span class="unit">ACT II · EAT</span><span class="sub">슈뢰딩거</span></h3>
+      <p class="dnote">길이 34의 <b>피보나치 단어</b> — ABAABABAABAABABAABABAABAABABAABAAB (A 21 · B 13). 최소 주기 <b>21</b>, 길이 n의 서로 다른 조각 수 <b>p(n) = n + 1</b>, 글자 엔트로피 <b>0.9597비트</b>. 반복하지 않지만 규칙이 있는, 슈뢰딩거의 <b>비주기적 결정</b>. <b>PERIODIC</b>(ABAB…)은 최소 주기 2 · p(n) = 2 — 반복하지만 그 안에 차이가 없다.</p>
+      <p class="dnote">각 칸은 초당 r의 요동(대사율)으로 틀어지고(슬레이트빛으로 사그라든다), 틀린 칸은 r의 자연 회귀에 더해 복구율 m = (m/r)·r으로 보수된다. 정상 상태에서 틀릴 확률은 <b>p = r/(2r + m)</b>, 칸의 엔트로피는 <b>S_cell = 34·h(p)</b>비트, 보수가 바깥으로 내보내는 엔트로피는 <b>σ_export = m·p·34·k_B ln 2</b>다. 수지는 dS_cell/dt = 0 → <b>d_eS = −d_iS</b> — 먹는 만큼 흘려보낸다.</p>
+      <div class="btnrow">
+        <button class="tbtn is-on" data-act="eat:aperiodic" type="button">APERIODIC — 피보나치 34</button>
+        <button class="tbtn" data-act="eat:periodic" type="button">PERIODIC — ABAB…</button>
+      </div>
+      <div class="crow">
+        <span class="clab">EAT m/r</span>
+        <input id="ratioRange" class="rng" type="range" min="0" max="8" step="1" value="5" aria-label="복구율·대사율 비 m/r">
+        <span class="cval" id="ratioVal">10</span>
+      </div>
+      <div class="crow">
+        <span class="clab">r · 대사율</span>
+        <input id="rRange" class="rng cool" type="range" min="25" max="200" step="5" value="100" aria-label="대사율 r (요동률)">
+        <span class="cval" id="rVal">1.00</span>
+      </div>
+      <p class="dnote">m/r가 0이면 <b>DEAD — EQUILIBRIUM</b>: 타일이 반반 무작위로 녹고 S_cell = 34.000비트로 포화한다. m/r가 커지면 무늬가 살아나지만 그 대가는 σ_export가 커지는 것이다. m/r = 10에서 p = 0.0833 · h = 0.4138 · S_cell = 14.070비트 · INTEGRITY = 0.917 · σ_export = 19.639 k_B/s; m/r → ∞에서 S_cell → 0, σ_export → 34 ln 2 = <b>23.567 k_B/s</b>.</p>
+    </section>
+
+    <section class="dsec" data-for="eat">
+      <h3>피보나치 단어의 검산 <span class="unit">APERIODIC</span><span class="sub">p(n) · PERIOD</span></h3>
+      <p class="dnote">치환 A → AB, B → A를 일곱 번 하면 길이 34의 단어가 된다. 길이 n의 조각 수: n = 1…10에서 p(n) = 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 — 하나도 겹치지 않는 <b>n + 1</b>가지다. 길이가 커져도 조각은 n + 1개뿐(Dekking). A·B 빈도 21/34 · 13/34의 글자 엔트로피 0.9597비트. PERIODIC(ABAB…)은 길이 2의 주기 하나, p(n) = 2.</p>
+    </section>
+
+    <section class="dsec" data-for="diss">
+      <h3>프리고진의 판 <span class="unit">ACT III · DISSIPATE</span><span class="sub">프리고진</span></h3>
+      <p class="dnote">아래 벽은 뜨겁고(청동) 위 벽은 차갑다(슬레이트). <b>Ra</b> = gαΔT d³/(νκ)를 올리면, 임계를 넘기 전에는 등온선이 수평인 전도 — <b>Nu = 1 · σ/σ_cond = 1</b>. 임계를 넘으면 임계 파동수 k_c의 롤이 서고 진폭은 √(1 − Ra_c/Ra)에 비례해 자란다. 로렌츠 3모드 절단의 근사로 <b>Nu = 1 + 2(r − 1)/r</b> (r = Ra/Ra_c), 그리고 <b>σ/σ_cond = Nu</b> — 질서가 선 만큼 엔트로피는 더 많이 흐른다.</p>
+      <div class="btnrow">
+        <button class="tbtn" data-act="diss:free" type="button">FREE–FREE — Ra_c 657.511</button>
+        <button class="tbtn is-on" data-act="diss:rigid" type="button">RIGID–RIGID — Ra_c 1707.762</button>
+      </div>
+      <div class="seg3" role="group" aria-label="물 두께 DEPTH">
+        <button data-act="diss:d1" type="button">1 mm</button>
+        <button data-act="diss:d3" type="button">3 mm</button>
+        <button data-act="diss:d10" type="button">10 mm</button>
+      </div>
+      <div class="crow">
+        <span class="clab">Ra</span>
+        <input id="raRange" class="rng" type="range" min="0" max="4000" step="1" value="900" aria-label="레이리 수 Ra">
+        <span class="cval" id="raVal">900</span>
+      </div>
+      <p class="dnote">자유–자유 경계: Ra_c = 27π⁴/4 = <b>657.511</b>, k_c = π/√2 = 2.2214, λ_c = 2.8284 d. 단단–단단: <b>1707.762</b>, k_c = 3.1163, λ_c = 2.0162 d. 혼합: 1100.657 · 2.682 · 2.3427. 자유–자유의 중립 곡선 Ra(k) = (π² + k²)³/k²는 k = 2.2214에서 657.511로 가장 낮고, 곡선 아래가 안정·위가 불안정이다.</p>
+    </section>
+
+    <section class="dsec" data-for="diss">
+      <h3>물의 임계값 <span class="unit">WATER 20 °C</span><span class="sub">ν · κ · α</span></h3>
+      <p class="dnote">단단–단단에서 두께 10 mm → ΔT_c = <b>0.121 K</b>, λ_c = <b>20.16 mm</b>; 3 mm → <b>4.48 K</b> · <b>6.05 mm</b>; 1 mm → <b>120.9 K</b> · <b>2.02 mm</b>. σ_cond = k ΔT²/(d T₁T₂) — 1 cm · ΔT 0.12 K의 물에서 1.00×10⁻⁵ W m⁻² K⁻¹; 대류가 서면 σ = Nu·σ_cond만큼 커진다. r = 2 → Nu = 2; r = 10 → 2.8; r = 28 → 2.9286; r → ∞ → 3.</p>
+    </section>
+
+    <section class="dsec" data-for="count eat dissipate">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 막의 값(COUNT: N = 128 · NOISE 0 · 모두 앞면 / EAT: APERIODIC · m/r = 10 · r = 1.00 / DISSIPATE: RIGID–RIGID · Ra 900 · 10 mm)을 처음 자리로 되돌린다. 전체 초기화는 해설·사운드까지 되돌리고 ACT I · COUNT로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 52 — 한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산
+                       WHAT ONLY FLOWS ONE WAY
+   세 개의 막 — 시간의 화살은 힘이 아니라 셈에서 온다.
+     · ACT I · COUNT  (볼츠만)        S = k_B ln W,  W = C(N, k)
+                N ∈ {16, 32, 64, 128} 동전. FLIP · FLIP ×16 · AUTO(16/s) · REVERSE · NOISE n.
+                C(128, 64) = 2.3951×10³⁷, ln C = 86.0691, 2⁻¹²⁸ = 2.9387×10⁻³⁹, 2¹²⁸/60 s = 1.797×10²⁹ 년.
+                ⟨k(t)⟩ = N/2 + (N/2)(1 − 2/N)^t : t = 64·128·256·512 → 87.36·72.53·65.14·64.02.
+                REVERSE → k = N 정확히 (로슈미트). NOISE 1·3·8 → k = 127·125·120, ŝ = 0.0564·0.148·0.325.
+     · ACT II · EAT   (슈뢰딩거)      비주기적 결정 · 음의 엔트로피
+                피보나치 단어 길이 34 — 최소 주기 21, p(n) = n + 1, 글자 엔트로피 0.9597 bit.
+                p_wrong = r/(2r + m) · S_cell = 34·h(p) bit · σ_export = m·p·34·k_B ln 2.
+                m/r = 0 → 34.000 bit (DEAD — EQUILIBRIUM) · ∞ → 34 ln 2 = 23.567 k_B/s.
+     · ACT III · DISSIPATE (프리고진)   베나르 대류 · 소산 구조
+                Ra 0–4000. 자유–자유 Ra_c = 657.511 (k_c 2.2214, λ/d 2.8284) · 단단–단단 1707.762 (3.1163, 2.0162).
+                Nu = 1 + 2(r − 1)/r (r = Ra/Ra_c) · σ/σ_cond = Nu · 중립 곡선 (π² + k²)³/k².
+                물 20 °C 10 mm → ΔT_c 0.121 K · λ_c 20.16 mm; 3 mm → 4.48 K · 6.05 mm; 1 mm → 120.9 K · 2.02 mm.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐) —
+   [SOUND] 버튼 또는 첫 캔버스 조작에서 켜진다(AudioContext.state === 'running').
+   ═══════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+const TAU = Math.PI * 2, PI = Math.PI;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function minus(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d); }
+function sgn(v, d) { return (v < 0 ? '−' : (v > 0 ? '+' : '')) + Math.abs(v).toFixed(d); }
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '−': '⁻', '-': '⁻' };
+function sup(n) { return String(n).split('').map(function (c) { return SUP[c] || c; }).join(''); }
+function sci(x, sig) {
+  if (x === 0) return '0';
+  const sg = sig || 4;
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  let m = x / Math.pow(10, e);
+  let s = m.toFixed(sg - 1);
+  if (Math.abs(parseFloat(s)) >= 10) { s = (m / 10).toFixed(sg - 1); return s + '×10' + sup(e + 1); }
+  return s + '×10' + sup(e);
+}
+
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.56)', INK4 = 'rgba(236,231,219,.42)';
+const HAIR = 'rgba(236,231,219,.14)', HAIRS = 'rgba(236,231,219,.08)';
+const BRONZE = '#C69D6B', SILVER = '#B4AEA4', SLATE = '#6A686E', IVORY = '#ECE7DB';
+const AMBER = 'rgba(226,167,96,.95)';
+const WARM = 'rgb(198,157,107)', COLD = 'rgb(146,150,168)';
+const SERIF = '"Cormorant Garamond",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif';
+
+/* ── global state ── */
+const MODES = ['count', 'eat', 'dissipate'];
+const S = {
+  mode: 'count', note: true, T: 0, dt: 0.016, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, msg: '', msgT: 0,
+  visited: { count: false, eat: false, dissipate: false },
+  startedAt: 0
+};
+const L = { valid: false, wide: false, main: null, p1: null, p2: null, plate: null };
+
+/* ── layout — plate 520 × 780 (2:3) in every act; p1 / p2 panels beside (wide) or below (narrow) ── */
+const PL_W = 520, PL_H = 780;
+function panelKinds() {
+  if (S.mode === 'count') return ['countpanel', 'counttable'];
+  if (S.mode === 'eat') return ['eatpanel', 'eattable'];
+  return ['disspanel', 'dissnu'];
+}
+function aspectRect(m, asp, capH, padX, padY) {
+  const availW = Math.max(40, m.w - padX * 2), availH = Math.max(40, m.h - capH - padY);
+  let w = Math.min(availW, availH * asp), h = w / asp;
+  const x = m.x + (m.w - w) / 2, y = m.y + padY + Math.max(0, (availH - h) / 2);
+  return { x: x, y: y, w: w, h: h, capY: y + h + 16 };
+}
+function computeSubRects() {
+  L.plate = aspectRect(L.main, PL_W / PL_H, 24, L.wide ? 16 : 8, L.wide ? 8 : 2);
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.25;
+  const kinds = panelKinds();
+  L.wide = wide; L.valid = false;
+  if (wide) {
+    const m = 28, gap = 24;
+    const availH = Math.max(90, st.h - 10);
+    const pw = clamp(st.w * 0.30, 300, 470);
+    const fw = st.w - 2 * m - pw - gap;
+    const fh = availH;
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + 8;
+    L.main = { x: x0, y: y0, w: fw, h: fh - 4 };
+    const px0 = x0 + fw + gap;
+    const ph = (fh - gap) / 2;
+    L.p1 = { x: px0, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: px0, y: y0 + ph + gap, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = S.w < 380 ? 8 : 12, gap = 8;
+    const areaW = Math.min(st.w - 2 * m, 560);
+    const areaX = st.x + (st.w - areaW) / 2;
+    let mh = Math.min(st.h * 0.62, (areaW - 12) * 1.5 + 30);
+    mh = Math.max(130, Math.min(mh, st.h - 110));
+    L.main = { x: areaX, y: st.y + 2, w: areaW, h: mh };
+    const py = st.y + 2 + mh + gap;
+    const ph = Math.max(48, st.h - mh - gap - 4);
+    const pw = (areaW - gap) / 2;
+    L.p1 = { x: areaX, y: py, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: areaX + pw + gap, y: py, w: pw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+  computeSubRects();
+}
+
+/* ── canvas & text helpers ── */
+let cv = null, ctx = null, bgCv = null, bgKey = '';
+function tmono(ctx, s, x, y, size, col, align, spacing) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  if (spacing) { try { ctx.letterSpacing = spacing + 'px'; } catch (e) {} }
+  ctx.fillText(s, x, y);
+  if (spacing) { try { ctx.letterSpacing = '0px'; } catch (e) {} }
+}
+function tserif(ctx, s, x, y, size, col, align, italic) {
+  ctx.font = (italic ? 'italic ' : '') + '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function ring(ctx, x, y, r, col, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); }
+function strokePath(ctx, pts, col, w, dash) {
+  if (!pts.length) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.setLineDash(dash || []); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 20, w: r.w - 4, h: r.h - 24 };
+}
+function kvRow(ctx, x, y, w, k, v, opt) {
+  opt = opt || {};
+  const fs = opt.fs || 8.2, fv = opt.fv || 9.4;
+  tmono(ctx, k, x, y, fs, opt.kcol || INK3, 'left');
+  tmono(ctx, v, x + w, y, fv, opt.vcol || INK1, 'right');
+}
+function drawMsg(ctx) {
+  if (S.msgT <= 0) return;
+  const a = clamp01(S.msgT / 0.4);
+  ctx.globalAlpha = a;
+  const pr = L.plate;
+  const my = pr ? pr.y + (64 / PL_H) * pr.h : (L.main ? L.main.y + 10 : 80);
+  const fs = S.w < 560 ? 7.2 : 8.4;
+  tmono(ctx, S.msg, S.w / 2, my, fs, AMBER, 'center', S.w < 560 ? 0.6 : 1.2);
+  ctx.globalAlpha = 1;
+}
+function wrapText(ctx, text, x, y, maxW, lh, font, col, align) {
+  const words = String(text).split(' '); let line = '', yy = y;
+  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); yy += lh; line = words[i]; }
+    else line = test;
+  }
+  if (line) { ctx.fillText(line, x, yy); yy += lh; }
+  return yy;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio 자체 합성 (기본 OFF · 외부 음원 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, whiteBuf = null;
+  let eatOsc = null, eatG = null, convOsc = null, convF = null, convG = null, waterSrc = null, waterF = null, waterG = null;
+
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.35;
+    master.connect(comp); comp.connect(ac.destination);
+    whiteBuf = makeWhite(2.5);
+    /* EAT — a low drone that thickens with the exported entropy σ_export */
+    eatOsc = ac.createOscillator(); eatOsc.type = 'triangle'; eatOsc.frequency.value = 55;
+    eatG = ac.createGain(); eatG.gain.value = 0;
+    eatOsc.connect(eatG); eatG.connect(master); eatOsc.start();
+    /* DISSIPATE — a low drone that climbs with Ra */
+    convOsc = ac.createOscillator(); convOsc.type = 'sawtooth'; convOsc.frequency.value = 40;
+    convF = ac.createBiquadFilter(); convF.type = 'lowpass'; convF.frequency.value = 180; convF.Q.value = 1.1;
+    convG = ac.createGain(); convG.gain.value = 0;
+    convOsc.connect(convF); convF.connect(convG); convG.connect(master); convOsc.start();
+    /* DISSIPATE — low water flow once the rolls stand */
+    waterSrc = ac.createBufferSource(); waterSrc.buffer = whiteBuf; waterSrc.loop = true;
+    waterF = ac.createBiquadFilter(); waterF.type = 'bandpass'; waterF.frequency.value = 520; waterF.Q.value = 0.7;
+    waterG = ac.createGain(); waterG.gain.value = 0;
+    waterSrc.connect(waterF); waterF.connect(waterG); waterG.connect(master); waterSrc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.85, t, 0.2);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.1); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ok() { return api.on && ac && ac.state === 'running'; }
+
+  /* short pure tick (coin flips) */
+  function tick(vol, freq, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 440, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.025 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.06));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.06) + 0.05);
+    } catch (e) {}
+  }
+  /* a cluster of tiny ticks */
+  function rustle(vol, n, spread) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, cnt = n || 8, sp = spread || 0.24;
+      for (let k = 0; k < cnt; k++) {
+        const tt = t0 + sp * (k / cnt) + Math.random() * 0.012;
+        const src = ac.createBufferSource(); src.buffer = whiteBuf;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2;
+        bp.frequency.value = 1400 + Math.random() * 2400;
+        const g = ac.createGain(); g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime((vol || 0.02) * (0.5 + Math.random() * 0.6), tt + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05);
+        src.connect(bp); bp.connect(g); g.connect(master); src.start(tt, Math.random() * 1.5, 0.07); src.stop(tt + 0.08);
+      }
+    } catch (e) {}
+  }
+  /* low thud — RETURN FAILED, stuck tile */
+  function thud(freq, vol) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 120, t0); o.frequency.exponentialRampToValueAtTime((freq || 120) * 0.55, t0 + 0.16);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.07 : vol, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.5);
+    } catch (e) {}
+  }
+  /* short rising tone — a repair (the crystal pays for it) */
+  function rise(vol, f0, f1, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.11, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f0 || 520, t0); o.frequency.exponentialRampToValueAtTime(f1 || 880, t0 + D);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.03 : vol, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + D + 0.05);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + D + 0.1);
+    } catch (e) {}
+  }
+  /* dull knock — a tile sags to the wrong letter */
+  function tuk(vol) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, src = ac.createBufferSource(); src.buffer = whiteBuf;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.055 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(t0, Math.random() * 1.5, 0.1); src.stop(t0 + 0.11);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(150, t0); o.frequency.exponentialRampToValueAtTime(95, t0 + 0.07);
+      og.gain.setValueAtTime(0, t0); og.gain.linearRampToValueAtTime((vol == null ? 0.055 : vol) * 0.7, t0 + 0.004);
+      og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+      o.connect(og); og.connect(master); o.start(t0); o.stop(t0 + 0.12);
+    } catch (e) {}
+  }
+  /* faint "tok" — crossing the critical Ra */
+  function tok(vol) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(640, t0); o.frequency.exponentialRampToValueAtTime(380, t0 + 0.07);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.05 : vol, t0 + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.16);
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      if (S.mode === 'eat') {
+        const x = clamp01(eatSigmaNow() / 23.567);
+        eatG.gain.setTargetAtTime(0.012 + 0.05 * x, t, 0.35);
+        eatOsc.frequency.setTargetAtTime(45 + 55 * x, t, 0.3);
+      } else eatG.gain.setTargetAtTime(0, t, 0.25);
+      if (S.mode === 'dissipate') {
+        const x = clamp01(DISS.Ra / 4000);
+        const rr = dissR(); const amp = rr > 1 ? Math.sqrt(1 - 1 / rr) : 0;
+        convG.gain.setTargetAtTime(0.008 + 0.06 * x, t, 0.3);
+        convOsc.frequency.setTargetAtTime(36 + 26 * x, t, 0.25);
+        convF.frequency.setTargetAtTime(130 + 520 * x, t, 0.3);
+        waterG.gain.setTargetAtTime(0.05 * amp, t, 0.4);
+      } else { convG.gain.setTargetAtTime(0, t, 0.25); waterG.gain.setTargetAtTime(0, t, 0.3); }
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    tick: tick, rustle: rustle, thud: thud, rise: rise, tuk: tuk, tok: tok, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · COUNT — 볼츠만의 판 (S = k_B ln W,  W = C(N, k))
+   ═══════════════════════════════════════════════════════════════════════════ */
+const COUNT_N = [16, 32, 64, 128];
+const CNT_ROWS = {};
+function getRow(N) {
+  if (CNT_ROWS[N]) return CNT_ROWS[N];
+  const C = new Array(N + 1); C[0] = 1n;
+  for (let k = 1; k <= N; k++) C[k] = (C[k - 1] * BigInt(N - k + 1)) / BigInt(k);
+  const ln = new Array(N + 1);
+  for (let k = 0; k <= N; k++) ln[k] = Math.log(Number(C[k]));
+  CNT_ROWS[N] = { C: C, ln: ln, lnMax: ln[N >> 1] };
+  return CNT_ROWS[N];
+}
+function sHat(N, k) {
+  const row = getRow(N);
+  const l = row.ln[k];
+  return l / row.lnMax;
+}
+function fmtBig16(b) {
+  const s = b.toString();
+  if (s.length <= 16) return fmtInt(Number(s));
+  const e = s.length - 1;
+  let num = BigInt(s.slice(0, 16));
+  if (s.length > 16 && +s[16] >= 5) num += 1n;
+  let ds = num.toString();
+  if (ds.length > 16) return '1.000000000000000×10' + sup(e + 1);
+  return ds[0] + '.' + ds.slice(1) + '×10' + sup(e);
+}
+function fmtBigShort(b, sig) {
+  const s = b.toString();
+  if (s.length <= 11) return fmtInt(Number(s));
+  return sci(Number(b), sig || 5);
+}
+function cntTimeStr(N) {
+  if (N === 16) return '1,092 s (18.2분)';
+  const sec = Math.pow(2, N) / 60;
+  const yr = sec / 3.15576e7;
+  if (yr < 100) return yr.toFixed(2) + ' 년';
+  if (yr < 1e5) return (yr / 1e8).toFixed(1) + '억 년';
+  return sci(yr, 4) + ' 년';
+}
+function expectedK(N, t) { return N / 2 + (N / 2) * Math.pow(1 - 2 / N, t); }
+
+const COIN_AREA = { x0: 30, y0: 498, x1: 490, y1: 744 };
+const CNT = {
+  N: 128, k: 128,
+  coins: new Uint8Array(128).fill(1),
+  history: [], flips: 0, t: 0,
+  auto: false, autoAcc: 0,
+  noiseIdx: 0, NOISE: [0, 1, 3, 8],
+  reversing: false, revList: [], revPos: 0, revAcc: 0, revRate: 60,
+  trail: [],
+  anim: new Float32Array(128),
+  lastOutcome: '', lastSN: 0, lastN: 0,
+  lastTick: -9, lastShown: -1
+};
+function cntGrid() {
+  const N = CNT.N;
+  const rows = N === 16 ? 4 : (N === 32 ? 4 : 8);
+  const cols = N / rows;
+  const cw = (COIN_AREA.x1 - COIN_AREA.x0) / cols, chh = (COIN_AREA.y1 - COIN_AREA.y0) / rows;
+  const cell = Math.min(cw, chh) * 0.86;
+  const gx = (COIN_AREA.x0 + COIN_AREA.x1) / 2, gy = (COIN_AREA.y0 + COIN_AREA.y1) / 2;
+  return { rows: rows, cols: cols, cell: cell, x0: gx - ((cols - 1) * cell) / 2, y0: gy - ((rows - 1) * cell) / 2, r: cell * 0.36 };
+}
+function cntCoinPos(i) {
+  const g = cntGrid(); const rr = Math.floor(i / g.cols), cc = i % g.cols;
+  return [g.x0 + cc * g.cell, g.y0 + rr * g.cell];
+}
+function cntReset(N) {
+  if (N && COUNT_N.indexOf(N) >= 0) CNT.N = N;
+  CNT.k = CNT.N; CNT.coins = new Uint8Array(128).fill(1);
+  CNT.history = []; CNT.flips = 0; CNT.t = 0;
+  CNT.auto = false; CNT.autoAcc = 0;
+  CNT.reversing = false; CNT.revList = []; CNT.revPos = 0; CNT.revAcc = 0;
+  CNT.trail = []; CNT.anim = new Float32Array(128);
+  CNT.lastOutcome = ''; CNT.lastSN = 0; CNT.lastN = 0; CNT.lastShown = -1;
+  MTN.key = '';
+}
+function cntApplyFlip(i, record, silent) {
+  const was = CNT.coins[i];
+  CNT.coins[i] = was ? 0 : 1;
+  CNT.k += was ? -1 : 1;
+  CNT.anim[i] = 1;
+  if (record) { CNT.history.push(i); CNT.flips++; CNT.t++; }
+  CNT.trail.push(CNT.k);
+  if (CNT.trail.length > 640) CNT.trail.shift();
+  if (!silent) {
+    const sh = sHat(CNT.N, CNT.k);
+    const f = 196 * Math.pow(2, Math.round(sh * 24) / 12);
+    SND.tick(0.022, f, 0.05);
+  }
+  hudCache = '';
+}
+function cntFlip1() {
+  if (CNT.reversing) return;
+  cntApplyFlip((Math.random() * CNT.N) | 0, true, false);
+  syncSlidersFromState();
+}
+function cntFlip16() {
+  if (CNT.reversing) return;
+  for (let j = 0; j < 16; j++) cntApplyFlip((Math.random() * CNT.N) | 0, true, true);
+  SND.rustle(0.022, 10, 0.3);
+  const sh = sHat(CNT.N, CNT.k);
+  SND.tick(0.022, 196 * Math.pow(2, Math.round(sh * 24) / 12), 0.05);
+  syncSlidersFromState();
+}
+function cntToggleAuto() {
+  if (CNT.reversing) { showMsg('REVERSING…', 1.0); return; }
+  CNT.auto = !CNT.auto; CNT.autoAcc = 0;
+  showMsg(CNT.auto ? 'AUTO · 16 FLIPS / s' : 'AUTO · STOPPED', 1.4);
+  syncSlidersFromState();
+}
+function cntSetNoise(n) {
+  const idx = CNT.NOISE.indexOf(n);
+  if (idx < 0) return;
+  CNT.noiseIdx = idx;
+  syncSlidersFromState(); syncUIlight();
+}
+function cntReverse() {
+  if (CNT.reversing) return;
+  if (!CNT.history.length) { showMsg('NOTHING TO REVERSE · k = N', 1.5); return; }
+  CNT.auto = false;
+  CNT.revList = CNT.history.slice().reverse();
+  CNT.history = [];
+  CNT.reversing = true; CNT.revPos = 0; CNT.revAcc = 0;
+  CNT.revRate = Math.max(40, CNT.revList.length / 1.5);
+  SND.rise(0.026, 720, 320, 0.3);
+  showMsg('REVERSE · TIME REVERSED', 1.2);
+  syncSlidersFromState();
+}
+function cntFinishReverse() {
+  CNT.reversing = false;
+  const n = CNT.NOISE[CNT.noiseIdx];
+  if (n > 0) {
+    const pool = [];
+    for (let i = 0; i < CNT.N; i++) if (CNT.coins[i] === 1) pool.push(i);
+    for (let i = pool.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const take = Math.min(n, pool.length);
+    for (let j = 0; j < take; j++) cntApplyFlip(pool[j], false, true);
+    CNT.lastOutcome = 'FAILED'; CNT.lastN = take; CNT.lastSN = sHat(CNT.N, CNT.k);
+    SND.thud(110, 0.075);
+    showMsg('RETURN FAILED · k = N − ' + take + ' · residual S/S_max = ' + CNT.lastSN.toFixed(4), 3.6);
+  } else {
+    CNT.lastOutcome = 'EXACT'; CNT.lastN = 0; CNT.lastSN = 0;
+    SND.rise(0.03, 330, 660, 0.3);
+    showMsg('RETURNED · k = N = ' + CNT.N + ' · S = 0', 2.2);
+  }
+  hudCache = '';
+}
+function cntFrame(dt) {
+  if (CNT.reversing) {
+    CNT.revAcc += dt * CNT.revRate;
+    let n = Math.floor(CNT.revAcc); CNT.revAcc -= n;
+    while (n-- > 0 && CNT.revPos < CNT.revList.length) {
+      const i = CNT.revList[CNT.revPos++];
+      cntApplyFlip(i, false, true);
+      if (S.T - CNT.lastTick > 0.05) {
+        CNT.lastTick = S.T;
+        const sh = sHat(CNT.N, CNT.k);
+        SND.tick(0.02, 392 * Math.pow(2, -Math.round(sh * 12) / 12), 0.045);
+      }
+    }
+    if (CNT.revPos >= CNT.revList.length) cntFinishReverse();
+  } else if (CNT.auto && S.mode === 'count') {
+    CNT.autoAcc += dt * 16;
+    let n = Math.floor(CNT.autoAcc); CNT.autoAcc -= n;
+    if (n > 0) {
+      for (let j = 0; j < n; j++) cntApplyFlip((Math.random() * CNT.N) | 0, true, true);
+      if (S.T - CNT.lastTick > 0.06) {
+        CNT.lastTick = S.T;
+        const sh = sHat(CNT.N, CNT.k);
+        SND.tick(0.02, 196 * Math.pow(2, Math.round(sh * 24) / 12), 0.05);
+      }
+      syncSlidersFromState();
+    }
+  }
+  for (let i = 0; i < 128; i++) if (CNT.anim[i] > 0) CNT.anim[i] = Math.max(0, CNT.anim[i] - dt / 0.16);
+}
+function cntHitCoin(lx, ly) {
+  if (ly < COIN_AREA.y0 - 14 || ly > COIN_AREA.y1 + 14) return -1;
+  const g = cntGrid();
+  const cc = Math.round((lx - g.x0) / g.cell), rr = Math.round((ly - g.y0) / g.cell);
+  if (cc < 0 || cc >= g.cols || rr < 0 || rr >= g.rows) return -1;
+  const i = rr * g.cols + cc;
+  if (i < 0 || i >= CNT.N) return -1;
+  const px = g.x0 + cc * g.cell, py = g.y0 + rr * g.cell;
+  if (Math.hypot(lx - px, ly - py) > g.r * 1.7) return -1;
+  return i;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · EAT — 슈뢰딩거의 판 (비주기적 결정 · 음의 엔트로피)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const FIB_WORD = 'ABAABABAABAABABAABABAABAABABAABAAB';
+const PER_WORD = 'ABABABABABABABABABABABABABABABABAB';
+const EAT_L = 34;
+const EAT_RATIOS = [0, 0.5, 1, 2, 5, 10, 20, 100, 1000];
+function eatWordStats(word) {
+  const n = word.length;
+  let period = n;
+  for (let p = 1; p < n; p++) {
+    let okp = true;
+    for (let i = 0; i < n - p; i++) if (word[i] !== word[i + p]) { okp = false; break; }
+    if (okp) { period = p; break; }
+  }
+  const pn = [];
+  for (let len = 1; len <= 10; len++) {
+    const set = new Set();
+    for (let i = 0; i + len <= n; i++) set.add(word.slice(i, i + len));
+    pn.push(set.size);
+  }
+  let a = 0;
+  for (let i = 0; i < n; i++) if (word[i] === 'A') a++;
+  const pa = a / n, pb = 1 - pa;
+  const H = -(pa * Math.log2(pa) + (pb > 0 ? pb * Math.log2(pb) : 0));
+  return { word: word, period: period, pn: pn, H: H, a: a, b: n - a };
+}
+const EAT = {
+  periodic: false,
+  target: new Uint8Array(EAT_L), cur: new Uint8Array(EAT_L),
+  ratioIdx: 5, r: 1.0,
+  wrongCount: 0,
+  repairs: 0, repairTimes: [],
+  sigmaMeasured: 0,
+  flash: new Float32Array(EAT_L), sag: new Float32Array(EAT_L),
+  particles: [],
+  t: 0,
+  stats: eatWordStats(FIB_WORD)
+};
+function eatApplyPattern() {
+  const w = EAT.periodic ? PER_WORD : FIB_WORD;
+  EAT.stats = eatWordStats(w);
+  for (let i = 0; i < EAT_L; i++) { EAT.target[i] = w[i] === 'B' ? 1 : 0; EAT.cur[i] = EAT.target[i]; }
+  EAT.wrongCount = 0; EAT.repairs = 0; EAT.repairTimes = [];
+  EAT.sigmaMeasured = 0; EAT.flash.fill(0); EAT.sag.fill(0); EAT.particles = [];
+  hudCache = '';
+}
+function eatRatio() { return EAT_RATIOS[EAT.ratioIdx]; }
+function eatBinEntropy(p) { if (p <= 0 || p >= 1) return 0; return -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p)); }
+function eatDerived() {
+  const ratio = eatRatio(), r = EAT.r, m = ratio * r;
+  const p = r / (2 * r + m);
+  const h = eatBinEntropy(p);
+  const sCell = EAT_L * h;
+  const sigmaExport = m * p * EAT_L * Math.LN2;
+  return { ratio: ratio, r: r, m: m, p: p, h: h, sCell: sCell, integrity: 1 - p, sigmaExport: sigmaExport, sigmaInf: EAT_L * Math.LN2 };
+}
+function eatSigmaNow() { return eatDerived().sigmaExport; }
+/* tile geometry in logical plate coords: 2 rows × 17 */
+function eatTileRect(i) {
+  const cols = 17, tw = 26, th = 31, gapx = 3.1, gapy = 9;
+  const row = Math.floor(i / cols), col = i % cols;
+  const x0 = (PL_W - (cols * tw + (cols - 1) * gapx)) / 2;
+  return { x: x0 + col * (tw + gapx), y: 96 + row * (th + gapy), w: tw, h: th };
+}
+function eatSpawnParticle(i) {
+  const r = eatTileRect(i);
+  EAT.particles.push({ x: r.x + r.w / 2 + (Math.random() - 0.5) * 10, y: r.y + 2, vx: (Math.random() - 0.5) * 14, vy: -(28 + Math.random() * 26), life: 0, max: 1.25 + Math.random() * 0.5 });
+  if (EAT.particles.length > 140) EAT.particles.splice(0, EAT.particles.length - 140);
+}
+function eatFrame(dt) {
+  for (let i = 0; i < EAT_L; i++) {
+    if (EAT.flash[i] > 0) EAT.flash[i] = Math.max(0, EAT.flash[i] - dt / 0.4);
+    if (EAT.sag[i] > 0) EAT.sag[i] = Math.max(0, EAT.sag[i] - dt / 0.45);
+  }
+  for (let i = EAT.particles.length - 1; i >= 0; i--) {
+    const p = EAT.particles[i]; p.life += dt;
+    if (p.life >= p.max) { EAT.particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy *= (1 - dt * 0.35);
+  }
+  if (S.mode !== 'eat') return;
+  const r = EAT.r, m = eatRatio() * EAT.r;
+  const dtE = Math.min(dt, 0.05);
+  const steps = Math.max(1, Math.min(4, Math.ceil(dtE / 0.017)));
+  const d = dtE / steps;
+  const pWrongFlip = 1 - Math.exp(-r * d);
+  const pFix = 1 - Math.exp(-(r + m) * d);
+  const pRepairGivenFix = (r + m) > 0 ? m / (r + m) : 0;
+  let wrongHits = 0, repairHits = 0, thermalHits = 0;
+  for (let sub = 0; sub < steps; sub++) {
+    for (let i = 0; i < EAT_L; i++) {
+      if (EAT.cur[i] === EAT.target[i]) {
+        if (Math.random() < pWrongFlip) {
+          EAT.cur[i] = 1 - EAT.cur[i]; EAT.wrongCount++; EAT.sag[i] = 1; wrongHits++;
+        }
+      } else if (Math.random() < pFix) {
+        const isRepair = m > 0 && Math.random() < pRepairGivenFix;
+        EAT.cur[i] = EAT.target[i]; EAT.wrongCount--; EAT.flash[i] = 1;
+        if (isRepair) { EAT.repairs++; EAT.repairTimes.push(S.T); repairHits++; eatSpawnParticle(i); }
+        else thermalHits++;
+      }
+    }
+  }
+  if (wrongHits > 0) SND.tuk(0.042);
+  if (repairHits > 0) SND.rise(0.018 + Math.min(0.012, repairHits * 0.004), 520 + Math.random() * 220, 880 + Math.random() * 240, 0.1);
+  if (thermalHits > 0 && repairHits === 0) SND.tick(0.012, 330, 0.04);
+  /* σ measured: repairs in the last 2 s ÷ 2 s × ln 2 */
+  while (EAT.repairTimes.length && S.T - EAT.repairTimes[0] > 2.0) EAT.repairTimes.shift();
+  EAT.sigmaMeasured = (EAT.repairTimes.length * Math.LN2) / 2.0;
+  EAT.t += dtE;
+}
+function eatToggleTile(i) {
+  if (i < 0 || i >= EAT_L) return;
+  if (EAT.cur[i] === EAT.target[i]) {
+    EAT.cur[i] = 1 - EAT.cur[i]; EAT.wrongCount++; EAT.sag[i] = 1; SND.tuk(0.05);
+  } else {
+    EAT.cur[i] = EAT.target[i]; EAT.wrongCount--; EAT.flash[i] = 1;
+    EAT.repairs++; EAT.repairTimes.push(S.T); eatSpawnParticle(i);
+    SND.rise(0.03, 540 + Math.random() * 200, 900 + Math.random() * 200, 0.1);
+  }
+  hudCache = '';
+}
+function eatHitTile(lx, ly) {
+  for (let i = 0; i < EAT_L; i++) {
+    const r = eatTileRect(i);
+    if (lx >= r.x - 1.5 && lx <= r.x + r.w + 1.5 && ly >= r.y - 1.5 && ly <= r.y + r.h + 1.5) return i;
+  }
+  return -1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · DISSIPATE — 프리고진의 판 (베나르 대류 · 소산 구조)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const DISS_BOUNDS = {
+  free: { key: 'free', name: 'FREE–FREE', RaC: (27 * Math.pow(PI, 4)) / 4, kc: PI / Math.SQRT2, lamD: 2.8284271247461903 },
+  mixed: { key: 'mixed', name: 'MIXED', RaC: 1100.657, kc: 2.682, lamD: 2.3427 },
+  rigid: { key: 'rigid', name: 'RIGID–RIGID', RaC: 1707.762, kc: 3.1163, lamD: 2.0162 }
+};
+const DISS = {
+  Ra: 900, boundary: 'rigid', depth: 10,
+  amp: 0, pulseT: -9,
+  WATER: { nu: 1.004e-6, kappa: 1.433e-7, alpha: 2.07e-4, g: 9.81, kth: 0.598, T: 293.15 }
+};
+function dissB() { return DISS_BOUNDS[DISS.boundary]; }
+function dissRc() { return dissB().RaC; }
+function dissR() { return DISS.Ra / dissRc(); }
+function dissIsConv() { return DISS.Ra > dissRc(); }
+function dissNu() { const r = dissR(); return r > 1 ? 1 + (2 * (r - 1)) / r : 1; }
+function dissAmpTarget() { const r = dissR(); return r > 1 ? Math.sqrt(1 - 1 / r) : 0; }
+function dissDepthInfo() {
+  const w = DISS.WATER, d = DISS.depth / 1000, b = dissB();
+  const dTc = (b.RaC * w.nu * w.kappa) / (w.g * w.alpha * Math.pow(d, 3));
+  const lam = b.lamD * DISS.depth;
+  const sigCond = (w.kth * dTc * dTc) / (d * w.T * (w.T - dTc));
+  return { depth: DISS.depth, dTc: dTc, lam: lam, sigCond: sigCond };
+}
+function neutralRa(k) { const p = PI * PI + k * k; return (p * p * p) / (k * k); }
+function dissSetRa(v) {
+  const prev = DISS.Ra;
+  DISS.Ra = clamp(Math.round(v), 0, 4000);
+  const rc = dissRc();
+  if (prev <= rc && DISS.Ra > rc) {
+    DISS.pulseT = S.T; SND.tok(0.05);
+    showMsg('RA > RA_C — CONVECTION BEGINS · r = ' + dissR().toFixed(2) + ' · Nu = ' + dissNu().toFixed(3), 2.4);
+  } else if (prev > rc && DISS.Ra <= rc) {
+    SND.tok(0.035);
+    showMsg('RA < RA_C — CONDUCTION · Nu = 1.000', 1.8);
+  }
+  hudCache = '';
+}
+function dissSetBoundary(key) {
+  if (!DISS_BOUNDS[key] || DISS.boundary === key) return;
+  const wasConv = dissIsConv();
+  DISS.boundary = key;
+  const nowConv = dissIsConv();
+  if (!wasConv && nowConv) {
+    DISS.pulseT = S.T; SND.tok(0.05);
+    showMsg(dissB().name + ' · Ra_c ' + dissB().RaC.toFixed(3) + ' — CONVECTION BEGINS', 2.4);
+  } else if (wasConv && !nowConv) {
+    SND.tok(0.035);
+    showMsg(dissB().name + ' · Ra_c ' + dissB().RaC.toFixed(3) + ' — CONDUCTION', 1.8);
+  }
+  hudCache = '';
+}
+function dissSetDepth(mm) {
+  if (mm !== 1 && mm !== 3 && mm !== 10) return;
+  DISS.depth = mm; hudCache = '';
+}
+function dissFrame(dt) {
+  const target = dissAmpTarget();
+  DISS.amp += (target - DISS.amp) * Math.min(1, dt * 5.0);
+  if (DISS.amp < 0.001 && target === 0) DISS.amp = 0;
+  if (DISS.pulseT > 0 && S.T - DISS.pulseT > 2.4) DISS.pulseT = -9;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLATES — logical 520 × 780, drawn in plate-local coordinates
+   ═══════════════════════════════════════════════════════════════════════════ */
+const RAMP = [[0.00, 53, 41, 31], [0.35, 106, 75, 46], [0.65, 165, 124, 80], [0.85, 198, 157, 107], [1.00, 243, 236, 221]];
+function rampRGB(b) {
+  b = clamp01(b);
+  for (let i = 1; i < RAMP.length; i++) {
+    if (b <= RAMP[i][0]) {
+      const a = RAMP[i - 1], c = RAMP[i];
+      const t = (b - a[0]) / (c[0] - a[0] || 1);
+      return [Math.round(lerp(a[1], c[1], t)), Math.round(lerp(a[2], c[2], t)), Math.round(lerp(a[3], c[3], t))];
+    }
+  }
+  return [243, 236, 221];
+}
+function rampCss(b, a) {
+  const c = rampRGB(b);
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')';
+}
+
+/* ── ACT I · COUNT plate ── */
+const MTN = { key: '', cv: null, N: 0 };
+const MTN_GEO = { x0: 30, x1: 490, baseY: 452, topY: 86 };
+function cntXOf(k, N) { return MTN_GEO.x0 + ((k + 0.5) / (N + 1)) * (MTN_GEO.x1 - MTN_GEO.x0); }
+function cntYOf(k, N) { return MTN_GEO.baseY - (MTN_GEO.baseY - MTN_GEO.topY) * sHat(N, k); }
+function cntMtnBuild(N) {
+  if (!MTN.cv) MTN.cv = document.createElement('canvas');
+  MTN.cv.width = 1040; MTN.cv.height = 1560;
+  const g = MTN.cv.getContext('2d');
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  const pitch = (MTN_GEO.x1 - MTN_GEO.x0) / (N + 1);
+  const lw = Math.max(1.3, pitch * 0.60);
+  const H = MTN_GEO.baseY - MTN_GEO.topY;
+  for (let k = 0; k <= N; k++) {
+    const sh = sHat(N, k);
+    const b = 0.10 + 0.90 * Math.pow(sh, 1.6);
+    const x = cntXOf(k, N), yTop = MTN_GEO.baseY - H * sh;
+    if (MTN_GEO.baseY - yTop < 0.5) continue;
+    g.fillStyle = rampCss(b, 0.09);
+    g.fillRect(x - (lw * 1.9) / 2, yTop, lw * 1.9, MTN_GEO.baseY - yTop);
+    const gr = g.createLinearGradient(0, MTN_GEO.baseY, 0, yTop);
+    gr.addColorStop(0, rampCss(b, 0.26));
+    gr.addColorStop(0.5, rampCss(b, 0.66));
+    gr.addColorStop(1, rampCss(b, 1));
+    g.fillStyle = gr;
+    g.fillRect(x - lw / 2, yTop, lw, MTN_GEO.baseY - yTop);
+    g.fillStyle = rampCss(Math.min(1, b + 0.12), Math.min(1, 0.35 + b * 0.65));
+    g.fillRect(x - lw / 2, yTop, lw, Math.min(2.0, lw * 0.28));
+  }
+  MTN.key = N; MTN.N = N;
+}
+const COIN_SPR = { key: '', front: null, back: null, pad: 1.6 };
+function coinSprites(r, kx) {
+  const key = r.toFixed(2) + '|' + Math.round(kx * 50);
+  if (COIN_SPR.key === key) return COIN_SPR;
+  const pad = 1.6;
+  const side = Math.max(8, Math.ceil(2 * r * pad * kx));
+  function mk(front) {
+    const c = document.createElement('canvas'); c.width = side; c.height = side;
+    const g = c.getContext('2d');
+    const R = r * kx, cx = side / 2, cy = side / 2;
+    if (front) {
+      const hg = g.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 1.5);
+      hg.addColorStop(0, 'rgba(243,236,221,.15)'); hg.addColorStop(1, 'rgba(243,236,221,0)');
+      g.fillStyle = hg; g.beginPath(); g.arc(cx, cy, R * 1.5, 0, TAU); g.fill();
+      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+      gr.addColorStop(0, 'rgba(250,245,233,.97)');
+      gr.addColorStop(0.55, 'rgba(231,218,193,.92)');
+      gr.addColorStop(1, 'rgba(198,157,107,.58)');
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+      g.lineWidth = Math.max(0.7, 0.8 * kx); g.strokeStyle = 'rgba(243,236,221,.4)';
+      g.beginPath(); g.arc(cx, cy, Math.max(1, R - 0.5), 0, TAU); g.stroke();
+    } else {
+      g.fillStyle = 'rgba(37,29,22,.72)'; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+      g.lineWidth = Math.max(0.9, 1.0 * kx); g.strokeStyle = 'rgba(198,157,107,.48)';
+      g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+      g.lineWidth = Math.max(0.6, 0.7 * kx); g.strokeStyle = 'rgba(198,157,107,.30)';
+      g.beginPath(); g.arc(cx, cy, R * 0.42, 0, TAU); g.stroke();
+    }
+    return c;
+  }
+  COIN_SPR.front = mk(true); COIN_SPR.back = mk(false); COIN_SPR.key = key;
+  return COIN_SPR;
+}
+function renderCountPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const N = CNT.N;
+  if (MTN.key !== N) cntMtnBuild(N);
+  g.drawImage(MTN.cv, 0, 0, PL_W, PL_H);
+  const H = MTN_GEO.baseY - MTN_GEO.topY;
+  /* expected curve ⟨k(t)⟩ */
+  const pts = [];
+  for (let i = 0; i <= 90; i++) {
+    const tt = (i / 90) * 5 * N;
+    pts.push([cntXOf(expectedK(N, tt), N), MTN_GEO.baseY - H * sHat(N, expectedK(N, tt))]);
+  }
+  strokePath(g, pts, 'rgba(198,157,107,.42)', 1.0, [1.2, 3.2]);
+  /* base line & feet */
+  hline(g, MTN_GEO.x0, MTN_GEO.baseY, MTN_GEO.x1, MTN_GEO.baseY, 'rgba(236,231,219,.16)', 1);
+  dot(g, cntXOf(0, N), MTN_GEO.baseY, 2.2, 'rgba(236,231,219,.28)');
+  dot(g, cntXOf(N, N), MTN_GEO.baseY, 2.8, 'rgba(243,236,221,.8)');
+  /* trail of the last flips */
+  const tr = CNT.trail;
+  if (tr.length > 1) {
+    const st = Math.max(0, tr.length - 320);
+    const p2 = [];
+    for (let i = st; i < tr.length; i++) p2.push([cntXOf(tr[i], N), MTN_GEO.baseY - H * sHat(N, tr[i])]);
+    strokePath(g, p2, 'rgba(236,231,219,.30)', 1.0, []);
+    strokePath(g, p2.slice(-60), 'rgba(243,236,221,.85)', 1.25, []);
+  }
+  /* current k */
+  const sh = sHat(N, CNT.k);
+  const xk = cntXOf(CNT.k, N), yk = MTN_GEO.baseY - H * sh;
+  g.fillStyle = 'rgba(243,236,221,.14)'; g.fillRect(xk - 3.4, yk, 6.8, MTN_GEO.baseY - yk);
+  g.fillStyle = 'rgba(243,236,221,.92)'; g.fillRect(xk - 1.0, yk, 2.0, MTN_GEO.baseY - yk);
+  dot(g, xk, yk, 3.4, '#F7F1E4'); ring(g, xk, yk, 6.6, 'rgba(243,236,221,.5)', 0.9);
+  /* axis labels */
+  tmono(g, '0', MTN_GEO.x0, MTN_GEO.baseY + 14, 6.8 * S1, INK4, 'left', 0.4 * S1);
+  tmono(g, 'N/2', (MTN_GEO.x0 + MTN_GEO.x1) / 2, MTN_GEO.baseY + 14, 6.8 * S1, INK4, 'center', 0.4 * S1);
+  tmono(g, 'k = ' + N, MTN_GEO.x1, MTN_GEO.baseY + 14, 6.8 * S1, INK4, 'right', 0.4 * S1);
+  /* live readout row */
+  hline(g, 30, 478, 490, 478, HAIRS, 1);
+  const lnW = getRow(N).ln[CNT.k];
+  if (smallP) {
+    tmono(g, 'k ' + CNT.k + '/' + N, 30, 493, 7.6 * S1, INK2, 'left', 0.5 * S1);
+    tmono(g, 'ŝ ' + sh.toFixed(4), 490, 493, 7.6 * S1, INK1, 'right', 0.5 * S1);
+  } else {
+    tmono(g, 'k = ' + CNT.k + ' / ' + N, 30, 493, 7.0 * S1, INK2, 'left', 0.4 * S1);
+    tmono(g, 'ln W ' + lnW.toFixed(4), 196, 493, 7.0 * S1, INK3, 'center', 0.4 * S1);
+    tmono(g, 'W = ' + fmtBig16(getRow(N).C[CNT.k]), 490, 493, 7.0 * S1, INK1, 'right', 0.4 * S1);
+  }
+  /* coins */
+  const kx = S.dpr * (pr.w / PL_W);
+  const grid = cntGrid();
+  const spr = coinSprites(grid.r, kx);
+  const sz = 2 * grid.r * COIN_SPR.pad;
+  for (let i = 0; i < N; i++) {
+    const px = grid.x0 + (i % grid.cols) * grid.cell;
+    const py = grid.y0 + Math.floor(i / grid.cols) * grid.cell;
+    const front = CNT.coins[i] === 1;
+    const an = CNT.anim[i];
+    const sx = an > 0 ? Math.max(0.06, Math.abs(Math.cos((1 - an) * PI))) : 1;
+    if (front) g.drawImage(spr.front, px - (sz * sx) / 2, py - sz / 2, sz * sx, sz);
+    else g.drawImage(spr.back, px - (sz * sx) / 2, py - sz / 2, sz * sx, sz);
+  }
+  /* header + outcome line */
+  tmono(g, 'ACT I · COUNT', 16, 26, 8.4 * S1, INK3, 'left', 1.2 * S1);
+  tmono(g, smallP ? ('N ' + N + ' · NOISE ' + CNT.NOISE[CNT.noiseIdx]) : ('N = ' + N + ' · NOISE ' + CNT.NOISE[CNT.noiseIdx] + ' · ' + fmtInt(N) + ' COINS'), 504, 26, 8.0 * S1, INK3, 'right', 0.7 * S1);
+  if (CNT.lastOutcome === 'FAILED') {
+    tmono(g, 'RETURN FAILED · k = ' + CNT.k + ' · ŝ ' + CNT.lastSN.toFixed(4), 260, 749, 7.4 * S1, AMBER, 'center', 0.8 * S1);
+  } else if (CNT.lastOutcome === 'EXACT') {
+    tmono(g, 'RETURNED · k = N = ' + N + ' · S = 0', 260, 749, 7.4 * S1, 'rgba(198,157,107,.9)', 'center', 0.8 * S1);
+  }
+  void smallP;
+}
+function drawCountCaption(c2, pr) {
+  const small = pr.w < 250;
+  tmono(c2, 'FLIP THEM. THEY FALL TOWARD THE MANY.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ── ACT II · EAT plate ── */
+function renderEatPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const d = eatDerived();
+  const st = EAT.stats;
+  /* header */
+  tmono(g, 'ACT II · EAT', 16, 26, 8.4 * S1, INK3, 'left', 1.2 * S1);
+  tmono(g, smallP ? (EAT.periodic ? 'PERIODIC' : 'APERIODIC') : ((EAT.periodic ? 'PERIODIC' : 'APERIODIC') + ' · m/r ' + d.ratio + ' · r ' + EAT.r.toFixed(2)), 504, 26, 8.0 * S1, INK3, 'right', 0.7 * S1);
+  /* crystal labels */
+  hline(g, 16, 62, 504, 62, HAIRS, 1);
+  if (smallP) {
+    tmono(g, 'L 34 · A ' + st.a + ' · B ' + st.b, 16, 80, 6.8 * S1, INK3, 'left', 0.5 * S1);
+    tmono(g, 'PERIOD ' + st.period, 504, 80, 6.8 * S1, INK3, 'right', 0.5 * S1);
+  } else {
+    tmono(g, (EAT.periodic ? 'PERIODIC' : 'APERIODIC') + ' · L 34 · A ' + st.a + ' · B ' + st.b, 16, 80, 6.6 * S1, INK3, 'left', 0.4 * S1);
+    tmono(g, 'PERIOD ' + st.period + ' · p(n) ' + (EAT.periodic ? '2' : 'n+1') + ' · H ' + st.H.toFixed(4), 504, 80, 6.6 * S1, INK3, 'right', 0.4 * S1);
+  }
+  /* tiles */
+  for (let i = 0; i < EAT_L; i++) {
+    const r = eatTileRect(i);
+    const curCh = EAT.cur[i] ? 'B' : 'A';
+    const correct = EAT.cur[i] === EAT.target[i];
+    const fl = EAT.flash[i], sg = EAT.sag[i];
+    const inset = 0.8 + sg * 2.4;
+    const tx = r.x + inset, ty = r.y + inset * 0.8, tw = r.w - 2 * inset, th = r.h - 2 * inset * 0.8;
+    if (correct) {
+      g.fillStyle = curCh === 'A' ? 'rgba(236,231,219,' + (0.055 + fl * 0.30) + ')' : 'rgba(198,157,107,' + (0.09 + fl * 0.30) + ')';
+      g.fillRect(tx, ty, tw, th);
+      g.strokeStyle = curCh === 'A' ? 'rgba(236,231,219,' + (0.22 + fl * 0.6) + ')' : 'rgba(198,157,107,' + (0.42 + fl * 0.5) + ')';
+      g.lineWidth = 1;
+      g.strokeRect(tx, ty, tw, th);
+      g.fillStyle = curCh === 'A' ? 'rgba(243,236,221,.96)' : 'rgba(222,183,132,.98)';
+    } else {
+      g.fillStyle = 'rgba(106,104,110,' + (0.16 + sg * 0.08) + ')';
+      g.fillRect(tx, ty, tw, th);
+      g.strokeStyle = 'rgba(146,150,168,' + (0.44 + sg * 0.25) + ')';
+      g.setLineDash([2, 2]); g.lineWidth = 0.9; g.strokeRect(tx, ty, tw, th); g.setLineDash([]);
+      g.fillStyle = 'rgba(146,150,168,' + (0.78 - sg * 0.25) + ')';
+    }
+    g.font = '400 16px ' + SERIF; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText(curCh, r.x + r.w / 2, r.y + r.h / 2 + 6 - sg * 2.0);
+  }
+  /* exported spores — repairs let entropy go */
+  for (let i = 0; i < EAT.particles.length; i++) {
+    const p = EAT.particles[i];
+    const u = p.life / p.max;
+    const a = (1 - u) * (1 - u) * 0.85;
+    dot(g, p.x, p.y, 1.5 + (1 - u) * 0.6, 'rgba(243,236,221,' + a.toFixed(3) + ')');
+    if (u < 0.55) dot(g, p.x + 2.4, p.y + 3.5, 0.9, 'rgba(198,157,107,' + (a * 0.7).toFixed(3) + ')');
+  }
+  /* meters */
+  function meter(y, lab, labS, val, valS, frac, col1, col2) {
+    tmono(g, smallP ? labS : lab, 34, y, (smallP ? 6.6 : 7.2) * S1, INK3, 'left', 0.6 * S1);
+    tmono(g, smallP ? valS : val, 486, y, (smallP ? 6.8 : 7.6) * S1, INK1, 'right', 0.4 * S1);
+    g.strokeStyle = HAIR; g.lineWidth = 1; g.strokeRect(34.5, y + 6.5, 452, 7);
+    const w = Math.max(0, Math.min(452, 452 * clamp01(frac)));
+    if (w > 0.5) {
+      const gr = g.createLinearGradient(34, 0, 486, 0);
+      gr.addColorStop(0, col1); gr.addColorStop(1, col2);
+      g.fillStyle = gr; g.fillRect(34.5, y + 6.5, w, 7);
+    }
+  }
+  const fadeout = d.ratio === 0;
+  meter(206, 'S_cell · CHAIN ENTROPY', 'S_cell', d.sCell.toFixed(3) + ' / 34.000 bit', d.sCell.toFixed(3) + ' / 34 bit', d.sCell / 34, 'rgba(198,157,107,.75)', 'rgba(243,236,221,.95)');
+  meter(246, 'σ_export · HEAT OUT', 'σ_export', d.sigmaExport.toFixed(3) + ' k_B/s', d.sigmaExport.toFixed(2) + ' k_B/s', d.sigmaExport / d.sigmaInf, 'rgba(165,124,80,.75)', 'rgba(226,187,134,.95)');
+  /* graph: S_cell & σ_export vs m/r index */
+  const gx0 = smallP ? 62 : 76, gx1 = 486, gy0 = 300, gy1 = 492;
+  tmono(g, smallP ? 'S_cell & σ vs m/r' : 'S_cell (ivory) & σ_export (bronze) vs m/r', 34, gy0 - 12, 7.0 * S1, INK4, 'left', 0.6 * S1);
+  tmono(g, '34', 34, gy0 + 3, 6.2 * S1, 'rgba(236,231,219,.5)', 'left', 0.3 * S1);
+  tmono(g, smallP ? 'σ 24' : '23.57', 34, gy0 + 13, 6.0 * S1, 'rgba(198,157,107,.7)', 'left', 0.3 * S1);
+  hline(g, gx0, gy0, gx1, gy0, HAIRS, 1);
+  hline(g, gx0, (gy0 + gy1) / 2, gx1, (gy0 + gy1) / 2, HAIRS, 1);
+  hline(g, gx0, gy1, gx1, gy1, HAIR, 1);
+  hline(g, gx0, gy0, gx0, gy1, HAIR, 1);
+  const px = function (idx) { return gx0 + (idx / 8) * (gx1 - gx0); };
+  const pyS = function (v) { return gy1 - (v / 34) * (gy1 - gy0); };
+  const pySig = function (v) { return gy1 - (v / 23.567) * (gy1 - gy0); };
+  const ptsS = [], ptsG = [];
+  for (let i = 0; i < EAT_RATIOS.length; i++) {
+    const ratio = EAT_RATIOS[i];
+    const p = 1 / (2 + ratio);
+    const h = eatBinEntropy(p);
+    const sCell = EAT_L * h;
+    const sig = ratio * p * EAT_L * Math.LN2;
+    ptsS.push([px(i), pyS(sCell)]);
+    ptsG.push([px(i), pySig(sig)]);
+  }
+  strokePath(g, ptsS, 'rgba(243,236,221,.86)', 1.5, []);
+  strokePath(g, ptsG, 'rgba(198,157,107,.92)', 1.5, []);
+  for (let i = 0; i < ptsS.length; i++) { dot(g, ptsS[i][0], ptsS[i][1], 1.7, 'rgba(243,236,221,.8)'); dot(g, ptsG[i][0], ptsG[i][1], 1.7, 'rgba(198,157,107,.85)'); }
+  const cx = px(EAT.ratioIdx);
+  hline(g, cx, gy0, cx, gy1, 'rgba(243,236,221,.35)', 1);
+  dot(g, cx, ptsS[EAT.ratioIdx][1], 3.4, '#F7F1E4');
+  dot(g, cx, ptsG[EAT.ratioIdx][1], 3.4, '#E2BB86');
+  for (let i = 0; i < EAT_RATIOS.length; i++) {
+    if (smallP && i !== 0 && i !== 5 && i !== 8) continue;
+    tmono(g, String(EAT_RATIOS[i]), px(i), gy1 + 13, 6.4 * S1, INK4, 'center', 0.2 * S1);
+  }
+  /* formula block */
+  const bigFs = Math.min(19, Math.max(12, 19 * (pr.w / 340)));
+  g.font = '400 ' + (bigFs * S1) + 'px ' + SERIF; g.fillStyle = 'rgba(236,231,219,.95)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText(EAT.periodic ? 'p = r / (2r + m)   ·   PERIODIC' : 'p = r / (2r + m)', 260, 566);
+  if (smallP) {
+    tmono(g, 'S_cell = L·h(p)  ·  σ = m·p·L·k_B ln 2', 260, 590, 6.2 * S1, INK3, 'center', 0.4 * S1);
+    tmono(g, 'dS_cell/dt = 0  →  d_eS = −d_iS', 260, 608, 6.4 * S1, INK4, 'center', 0.4 * S1);
+  } else {
+    tmono(g, 'S_cell = L · h(p)   ·   σ_export = m · p · L · k_B ln 2', 260, 590, 7.2 * S1, INK3, 'center', 0.6 * S1);
+    tmono(g, 'dS_cell/dt = 0  →  d_eS = −d_iS', 260, 608, 7.2 * S1, INK4, 'center', 0.6 * S1);
+  }
+  /* live line / dead flag */
+  if (fadeout) {
+    tmono(g, 'DEAD — EQUILIBRIUM · S_cell → 34.000 bit', 260, 644, 8.2 * S1, AMBER, 'center', 1.0 * S1);
+  } else {
+    const pw = EAT.L ? EAT.wrongCount / EAT_L : 0;
+    tmono(g, smallP ? ('LIVE · wrong ' + EAT.wrongCount + '/34 · σ ' + EAT.sigmaMeasured.toFixed(1)) : ('LIVE · wrong ' + EAT.wrongCount + ' / 34 · S_live ' + (34 * eatBinEntropy(EAT.wrongCount / EAT_L)).toFixed(2) + ' bit · σ_live ' + EAT.sigmaMeasured.toFixed(2) + ' k_B/s'), 260, 644, 7.4 * S1, INK3, 'center', 0.6 * S1);
+    void pw;
+  }
+  /* gain-of-order line */
+  if (smallP) {
+    tmono(g, 'INTEGRITY ' + d.integrity.toFixed(3) + ' · p ' + d.p.toFixed(4), 260, 666, 6.6 * S1, INK4, 'center', 0.4 * S1);
+  } else {
+    tmono(g, 'INTEGRITY ' + d.integrity.toFixed(3) + ' · p_wrong ' + d.p.toFixed(4) + ' · h(p) ' + d.h.toFixed(4) + ' bit', 260, 666, 7.0 * S1, INK4, 'center', 0.6 * S1);
+  }
+}
+function drawEatCaption(c2, pr) {
+  const small = pr.w < 250;
+  tmono(c2, 'IT STAYS ORDERED BY LETTING ORDER GO.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ── ACT III · DISSIPATE plate ── */
+const LAYER = { X0: 36, X1: 484, Y0: 92, Y1: 204 };
+function renderDissPlate(g, pr) {
+  const S1 = PL_W / pr.w, smallP = pr.w < 250;
+  const b = dissB();
+  const r = dissR(), rc = b.RaC;
+  const conv = r > 1;
+  const amp = DISS.amp;
+  const kc = b.kc;
+  const H = LAYER.Y1 - LAYER.Y0, W = LAYER.X1 - LAYER.X0;
+  const kx = kc / H;                 // radians per logical px
+  const lamHalf = PI / kx;           // width of one convection roll (λ/2)
+  const dInfo = dissDepthInfo();
+
+  /* header */
+  tmono(g, 'ACT III · DISSIPATE', 16, 26, 8.4 * S1, INK3, 'left', 1.2 * S1);
+  tmono(g, smallP ? b.key.toUpperCase() : (b.name + ' · Ra_c ' + rc.toFixed(3)), 504, 26, 8.0 * S1, INK3, 'right', 0.7 * S1);
+
+  /* layer */
+  g.save();
+  g.beginPath(); g.rect(LAYER.X0, LAYER.Y0, W, H); g.clip();
+  const bg = g.createLinearGradient(0, LAYER.Y0, 0, LAYER.Y1);
+  bg.addColorStop(0, 'rgba(106,104,110,.24)');
+  bg.addColorStop(0.5, 'rgba(40,36,34,.30)');
+  bg.addColorStop(1, 'rgba(198,157,107,.24)');
+  g.fillStyle = bg; g.fillRect(LAYER.X0, LAYER.Y0, W, H);
+  if (amp > 0.001) {
+    /* plumes: upwellings (cos θ = −1) bronze from the hot floor; downwellings slate from the cold ceiling */
+    const blurW = lamHalf * 0.44;
+    for (let m = -1; m * lamHalf <= W + lamHalf; m++) {
+      const bx = LAYER.X0 + m * lamHalf;   // cell boundary: w = −cos(mπ)
+      const up = (m % 2 !== 0);
+      if (bx < LAYER.X0 - blurW || bx > LAYER.X1 + blurW) continue;
+      const pgr = g.createLinearGradient(0, up ? LAYER.Y1 : LAYER.Y0, 0, up ? LAYER.Y0 : LAYER.Y1);
+      if (up) { pgr.addColorStop(0, 'rgba(226,181,124,' + (0.42 * amp).toFixed(3) + ')'); pgr.addColorStop(1, 'rgba(226,181,124,0)'); }
+      else { pgr.addColorStop(0, 'rgba(146,150,168,' + (0.40 * amp).toFixed(3) + ')'); pgr.addColorStop(1, 'rgba(146,150,168,0)'); }
+      g.fillStyle = pgr;
+      g.fillRect(bx - blurW / 2, LAYER.Y0, blurW, H);
+    }
+    /* streamlines — one dashed ellipse per roll, alternating circulation */
+    for (let m = 0; m * lamHalf < W + lamHalf; m++) {
+      const xc = LAYER.X0 + (m + 0.5) * lamHalf;
+      if (xc < LAYER.X0 || xc > LAYER.X1) continue;
+      const rx = lamHalf * 0.34, ry = H * 0.30;
+      g.beginPath(); g.ellipse(xc, (LAYER.Y0 + LAYER.Y1) / 2, rx, ry, 0, 0, TAU);
+      g.setLineDash([3.5, 6]); g.lineDashOffset = (m % 2 === 0 ? 1 : -1) * S.T * 16;
+      g.lineWidth = 1.1; g.strokeStyle = 'rgba(243,236,221,' + (0.15 + 0.30 * amp).toFixed(3) + ')';
+      g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+    }
+  }
+  /* isotherms */
+  const isoN = 12;
+  const A = 15;
+  const x0 = LAYER.X0, x1 = LAYER.X1, NSEG = 56;
+  for (let i = 0; i < isoN; i++) {
+    const frac = (i + 0.5) / isoN;
+    const baseY = LAYER.Y0 + frac * H;
+    const env = Math.sin(PI * frac);
+    g.beginPath();
+    for (let s = 0; s <= NSEG; s++) {
+      const x = x0 + (s / NSEG) * W;
+      const th = kx * (x - LAYER.X0);
+      const yy = baseY + amp * A * Math.cos(th) * env;
+      if (s === 0) g.moveTo(x, yy); else g.lineTo(x, yy);
+    }
+    const tcol = frac;   // 0 at cold top, 1 at hot bottom
+    const cr = Math.round(lerp(146, 198, tcol)), cg = Math.round(lerp(150, 157, tcol)), cb = Math.round(lerp(168, 107, tcol));
+    g.lineWidth = 1.05; g.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (0.40 + 0.25 * amp).toFixed(3) + ')';
+    g.stroke();
+  }
+  g.restore();
+  /* walls */
+  hline(g, LAYER.X0, LAYER.Y0, LAYER.X1, LAYER.Y0, 'rgba(146,150,168,.85)', 1.6);
+  hline(g, LAYER.X0, LAYER.Y1, LAYER.X1, LAYER.Y1, 'rgba(198,157,107,.9)', 1.6);
+  hline(g, LAYER.X0, LAYER.Y0 - 2.2, LAYER.X1, LAYER.Y0 - 2.2, 'rgba(146,150,168,.18)', 3.2);
+  hline(g, LAYER.X0, LAYER.Y1 + 2.2, LAYER.X1, LAYER.Y1 + 2.2, 'rgba(198,157,107,.20)', 3.4);
+  tmono(g, 'COLD WALL', LAYER.X0 + 2, LAYER.Y0 - 8, 6.4 * S1, 'rgba(146,150,168,.8)', 'left', 0.6 * S1);
+  tmono(g, 'HOT WALL', LAYER.X0 + 2, LAYER.Y1 + 15, 6.4 * S1, 'rgba(198,157,107,.85)', 'left', 0.6 * S1);
+  tmono(g, smallP ? ('d ' + DISS.depth + ' mm') : ('d = ' + DISS.depth + ' mm · W/d 4.0'), LAYER.X1, LAYER.Y1 + 15, 6.4 * S1, INK4, 'right', 0.5 * S1);
+  if (S.T - DISS.pulseT < 2.4) {
+    const u = (S.T - DISS.pulseT) / 2.4;
+    const rr = 30 + u * 190;
+    ring(g, (LAYER.X0 + LAYER.X1) / 2, (LAYER.Y0 + LAYER.Y1) / 2, rr, 'rgba(243,236,221,' + (0.35 * (1 - u) * (1 - u)).toFixed(3) + ')', 1.2);
+  }
+
+  /* neutral curve graph */
+  const GX0 = 88, GX1 = 486, GY0 = 272, GY1 = 464;
+  const kMin = 0.5, kMax = 8;
+  const mapK = function (k) { return GX0 + ((k - kMin) / (kMax - kMin)) * (GX1 - GX0); };
+  const mapRa = function (ra) {
+    const l = Math.log10(clamp(ra, 100, 10000));
+    return GY1 - ((l - 2) / 2) * (GY1 - GY0);
+  };
+  tmono(g, smallP ? 'NEUTRAL CURVE' : 'NEUTRAL CURVE · Ra(k) = (π² + k²)³ / k²', 34, GY0 - 24, 7.0 * S1, INK3, 'left', 0.7 * S1);
+  tmono(g, 'FREE–FREE', 486, GY0 - 24, 6.6 * S1, INK4, 'right', 0.6 * S1);
+  /* unstable fill above curve */
+  const cp = [];
+  for (let i = 0; i <= 160; i++) { const k = kMin + (i / 160) * (kMax - kMin); cp.push([mapK(k), mapRa(neutralRa(k))]); }
+  g.beginPath(); g.moveTo(cp[0][0], cp[0][1]);
+  for (let i = 1; i < cp.length; i++) g.lineTo(cp[i][0], cp[i][1]);
+  g.lineTo(GX1, GY0); g.lineTo(GX0, GY0); g.closePath();
+  g.fillStyle = 'rgba(198,157,107,.055)'; g.fill();
+  /* axes + ticks */
+  hline(g, GX0, GY1, GX1, GY1, HAIR, 1);
+  hline(g, GX0, GY0, GX0, GY1, HAIR, 1);
+  [1, 2, 3, 4, 6, 8].forEach(function (k) {
+    const x = mapK(k);
+    hline(g, x, GY1, x, GY1 + 3, HAIR, 1);
+    tmono(g, String(k), x, GY1 + 13, 6.4 * S1, INK4, 'center', 0.2 * S1);
+  });
+  (smallP ? [100, 1000, 10000] : [100, 300, 1000, 3000, 10000]).forEach(function (ra) {
+    const y = mapRa(ra);
+    hline(g, GX0 - 3, y, GX0, y, HAIR, 1);
+    hline(g, GX0, y, GX1, y, HAIRS, 1);
+    tmono(g, fmtInt(ra), GX0 - 5, y + 2.2, 6.2 * S1, INK4, 'right', 0.1 * S1);
+  });
+  if (!smallP) tmono(g, 'k', GX1, GY1 + 24, 6.4 * S1, INK4, 'right', 0.3 * S1);
+  tmono(g, 'Ra', GX0 - 5, GY0 - 7, 6.4 * S1, INK4, 'right', 0.3 * S1);
+  strokePath(g, cp, 'rgba(236,231,219,.80)', 1.3, []);
+  /* critical point of the free–free curve */
+  const mx = mapK(PI / Math.SQRT2), my = mapRa(neutralRa(PI / Math.SQRT2));
+  ring(g, mx, my, 4.6, 'rgba(198,157,107,.9)', 1.0); dot(g, mx, my, 1.7, '#E2BB86');
+  tmono(g, smallP ? '657.511' : '657.511 · k 2.2214', mx + 7, my + 12, 6.6 * S1, 'rgba(226,187,134,.9)', 'left', 0.3 * S1);
+  tmono(g, 'STABLE', mapK(5.2), mapRa(330), 6.2 * S1, INK4, 'center', 0.8 * S1);
+  tmono(g, 'UNSTABLE', mapK(1.9), GY0 + 12, 6.2 * S1, INK4, 'center', 0.8 * S1);
+  /* current point */
+  const cxp = mapK(kc), cyp = mapRa(DISS.Ra);
+  hline(g, cxp, GY0, cxp, GY1, 'rgba(243,236,221,.18)', 1);
+  hline(g, GX0, cyp, cxp, cyp, 'rgba(243,236,221,.18)', 1);
+  ring(g, cxp, cyp, 7.2, 'rgba(243,236,221,.42)', 0.9);
+  dot(g, cxp, cyp, 3.4, conv ? '#F7F1E4' : '#B4AEA4');
+  if (conv) ring(g, cxp, cyp, 3.4 + amp * 4.2, 'rgba(198,157,107,' + (0.5 * amp + 0.15).toFixed(3) + ')', 1.0);
+  tmono(g, 'Ra ' + fmtInt(DISS.Ra), cxp + 10, cyp - 8, 6.6 * S1, INK2, 'left', 0.3 * S1);
+
+  /* big state block */
+  const bigFs = Math.min(21, Math.max(12, 21 * (pr.w / 340)));
+  g.font = '400 ' + (bigFs * S1) + 'px ' + SERIF; g.fillStyle = conv ? 'rgba(243,236,221,.97)' : 'rgba(180,174,164,.9)';
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText(conv ? 'CONVECTION' : 'CONDUCTION', 260, 540);
+  tmono(g, 'r ' + (r).toFixed(3) + '  ·  Nu ' + dissNu().toFixed(3) + '  ·  σ/σ_cond ' + dissNu().toFixed(3), 260, 566, 7.6 * S1, INK1, 'center', 0.5 * S1);
+  if (smallP) {
+    tmono(g, 'ΔT_c ' + dInfo.dTc.toFixed(3) + ' K · λ_c ' + dInfo.lam.toFixed(2) + ' mm', 260, 588, 7.0 * S1, INK3, 'center', 0.4 * S1);
+  } else {
+    tmono(g, 'water 20 °C · d ' + DISS.depth + ' mm · ΔT_c ' + dInfo.dTc.toFixed(3) + ' K · λ_c ' + dInfo.lam.toFixed(2) + ' mm', 260, 588, 7.0 * S1, INK3, 'center', 0.4 * S1);
+  }
+  tmono(g, 'Nu = 1 + 2(r − 1)/r → 3   ·   σ/σ_cond = Nu', 260, 610, 7.0 * S1, INK4, 'center', 0.5 * S1);
+  if (conv) {
+    const nf = (W / lamHalf);
+    tmono(g, (smallP ? '' : 'ROLLS ' + nf.toFixed(2) + ' × (λ_c / 2) · ') + 'AMPLITUDE √(1 − Ra_c/Ra) = ' + amp.toFixed(3), 260, 634, 7.0 * S1, INK3, 'center', 0.5 * S1);
+  } else {
+    tmono(g, 'ISOTHERMS FLAT · HEAT PASSES STRAIGHT UP · Nu 1', 260, 634, 7.0 * S1, INK4, 'center', 0.5 * S1);
+  }
+}
+function drawDissCaption(c2, pr) {
+  const small = pr.w < 250;
+  tmono(c2, 'IT BECOMES ORDERLY BY LETTING MORE THROUGH.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ── plate dispatch ── */
+function drawPlate(c2) {
+  const pr = L.plate; if (!pr) return;
+  c2.save();
+  c2.beginPath(); c2.rect(pr.x, pr.y, pr.w, pr.h); c2.clip();
+  c2.translate(pr.x, pr.y); c2.scale(pr.w / PL_W, pr.h / PL_H);
+  if (S.mode === 'count') renderCountPlate(c2, pr);
+  else if (S.mode === 'eat') renderEatPlate(c2, pr);
+  else renderDissPlate(c2, pr);
+  c2.restore();
+  c2.strokeStyle = 'rgba(236,231,219,.13)'; c2.lineWidth = 1; c2.setLineDash([]);
+  c2.strokeRect(Math.round(pr.x) + 0.5, Math.round(pr.y) + 0.5, Math.round(pr.w) - 1, Math.round(pr.h) - 1);
+  if (S.mode === 'count') drawCountCaption(c2, pr);
+  else if (S.mode === 'eat') drawEatCaption(c2, pr);
+  else drawDissCaption(c2, pr);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PANELS — live readouts & tables beside (wide) or under (narrow) the plate
+   ═══════════════════════════════════════════════════════════════════════════ */
+function paintPanel(c2, p) {
+  if (!p) return;
+  switch (p.kind) {
+    case 'countpanel': panelCount(c2, p); break;
+    case 'counttable': panelCountTable(c2, p); break;
+    case 'eatpanel': panelEat(c2, p); break;
+    case 'eattable': panelEatTable(c2, p); break;
+    case 'disspanel': panelDiss(c2, p); break;
+    case 'dissnu': panelDissNu(c2, p); break;
+  }
+}
+
+/* ── ACT I · COUNT readout ── */
+function panelCount(c2, p) {
+  const sm = p.w < 290, N = CNT.N, k = CNT.k, row = getRow(N);
+  const inn = panelHead(c2, p, 'BOLTZMANN · 경우의 수', 'N = ' + N);
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.4;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('k = ' + k + ' / ' + N, inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  const sh = sHat(N, k), lnW = row.ln[k];
+  const P = Number(row.C[k]) / Math.pow(2, N);
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2(sm ? 'W' : ('W = C(' + N + ', ' + k + ')'), fmtBig16(row.C[k]));
+  row2('S / k_B = ln W', lnW.toFixed(4));
+  row2('S / S_max = ŝ', sh.toFixed(4), { fs: fs, fv: fv, vcol: BRONZE });
+  row2(sm ? 'P(k)' : 'P(k) = W / 2^N', sci(P, 4));
+  row2('RETURN 2^-N', sci(Math.pow(2, -N), 5));
+  y += sm ? 2 : 4;
+  hline(c2, inn.x, y - 4, inn.x + inn.w, y - 4, HAIRS, 1);
+  y += 4;
+  const o4 = { fs: fs, fv: fv, kcol: INK4 };
+  row2('⟨k(t)⟩ t 64 · 128', expectedK(N, 64).toFixed(2) + ' · ' + expectedK(N, 128).toFixed(2), o4);
+  row2('⟨k(t)⟩ t 256 · 512', expectedK(N, 256).toFixed(2) + ' · ' + expectedK(N, 512).toFixed(2), o4);
+  row2('σ(k) = √N/2 · 1/√N', (Math.sqrt(N) / 2).toFixed(3) + ' · ' + (100 / Math.sqrt(N)).toFixed(2) + '%', o4);
+  row2('FLIPS · NOISE', CNT.flips + (CNT.auto ? ' · AUTO' : '') + ' · ' + CNT.NOISE[CNT.noiseIdx], o4);
+  if (CNT.lastOutcome) {
+    if (p.y + p.h - y > 12) tmono(c2, 'LAST REVERSE · ' + (CNT.lastOutcome === 'EXACT' ? 'EXACT · k = N' : 'FAILED · ŝ ' + CNT.lastSN.toFixed(4)), inn.x, y + 8, sm ? 5.8 : 7.2, AMBER, 'left', 0.4);
+  } else if (p.y + p.h - y > 12) {
+    tmono(c2, 'FLIP THEM. THEY FALL TOWARD THE MANY.', inn.x, p.y + p.h - 6, sm ? 5.4 : 6.8, INK4, 'left', 0.4);
+  }
+}
+
+/* ── ACT I · COUNT table ── */
+function panelCountTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'CASES · 경우의 수', 'W = C(N, k)');
+  const fs = sm ? 6.2 : 7.8, fh = sm ? 5.6 : 6.8, rh = sm ? 11.2 : 14.4;
+  let y = inn.y + (sm ? 8 : 10);
+  const cols = [0, 0.30, 0.52, 0.74, 1.0];
+  function cell(txt, xr, col, bold) { tmono(c2, txt, inn.x + inn.w * xr, y, bold ? fs + 0.3 : fs, col, xr === 0 ? 'left' : 'right', 0); }
+  if (!sm) {
+    tmono(c2, 'N', inn.x, y, fh, INK4, 'left', 0.6); tmono(c2, 'C(N, N/2)', inn.x + inn.w * cols[1], y, fh, INK4, 'right', 0.4);
+    tmono(c2, 'ln C', inn.x + inn.w * cols[2], y, fh, INK4, 'right', 0.4); tmono(c2, '2⁻ᴺ', inn.x + inn.w * cols[3], y, fh, INK4, 'right', 0.4);
+    tmono(c2, '2ᴺ ÷ 60 s', inn.x + inn.w, y, fh, INK4, 'right', 0.4); y += rh;
+    COUNT_N.forEach(function (N) {
+      const row = getRow(N), on = N === CNT.N;
+      if (on) hline(c2, inn.x - 2, y - 9, inn.x + inn.w + 2, y - 9, HAIRS, 1);
+      cell(String(N), cols[0], on ? INK1 : INK3, on);
+      cell(fmtBigShort(row.C[N / 2], 5), cols[1], on ? INK1 : INK3, on);
+      cell(row.lnMax.toFixed(4), cols[2], on ? INK1 : INK3, on);
+      cell(sci(Math.pow(2, -N), 5), cols[3], on ? INK1 : INK3, on);
+      cell(cntTimeStr(N), cols[4], on ? BRONZE : INK3, on);
+      y += rh;
+    });
+  } else {
+    const c4 = [0, 0.34, 0.62, 1.0];
+    tmono(c2, 'N', inn.x, y, fh, INK4, 'left', 0.4); tmono(c2, 'C(N, N/2)', inn.x + inn.w * c4[1], y, fh, INK4, 'right', 0.2);
+    tmono(c2, 'ln C', inn.x + inn.w * c4[2], y, fh, INK4, 'right', 0.2); tmono(c2, '2⁻ᴺ', inn.x + inn.w, y, fh, INK4, 'right', 0.2); y += rh;
+    COUNT_N.forEach(function (N) {
+      const row = getRow(N), on = N === CNT.N;
+      tmono(c2, String(N), inn.x, y, fs, on ? INK1 : INK3, 'left', 0);
+      tmono(c2, fmtBigShort(row.C[N / 2], 5), inn.x + inn.w * c4[1], y, fs, on ? INK1 : INK3, 'right', 0);
+      tmono(c2, row.lnMax.toFixed(3), inn.x + inn.w * c4[2], y, fs, on ? INK1 : INK3, 'right', 0);
+      tmono(c2, sci(Math.pow(2, -N), 4), inn.x + inn.w, y, fs, on ? INK1 : INK3, 'right', 0);
+      y += rh;
+    });
+  }
+  y += sm ? 3 : 6;
+  const lines = [];
+  lines.push('⟨k(t)⟩ = N/2 + (N/2)(1 − 2/N)^t');
+  if (sm) {
+    lines.push('2ᴺ ÷ 60 s : 16→1,092 s · 32→2.27년 · 64→97.4억년 · 128→1.797×10²⁹년');
+    lines.push('σ = √N/2 · 1/√N : 25.00 · 17.68 · 12.50 · 8.84%');
+    lines.push('NOISE (N=128) 1→ŝ 0.0564 · 3→0.148 · 8→0.325');
+  } else {
+    lines.push('σ(k) = √N/2 · 1/√N : 25.00% · 17.68% · 12.50% · 8.84%');
+    lines.push('2ᴺ ÷ 60 s : 60번/초로 뒤집을 때 같은 상태로 돌아오길 기다리는 평균 시간');
+    lines.push('NOISE RESIDUAL (N = 128) · n 1 → k 127 · ŝ 0.0564 · n 3 → k 125 · ŝ 0.148 · n 8 → k 120 · ŝ 0.325');
+  }
+  const lfs = sm ? 5.9 : 7.4;
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 8) break;
+    if (sm) { y = wrapText(c2, lines[i], inn.x, y + 7, inn.w, lfs + 2.2, '500 ' + lfs + 'px ' + MONO, INK3, 'left'); }
+    else { tmono(c2, lines[i], inn.x, y + 8, lfs, i === 0 ? INK3 : INK4, 'left', 0.2); y += lfs + 5.2; }
+  }
+}
+
+/* ── ACT II · EAT readout ── */
+function panelEat(c2, p) {
+  const sm = p.w < 290, d = eatDerived(), st = EAT.stats;
+  const inn = panelHead(c2, p, 'SCHRÖDINGER · 비주기적 결정', sm ? (EAT.periodic ? 'PERIODIC' : 'APERIODIC') : (EAT.periodic ? 'PERIODIC 2' : 'APERIODIC 21'));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('S_cell = ' + d.sCell.toFixed(3) + ' bit', inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2('m/r · r', d.ratio + ' · ' + EAT.r.toFixed(2));
+  row2('p = r / (2r + m)', d.p.toFixed(4));
+  row2('h(p)', d.h.toFixed(4) + ' bit');
+  row2('S_cell = 34·h(p)', d.sCell.toFixed(3) + ' bit', { fs: fs, fv: fv, vcol: BRONZE });
+  row2('INTEGRITY = 1 − p', d.integrity.toFixed(3));
+  row2('σ_export = m·p·L·k_B ln 2', d.sigmaExport.toFixed(3) + ' k_B/s', { fs: fs, fv: fv, vcol: BRONZE });
+  row2('σ_measured (live)', EAT.sigmaMeasured.toFixed(3) + ' k_B/s', { fs: fs, fv: fv, kcol: INK4 });
+  row2('wrong (live)', EAT.wrongCount + ' / 34', { fs: fs, fv: fv, kcol: INK4 });
+  row2('S_live (live)', (34 * eatBinEntropy(EAT.wrongCount / 34)).toFixed(3) + ' bit', { fs: fs, fv: fv, kcol: INK4 });
+  row2('dS_cell/dt = 0', 'd_eS = −d_iS', { fs: fs, fv: fv, kcol: INK4 });
+  if (p.y + p.h - y > 12) tmono(c2, 'IT STAYS ORDERED BY LETTING ORDER GO.', inn.x, p.y + p.h - 6, sm ? 5.4 : 6.8, INK4, 'left', 0.4);
+  void st;
+}
+
+/* ── ACT II · EAT table ── */
+function panelEatTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'EAT · m/r 표', 'r = 1.00');
+  const fs = sm ? 6.0 : 7.6, fh = sm ? 5.4 : 6.6, rh = sm ? 10.6 : 13.0;
+  let y = inn.y + (sm ? 7 : 9);
+  function rowFor(ratio) {
+    const pr = 1 / (2 + ratio);
+    const h = eatBinEntropy(pr);
+    return { p: pr, h: h, s: EAT_L * h, integ: 1 - pr, sig: ratio * pr * EAT_L * Math.LN2 };
+  }
+  if (!sm) {
+    const cs = [0, 0.15, 0.33, 0.52, 0.72, 0.86, 1.0];
+    const heads = ['m/r', 'p', 'h(p)', 'S_cell', 'INTEG', 'σ_export'];
+    for (let i = 0; i < heads.length; i++) tmono(c2, heads[i], inn.x + inn.w * cs[i], y, fh, INK4, i === 0 ? 'left' : 'right', 0.3);
+    y += rh;
+    for (let i = 0; i < EAT_RATIOS.length; i++) {
+      const ratio = EAT_RATIOS[i], v = rowFor(ratio), on = i === EAT.ratioIdx;
+      if (on) hline(c2, inn.x - 2, y - 8, inn.x + inn.w + 2, y - 8, HAIRS, 1);
+      const col = on ? INK1 : INK3;
+      tmono(c2, String(ratio), inn.x, y, fs, on ? BRONZE : INK3, 'left', 0); 
+      tmono(c2, v.p.toFixed(4), inn.x + inn.w * cs[1], y, fs, col, 'right', 0);
+      tmono(c2, v.h.toFixed(4), inn.x + inn.w * cs[2], y, fs, col, 'right', 0);
+      tmono(c2, v.s.toFixed(3), inn.x + inn.w * cs[3], y, fs, col, 'right', 0);
+      tmono(c2, v.integ.toFixed(3), inn.x + inn.w * cs[4], y, fs, col, 'right', 0);
+      tmono(c2, v.sig.toFixed(3), inn.x + inn.w * cs[5], y, fs, col, 'right', 0);
+      y += rh;
+    }
+  } else {
+    const cs = [0, 0.30, 0.64, 1.0];
+    const heads = ['m/r', 'p', 'S_cell', 'σ'];
+    for (let i = 0; i < heads.length; i++) tmono(c2, heads[i], inn.x + inn.w * cs[i], y, fh, INK4, i === 0 ? 'left' : 'right', 0.2);
+    y += rh;
+    for (let i = 0; i < EAT_RATIOS.length; i++) {
+      const ratio = EAT_RATIOS[i], v = rowFor(ratio), on = i === EAT.ratioIdx;
+      const col = on ? INK1 : INK3;
+      tmono(c2, String(ratio), inn.x, y, fs, on ? BRONZE : INK3, 'left', 0);
+      tmono(c2, v.p.toFixed(3), inn.x + inn.w * cs[1], y, fs, col, 'right', 0);
+      tmono(c2, v.s.toFixed(2), inn.x + inn.w * cs[2], y, fs, col, 'right', 0);
+      tmono(c2, v.sig.toFixed(2), inn.x + inn.w * cs[3], y, fs, col, 'right', 0);
+      y += rh;
+    }
+  }
+  y += sm ? 4 : 8;
+  const lines = sm ? [
+    'm/r 0 → 34.000 bit · ∞ → 23.567 k_B/s',
+    'APERIODIC: PERIOD 21 · p(n)=n+1 · H 0.9597',
+    'PERIODIC: PERIOD 2 · p(n)=2'
+  ] : [
+    'p = r/(2r + m) · S_cell = L·h(p) · σ_export = m·p·L·k_B ln 2',
+    'm/r → 0 : 34.000 bit (DEAD — EQUILIBRIUM) · m/r → ∞ : 34 ln 2 = 23.567 k_B/s',
+    'APERIODIC · min PERIOD 21 · p(n) = n + 1 (2…11) · H 0.9597 bit',
+    'PERIODIC · min PERIOD 2 · p(n) = 2 · H 1.0000 bit'
+  ];
+  const lfs = sm ? 5.8 : 7.2;
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 8) break;
+    if (sm) { y = wrapText(c2, lines[i], inn.x, y + 7, inn.w, lfs + 2.0, '500 ' + lfs + 'px ' + MONO, i === 0 ? INK3 : INK4, 'left'); }
+    else { tmono(c2, lines[i], inn.x, y + 7, lfs, i === 0 ? INK3 : INK4, 'left', 0.2); y += lfs + 4.8; }
+  }
+  /* p(n) bars */
+  if (!sm && p.y + p.h - y > 46) {
+    y += 6;
+    const nMax = 11, bw = Math.max(6, (inn.w - 60) / 10 * 0.42);
+    tmono(c2, 'p(n)', inn.x, y + 8, 6.4, INK4, 'left', 0.3);
+    const stA = eatWordStats(FIB_WORD), stP = eatWordStats(PER_WORD);
+    for (let n = 0; n < 10; n++) {
+      const bx = inn.x + 28 + n * (inn.w - 34) / 10;
+      const ha = (stA.pn[n] / nMax) * 26, hp = (stP.pn[n] / nMax) * 26;
+      c2.fillStyle = 'rgba(243,236,221,.65)'; c2.fillRect(bx, y + 32 - ha, bw, ha);
+      c2.fillStyle = 'rgba(198,157,107,.75)'; c2.fillRect(bx + bw + 1.5, y + 32 - hp, bw, hp);
+      tmono(c2, String(stA.pn[n]), bx + bw, y + 42, 5.8, INK4, 'center', 0);
+    }
+    tmono(c2, 'n 1…10 · APERIODIC n+1 (ivory) vs PERIODIC 2 (bronze)', inn.x, y + 54, 6.0, INK4, 'left', 0.2);
+  }
+}
+
+/* ── ACT III · DISSIPATE readout ── */
+function panelDiss(c2, p) {
+  const sm = p.w < 290, b = dissB();
+  const inn = panelHead(c2, p, 'RAYLEIGH–BÉNARD · 레일리 수', sm ? b.key.toUpperCase() : b.name);
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 11.8 : 13.4;
+  const dInfo = dissDepthInfo();
+  const conv = dissIsConv();
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('Ra ' + fmtInt(DISS.Ra) + ' · r ' + dissR().toFixed(3), inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  function row2(kk, vv, opt) { if (p.y + p.h - y < 8) return false; kvRow(c2, inn.x, y, inn.w, kk, vv, opt || { fs: fs, fv: fv }); y += rh; return true; }
+  row2('Ra', fmtInt(DISS.Ra));
+  row2('Ra_c', b.RaC.toFixed(3));
+  row2('r = Ra / Ra_c', dissR().toFixed(3));
+  row2('Nu = 1 + 2(r−1)/r', dissNu().toFixed(3), { fs: fs, fv: fv, vcol: BRONZE });
+  row2('σ / σ_cond = Nu', dissNu().toFixed(3), { fs: fs, fv: fv, vcol: BRONZE });
+  row2('STATE', conv ? 'CONVECTION' : 'CONDUCTION', { fs: fs, fv: fv, vcol: conv ? AMBER : INK1 });
+  row2('k_c', b.kc.toFixed(4));
+  row2('λ_c / d', b.lamD.toFixed(4));
+  y += sm ? 2 : 4;
+  hline(c2, inn.x, y - 4, inn.x + inn.w, y - 4, HAIRS, 1);
+  y += 4;
+  const o4 = { fs: fs, fv: fv, kcol: INK4 };
+  row2('DEPTH · d', DISS.depth + ' mm', o4);
+  row2('ΔT_c · λ_c', dInfo.dTc.toFixed(3) + ' K · ' + dInfo.lam.toFixed(2) + ' mm', o4);
+  row2('σ_cond', sci(dInfo.sigCond, 3) + ' W m⁻² K⁻¹', o4);
+  if (p.y + p.h - y > 12) tmono(c2, 'IT BECOMES ORDERLY BY LETTING MORE THROUGH.', inn.x, p.y + p.h - 6, sm ? 5.2 : 6.8, INK4, 'left', 0.4);
+}
+
+/* ── ACT III · DISSIPATE Nu(r) graph ── */
+function panelDissNu(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'NUSSELT · σ / σ_cond', 'Nu(r)');
+  const x0 = inn.x + (sm ? 14 : 18), x1 = inn.x + inn.w, y0 = inn.y + (sm ? 12 : 16), y1 = p.y + p.h - (sm ? 34 : 52);
+  const rMax = 30;
+  const mx = function (r) { return x0 + (clamp(r, 0, rMax) / rMax) * (x1 - x0); };
+  const my = function (nu) { return y1 - ((nu - 1) / 2) * (y1 - y0); };
+  hline(c2, x0, y1, x1, y1, HAIR, 1);
+  hline(c2, x0, y0, x0, y1, HAIR, 1);
+  hline(c2, x0, my(2), x1, my(2), HAIRS, 1);
+  hline(c2, x0, my(3), x1, my(3), HAIRS, 1);
+  hline(c2, mx(1), y0, mx(1), y1, 'rgba(198,157,107,.4)', 1);
+  tmono(c2, 'Ra_c', mx(1) + 3, y1 - 4, 5.8, 'rgba(198,157,107,.8)', 'left', 0.2);
+  const pts = [];
+  for (let i = 0; i <= 60; i++) { const r = 1 + (i / 60) * (rMax - 1); pts.push([mx(r), my(1 + 2 * (r - 1) / r)]); }
+  strokePath(c2, pts, 'rgba(243,236,221,.82)', 1.3, []);
+  dot(c2, mx(1), my(1), 2.4, 'rgba(180,174,164,.9)');
+  [[2, '2.00'], [10, '2.80'], [28, '2.9286']].forEach(function (q) {
+    const X = mx(q[0]), Y = my(1 + 2 * (q[0] - 1) / q[0]);
+    dot(c2, X, Y, 1.9, 'rgba(198,157,107,.95)');
+    tmono(c2, q[1], X, Y - 5, sm ? 5.4 : 6.2, 'rgba(226,187,134,.85)', 'center', 0);
+  });
+  const r = dissR();
+  tmono(c2, '1', x0, y1 + 10, sm ? 5.4 : 6.2, INK4, 'left', 0);
+  tmono(c2, '10', mx(10), y1 + 10, sm ? 5.4 : 6.2, INK4, 'center', 0);
+  tmono(c2, '20', mx(20), y1 + 10, sm ? 5.4 : 6.2, INK4, 'center', 0);
+  tmono(c2, '30', x1, y1 + 10, sm ? 5.4 : 6.2, INK4, 'right', 0);
+  tmono(c2, '1', x0 - 4, y1 + 2, sm ? 5.4 : 6.2, INK4, 'right', 0);
+  tmono(c2, '2', x0 - 4, my(2) + 2, sm ? 5.4 : 6.2, INK4, 'right', 0);
+  tmono(c2, '3', x0 - 4, my(3) + 2, sm ? 5.4 : 6.2, INK4, 'right', 0);
+  if (r > 1) {
+    const cx = mx(r), cy = my(dissNu());
+    ring(c2, cx, cy, 5.4, 'rgba(243,236,221,.4)', 0.9);
+    dot(c2, cx, cy, 2.8, '#F7F1E4');
+  } else {
+    dot(c2, mx(1), my(1), 3.0, '#B4AEA4');
+  }
+  const fy = p.y + p.h - (sm ? 22 : 48);
+  c2.font = '400 ' + (sm ? 9.5 : 13) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.94)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('Nu = 1 + 2(r − 1)/r', inn.x, fy + 8);
+  tmono(c2, 'r = 2 → 2.00 · 10 → 2.80 · 28 → 2.9286 → 3', inn.x, fy + (sm ? 17 : 20), sm ? 5.4 : 6.6, INK4, 'left', 0.2);
+  if (!sm) {
+    tmono(c2, 'FREE 657.511 · 2.2214 · 2.8284  |  MIXED 1100.657 · 2.682 · 2.3427  |  RIGID 1707.762 · 3.1163 · 2.0162', inn.x, fy + 31, 6.2, INK4, 'left', 0.2);
+    tmono(c2, 'σ / σ_cond = Nu — 질서가 선 만큼 엔트로피가 더 흐른다', inn.x, fy + 42, 6.4, INK4, 'left', 0.2);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UI WIRING
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal'), srow = $('#srow');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const listenCue = $('#listenCue');
+const ratioRange = $('#ratioRange'), ratioVal = $('#ratioVal');
+const rRange = $('#rRange'), rVal = $('#rVal');
+const raRange = $('#raRange'), raVal = $('#raVal');
+const btnDepth = $('#btnDepth');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const commonNote = $('#commonNote');
+const actEls = $$('[data-act]');
+
+const CAPS = {
+  count: {
+    a: '동전을 뒤집으면, 누가 밀지 않아도 가장 많은 경우의 수 쪽으로 간다. 그 방향이 시간의 화살이다.',
+    b: '동전 128개가 모두 앞면(k = 128)에서 출발해 무작위로 하나씩 뒤집히면 앞면의 수 k는 ⟨k(t)⟩ = N/2 + (N/2)(1 − 2/N)^t를 따라 64로 간다 — t = 64·128·256·512에서 87.36·72.53·65.14·64.02. 판독 W = C(N, k)는 k = 64에서 C(128, 64) = 2.395114604192808×10³⁷, ln W = 86.0691, 전체 2¹²⁸ 가운데 7.04%다. k = 0과 k = 128에서는 W = 1, P = 2⁻¹²⁸ = 2.9387×10⁻³⁹ — 60초에 한 번 뒤집어도 2ᴺ ÷ 60 s = 1.797×10²⁹ 년이다. REVERSE는 지금까지의 뒤집기 기록을 역순으로 되돌려 k = N(엔트로피 0)으로 정확히 돌아간다 — 로슈미트의 시간 반전. 그러나 NOISE n으로 길 잃은 뒤집기 n번이 섞이면 k = N − n에 멈추고 남는 엔트로피는 ŝ_n이다: n = 1 → 0.0564 · 3 → 0.148 · 8 → 0.325. 한 번 길을 잃으면 그 몫만큼은 돌아오지 않는다.',
+    bs: 'N = 128 → 64: ⟨k(t)⟩ 87.36 · 72.53 · 65.14 · 64.02 (t = 64·128·256·512). C(128, 64) = 2.3951×10³⁷ · ln 86.0691 · 2⁻¹²⁸ = 2.9387×10⁻³⁹. REVERSE → k = N 정확히. NOISE 1·3·8 → k = 127·125·120, ŝ = 0.0564·0.148·0.325.'
+  },
+  eat: {
+    a: '질서는 그냥 남지 않는다. 질서를 지키는 칸은 그 값을 바깥으로 흘려보낸다. 생명은 음의 엔트로피를 먹고 산다.',
+    b: '피보나치 단어 길이 34 — ABAABABAABAABABAABABAABAABABAABAAB (A 21 · B 13). 최소 주기 21, 길이 n의 서로 다른 조각 수 p(n) = n + 1(2, 3, …, 11), 글자 엔트로피 0.9597비트 — 반복하지 않지만 규칙이 있는 슈뢰딩거의 비주기적 결정이다. PERIODIC(ABAB…)은 최소 주기 2, p(n) = 2. 각 칸은 초당 r = 1의 요동으로 틀어지고, 틀린 칸은 r에 더해 복구율 m으로 보수된다. 정상 상태의 틀릴 확률은 p = r/(2r + m), 칸의 엔트로피는 S_cell = 34·h(p)비트, 보수의 비용은 σ_export = m·p·34·k_B ln 2다. m/r = 0이면 DEAD — EQUILIBRIUM, S_cell = 34.000비트로 포화한다. m/r = 10에서 p = 0.0833 · S_cell = 14.070비트 · σ_export = 19.639 k_B/s; m/r → ∞에서 S_cell → 0, σ_export → 34 ln 2 = 23.567 k_B/s. 주기적 결정은 반복하지만 차이가 없다 — 수지 dS_cell/dt = 0에서 d_eS = −d_iS. 먹는 만큼 흘려보낸다.',
+    bs: '피보나치 단어 34 — 최소 주기 21, p(n) = n+1, H 0.9597비트. PERIODIC은 주기 2 · p(n) 2. p = r/(2r+m) · S_cell = 34·h(p) bit · σ_export = m·p·34·k_B ln 2. m/r = 0 → 34.000 bit (DEAD — EQUILIBRIUM) · 10 → 14.070 bit · 19.639 k_B/s · ∞ → 23.567 k_B/s.'
+  },
+  dissipate: {
+    a: '아래에서 데워진 액체는 임계를 넘는 순간 스스로 규칙적인 롤을 만든다. 질서는 더 많은 엔트로피를 통과시키는 대가로 선다.',
+    b: 'Ra = gαΔT d³/(νκ)가 임계를 넘기 전에는 수평 등온선이 가만히 있는 전도다 — Nu = 1, σ/σ_cond = 1. 임계를 넘으면 임계 파동수 k_c의 롤이 서고, 진폭은 √(1 − Ra_c/Ra)에 비례해 자란다. 로렌츠 3모드 절단의 근사로 Nu = 1 + 2(r − 1)/r (r = Ra/Ra_c) — r = 2 → 2, 10 → 2.8, 28 → 2.9286, 한계는 3. 그리고 σ/σ_cond = Nu: 질서가 선 만큼 엔트로피는 더 많이 흐른다. 자유–자유 경계는 Ra_c = 27π⁴/4 = 657.511 at k_c = π/√2 = 2.2214, λ_c = 2.8284 d; 단단–단단은 Ra_c = 1707.762, k_c = 3.1163, λ_c = 2.0162 d; 혼합은 1100.657 · 2.682 · 2.3427. 자유–자유 중립 곡선 Ra(k) = (π² + k²)³/k²는 k = 2.2214에서 657.511로 가장 낮고, 곡선 아래가 안정·위가 불안정이다. 물(20 °C) 10 mm 두께면 단단–단단에서 ΔT_c = 0.121 K, λ_c = 20.16 mm; 3 mm → 4.48 K · 6.05 mm; 1 mm → 120.9 K · 2.02 mm.',
+    bs: 'Nu = 1 + 2(r − 1)/r (r = Ra/Ra_c) · σ/σ_cond = Nu. 자유–자유 657.511 · k_c 2.2214 · λ/d 2.8284 / 단단–단단 1707.762 · 3.1163 · 2.0162. 물 10 mm → ΔT_c 0.121 K · λ_c 20.16 mm.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — Imaginarium 52 《한쪽으로만 흐르는 것들 · 경우의 수, 먹이, 소산》. 세 막은 각각 시간의 화살을 손으로 만진다: 경우의 수(볼츠만의 S = k_B ln W와 "가장 많은 쪽으로"), 먹이(슈뢰딩거의 비주기적 결정과 음의 엔트로피), 소산(프리고진의 베나르 대류와 소산 구조). ' +
+  '<b>COUNT</b> — N ∈ {16, 32, 64, 128} 동전. FLIP은 하나를, FLIP ×16은 열여섯 번을 무작위로 뒤집는다. AUTO는 초당 16번. REVERSE는 지금까지의 뒤집기 기록을 역순으로 되돌려 k = N으로 정확히 복귀한다(로슈미트의 시간 반전). NOISE n(0·1·3·8)은 되돌리기가 끝난 뒤 길 잃은 뒤집기 n번을 남긴다 — k = N − n, ŝ_n = ln C(N, N−n)/ln C(N, N/2). 판독: W = C(N, k)(16자리 유효숫자) · S/k_B = ln W · S/S_max = ŝ_k · P(k) = W/2^N · RETURN 2⁻ᴺ. ' +
+  '<b>EAT</b> — 길이 34 피보나치 단어(ABAABABAABAABABAABABAABAABABAABAAB · A 21 · B 13). 최소 주기 21, p(n) = n + 1, 글자 엔트로피 0.9597 bit. PERIODIC(ABAB…)은 주기 2 · p(n) = 2. 대사율 r(0.25–2.00 s⁻¹ · 초당 요동)과 복구율의 비 m/r(0 · 0.5 · 1 · 2 · 5 · 10 · 20 · 100 · 1000): p_wrong = r/(2r + m), h(p) = −p log₂p − (1−p)log₂(1−p), S_cell = 34·h(p) bit, σ_export = m·p·34·k_B ln 2. m/r = 0 → DEAD — EQUILIBRIUM (34.000 bit); m/r → ∞ → 34 ln 2 = 23.567 k_B/s. 한 칸을 누르면 맞으면 틀어뜨리고 틀리면 보수한다. ' +
+  '<b>DISSIPATE</b> — Ra 0–4000. 자유–자유 Ra_c = 27π⁴/4 = 657.511 (k_c = 2.2214, λ_c = 2.8284 d) · 단단–단단 Ra_c = 1707.762 (k_c = 3.1163, λ_c = 2.0162 d) · 혼합 1100.657 (2.682, 2.3427). Nu = 1 + 2(r − 1)/r (r = Ra/Ra_c) · σ/σ_cond = Nu. 곁그림: 자유–자유의 중립 곡선 Ra(k) = (π² + k²)³/k², 최솟값 657.511 at k = π/√2 = 2.2214 — 곡선 아래가 안정, 위가 불안정. DEPTH 1·3·10 mm 물 20 °C: 단단–단단에서 120.9 K · 2.02 mm → 4.48 K · 6.05 mm → 0.121 K · 20.16 mm. 판을 위아래로 끌면 Ra가 오른다. ' +
+  '<b>소리</b> — Web Audio 자체 합성, 기본 OFF. SOUND 버튼 또는 첫 캔버스 조작에서 켜진다(AudioContext.state === \'running\'). COUNT: 뒤집힐 때마다 짧은 틱 — 음높이가 S/S_max에 따라 반음씩 오르고, REVERSE에서는 내려간다; RETURN FAILED의 낮은 텅. EAT: 틀어질 때 낮은 툭, 보수 때 짧은 상승음, σ_export가 클수록 커지는 낮은 드론. DISSIPATE: Ra가 오르면 고조되는 드론, 임계를 넘는 순간의 옅은 톡, 그 뒤의 낮은 물소리. ' +
+  '<b>조작</b> — 주 슬라이더: NOISE n(COUNT) · EAT m/r(EAT) · Ra(DISSIPATE). 1·2·3 막, S 소리, Esc 드로어, 방향키 주 슬라이더. 주소에 ?mode=count|eat|dissipate&note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshNotes() {
+  const c = CAPS[S.mode];
+  const b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = c.a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = b;
+  if (commonNote) commonNote.innerHTML = COMMON_NOTE;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'count') {
+    const sh = sHat(CNT.N, CNT.k);
+    main = compact
+      ? 'k <b>' + CNT.k + '</b>/' + CNT.N + ' · ŝ <b>' + sh.toFixed(4) + '</b> · W <b>' + fmtBig16(getRow(CNT.N).C[CNT.k]).slice(0, 10) + '…</b>'
+      : 'COUNT · k <b>' + CNT.k + '</b> / ' + CNT.N + ' · S/k_B = ln W <b>' + getRow(CNT.N).ln[CNT.k].toFixed(4) + '</b> · ŝ <b>' + sh.toFixed(4) + '</b> · P(k) <b>' + sci(Number(getRow(CNT.N).C[CNT.k]) / Math.pow(2, CNT.N), 4) + '</b> · NOISE <b>' + CNT.NOISE[CNT.noiseIdx] + '</b>';
+    hint = compact ? '동전: 뒤집기 · NOISE n' : 'TAP : 동전 뒤집기 · FLIP · FLIP ×16 · AUTO · REVERSE · SLIDER : NOISE n';
+  } else if (S.mode === 'eat') {
+    const d = eatDerived();
+    main = compact
+      ? 'm/r <b>' + d.ratio + '</b> · S <b>' + d.sCell.toFixed(2) + '</b> bit · σ <b>' + d.sigmaExport.toFixed(2) + '</b>'
+      : 'EAT · m/r <b>' + d.ratio + '</b> · p <b>' + d.p.toFixed(4) + '</b> · S_cell <b>' + d.sCell.toFixed(3) + '</b> bit · INTEGRITY <b>' + d.integrity.toFixed(3) + '</b> · σ_export <b>' + d.sigmaExport.toFixed(3) + '</b> k_B/s';
+    hint = compact ? '칸: 뒤집기/보수 · SLIDER: m/r' : 'TAP : 칸 뒤집기 / 보수 · SLIDER : m/r · PERIODIC';
+  } else {
+    const conv = dissIsConv();
+    main = compact
+      ? 'Ra <b>' + DISS.Ra + '</b> · r <b>' + dissR().toFixed(3) + '</b> · Nu <b>' + dissNu().toFixed(3) + '</b>'
+      : 'DISSIPATE · Ra <b>' + DISS.Ra + '</b> · Ra_c <b>' + dissRc().toFixed(3) + '</b> · r <b>' + dissR().toFixed(3) + '</b> · Nu <b>' + dissNu().toFixed(3) + '</b> · σ/σ_cond <b>' + dissNu().toFixed(3) + '</b> · <b>' + (conv ? 'CONVECTION' : 'CONDUCTION') + '</b>';
+    hint = compact ? '끌기 ↑↓: Ra · SLIDER: Ra' : 'DRAG ↑↓ : Ra · SLIDER : Ra · FREE–FREE / RIGID–RIGID';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'count') return { show: true, min: 0, max: 3, step: 1, ks: 1, raw: CNT.noiseIdx, txt: String(CNT.NOISE[CNT.noiseIdx]), label: 'NOISE n · 교란', aria: '교란 NOISE n' };
+  if (S.mode === 'eat') return { show: true, min: 0, max: 8, step: 1, ks: 1, raw: EAT.ratioIdx, txt: String(EAT_RATIOS[EAT.ratioIdx]), label: 'EAT m/r · 먹이', aria: '먹이 m/r' };
+  return { show: true, min: 0, max: 4000, step: 1, ks: 10, raw: DISS.Ra, txt: String(DISS.Ra), label: 'Ra · 레일리 수', aria: '레이리 수 Ra' };
+}
+function paintMainVal() {
+  const mi = mainInfo(); if (!mi.show) return;
+  if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncSlidersFromState() {
+  const mi = mainInfo();
+  srow.classList.toggle('is-off', !mi.show);
+  if (mi.show) {
+    if (mainRange.min !== String(mi.min)) mainRange.min = String(mi.min);
+    if (mainRange.max !== String(mi.max)) mainRange.max = String(mi.max);
+    if (mainRange.step !== String(mi.step)) mainRange.step = String(mi.step);
+    if (mainSlab.textContent !== mi.label) mainSlab.textContent = mi.label;
+    mainRange.setAttribute('aria-label', mi.aria);
+    if (+mainRange.value !== mi.raw) mainRange.value = String(mi.raw);
+    if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+    setRangeFill(mainRange);
+  }
+  if (ratioRange) { if (+ratioRange.value !== EAT.ratioIdx) ratioRange.value = String(EAT.ratioIdx); if (ratioVal) ratioVal.textContent = String(EAT_RATIOS[EAT.ratioIdx]); setRangeFill(ratioRange); }
+  if (rRange) { rRange.value = String(Math.round(EAT.r * 100)); if (rVal) rVal.textContent = EAT.r.toFixed(2); setRangeFill(rRange); }
+  if (raRange) { if (+raRange.value !== DISS.Ra) raRange.value = String(DISS.Ra); if (raVal) raVal.textContent = String(DISS.Ra); setRangeFill(raRange); }
+  if (btnDepth) btnDepth.textContent = 'DEPTH · ' + DISS.depth + ' mm';
+}
+function syncActBtns() {
+  actEls.forEach(function (el) {
+    const a = el.dataset.act;
+    let on = null, press = null;
+    if (a.indexOf('count:n') === 0) { on = CNT.N === +a.slice(7); press = true; }
+    else if (a === 'count:auto') { on = CNT.auto; press = true; }
+    else if (a.indexOf('count:noise') === 0) { on = CNT.NOISE[CNT.noiseIdx] === +a.slice(11); press = true; }
+    else if (a === 'eat:aperiodic') { on = !EAT.periodic; press = true; }
+    else if (a === 'eat:periodic') { on = EAT.periodic; press = true; }
+    else if (a === 'diss:free') { on = DISS.boundary === 'free'; press = true; }
+    else if (a === 'diss:rigid') { on = DISS.boundary === 'rigid'; press = true; }
+    else if (a === 'diss:d1') { on = DISS.depth === 1; press = true; }
+    else if (a === 'diss:d3') { on = DISS.depth === 3; press = true; }
+    else if (a === 'diss:d10') { on = DISS.depth === 10; press = true; }
+    if (on !== null) {
+      el.classList.toggle('is-on', !!on);
+      if (press) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  });
+}
+function syncUIlight() {
+  document.body.dataset.mode = S.mode;
+  syncActBtns();
+  syncSlidersFromState();
+  hudCache = '';
+  refreshHud(); paintMainVal();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(function (b) { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note); btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  syncActBtns();
+  syncSlidersFromState();
+  refreshNotes(); capCache = capCache; hudCache = '';
+  refreshHud(); paintMainVal(); paintSoundUI();
+  measureUI(); planLayouts();
+}
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function eatSetRatioIdx(i) { EAT.ratioIdx = clamp(Math.round(i), 0, 8); hudCache = ''; }
+function eatSetR(v) { EAT.r = clamp(v, 0.25, 2); hudCache = ''; }
+function eatSetPeriodic(b) { if (EAT.periodic === !!b) return; EAT.periodic = !!b; eatApplyPattern(); }
+function cntSetN(N) {
+  if (COUNT_N.indexOf(N) < 0) return;
+  cntReset(N);
+  showMsg('N = ' + N + ' · ' + N + ' COINS · ALL FRONT', 1.4);
+  syncUIlight();
+}
+function applyMain(raw) {
+  raw = Math.round(raw);
+  if (S.mode === 'count') cntSetNoise(CNT.NOISE[clamp(raw, 0, 3)]);
+  else if (S.mode === 'eat') eatSetRatioIdx(clamp(raw, 0, 8));
+  else dissSetRa(raw);
+  S.lastInteract = performance.now();
+  syncSlidersFromState(); hudCache = ''; refreshHud(); paintMainVal();
+}
+function nudgeMain(d) { const mi = mainInfo(); if (!mi.show) return; applyMain(clamp(mi.raw + d * mi.ks, mi.min, mi.max)); }
+function doAct(a) {
+  if (!a) return;
+  switch (a) {
+    case 'count:n16': cntSetN(16); return;
+    case 'count:n32': cntSetN(32); return;
+    case 'count:n64': cntSetN(64); return;
+    case 'count:n128': cntSetN(128); return;
+    case 'count:flip': cntFlip1(); syncUIlight(); return;
+    case 'count:flip16': cntFlip16(); syncUIlight(); return;
+    case 'count:auto': cntToggleAuto(); syncUIlight(); return;
+    case 'count:reverse': cntReverse(); syncUIlight(); return;
+    case 'count:noise0': cntSetNoise(0); return;
+    case 'count:noise1': cntSetNoise(1); return;
+    case 'count:noise3': cntSetNoise(3); return;
+    case 'count:noise8': cntSetNoise(8); return;
+    case 'eat:aperiodic': eatSetPeriodic(false); syncUIlight(); return;
+    case 'eat:periodic': eatSetPeriodic(true); syncUIlight(); return;
+    case 'diss:free': dissSetBoundary('free'); syncUIlight(); return;
+    case 'diss:rigid': dissSetBoundary('rigid'); syncUIlight(); return;
+    case 'diss:depth': dissSetDepth(DISS.depth === 10 ? 1 : (DISS.depth === 1 ? 3 : 10)); syncUIlight(); return;
+    case 'diss:d1': dissSetDepth(1); syncUIlight(); return;
+    case 'diss:d3': dissSetDepth(3); syncUIlight(); return;
+    case 'diss:d10': dissSetDepth(10); syncUIlight(); return;
+    case 'reset:scene': resetScene(); return;
+    case 'reset:all': resetAll(); return;
+  }
+}
+function setMode(m) {
+  if (MODES.indexOf(m) < 0) return;
+  S.mode = m; S.visited[m] = true; S.msgT = 0;
+  syncUI(); hudCache = '';
+  refreshHud();
+}
+function resetCount() { cntReset(128); CNT.noiseIdx = 0; }
+function resetEat() { EAT.periodic = false; EAT.ratioIdx = 5; EAT.r = 1.0; eatApplyPattern(); }
+function resetDiss() { DISS.Ra = 900; DISS.boundary = 'rigid'; DISS.depth = 10; DISS.amp = 0; DISS.pulseT = -9; }
+function resetScene() {
+  if (S.mode === 'count') resetCount();
+  else if (S.mode === 'eat') resetEat();
+  else resetDiss();
+  showMsg('장면 초기화', 1.4); syncUI();
+}
+function resetAll() {
+  resetCount(); resetEat(); resetDiss();
+  S.note = true;
+  if (SND.on) SND.disable();
+  setMode('count');
+  showMsg('전체 초기화', 1.4); syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+
+/* ── canvas pointer ── */
+const PTR = { down: false, id: null, kind: '', lastX: 0, lastY: 0 };
+function canvasPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function attachPointer(el) {
+  el.addEventListener('pointerdown', function (e) {
+    if (drawer.classList.contains('is-open')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    const p = canvasPos(e);
+    PTR.down = true; PTR.id = e.pointerId; PTR.lastX = p[0]; PTR.lastY = p[1]; PTR.kind = '';
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    S.tapN++; S.lastInteract = performance.now();
+    const pr = L.plate;
+    if (pr) {
+      const lx = ((p[0] - pr.x) / pr.w) * PL_W, ly = ((p[1] - pr.y) / pr.h) * PL_H;
+      const inside = lx >= 0 && lx <= PL_W && ly >= 0 && ly <= PL_H;
+      if (S.mode === 'count') {
+        if (inside) {
+          const hit = cntHitCoin(lx, ly);
+          if (hit >= 0) { cntApplyFlip(hit, true, false); syncSlidersFromState(); }
+          else if (ly < 478) { cntFlip1(); syncSlidersFromState(); }
+        }
+      } else if (S.mode === 'eat') {
+        if (inside) { const t = eatHitTile(lx, ly); if (t >= 0) { eatToggleTile(t); syncSlidersFromState(); } }
+      } else if (S.mode === 'dissipate') {
+        PTR.kind = 'ra';
+      }
+    }
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', function (e) {
+    if (!PTR.down) return;
+    const p = canvasPos(e);
+    if (S.mode === 'dissipate' && PTR.kind === 'ra') {
+      const dy = p[1] - PTR.lastY;
+      if (dy !== 0) { dissSetRa(DISS.Ra - dy * 7); syncSlidersFromState(); hudCache = ''; refreshHud(); }
+    }
+    PTR.lastX = p[0]; PTR.lastY = p[1];
+  });
+  function endPtr() { PTR.down = false; PTR.id = null; PTR.kind = ''; }
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', function () { PTR.down = false; PTR.id = null; PTR.kind = ''; });
+
+/* ── events ── */
+tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+btnNote.addEventListener('click', function () { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', function () { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', function () { SND.enable(); SND.unlock(); paintSoundUI(); });
+btnDrawer.addEventListener('click', function () { openDrawer(!drawer.classList.contains('is-open')); });
+btnCloseDrawer.addEventListener('click', function () { openDrawer(false); });
+scrim.addEventListener('click', function () { openDrawer(false); });
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', function () { resetScene(); });
+btnResetAll.addEventListener('click', function () { resetAll(); });
+actEls.forEach(function (el) { el.addEventListener('click', function () { doAct(el.dataset.act); }); });
+mainRange.addEventListener('input', function () { applyMain(+mainRange.value); });
+if (ratioRange) ratioRange.addEventListener('input', function () { eatSetRatioIdx(+ratioRange.value); syncSlidersFromState(); hudCache = ''; refreshHud(); });
+if (rRange) rRange.addEventListener('input', function () { eatSetR((+rRange.value) / 100); syncSlidersFromState(); hudCache = ''; refreshHud(); });
+if (raRange) raRange.addEventListener('input', function () { dissSetRa(+raRange.value); syncSlidersFromState(); hudCache = ''; refreshHud(); });
+window.addEventListener('wheel', function (e) {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  const mi = mainInfo(); if (!mi.show) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  applyMain(mi.raw + dir * mi.ks);
+}, { passive: false });
+window.addEventListener('keydown', function (e) {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('count');
+  else if (e.key === '2') setMode('eat');
+  else if (e.key === '3') setMode('dissipate');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const mi = mainInfo(); if (!mi.show) return;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 1 : -1); S.lastInteract = performance.now();
+    e.preventDefault();
+  }
+});
+
+/* ═══════════════ sizing / layout / background ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+}
+function buildBg() {
+  const bw = cv.width, bh = cv.height;
+  bgCv = document.createElement('canvas'); bgCv.width = bw; bgCv.height = bh;
+  const g = bgCv.getContext('2d');
+  const grad = g.createRadialGradient(bw * 0.5, bh * 0.44, 0, bw * 0.5, bh * 0.44, Math.max(bw, bh) * 0.72);
+  grad.addColorStop(0, '#131211'); grad.addColorStop(0.54, '#0C0B09'); grad.addColorStop(1, '#0A0908');
+  g.fillStyle = grad; g.fillRect(0, 0, bw, bh);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function resize() {
+  sizeCanvas();
+  measureUI(); planLayouts();
+  bgKey = '';
+  PLATE.key = '';
+  syncUI();
+}
+const PLATE = { key: '' };
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+  if (!L.valid) planLayouts();
+  if (!bgCv || bgKey !== S.w + 'x' + S.h + 'x' + S.dpr) buildBg();
+  cntFrame(dt); eatFrame(dt); dissFrame(dt);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  drawPlate(ctx);
+  paintPanel(ctx, L.p1); paintPanel(ctx, L.p2);
+  drawMsg(ctx);
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+cv = document.getElementById('stage');
+ctx = cv.getContext('2d');
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.note === false) S.note = false;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.startedAt = performance.now();
+sizeCanvas();
+cntReset(128);
+eatApplyPattern();
+attachPointer(cv);
+measureUI(); planLayouts(); syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(function () { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', function () { resize(); });
+window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = function (r) { return r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null; };
+  const N = CNT.N, row = getRow(N);
+  const sh = sHat(N, CNT.k);
+  const Wbig = row.C[CNT.k];
+  const d = eatDerived(), st = EAT.stats;
+  const cntTable = COUNT_N.map(function (n) {
+    const rw = getRow(n);
+    return { N: n, Cmid: fmtBigShort(rw.C[n / 2], 5), Cmid16: fmtBig16(rw.C[n / 2]), CmidBig: rw.C[n / 2].toString(), lnC: rw.lnMax, twoNegN: Math.pow(2, -n), twoPowOver60s: Math.pow(2, n) / 60, t60: cntTimeStr(n), relWidth: 1 / Math.sqrt(n), std: Math.sqrt(n) / 2 };
+  });
+  const eatTable = EAT_RATIOS.map(function (ratio) {
+    const p = 1 / (2 + ratio), h = eatBinEntropy(p);
+    return { ratio: ratio, p: p, h: h, sCell: EAT_L * h, integrity: 1 - p, sigmaExport: ratio * p * EAT_L * Math.LN2 };
+  });
+  const dInfo = dissDepthInfo();
+  return {
+    mode: S.mode, note: S.note, T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    layout: { valid: L.valid, wide: L.wide, main: rect(L.main), p1: rect(L.p1), p2: rect(L.p2), plate: rect(L.plate) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    count: {
+      N: N, k: CNT.k, kExpected: expectedK(N, 1),
+      W: fmtBig16(Wbig), Wbig: Wbig.toString(), lnW: row.ln[CNT.k], sHat: sh,
+      P: Number(Wbig) / Math.pow(2, N), returnP: Math.pow(2, -N),
+      Cmid: fmtBig16(row.C[N / 2]), lnCmid: row.lnMax, twoNegN: Math.pow(2, -N), twoPowOver60s: Math.pow(2, N) / 60,
+      noise: CNT.NOISE[CNT.noiseIdx], auto: CNT.auto, reversing: CNT.reversing, flips: CNT.flips, t: CNT.t, historyLen: CNT.history.length,
+      lastOutcome: CNT.lastOutcome, lastSN: CNT.lastSN, lastN: CNT.lastN,
+      trailLen: CNT.trail.length,
+      table: cntTable,
+      expected: { t64: expectedK(128, 64), t128: expectedK(128, 128), t256: expectedK(128, 256), t512: expectedK(128, 512), curve: [expectedK(N, 64), expectedK(N, 128), expectedK(N, 256), expectedK(N, 512)] },
+      residual: [1, 3, 8].map(function (n) { return { n: n, k: N - n, sHat: sHat(N, N - n) }; })
+    },
+    eat: {
+      periodic: EAT.periodic, ratioIdx: EAT.ratioIdx, ratio: d.ratio, r: d.r, m: d.m, pWrong: d.p, h: d.h, sCell: d.sCell, integrity: d.integrity, sigmaExport: d.sigmaExport, sigmaInf: d.sigmaInf,
+      word: st.word, period: st.period, pn: st.pn.slice(), H: st.H, counts: [st.a, st.b],
+      wrongCount: EAT.wrongCount, liveP: EAT.wrongCount / EAT_L, liveS: EAT_L * eatBinEntropy(EAT.wrongCount / EAT_L),
+      sigmaMeasured: EAT.sigmaMeasured, repairs: EAT.repairs, particles: EAT.particles.length,
+      table: eatTable,
+      fibWord: FIB_WORD, perWord: PER_WORD, fibStats: eatWordStats(FIB_WORD), perStats: eatWordStats(PER_WORD)
+    },
+    diss: {
+      Ra: DISS.Ra, boundary: DISS.boundary, RaC: dissRc(), kc: dissB().kc, lamD: dissB().lamD, r: dissR(), Nu: dissNu(), sigmaRatio: dissNu(),
+      state: dissIsConv() ? 'CONVECTION' : 'CONDUCTION', conv: dissIsConv(), amp: DISS.amp, ampTarget: dissAmpTarget(),
+      depth: DISS.depth, dTc: dInfo.dTc, lamMm: dInfo.lam, sigmaCond: dInfo.sigCond,
+      neutralMin: { k: PI / Math.SQRT2, Ra: neutralRa(PI / Math.SQRT2) },
+      bounds: { free: DISS_BOUNDS.free, mixed: DISS_BOUNDS.mixed, rigid: DISS_BOUNDS.rigid }
+    },
+    msg: S.msgT > 0 ? S.msg : '',
+    sound: SND.describe()
+  };
+}
+window.__G52 = {
+  S: S, L: L, CNT: CNT, EAT: EAT, DISS: DISS, SND: SND, PTR: PTR,
+  getState: getState, setMode: setMode, applyMain: applyMain, nudgeMain: nudgeMain, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll, doAct: doAct,
+  cntSetN: cntSetN, cntReset: cntReset, cntFlip1: cntFlip1, cntFlip16: cntFlip16, cntToggleAuto: cntToggleAuto, cntReverse: cntReverse, cntSetNoise: cntSetNoise, cntFinishReverse: cntFinishReverse,
+  cntGrid: cntGrid, cntCoinPos: cntCoinPos, cntHitCoin: cntHitCoin, sHat: sHat, getRow: getRow, fmtBig16: fmtBig16, expectedK: expectedK, cntTimeStr: cntTimeStr,
+  eatSetPeriodic: eatSetPeriodic, eatSetRatioIdx: eatSetRatioIdx, eatSetR: eatSetR, eatApplyPattern: eatApplyPattern, eatToggleTile: eatToggleTile, eatDerived: eatDerived, eatWordStats: eatWordStats, eatHitTile: eatHitTile,
+  EAT_RATIOS: EAT_RATIOS, FIB_WORD: FIB_WORD, PER_WORD: PER_WORD, EAT_L: EAT_L,
+  dissSetRa: dissSetRa, dissSetBoundary: dissSetBoundary, dissSetDepth: dissSetDepth, dissDepthInfo: dissDepthInfo, dissNu: dissNu, dissR: dissR, dissB: dissB, neutralRa: neutralRa, DISS_BOUNDS: DISS_BOUNDS,
+  nuOf: function (r) { return r > 1 ? 1 + (2 * (r - 1)) / r : 1; }, eatWordStats: eatWordStats,
+  COUNT_N: COUNT_N, syncUI: syncUI, syncUIlight: syncUIlight
+};
+})();
+</script>
+</body>
+</html>
