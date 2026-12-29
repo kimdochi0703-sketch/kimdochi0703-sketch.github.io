@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>47 · 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 47 · 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 (The Phase of the Enclosed Void) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. Qi–Wu–Zhang 2밴드 격자 모형 H(k) = sin k_x σ_x + sin k_y σ_y + (m + cos k_x + cos k_y) σ_z 위에서: ENCLOSED LOOP — 브릴루앙 영역 [-π, π]² 위의 베리 곡률 F(k) 지도와 손으로 끄는 닫힌 고리 C. 고리가 밟지 않은 안쪽의 빈 면적에 쌓인 플라켓 위상 합(Fukui–Hatsugai–Suzuki)으로 베리 위상 γ(C) 가 정해지고, 고리를 따라 놓인 바늘이 γ(C) 만큼 비틀린다. CHERN STAIRCASE — 질량 m 을 −3.5 에서 +3.5 로 움직이면 띠 틈 Δ_gap 이 0 으로 닫히는 m = −2, 0, +2 에서만 아래 띠의 천 수 C₁ 이 0 → −1 → +1 → 0 으로 불연속 점프하고, 틈이 열려 있는 동안에는 작은 흔들림에도 정수가 흔들리지 않는다. GAP &amp; EDGE — 원통(주기 k_y, 열린 경계 x 36칸) 위의 에너지 스펙트럼 E_n(k_y) 와 가장자리 상태 파동함수 밀도: |m| &lt; 2 에서 틈 한가운데를 카이랄 가장자리 흐름이 가로지르고 |m| &gt; 2 에서는 틈이 비어 흐름이 사라진다. 세 무대 모두 WebGL2 렌더러와 동일한 Canvas2D 폴백, Web Audio 자체 합성 사운드(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/enclosed-void-phase/">
+<meta property="og:title" content="47 · 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="Qi–Wu–Zhang 2밴드 격자 모형 위의 세 무대 — 고리 안쪽 빈 면적의 베리 위상 γ(C)(ENCLOSED LOOP), 틈이 닫혀야만 뛰는 천 수 계단 C₁(m)(CHERN STAIRCASE), 원통 위 카이랄 가장자리 상태(GAP &amp; EDGE).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/enclosed-void-phase/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="47 · 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="Qi–Wu–Zhang 2밴드 격자 모형 위의 세 무대 — 고리 안쪽 빈 면적의 베리 위상 γ(C)(ENCLOSED LOOP), 틈이 닫혀야만 뛰는 천 수 계단 C₁(m)(CHERN STAIRCASE), 원통 위 카이랄 가장자리 상태(GAP &amp; EDGE).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/enclosed-void-phase/#page", "url": "https://studio-ezy.com/imaginarium/enclosed-void-phase/", "name": "47 · 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 47 · The Phase of the Enclosed Void — an interactive work by Lee Ji Hwan. Built on the Qi–Wu–Zhang two-band lattice Hamiltonian H(k) = sin kx σx + sin ky σy + (m + cos kx + cos ky) σz. ENCLOSED LOOP: a Berry curvature map F(k) over the Brillouin zone [-π, π]² from the Fukui–Hatsugai–Suzuki lattice field strength (96×96 plaquettes); a closed loop C the visitor drags and resizes; the Berry phase γ(C) is the sum of the plaquette phases of the area the loop never steps on (mod 2π), and needles carried around the loop twist by exactly γ(C). Panels: STATE VECTOR TURN (the link phase accumulated around the loop) and PHASE DIAL γ. CHERN STAIRCASE: the mass m runs −3.5 to +3.5; the lower-band Chern number C₁ steps 0 → −1 → +1 → 0 only at m = −2, 0, +2 where the gap Δ_gap = 2·min(|m+2|, |m|, |m−2|) closes; the FHS sum Σφ/2π stays an integer to four decimals while the gap is open, and a JITTER that trembles m by ±0.12 leaves the integer unmoved unless the gap closes. Panels: CHERN STAIRCASE C₁(m) and BAND GAP Δ_gap(m). GAP & EDGE: the QWZ model on a cylinder (periodic ky, 36 open sites in x, 72 levels diagonalised at 48 ky points by Householder + implicit-shift QL); in |m| < 2 edge states cross the gap with opposite slopes on the left (ivory) and right (bronze) edges — chiral flow with v_R = −C₁ — while for |m| > 2 the gap is empty. Panels: BAND GAP Δ(m) and EDGE LOCALIZATION |ψ(x)|². WebGL2 renderer with an identical Canvas2D fallback; Web Audio synthesis (off by default).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 47 — 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 / THE PHASE OF THE ENCLOSED VOID
+   (UI 셸은 34~46번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 46 · Sandpile & Criticality additions (nothing above this line is changed from the 34–45 shell) ── */
+#timeSeg button, #boundSeg button{ font-family:var(--serif); letter-spacing:.05em; font-size:12px; }
+#timeSeg button span, #boundSeg button span{ font-family:var(--sans); font-size:8.2px; letter-spacing:.01em; margin-top:5px; }
+#timeSeg button.is-on::after, #boundSeg button.is-on::after{ left:12%; right:12%; }
+.seg2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--hair); border-radius:0; margin-top:6px; }
+.seg2 button{ position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em; cursor:pointer; touch-action:manipulation; white-space:nowrap; transition:color .3s var(--ease); }
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:12%; right:12%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="loop"] .dsec[data-for="chern"],
+body[data-mode="loop"] .dsec[data-for="gap"],
+body[data-mode="chern"] .dsec[data-for="loop"],
+body[data-mode="chern"] .dsec[data-for="gap"],
+body[data-mode="gap"] .dsec[data-for="loop"],
+body[data-mode="gap"] .dsec[data-for="chern"]{ display:none; }
+
+.srow.is-idle{ opacity:.42; }
+
+@media (max-width: 430px){
+  .brandmeta .sub{ font-size:6.2px; letter-spacing:0; }
+  #modeTabs .shape .sn{ font-size:9.2px; letter-spacing:.01em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:8.2px; letter-spacing:0; }
+  #modeTabs .shape .sm{ font-size:6.0px; letter-spacing:-.04em; }
+}
+</style>
+</head>
+<body data-mode="loop" data-jitter="0">
+<canvas id="stage" aria-label="IMAGINARIUM 47 — 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">47 · 베리 곡률과 천 수 · THE PHASE OF THE ENCLOSED VOID</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="loop" aria-selected="true"><span class="sn">ENCLOSED LOOP</span><span class="sm">밟지 않은 안쪽이 위상을 정한다</span></button>
+      <button class="shape" type="button" role="tab" data-mode="chern" aria-selected="false"><span class="sn">CHERN STAIRCASE</span><span class="sm">틈이 닫혀야만 정수가 바뀐다</span></button>
+      <button class="shape" type="button" role="tab" data-mode="gap" aria-selected="false"><span class="sn">GAP &amp; EDGE</span><span class="sm">찬 띠의 위상은 빈 띠가 결정한다</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">LOOP RADIUS · 고리 반지름</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="고리 반지름">
+        <output id="mainVal" class="val" for="mainRange">0.56π</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="loop">
+      <h3>질량 매개변수 <span class="unit">MASS · m</span><span class="sub">곡률 지도를 바꾼다</span></h3>
+      <div class="crow">
+        <span class="clab">m</span>
+        <input id="mLoopRange" class="rng" type="range" min="-3.5" max="3.5" step="0.01" value="-1" aria-label="질량 매개변수 m">
+        <span class="cval" id="mLoopVal">−1.00</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnLoopPeak" class="tbtn" type="button">곡률 봉우리로 고리 옮기기</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnLoopReset" class="tbtn" type="button">고리 초기화</button>
+      </div>
+      <p class="dnote" id="loopNote"></p>
+    </section>
+
+    <section class="dsec" data-for="chern">
+      <h3>위상 전이점 <span class="unit">TRANSITION</span><span class="sub">m = −2 · 0 · +2</span></h3>
+      <div class="btnrow">
+        <button id="btnMneg2" class="tbtn" type="button">m = −2</button>
+        <button id="btnM0" class="tbtn" type="button">m = 0</button>
+        <button id="btnMpos2" class="tbtn" type="button">m = +2</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnMneg1" class="tbtn" type="button">m = −1</button>
+        <button id="btnMpos1" class="tbtn" type="button">m = +1</button>
+        <button id="btnMfar" class="tbtn" type="button">m = ±3.3</button>
+      </div>
+      <p class="dnote" id="chernNote"></p>
+    </section>
+
+    <section class="dsec" data-for="chern">
+      <h3>흔들림 <span class="unit">JITTER</span><span class="sub">m ± 0.12 요동</span></h3>
+      <div class="seg2" id="jitSeg" role="group" aria-label="흔들림">
+        <button type="button" data-jit="0" class="is-on" aria-pressed="true">OFF<span>가만히</span></button>
+        <button type="button" data-jit="1" aria-pressed="false">ON<span>m 이 작게 떨린다</span></button>
+      </div>
+      <p class="dnote" id="jitNote"></p>
+    </section>
+
+    <section class="dsec" data-for="gap">
+      <h3>위상 구간 <span class="unit">PHASE</span><span class="sub">|m| &lt; 2 에서 흐름이 열린다</span></h3>
+      <div class="btnrow">
+        <button id="btnGneg15" class="tbtn" type="button">m = −1.5</button>
+        <button id="btnGneg05" class="tbtn" type="button">m = −0.5</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnGpos05" class="tbtn" type="button">m = +0.5</button>
+        <button id="btnGpos15" class="tbtn" type="button">m = +1.5</button>
+        <button id="btnGout" class="tbtn" type="button">m = +3</button>
+      </div>
+      <p class="dnote" id="gapNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>흐름 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 흐름 · 켜짐</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 무대의 값(m · 고리 반지름 · 흔들림 · k_y 탐침)을 처음 자리로 되돌린다. 전체 초기화는 시간 배율·해설·흐름까지 되돌리고 ENCLOSED LOOP 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 47 — 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수
+                       THE PHASE OF THE ENCLOSED VOID
+   세 개의 무대 — 모두 하나의 2밴드 격자 모형(Qi–Wu–Zhang) 위에 서 있다.
+     H(k) = sin k_x σ_x + sin k_y σ_y + (m + cos k_x + cos k_y) σ_z
+   · ENCLOSED LOOP — 브릴루앙 영역 [-π, π]² 위의 베리 곡률 F(k) 지도와 그 위에 손으로 끄는
+                닫힌 고리 C. 고리가 밟은 둘레가 아니라 고리 안쪽의 빈 면적에 쌓인 플라켓 위상
+                (Fukui–Hatsugai–Suzuki)의 합으로 베리 위상 γ(C) 가 정해진다. 고리를 따라
+                도는 바늘은 상태 벡터가 한 바퀴 도는 동안 쌓인 위상만큼 비틀려, γ(C) 만큼
+                어긋난 채 돌아온다.
+                패널: STATE VECTOR TURN(고리를 따라 쌓인 위상) · PHASE DIAL γ(위상 바늘).
+   · CHERN STAIRCASE — 질량 m 을 −3.5 → +3.5 로. 띠 틈 Δ_gap = 2·min|m+2|,|m|,|m−2| 이 0 이 되는
+                m = −2, 0, +2 에서만 아래 띠의 천 수 C₁ 이 0 → −1 → +1 → 0 으로 불연속 점프한다.
+                FHS 플라켓 위상 합 Σφ / 2π 는 틈이 열려 있는 동안 소수점 끝까지 정수에 머문다.
+                흔들림 JITTER 로 m 을 작게 떨어도 상전이점을 지나지 않으면 정수는 흔들리지 않는다.
+                패널: CHERN STAIRCASE C₁(m) · BAND GAP Δ_gap(m).
+   · GAP & EDGE — k_y 는 주기, x 는 열린 경계(36칸)인 원통 위의 QWZ 모형. k_y 마다 72개 준위를
+                정확히 대각화해 에너지 스펙트럼 E_n(k_y) 을 그린다. |m| < 2 위상 비자명 구간에서
+                틈 한가운데를 가장자리 상태가 카이랄로 가로지르고(왼쪽·오른쪽 가장자리의 기울기
+                부호가 반대), |m| > 2 에서는 틈이 비어 흐름이 사라진다.
+                패널: BAND GAP Δ(m) · EDGE LOCALIZATION(|ψ(x)|²).
+   WebGL2(배경 그라디언트 + 베리 곡률 비트맵 텍스처 + 선·면·점) 렌더러와 같은 계산·같은 화면의
+   풀해상도 Canvas2D 폴백. 소리는 Web Audio 자체 합성(기본 꺼짐).
+   ══════════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '' };
+function sup(n) { let s = ''; const t = String(n); for (let i = 0; i < t.length; i++) s += (SUP[t[i]] != null ? SUP[t[i]] : t[i]); return s; }
+function fmt(v, d) { if (!isFinite(v)) return '—'; return v.toFixed(d == null ? 2 : d); }
+function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtK(n) { n = Math.round(n); return n >= 10000 ? (n / 1000).toFixed(1) + 'k' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+const MODES = ['loop', 'chern', 'gap'];
+const SPEED_MAX = 2.0;
+
+/* ── QWZ model & the FHS curvature grid ── */
+const M_MIN = -3.5, M_MAX = 3.5, M_DEF = -1.0;
+const FG = 96;                       /* FHS plaquette grid over [-π, π]² (96 × 96) */
+const FIMG = 192;                    /* curvature bitmap: 2 × 2 px per plaquette */
+const JIT_AMP = 0.12;                /* jitter: m trembles ±0.12 */
+const GAP_OPEN = 0.03;               /* below this the gap is called closed (phase transition) */
+
+/* ── ENCLOSED LOOP ── */
+const R_MIN = 0.12, R_MAX = 0.95, R_DEF = 0.56;   /* loop radius, in units of π */
+const LOOP_M = 180;                                /* path samples around the loop */
+
+/* ── GAP & EDGE (cylindrical strip: periodic ky, open x) ── */
+const ED_N = 36, ED_M = 48, ED_DW = 4;             /* 36 sites × 2 spin = 72 levels, 48 ky points */
+const ED_NL = ED_N * 2;
+const ED_MAXQ = 4;                                 /* at most 4 edge states kept per ky */
+
+const S = {
+  mode: 'loop',
+  timeScale: 1, flow: true, note: true,
+  T: 0, dt: 0.016, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, msg: '', msgT: 0,
+  flash: 0, flashT: -9,
+  m: M_DEF, jitter: false,
+  cx: 0, cy: 0, r: R_DEF * PI,
+  kyProbe: 0, kyHold: false,
+  dragId: 0
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   QWZ — d(k) = (sin kx, sin ky, m + cos kx + cos ky); lower band energy −|d|;
+   gap Δ_gap = 2·min(|m+2|, |m|, |m−2|)  (the minimum sits on a time-reversal invariant momentum).
+   FHS lattice field strength F(k) = arg[ U1(k) U2(k+x̂) U1*(k+ŷ) U2*(k) ],
+   U_μ(k) = ⟨u(k)|u(k+μ̂)⟩ / |…|  for the lower-band eigenstate
+   u_−(k) = ( −sin(θ/2) e^{−iφ}, cos(θ/2) ).
+   With this phase convention the lower-band Chern number runs 0 → −1 → +1 → 0 as m goes −3.5 → +3.5,
+   and the Berry phase of a closed loop C is γ(C) = Σ_{plaquettes inside C} F(k)  (mod 2π).
+   ═══════════════════════════════════════════════════════════════════════════ */
+function qwzGap(m) { return 2 * Math.min(Math.abs(m + 2), Math.abs(m), Math.abs(m - 2)); }
+const sinK = new Float64Array(FG), cosK = new Float64Array(FG);
+for (let i = 0; i < FG; i++) { const a = -PI + i * TAU / FG; sinK[i] = Math.sin(a); cosK[i] = Math.cos(a); }
+
+/* lower-band eigenvector at an arbitrary k → out = [u0r, u0i, u1r, u1i] (u1 is real) */
+function qwzLower(kx, ky, m, out) {
+  const sx = Math.sin(kx), sy = Math.sin(ky);
+  const dz = m + Math.cos(kx) + Math.cos(ky);
+  const rho2 = sx * sx + sy * sy, r = Math.sqrt(rho2 + dz * dz);
+  if (r < 1e-12) { out[0] = 1; out[1] = 0; out[2] = 0; out[3] = 0; return out; }
+  const cth = dz / r;
+  const c2 = Math.sqrt(Math.max(0, (1 + cth) * 0.5)), s2 = Math.sqrt(Math.max(0, (1 - cth) * 0.5));
+  if (rho2 < 1e-24) {
+    if (dz >= 0) { out[0] = 0; out[1] = 0; out[2] = 1; out[3] = 0; }
+    else { out[0] = 1; out[1] = 0; out[2] = 0; out[3] = 0; }
+    return out;
+  }
+  const rho = Math.sqrt(rho2);
+  out[0] = -s2 * sx / rho; out[1] = s2 * sy / rho; out[2] = c2; out[3] = 0;
+  return out;
+}
+
+const FM = {
+  m: NaN, Fp: new Float32Array(FG * FG), Fmax: 1e-9, sum: 0, C: NaN, gap: TAU, ms: 0,
+  u0r: new Float64Array(FG * FG), u0i: new Float64Array(FG * FG), u1r: new Float64Array(FG * FG),
+  U1r: new Float64Array(FG * FG), U1i: new Float64Array(FG * FG), U2r: new Float64Array(FG * FG), U2i: new Float64Array(FG * FG)
+};
+/* arg of a complex product with a tiny branch-safe atan2 */
+function buildFMap(m) {
+  const t0 = performance.now();
+  const n = FG * FG, u0r = FM.u0r, u0i = FM.u0i, u1r = FM.u1r;
+  for (let j = 0; j < FG; j++) {
+    const sy = sinK[j], cy = cosK[j], row = j * FG;
+    for (let i = 0; i < FG; i++) {
+      const sx = sinK[i], cx = cosK[i], dz = m + cx + cy;
+      const rho2 = sx * sx + sy * sy, r = Math.sqrt(rho2 + dz * dz), k = row + i;
+      if (r < 1e-12) { u0r[k] = 1; u0i[k] = 0; u1r[k] = 0; continue; }
+      const cth = dz / r;
+      const c2 = Math.sqrt(Math.max(0, (1 + cth) * 0.5)), s2 = Math.sqrt(Math.max(0, (1 - cth) * 0.5));
+      if (rho2 < 1e-24) {
+        if (dz >= 0) { u0r[k] = 0; u0i[k] = 0; u1r[k] = 1; } else { u0r[k] = 1; u0i[k] = 0; u1r[k] = 0; }
+        continue;
+      }
+      const ir = s2 / Math.sqrt(rho2);
+      u0r[k] = -ir * sx; u0i[k] = ir * sy; u1r[k] = c2;
+    }
+  }
+  const U1r = FM.U1r, U1i = FM.U1i, U2r = FM.U2r, U2i = FM.U2i;
+  for (let j = 0; j < FG; j++) {
+    const row = j * FG, rowN = ((j + 1) % FG) * FG;
+    for (let i = 0; i < FG; i++) {
+      const a = row + i, b = row + ((i + 1) % FG), c = rowN + i;
+      /* ⟨a|b⟩ = conj(u0a) u0b + u1a u1b */
+      U1r[a] = u0r[a] * u0r[b] + u0i[a] * u0i[b] + u1r[a] * u1r[b];
+      U1i[a] = u0r[a] * u0i[b] - u0i[a] * u0r[b];
+      U2r[a] = u0r[a] * u0r[c] + u0i[a] * u0i[c] + u1r[a] * u1r[c];
+      U2i[a] = u0r[a] * u0i[c] - u0i[a] * u0r[c];
+    }
+  }
+  const Fp = FM.Fp; let sum = 0, fmax = 1e-12;
+  for (let j = 0; j < FG; j++) {
+    const row = j * FG, rowN = ((j + 1) % FG) * FG;
+    for (let i = 0; i < FG; i++) {
+      const a = row + i;
+      const p1 = Math.atan2(U1i[a], U1r[a]);              /* ⟨k | k+x̂⟩ */
+      const p2 = Math.atan2(U2i[row + ((i + 1) % FG)], U2r[row + ((i + 1) % FG)]); /* ⟨k+x̂ | k+x̂+ŷ⟩ */
+      const p3 = Math.atan2(U1i[rowN + i], U1r[rowN + i]);  /* ⟨k+ŷ | k+ŷ+x̂⟩ → minus */
+      const p4 = Math.atan2(U2i[a], U2r[a]);              /* ⟨k | k+ŷ⟩ → minus */
+      let ph = p1 + p2 - p3 - p4;
+      ph = Math.atan2(Math.sin(ph), Math.cos(ph));
+      Fp[a] = ph; sum += ph;
+      const af = ph < 0 ? -ph : ph; if (af > fmax) fmax = af;
+    }
+  }
+  FM.m = m; FM.sum = sum; FM.Fmax = fmax; FM.gap = qwzGap(m);
+  FM.C = FM.gap > GAP_OPEN ? Math.round(sum / TAU) : NaN;
+  FM.ms = performance.now() - t0;
+  return FM;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ENCLOSED LOOP — the Berry phase of the area the loop never steps on
+   ═══════════════════════════════════════════════════════════════════════════ */
+const LP = {
+  sum: 0, gamma: 0, np: 0, area: 0, fps: 0, pathTotal: 0,
+  cum: new Float32Array(LOOP_M + 1), pts: [], needles: 0, dirty: true
+};
+const _ua = [0, 0, 0, 0], _ub = [0, 0, 0, 0];
+function computeLoop() {
+  const dk = TAU / FG, cx = S.cx, cy = S.cy, r = S.r, Fp = FM.Fp;
+  let sum = 0, n = 0;
+  const r2 = r * r;
+  for (let j = 0; j < FG; j++) {
+    const ky = -PI + (j + 0.5) * dk, dy = ky - cy;
+    if (dy * dy > r2) continue;
+    const jr = j * FG;
+    for (let i = 0; i < FG; i++) {
+      const kx = -PI + (i + 0.5) * dk, dx = kx - cx;
+      if (dx * dx + dy * dy < r2) { sum += Fp[jr + i]; n++; }
+    }
+  }
+  LP.sum = sum; LP.gamma = wrapPi(sum); LP.np = n;
+  LP.area = PI * r2 / (4 * PI * PI);          /* fraction of the BZ area */
+  /* state vector turn — the link phases ⟨u(k_t)|u(k_t+1)⟩ accumulated around the loop */
+  const cum = LP.cum; cum[0] = 0;
+  qwzLower(cx + r, cy, FM.m, _ua);
+  for (let t = 0; t < LOOP_M; t++) {
+    const a = TAU * (t + 1) / LOOP_M;
+    qwzLower(cx + r * Math.cos(a), cy + r * Math.sin(a), FM.m, _ub);
+    const re = _ua[0] * _ub[0] + _ua[1] * _ub[1] + _ua[2] * _ub[2];
+    const im = _ua[0] * _ub[1] - _ua[1] * _ub[0];
+    cum[t + 1] = cum[t] + Math.atan2(im, re);
+    _ua[0] = _ub[0]; _ua[1] = _ub[1]; _ua[2] = _ub[2]; _ua[3] = _ub[3];
+  }
+  LP.pathTotal = cum[LOOP_M];
+  LP.dirty = false;
+  return LP;
+}
+function loopCumAt(frac) {
+  const x = clamp01(frac) * LOOP_M, i = Math.min(LOOP_M - 1, Math.floor(x)), f = x - i;
+  return LP.cum[i] + (LP.cum[i + 1] - LP.cum[i]) * f;
+}
+function clampLoop() {
+  S.r = clamp(S.r, R_MIN * PI, R_MAX * PI);
+  const lim = Math.max(0, PI - S.r);
+  S.cx = clamp(S.cx, -lim, lim);
+  S.cy = clamp(S.cy, -lim, lim);
+}
+/* the point of strongest curvature on the grid — a good place to drop the loop */
+function curvaturePeak() {
+  const Fp = FM.Fp; let best = 0, bi = 0, bj = 0;
+  for (let j = 0; j < FG; j++) for (let i = 0; i < FG; i++) { const v = Math.abs(Fp[j * FG + i]); if (v > best) { best = v; bi = i; bj = j; } }
+  const dk = TAU / FG;
+  return { x: -PI + (bi + 0.5) * dk, y: -PI + (bj + 0.5) * dk, f: best };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CHERN STAIRCASE — the integer changes only when the gap closes
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CH = { C: NaN, lastC: NaN, lastM: M_DEF, jumps: 0, mEff: M_DEF, noise: 0 };
+function jitterNoise(t) {
+  /* a small smooth wobble in [−1, 1] */
+  return 0.5 * Math.sin(1.7 * t + 0.3) + 0.3 * Math.sin(2.9 * t + 1.1) + 0.2 * Math.sin(4.3 * t + 2.0);
+}
+/* exact staircase value from the analytic gap (used to draw the step function) */
+function chernStep(m) { return m < -2 ? 0 : (m < 0 ? -1 : (m < 2 ? 1 : 0)); }
+
+/* the noise field in jitter is computed once per buildFMap in chern mode */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GAP & EDGE — the cylinder: ky periodic, x open (N = 36 sites × 2 spin = 72 levels)
+   Real-space QWZ after the local basis change D = diag(1, i) per site (unitary, spectrum untouched):
+     on-site  [[m + cos ky,  sin ky], [sin ky, −(m + cos ky)]]
+     hopping  (x+1 ← x) = ½[[1, 1], [−1, −1]]
+   The 72 × 72 matrix is real symmetric — Householder tridiagonalisation + implicit-shift QL
+   (the classic EISPACK/JAMA tred2 · tql2 pair) gives every eigenvalue and eigenvector.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const ED = {
+  N: ED_N, M: ED_M, nL: ED_NL,
+  built: false, m: NaN, ms: 0, gap: TAU, Emax: 1, edgeCount: 0, ky: new Float32Array(ED_M),
+  E: new Float32Array(ED_M * ED_NL), kind: new Int8Array(ED_M * ED_NL), wgt: new Float32Array(ED_M * ED_NL),
+  slots: new Int8Array(ED_M), slotIdx: new Int16Array(ED_M * ED_MAXQ),
+  dens: new Float32Array(ED_M * ED_MAXQ * ED_N),
+  V: [], d: new Float64Array(ED_NL), e: new Float64Array(ED_NL), Q: [], dirty: true
+};
+for (let r = 0; r < ED_NL; r++) { ED.V.push(new Float64Array(ED_NL)); ED.Q.push(new Float64Array(ED_NL)); }
+
+/* symmetric eigen-decomposition in place: V (n×n, rows) → eigenvectors in columns; d → eigenvalues (ascending) */
+function symEig(V, d, e, n) {
+  /* ── tred2: Householder reduction to tridiagonal form ── */
+  for (let j = 0; j < n; j++) d[j] = V[n - 1][j];
+  for (let i = n - 1; i > 0; i--) {
+    let scale = 0.0, h = 0.0;
+    for (let k = 0; k < i; k++) scale += Math.abs(d[k]);
+    if (scale === 0.0) {
+      e[i] = d[i - 1];
+      for (let j = 0; j < i; j++) { d[j] = V[i - 1][j]; V[i][j] = 0.0; V[j][i] = 0.0; }
+    } else {
+      for (let k = 0; k < i; k++) { d[k] /= scale; h += d[k] * d[k]; }
+      let f = d[i - 1];
+      let g = Math.sqrt(h);
+      if (f > 0) g = -g;
+      e[i] = scale * g;
+      h -= f * g;
+      d[i - 1] = f - g;
+      for (let j = 0; j < i; j++) e[j] = 0.0;
+      for (let j = 0; j < i; j++) {
+        f = d[j];
+        V[j][i] = f;
+        g = e[j] + V[j][j] * f;
+        for (let k = j + 1; k <= i - 1; k++) { g += V[k][j] * d[k]; e[k] += V[k][j] * f; }
+        e[j] = g;
+      }
+      f = 0.0;
+      for (let j = 0; j < i; j++) { e[j] /= h; f += e[j] * d[j]; }
+      const hh = f / (h + h);
+      for (let j = 0; j < i; j++) e[j] -= hh * d[j];
+      for (let j = 0; j < i; j++) {
+        f = d[j]; g = e[j];
+        for (let k = j; k <= i - 1; k++) V[k][j] -= (f * e[k] + g * d[k]);
+        d[j] = V[i - 1][j];
+        V[i][j] = 0.0;
+      }
+    }
+    d[i] = h;
+  }
+  /* accumulate transformations */
+  for (let i = 0; i < n - 1; i++) {
+    V[n - 1][i] = V[i][i];
+    V[i][i] = 1.0;
+    const h = d[i + 1];
+    if (h !== 0.0) {
+      for (let k = 0; k <= i; k++) d[k] = V[k][i + 1] / h;
+      for (let j = 0; j <= i; j++) {
+        let g = 0.0;
+        for (let k = 0; k <= i; k++) g += V[k][i + 1] * V[k][j];
+        for (let k = 0; k <= i; k++) V[k][j] -= g * d[k];
+      }
+    }
+    for (let k = 0; k <= i; k++) V[k][i + 1] = 0.0;
+  }
+  for (let j = 0; j < n; j++) { d[j] = V[n - 1][j]; V[n - 1][j] = 0.0; }
+  V[n - 1][n - 1] = 1.0;
+  e[0] = 0.0;
+
+  /* ── tql2: QL with implicit shifts ── */
+  for (let i = 1; i < n; i++) e[i - 1] = e[i];
+  e[n - 1] = 0.0;
+  let f = 0.0, tst1 = 0.0;
+  const eps = Math.pow(2.0, -52.0);
+  for (let l = 0; l < n; l++) {
+    tst1 = Math.max(tst1, Math.abs(d[l]) + Math.abs(e[l]));
+    let mm = l;
+    while (mm < n) { if (Math.abs(e[mm]) <= eps * tst1) break; mm++; }
+    if (mm > l) {
+      let iter = 0;
+      do {
+        iter++;
+        let g = d[l];
+        let p = (d[l + 1] - g) / (2.0 * e[l]);
+        let r = Math.hypot(p, 1.0);
+        if (p < 0) r = -r;
+        d[l] = e[l] / (p + r);
+        d[l + 1] = e[l] * (p + r);
+        const dl1 = d[l + 1];
+        const h = g - d[l];
+        for (let i = l + 2; i < n; i++) d[i] -= h;
+        f += h;
+        p = d[mm];
+        let c = 1.0, c2 = 1.0, c3 = 1.0, s = 0.0, s2 = 0.0;
+        const el1 = e[l + 1];
+        for (let i = mm - 1; i >= l; i--) {
+          c3 = c2; c2 = c; s2 = s;
+          g = c * e[i]; const hh = c * p;
+          r = Math.hypot(p, e[i]);
+          e[i + 1] = s * r;
+          if (r === 0) { p = 0; } else { s = e[i] / r; c = p / r; }
+          p = c * d[i] - s * g;
+          d[i + 1] = hh + s * (c * g + s * d[i]);
+          for (let k = 0; k < n; k++) {
+            const row = V[k], t0 = row[i + 1];
+            row[i + 1] = s * row[i] + c * t0;
+            row[i] = c * row[i] - s * t0;
+          }
+        }
+        p = -s * s2 * c3 * el1 * e[l] / dl1;
+        e[l] = s * p;
+        d[l] = c * p;
+        if (iter > 90) break;
+      } while (Math.abs(e[l]) > eps * tst1);
+    }
+    d[l] = d[l] + f;
+    e[l] = 0.0;
+  }
+  /* sort ascending — eigenvectors sit in the columns of V, so swap columns together with d */
+  for (let i = 0; i < n - 1; i++) {
+    let k = i, p = d[i];
+    for (let j = i + 1; j < n; j++) if (d[j] < p) { k = j; p = d[j]; }
+    if (k !== i) {
+      d[k] = d[i]; d[i] = p;
+      for (let r = 0; r < n; r++) { const t = V[r][i]; V[r][i] = V[r][k]; V[r][k] = t; }
+    }
+  }
+}
+
+function buildStrip(m) {
+  const t0 = performance.now();
+  const N = ED_N, n = ED_NL, M = ED_M, dk = TAU / M;
+  const V = ED.V, d = ED.d, e = ED.e;
+  const E = ED.E, kind = ED.kind, wgt = ED.wgt, dens = ED.dens;
+  const gap = qwzGap(m), gH = gap * 0.5 - 0.015;
+  let emax = 0, edgeCount = 0;
+  for (let q = 0; q < M; q++) {
+    const ky = -PI + (q + 0.5) * dk;   /* half-step grid: 0 and π sit between two columns on both sides */
+    const sy = Math.sin(ky), cy = Math.cos(ky), on = m + cy;
+    for (let r = 0; r < n; r++) V[r].fill(0);
+    for (let x = 0; x < N; x++) {
+      const a = 2 * x;
+      V[a][a] = on; V[a][a + 1] = sy; V[a + 1][a] = sy; V[a + 1][a + 1] = -on;
+      if (x + 1 < N) {
+        const b = 2 * x + 2;
+        V[b][a] = 0.5; V[b][a + 1] = 0.5; V[b + 1][a] = -0.5; V[b + 1][a + 1] = -0.5;
+        V[a][b] = 0.5; V[a + 1][b] = 0.5; V[a][b + 1] = -0.5; V[a + 1][b + 1] = -0.5;
+      }
+    }
+    symEig(V, d, e, n);
+    ED.ky[q] = ky;
+    let slot = 0;
+    for (let l = 0; l < n; l++) {
+      const idx = q * n + l, El = d[l];
+      E[idx] = El;
+      if (Math.abs(El) > emax) emax = Math.abs(El);
+      /* site density |ψ(x)|² = V[2x][l]² + V[2x+1][l]² (eigenvector l is column l of V) */
+      let wl = 0, wr = 0;
+      for (let x = 0; x < N; x++) {
+        const a = V[2 * x][l], b = V[2 * x + 1][l];
+        const dd = a * a + b * b;
+        if (x < ED_DW) wl += dd; else if (x >= N - ED_DW) wr += dd;
+      }
+      let kd = 0;
+      if (Math.abs(El) < gH && (wl > 0.45 || wr > 0.45) && slot < ED_MAXQ) {
+        kd = wl >= wr ? 1 : 2;
+        ED.slotIdx[q * ED_MAXQ + slot] = l;
+        const off = (q * ED_MAXQ + slot) * N;
+        for (let x = 0; x < N; x++) { const a = V[2 * x][l], b = V[2 * x + 1][l]; dens[off + x] = a * a + b * b; }
+        slot++; edgeCount++;
+        ED.wgt[idx] = Math.max(wl, wr);
+      } else ED.wgt[idx] = Math.max(wl, wr);
+      kind[idx] = kd;
+    }
+    ED.slots[q] = slot;
+  }
+  ED.m = m; ED.built = true; ED.gap = gap; ED.Emax = emax + 0.05; ED.edgeCount = edgeCount;
+  ED.ms = performance.now() - t0; ED.dirty = false;
+  return ED;
+}
+function kyToQ(ky) {
+  const dk = TAU / ED_M;
+  let q = Math.floor((ky + PI) / dk);
+  q = ((q % ED_M) + ED_M) % ED_M;
+  return q;
+}
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + curvature bitmap texture + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+const VS_TEX = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+uniform vec2 uRes;
+out vec2 vUV;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV;
+}`;
+const FS_TEX = `#version 300 es
+precision mediump float;
+in vec2 vUV; uniform sampler2D uTex;
+out vec4 o;
+void main(){
+  vec4 t = texture(uTex, vUV);
+  o = vec4(t.rgb * t.a, t.a);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, tex: null, tvao: null, tbuf: null, texOK: false, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    /* the curvature bitmap (192×192, 2 px per FHS plaquette) — a straight-alpha RGBA texture drawn over the arena */
+    try {
+      G.prog.tex = glProgram(gl, VS_TEX, FS_TEX);
+      G.U.tex = { uRes: gl.getUniformLocation(G.prog.tex, 'uRes'), uTex: gl.getUniformLocation(G.prog.tex, 'uTex') };
+      G.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, G.tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      G.tvao = gl.createVertexArray(); G.tbuf = gl.createBuffer();
+      gl.bindVertexArray(G.tvao); gl.bindBuffer(gl.ARRAY_BUFFER, G.tbuf);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+      gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null);
+      G.texOK = true;
+    } catch (eTex) { G.texOK = false; G.attempts.push('tex-off'); }
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (L.valid && IMG.ready && G.texOK && IMG.data) {
+    imgSync();
+    const x0 = L.sx, y0 = L.sy, x1 = L.sx + L.sz, y1 = L.sy + L.sz;
+    IMG.px.set([x0, y0, 0, 0, x1, y0, 1, 0, x1, y1, 1, 1, x0, y0, 0, 0, x1, y1, 1, 1, x0, y1, 0, 1]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.tex);
+    if (IMG.glDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, IMG.data); IMG.glDirty = false; }
+    gl.useProgram(G.prog.tex); gl.uniform2f(G.U.tex.uRes, S.w, S.h); gl.uniform1i(G.U.tex.uTex, 0);
+    gl.bindVertexArray(G.tvao); gl.bindBuffer(gl.ARRAY_BUFFER, G.tbuf); gl.bufferData(gl.ARRAY_BUFFER, IMG.px, gl.DYNAMIC_DRAW);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+    gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null);
+  }
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill); }
+  if (GEO.nOther) { gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther); }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'loop') return ['turn', 'dial'];
+  if (S.mode === 'chern') return ['stair', 'gapcurve'];
+  return ['gapcurve', 'local'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.54)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 46, 170);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  /* the screen itself is the whole arena square — the top chip floats over it with its own dark back */
+  L.mx0 = L.sx; L.my0 = L.sy; L.mw = L.sz; L.mh = L.sz;
+  L.valid = true;
+}
+/* k-space ↔ arena px  (kx → right, ky → up; the square is the BZ [-π, π]²) */
+function kxToX(kx) { return L.mx0 + (kx / PI * 0.5 + 0.5) * L.mw; }
+function kyToY(ky) { return L.my0 + (0.5 - ky / PI * 0.5) * L.mh; }
+function xToKx(px) { return ((px - L.mx0) / L.mw - 0.5) * 2 * PI; }
+function yToKy(py) { return (0.5 - (py - L.my0) / L.mh) * 2 * PI; }
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 47 — 닫힌 고리가 둘러싼 빈 면적의 위상 · 베리 곡률과 천 수 · The Phase of the Enclosed Void 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+const IMG = { cv: null, ctx: null, size: 0, data: null, dirty: false, glDirty: false, ready: false, px: new Float32Array(24) };
+function imgAlloc(sz) {
+  if (!IMG.cv) { IMG.cv = document.createElement('canvas'); IMG.ctx = IMG.cv.getContext('2d'); }
+  if (IMG.size !== sz) { IMG.cv.width = sz; IMG.cv.height = sz; IMG.size = sz; IMG.data = IMG.ctx.createImageData(sz, sz); }
+}
+function imgSync() { if (IMG.dirty && IMG.data && IMG.ctx) { IMG.ctx.putImageData(IMG.data, 0, 0); IMG.dirty = false; } }
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ curvature bitmap — signed colours: positive bronze→ivory, negative slate→silver ═══════════════ */
+const FCOL_N = 64;
+const FPOS = new Uint8Array(FCOL_N * 3), FNEG = new Uint8Array(FCOL_N * 3);
+(() => {
+  const dk = [11, 10, 9], wr = [158, 120, 78], iv = [240, 235, 224], sl = [78, 90, 110], sv = [188, 196, 208];
+  for (let k = 0; k < FCOL_N; k++) {
+    const t = k / (FCOL_N - 1);
+    let a, b, u;
+    if (t < 0.5) { a = dk; b = wr; u = t / 0.5; } else { a = wr; b = iv; u = (t - 0.5) / 0.5; }
+    for (let c = 0; c < 3; c++) FPOS[k * 3 + c] = Math.round(lerp(a[c], b[c], u));
+    if (t < 0.5) { a = dk; b = sl; u = t / 0.5; } else { a = sl; b = sv; u = (t - 0.5) / 0.5; }
+    for (let c = 0; c < 3; c++) FNEG[k * 3 + c] = Math.round(lerp(a[c], b[c], u));
+  }
+})();
+function buildFImage() {
+  imgAlloc(FIMG);
+  const d = IMG.data.data, sc = FIMG / FG, Fp = FM.Fp, fmax = FM.Fmax;
+  for (let py = 0; py < FIMG; py++) {
+    const j = FG - 1 - Math.min(FG - 1, Math.floor(py / sc));
+    const jr = j * FG;
+    let o = py * FIMG * 4;
+    for (let px = 0; px < FIMG; px++, o += 4) {
+      const i = Math.min(FG - 1, Math.floor(px / sc));
+      const v = Fp[jr + i];
+      let t = Math.pow(Math.min(1, Math.abs(v) / fmax), 0.42);
+      let k = (t * (FCOL_N - 1) + 0.5) | 0; if (k < 0) k = 0; else if (k >= FCOL_N) k = FCOL_N - 1;
+      if (v >= 0) { d[o] = FPOS[k * 3]; d[o + 1] = FPOS[k * 3 + 1]; d[o + 2] = FPOS[k * 3 + 2]; }
+      else { d[o] = FNEG[k * 3]; d[o + 1] = FNEG[k * 3 + 1]; d[o + 2] = FNEG[k * 3 + 2]; }
+      d[o + 3] = 255;
+    }
+  }
+  IMG.dirty = true; IMG.glDirty = true; IMG.ready = true;
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  if (IMG.ready && IMG.cv && IMG.data) {
+    imgSync();
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
+    c.imageSmoothingEnabled = true;
+    c.drawImage(IMG.cv, Math.round(L.sx * S.dpr), Math.round(L.sy * S.dpr), Math.round(L.sz * S.dpr), Math.round(L.sz * S.dpr));
+  }
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    const g = c.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+    g.addColorStop(0, rgba(d.col)); g.addColorStop(0.25, rgba(d.col));
+    g.addColorStop(0.625, rgbaA(d.col, d.col[3] * 0.5)); g.addColorStop(1, rgbaA(d.col, 0));
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = g; c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  const maxW = L.sz - 8;
+  let tSize = 9.5;
+  ctx.font = '500 ' + tSize + 'px ' + MONO;
+  let w1 = ctx.measureText(title).width;
+  if (w1 + 26 > maxW) {
+    tSize = Math.max(6.4, 9.5 * (maxW - 26) / w1);
+    ctx.font = '500 ' + tSize + 'px ' + MONO;
+    w1 = ctx.measureText(title).width;
+  }
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(maxW, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, tSize, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+function arcPts(cx, cy, R, segs) {
+  const pts = [];
+  for (let k = 0; k <= segs; k++) { const a = TAU * k / segs; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+  return pts;
+}
+function tmonoO(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(10,9,8,.72)'; ctx.lineJoin = 'round';
+  ctx.strokeText(s, x, y);
+  ctx.fillStyle = col || INK3; ctx.fillText(s, x, y);
+}
+function dashLine(ctx, x0, y0, x1, y1, col, w, dash) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.setLineDash(dash || [3, 3]); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); ctx.setLineDash([]);
+}
+function strokePath(ctx, pts, col, w, dash) {
+  if (!pts.length) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.setLineDash(dash || []); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function fillPath(ctx, pts, col) {
+  if (pts.length < 3) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+}
+function clipStroke(ctx, rect, pts, col, w, dash) {
+  ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+  strokePath(ctx, pts, col, w, dash); ctx.restore();
+}
+function clipDot(ctx, rect, x, y, r, col) {
+  if (x < rect.x - 1 || x > rect.x + rect.w + 1 || y < rect.y - 1 || y > rect.y + rect.h + 1) return;
+  dot(ctx, x, y, r, col);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCENES — what goes into the arena (DL: fills, strokes, dots) per mode
+   ═══════════════════════════════════════════════════════════════════════════ */
+const LOOP_SPT = { pts: [], n: 96 };
+function loopScreenPoly() {
+  const pts = [], n = LOOP_SPT.n;
+  for (let k = 0; k <= n; k++) { const a = TAU * k / n; pts.push([kxToX(S.cx + S.r * Math.cos(a)), kyToY(S.cy + S.r * Math.sin(a))]); }
+  LOOP_SPT.pts = pts;
+  return pts;
+}
+const TRIM = [[0, 0, 'Γ', 1], [PI, 0, 'X', 2], [0, PI, 'Y', 3], [PI, PI, 'M', 4]];
+
+function sceneLoop() {
+  const pts = loopScreenPoly();
+  /* the enclosed void — the area the loop never steps on, kept dark */
+  pushFill(pts.slice(0, pts.length - 1), [0.039, 0.035, 0.031, 0.84]);
+  /* the light band of the loop */
+  pushPoly(pts, [0.776, 0.616, 0.42, 0.09], 8.5);
+  pushPoly(pts, [0.776, 0.616, 0.42, 0.30], 2.8);
+  pushPoly(pts, [0.925, 0.906, 0.859, 0.88], 1.05);
+  /* needles — the state vector's turn laid around the loop: angle = tangent + accumulated phase */
+  const NN = 40, nl = Math.max(7, L.mw * 0.038);
+  for (let k = 0; k < NN; k++) {
+    const f = k / NN, a = TAU * f;
+    const bx = kxToX(S.cx + S.r * Math.cos(a)), by = kyToY(S.cy + S.r * Math.sin(a));
+    const ang = a + PI / 2 + loopCumAt(f);
+    const tx = bx + Math.cos(ang) * nl, ty = by - Math.sin(ang) * nl;
+    pushSeg(bx, by, tx, ty, [0.925, 0.906, 0.859, 0.40], 0.9);
+    pushDot(tx, ty, 1.5, [0.925, 0.906, 0.859, 0.55]);
+  }
+  /* beads travelling along the loop */
+  if (S.flow) {
+    const nb = 3;
+    for (let b = 0; b < nb; b++) {
+      for (let k = 0; k < 14; k++) {
+        const a = S.T * 0.5 * S.timeScale + b * TAU / nb - k * 0.05;
+        const x = kxToX(S.cx + S.r * Math.cos(a)), y = kyToY(S.cy + S.r * Math.sin(a));
+        const f = 1 - k / 14;
+        pushDot(x, y, 1.2 + 3.2 * f * f, [0.98, 0.88, 0.66, 0.68 * f * f]);
+      }
+    }
+  }
+  pushDot(kxToX(S.cx), kyToY(S.cy), 1.5, [0.925, 0.906, 0.859, 0.30]);
+}
+
+function sceneChern() {
+  /* mark the time-reversal invariant points where the gap is smallest */
+  for (let k = 0; k < 4; k++) {
+    const tx = TRIM[k][0], ty = TRIM[k][1];
+    const r = Math.abs(FM.m + Math.cos(tx) + Math.cos(ty));
+    const near = clamp01(1 - r / 0.7);
+    if (near > 0.02) {
+      const x = kxToX(tx), y = kyToY(ty);
+      pushDot(x, y, 2.5 + 7 * near, [0.98, 0.90, 0.72, 0.14 + 0.30 * near]);
+      pushDot(x, y, 1.4 + 0.6 * near, [0.99, 0.93, 0.80, 0.85]);
+    }
+  }
+}
+
+function sceneGap() {
+  if (!ED.built) return;
+  const n = ED_NL, M = ED_M;
+  const yE = (E) => L.cy - (E / ED.Emax) * (L.mh * 0.455);
+  const xK = (ky) => L.mx0 + ((ky + PI) / TAU) * L.mw;
+  const gH = ED.gap * 0.5;
+  const ya = yE(gH), yb = yE(-gH);
+  /* the gap — a dark band between the two bands */
+  pushFill([[L.mx0, ya], [L.mx0 + L.mw, ya], [L.mx0 + L.mw, yb], [L.mx0, yb]], [0.039, 0.035, 0.031, 0.88]);
+  /* all levels E_n(ky): bulk slate; in-gap edge states ivory (left) / bronze (right) */
+  for (let q = 0; q < M; q++) {
+    const x = xK(ED.ky[q]), base = q * n;
+    for (let l = 0; l < n; l++) {
+      const idx = base + l, kd = ED.kind[idx], y = yE(ED.E[idx]);
+      if (kd === 0) pushDot(x, y, 1.0, [0.62, 0.64, 0.70, 0.30]);
+      else if (kd === 1) { pushDot(x, y, 4.4, [0.925, 0.906, 0.859, 0.10]); pushDot(x, y, 1.65, [0.94, 0.92, 0.88, 0.96]); }
+      else { pushDot(x, y, 4.4, [0.776, 0.616, 0.42, 0.12]); pushDot(x, y, 1.65, [0.86, 0.70, 0.48, 0.96]); }
+    }
+  }
+  /* the gap edges */
+  pushSeg(L.mx0, ya, L.mx0 + L.mw, ya, [0.776, 0.616, 0.42, 0.42], 1);
+  pushSeg(L.mx0, yb, L.mx0 + L.mw, yb, [0.776, 0.616, 0.42, 0.42], 1);
+  /* the probe: a vertical line at ky and rings around that column's edge states */
+  const xp = xK(S.kyProbe);
+  pushSeg(xp, L.my0, xp, L.my0 + L.mh, [0.925, 0.906, 0.859, 0.24], 1);
+  const qp = kyToQ(S.kyProbe), ns = ED.slots[qp];
+  for (let s = 0; s < ns; s++) {
+    const l = ED.slotIdx[qp * ED_MAXQ + s], kd = ED.kind[qp * n + l];
+    const px = xK(ED.ky[qp]), py = yE(ED.E[qp * n + l]);
+    const col = kd === 1 ? 'rgba(236,231,219,.55)' : 'rgba(198,157,107,.60)';
+    pushPoly(arcPts(px, py, 6.5, 20), kd === 1 ? [0.925, 0.906, 0.859, 0.50] : [0.776, 0.616, 0.42, 0.55], 1);
+  }
+  /* chiral beads running along each edge branch: v_R = −C₁, v_L = +C₁ */
+  const C = chernStep(S.m);
+  if (C !== 0 && S.flow) {
+    const w = 1.1 * S.timeScale;
+    for (let b = 0; b < 2; b++) {
+      /* right edge (bronze) */
+      let kb = -PI + (S.T * w + b * PI) * (-C);
+      let q = kyToQ(kb), done = false;
+      for (let s = 0; s < ED.slots[q]; s++) {
+        const l = ED.slotIdx[q * ED_MAXQ + s];
+        if (ED.kind[q * n + l] === 2) {
+          pushDot(xK(ED.ky[q]), yE(ED.E[q * n + l]), 8.5, [0.96, 0.80, 0.52, 0.26]);
+          pushDot(xK(ED.ky[q]), yE(ED.E[q * n + l]), 2.6, [0.98, 0.86, 0.62, 0.95]);
+          done = true; break;
+        }
+      }
+      /* left edge (ivory) */
+      kb = -PI + (S.T * w + b * PI + 1.3) * C;
+      q = kyToQ(kb);
+      for (let s = 0; s < ED.slots[q]; s++) {
+        const l = ED.slotIdx[q * ED_MAXQ + s];
+        if (ED.kind[q * n + l] === 1) {
+          pushDot(xK(ED.ky[q]), yE(ED.E[q * n + l]), 8.5, [0.92, 0.92, 0.95, 0.24]);
+          pushDot(xK(ED.ky[q]), yE(ED.E[q * n + l]), 2.6, [0.96, 0.95, 0.92, 0.95]);
+          break;
+        }
+      }
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAY — annotations in the arena (shared by WebGL2 #ink and Canvas2D)
+   ═══════════════════════════════════════════════════════════════════════════ */
+function arenaAxis(ctx) {
+  /* kx ticks along the bottom, ky ticks along the left (below the floating chip) */
+  const yb = L.my0 + L.mh - 5;
+  tmonoO(ctx, '−π', L.mx0 + 3, yb, 5.8, INK3, 'left');
+  tmonoO(ctx, '0', L.cx, yb, 5.8, INK3, 'center');
+  tmonoO(ctx, '+π', L.mx0 + L.mw - 3, yb, 5.8, INK3, 'right');
+  tmonoO(ctx, '+π', L.mx0 + 4, L.my0 + 58, 5.8, INK3, 'left');
+  tmonoO(ctx, '0', L.mx0 + 4, L.cy + 3, 5.8, INK3, 'left');
+  tmonoO(ctx, '−π', L.mx0 + 4, L.my0 + L.mh - 17, 5.8, INK3, 'left');
+}
+function trimLabels(ctx) {
+  if (L.sz < 220) return;
+  for (let k = 0; k < 4; k++) {
+    const tx = TRIM[k][0], ty = TRIM[k][1], nm = TRIM[k][2];
+    const x = kxToX(tx), y = kyToY(ty);
+    hline(ctx, x - 3, y, x + 3, y, 'rgba(236,231,219,.28)', 1);
+    hline(ctx, x, y - 3, x, y + 3, 'rgba(236,231,219,.28)', 1);
+    if (k === 0) tmonoO(ctx, nm, x + 5, y - 4, 6.4, 'rgba(236,231,219,.55)', 'left');
+    else if (k === 1 || k === 3) tmonoO(ctx, nm, x - 5, y - 4, 6.4, 'rgba(236,231,219,.55)', 'right');
+    else tmonoO(ctx, nm, x + 5, y + 10, 6.4, 'rgba(236,231,219,.55)', 'left');
+  }
+}
+
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'loop') {
+    trimLabels(ctx);
+    arenaAxis(ctx);
+    const title = tiny
+      ? ('LOOP · γ ' + signed(LP.gamma, 2) + ' · r ' + (S.r / PI).toFixed(2) + 'π')
+      : ('ENCLOSED LOOP · m ' + minus(S.m, 2) + ' · r ' + (S.r / PI).toFixed(2) + 'π · γ(C) ' + signed(LP.gamma, 3) +
+        ' rad (' + signed(LP.gamma / DEG, 1) + '°) · 안쪽 ' + fmtInt(LP.np) + ' 플라켓');
+    const sub = small ? null : '고리 안쪽을 끌어 옮기고, 고리 가장자리를 끌어 크기를 바꾼다 · 주 슬라이더 = 반지름';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  } else if (S.mode === 'chern') {
+    if (S.flash > 0.002) {
+      ctx.fillStyle = 'rgba(236,231,219,' + (0.20 * S.flash).toFixed(3) + ')';
+      ctx.fillRect(L.sx, L.sy, L.sz, L.sz);
+    }
+    trimLabels(ctx);
+    arenaAxis(ctx);
+    const gap = FM.gap, closed = gap <= GAP_OPEN;
+    const cTxt = closed ? '—' : String(FM.C);
+    /* the integer, large, in the corner */
+    const fs = clamp(L.sz * 0.085, 14, 26);
+    ctx.save();
+    ctx.font = '300 ' + fs + 'px ' + SANS; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(10,9,8,.72)'; ctx.lineJoin = 'round';
+    const big = 'C₁ = ' + (closed ? '—' : (FM.C >= 0 ? '+' : '−') + Math.abs(FM.C));
+    ctx.strokeText(big, L.mx0 + 11, L.my0 + L.mh - 56);
+    ctx.fillStyle = closed ? BRONZE : INK1; ctx.fillText(big, L.mx0 + 11, L.my0 + L.mh - 56);
+    ctx.restore();
+    const l2 = closed ? 'Δ_gap → 0 · 띠가 닫혔다' : ('Δ_gap ' + gap.toFixed(2) + ' · Σ φ / 2π = ' + minus(FM.sum / TAU, 4) + ' (FHS ' + FG + '×' + FG + ')');
+    tmonoO(ctx, l2, L.mx0 + 11, L.my0 + L.mh - 34, 6.2, closed ? 'rgba(198,157,107,.95)' : INK3, 'left');
+    const title = tiny
+      ? ('CHERN · C₁ ' + cTxt + ' · Δ ' + gap.toFixed(2))
+      : ('CHERN STAIRCASE · m ' + minus(FM.m, 2) + ' · C₁ ' + cTxt + ' · Δ_gap ' + gap.toFixed(2) +
+        (S.jitter ? ' ± ' + JIT_AMP : '') + ' · FHS Σφ/2π ' + minus(FM.sum / TAU, 4));
+    const sub = small ? null : '가로로 끌어 m 을 움직인다 · 주 슬라이더 = MASS m · 틈이 닫힐 때만 정수가 뛴다';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  } else {
+    /* GAP & EDGE spectrum axes */
+    tmonoO(ctx, '+' + ED.Emax.toFixed(1), L.mx0 + 4, L.my0 + 58, 5.8, INK3, 'left');
+    tmonoO(ctx, '0', L.mx0 + 4, L.cy + 3, 5.8, INK3, 'left');
+    tmonoO(ctx, '−' + ED.Emax.toFixed(1), L.mx0 + 4, L.my0 + L.mh - 24, 5.8, INK3, 'left');
+    const yb = L.my0 + L.mh - 5;
+    tmonoO(ctx, '−π', L.mx0 + 18, yb, 5.8, INK3, 'left');
+    tmonoO(ctx, '−π/2', L.mx0 + L.mw * 0.25, yb, 5.8, INK3, 'center');
+    tmonoO(ctx, '0', L.cx, yb, 5.8, INK3, 'center');
+    tmonoO(ctx, '+π/2', L.mx0 + L.mw * 0.75, yb, 5.8, INK3, 'center');
+    tmonoO(ctx, '+π', L.mx0 + L.mw - 3, yb, 5.8, INK3, 'right');
+    /* the gap band label */
+    const gH = ED.gap * 0.5, bandPx = (ED.gap / ED.Emax) * L.mh * 0.455 * 2;
+    if (bandPx > 14) {
+      const Cc = chernStep(S.m);
+      const gx = Cc < 0 ? L.mx0 + L.mw * 0.10 : L.cx;
+      tmonoO(ctx, 'GAP  Δ ' + ED.gap.toFixed(2), gx, L.cy + 2.5, 7.2, 'rgba(198,157,107,.85)', Cc < 0 ? 'left' : 'center');
+    }
+    const noEdge = ED.edgeCount === 0;
+    const title = tiny
+      ? ('GAP · m ' + minus(S.m, 2) + ' · Δ ' + ED.gap.toFixed(2) + (noEdge ? ' · 가장자리 없음' : ' · 가장자리 ' + ED.edgeCount))
+      : ('GAP & EDGE · m ' + minus(S.m, 2) + ' · Δ_gap ' + ED.gap.toFixed(2) + ' · 가장자리 상태 ' + ED.edgeCount +
+        (noEdge ? ' (틈이 비었다)' : ' · v_R = ' + (chernStep(S.m) ? signed(-chernStep(S.m), 0) : '—')) + ' · N ' + ED_N + ' × ky ' + ED_M);
+    const sub = small ? null : '무대를 끌어 ky 를 정한다 · 주 슬라이더 = MASS m · 상아 = 왼쪽 가장자리, 청동 = 오른쪽 가장자리';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  }
+
+  if (S.msgT > 0 && S.msg) {
+    const a = clamp01(S.msgT * 1.6);
+    tmonoO(ctx, S.msg, L.cx, L.my0 + L.mh - 32, 6.8, 'rgba(236,231,219,' + (0.88 * a).toFixed(2) + ')', 'center');
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PANELS
+   ═══════════════════════════════════════════════════════════════════════════ */
+function drawRows(ctx, x, y, w, rows, h) {
+  const n = rows.length, rowH = Math.min(16, h / Math.max(1, n));
+  for (let i = 0; i < n; i++) {
+    const yy = y + i * rowH;
+    tmono(ctx, rows[i][0], x, yy, 6.1, rows[i][2] || INK3, 'left');
+    tmono(ctx, rows[i][1], x + w, yy, 6.1, rows[i][3] || INK2, 'right');
+  }
+}
+
+/* ── LOOP · 1 — STATE VECTOR TURN: the phase gathered along the loop, s = 0 … 1 */
+function panelTurn(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'STATE VECTOR TURN', 'γ ' + signed(LP.gamma, 2) + ' rad');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 1 };
+  if (p.h < 20) return;
+  let mAbs = 0.4;
+  const cum = LP.cum;
+  for (let i = 0; i <= LOOP_M; i++) { const a = Math.abs(cum[i]); if (a > mAbs) mAbs = a; }
+  const ym = Math.max(0.5, Math.ceil(mAbs * 1.15 * 2) / 2);
+  if (compact) {
+    tmono(ctx, 'γ ' + signed(LP.gamma, 2) + ' rad · ΣF ' + signed(LP.sum, 2) + ' · 안쪽 ' + fmtInt(LP.np) + ' 플라켓 · 넓이 ' + (LP.area * 100).toFixed(1) + '%', p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    const qc = { x: p.x + 1, y: p.y + 14, w: p.w - 2, h: Math.max(12, p.h - 16) };
+    if (qc.h < 12) return;
+    const midc = qc.y + qc.h / 2;
+    hline(ctx, qc.x, midc, qc.x + qc.w, midc, HAIR_S, 1);
+    const PXc = (f) => qc.x + f * qc.w, PYc = (v) => midc - (v / ym) * (qc.h / 2);
+    dashLine(ctx, qc.x, PYc(clamp(LP.pathTotal, -ym, ym)), qc.x + qc.w, PYc(clamp(LP.pathTotal, -ym, ym)), 'rgba(198,157,107,.55)', 1, [4, 2.5]);
+    const pcs = [];
+    for (let i = 0; i <= LOOP_M; i++) pcs.push([PXc(i / LOOP_M), PYc(cum[i])]);
+    clipStroke(ctx, qc, pcs, 'rgba(236,231,219,.94)', 1.2);
+    clipDot(ctx, qc, PXc(1), PYc(cum[LOOP_M]), 2.0, 'rgba(198,157,107,.98)');
+    return;
+  }
+  const plotW = Math.min(p.w * 0.56, 210);
+  const q = { x: p.x + 20, y: p.y + 9, w: plotW - 24, h: p.h - 26 };
+  if (q.h < 16 || q.w < 30) return;
+  const mid = q.y + q.h / 2;
+  const PX = (f) => q.x + f * q.w;
+  const PY = (v) => mid - (v / ym) * (q.h / 2);
+  hline(ctx, q.x, mid, q.x + q.w, mid, HAIR_S, 1);
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x, q.y + q.h, HAIR_S, 1);
+  tmono(ctx, '+' + ym.toFixed(1), q.x - 2, q.y + 5, 5.4, INK4, 'right');
+  tmono(ctx, '0', q.x - 2, mid + 2, 5.4, INK4, 'right');
+  tmono(ctx, '−' + ym.toFixed(1), q.x - 2, q.y + q.h + 1, 5.4, INK4, 'right');
+  tmono(ctx, 's = 0', q.x, q.y + q.h + 10, 5.4, INK4, 'left');
+  tmono(ctx, '고리를 한 바퀴', q.x + q.w, q.y + q.h + 10, 5.4, INK4, 'right');
+  /* the prediction line at the gathered phase and the accumulated curve */
+  const yg = PY(clamp(LP.pathTotal, -ym, ym));
+  dashLine(ctx, q.x, yg, q.x + q.w, yg, 'rgba(198,157,107,.60)', 1, [4, 2.5]);
+  tmono(ctx, 'Σ', q.x + q.w - 1, yg - 3, 5.6, 'rgba(198,157,107,.9)', 'right');
+  const pts = [];
+  for (let i = 0; i <= LOOP_M; i++) pts.push([PX(i / LOOP_M), PY(cum[i])]);
+  clipStroke(ctx, { x: q.x, y: q.y - 1, w: q.w, h: q.h + 2 }, pts, 'rgba(236,231,219,.94)', 1.2);
+  clipDot(ctx, { x: q.x, y: q.y - 1, w: q.w, h: q.h + 2 }, PX(1), PY(cum[LOOP_M]), 2.0, 'rgba(198,157,107,.98)');
+  clipDot(ctx, { x: q.x, y: q.y - 1, w: q.w, h: q.h + 2 }, PX(0.0005), PY(0), 1.6, 'rgba(236,231,219,.95)');
+  const tx = p.x + plotW + 8, tw = p.x + p.w - tx;
+  drawRows(ctx, tx, p.y + 8, tw, [
+    ['γ(C) (rad)', signed(LP.gamma, 3), INK1, BRONZE],
+    ['γ(C) (도)', signed(LP.gamma / DEG, 1) + '°', INK1, BRONZE],
+    ['Σ F Δk² (감기 전)', signed(LP.sum, 3) + ' rad'],
+    ['안쪽 플라켓', fmtInt(LP.np)],
+    ['반지름', (S.r / PI).toFixed(2) + 'π'],
+    ['안쪽 넓이', (LP.area * 100).toFixed(1) + '%']
+  ], p.h - 6);
+}
+
+/* ── LOOP · 2 — PHASE DIAL γ: the needle on a circle, and the numbers beside it */
+function panelDial(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'PHASE DIAL γ', 'FHS · 96×96');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 1 };
+  if (p.h < 24) return;
+  const R = Math.max(12, Math.min(p.h * 0.5 - 9, 52));
+  const cx = p.x + R + 8, cy = p.y + p.h * 0.5;
+  /* ring + ticks */
+  strokePath(ctx, arcPts(cx, cy, R, 64), 'rgba(236,231,219,.22)', 1);
+  for (let k = 0; k < 16; k++) {
+    const a = k * TAU / 16, c = Math.cos(a), s = Math.sin(a), rr = (k % 4 === 0) ? 6 : 3;
+    hline(ctx, cx + c * (R - rr), cy + s * (R - rr), cx + c * R, cy + s * R, k % 4 === 0 ? 'rgba(236,231,219,.42)' : 'rgba(236,231,219,.20)', 1);
+  }
+  if (p.h > 90) {
+    tmono(ctx, '0', cx + R + 4, cy + 2.5, 5.2, INK4, 'left');
+    tmono(ctx, '+π/2', cx, cy - R - 3, 5.2, INK4, 'center');
+    tmono(ctx, '±π', cx - R - 4, cy + 2.5, 5.2, INK4, 'right');
+    tmono(ctx, '−π/2', cx, cy + R + 8, 5.2, INK4, 'center');
+  }
+  /* the arc from 0 to −γ (screen y is down) */
+  if (Math.abs(LP.gamma) > 1e-4) {
+    const a1 = -LP.gamma, ptA = [];
+    for (let k = 0; k <= 28; k++) { const a = a1 * k / 28; ptA.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+    strokePath(ctx, ptA, 'rgba(198,157,107,.85)', 1.6);
+  }
+  /* the needle */
+  const an = -LP.gamma;
+  hline(ctx, cx, cy, cx + Math.cos(an) * R * 0.86, cy + Math.sin(an) * R * 0.86, 'rgba(236,231,219,.95)', 1.4);
+  dot(ctx, cx, cy, 2.2, 'rgba(198,157,107,.95)');
+  const tx = cx + R + 26, tw = p.x + p.w - tx;
+  if (tw > 90) {
+    const val = signed(LP.gamma, 2);
+    tserif(ctx, val, tx, p.y + 22, 17, 'rgba(236,231,219,.96)', 'left');
+    ctx.font = '400 17px ' + SERIF;
+    const wv = ctx.measureText(val).width;
+    tmono(ctx, 'rad', tx + wv + 4, p.y + 22, 7, INK3, 'left');
+    drawRows(ctx, tx, p.y + 32, tw, [
+      ['γ mod 2π', signed(LP.gamma, 3) + ' rad', INK1, BRONZE],
+      ['각도', signed(LP.gamma / DEG, 1) + '°', INK1, BRONZE],
+      ['감기 전 ΣF', signed(LP.sum, 3) + ' rad'],
+      ['γ/π', signed(LP.gamma / PI, 3) + ' π']
+    ], p.h - 34);
+  } else {
+    tmono(ctx, 'γ ' + signed(LP.gamma, 2) + ' rad · ' + signed(LP.gamma / DEG, 0) + '°', cx, cy + R + 20, 6.2, INK1, 'center');
+  }
+}
+
+/* ── CHERN · 1 — CHERN STAIRCASE C₁(m) */
+function panelStair(ctx, r) {
+  const compact = r.h < 150;
+  const mEff = FM.m;
+  const closed = FM.gap <= GAP_OPEN;
+  const Cdisp = closed ? '—' : (FM.C >= 0 ? '+' + FM.C : '−' + Math.abs(FM.C));
+  const in0 = panelHead(ctx, r, 'CHERN STAIRCASE  C₁(m)', 'C₁ ' + Cdisp);
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 1 };
+  if (p.h < 20) return;
+  const MX = (m) => (m - M_MIN) / (M_MAX - M_MIN);
+  if (compact) {
+    tmono(ctx, 'C₁ ' + Cdisp + ' · m ' + minus(mEff, 2) + ' · Δ ' + FM.gap.toFixed(2) + ' · 상전이 m = −2, 0, +2', p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    const qc = { x: p.x + 1, y: p.y + 14, w: p.w - 2, h: Math.max(12, p.h - 17) };
+    if (qc.h < 12) return;
+    const YCc = (c) => qc.y + qc.h * (0.5 - c * 0.30);
+    const MXc = (m) => (m - M_MIN) / (M_MAX - M_MIN);
+    const stc = [[-3.5, 0], [-2, 0], [0, -1], [2, 1], [3.5, 0]];
+    for (let k = 0; k < stc.length - 1; k++) hline(ctx, qc.x + MXc(stc[k][0]) * qc.w, YCc(stc[k][1]), qc.x + MXc(stc[k + 1][0]) * qc.w, YCc(stc[k][1]), 'rgba(236,231,219,.9)', 1.2);
+    for (const mv of [-2, 0, 2]) {
+      const x = qc.x + MXc(mv) * qc.w;
+      dashLine(ctx, x, YCc(chernStep(mv - 0.01)), x, YCc(chernStep(mv + 0.01)), 'rgba(198,157,107,.85)', 1, [2, 2]);
+    }
+    const cNowc = isFinite(FM.C) ? FM.C : (isFinite(CH.lastC) ? CH.lastC : 0);
+    dot(ctx, qc.x + MXc(clamp(mEff, M_MIN, M_MAX)) * qc.w, YCc(cNowc), 2.4, 'rgba(236,231,219,.98)');
+    return;
+  }
+  const plotW = Math.min(p.w * 0.60, 230);
+  const q = { x: p.x + 16, y: p.y + 10, w: plotW - 20, h: p.h - 30 };
+  if (q.h < 16 || q.w < 40) return;
+  const YC = (c) => q.y + q.h * (0.5 - c * 0.30);
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x, q.y + q.h, HAIR_S, 1);
+  for (const c of [1, 0, -1]) tmono(ctx, c > 0 ? '+1' : (c < 0 ? '−1' : '0'), q.x - 3, YC(c) + 2, 5.4, INK4, 'right');
+  for (const mv of [-2, 0, 2]) {
+    const x = q.x + MX(mv) * q.w;
+    dashLine(ctx, x, q.y, x, q.y + q.h, HAIR_S, 1, [2, 3]);
+    tmono(ctx, mv > 0 ? '+2' : (mv < 0 ? '−2' : '0'), x, q.y + q.h + 10, 5.4, INK4, 'center');
+  }
+  tmono(ctx, 'm', q.x + q.w, q.y + q.h + 10, 5.4, INK4, 'right');
+  /* the staircase 0 → −1 → +1 → 0 with jumps at −2, 0, +2 */
+  const stepH = [[-3.5, 0], [-2, 0], [0, -1], [2, 1], [3.5, 0]];
+  for (let k = 0; k < stepH.length - 1; k++) {
+    const a = q.x + MX(stepH[k][0]) * q.w, b = q.x + MX(stepH[k + 1][0]) * q.w, y = YC(stepH[k][1]);
+    hline(ctx, a, y, b, y, 'rgba(236,231,219,.92)', 1.3);
+  }
+  for (const mv of [-2, 0, 2]) {
+    const x = q.x + MX(mv) * q.w;
+    dashLine(ctx, x, YC(chernStep(mv - 0.01)), x, YC(chernStep(mv + 0.01)), 'rgba(198,157,107,.85)', 1, [2, 2]);
+    dot(ctx, x, YC(chernStep(mv - 0.01)), 1.5, 'rgba(198,157,107,.9)');
+    dot(ctx, x, YC(chernStep(mv + 0.01)), 1.5, 'rgba(198,157,107,.9)');
+  }
+  /* the current m */
+  const xm = q.x + MX(clamp(mEff, M_MIN, M_MAX)) * q.w;
+  const cNow = isFinite(FM.C) ? FM.C : (isFinite(CH.lastC) ? CH.lastC : 0);
+  hline(ctx, xm, q.y, xm, q.y + q.h, 'rgba(236,231,219,.42)', 1);
+  dot(ctx, xm, YC(cNow), 2.6, 'rgba(236,231,219,.98)');
+  if (S.jitter) {
+    const xa = q.x + MX(clamp(mEff - JIT_AMP, M_MIN, M_MAX)) * q.w, xb = q.x + MX(clamp(mEff + JIT_AMP, M_MIN, M_MAX)) * q.w;
+    hline(ctx, xa, q.y, xa, q.y + q.h, 'rgba(198,157,107,.35)', 1);
+    hline(ctx, xb, q.y, xb, q.y + q.h, 'rgba(198,157,107,.35)', 1);
+  }
+  const tx = p.x + plotW + 8, tw = p.x + p.w - tx;
+  drawRows(ctx, tx, p.y + 8, tw, [
+    ['C₁ (아래 찬 띠)', Cdisp, INK1, BRONZE],
+    ['C₁ (위 빈 띠)', closed ? '—' : (FM.C === 0 ? '0' : (FM.C > 0 ? '−' + FM.C : '+' + Math.abs(FM.C))), INK1, BRONZE],
+    ['Δ_gap', FM.gap.toFixed(2)],
+    ['m', minus(mEff, 2)],
+    ['FHS Σφ/2π', closed ? '—' : minus(FM.sum / TAU, 4)],
+    ['격자', FG + ' × ' + FG]
+  ], p.h - 6);
+}
+
+/* ── gap function Δ(m) = 2 min(|m+2|, |m|, |m−2|) — shared by CHERN · 2 and GAP · 1 */
+function panelGapCurve(ctx, r) {
+  const compact = r.h < 150;
+  const inGapMode = S.mode === 'gap';
+  const mEff = inGapMode ? S.m : FM.m;
+  const dlt = qwzGap(mEff);
+  const in0 = panelHead(ctx, r, 'BAND GAP  Δ_gap(m)', 'Δ ' + dlt.toFixed(2));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 1 };
+  if (p.h < 20) return;
+  if (compact) {
+    tmono(ctx, 'Δ_gap ' + dlt.toFixed(2) + ' · m ' + minus(mEff, 2) + (inGapMode ? (' · 가장자리 ' + ED.edgeCount) : (' · C₁ ' + (isFinite(FM.C) ? cSign(FM.C) : '—'))), p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    const qc = { x: p.x + 1, y: p.y + 14, w: p.w - 2, h: Math.max(12, p.h - 17) };
+    if (qc.h < 12) return;
+    const YMc = 3.2, PXmc = (m) => qc.x + (m - M_MIN) / (M_MAX - M_MIN) * qc.w, PYDc = (d) => qc.y + qc.h - clamp01(d / YMc) * qc.h;
+    hline(ctx, qc.x, qc.y + qc.h, qc.x + qc.w, qc.y + qc.h, HAIR, 1);
+    const pcg = [];
+    for (let k = 0; k <= 120; k++) { const m = M_MIN + (M_MAX - M_MIN) * k / 120; pcg.push([PXmc(m), PYDc(qwzGap(m))]); }
+    clipStroke(ctx, qc, pcg, 'rgba(236,231,219,.92)', 1.2);
+    for (const mv of [-2, 0, 2]) dot(ctx, PXmc(mv), PYDc(0), 1.7, 'rgba(198,157,107,.95)');
+    dot(ctx, PXmc(clamp(mEff, M_MIN, M_MAX)), PYDc(dlt), 2.4, 'rgba(236,231,219,.98)');
+    return;
+  }
+  const plotW = Math.min(p.w * 0.60, 230);
+  const q = { x: p.x + 20, y: p.y + 9, w: plotW - 24, h: p.h - 26 };
+  if (q.h < 16 || q.w < 40) return;
+  const YM = 3.2;
+  const PXm = (m) => q.x + (m - M_MIN) / (M_MAX - M_MIN) * q.w;
+  const PYD = (d) => q.y + q.h - clamp01(d / YM) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x, q.y + q.h, HAIR_S, 1);
+  for (const d of [0, 1, 2, 3]) {
+    const y = PYD(d);
+    if (d > 0) dashLine(ctx, q.x, y, q.x + q.w, y, HAIR_S, 1, [2, 3]);
+    tmono(ctx, String(d), q.x - 3, y + 2, 5.4, INK4, 'right');
+  }
+  for (const mv of [-2, 0, 2]) {
+    const x = PXm(mv);
+    dashLine(ctx, x, q.y, x, q.y + q.h, HAIR_S, 1, [2, 3]);
+    tmono(ctx, mv > 0 ? '+2' : (mv < 0 ? '−2' : '0'), x, q.y + q.h + 10, 5.4, INK4, 'center');
+  }
+  tmono(ctx, 'm', q.x + q.w, q.y + q.h + 10, 5.4, INK4, 'right');
+  const pts = [];
+  for (let k = 0; k <= 140; k++) { const m = M_MIN + (M_MAX - M_MIN) * k / 140; pts.push([PXm(m), PYD(qwzGap(m))]); }
+  clipStroke(ctx, { x: q.x, y: q.y, w: q.w, h: q.h }, pts, 'rgba(236,231,219,.92)', 1.25);
+  for (const mv of [-2, 0, 2]) dot(ctx, PXm(mv), PYD(0), 1.8, 'rgba(198,157,107,.95)');
+  const xm = PXm(clamp(mEff, M_MIN, M_MAX));
+  hline(ctx, xm, q.y, xm, q.y + q.h, 'rgba(236,231,219,.42)', 1);
+  dot(ctx, xm, PYD(dlt), 2.6, 'rgba(236,231,219,.98)');
+  if (inGapMode) tmono(ctx, '|m| < 2 · 가장자리 흐름', PXm(-1), q.y + 8, 5.4, 'rgba(198,157,107,.80)', 'center');
+  const dNom = qwzGap(S.m);
+  const tx = p.x + plotW + 8, tw = p.x + p.w - tx;
+  const rows = inGapMode ? [
+    ['Δ_gap', dlt.toFixed(2), INK1, BRONZE],
+    ['m', minus(mEff, 2)],
+    ['C₁', (chernStep(mEff) > 0 ? '+1' : (chernStep(mEff) < 0 ? '−1' : '0')), INK1, BRONZE],
+    ['가장자리 상태', String(ED.edgeCount)],
+    ['Δ = 0 되는 곳', '−2, 0, +2']
+  ] : [
+    ['Δ_gap', dlt.toFixed(2), INK1, BRONZE],
+    ['m', minus(mEff, 2)],
+    ['Δt (흔들림)', (S.jitter ? signed(dlt - dNom, 3) : '—')],
+    ['C₁', isFinite(FM.C) ? cSign(FM.C) : '—'],
+    ['Δ = 0 되는 곳', '−2, 0, +2']
+  ];
+  drawRows(ctx, tx, p.y + 8, tw, rows, p.h - 6);
+}
+
+/* ── GAP · 2 — EDGE LOCALIZATION |ψ(x)|² at the probe ky (log scale) */
+function panelLocal(ctx, r) {
+  const compact = r.h < 150;
+  const q = kyToQ(S.kyProbe), ns = ED.slots[q];
+  const in0 = panelHead(ctx, r, 'EDGE LOCALIZATION  |ψ(x)|²', 'ky ' + max3(ED.ky[q]));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 1 };
+  if (p.h < 20) return;
+  if (compact) {
+    if (!ns) { tmono(ctx, 'ky ' + max3(ED.ky[q]) + ' — 틈 안에 가장자리 상태가 없다', p.x + 1, p.y + 9, 6.0, INK3, 'left'); return; }
+    let s = 'ky ' + max3(ED.ky[q]);
+    for (let k = 0; k < ns; k++) { const l = ED.slotIdx[q * ED_MAXQ + k]; s += ' · ' + (ED.kind[q * ED_NL + l] === 1 ? 'L ' : 'R ') + signed(ED.E[q * ED_NL + l], 2); }
+    tmono(ctx, s, p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    const qc = { x: p.x + 1, y: p.y + 14, w: p.w - 2, h: Math.max(12, p.h - 17) };
+    if (qc.h < 12) return;
+    const XLc = (x) => qc.x + (x / (ED_N - 1)) * qc.w;
+    const YLc = (v) => qc.y + qc.h - clamp01((Math.log10(Math.max(v, 1e-4)) + 4) / 4) * qc.h;
+    for (let k = 0; k < ns; k++) {
+      const l = ED.slotIdx[q * ED_MAXQ + k], kd = ED.kind[q * ED_NL + l];
+      const off = (q * ED_MAXQ + k) * ED_N, col = kd === 1 ? 'rgba(236,231,219,.94)' : 'rgba(198,157,107,.94)';
+      const pts = [];
+      for (let x = 0; x < ED_N; x++) pts.push([XLc(x), YLc(ED.dens[off + x])]);
+      clipStroke(ctx, qc, pts, col, 1.1);
+    }
+    return;
+  }
+  const plotW = Math.min(p.w * 0.60, 230);
+  const qp = { x: p.x + 22, y: p.y + 9, w: plotW - 26, h: p.h - 26 };
+  if (qp.h < 16 || qp.w < 40) return;
+  const XL = (x) => qp.x + (x / (ED_N - 1)) * qp.w;
+  const YL = (v) => qp.y + qp.h - clamp01((Math.log10(Math.max(v, 1e-4)) + 4) / 4) * qp.h;
+  hline(ctx, qp.x, qp.y + qp.h, qp.x + qp.w, qp.y + qp.h, HAIR, 1);
+  hline(ctx, qp.x, qp.y, qp.x, qp.y + qp.h, HAIR_S, 1);
+  for (const d of [0, -2, -4]) {
+    const y = YL(Math.pow(10, d));
+    if (d > -4) dashLine(ctx, qp.x, y, qp.x + qp.w, y, HAIR_S, 1, [2, 3]);
+    tmono(ctx, d === 0 ? '1' : '10' + sup(d), qp.x - 3, y + 2, 5.4, INK4, 'right');
+  }
+  tmono(ctx, 'x = 0', qp.x, qp.y + qp.h + 10, 5.4, INK4, 'left');
+  tmono(ctx, String(ED_N - 1), qp.x + qp.w, qp.y + qp.h + 10, 5.4, INK4, 'right');
+  if (!ns) {
+    tmono(ctx, '이 ky 에는 가장자리 상태가 없다', qp.x + qp.w * 0.5, qp.y + qp.h * 0.5, 6.2, INK3, 'center');
+  } else {
+    for (let k = 0; k < ns; k++) {
+      const l = ED.slotIdx[q * ED_MAXQ + k], kd = ED.kind[q * ED_NL + l];
+      const off = (q * ED_MAXQ + k) * ED_N, col = kd === 1 ? 'rgba(236,231,219,.94)' : 'rgba(198,157,107,.94)';
+      const pts = [];
+      for (let x = 0; x < ED_N; x++) pts.push([XL(x), YL(ED.dens[off + x])]);
+      clipStroke(ctx, qp, pts, col, 1.1);
+      for (let x = 0; x < ED_N; x++) clipDot(ctx, qp, XL(x), YL(ED.dens[off + x]), 1.2, col);
+    }
+  }
+  const tx = p.x + plotW + 8, tw = p.x + p.w - tx;
+  const rows = [];
+  for (let k = 0; k < ns && k < 2; k++) {
+    const l = ED.slotIdx[q * ED_MAXQ + k], kd = ED.kind[q * ED_NL + l];
+    const off = (q * ED_MAXQ + k) * ED_N;
+    /* decay length from the outer 4 sites */
+    let xi = 0;
+    if (kd === 1) { const r1 = Math.log(Math.max(ED.dens[off + 1], 1e-9) / Math.max(ED.dens[off], 1e-9)); xi = r1 < -0.05 ? -1 / r1 : 0; }
+    else { const r1 = Math.log(Math.max(ED.dens[off + ED_N - 2], 1e-9) / Math.max(ED.dens[off + ED_N - 1], 1e-9)); xi = r1 < -0.05 ? -1 / r1 : 0; }
+    rows.push([kd === 1 ? '왼쪽 가장자리 · 상아' : '오른쪽 가장자리 · 청동', (kd === 1 ? 'L ' : 'R ') + signed(ED.E[q * ED_NL + l], 3), kd === 1 ? INK1 : 'rgba(198,157,107,.92)', kd === 1 ? INK1 : BRONZE]);
+    rows.push(['  ξ (감쇠 길이)', xi.toFixed(2) + ' 칸']);
+  }
+  if (!ns) rows.push(['상태', '없음 — 틈이 비었다']);
+  rows.push(['m', minus(ED.m, 2)]);
+  rows.push(['Δ_gap', ED.gap.toFixed(2)]);
+  drawRows(ctx, tx, p.y + 8, tw, rows, p.h - 6);
+}
+function max3(v) { return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2); }
+
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'turn') panelTurn(ctx, p);
+  else if (p.kind === 'dial') panelDial(ctx, p);
+  else if (p.kind === 'stair') panelStair(ctx, p);
+  else if (p.kind === 'gapcurve') panelGapCurve(ctx, p);
+  else if (p.kind === 'local') panelLocal(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (기본 꺼짐)
+   두 띠의 간격 Δ 가 낮은 드론의 박자를 정하고, γ(C) 가 한 목소리의 디튠을,
+   천 수가 뛰는 순간이 한 번의 북소리를 낸다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null, gVoice = null, gVoiceG = null;
+  let pulsePhase = 0, lastBeat = -1, detuneCents = 0, beatHz = 0.5;
+  const voices = [];
+  const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    /* the one voice whose detune follows γ(C) */
+    gVoice = ac.createOscillator(); gVoice.type = 'triangle'; gVoice.frequency.value = 220.0; gVoice.detune.value = 0;
+    gVoiceG = ac.createGain(); gVoiceG.gain.value = 0;
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = 0; gVoice.connect(gVoiceG); gVoiceG.connect(p); p.connect(master); }
+    else { gVoice.connect(gVoiceG); gVoiceG.connect(master); }
+    { const rs = ac.createGain(); rs.gain.value = 0.45; gVoiceG.connect(rs); rs.connect(revIn); }
+    gVoice.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      src.connect(bp); bp.connect(dest); dest.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function bell(vol, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    blip(523.25, vol || 0.04, 1.8, 'sine', pan || 0);
+    blip(784.0, (vol || 0.04) * 0.6, 1.5, 'sine', (pan || 0) + 0.15, 0.03);
+    blip(1046.5, (vol || 0.04) * 0.35, 1.2, 'sine', (pan || 0) - 0.15, 0.06);
+  }
+  /* a drum for the moment the integer jumps: a low head + a short skin */
+  function drum(vol) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, v = vol == null ? 1 : vol;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(96, t0); o.frequency.exponentialRampToValueAtTime(40, t0 + 0.26);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.30 * v, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+      o.connect(g); g.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.35; g.connect(rs); rs.connect(revIn);
+      o.start(t0); o.stop(t0 + 0.55);
+      const src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 340; bp.Q.value = 0.7;
+      const g2 = ac.createGain(); g2.gain.setValueAtTime(0.09 * v, t0); g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+      src.connect(bp); bp.connect(g2); g2.connect(master); src.start(t0); src.stop(t0 + 0.14);
+    } catch (e) {}
+  }
+  function probeEdgeE() {
+    if (!ED.built) return 0;
+    const q = kyToQ(S.kyProbe);
+    if (!ED.slots[q]) return 0;
+    return ED.E[q * ED_NL + ED.slotIdx[q * ED_MAXQ]];
+  }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.028, drone = 0.045, gap = 2;
+      if (S.mode === 'loop') {
+        gap = qwzGap(S.m);
+        const g = clamp01(Math.abs(LP.gamma) / PI);
+        freqs[0] = 98.0; freqs[1] = 146.83; freqs[2] = 196.0; freqs[3] = 293.66;
+        freqs[4] = 392.0; freqs[5] = 587.33; freqs[6] = 783.99; freqs[7] = 1174.66;
+        gains[0] = 0.046; gains[1] = 0.022 + 0.010 * g; gains[2] = 0.014 + 0.022 * g; gains[3] = 0.008 + 0.018 * g;
+        gains[4] = 0.005 + 0.014 * g; gains[5] = 0.004 + 0.012 * g * g; gains[6] = 0.002 + 0.008 * g * g; gains[7] = 0.002 + 0.006 * g * g;
+        pad = 0.026 + 0.020 * g; detuneCents = (LP.gamma / PI) * 60;
+      } else if (S.mode === 'chern') {
+        gap = FM.gap;
+        const C = isFinite(FM.C) ? FM.C : 0;
+        const hot = clamp01(1 / (0.35 + gap));
+        freqs[0] = 98.0; freqs[1] = 130.81; freqs[2] = 164.81; freqs[3] = 220.0;
+        freqs[4] = 293.66; freqs[5] = 440.0; freqs[6] = 587.33; freqs[7] = 880.0;
+        gains[0] = 0.046; gains[1] = 0.020 + 0.008 * hot; gains[2] = 0.012 + 0.016 * hot; gains[3] = 0.006 + 0.014 * hot;
+        gains[4] = 0.004 + 0.012 * hot; gains[5] = 0.003 + 0.010 * hot * hot; gains[6] = 0.002 + 0.006 * hot; gains[7] = 0.001 + 0.004 * hot;
+        pad = 0.024 + 0.026 * hot; detuneCents = C * 45;
+      } else {
+        gap = ED.gap;
+        const e = probeEdgeE();
+        const k = clamp01(Math.abs(e) / 1.2);
+        freqs[0] = 110.0; freqs[1] = 164.81; freqs[2] = 220.0; freqs[3] = 277.18;
+        freqs[4] = 329.63; freqs[5] = 440.0; freqs[6] = 554.37; freqs[7] = 659.25;
+        gains[0] = 0.046; gains[1] = 0.018 + 0.006 * k; gains[2] = 0.012 + 0.012 * k; gains[3] = 0.006 + 0.014 * k;
+        gains[4] = 0.004 + 0.012 * k; gains[5] = 0.003 + 0.010 * k * k; gains[6] = 0.002 + 0.006 * k; gains[7] = 0.001 + 0.004 * k;
+        pad = 0.024 + 0.020 * k; detuneCents = e * 30;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      /* the drone beat: its tempo is the band gap itself */
+      beatHz = 0.35 + 0.5 * Math.min(gap, 4.2);
+      pulsePhase += dt * beatHz * (0.5 + 0.5 * S.timeScale);
+      if (pulsePhase > 1) { pulsePhase -= Math.floor(pulsePhase); }
+      const pulse = 0.56 + 0.44 * Math.cos(TAU * pulsePhase);
+      const bi = Math.floor(TAU * pulsePhase / TAU * 8) % 8;
+      droneG.gain.setTargetAtTime(drone * pulse, t, 0.05);
+      gVoice.detune.setTargetAtTime(detuneCents, t, 0.08);
+      gVoiceG.gain.setTargetAtTime(0.030, t, 0.12);
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, bell: bell, drum: drum, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null, detune: +detuneCents.toFixed(2), beatHz: +beatHz.toFixed(2) }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const jitBtns = $$('#jitSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const mLoopRange = $('#mLoopRange'), mLoopVal = $('#mLoopVal');
+const btnLoopPeak = $('#btnLoopPeak'), btnLoopReset = $('#btnLoopReset');
+const btnMneg2 = $('#btnMneg2'), btnM0 = $('#btnM0'), btnMpos2 = $('#btnMpos2'), btnMneg1 = $('#btnMneg1'), btnMpos1 = $('#btnMpos1'), btnMfar = $('#btnMfar');
+const btnGneg15 = $('#btnGneg15'), btnGneg05 = $('#btnGneg05'), btnGpos05 = $('#btnGpos05'), btnGpos15 = $('#btnGpos15'), btnGout = $('#btnGout');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const loopNote = $('#loopNote'), chernNote = $('#chernNote'), jitNote = $('#jitNote'), gapNote = $('#gapNote');
+const timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  loop: {
+    a: '고리가 밟은 것은 둘레뿐이다. 그러나 위상은 그 안의 빈 면적이 정한다.',
+    b: '브릴루앙 영역 [-π, π]² 위에 놓인 Qi–Wu–Zhang 2밴드 해밀토니언 H(k) = sin k_x σ_x + sin k_y σ_y + (m + cos k_x + cos k_y) σ_z 의 아래 띠(찬 띠)가 지닌 베리 곡률 F(k) 의 지도다. 화면의 고리를 끌거나 크기를 바꾸면, 고리가 밟은 둘레가 아니라 고리 안쪽의 빈 면적에 쌓인 플라켓 위상(Fukui–Hatsugai–Suzuki 방법)의 합으로 베리 위상 γ(C) 가 정해진다. 고리를 따라 놓인 바늘은 상태 벡터가 한 바퀴 도는 동안 쌓인 위상만큼 비틀려, 제자리로 돌아오지 못하고 γ(C) 만큼 어긋난다. 곡률이 뭉친 곳, 띠가 닫히는 디락 점 언저리를 감싸면 γ 가 급격히 돈다. 안쪽의 어둠이 고리의 빛을 비튼다.',
+    bs: '브릴루앙 영역 위 베리 곡률 F(k) 의 지도. 고리를 끌거나 크기를 바꾸면 고리 안쪽의 빈 면적이 품은 플라켓 위상 합으로 베리 위상 γ(C) 가 정해진다. 고리에 놓인 바늘이 γ 만큼 어긋난다.'
+  },
+  chern: {
+    a: '정수는 변하지 않는다. 변하려면, 틈이 닫혀야 한다.',
+    b: '질량 매개변수 m 을 −3.5 에서 +3.5 로 움직이면 아래 띠의 천 수 C₁ 은 0 → −1 → +1 → 0 으로 계단처럼 뛴다. 뛰는 곳은 m = −2, 0, +2 — 에너지 띠 틈 Δ_gap = 2·min(|m+2|, |m|, |m−2|) 이 0 이 되는 세 점뿐이다. 베리 곡률 지도의 모든 플라켓 위상을 더해 2π 로 나눈 FHS 합은 틈이 열려 있는 동안 소수점 아래까지 정수에 머문다. 흔들림 JITTER 를 켜면 m 이 작게 떨리며 틈이 흔들리지만, 상전이점을 지나지 않는 한 천 수는 한 번도 요동치지 않는다. 위 띠(빈 띠)의 천 수는 아래 띠와 정확히 반대다.',
+    bs: 'm 을 −3.5 에서 +3.5 로 움직이면 아래 띠의 천 수가 0 → −1 → +1 → 0 으로 계단처럼 뛴다. m = −2, 0, +2 에서 띠 틈이 0 으로 닫히는 순간뿐이다. 틈이 열려 있으면 흔들림에도 정수는 요동치지 않는다.'
+  },
+  gap: {
+    a: '찬 띠의 위상은, 비어 있는 틈과 그 너머의 빈 띠가 함께 지킨다.',
+    b: '원통 위의 Qi–Wu–Zhang 모형 — k_y 는 주기 경계로 두고 x 는 36칸 열린 경계로 두어, k_y 샘플 48개마다 72개 에너지 준위와 파동함수를 정확히 대각화한다. |m| < 2 인 위상 비자명 구간에서는 에너지 틈 한가운데를 가장자리 상태가 가로지른다. 왼쪽 가장자리(상아)와 오른쪽 가장자리(청동)의 가지는 기울기 부호가 서로 반대여서, 전자는 가장자리마다 반대 방향으로만 흐른다 — 카이랄 가장자리 흐름. 천 수의 부호가 바뀌면 흐름의 방향도 뒤집힌다. |m| > 2 이면 틈이 완전히 비어 가장자리 상태가 사라진다. 무대를 끌어 k_y 를 정하면 아래 패널에 그 순간 가장자리 파동함수의 밀도 |ψ(x)|² 가 그려진다.',
+    bs: '원통 위의 에너지 스펙트럼 E_n(k_y). |m| < 2 에서 에너지 틈 한가운데를 가장자리 상태가 카이랄로 가로지르고, |m| > 2 에서는 틈이 비어 흐름이 사라진다. 무대를 끌면 k_y 가 정해지고 아래 패널에 파동함수 밀도가 그려진다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — QWZ 2밴드 격자 모형 H(k) = sin k_x σ_x + sin k_y σ_y + (m + cos k_x + cos k_y) σ_z. 아래 띠 에너지 −|d(k)|, 띠 틈 Δ_gap = 2·min(|m+2|, |m|, |m−2|) (m = −2, 0, +2 에서 닫힌다). 베리 곡률은 96×96 플라켓 격자에서 Fukui–Hatsugai–Suzuki 방법으로 계산한다: U_μ(k) = ⟨u(k)|u(k+μ̂)⟩ / |…|, F(k) = arg[U_x(k) U_y(k+x̂) U_x*(k+ŷ) U_y*(k)], u_−(k) = (−sin(θ/2)e^{−iφ}, cos(θ/2)). 천 수 C₁ = Σ F / 2π. ' +
+  '<b>ENCLOSED LOOP</b> — 고리 안쪽 플라켓의 F 합 γ(C) = Σ F (mod 2π). 고리는 브릴루앙 영역 안에 머물도록 중심과 반지름을 제한한다(랩 없음). 반지름 0.12π–0.95π, 질량 m −3.5–+3.5. 색은 각 m 의 최대 |F| 로 정규화했다: 은회·청회 = 음의 곡률, 청동·상아 = 양의 곡률. ' +
+  '<b>CHERN</b> — 주 슬라이더 = m. FHS 합을 2π 로 나눈 값이 천 수다. 흔들림 JITTER 는 m 을 ±0.12 만큼 매끄럽게 떨게 한다. ' +
+  '<b>GAP & EDGE</b> — x 열린 경계 36칸(2 스핀 = 72준위), k_y 48 샘플. |E| < Δ_gap/2 − 0.015 이고 가장자리 4칸의 무게가 0.45 를 넘는 준위를 가장자리 상태로 센다. 가장자리 속도는 v_R = −C₁, v_L = +C₁. ' +
+  '<b>30번과의 관계</b> — 30번 《스쳐 지난 순간의 진폭》이 블로흐 구면의 한 고리가 품은 입체각 γ = −Ω/2 를 다뤘다면, 47번은 곡률을 브릴루앙 영역 전체에 걸쳐 더해 천 수를 세고, 그 정수를 지키는 띠 틈과 가장자리를 본다. ' +
+  '<b>조작</b> — 방향키/휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=loop|chern|gap&m=-1&r=0.62&jit=0|1&speed=1&flow=0&note=0 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const a = c.a, b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = a; noteSub.textContent = b;
+}
+function cSign(c) { return c > 0 ? '+' + c : (c < 0 ? '−' + Math.abs(c) : '0'); }
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'loop') {
+    if (compact) main = 'γ <b>' + signed(LP.gamma, 2) + '</b> rad · r <b>' + (S.r / PI).toFixed(2) + 'π</b> · 안쪽 <b>' + fmtInt(LP.np) + '</b>';
+    else main = 'ENCLOSED LOOP · m <b>' + minus(S.m, 2) + '</b> · r <b>' + (S.r / PI).toFixed(2) + 'π</b> · γ(C) <b>' + signed(LP.gamma, 3) + '</b> rad (<b>' + signed(LP.gamma / DEG, 1) + '°</b>) · 안쪽 <b>' + fmtInt(LP.np) + '</b> 플라켓 (<b>' + (LP.area * 100).toFixed(1) + '%</b>)';
+    hint = compact ? 'DRAG: 고리' : 'DRAG : 고리 옮기기 · 가장자리 : 크기 · SLIDER : 반지름';
+  } else if (S.mode === 'chern') {
+    const closed = FM.gap <= GAP_OPEN;
+    const cs = closed ? '—' : cSign(FM.C);
+    if (compact) main = 'C₁ <b>' + cs + '</b> · Δ <b>' + FM.gap.toFixed(2) + '</b> · m <b>' + minus(FM.m, 2) + '</b>';
+    else main = 'CHERN STAIRCASE · C₁ <b>' + cs + '</b> · C₁(위 띠) <b>' + (closed ? '—' : cSign(-FM.C)) + '</b> · Δ_gap <b>' + FM.gap.toFixed(2) + '</b> · m <b>' + minus(FM.m, 2) + (S.jitter ? ' ± ' + JIT_AMP : '') + '</b> · FHS Σφ/2π <b>' + (closed ? '—' : minus(FM.sum / TAU, 4)) + '</b>';
+    hint = compact ? 'DRAG: m' : 'SLIDER : MASS m · DRAG : m · DRAWER : JITTER';
+  } else {
+    const q = kyToQ(S.kyProbe), C = chernStep(S.m);
+    if (compact) main = 'Δ <b>' + ED.gap.toFixed(2) + '</b> · 가장자리 <b>' + ED.edgeCount + '</b> · ky <b>' + max3(ED.ky[q]) + '</b>';
+    else main = 'GAP & EDGE · m <b>' + minus(S.m, 2) + '</b> · Δ_gap <b>' + ED.gap.toFixed(2) + '</b> · 가장자리 상태 <b>' + ED.edgeCount + '</b> · ky <b>' + max3(ED.ky[q]) + '</b> · C₁ <b>' + cSign(C) + '</b>' + (C ? ' · v_R <b>' + signed(-C, 0) + '</b>' : ' · v <b>0</b>');
+    hint = compact ? 'DRAG: ky' : 'DRAG : ky 정하기 · SLIDER : MASS m · 상아 L · 청동 R';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function refreshNotes() {
+  loopNote.innerHTML = '지금 <b>m ' + minus(S.m, 2) + ' · 반지름 ' + (S.r / PI).toFixed(2) + 'π · γ(C) ' + signed(LP.gamma, 3) + ' rad</b>. ' +
+    '안쪽에 든 플라켓 ' + fmtInt(LP.np) + '개, 감기 전 합 ΣF = ' + signed(LP.sum, 3) + ' rad, 둘레를 따라 쌓인 위상 ' + signed(LP.pathTotal, 3) + ' rad. ' +
+    '곡률 최대 |F| = ' + FM.Fmax.toFixed(4) + ' rad (한 플라켓). ' +
+    (Math.abs(LP.gamma) > 0.985 * PI ? '위상이 ±π 언저리를 돌았다 — 바늘이 거의 반대편에 서 있다.' : '고리를 움직이면 바늘이 따라 돈다. 곡률 봉우리를 감쌀수록 크게 돈다.');
+  const closed = FM.gap <= GAP_OPEN;
+  chernNote.innerHTML = '지금 <b>m ' + minus(FM.m, 2) + (S.jitter ? ' (흔들림)' : '') + ' · C₁ ' + (closed ? '—' : cSign(FM.C)) + ' · Δ_gap ' + FM.gap.toFixed(2) + '</b>. ' +
+    'FHS 합 Σφ = ' + minus(FM.sum, 4) + ' rad = 2π × ' + minus(FM.sum / TAU, 4) + '. ' +
+    (closed ? '틈이 닫혔다 — 상전이. 정수가 정의되지 않는다.' : '틈이 열려 있는 동안 정수는 단단하다.') +
+    ' 지금까지 계단 점프 ' + CH.jumps + '번. m = −2, 0, +2 를 지날 때마다 한 번씩 북소리가 난다.';
+  jitNote.textContent = '흔들림을 켜면 m 이 ±0.12 만큼 매끄럽게 떨린다. 틈의 크기는 따라 흔들리지만, 상전이점을 지나지 않는 한 FHS 합을 2π 로 나눈 천 수는 정수 그대로다. m 이 −2, 0, +2 의 0.12 안쪽에 들어오면 흔들림이 틈을 닫아 정수가 넘어갈 수 있다.';
+  const C = chernStep(S.m);
+  gapNote.innerHTML = '지금 <b>m ' + minus(S.m, 2) + ' · Δ_gap ' + ED.gap.toFixed(2) + ' · 가장자리 상태 ' + ED.edgeCount + '개</b>. ' +
+    (C !== 0 ? 'C₁ = ' + cSign(C) + ' → 오른쪽 가장자리 v_R = ' + signed(-C, 0) + ', 왼쪽 가장자리 v_L = ' + signed(C, 0) + '.' : '|m| > 2 — 틈이 비어 가장자리 상태가 없다.') +
+    ' 대각화 ' + ED.ms.toFixed(0) + 'ms (72×72 행렬, ky ' + ED_M + '개).';
+  timeNote.textContent = '빛 구슬 · ky 탐침 · 들숨의 박자가 흐르는 빠기를 바꾼다. ×2.0 은 두 배로 빠르게, ×0.5 는 천천히.';
+  flowNote.textContent = '자동 흐름을 켜면 ENCLOSED LOOP 에서는 빛 구슬이 고리를 돌고, GAP & EDGE 에서는 ky 탐침이 스펙트럼을 훑는다. 끄면 탐침이 멈춘 채 손으로 정한 자리에 머문다.';
+  commonNote.innerHTML = COMMON_NOTE;
+}
+
+/* ═══════════════ main slider ═══════════════ */
+function mainInfo() {
+  if (S.mode === 'loop') return { v: (S.r / PI - R_MIN) / (R_MAX - R_MIN), txt: (S.r / PI).toFixed(2) + 'π', label: 'LOOP RADIUS · 고리 반지름', aria: '고리 반지름 (π 단위)' };
+  if (S.mode === 'chern') return { v: (S.m - M_MIN) / (M_MAX - M_MIN), txt: minus(S.m, 2), label: 'MASS m · 질량 매개변수', aria: '질량 매개변수 m' };
+  return { v: (S.m - M_MIN) / (M_MAX - M_MIN), txt: minus(S.m, 2), label: 'MASS m · 질량 매개변수', aria: '질량 매개변수 m' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  document.body.dataset.jitter = S.jitter ? '1' : '0';
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  jitBtns.forEach(b => { const on = (b.dataset.jit === '1') === S.jitter; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.flow ? '자동 흐름 · 켜짐' : '자동 흐름 · 꺼짐';
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  mLoopRange.value = String(clamp(S.m, M_MIN, M_MAX)); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange);
+  refreshNotes();
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters & actions ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0.5, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function jitterM() { return clamp(S.m + JIT_AMP * CH.noise, M_MIN, M_MAX); }
+/* rebuild the FHS grid + bitmap + loop phase for the effective mass (loop: S.m; chern with jitter: jittered) */
+function refreshMaps(mEff) {
+  if (!(Math.abs(FM.m - mEff) < 1e-7)) {
+    buildFMap(mEff);
+    buildFImage();
+    computeLoop();
+  } else if (!IMG.ready) {
+    buildFImage();
+  }
+  if (S.mode === 'chern') checkStep();
+}
+function checkStep() {
+  const C = FM.C, prev = CH.lastC;
+  if (isFinite(C)) {
+    if (isFinite(prev) && C !== prev) {
+      CH.jumps++; S.flash = 1; S.flashT = S.T;
+      SND.drum(1);
+      showMsg('틈이 닫혔다 — C₁ ' + cSign(prev) + ' → ' + cSign(C), 2.2);
+    }
+    CH.lastC = C;
+  }
+  /* while the gap is closed FM.C is NaN — the last integer is kept until the gap reopens */
+}
+function ensureEdge() {
+  if (!ED.built || !(Math.abs(ED.m - S.m) < 1e-9)) buildStrip(S.m);
+}
+function setM(m) {
+  const v = Math.round(clamp(isFinite(+m) ? +m : M_DEF, M_MIN, M_MAX) * 100) / 100;
+  S.m = v;
+  if (S.mode === 'loop' || S.mode === 'chern') refreshMaps(S.mode === 'chern' && S.jitter ? jitterM() : S.m);
+  /* GAP & EDGE: the strip is re-diagonalised in the frame loop (at most every 0.12 s while dragging) */
+  hudCache = '';
+  return S.m;
+}
+function setLoopR(r) { S.r = clamp(r, R_MIN * PI, R_MAX * PI); clampLoop(); computeLoop(); hudCache = ''; return S.r; }
+function setLoop(cx, cy, r) { if (r != null) S.r = clamp(r, R_MIN * PI, R_MAX * PI); S.cx = cx; S.cy = cy; clampLoop(); computeLoop(); hudCache = ''; }
+function setJitter(on) {
+  S.jitter = !!on; CH.noise = 0;
+  if (S.mode === 'chern') refreshMaps(S.jitter ? jitterM() : S.m);
+  syncUI();
+  return S.jitter;
+}
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function applyMainV(v) {
+  v = clamp01(v);
+  if (S.mode === 'loop') setLoopR((R_MIN + v * (R_MAX - R_MIN)) * PI);
+  else setM(M_MIN + v * (M_MAX - M_MIN));
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+  mLoopRange.value = String(clamp(S.m, M_MIN, M_MAX)); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta); }
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  CH.lastC = NaN; CH.noise = 0;
+  if (m === 'loop' || m === 'chern') { refreshMaps(S.m); if (m === 'chern') CH.lastC = FM.C; }
+  if (m === 'gap') ensureEdge();
+  syncUI(); measureUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  S.m = M_DEF; S.jitter = false; S.r = R_DEF * PI; S.cx = 0; S.cy = 0; S.kyProbe = 0; S.flow = true; S.msg = ''; S.msgT = 0;
+  CH.lastC = NaN; CH.jumps = 0; CH.noise = 0;
+  if (S.mode === 'loop' || S.mode === 'chern') {
+    buildFMap(S.m); buildFImage(); computeLoop();
+    CH.lastC = FM.C;
+  } else ensureEdge();
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI(); measureUI(); planLayouts();
+}
+function resetAll() {
+  S.mode = 'loop'; S.timeScale = 1; S.note = true; S.flow = true;
+  S.m = M_DEF; S.jitter = false; S.r = R_DEF * PI; S.cx = 0; S.cy = 0; S.kyProbe = 0;
+  S.msg = ''; S.msgT = 0; CH.lastC = NaN; CH.jumps = 0; CH.noise = 0; ED.built = false;
+  buildFMap(S.m); buildFImage(); computeLoop();
+  syncUI(); measureUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const PTR = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, drag: '', ox: 0, oy: 0 };
+function inArena(px, py) { return L.valid && px >= L.mx0 && px <= L.mx0 + L.mw && py >= L.my0 && py <= L.my0 + L.mh; }
+function pointerApply(px, py, first) {
+  if (!L.valid) return;
+  if (S.mode === 'loop') {
+    const kx = xToKx(px), ky = yToKy(py);
+    if (PTR.drag === 'resize') {
+      const d = Math.hypot(kx - S.cx, ky - S.cy);
+      S.r = clamp(d, R_MIN * PI, R_MAX * PI); clampLoop(); computeLoop(); hudCache = '';
+    } else if (PTR.drag === 'move') {
+      if (!first) { S.cx = kx + PTR.ox; S.cy = ky + PTR.oy; clampLoop(); computeLoop(); hudCache = ''; }
+    }
+  } else if (S.mode === 'chern') {
+    const v = clamp01((px - L.mx0) / L.mw);
+    S.m = Math.round((M_MIN + v * (M_MAX - M_MIN)) * 100) / 100;
+    refreshMaps(S.jitter ? jitterM() : S.m);
+    mainRange.value = String(Math.round(v * 100)); mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+    mLoopRange.value = String(S.m); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange);
+    hudCache = '';
+  } else {
+    S.kyProbe = clamp(-PI + ((px - L.mx0) / L.mw) * TAU, -PI, PI);
+    hudCache = '';
+  }
+}
+function doTap(px, py) {
+  if (!L.valid) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inArena(px, py)) return false;
+  if (S.mode === 'loop') {
+    SND.glass(392 + 140 * clamp01(Math.abs(LP.gamma) / PI), 0.025, 0.35);
+  } else if (S.mode === 'chern') {
+    SND.tick(0.028, 560, 0.05);
+  } else {
+    SND.tick(0.026, 460, 0.05);
+  }
+  S.lastInteract = performance.now();
+  return true;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__ev47Ptr) return;
+  el.__ev47Ptr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      PTR.down = true; PTR.id = e.pointerId; PTR.x0 = PTR.lx = e.clientX; PTR.y0 = PTR.ly = e.clientY; PTR.moved = 0;
+      PTR.drag = ''; PTR.ox = 0; PTR.oy = 0;
+      if (inArena(e.clientX, e.clientY)) {
+        if (S.mode === 'loop') {
+          const kx = xToKx(e.clientX), ky = yToKy(e.clientY), d = Math.hypot(kx - S.cx, ky - S.cy);
+          if (Math.abs(d - S.r) < 0.28 * S.r) PTR.drag = 'resize';
+          else { PTR.drag = 'move'; PTR.ox = S.cx - kx; PTR.oy = S.cy - ky; }
+        } else if (S.mode === 'chern') {
+          PTR.drag = 'm';
+          pointerApply(e.clientX, e.clientY, true);
+        } else {
+          PTR.drag = 'ky'; S.kyHold = true;
+          pointerApply(e.clientX, e.clientY, true);
+        }
+      }
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!PTR.down || e.pointerId !== PTR.id) return;
+    PTR.moved += Math.abs(e.clientX - PTR.lx) + Math.abs(e.clientY - PTR.ly);
+    PTR.lx = e.clientX; PTR.ly = e.clientY;
+    if (PTR.moved <= 3) return;
+    if (PTR.drag) pointerApply(e.clientX, e.clientY, false);
+    S.lastInteract = performance.now();
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== PTR.id) return;
+    const was = PTR.down, moved = PTR.moved, drag = PTR.drag;
+    PTR.down = false; PTR.id = null; PTR.drag = ''; S.kyHold = false;
+    if (was && e.type === 'pointerup' && moved < 9) {
+      if (S.mode === 'loop' && drag === 'move') {
+        /* a tap inside the loop lays its centre on the tapped point */
+        S.cx = xToKx(e.clientX); S.cy = yToKy(e.clientY); clampLoop(); computeLoop(); hudCache = '';
+      }
+      doTap(e.clientX, e.clientY);
+    }
+    if (was) syncUI();
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { PTR.down = false; PTR.id = null; PTR.drag = ''; S.kyHold = false; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+jitBtns.forEach(b => b.addEventListener('click', () => { setJitter(b.dataset.jit === '1'); SND.glass(S.jitter ? 520 : 320, 0.025, 0.35); }));
+mLoopRange.addEventListener('input', () => { setM(+mLoopRange.value); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange); mainVal.textContent = mainInfo().txt; hudCache = ''; S.lastInteract = performance.now(); });
+btnLoopPeak.addEventListener('click', () => { const pk = curvaturePeak(); S.cx = pk.x; S.cy = pk.y; clampLoop(); computeLoop(); hudCache = ''; SND.glass(440, 0.025, 0.4); showMsg('곡률 봉우리 (' + pk.x.toFixed(2) + ', ' + pk.y.toFixed(2) + ') 로 고리를 옮겼다', 2.0); });
+btnLoopReset.addEventListener('click', () => { S.r = R_DEF * PI; S.cx = 0; S.cy = 0; clampLoop(); computeLoop(); syncUI(); SND.knock(0.03, 170); });
+function mButton(id, val) { const b = $(id); if (b) b.addEventListener('click', () => { setM(val); syncUI(); SND.glass(392, 0.025, 0.35); }); }
+mButton('#btnMneg2', -2); mButton('#btnM0', 0); mButton('#btnMpos2', 2); mButton('#btnMneg1', -1); mButton('#btnMpos1', 1);
+btnMfar.addEventListener('click', () => { setM(S.m < 0 ? -3.3 : 3.3); syncUI(); SND.glass(392, 0.025, 0.35); });
+mButton('#btnGneg15', -1.5); mButton('#btnGneg05', -0.5); mButton('#btnGpos05', 0.5); mButton('#btnGpos15', 1.5); mButton('#btnGout', 3);
+btnFlow.addEventListener('click', () => { S.flow = !S.flow; syncUI(); SND.glass(S.flow ? 440 : 300, 0.02, 0.3); });
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100); hudCache = ''; S.lastInteract = performance.now(); });
+mainRange.addEventListener('change', () => { syncUI(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.04);
+  hudCache = ''; mLoopRange.value = String(clamp(S.m, M_MIN, M_MAX)); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('loop');
+  else if (e.key === '2') setMode('chern');
+  else if (e.key === '3') setMode('gap');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    hudCache = ''; mLoopRange.value = String(clamp(S.m, M_MIN, M_MAX)); mLoopVal.textContent = minus(S.m, 2); setRangeFill(mLoopRange);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts(); bgKey = '';
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.flash > 0) S.flash = Math.max(0, S.flash - dt * 2.0);
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+
+  if (S.mode === 'loop') {
+    if (!(Math.abs(FM.m - S.m) < 1e-7) || !IMG.ready) refreshMaps(S.m);
+  } else if (S.mode === 'chern') {
+    if (S.jitter) {
+      CH.noise = jitterNoise(S.T);
+      const mEff = jitterM();
+      CH.mEff = mEff;
+      if (Math.abs(FM.m - mEff) > 0.0025 || !IMG.ready) refreshMaps(mEff);
+    } else if (!(Math.abs(FM.m - S.m) < 1e-7) || !IMG.ready) refreshMaps(S.m);
+  } else {
+    if (!ED.built) ensureEdge();
+    else if (!(Math.abs(ED.m - S.m) < 1e-9) && S.T - (ED.lastTry == null ? -9 : ED.lastTry) > 0.12) { ED.lastTry = S.T; buildStrip(S.m); }
+    if (S.flow && !S.kyHold) S.kyProbe = wrapPi(S.kyProbe + dt * 0.55 * S.timeScale);
+  }
+  if (S.mode === 'gap') IMG.ready = false;
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'loop') sceneLoop();
+    else if (S.mode === 'chern') sceneChern();
+    else sceneGap();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 16 === 0) refreshNotes();
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, m: null, r: null, jit: null, speed: null, flow: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.has('m')) out.m = +qs.get('m');
+    if (qs.has('r')) out.r = +qs.get('r');
+    if (qs.has('jit')) out.jit = qs.get('jit') !== '0';
+    if (qs.has('speed')) out.speed = +qs.get('speed');
+    if (qs.has('flow')) out.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.m != null && isFinite(Q.m)) S.m = clamp(Q.m, M_MIN, M_MAX);
+if (Q.r != null && isFinite(Q.r)) S.r = clamp(Q.r, R_MIN, R_MAX) * PI;
+if (Q.jit != null) S.jitter = !!Q.jit;
+if (Q.speed != null && isFinite(Q.speed)) S.timeScale = clamp(Q.speed, 0.5, SPEED_MAX);
+if (Q.flow === false) S.flow = false;
+if (Q.note === false) S.note = false;
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+clampLoop();
+buildFMap(S.m); buildFImage(); computeLoop();
+if (S.mode === 'chern') CH.lastC = FM.C;
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+/* the cylinder spectrum is carved in the background after the first frames, so the first paint is never blocked */
+setTimeout(function () { if (!ED.built) { try { buildStrip(S.m); if (S.mode === 'gap') { hudCache = ''; } } catch (e) {} } }, 500);
+window.addEventListener('resize', () => { resize(); syncUI(); measureUI(); planLayouts(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); measureUI(); planLayouts(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const q = kyToQ(S.kyProbe);
+  const edgeList = [];
+  if (ED.built) {
+    for (let s = 0; s < ED.slots[q]; s++) {
+      const l = ED.slotIdx[q * ED_MAXQ + s];
+      edgeList.push({ E: +ED.E[q * ED_NL + l].toFixed(4), side: ED.kind[q * ED_NL + l] === 1 ? 'L' : 'R', w: +ED.wgt[q * ED_NL + l].toFixed(3) });
+    }
+  }
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, jitter: S.jitter,
+    T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    m: +S.m.toFixed(3), loop: { cx: +S.cx.toFixed(4), cy: +S.cy.toFixed(4), r: +S.r.toFixed(4), rPi: +(S.r / PI).toFixed(4), gamma: +LP.gamma.toFixed(5), sum: +LP.sum.toFixed(5), pathTotal: +LP.pathTotal.toFixed(5), np: LP.np, area: +LP.area.toFixed(4), cumN: LOOP_M },
+    fm: { m: +FM.m.toFixed(4), gap: +FM.gap.toFixed(4), C: isFinite(FM.C) ? FM.C : null, sum: +FM.sum.toFixed(6), sumOver2pi: +(FM.sum / TAU).toFixed(6), Fmax: +FM.Fmax.toFixed(6), ms: +FM.ms.toFixed(2), grid: FG },
+    ch: { lastC: isFinite(CH.lastC) ? CH.lastC : null, jumps: CH.jumps, mEff: +(CH.mEff || 0).toFixed(4), noise: +(CH.noise || 0).toFixed(4) },
+    edge: ED.built ? { built: true, m: +ED.m.toFixed(3), ms: +ED.ms.toFixed(1), N: ED_N, M: ED_M, nL: ED_NL, gap: +ED.gap.toFixed(4), Emax: +ED.Emax.toFixed(3), edgeCount: ED.edgeCount, probeKy: +ED.ky[q].toFixed(4), probeQ: q, edgeAtProbe: edgeList, slots: Array.from(ED.slots) } : { built: false },
+    msg: S.msgT > 0 ? S.msg : '',
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), cx: +L.cx.toFixed(1), cy: +L.cy.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), mh: +L.mh.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    img: { ready: IMG.ready, size: IMG.size, dirty: IMG.dirty, glDirty: IMG.glDirty, texOK: G.texOK },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__G47 = {
+  S: S, L: L, G: G, FM: FM, LP: LP, CH: CH, ED: ED, IMG: IMG, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, setM: setM, setLoop: setLoop, setLoopR: setLoopR, setJitter: setJitter,
+  applyMainV: applyMainV, nudgeMain: nudgeMain, doTap: doTap, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll,
+  buildFMap: buildFMap, buildFImage: buildFImage, computeLoop: computeLoop, buildStrip: buildStrip, symEig: symEig, kyToQ: kyToQ, qwzGap: qwzGap, qwzLower: qwzLower, chernStep: chernStep,
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  constants: { MODES: MODES, SPEED_MAX: SPEED_MAX, M_MIN: M_MIN, M_MAX: M_MAX, M_DEF: M_DEF, FG: FG, FIMG: FIMG, JIT_AMP: JIT_AMP, GAP_OPEN: GAP_OPEN,
+    R_MIN: R_MIN, R_MAX: R_MAX, R_DEF: R_DEF, LOOP_M: LOOP_M, ED_N: ED_N, ED_M: ED_M, ED_DW: ED_DW, ED_NL: ED_NL, ED_MAXQ: ED_MAXQ }
+};
+
+})();
+
+</script>
+</body>
+</html>
