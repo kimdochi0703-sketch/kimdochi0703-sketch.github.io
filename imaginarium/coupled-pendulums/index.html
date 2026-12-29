@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>38 · 공명하는 진자들 · Coupled Pendulums — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 38 · 공명하는 진자들 (Coupled Pendulums) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 용수철로 이어진 진자들이 에너지를 주고받는 맥놀이(COUPLED), 초기 각도가 0.001°만 다른 두 이중 진자가 갈라지는 카오스(DOUBLE), 주파수비 p:q가 빛으로 엮는 리사주 궤적(PHASE)을 세 개의 무대로 본다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/coupled-pendulums/">
+<meta property="og:title" content="38 · 공명하는 진자들 · Coupled Pendulums — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="용수철로 이어진 진자들의 맥놀이 — 이중 진자의 카오스 — 주파수비가 엮는 리사주 궤적. 세 개의 무대.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/coupled-pendulums/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="38 · 공명하는 진자들 · Coupled Pendulums — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="에너지를 주고받는 진자 · 어긋나는 쌍둥이 · 빛이 엮는 리사주 — 세 개의 무대.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/coupled-pendulums/#page", "url": "https://studio-ezy.com/imaginarium/coupled-pendulums/", "name": "38 · 공명하는 진자들 · Coupled Pendulums — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 38 · Coupled Pendulums — an interactive work by Lee Ji Hwan. Three stages of coupled motion. COUPLED: two (or three) pendulums joined by a spring exchange their energy back and forth; normal modes ω_m^2 = ω0^2 + 2κ(1 − cos(mπ/N)) beat with Δω = ω_max − ω0 so the swing passes completely from one bob to the next and returns; the top panels show ENERGY TRANSFER (E1, E2 curves) and the BEAT SPECTRUM (symmetric / antisymmetric normal modes); dragging on the stage lifts a bob and lets it go. DOUBLE: two double pendulums released from the same angle differing by only 0.001° diverge into completely different orbits; the panels show the separation Δθ(t) on a log graph with the Lyapunov exponent estimate and the Poincaré section (θ2, ω2). PHASE: an anisotropic harmonic oscillator with frequency ratio p:q (3:2, 4:3, 5:4, 1:φ) in 2D or 3D draws a harmonograph Lissajous trace with a decaying envelope; the panels show the live phase-space portrait (x, x-dot) and the frequency ratio. WebGL2 renderer and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 37 — 시간의 갈림길 / BRANCHING HISTORIES
+   · BRANCHING    — 과거(왼쪽)의 한 점에서 출발한 궤적이 세대마다 둘로 갈라져 2ⁿ 개의 세계 나무를 이룬다.
+                    BRANCH COUNT 2ⁿ · 분기 엔트로피 H = −Σ p log₂ p · 누르면 새 분기점, 끌면 가지가 휜다.
+   · INTERFERENCE — 다른 길로 갈라진 두 역사 ψ₁·ψ₂ 가 검출면의 한 점 Q에서 다시 만난다.
+                    |ψ₁+ψ₂|² = A₁² + A₂² + 2A₁A₂ cos Δφ,  Δφ = k(r₁ − r₂) + Δφ₀.
+   · PARADOX      — 미래 문에서 x_out = F(x_in) 으로 바뀐 결과가 과거 문으로 되돌아오는 닫힌 시간 곡선.
+                    자기 일관성 |x_out − x_in| → 0 인 고정점 해만 고리로 닫혀 빛난다 (Novikov).
+   WebGL2(선 쿼드·반투명 면·점·폴리라인) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   (UI 셸은 34~36번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 38 · Coupled Pendulums additions (nothing above this line is changed from the 34–36 shell) ── */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:50px; background:transparent; border:0; border-radius:0; padding:0 4px;
+  color:var(--ink-3); font:400 12.5px/1.15 var(--kr-serif); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:500 8.5px/1 var(--mono); color:var(--ink-4); letter-spacing:.11em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+/* ratio grid: 4 choices in 2×2 */
+#ratioSeg{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+#ratioSeg button{ height:46px; font-family:var(--serif); font-size:13.5px; letter-spacing:.06em; }
+#ratioSeg button:nth-child(3){ border-left:0; }
+#ratioSeg button:nth-child(n+3){ border-top:1px solid var(--hair-soft); }
+#ratioSeg button span{ font-family:var(--sans); font-size:8.5px; letter-spacing:.02em; }
+#pnSeg button, #dimSeg button{ font-family:var(--serif); letter-spacing:.05em; }
+#pnSeg button span, #dimSeg button span, #perturbSeg button span{ font-family:var(--sans); font-size:8.5px; letter-spacing:.01em; margin-top:5px; }
+#perturbSeg button{ font-family:var(--serif); letter-spacing:.03em; font-size:12.5px; }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="coupled"] .dsec[data-for="double"],
+body[data-mode="coupled"] .dsec[data-for="phase"],
+body[data-mode="double"] .dsec[data-for="coupled"],
+body[data-mode="double"] .dsec[data-for="phase"],
+body[data-mode="phase"] .dsec[data-for="coupled"],
+body[data-mode="phase"] .dsec[data-for="double"]{ display:none; }
+
+@media (max-width: 430px){
+  #modeTabs .shape .sm{ font-size:6.8px; letter-spacing:-.01em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:9px; letter-spacing:.02em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+
+<body data-mode="coupled">
+<canvas id="stage" aria-label="IMAGINARIUM 38 — 공명하는 진자들 · Coupled Pendulums 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">38 · 공명하는 진자들 · COUPLED PENDULUMS</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="coupled" aria-selected="true"><span class="sn">COUPLED</span><span class="sm">에너지의 맥놀이 · 결합 진자</span></button>
+      <button class="shape" type="button" role="tab" data-mode="double" aria-selected="false"><span class="sn">DOUBLE</span><span class="sm">어긋나는 쌍둥이 · 카오스</span></button>
+      <button class="shape" type="button" role="tab" data-mode="phase" aria-selected="false"><span class="sn">PHASE</span><span class="sm">빛이 엮는 리사주 · 공명</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">κ · 결합 세기</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="32" aria-label="결합 세기">
+        <output id="mainVal" class="val" for="mainRange">κ 1.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="coupled">
+      <h3>결합 진자 <span class="unit">COUPLED</span><span class="sub">κ · N</span></h3>
+      <div class="seg2" id="pnSeg" role="group" aria-label="진자 수">
+        <button type="button" data-n="2" class="is-on" aria-pressed="true">2 · 쌍진자<span>둘 사이를 오가는 에너지</span></button>
+        <button type="button" data-n="3" aria-pressed="false">3 · 세 진자<span>가운데를 거쳐 건너간다</span></button>
+      </div>
+      <div class="crow">
+        <span class="clab">AMP</span>
+        <input id="ampRange" class="rng" type="range" min="5" max="28" step="1" value="24" aria-label="시작 각도">
+        <span class="cval" id="ampVal">24°</span>
+      </div>
+      <p class="dnote" id="cpNote"></p>
+      <div class="btnrow"><button id="btnDrop" class="tbtn" type="button">다시 놓기 · DROP AGAIN</button></div>
+    </section>
+
+    <section class="dsec" data-for="double">
+      <h3>이중 진자 <span class="unit">DOUBLE</span><span class="sub">θ₀ · Δθ₀</span></h3>
+      <div class="seg3" id="perturbSeg" role="group" aria-label="초기 각도 차이">
+        <button type="button" data-perturb="0.001" class="is-on" aria-pressed="true">0.001°<span>기본</span></button>
+        <button type="button" data-perturb="0.01" aria-pressed="false">0.01°<span>10배</span></button>
+        <button type="button" data-perturb="0.1" aria-pressed="false">0.1°<span>100배</span></button>
+      </div>
+      <p class="dnote" id="dpNote"></p>
+      <div class="btnrow"><button id="btnDrop2" class="tbtn" type="button">다시 놓기 · DROP AGAIN</button></div>
+    </section>
+
+    <section class="dsec" data-for="phase">
+      <h3>조화 진자 <span class="unit">PHASE</span><span class="sub">p : q</span></h3>
+      <div class="seg2" id="ratioSeg" role="group" aria-label="주파수비">
+        <button type="button" data-ratio="3:2" class="is-on" aria-pressed="true">3 : 2<span>완전5도 · 1.500</span></button>
+        <button type="button" data-ratio="4:3" aria-pressed="false">4 : 3<span>완전4도 · 1.333</span></button>
+        <button type="button" data-ratio="5:4" aria-pressed="false">5 : 4<span>장3도 · 1.250</span></button>
+        <button type="button" data-ratio="phi" aria-pressed="false">1 : φ<span>황금비 · 1.618</span></button>
+      </div>
+      <div class="seg2" id="dimSeg" role="group" aria-label="차원">
+        <button type="button" data-dim="2" class="is-on" aria-pressed="true">2D · 평면<span>LISSAJOUS</span></button>
+        <button type="button" data-dim="3" aria-pressed="false">3D · 공간<span>HARMONOGRAPH</span></button>
+      </div>
+      <div class="crow">
+        <span class="clab">DAMP</span>
+        <input id="dampRange" class="rng" type="range" min="0" max="60" step="1" value="12" aria-label="감쇠">
+        <span class="cval" id="dampVal">0.12</span>
+      </div>
+      <div class="crow">
+        <span class="clab">ρ</span>
+        <input id="rho2Range" class="rng" type="range" min="30" max="100" step="1" value="80" aria-label="진폭비">
+        <span class="cval" id="rho2Val">0.80</span>
+      </div>
+      <p class="dnote" id="phNote"></p>
+      <div class="btnrow"><button id="btnDrop3" class="tbtn" type="button">새로 놓기 · DROP AGAIN</button></div>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 흐름</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드만 처음으로 되돌린다. 전체 초기화는 결합 세기·진자 수·각도·이심률·주파수비·시간 배율·해설까지 되돌리고 COUPLED 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 38 — 공명하는 진자들 / COUPLED PENDULUMS
+   세 개의 무대 —
+   · COUPLED — 용수철로 이어진 두(세) 진자가 에너지를 완전히 건네고 되돌려받는다(맥놀이).
+               고유진동수 ω_m² = ω₀² + 2κ(1 − cos(mπ/N)),  맥놀이 Δω = ω_max − ω₀,  T = 2π/Δω.
+   · DOUBLE  — 초기 각도가 0.001°만 다른 두 이중 진자가 같은 자리에서 출발해 몇 초 만에 완전히 다른 궤도로 갈라진다.
+               이격 거리 Δθ(t) = |(θ₁ᴬ−θ₁ᴮ, θ₂ᴬ−θ₂ᴮ)| 의 로그 그래프에서 랴푸노프 지수 λ 를 추정, 위상 단면 (θ₂, ω̇₂).
+   · PHASE   — 2D/3D 비등방 조화 진자 x = e^{−dt} sin(pωt+δ), y = e^{−dt} ρ sin(qωt), z = e^{−dt} sin((p+q)ωt+φ).
+               주파수비 p:q (3:2, 4:3, 5:4, 1:φ)가 남기는 리사주·하모노그래프 궤적과 위상 공간 (x, ẋ).
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점·폴리라인) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const smoother = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+const wrapPi = (a) => { a = a % TAU; if (a > PI) a -= TAU; else if (a <= -PI) a += TAU; return a; };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const degSigned = (v) => { const r = Math.round(v); return (r > 0 ? '+' : (r < 0 ? '−' : '')) + Math.abs(r) + '°'; };
+const SUPS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const sup = (n) => String(n).split('').map(c => SUPS[+c] || c).join('');
+function sciStr(v, d) {           // 2.47×10⁻⁵ style
+  if (!(v > 0)) return '0';
+  const e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+  return m.toFixed(d == null ? 2 : d) + '×10' + (e < 0 ? '⁻' : '') + sup(Math.abs(e)).replace(/¹/g, '¹');
+}
+
+const MODES = ['coupled', 'double', 'phase'];
+const SPEED_MAX = 2.0;
+
+/* ── COUPLED constants ── */
+const CP_W0 = 1.6;                      // ω₀ = √(g/L)  (rad/s)
+const CP_KMIN = 0.05, CP_KMAX = 3.0, CP_KDEF = 1.0;
+const CP_AMP_MAX = 28, CP_AMP_DEF = 24; // degrees
+const CP_HIST_DT = 0.04, CP_HIST_MAX = 320;
+const CP_PIVOT_Y = 0.88;
+const CP_TRAIL_MAX = 150;
+
+/* ── DOUBLE constants ── */
+const DP_G = 9.0, DP_M1 = 1.0, DP_M2 = 1.0, DP_L1 = 1.0, DP_L2 = 1.0;
+const DP_TH_MIN = 30, DP_TH_MAX = 170, DP_TH_DEF = 120;
+const DP_H = 0.002, DP_SAMPLE_DT = 0.03, DP_HIST_MAX = 900, DP_WIN = 24;
+const DP_POP_T = 0.6, DP_POP_MAX = 700, DP_CYCLE = 22;
+const DP_TRAIL_MAX = 210;
+const DP_PV = { x: 0.5, y: 0.84 }, DP_LEN = 0.24;
+
+/* ── PHASE constants ── */
+const PH_OM = 2.0, PH_DAMP_DEF = 0.12, PH_RHO_DEF = 0.80;
+const PH_TRAIL_MAX = 1500;
+const PH_EL = 0.44, PH_AZ0 = 0.6;
+const RATIOS = {
+  '3:2': { p: 3, q: 2, label: '3 : 2', ko: '완전5도', closed: true },
+  '4:3': { p: 4, q: 3, label: '4 : 3', ko: '완전4도', closed: true },
+  '5:4': { p: 5, q: 4, label: '5 : 4', ko: '장3도', closed: true },
+  'phi': { p: 1, q: (1 + Math.sqrt(5)) / 2, label: '1 : φ', ko: '황금비', closed: false }
+};
+
+const S = {
+  mode: 'coupled',
+  timeScale: 1, flow: true, note: true,
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null
+};
+
+/* ═══════════════ COUPLED · 에너지를 주고받는 진자 ═══════════════ */
+const CP = {
+  n: 2, kappa: CP_KDEF, ampDeg: CP_AMP_DEF,
+  th: [24 * DEG, 0, 0], om: [0, 0, 0],
+  trail: [[], [], []],
+  hist: [], hT: 0, t: 0,
+  drag: -1,
+  E: [1, 0, 0], norm: 1, Etot: 1,
+  modes: [], dw: 0, Tbeat: 0, Ttrans: 0,
+  cycles: 0, zeroX: [1, 1, 1], lastCross: [0, 0, 0]
+};
+function cpGeom() {
+  if (CP.n === 2) return { px: [0.36, 0.64], L: 0.60 };
+  return { px: [0.24, 0.50, 0.78], L: 0.46 };
+}
+function cpBob(i) {
+  const g = cpGeom();
+  return [g.px[i] + g.L * Math.sin(CP.th[i]), CP_PIVOT_Y - g.L * Math.cos(CP.th[i])];
+}
+function cpModes() {
+  const n = CP.n, arr = [];
+  for (let m = 0; m < n; m++) {
+    const w = Math.sqrt(CP_W0 * CP_W0 + 2 * CP.kappa * (1 - Math.cos(m * PI / n)));
+    const shape = [];
+    let mx = 1e-9;
+    for (let i = 0; i < n; i++) { const v = Math.cos(m * PI * (i + 0.5) / n); shape.push(v); mx = Math.max(mx, Math.abs(v)); }
+    for (let i = 0; i < n; i++) shape[i] /= mx;
+    let name;
+    if (m === 0) name = '대칭';
+    else if (m === n - 1) name = '반대칭';
+    else name = '가운데';
+    arr.push({ m: m, w: w, shape: shape, name: name, idx: m + 1 });
+  }
+  CP.modes = arr;
+  CP.dw = arr[n - 1].w - arr[0].w;
+  CP.Tbeat = CP.dw > 1e-6 ? TAU / CP.dw : 0;
+  CP.Ttrans = CP.dw > 1e-6 ? PI / CP.dw : 0;
+}
+function cpAccel(th, out) {
+  const n = CP.n, k = CP.kappa, w2 = CP_W0 * CP_W0;
+  for (let i = 0; i < n; i++) {
+    let a = -w2 * Math.sin(th[i]);
+    if (i > 0) a -= k * Math.sin(th[i] - th[i - 1]);
+    if (i < n - 1) a -= k * Math.sin(th[i] - th[i + 1]);
+    out[i] = a;
+  }
+}
+const cpA0 = [0, 0, 0], cpA1 = [0, 0, 0];
+function cpEnergy() {
+  const n = CP.n, th = CP.th, om = CP.om, w2 = CP_W0 * CP_W0, k = CP.kappa;
+  let tot = 0;
+  for (let i = 0; i < n; i++) {
+    let e = 0.5 * om[i] * om[i] + w2 * (1 - Math.cos(th[i]));
+    if (i > 0) e += 0.25 * k * Math.pow(th[i] - th[i - 1], 2);
+    if (i < n - 1) e += 0.25 * k * Math.pow(th[i + 1] - th[i], 2);
+    CP.E[i] = e; tot += e;
+  }
+  CP.Etot = tot;
+  return tot;
+}
+function cpStep(dt) {
+  const n = CP.n, th = CP.th, om = CP.om;
+  let rem = dt, guard = 0;
+  while (rem > 1e-9 && guard++ < 400) {
+    const h = Math.min(0.004, rem); rem -= h;
+    cpAccel(th, cpA0);
+    for (let i = 0; i < n; i++) { om[i] += 0.5 * h * cpA0[i]; th[i] += h * om[i]; }
+    cpAccel(th, cpA1);
+    for (let i = 0; i < n; i++) om[i] += 0.5 * h * cpA1[i];
+    for (let i = 0; i < n; i++) { if (th[i] > 2.4) th[i] = 2.4; else if (th[i] < -2.4) th[i] = -2.4; }
+  }
+}
+function cpClear() {
+  CP.TrailClear = true;
+  CP.trail = [[], [], []];
+  CP.hist = []; CP.hT = 0; CP.t = 0;
+  CP.zeroX = [1, 1, 1];
+}
+function cpDrop() {
+  const a = CP.ampDeg * DEG;
+  for (let i = 0; i < 3; i++) { CP.th[i] = i === 0 ? a : 0; CP.om[i] = 0; }
+  cpClear();
+  cpEnergy(); CP.norm = Math.max(1e-9, CP.Etot);
+  cpModes();
+}
+function cpSetN(n) {
+  CP.n = n === 3 ? 3 : 2;
+  cpModes(); cpDrop();
+  return CP.n;
+}
+function cpSetKappa(k) {
+  CP.kappa = clamp(isFinite(+k) ? +k : CP_KDEF, CP_KMIN, CP_KMAX);
+  cpModes();
+  cpEnergy(); CP.norm = Math.max(1e-9, CP.Etot);
+  return CP.kappa;
+}
+function cpSetAmp(deg, user) {
+  CP.ampDeg = clamp(isFinite(+deg) ? +deg : CP_AMP_DEF, 5, CP_AMP_MAX);
+  cpDrop();
+  if (user) { /* keep flow */ }
+  return CP.ampDeg;
+}
+function cpRecord() {
+  cpEnergy();
+  if (CP.hist.length === 0) {
+    CP.hist.push({ t: CP.t, e: [CP.E[0] / CP.norm, CP.E[1] / CP.norm, CP.E[2] / CP.norm] });
+    return;
+  }
+  const e = [clamp01(CP.E[0] / CP.norm), clamp01(CP.E[1] / CP.norm), clamp01(CP.E[2] / CP.norm)];
+  CP.hist.push({ t: CP.t, e: e });
+  if (CP.hist.length > CP_HIST_MAX) CP.hist.shift();
+}
+
+/* ═══════════════ DOUBLE · 어긋나는 쌍둥이 ═══════════════ */
+const DP = {
+  th0: DP_TH_DEF * DEG, dth: 0.001 * DEG,
+  A: { t1: 0, t2: 0, w1: 0, w2: 0 }, B: { t1: 0, t2: 0, w1: 0, w2: 0 },
+  trailA: [], trailB: [], popA: [], popB: [],
+  hist: [], t: 0, hT: 0, popT: 0,
+  lam: 0, lamN: 0, satT: 0, regEnd: 0,
+  cycles: 0, sep: 0, sepMax: 0
+};
+function dpDeriv(s, o) {
+  const d = s.t1 - s.t2;
+  const den = 2 * DP_M1 + DP_M2 - DP_M2 * Math.cos(2 * d);
+  o[0] = s.w1; o[1] = s.w2;
+  o[2] = (-DP_G * (2 * DP_M1 + DP_M2) * Math.sin(s.t1) - DP_M2 * DP_G * Math.sin(s.t1 - 2 * s.t2)
+    - 2 * Math.sin(d) * DP_M2 * (s.w2 * s.w2 * DP_L2 + s.w1 * s.w1 * DP_L1 * Math.cos(d))) / (DP_L1 * den);
+  o[3] = (2 * Math.sin(d) * (s.w1 * s.w1 * DP_L1 * (DP_M1 + DP_M2) + DP_G * (DP_M1 + DP_M2) * Math.cos(s.t1)
+    + s.w2 * s.w2 * DP_L2 * DP_M2 * Math.cos(d))) / (DP_L2 * den);
+}
+const dpK1 = [0, 0, 0, 0], dpK2 = [0, 0, 0, 0], dpK3 = [0, 0, 0, 0], dpK4 = [0, 0, 0, 0], dpTmp = { t1: 0, t2: 0, w1: 0, w2: 0 };
+function dpRK4(s, h) {
+  const y = [s.t1, s.t2, s.w1, s.w2], k1 = dpK1, k2 = dpK2, k3 = dpK3, k4 = dpK4;
+  dpDeriv(s, k1);
+  dpTmp.t1 = y[0] + 0.5 * h * k1[0]; dpTmp.t2 = y[1] + 0.5 * h * k1[1]; dpTmp.w1 = y[2] + 0.5 * h * k1[2]; dpTmp.w2 = y[3] + 0.5 * h * k1[3];
+  dpDeriv(dpTmp, k2);
+  dpTmp.t1 = y[0] + 0.5 * h * k2[0]; dpTmp.t2 = y[1] + 0.5 * h * k2[1]; dpTmp.w1 = y[2] + 0.5 * h * k2[2]; dpTmp.w2 = y[3] + 0.5 * h * k2[3];
+  dpDeriv(dpTmp, k3);
+  dpTmp.t1 = y[0] + h * k3[0]; dpTmp.t2 = y[1] + h * k3[1]; dpTmp.w1 = y[2] + h * k3[2]; dpTmp.w2 = y[3] + h * k3[3];
+  dpDeriv(dpTmp, k4);
+  s.t1 += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+  s.t2 += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+  s.w1 += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+  s.w2 += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+}
+function dpStep(dt) {
+  let rem = dt, guard = 0;
+  while (rem > 1e-9 && guard++ < 600) {
+    const h = Math.min(DP_H, rem); rem -= h;
+    dpRK4(DP.A, h); dpRK4(DP.B, h);
+  }
+}
+function dpSep() {
+  const d1 = wrapPi(DP.A.t1 - DP.B.t1), d2 = wrapPi(DP.A.t2 - DP.B.t2);
+  return Math.hypot(d1, d2);
+}
+function dpReset() {
+  DP.A.t1 = DP.th0; DP.A.t2 = DP.th0; DP.A.w1 = 0; DP.A.w2 = 0;
+  DP.B.t1 = DP.th0 + DP.dth; DP.B.t2 = DP.th0 + DP.dth; DP.B.w1 = 0; DP.B.w2 = 0;
+  DP.trailA = []; DP.trailB = []; DP.popA = []; DP.popB = [];
+  DP.hist = []; DP.t = 0; DP.hT = 0; DP.popT = 0;
+  DP.lam = 0; DP.lamN = 0; DP.satT = 0; DP.regEnd = 0; DP.sepMax = 0;
+  DP.sep = dpSep();
+}
+function dpLyap() {
+  const H = DP.hist;
+  let sat = H.length;
+  for (let i = 0; i < H.length; i++) if (H[i].d > 0.5) { sat = i; break; }
+  let sx = 0, sy = 0, sxx = 0, sxy = 0, n = 0;
+  for (let i = 0; i < sat; i++) {
+    const h = H[i];
+    if (h.t < 1.0 || h.d < 1e-7) continue;
+    const y = Math.log(h.d);
+    sx += h.t; sy += y; sxx += h.t * h.t; sxy += h.t * y; n++;
+  }
+  DP.lamN = n;
+  DP.satT = sat < H.length ? H[sat].t : 0;
+  DP.regEnd = sat > 0 ? H[sat - 1].t : 0;
+  if (n < 12) { DP.lam = 0; return; }
+  const slope = (n * sxy - sx * sy) / Math.max(1e-9, n * sxx - sx * sx);
+  DP.lam = slope;
+}
+function dpRecord() {
+  dpLyap();
+  DP.sep = dpSep();
+  if (DP.sep > DP.sepMax) DP.sepMax = DP.sep;
+  DP.hist.push({ t: DP.t, d: DP.sep });
+  if (DP.hist.length > DP_HIST_MAX) DP.hist.shift();
+}
+function dpPop() {
+  DP.popA.push({ x: wrapPi(DP.A.t2), y: DP.A.w2 });
+  DP.popB.push({ x: wrapPi(DP.B.t2), y: DP.B.w2 });
+  if (DP.popA.length > DP_POP_MAX) DP.popA.shift();
+  if (DP.popB.length > DP_POP_MAX) DP.popB.shift();
+}
+function dpSetTh0(deg, user) {
+  DP.th0 = clamp(isFinite(+deg) ? +deg : DP_TH_DEF, DP_TH_MIN, DP_TH_MAX) * DEG;
+  dpReset();
+  if (user) DP.paused = false;
+  return DP.th0 / DEG;
+}
+function dpSetDth(deg, user) {
+  DP.dth = clamp(isFinite(+deg) ? +deg : 0.001, 0.0001, 1) * DEG;
+  dpReset();
+  return DP.dth / DEG;
+}
+
+/* ═══════════════ PHASE · 빛이 엮는 리사주 ═══════════════ */
+const PH = {
+  rid: '3:2', p: 3, q: 2, closed: true, dim: 2,
+  delta: 0, rho: PH_RHO_DEF, damp: PH_DAMP_DEF,
+  t: 0, tMax: 10, trail: [], step: 0.01,
+  az: PH_AZ0, cycles: 0, lastT: 0
+};
+function phSetRatio(id) {
+  if (!RATIOS[id]) id = '3:2';
+  const r = RATIOS[id];
+  PH.rid = id; PH.p = r.p; PH.q = r.q; PH.closed = r.closed;
+  PH.tMax = r.closed ? (TAU / PH_OM) * 3.2 : 12.0;
+  PH.t = 0; PH.lastT = 0; PH.trail = [];
+  phRebuild();
+  return id;
+}
+function phEnv(t) { return Math.exp(-PH.damp * t); }
+function phEval(t) {
+  const env = Math.exp(-PH.damp * t);
+  const a = PH.p * PH_OM * t + PH.delta, b = PH.q * PH_OM * t;
+  const x = env * Math.sin(a), y = env * PH.rho * Math.sin(b);
+  const z = PH.dim === 3 ? env * 0.82 * Math.sin((PH.p + PH.q) * PH_OM * t + 0.7) : 0;
+  const vx = env * (PH.p * PH_OM * Math.cos(a) - PH.damp * Math.sin(a)) / (PH.p * PH_OM);
+  return { t: t, x: x, y: y, z: z, vx: vx };
+}
+function phRebuild() {
+  const n = Math.max(2, Math.min(PH_TRAIL_MAX, Math.ceil(Math.max(0.0001, PH.t) / Math.max(0.005, PH.tMax / PH_TRAIL_MAX)) + 1));
+  const out = [];
+  for (let i = 0; i <= n; i++) out.push(phEval(PH.t * i / n));
+  PH.trail = out;
+  PH.step = Math.max(0.005, PH.tMax / PH_TRAIL_MAX);
+  PH.lastT = PH.t;
+}
+function phAdvance(dt) {
+  if (PH.t >= PH.tMax - 1e-9) {
+    PH.t = 0; PH.lastT = 0; PH.trail = []; PH.cycles++;
+    PH.delta = (PH.delta + 0.38) % TAU;
+  }
+  PH.t = Math.min(PH.tMax, PH.t + dt);
+  const last = PH.trail.length ? PH.trail[PH.trail.length - 1].t : 0;
+  let tt = Math.floor(last / PH.step + 1) * PH.step;
+  if (tt <= last) tt += PH.step;
+  let added = 0;
+  while (tt <= PH.t + 1e-9 && added < 400) { PH.trail.push(phEval(tt)); tt += PH.step; added++; }
+  while (PH.trail.length > PH_TRAIL_MAX) PH.trail.shift();
+  PH.lastT = PH.t;
+}
+function phClearTrail() { PH.t = 0; PH.lastT = 0; PH.trail = [phEval(0)]; }
+function phSetDelta(v, user) {
+  PH.delta = ((isFinite(+v) ? +v : 0) % TAU + TAU) % TAU;
+  phRebuild();
+  return PH.delta;
+}
+function phSetRho(v) { PH.rho = clamp(isFinite(+v) ? +v : PH_RHO_DEF, 0.30, 1.0); phRebuild(); return PH.rho; }
+function phSetDamp(v) { PH.damp = clamp(isFinite(+v) ? +v : PH_DAMP_DEF, 0, 0.6); phRebuild(); return PH.damp; }
+function phSetDim(d) { PH.dim = d === 3 ? 3 : 2; phRebuild(); return PH.dim; }
+function phProj(pt) {           // oscillator coords → arena [ax, ay]
+  if (PH.dim === 2) return [0.5 + 0.40 * pt.x, 0.5 + 0.40 * pt.y];
+  const ca = Math.cos(PH.az), sa = Math.sin(PH.az);
+  const u = pt.x * ca + pt.z * sa;
+  const w = -pt.x * sa + pt.z * ca;
+  const v = pt.y * Math.cos(PH_EL) - w * Math.sin(PH_EL);
+  return [0.5 + 0.335 * u, 0.5 + 0.335 * v];
+}
+
+/* ═══════════════ init the three worlds ═══════════════ */
+cpModes(); cpDrop();
+dpReset();
+phSetRatio('3:2');
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'coupled') return ['energy', 'beat'];
+  if (S.mode === 'double') return ['lyap', 'poincare'];
+  return ['portrait', 'ratio'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  const pad = Math.max(9, Math.round(L.sz * 0.036));
+  L.mx0 = L.sx + pad; L.my0 = L.sy + pad; L.mw = Math.max(1, L.sz - 2 * pad); L.mh = L.mw;
+  L.valid = true;
+}
+/* arena (ax, ay ∈ [0,1], ay up) → screen px */
+function A2S(ax, ay) { return [L.mx0 + ax * L.mw, L.my0 + (1 - ay) * L.mh]; }
+function S2A(px, py) { return [(px - L.mx0) / L.mw, 1 - (py - L.my0) / L.mh]; }
+/* world y ∈ [−1,1] → arena ay */
+const WY2A = (wy) => (wy + 1) / 2;
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 38 — 공명하는 진자들 · Coupled Pendulums 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    c.beginPath(); c.arc(d.x, d.y, d.r * 2.9, 0, TAU); c.fillStyle = rgbaA(d.col, d.col[3] * 0.20); c.fill();
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = rgba(d.col); c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(L.sz - 12, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════ shared stage helpers ═══════════════ */
+function segA(ax1, ay1, ax2, ay2, col, w) { const a = A2S(ax1, ay1), b = A2S(ax2, ay2); pushSeg(a[0], a[1], b[0], b[1], col, w); }
+function dotA(ax, ay, r, col) { const a = A2S(ax, ay); pushDot(a[0], a[1], r, col); }
+
+/* one fading polyline: old head dim & thin, fresh tail bright & thick */
+function pushFadePts(pts, col, w, aBase, power) {
+  const n = pts.length; if (n < 2) return;
+  const CH = 12, pw = power == null ? 1.7 : power;
+  for (let s = 0; s < n - 1; s += CH) {
+    const e = Math.min(n - 1, s + CH);
+    const seg = new Array(e - s + 1);
+    for (let k = s; k <= e; k++) seg[k - s] = pts[k];
+    const fr = (s + e) / (2 * (n - 1));
+    pushPoly(seg, [col[0], col[1], col[2], aBase * (0.05 + 0.95 * Math.pow(fr, pw))], w * (0.72 + 0.5 * fr));
+  }
+}
+function pushFadeArena(tr, col, w, aBase, power) {
+  const n = tr.length; if (n < 2) return;
+  const pts = new Array(n);
+  for (let i = 0; i < n; i++) pts[i] = A2S(tr[i][0], tr[i][1]);
+  pushFadePts(pts, col, w, aBase, power);
+}
+
+const LAST = { tip: null };
+
+/* ═══════════════════════════════════════════════════════════════════════
+   COUPLED · 에너지를 주고받는 진자
+   ═══════════════════════════════════════════════════════════════════════ */
+function cpSpring(a, b, amp, col) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  const lead = Math.min(len * 0.22, len * 0.5 - 4);
+  const body = len - 2 * lead, N = 14;
+  const pts = [[a[0], a[1]], [a[0] + ux * lead, a[1] + uy * lead]];
+  for (let k = 1; k <= N; k++) {
+    const s = lead + body * (k - 0.5) / N;
+    const off = (k % 2 ? amp : -amp) * (k === 1 || k === N ? 0.62 : 1);
+    pts.push([a[0] + ux * s + nx * off, a[1] + uy * s + ny * off]);
+  }
+  pts.push([b[0] - ux * lead, b[1] - uy * lead], [b[0], b[1]]);
+  pushPoly(pts, [col[0], col[1], col[2], 0.055], 5.2);
+  pushPoly(pts, [col[0], col[1], col[2], 0.80], 1.25);
+}
+const CP_COLS = [[0.925, 0.906, 0.859], [0.776, 0.616, 0.42], [0.62, 0.64, 0.70]];
+function sceneCoupled() {
+  const n = CP.n, g = cpGeom();
+  /* the rest lines — where a bob would hang in silence */
+  for (let i = 0; i < n; i++) {
+    const top = CP_PIVOT_Y - g.L - 0.085;
+    for (let s = top; s < CP_PIVOT_Y - 0.01; s += 0.030) segA(g.px[i], s, g.px[i], Math.min(s + 0.016, CP_PIVOT_Y - 0.01), [0.925, 0.906, 0.859, 0.085], 1);
+  }
+  /* trails of the bobs */
+  for (let i = 0; i < n; i++) pushFadeArena(CP.trail[i], CP_COLS[i], 1.15, 0.62, 1.6);
+  /* springs between neighbours, drawn from bob to bob */
+  const bScr = [];
+  for (let i = 0; i < n; i++) { const b = cpBob(i); bScr.push(A2S(b[0], b[1])); }
+  for (let i = 0; i < n - 1; i++) cpSpring(bScr[i], bScr[i + 1], Math.max(4.5, L.sz * 0.011), [0.776, 0.616, 0.42]);
+  /* pivot studs */
+  for (let i = 0; i < n; i++) {
+    const p = A2S(g.px[i], CP_PIVOT_Y);
+    pushDot(p[0], p[1], 5.5, [0.925, 0.906, 0.859, 0.10]);
+    pushDot(p[0], p[1], 1.9, [0.95, 0.93, 0.87, 0.92]);
+  }
+  /* rods and bobs */
+  for (let i = 0; i < n; i++) {
+    const c = CP_COLS[i], p = A2S(g.px[i], CP_PIVOT_Y), b = bScr[i];
+    pushSeg(p[0], p[1], b[0], b[1], [c[0], c[1], c[2], 0.055], 5.0);
+    pushSeg(p[0], p[1], b[0], b[1], [c[0], c[1], c[2], 0.86], 1.45);
+    pushDot(b[0], b[1], 9.5, [c[0], c[1], c[2], 0.16]);
+    pushDot(b[0], b[1], 4.6, [c[0], c[1], c[2], 0.28]);
+    pushDot(b[0], b[1], 3.1, [Math.min(1, c[0] + 0.08), Math.min(1, c[1] + 0.08), Math.min(1, c[2] + 0.08), 0.98]);
+  }
+  /* the live energy share, as a small arc of dots under each bob? — kept for the panel */
+}
+
+function panelEnergy(ctx, r) {
+  const n = CP.n, H = CP.hist, eN = H.length ? H[H.length - 1].e : [1, 0, 0];
+  const right = 'E₁ ' + eN[0].toFixed(2) + ' · E₂ ' + eN[1].toFixed(2) + (n === 3 ? ' · E₃ ' + eN[2].toFixed(2) : '');
+  const inn = panelHead(ctx, r, 'ENERGY TRANSFER · 에너지 전달', right);
+  const x0 = inn.x + 16, x1 = inn.x + inn.w - 4;
+  const bot = inn.h > 98 ? 20 : 12;
+  const y0 = inn.y + 11, y1 = inn.y + inn.h - bot;
+  if (y1 - y0 < 10 || x1 - x0 < 40) return;
+  const span = CP_HIST_DT * CP_HIST_MAX;
+  const tEnd = H.length ? H[H.length - 1].t : 0;
+  const tStart = Math.max(0, tEnd - span);
+  const X = (t) => x0 + (t - tStart) / span * (x1 - x0);
+  const Y = (v) => y1 - clamp01(v) * (y1 - y0);
+  [0, 0.5, 1].forEach(v => {
+    hline(ctx, x0, Y(v), x1, Y(v), v === 0 ? HAIR : HAIR_S, 1);
+    if (v === 0.5 || v === 1) tmono(ctx, v === 1 ? '1' : '½', x0 - 4, Y(v) + 2.4, 6.3, INK4, 'right');
+  });
+  for (let tk = Math.ceil(tStart / 2) * 2; tk <= tEnd + 1e-6; tk += 2) if (tk > tStart + 0.05) hline(ctx, X(tk), y0, X(tk), y1, HAIR_S, 1);
+  if (H.length < 2) {
+    tmono(ctx, '기록을 기다리는 중…', x0 + 2, y0 + 10, 7.2, INK4, 'left');
+    return;
+  }
+  let i0 = 0;
+  for (let i = 0; i < H.length; i++) if (H[i].t < tStart) i0 = i + 1;
+  /* E₁ under-fill */
+  ctx.beginPath(); ctx.moveTo(X(H[i0].t), y1);
+  for (let i = i0; i < H.length; i++) ctx.lineTo(X(H[i].t), Y(H[i].e[0]));
+  ctx.lineTo(X(H[H.length - 1].t), y1); ctx.closePath();
+  ctx.fillStyle = 'rgba(236,231,219,.055)'; ctx.fill();
+  const cols = ['rgba(236,231,219,.95)', 'rgba(198,157,107,.96)', 'rgba(158,164,178,.92)'];
+  for (let k = 0; k < n; k++) {
+    ctx.beginPath();
+    for (let i = i0; i < H.length; i++) { const px = X(H[i].t), py = Y(H[i].e[k]); if (i === i0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+    ctx.strokeStyle = cols[k]; ctx.lineWidth = k === 0 ? 1.5 : 1.35; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    const last = H[H.length - 1];
+    dot(ctx, X(last.t), Y(last.e[k]), 2.3, cols[k]);
+  }
+  tmono(ctx, '−' + span.toFixed(0) + ' s', x0, y1 + 10, 6.3, INK4, 'left');
+  tmono(ctx, '지금', x1, y1 + 10, 6.3, INK4, 'right');
+  if (inn.h > 98) {
+    const lx = x0 + 2, ly = y0 + 1;
+    tmono(ctx, '━ E₁', lx, ly, 6.6, INK1, 'left');
+    tmono(ctx, '━ E₂', lx + 30, ly, 6.6, BRONZE, 'left');
+    if (n === 3) tmono(ctx, '━ E₃', lx + 60, ly, 6.6, 'rgba(158,164,178,.92)', 'left');
+    tmono(ctx, 'Σ E = 1 (에너지 보존)', x1, ly, 6.4, INK4, 'right');
+  }
+}
+
+function panelBeat(ctx, r) {
+  const M = CP.modes, n = M.length;
+  const right = 'Δω ' + CP.dw.toFixed(3) + ' rad/s · T ' + CP.Tbeat.toFixed(2) + ' s';
+  const inn = panelHead(ctx, r, 'BEAT SPECTRUM · 맥놀이 스펙트럼', right);
+  const wMin = M[0].w, wMax = M[n - 1].w;
+  const padW = Math.max(0.55, (wMax - wMin) * 0.95);
+  const lo = wMin - padW, hi = wMax + padW;
+  const hasSide = inn.w >= 250 && inn.h >= 56;
+  const sideW = hasSide ? Math.min(150, inn.w * 0.40) : 0;
+  const sx0 = inn.x + 8, sx1 = inn.x + inn.w - sideW - 10;
+  const sy0 = inn.y + 10, sy1 = inn.y + inn.h - 16;
+  if (sy1 - sy0 < 8 || sx1 - sx0 < 40) return;
+  const X = (w) => sx0 + (w - lo) / (hi - lo) * (sx1 - sx0);
+  const Y = (v) => sy1 - clamp01(v) * (sy1 - sy0);
+  hline(ctx, sx0, sy1, sx1, sy1, HAIR, 1);
+  const sig = (hi - lo) * 0.028;
+  const mcols = n === 2 ? ['rgba(236,231,219,.96)', 'rgba(198,157,107,.96)'] : ['rgba(236,231,219,.96)', 'rgba(158,164,178,.94)', 'rgba(198,157,107,.96)'];
+  for (let m = 0; m < n; m++) {
+    const wm = M[m].w, col = mcols[m];
+    ctx.beginPath();
+    for (let k = 0; k <= 44; k++) {
+      const w = wm - 4.5 * sig + 9 * sig * k / 44;
+      const v = Math.exp(-0.5 * Math.pow((w - wm) / sig, 2));
+      const px = X(w), py = Y(v);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.lineTo(X(wm + 4.5 * sig), sy1); ctx.lineTo(X(wm - 4.5 * sig), sy1); ctx.closePath();
+    ctx.fillStyle = m === 0 ? 'rgba(236,231,219,.10)' : (m === n - 1 ? 'rgba(198,157,107,.14)' : 'rgba(158,164,178,.10)'); ctx.fill();
+    ctx.beginPath();
+    for (let k = 0; k <= 44; k++) {
+      const w = wm - 4.5 * sig + 9 * sig * k / 44;
+      const v = Math.exp(-0.5 * Math.pow((w - wm) / sig, 2));
+      const px = X(w), py = Y(v);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = col; ctx.lineWidth = 1.35; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    hline(ctx, X(wm), Y(1), X(wm), sy1, 'rgba(236,231,219,.22)', 1);
+    dot(ctx, X(wm), Y(1), 2.2, col);
+    const lab = 'ω' + '₁₂₃'[m];
+    const lx = clamp(X(wm), sx0 + 8, sx1 - 8);
+    tmono(ctx, lab, lx, inn.h > 70 ? sy1 + 11 : sy1 - 5, 6.8, m === 0 ? INK2 : (m === n - 1 ? BRONZE : 'rgba(158,164,178,.95)'), 'center');
+  }
+  /* the gap between the extremes — the beat */
+  if (n >= 2 && inn.h > 70) {
+    const ya = sy0 + 2;
+    hline(ctx, X(wMin), ya, X(wMax), ya, 'rgba(198,157,107,.55)', 1);
+    hline(ctx, X(wMin), ya - 3, X(wMin), ya + 3, 'rgba(198,157,107,.7)', 1);
+    hline(ctx, X(wMax), ya - 3, X(wMax), ya + 3, 'rgba(198,157,107,.7)', 1);
+    tmono(ctx, 'Δω ' + CP.dw.toFixed(2), (X(wMin) + X(wMax)) / 2, ya - 4, 6.4, BRONZE, 'center');
+  }
+  if (hasSide) {
+    const tx = inn.x + inn.w - sideW + 2;
+    const rows = [];
+    for (let m = 0; m < n; m++) rows.push([M[m].name, M[m].shape.map(v => v > 0.25 ? '+' : (v < -0.25 ? '−' : '0')).join(' ') + '  ω' + '₁₂₃'[m] + ' ' + M[m].w.toFixed(2)]);
+    rows.push(['맥놀이 T', CP.Tbeat.toFixed(2) + ' s']);
+    rows.push(['에너지 전달', CP.Ttrans.toFixed(2) + ' s = T/2']);
+    const rowH = Math.min(17, (inn.h - 2) / rows.length);
+    for (let i = 0; i < rows.length; i++) {
+      const y = inn.y + 5 + rowH * (i + 0.78);
+      if (y > inn.y + inn.h + 3) break;
+      tmono(ctx, rows[i][0], tx, y, 7.0, i === rows.length - 2 || i === rows.length - 1 ? INK4 : (i === 0 ? INK2 : (i === n - 1 ? BRONZE : 'rgba(158,164,178,.95)')), 'left');
+      tmono(ctx, rows[i][1], inn.x + inn.w - 1, y, 7.2, i === 0 ? INK1 : (i === n - 1 ? BRONZE : INK2), 'right');
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DOUBLE · 어긋나는 쌍둥이
+   ═══════════════════════════════════════════════════════════════════════ */
+function dpPts(st) {
+  const b1 = [DP_PV.x + DP_LEN * Math.sin(st.t1), DP_PV.y - DP_LEN * Math.cos(st.t1)];
+  const b2 = [b1[0] + DP_LEN * Math.sin(st.t2), b1[1] - DP_LEN * Math.cos(st.t2)];
+  return [[DP_PV.x, DP_PV.y], b1, b2];
+}
+function sceneDouble() {
+  const PA = dpPts(DP.A), PB = dpPts(DP.B);
+  /* the reach of the two arms — a faint ring where the outer bob can wander */
+  for (let k = 0; k < 36; k++) {
+    const a0 = k / 36 * TAU, a1 = a0 + TAU / 72;
+    const r = 2 * DP_LEN;
+    segA(DP_PV.x + r * Math.cos(a0), DP_PV.y + r * Math.sin(a0), DP_PV.x + r * Math.cos(a1), DP_PV.y + r * Math.sin(a1), [0.925, 0.906, 0.859, 0.060], 1);
+  }
+  pushFadeArena(DP.trailA, C_IVORY, 1.15, 0.70, 1.5);
+  pushFadeArena(DP.trailB, C_BRONZE, 1.15, 0.74, 1.5);
+  const pv = A2S(DP_PV.x, DP_PV.y);
+  pushDot(pv[0], pv[1], 6.0, [0.925, 0.906, 0.859, 0.10]);
+  pushDot(pv[0], pv[1], 1.9, [0.95, 0.93, 0.87, 0.92]);
+  const drawOne = (P, col, glowA) => {
+    const s0 = A2S(P[0][0], P[0][1]), s1 = A2S(P[1][0], P[1][1]), s2 = A2S(P[2][0], P[2][1]);
+    pushSeg(s0[0], s0[1], s1[0], s1[1], [col[0], col[1], col[2], 0.055], 4.8);
+    pushSeg(s0[0], s0[1], s1[0], s1[1], [col[0], col[1], col[2], 0.88], 1.5);
+    pushSeg(s1[0], s1[1], s2[0], s2[1], [col[0], col[1], col[2], 0.055], 4.8);
+    pushSeg(s1[0], s1[1], s2[0], s2[1], [col[0], col[1], col[2], 0.88], 1.5);
+    pushDot(s1[0], s1[1], 6.0, [col[0], col[1], col[2], 0.14 * glowA]);
+    pushDot(s1[0], s1[1], 2.3, [col[0], col[1], col[2], 0.95]);
+    pushDot(s2[0], s2[1], 9.5, [col[0], col[1], col[2], 0.16 * glowA]);
+    pushDot(s2[0], s2[1], 4.2, [col[0], col[1], col[2], 0.26]);
+    pushDot(s2[0], s2[1], 3.0, [Math.min(1, col[0] + 0.08), Math.min(1, col[1] + 0.08), Math.min(1, col[2] + 0.08), 0.98]);
+  };
+  drawOne(PA, C_IVORY, 1);
+  drawOne(PB, C_BRONZE, 1);
+  LAST.tip = { A: A2S(PA[2][0], PA[2][1]), B: A2S(PB[2][0], PB[2][1]) };
+}
+
+function panelLyap(ctx, r) {
+  const inn = panelHead(ctx, r, 'LYAPUNOV · 이격 거리 Δθ(t) — 로그', 'λ ≈ ' + (DP.lam > 0 ? DP.lam.toFixed(2) : '—') + ' /s');
+  const x0 = inn.x + 24, x1 = inn.x + inn.w - 4;
+  const bot = inn.h > 100 ? 22 : 13;
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - bot;
+  if (y1 - y0 < 10 || x1 - x0 < 40) return;
+  const span = DP_WIN, tEnd = Math.max(DP.t, 0.5), tStart = Math.max(0, tEnd - span);
+  const X = (t) => x0 + (t - tStart) / span * (x1 - x0);
+  const Y = (d) => { const lg = clamp(Math.log10(Math.max(1e-6, d)), -5, 1); return y1 - (lg + 5) / 6 * (y1 - y0); };
+  const lab = ['10⁻⁵', '10⁻⁴', '10⁻³', '10⁻²', '10⁻¹', '1', '10'];
+  for (let k = 0; k <= 6; k++) {
+    const y = Y(Math.pow(10, -5 + k));
+    hline(ctx, x0, y, x1, y, k === 6 ? HAIR : HAIR_S, 1);
+    if (k % 2 === 1) tmono(ctx, lab[k], x0 - 3, y + 2.4, 6.0, INK4, 'right');
+  }
+  /* saturation line */
+  ctx.setLineDash([3, 3]); hline(ctx, x0, Y(0.5), x1, Y(0.5), 'rgba(198,157,107,.42)', 1); ctx.setLineDash([]);
+  tmono(ctx, '포화 · 완전히 갈라짐', x1, Y(0.5) - 3, 6.0, BRONZE, 'right');
+  const H = DP.hist;
+  if (H.length >= 2) {
+    ctx.beginPath(); let st = false;
+    for (let i = 0; i < H.length; i++) {
+      const h = H[i]; if (h.t < tStart) continue;
+      const px = X(h.t), py = Y(h.d);
+      if (!st) { ctx.moveTo(px, py); st = true; } else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.94)'; ctx.lineWidth = 1.45; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    const last = H[H.length - 1];
+    dot(ctx, X(last.t), Y(last.d), 2.4, 'rgba(236,231,219,.98)');
+    /* the exponential fit — a straight line on the log plot */
+    if (DP.lam > 0.01 && DP.lamN >= 12) {
+      const t0 = 0.25, t1 = Math.min(DP.t, t0 + Math.log(0.5 / (DP.dth * Math.SQRT2)) / DP.lam + 0.5);
+      const d0 = DP.dth * Math.SQRT2;
+      const fitStart = Math.max(t0, H[0].t), fitEnd = Math.min(DP.t, t1);
+      if (fitEnd > fitStart + 0.05) {
+        ctx.beginPath();
+        for (let k = 0; k <= 20; k++) {
+          const tt = fitStart + (fitEnd - fitStart) * k / 20;
+          const dd = d0 * Math.exp(DP.lam * (tt - 0.0));
+          const px = X(tt), py = Y(dd);
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(198,157,107,.85)'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+  }
+  tmono(ctx, 't ' + DP.t.toFixed(1) + ' s', x0, y1 + 10, 6.2, INK4, 'left');
+  tmono(ctx, 'Δθ₀ = 0.001°', x1, y1 + 10, 6.2, INK4, 'right');
+  if (inn.h > 100) {
+    const tau = DP.lam > 0.01 ? ' · e-배 ' + (1 / DP.lam).toFixed(2) + ' s' : '';
+    tmono(ctx, 'λ ≈ ' + (DP.lam > 0 ? DP.lam.toFixed(2) : '—') + ' /s (n ' + DP.lamN + ')' + tau + (DP.satT ? ' · 포화 t ' + DP.satT.toFixed(1) + ' s' : ''), x0, inn.y + inn.h - 3, 6.6, INK3, 'left');
+  }
+}
+
+function panelPoincare(ctx, r) {
+  const inn = panelHead(ctx, r, 'POINCARÉ SECTION · 위상 단면 (θ₂, ω̇₂)', 'N ' + DP.popA.length + ' · T ' + DP_POP_T.toFixed(1) + ' s');
+  const side = Math.min(inn.h - 4, inn.w * 0.44, 170);
+  if (side < 34) return;
+  const px0 = inn.x + 20, py0 = inn.y + 3;
+  const X = (x) => px0 + (clamp(x, -PI, PI) + PI) / (2 * PI) * side;
+  const Y = (y) => py0 + (1 - (clamp(y, -9, 9) + 9) / 18) * side;
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(px0 + 0.5, py0 + 0.5, side, side);
+  hline(ctx, px0, Y(0), px0 + side, Y(0), HAIR_S, 1);
+  hline(ctx, X(0), py0, X(0), py0 + side, HAIR_S, 1);
+  tmono(ctx, '−π', px0, py0 + side + 10, 6.0, INK4, 'left');
+  tmono(ctx, 'π', px0 + side, py0 + side + 10, 6.0, INK4, 'right');
+  tmono(ctx, 'θ₂', px0 + side / 2, py0 + side + 10, 6.0, INK4, 'center');
+  tmono(ctx, 'ω̇₂', px0 - 3, py0 + 7, 6.0, INK4, 'right');
+  const dense = DP.popA.length > 220;
+  for (let i = 0; i < DP.popA.length; i++) { const p = DP.popA[i]; dot(ctx, X(p.x), Y(p.y), dense ? 1.5 : 2.0, 'rgba(236,231,219,.82)'); }
+  for (let i = 0; i < DP.popB.length; i++) { const p = DP.popB[i]; dot(ctx, X(p.x), Y(p.y), dense ? 1.5 : 2.0, 'rgba(198,157,107,.88)'); }
+  ctx.beginPath(); ctx.arc(X(DP.A.t2), Y(DP.A.w2), 4.2, 0, TAU); ctx.strokeStyle = 'rgba(236,231,219,.85)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(X(DP.B.t2), Y(DP.B.w2), 4.2, 0, TAU); ctx.strokeStyle = 'rgba(198,157,107,.9)'; ctx.lineWidth = 1; ctx.stroke();
+  const tx = px0 + side + 14, tw = inn.x + inn.w - tx;
+  if (tw >= 70) {
+    const rows = [
+      ['A · θ₀', Math.round(DP.th0 / DEG) + '°', INK1],
+      ['B · Δθ₀', '+' + (DP.dth / DEG).toFixed(3) + '°', BRONZE],
+      ['Δθ(t)', DP.sep.toFixed(2) + ' rad', INK2],
+      ['t', DP.t.toFixed(1) + ' s', INK3]
+    ];
+    const rowH = Math.min(19, (inn.h - 6) / 4);
+    for (let i = 0; i < rows.length; i++) {
+      const y = inn.y + 5 + rowH * (i + 0.78);
+      if (y > inn.y + inn.h + 3) break;
+      tmono(ctx, rows[i][0], tx, y, 6.9, i === 1 ? BRONZE : INK4, 'left');
+      tmono(ctx, rows[i][1], inn.x + inn.w - 1, y, 7.2, rows[i][2], 'right');
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PHASE · 빛이 엮는 리사주
+   ═══════════════════════════════════════════════════════════════════════ */
+function phProjXYZ(x, y, z) {
+  if (PH.dim === 2) return [0.5 + 0.40 * x, 0.5 + 0.40 * y];
+  const ca = Math.cos(PH.az), sa = Math.sin(PH.az);
+  const u = x * ca + z * sa;
+  const w = -x * sa + z * ca;
+  const v = y * Math.cos(PH_EL) - w * Math.sin(PH_EL);
+  return [0.5 + 0.335 * u, 0.5 + 0.335 * v];
+}
+function scenePhase() {
+  /* 3D — the unit cube the curve lives in, drawn as a faint wireframe */
+  if (PH.dim === 3) {
+    const C = [];
+    for (let i = 0; i < 8; i++) C.push(phProjXYZ((i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1));
+    const E = [[0, 1], [1, 3], [3, 2], [2, 0], [4, 5], [5, 7], [7, 6], [6, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    for (let e = 0; e < E.length; e++) { const a = C[E[e][0]], b = C[E[e][1]]; segA(a[0], a[1], b[0], b[1], [0.925, 0.906, 0.859, 0.075], 1); }
+    /* three dashed axes from the centre */
+    const ax = phProjXYZ(1.12, 0, 0), ay = phProjXYZ(0, 1.12, 0), azp = phProjXYZ(0, 0, 1.12);
+    const c0 = phProjXYZ(0, 0, 0);
+    segA(c0[0], c0[1], ax[0], ax[1], [0.925, 0.906, 0.859, 0.10], 1);
+    segA(c0[0], c0[1], ay[0], ay[1], [0.925, 0.906, 0.859, 0.10], 1);
+    segA(c0[0], c0[1], azp[0], azp[1], [0.925, 0.906, 0.859, 0.10], 1);
+  } else {
+    /* 2D — a faint cross through the centre */
+    for (let s = 0.04; s < 0.96; s += 0.045) {
+      segA(s, 0.5, Math.min(s + 0.022, 0.96), 0.5, [0.925, 0.906, 0.859, 0.075], 1);
+      segA(0.5, s, 0.5, Math.min(s + 0.022, 0.96), [0.925, 0.906, 0.859, 0.075], 1);
+    }
+  }
+  const tr = PH.trail, n = tr.length;
+  if (n >= 2) {
+    const sp = new Array(n);
+    for (let i = 0; i < n; i++) { const a = phProjXYZ(tr[i].x, tr[i].y, tr[i].z); sp[i] = A2S(a[0], a[1]); }
+    const CH = 20;
+    for (let s = 0; s < n - 1; s += CH) {
+      const e = Math.min(n - 1, s + CH);
+      const seg = new Array(e - s + 1);
+      for (let k = s; k <= e; k++) seg[k - s] = sp[k];
+      const fr = (s + e) / (2 * (n - 1));
+      const a = 0.10 + 0.88 * Math.pow(fr, 1.55);
+      if (fr > 0.70) pushPoly(seg, [0.776, 0.616, 0.42, 0.045 + 0.09 * (fr - 0.70) / 0.30], 5.4);
+      pushPoly(seg, [0.925, 0.906, 0.859, a], 1.15 + 0.55 * fr);
+    }
+  }
+  /* the pen — where the light is now */
+  const cur = phEval(PH.t), cp = phProjXYZ(cur.x, cur.y, cur.z), cs = A2S(cp[0], cp[1]);
+  pushDot(cs[0], cs[1], 10.0, [0.85, 0.70, 0.50, 0.18]);
+  pushDot(cs[0], cs[1], 5.0, [0.95, 0.88, 0.76, 0.30]);
+  pushDot(cs[0], cs[1], 2.9, [1.0, 0.96, 0.89, 0.98]);
+  LAST.tip = { x: cs[0], y: cs[1] };
+}
+
+function panelPortrait(ctx, r) {
+  const cur = phEval(PH.t);
+  const rr = Math.hypot(cur.x, cur.vx);
+  const inn = panelHead(ctx, r, 'PHASE PORTRAIT · 위상 공간 (x, ẋ)', 'r ' + rr.toFixed(2));
+  const side = Math.min(inn.h - 4, inn.w * 0.44, 170);
+  if (side < 34) return;
+  const px0 = inn.x + 16, py0 = inn.y + 3;
+  const R = 1.05;
+  const X = (x) => px0 + (clamp(x, -R, R) + R) / (2 * R) * side;
+  const Y = (v) => py0 + (1 - (clamp(v, -R, R) + R) / (2 * R)) * side;
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(px0 + 0.5, py0 + 0.5, side, side);
+  hline(ctx, px0, Y(0), px0 + side, Y(0), HAIR_S, 1);
+  hline(ctx, X(0), py0, X(0), py0 + side, HAIR_S, 1);
+  const tr = PH.trail, n = tr.length;
+  if (n >= 2) {
+    const stride = Math.max(1, Math.floor(n / 420));
+    for (let s = 0; s < n - 1; s += stride) {
+      const e = Math.min(n - 1, s + stride);
+      const fr = (s + e) / (2 * (n - 1));
+      ctx.beginPath();
+      for (let k = s; k <= e; k += Math.max(1, Math.floor(stride / 3))) { const p = tr[k]; const px = X(p.x), py = Y(p.vx); if (k === s) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+      const lastP = tr[e]; ctx.lineTo(X(lastP.x), Y(lastP.vx));
+      ctx.strokeStyle = 'rgba(236,231,219,' + (0.10 + 0.82 * Math.pow(fr, 1.5)).toFixed(3) + ')';
+      ctx.lineWidth = 1.0 + 0.5 * fr; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    }
+  }
+  ctx.beginPath(); ctx.arc(X(cur.x), Y(cur.vx), 3.6, 0, TAU); ctx.strokeStyle = 'rgba(198,157,107,.9)'; ctx.lineWidth = 1.1; ctx.stroke();
+  dot(ctx, X(cur.x), Y(cur.vx), 2.2, 'rgba(250,240,224,.98)');
+  tmono(ctx, '−1', px0, py0 + side + 10, 6.0, INK4, 'left');
+  tmono(ctx, '1', px0 + side, py0 + side + 10, 6.0, INK4, 'right');
+  tmono(ctx, 'x →', px0 + side / 2, py0 + side + 10, 6.0, INK4, 'center');
+  tmono(ctx, 'ẋ ↑', px0 - 3, py0 + 10, 6.0, INK4, 'right');
+  const tx = px0 + side + 14, tw = inn.x + inn.w - tx;
+  if (tw >= 74) {
+    const rows = [
+      ['x', cur.x, INK1],
+      ['ẋ / pω', cur.vx, INK2],
+      ['e⁻ᵈᵗ', phEnv(PH.t), INK3],
+      ['δ', wrapPi(PH.delta), BRONZE]
+    ];
+    const rowH = Math.min(19, (inn.h - 6) / 4);
+    for (let i = 0; i < rows.length; i++) {
+      const y = inn.y + 5 + rowH * (i + 0.78);
+      if (y > inn.y + inn.h + 3) break;
+      tmono(ctx, rows[i][0], tx, y, 6.9, INK4, 'left');
+      tmono(ctx, i === 3 ? signed(rows[i][1], 2) + ' rad' : (i === 2 ? rows[i][1].toFixed(2) : signed(rows[i][1], 3)), inn.x + inn.w - 1, y, 7.2, rows[i][2], 'right');
+    }
+  }
+}
+
+function panelRatio(ctx, r) {
+  const R = RATIOS[PH.rid];
+  const inn = panelHead(ctx, r, 'FREQUENCY RATIO · 주파수비 p : q', R.label);
+  const sideW = inn.w >= 256 ? Math.min(118, inn.w * 0.34) : 0;
+  const sx0 = inn.x + 12, sx1 = inn.x + inn.w - sideW - 8;
+  const sy0 = inn.y + 10, sy1 = inn.y + inn.h - (inn.h > 76 ? 16 : 10);
+  if (sy1 - sy0 < 8 || sx1 - sx0 < 40) return;
+  const wMax = Math.max(6, PH.p + PH.q + 0.7);
+  const X = (w) => sx0 + w / wMax * (sx1 - sx0);
+  const Y = (v) => sy1 - clamp01(v) * (sy1 - sy0);
+  hline(ctx, sx0, sy1, sx1, sy1, HAIR, 1);
+  for (let k = 1; k <= Math.floor(wMax); k++) {
+    hline(ctx, X(k), sy1 - 3, X(k), sy1 + 1, HAIR, 1);
+    if (inn.h > 64) tmono(ctx, String(k), X(k), sy1 + 10, 5.8, INK4, 'center');
+  }
+  const sig = wMax * 0.034;
+  const bars = [{ w: PH.p, col: 'rgba(236,231,219,.96)', fill: 'rgba(236,231,219,.10)', lab: 'ωx' },
+    { w: PH.q, col: 'rgba(198,157,107,.96)', fill: 'rgba(198,157,107,.14)', lab: 'ωy' }];
+  if (PH.dim === 3) bars.push({ w: PH.p + PH.q, col: 'rgba(158,164,178,.94)', fill: 'rgba(158,164,178,.10)', lab: 'ωz' });
+  for (let b = 0; b < bars.length; b++) {
+    const f = bars[b];
+    ctx.beginPath();
+    for (let k = 0; k <= 36; k++) {
+      const w = f.w - 4 * sig + 8 * sig * k / 36;
+      const v = Math.exp(-0.5 * Math.pow((w - f.w) / sig, 2));
+      const px = X(w), py = Y(v);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.lineTo(X(f.w + 4 * sig), sy1); ctx.lineTo(X(f.w - 4 * sig), sy1); ctx.closePath();
+    ctx.fillStyle = f.fill; ctx.fill();
+    ctx.beginPath();
+    for (let k = 0; k <= 36; k++) {
+      const w = f.w - 4 * sig + 8 * sig * k / 36;
+      const v = Math.exp(-0.5 * Math.pow((w - f.w) / sig, 2));
+      const px = X(w), py = Y(v);
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = f.col; ctx.lineWidth = 1.3; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    hline(ctx, X(f.w), Y(1), X(f.w), sy1, 'rgba(236,231,219,.20)', 1);
+    dot(ctx, X(f.w), Y(1), 2.1, f.col);
+    const lx = clamp(X(f.w), sx0 + 11, sx1 - 11);
+    tmono(ctx, f.lab, lx, Y(1) - 5, 6.6, b === 0 ? INK2 : (b === 1 ? BRONZE : 'rgba(158,164,178,.95)'), 'center');
+  }
+  if (sideW) {
+    const tx = inn.x + inn.w - sideW + 2;
+    const rows = [
+      ['p / q', (PH.p / PH.q).toFixed(4), INK1],
+      ['닫힘 T', PH.closed ? (TAU / PH_OM).toFixed(2) + ' s' : '진행하지 않음 — 무리수', PH.closed ? INK2 : BRONZE],
+      ['마디', PH.closed ? ('x ' + PH.p + '회 · y ' + PH.q + '회') : 'φ = 1.6180', INK2],
+      ['δ', signed(wrapPi(PH.delta), 2) + ' rad', BRONZE]
+    ];
+    const rowH = Math.min(18, (inn.h - 2) / 4);
+    for (let i = 0; i < rows.length; i++) {
+      const y = inn.y + 5 + rowH * (i + 0.78);
+      if (y > inn.y + inn.h + 3) break;
+      tmono(ctx, rows[i][0], tx, y, 6.9, INK4, 'left');
+      tmono(ctx, rows[i][1], inn.x + inn.w - 1, y, i === 1 && !PH.closed ? 6.4 : 7.2, rows[i][2], 'right');
+    }
+  }
+}
+
+/* ═══════════════ overlay — frame, chip, labels, panels ═══════════════ */
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'coupled') {
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('COUPLED · κ ' + CP.kappa.toFixed(2)) : ('COUPLED · κ ' + CP.kappa.toFixed(2) + ' · Δω ' + CP.dw.toFixed(2) + ' · ' + (CP.n === 2 ? '2 진자' : '3 진자')),
+      small ? null : (CP.n === 2 ? '용수철로 이어진 두 진자 — 에너지가 오가고 되돌아온다' : '용수철로 이어진 세 진자 — 에너지가 가운데를 거쳐 건너간다'), 'rgba(198,157,107,.62)');
+    if (L.sz >= 320) {
+      const g = cpGeom();
+      for (let i = 0; i < CP.n; i++) {
+        const p = A2S(g.px[i], CP_PIVOT_Y);
+        tmono(ctx, String(i + 1), p[0], p[1] - 9, 6.8, i === 0 ? INK2 : (i === 1 ? BRONZE : 'rgba(158,164,178,.95)'), 'center');
+      }
+      tmono(ctx, 'E₁ ' + clamp01(CP.E[0] / CP.norm).toFixed(2) + '  E₂ ' + clamp01(CP.E[1] / CP.norm).toFixed(2) + (CP.n === 3 ? '  E₃ ' + clamp01(CP.E[2] / CP.norm).toFixed(2) : ''), L.cx, L.sy + L.sz - 10, 7.2, INK3, 'center');
+    }
+  } else if (S.mode === 'double') {
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('DOUBLE · Δθ ' + DP.sep.toFixed(2)) : ('DOUBLE · θ₀ ' + Math.round(DP.th0 / DEG) + '° · Δθ₀ 0.001° · Δθ(t) ' + DP.sep.toFixed(2) + ' rad'),
+      small ? null : 'A와 B는 0.001°만 다르게 놓였다 — 몇 초 뒤 완전히 다른 궤도를 그린다', 'rgba(198,157,107,.62)');
+    if (L.sz >= 340) {
+      tmono(ctx, 'A · θ₀', L.sx + 14, L.sy + L.sz - 26, 7.4, INK2, 'left');
+      tmono(ctx, 'B · θ₀ + 0.001°', L.sx + 14, L.sy + L.sz - 14, 7.4, BRONZE, 'left');
+    }
+    if (L.sz >= 320) tmono(ctx, 'Δt ' + DP.t.toFixed(1) + ' s', L.sx + L.sz - 14, L.sy + L.sz - 14, 7.2, INK3, 'right');
+  } else {
+    const R = RATIOS[PH.rid];
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('PHASE · ' + R.label) : ('PHASE · ' + R.label + ' · δ ' + signed(wrapPi(PH.delta), 2) + ' · ' + (PH.dim === 3 ? '3D' : '2D')),
+      small ? null : (PH.closed ? (R.ko + ' — 두 주파수의 비가 궤적을 닫는다') : '황금비 — 궤적이 영원히 닫히지 않는다'), 'rgba(198,157,107,.62)');
+    if (L.sz >= 320) {
+      if (PH.dim === 2) {
+        tmono(ctx, 'x', L.mx0 + L.mw - 2, L.my0 + L.mh * 0.5 - 6, 7.0, INK4, 'right');
+        tmono(ctx, 'y', L.mx0 + L.mw * 0.5 + 7, L.my0 + 10, 7.0, INK4, 'left');
+      } else {
+        tmono(ctx, '3D · 하모노그래프', L.sx + 14, L.sy + L.sz - 10, 7.2, INK3, 'left');
+      }
+      tmono(ctx, 't ' + PH.t.toFixed(1) + ' s · e⁻ᵈᵗ ' + phEnv(PH.t).toFixed(2), L.sx + L.sz - 14, L.sy + L.sz - 10, 7.2, INK3, 'right');
+    }
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'energy') panelEnergy(ctx, p);
+  else if (p.kind === 'beat') panelBeat(ctx, p);
+  else if (p.kind === 'lyap') panelLyap(ctx, p);
+  else if (p.kind === 'poincare') panelPoincare(ctx, p);
+  else if (p.kind === 'portrait') panelPortrait(ctx, p);
+  else if (p.kind === 'ratio') panelRatio(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices)
+   ═══════════════════════════════════════════════════════════════════════ */
+const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.05, drone = 0.03;
+      if (S.mode === 'coupled') {
+        const n = CP.n, e1 = clamp01(CP.E[0] / CP.norm), e2 = clamp01(CP.E[1] / CP.norm), e3 = clamp01(CP.E[2] / CP.norm);
+        const rA = CP.modes.length ? CP.modes[n - 1].w / CP_W0 : 1.3;
+        freqs[0] = 130.81; freqs[1] = 130.81 * rA; freqs[2] = 130.81 * 2;
+        gains[0] = 0.052 * Math.sqrt(e1);
+        gains[1] = 0.050 * Math.sqrt(e2);
+        if (n === 3) { freqs[3] = 130.81 * (CP.modes[1] ? CP.modes[1].w / CP_W0 : 1.15); gains[2] = 0.042 * Math.sqrt(e3); }
+        gains[4] = 0.014 * Math.sqrt(e1 * e2) * 2; freqs[4] = 523.25;
+        pad = 0.055 + 0.018 * (1 - Math.abs(e1 - e2)); drone = 0.032;
+      } else if (S.mode === 'double') {
+        const fA = 98.0 * Math.pow(2, clamp(DP.A.w2 / 10, -1.4, 1.4));
+        const fB = 98.0 * Math.pow(2, clamp(DP.B.w2 / 10, -1.4, 1.4));
+        freqs[0] = fA; freqs[1] = fB; freqs[2] = 65.41; freqs[3] = 130.81;
+        gains[0] = 0.030 + 0.010 * Math.sin(S.T * 1.7); gains[1] = 0.030 + 0.010 * Math.cos(S.T * 1.9);
+        gains[2] = 0.048; gains[3] = 0.012 + 0.016 * clamp01(DP.sep / 1.2);
+        pad = 0.046; drone = 0.034;
+      } else {
+        const env = phEnv(PH.t);
+        freqs[0] = 65.41 * PH.p; freqs[1] = 65.41 * PH.q; freqs[2] = 130.81 * PH.p; freqs[3] = 130.81 * PH.q;
+        freqs[4] = 65.41 * (PH.p + PH.q);
+        gains[0] = 0.032 + 0.034 * env; gains[1] = 0.032 + 0.034 * env;
+        gains[2] = 0.016 * env; gains[3] = 0.016 * env;
+        gains[4] = PH.dim === 3 ? 0.018 * env : 0;
+        pad = 0.05 + 0.02 * env; drone = 0.028;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const pnBtns = $$('#pnSeg button');
+const perturbBtns = $$('#perturbSeg button');
+const ratioBtns = $$('#ratioSeg button');
+const dimBtns = $$('#dimSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const ampRange = $('#ampRange'), ampVal = $('#ampVal');
+const dampRange = $('#dampRange'), dampVal = $('#dampVal');
+const rho2Range = $('#rho2Range'), rho2Val = $('#rho2Val');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnDrop = $('#btnDrop'), btnDrop2 = $('#btnDrop2'), btnDrop3 = $('#btnDrop3');
+const cpNote = $('#cpNote'), dpNote = $('#dpNote'), phNote = $('#phNote'), timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  coupled: {
+    a: '용수철로 이어진 두 진자는 에너지를 완전히 건네고 다시 되돌려받는다. 어느 쪽이 빠지고 어느 쪽이 서서히 차오르는지가 맥놀이다.',
+    b: '한쪽 진자를 들어 놓으면 그 진자만 흔들리기 시작한다. 용수철은 두 진자를 묶어 두 개의 고유모드 — 둘이 함께 움직이는 대칭모드(ω₋ = ω₀)와 서로 반대로 움직이는 반대칭모드(ω₊ = √(ω₀² + 2κ)) — 로 나눈다. 두 모드의 진동수가 Δω = ω₊ − ω₋ 만큼 어긋나기 때문에 두 진자의 진폭이 서서히 엇갈리며, t = π/Δω 마다 에너지가 한쪽에서 다른 쪽으로 완전히 건너간다. 무대를 끌면 아무 진자나 잡아 옮겨 놓을 수 있고, 위 패널은 각 진자의 에너지 E₁, E₂ 곡선과 대칭·반대칭 고유모드의 맥놀이 스펙트럼을 실시간으로 그린다.'
+  },
+  double: {
+    a: '같은 자리에서 0.001°만 다르게 놓인 두 이중 진자는 같은 법칙으로 움직이는데도 몇 초 만에 완전히 다른 궤도를 그린다.',
+    b: '두 이중 진자 A(상아)와 B(청동)는 첫 번째 팔의 각도가 0.001°(= 1.745×10⁻⁵ rad)만 다르다. 처음에는 나란히 움직이지만 카오스 운동은 차이를 지수함수적으로 키워, 이격 거리 Δθ(t) = |(θ₁ᴬ−θ₁ᴮ, θ₂ᴬ−θ₂ᴮ)| 가 Δθ₀ e^{λt} 로 자라며 몇 초 만에 O(1) rad 에 포화된다. 로그 그래프의 직선 기울기가 랴푸노프 지수 λ 이고, 위상 단면(0.6초마다 (θ₂, ω̇₂)를 찍은 점)은 두 궤적이 같은 끌개 위에 있으면서도 서로 다른 점을 그린다는 것을 보여 준다. 무대를 끌면 시작 각도 θ₀를 바꿔 다시 놓는다.'
+  },
+  phase: {
+    a: '가로와 세로의 진동수가 다를 때 진자는 닫힌 리사주 궤적을 엮는다. 진폭이 서서히 줄면 같은 궤적이 안쪽으로 조여들며 하모노그래프가 된다.',
+    b: 'x축은 pω, y축은 qω로 진동하는 비등방 조화 진자: x = e^{−dt} sin(pωt + δ), y = e^{−dt} ρ sin(qωt). 진동수가 정수비 p:q이면 궤적은 T = 2π/ω 만에 제자리로 닫히고 x는 p번, y는 q번 진동한다(3:2 = 완전5도, 4:3 = 완전4도, 5:4 = 장3도). 황금비 1:φ는 무리수라 궤적이 영원히 닫히지 않는다. 감쇠 e^{−dt}가 겹치면 같은 궤적이 안쪽으로 조여들며 빛의 실이 감긴다. 3D 모드에서는 z = e^{−dt} sin((p+q)ωt)가 더해져 세 주파수가 공간의 궤적을 엮는다. 무대를 끄는 동안 위상차 δ가 바뀌고, 패널은 위상 공간 (x, ẋ) 궤적과 주파수비를 보여 준다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 세 무대 모두 상아빛은 첫 번째 진동, 청동빛은 그에 결합된 두 번째 진동을 뜻한다. ' +
+  '<b>COUPLED</b> — N개 진자 사슬의 선형화 방정식 θ̈ᵢ = −ω₀²θᵢ − κ(θᵢ−θᵢ₋₁) − κ(θᵢ−θᵢ₊₁), ω₀ = √(g/L) = 1.6 rad/s. 고유진동수 ω_m² = ω₀² + 2κ(1 − cos(mπ/N)), m = 0…N−1; 고유벡터 cos(mπ(i−½)/N). 에너지 Eᵢ = ½θ̇ᵢ² + ω₀²(1−cosθᵢ) + ½κ Σ(θᵢ−θⱼ)² (스프링 에너지는 양 끝에 반씩) 를 초기 총에너지로 나눠 0–1로 표시. 시뮬레이션은 비선형 sin θ 로 적분(속도 베를레, h ≤ 4 ms). ' +
+  '<b>DOUBLE</b> — 질량·길이 1, g = 9.0 인 표준 이중 진자 방정식을 RK4(h = 2 ms)로 적분. 이격 거리는 두 각도의 감긴 차이의 유클리드 노름, 랴푸노프 지수 λ 는 Δθ 가 0.5 rad 에 닿기 전 구간의 ln Δθ 대 t 직선 회귀 기울기. 위상 단면은 0.6초마다 (θ₂, ω̇₂) 를 찍는다. ' +
+  '<b>PHASE</b> — x = e^{−dt} sin(pωt + δ), y = e^{−dt} ρ sin(qωt), z = e^{−dt}·0.82·sin((p+q)ωt + 0.7), ω = 2.0 rad/s, 감쇠 d ∈ [0, 0.6]. 위상 공간은 (x, ẋ/pω). 주파수비 3:2, 4:3, 5:4, 1:φ ≈ 1.618. ' +
+  '<b>조작</b> — 방향키/휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=coupled&amp;k=1&amp;n=2&amp;amp=24 / ?mode=double&amp;th0=120&amp;dth=0.001 / ?mode=phase&amp;ratio=3:2&amp;dim=3&amp;delta=0.8&amp;rho=0.8&amp;damp=0.12 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'coupled') {
+    const n = CP.n, e1 = clamp01(CP.E[0] / CP.norm), e2 = clamp01(CP.E[1] / CP.norm), e3 = clamp01(CP.E[2] / CP.norm);
+    if (compact) main = 'κ <b>' + CP.kappa.toFixed(2) + '</b> · E₁ <b>' + e1.toFixed(2) + '</b> · E₂ <b>' + e2.toFixed(2) + '</b>' + (n === 3 ? ' · E₃ <b>' + e3.toFixed(2) + '</b>' : '');
+    else main = 'COUPLED · N <b>' + n + '</b> · κ ' + CP.kappa.toFixed(2) + ' · ω₀ 1.60 · ω₋ 1.60 · ω₊ ' + CP.modes[n - 1].w.toFixed(2) + ' · Δω <b>' + CP.dw.toFixed(3) + '</b> · T <b>' + CP.Tbeat.toFixed(2) + ' s</b> · E₁ <b>' + e1.toFixed(2) + '</b> · E₂ <b>' + e2.toFixed(2) + '</b>' + (n === 3 ? ' · E₃ <b>' + e3.toFixed(2) + '</b>' : '');
+    hint = compact ? 'DRAG: LIFT A BOB' : 'DRAG A BOB: LIFT & RELEASE';
+  } else if (S.mode === 'double') {
+    if (compact) main = 'Δθ <b>' + DP.sep.toFixed(2) + '</b> · λ <b>' + (DP.lam > 0 ? DP.lam.toFixed(2) : '—') + '</b>/s · t <b>' + DP.t.toFixed(1) + '</b>s';
+    else main = 'DOUBLE · θ₀ ' + Math.round(DP.th0 / DEG) + '° · Δθ₀ 0.001° · Δθ(t) <b>' + DP.sep.toFixed(2) + ' rad</b> · λ ≈ <b>' + (DP.lam > 0 ? DP.lam.toFixed(2) : '—') + ' /s</b> · t <b>' + DP.t.toFixed(1) + ' s</b>';
+    hint = compact ? 'DRAG: SET θ₀' : 'DRAG: SET θ₀ & RELEASE';
+  } else {
+    const cur = phEval(PH.t);
+    if (compact) main = RATIOS[PH.rid].label + ' · δ <b>' + signed(wrapPi(PH.delta), 2) + '</b> · x <b>' + signed(cur.x, 2) + '</b>';
+    else main = 'PHASE · ' + RATIOS[PH.rid].label + ' · ' + (PH.dim === 3 ? '3D' : '2D') + ' · δ <b>' + signed(wrapPi(PH.delta), 2) + ' rad</b> · x <b>' + signed(cur.x, 2) + '</b> · ẋ <b>' + signed(cur.vx, 2) + '</b> · e⁻ᵈᵗ <b>' + phEnv(PH.t).toFixed(2) + '</b>';
+    hint = compact ? 'DRAG: PHASE δ' : 'DRAG: PHASE δ · SLIDER: δ';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'coupled') return { v: (CP.kappa - CP_KMIN) / (CP_KMAX - CP_KMIN), txt: 'κ ' + CP.kappa.toFixed(2), label: 'κ · 결합 세기', aria: '결합 세기' };
+  if (S.mode === 'double') return { v: ((DP.th0 / DEG) - DP_TH_MIN) / (DP_TH_MAX - DP_TH_MIN), txt: Math.round(DP.th0 / DEG) + '°', label: 'θ₀ · 시작 각도', aria: '시작 각도' };
+  return { v: PH.delta / TAU, txt: signed(wrapPi(PH.delta), 2) + ' rad', label: 'δ · 위상차', aria: '위상차' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function syncMainSlider() { mainRange.value = String(Math.round(clamp01(mainInfo().v) * 100)); setRangeFill(mainRange); }
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  pnBtns.forEach(b => { const on = +b.dataset.n === CP.n; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  perturbBtns.forEach(b => { const on = Math.abs(+b.dataset.perturb - DP.dth / DEG) < 1e-9; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  ratioBtns.forEach(b => { const on = b.dataset.ratio === PH.rid; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  dimBtns.forEach(b => { const on = +b.dataset.dim === PH.dim; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.mode === 'coupled' ? '자동 진동' : (S.mode === 'double' ? '자동 반복' : '자동 그리기');
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  ampRange.value = String(Math.round(CP.ampDeg)); ampVal.textContent = Math.round(CP.ampDeg) + '°'; setRangeFill(ampRange);
+  dampRange.value = String(Math.round(PH.damp * 100)); dampVal.textContent = PH.damp.toFixed(2); setRangeFill(dampRange);
+  rho2Range.value = String(Math.round(PH.rho * 100)); rho2Val.textContent = PH.rho.toFixed(2); setRangeFill(rho2Range);
+  /* drawer notes */
+  const md = CP.modes.map((m, i) => 'ω' + '₁₂₃'[i] + ' = ' + m.w.toFixed(2) + ' (' + m.name + ')').join(' · ');
+  cpNote.innerHTML = '결합 세기 <b>κ ' + CP.kappa.toFixed(2) + '</b> — 용수철의 강성. 지금 고유진동수는 ' + md + '. 맥놀이 Δω = ω_max − ω₀ = <b>' + CP.dw.toFixed(3) + '</b> rad/s → 맥놀이 주기 T = 2π/Δω = <b>' + CP.Tbeat.toFixed(2) + ' s</b>, 에너지가 한쪽에서 다른 쪽으로 완전히 건너가는 시간은 그 절반 <b>' + CP.Ttrans.toFixed(2) + ' s</b>. AMP 는 처음 들어 올리는 각도다. 「다시 놓기」는 첫 진자만 들어 놓고 나머지를 평형에 둔 채 놓는다.';
+  dpNote.innerHTML = '초기 각도 θ₀ = <b>' + Math.round(DP.th0 / DEG) + '°</b> — 두 팔을 나란히 당겨 올린 각도. B는 A보다 Δθ₀ = <b>' + (DP.dth / DEG).toFixed(3) + '°</b> (' + sciStr(DP.dth, 3) + ' rad) 만큼 크게 놓인다. 지금 이격 거리 Δθ(t) = <b>' + DP.sep.toFixed(3) + '</b> rad, 추정 랴푸노프 지수 λ ≈ <b>' + (DP.lam > 0 ? DP.lam.toFixed(2) : '—') + '</b> /s (표본 ' + DP.lamN + '). λ &gt; 0 이면 차이가 지수함수적으로 자란다. 22초마다 다시 놓아 지수적 발산을 처음부터 다시 본다.';
+  const R = RATIOS[PH.rid];
+  phNote.innerHTML = '주파수비 <b>' + R.label + '</b> (' + R.ko + ') — x는 pω, y는 qω로 진동한다. ' + (PH.closed ? '정수비라 궤적은 T = 2π/ω = ' + (TAU / PH_OM).toFixed(2) + ' s 만에 제자리로 닫힌다.' : 'φ는 무리수라 궤적이 닫히지 않고 조밀하게 채워진다.') + ' DAMP d = <b>' + PH.damp.toFixed(2) + '</b> (진폭 e^{−dt}), ρ = Ay/Ax = <b>' + PH.rho.toFixed(2) + '</b>. δ 는 두 진동의 위상차. 「새로 놓기」는 궤적을 지우고 다시 그리기 시작한다.';
+  timeNote.textContent = '×1.0에서 ω₀ = 1.6 rad/s 인 진자의 주기는 약 3.9초, 이중 진자는 22초에 한 번 다시 놓이고, 리사주 궤적은 3:2 기준 약 ' + ((TAU / PH_OM) * 3.2).toFixed(0) + '초에 한 번 새로 엮인다.';
+  flowNote.textContent = S.mode === 'coupled' ? '자동 진동을 끄면 지금 자세에서 진자가 멈춘다 — 끌어서 진자를 옮겨 놓은 뒤 다시 켜도 된다. 무대에서 진자를 끌면 그 진자를 잡은 동안에는 멈춰 있고, 놓으면 거기서부터 흔들리기 시작한다.' : (S.mode === 'double' ? '자동 반복을 켜면 두 이중 진자가 22초마다 같은 자리에서 다시 놓여 지수적 발산을 되풀이한다. 끄면 지금 자세에서 멈춘다.' : '자동 그리기를 켜면 빛의 펜이 궤적을 이어 그으며, 한 주기가 끝나면 위상 δ를 조금씩 옮겨 새 궤적을 엮는다. 끄면 지금 자리에서 멈춘다.');
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function setKappa(v) { cpSetKappa(v); syncMainSlider(); mainVal.textContent = mainInfo().txt; return CP.kappa; }
+function setAmp(v) { cpSetAmp(v, true); syncUI(); return CP.ampDeg; }
+function setN(v) { cpSetN(+v); syncUI(); return CP.n; }
+function setTh0(v, user) { dpSetTh0(v, user); syncMainSlider(); mainVal.textContent = mainInfo().txt; if (user) syncUI(); return DP.th0 / DEG; }
+function setPerturb(v) { dpSetDth(v, true); syncUI(); return DP.dth / DEG; }
+function setRatio(id) { phSetRatio(id); syncUI(); return PH.rid; }
+function setDim(d) { phSetDim(+d); syncUI(); return PH.dim; }
+function setDamp(v) { phSetDamp(v); syncUI(); return PH.damp; }
+function setRho2(v) { phSetRho(v); syncUI(); return PH.rho; }
+function setDelta(v) { phSetDelta(v); syncMainSlider(); mainVal.textContent = mainInfo().txt; return PH.delta; }
+function applyMainV(v, user) {
+  v = clamp01(v);
+  if (S.mode === 'coupled') { setKappa(CP_KMIN + v * (CP_KMAX - CP_KMIN)); if (user) syncUI(); }
+  else if (S.mode === 'double') { setTh0(DP_TH_MIN + v * (DP_TH_MAX - DP_TH_MIN), user); }
+  else { setDelta(v * TAU); }
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta, true); }
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function cpDropAgain() {
+  cpDrop();
+  S.flow = true;
+  syncUI();
+  SND.knock(0.03, 190); SND.glass(392, 0.025, 0.5);
+  S.lastInteract = performance.now();
+  return CP.ampDeg;
+}
+function dpDropAgain() {
+  dpReset();
+  S.flow = true;
+  syncUI();
+  SND.knock(0.03, 170); SND.glass(330, 0.025, 0.5);
+  S.lastInteract = performance.now();
+  return DP.t;
+}
+function phDropAgain() {
+  PH.t = 0; PH.lastT = 0; PH.trail = [phEval(0)];
+  PH.cycles++;
+  S.flow = true;
+  syncUI();
+  SND.glass(523.25, 0.03, 0.6); SND.whoosh(0.04, 500, 1800, 0.4);
+  S.lastInteract = performance.now();
+  return PH.t;
+}
+const FLOW_MEM = { coupled: true, double: true, phase: true };
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  FLOW_MEM[S.mode] = S.flow;
+  S.mode = m;
+  S.flow = FLOW_MEM[m] !== false;
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  if (S.mode === 'coupled') { cpDrop(); S.flow = true; }
+  else if (S.mode === 'double') { dpReset(); S.flow = true; }
+  else { PH.t = 0; PH.lastT = 0; PH.trail = [phEval(0)]; S.flow = true; }
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function resetAll() {
+  S.mode = 'coupled'; S.timeScale = 1; S.note = true; S.flow = true;
+  FLOW_MEM.coupled = FLOW_MEM.double = FLOW_MEM.phase = true;
+  CP.kappa = CP_KDEF; CP.n = 2; CP.ampDeg = CP_AMP_DEF; cpModes(); cpDrop();
+  DP.th0 = DP_TH_DEF * DEG; DP.dth = 0.001 * DEG; dpReset();
+  PH.dim = 2; PH.rho = PH_RHO_DEF; PH.damp = PH_DAMP_DEF; PH.delta = 0; PH.az = PH_AZ0;
+  phSetRatio('3:2'); phRebuild();
+  syncUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, grab: -1 };
+function cpGrab(px, py) {
+  const n = CP.n; let best = -1, bd = 1e9;
+  for (let i = 0; i < n; i++) {
+    const b = cpBob(i), s = A2S(b[0], b[1]); const d = Math.hypot(px - s[0], py - s[1]);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+function cpAngleOf(i, px, py) {
+  const g = cpGeom(), p = A2S(g.px[i], CP_PIVOT_Y);
+  return clamp(Math.atan2(px - p[0], py - p[1]), -58 * DEG, 58 * DEG);
+}
+function dpAngleOf(px, py) {
+  const p = A2S(DP_PV.x, DP_PV.y);
+  const deg = Math.atan2(px - p[0], py - p[1]) / DEG;
+  return clamp(Math.abs(deg), DP_TH_MIN, DP_TH_MAX);
+}
+function phDeltaOf(px) {
+  const a = S2A(px, 0); const u = clamp((a[0] - 0.06) / 0.88, 0, 1);
+  return u * TAU;
+}
+function doTap(px, py) {
+  if (!L.valid) return false;
+  const inside = px >= L.sx && px <= L.sx + L.sz && py >= L.sy && py <= L.sy + L.sz;
+  if (!inside) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (S.mode === 'coupled') {
+    const i = cpGrab(px, py);
+    if (i < 0) return false;
+    CP.th[i] = cpAngleOf(i, px, py); CP.om[i] = 0;
+    cpEnergy(); CP.norm = Math.max(1e-9, CP.Etot); CP.hT = 0; CP.zeroX[i] = CP.th[i] >= 0 ? 1 : -1;
+    S.flow = true; syncUI();
+    SND.glass(392, 0.03, 0.45); SND.knock(0.02, 220);
+    return true;
+  }
+  if (S.mode === 'double') {
+    dpSetTh0(dpAngleOf(px, py), true);
+    S.flow = true; syncUI();
+    SND.knock(0.03, 190);
+    return true;
+  }
+  phSetDelta(phDeltaOf(px)); syncUI();
+  SND.tick(0.03, 620, 0.06);
+  return true;
+}
+function doDrag(px, py) {
+  if (!L.valid) return;
+  if (S.mode === 'coupled') {
+    if (CP.drag < 0) { CP.drag = P.grab >= 0 ? P.grab : cpGrab(px, py); }
+    if (CP.drag < 0) return;
+    const i = CP.drag;
+    CP.th[i] = cpAngleOf(i, px, py); CP.om[i] = 0;
+    cpEnergy(); CP.norm = Math.max(1e-9, CP.Etot);
+    if (S.flow) { S.flow = false; syncUI(); }
+  } else if (S.mode === 'double') {
+    dpSetTh0(dpAngleOf(px, py), false);
+    if (S.flow) { S.flow = false; syncUI(); }
+    syncMainSlider(); mainVal.textContent = mainInfo().txt;
+  } else {
+    phSetDelta(phDeltaOf(px));
+    syncMainSlider(); mainVal.textContent = mainInfo().txt;
+  }
+}
+function endDrag() {
+  if (S.mode === 'coupled' && CP.drag >= 0) {
+    CP.drag = -1; cpEnergy(); CP.norm = Math.max(1e-9, CP.Etot); CP.hT = 0;
+    S.flow = true; syncUI();
+    SND.knock(0.025, 200);
+  } else if (S.mode === 'double') {
+    S.flow = true; syncUI();
+  }
+  P.grab = -1;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__cpPtr) return;
+  el.__cpPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0;
+      P.grab = (L.valid && S.mode === 'coupled') ? cpGrab(e.clientX, e.clientY) : -1;
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (P.moved > 5) { doDrag(e.clientX, e.clientY); S.lastInteract = performance.now(); }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    else if (was) endDrag();
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; endDrag(); });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+pnBtns.forEach(b => b.addEventListener('click', () => { setN(+b.dataset.n); SND.glass(+b.dataset.n === 3 ? 440 : 330, 0.025, 0.35); }));
+perturbBtns.forEach(b => b.addEventListener('click', () => { setPerturb(+b.dataset.perturb); SND.glass(330, 0.025, 0.35); }));
+ratioBtns.forEach(b => b.addEventListener('click', () => { setRatio(b.dataset.ratio); SND.glass(392, 0.025, 0.35); }));
+dimBtns.forEach(b => b.addEventListener('click', () => { setDim(+b.dataset.dim); SND.glass(+b.dataset.dim === 3 ? 494 : 370, 0.025, 0.35); }));
+ampRange.addEventListener('input', () => { setAmp(+ampRange.value); S.lastInteract = performance.now(); });
+dampRange.addEventListener('input', () => { setDamp(+dampRange.value / 100); S.lastInteract = performance.now(); });
+rho2Range.addEventListener('input', () => { setRho2(+rho2Range.value / 100); S.lastInteract = performance.now(); });
+btnDrop.addEventListener('click', cpDropAgain);
+btnDrop2.addEventListener('click', dpDropAgain);
+btnDrop3.addEventListener('click', phDropAgain);
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100, true); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => {
+  S.flow = !S.flow;
+  syncUI();
+  SND.glass(S.flow ? 440 : 300, 0.02, 0.3);
+});
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('coupled');
+  else if (e.key === '2') setMode('double');
+  else if (e.key === '3') setMode('phase');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() { sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function pushTrail(tr, x, y, max) {
+  const last = tr.length ? tr[tr.length - 1] : null;
+  if (last && Math.hypot(x - last[0], y - last[1]) < 0.0022) return;
+  tr.push([x, y]);
+  if (tr.length > max) tr.shift();
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+
+  if (S.mode === 'coupled') {
+    if (S.flow && CP.drag < 0 && dtS > 0) {
+      CP.t += dtS;
+      cpStep(dtS);
+      const n = CP.n;
+      for (let i = 0; i < n; i++) {
+        const b = cpBob(i); pushTrail(CP.trail[i], b[0], b[1], CP_TRAIL_MAX);
+        const sgn = CP.th[i] >= 0 ? 1 : -1;
+        if (sgn !== CP.zeroX[i]) {
+          CP.zeroX[i] = sgn;
+          const pan = (b[0] - 0.5) * 1.6;
+          SND.tick(0.020 + 0.020 * clamp01(CP.E[i] / CP.norm), 262 * Math.pow(2, 0.55 * (i === 0 ? 0.9 : (i === 1 ? 1.25 : 1.1))), 0.08, pan);
+        }
+      }
+      CP.hT += dtS;
+      if (CP.hT >= CP_HIST_DT) { CP.hT -= CP_HIST_DT; cpRecord(); }
+    }
+  } else if (S.mode === 'double') {
+    if (S.flow && dtS > 0) {
+      DP.t += dtS;
+      dpStep(dtS);
+      const PA = dpPts(DP.A), PB = dpPts(DP.B);
+      pushTrail(DP.trailA, PA[2][0], PA[2][1], DP_TRAIL_MAX);
+      pushTrail(DP.trailB, PB[2][0], PB[2][1], DP_TRAIL_MAX);
+      DP.hT += dtS;
+      if (DP.hT >= DP_SAMPLE_DT) { DP.hT -= DP_SAMPLE_DT; dpRecord(); }
+      DP.popT += dtS;
+      if (DP.popT >= DP_POP_T) {
+        DP.popT -= DP_POP_T; dpPop();
+        SND.tick(0.014, 262 * Math.pow(2, clamp(DP.A.w2 / 9, -1.2, 1.2)), 0.07, clamp(DP.A.t2 * 0.35, -0.8, 0.8));
+      }
+      if (DP.t >= DP_CYCLE) {
+        DP.cycles++; dpReset();
+        SND.whoosh(0.05, 360, 1500, 0.5);
+      }
+    }
+  } else {
+    if (S.flow && dtS > 0) {
+      phAdvance(dtS);
+      if (PH.dim === 3) PH.az = PH_AZ0 + 0.24 * S.tS;
+    }
+  }
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'coupled') sceneCoupled();
+    else if (S.mode === 'double') sceneDouble();
+    else scenePhase();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); if (S.mode === 'phase' && S.flow) syncMainSlider(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('speed')) S.timeScale = clamp(+qs.get('speed'), 0, SPEED_MAX);
+    if (qs.has('k')) CP.kappa = clamp(+qs.get('k'), CP_KMIN, CP_KMAX);
+    if (qs.has('n')) CP.n = (+qs.get('n') === 3 ? 3 : 2);
+    if (qs.has('amp')) CP.ampDeg = clamp(+qs.get('amp'), 5, CP_AMP_MAX);
+    if (qs.has('th0')) DP.th0 = clamp(+qs.get('th0'), DP_TH_MIN, DP_TH_MAX) * DEG;
+    if (qs.has('dth')) DP.dth = clamp(+qs.get('dth'), 0.0001, 1) * DEG;
+    if (qs.has('ratio')) { const id = qs.get('ratio'); if (RATIOS[id]) { const r = RATIOS[id]; PH.rid = id; PH.p = r.p; PH.q = r.q; PH.closed = r.closed; PH.tMax = r.closed ? (TAU / PH_OM) * 3.2 : 12.0; } }
+    if (qs.has('dim')) PH.dim = (+qs.get('dim') === 3 ? 3 : 2);
+    if (qs.has('delta')) PH.delta = clamp(+qs.get('delta'), 0, TAU);
+    if (qs.has('rho')) PH.rho = clamp(+qs.get('rho'), 0.30, 1.0);
+    if (qs.has('damp')) PH.damp = clamp(+qs.get('damp'), 0, 0.6);
+    if (qs.has('flow')) S.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+readQuery();
+cpModes(); cpDrop();
+dpReset();
+PH.t = 0; PH.lastT = 0; PH.trail = [phEval(0)]; phRebuild();
+FLOW_MEM.coupled = FLOW_MEM.double = FLOW_MEM.phase = true;
+if (!S.flow) FLOW_MEM[S.mode] = false;
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const cur = phEval(PH.t);
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    coupled: {
+      n: CP.n, kappa: +CP.kappa.toFixed(3), ampDeg: CP.ampDeg, t: +CP.t.toFixed(2),
+      th: CP.th.slice(0, CP.n).map(v => +v.toFixed(4)), om: CP.om.slice(0, CP.n).map(v => +v.toFixed(4)),
+      E: CP.E.slice(0, CP.n).map(v => +(v / CP.norm).toFixed(4)), Etot: +CP.Etot.toFixed(5), norm: +CP.norm.toFixed(5),
+      dw: +CP.dw.toFixed(4), Tbeat: +CP.Tbeat.toFixed(3), Ttrans: +CP.Ttrans.toFixed(3),
+      modes: CP.modes.map(m => ({ name: m.name, w: +m.w.toFixed(4), shape: m.shape })),
+      histLen: CP.hist.length, cycles: CP.cycles, drag: CP.drag, trail: CP.trail.slice(0, CP.n).map(t => t.length)
+    },
+    double: {
+      th0deg: +(DP.th0 / DEG).toFixed(3), dthdeg: +(DP.dth / DEG).toFixed(4), t: +DP.t.toFixed(2), sep: +DP.sep.toFixed(5), sepMax: +DP.sepMax.toFixed(4),
+      lam: +DP.lam.toFixed(3), lamN: DP.lamN, satT: +DP.satT.toFixed(2), cycles: DP.cycles,
+      popA: DP.popA.length, popB: DP.popB.length, histLen: DP.hist.length, trailA: DP.trailA.length, trailB: DP.trailB.length,
+      A: { t1: +DP.A.t1.toFixed(4), t2: +DP.A.t2.toFixed(4), w1: +DP.A.w1.toFixed(3), w2: +DP.A.w2.toFixed(3) },
+      B: { t1: +DP.B.t1.toFixed(4), t2: +DP.B.t2.toFixed(4), w1: +DP.B.w1.toFixed(3), w2: +DP.B.w2.toFixed(3) }
+    },
+    phase: {
+      rid: PH.rid, p: PH.p, q: PH.q, dim: PH.dim, delta: +PH.delta.toFixed(4), rho: +PH.rho.toFixed(3), damp: +PH.damp.toFixed(3),
+      t: +PH.t.toFixed(2), tMax: +PH.tMax.toFixed(2), trailLen: PH.trail.length, cycles: PH.cycles, az: +PH.az.toFixed(3),
+      x: +cur.x.toFixed(4), y: +cur.y.toFixed(4), z: +cur.z.toFixed(4), vx: +cur.vx.toFixed(4), env: +phEnv(PH.t).toFixed(4)
+    },
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__CP = {
+  S: S, L: L, G: G, CP: CP, DP: DP, PH: PH, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, setKappa: setKappa, setAmp: setAmp, setN: setN,
+  setTh0: function (v) { return setTh0(v, true); }, setPerturb: setPerturb,
+  setRatio: setRatio, setDim: setDim, setDamp: setDamp, setRho2: setRho2, setDelta: setDelta,
+  setFlow: function (on) { S.flow = !!on; syncUI(); return S.flow; },
+  drop: cpDropAgain, drop2: dpDropAgain, drop3: phDropAgain, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, doDrag: doDrag, draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  probeEval: phEval, probeProj: phProjXYZ,
+  constants: { MODES: MODES, CP_W0: CP_W0, CP_KMIN: CP_KMIN, CP_KMAX: CP_KMAX, CP_AMP_MAX: CP_AMP_MAX, DP_CYCLE: DP_CYCLE, DP_POP_T: DP_POP_T, PH_OM: PH_OM, PH_TRAIL_MAX: PH_TRAIL_MAX, SPEED_MAX: SPEED_MAX }
+};
+
+})();
+</script>
+</body>
+</html>
