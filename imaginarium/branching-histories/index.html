@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>37 · 시간의 갈림길 · Branching Histories — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 37 · 시간의 갈림길 (Branching Histories) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 갈림길마다 둘로 갈라지는 세계의 나무(BRANCHING), 다른 길을 걸어온 두 역사가 한 점에서 다시 만나 보강되고 상쇄되는 간섭(INTERFERENCE), 미래의 결과가 과거의 시작점으로 돌아오는 닫힌 시간 고리의 자기 일관성(PARADOX)을 세 개의 무대로 본다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/branching-histories/">
+<meta property="og:title" content="37 · 시간의 갈림길 · Branching Histories — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="과거의 한 점에서 갈라진 역사가 미래에서 다시 만난다 — 다세계 분기(BRANCHING), 합과 상쇄(INTERFERENCE), 닫힌 시간 곡선(PARADOX).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/branching-histories/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="37 · 시간의 갈림길 · Branching Histories — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="갈라지는 세계의 나무 · 다시 만나는 두 역사의 간섭 · 닫힌 시간 곡선의 자기 일관성 — 세 개의 무대.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/branching-histories/#page", "url": "https://studio-ezy.com/imaginarium/branching-histories/", "name": "37 · 시간의 갈림길 · Branching Histories — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 37 · Branching Histories — an interactive work by Lee Ji Hwan. Three stages about histories that split and meet. BRANCHING: a single trajectory leaves the left edge (the past) and forks at every generation into two world-lines, growing a luminous multiverse tree to the right; after n generations there are 2^n worlds; the top panel shows BRANCH COUNT (2^n) and the shannon branch entropy H = −Σ p log2 p in real time; tapping the stage places a new branch point (a new history sprouts) and dragging bends the branches. INTERFERENCE: two histories ψ1 (upper slit) and ψ2 (lower slit) leave one past point by different routes and meet again at a point Q on the detection screen; the arrival distribution is |ψ1+ψ2|^2 = A1^2 + A2^2 + 2 A1 A2 cos Δφ with Δφ = k(r1 − r2) + Δφ0, so they brighten (constructive) or cancel (destructive) as the path difference changes; the panels show |ψ1+ψ2|^2 and the phase difference Δφ. PARADOX: a closed timelike curve — the outcome x_out = F(x_in) at the future gate returns to the past gate (Novikov self-consistency); candidates iterate x_{n+1} = F(x_n) with the logistic self-interaction x_out = 2 r u(1−u) − 1, u = (x_in+1)/2; only trajectories that converge to a fixed point close into a glowing ring, contradictory ones scatter; the panel shows the convergence error |x_out − x_in| and the cobweb of F. WebGL2 renderer and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 37 — 시간의 갈림길 / BRANCHING HISTORIES
+   · BRANCHING    — 과거(왼쪽)의 한 점에서 출발한 궤적이 세대마다 둘로 갈라져 2ⁿ 개의 세계 나무를 이룬다.
+                    BRANCH COUNT 2ⁿ · 분기 엔트로피 H = −Σ p log₂ p · 누르면 새 분기점, 끌면 가지가 휜다.
+   · INTERFERENCE — 다른 길로 갈라진 두 역사 ψ₁·ψ₂ 가 검출면의 한 점 Q에서 다시 만난다.
+                    |ψ₁+ψ₂|² = A₁² + A₂² + 2A₁A₂ cos Δφ,  Δφ = k(r₁ − r₂) + Δφ₀.
+   · PARADOX      — 미래 문에서 x_out = F(x_in) 으로 바뀐 결과가 과거 문으로 되돌아오는 닫힌 시간 곡선.
+                    자기 일관성 |x_out − x_in| → 0 인 고정점 해만 고리로 닫혀 빛난다 (Novikov).
+   WebGL2(선 쿼드·반투명 면·점·폴리라인) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   (UI 셸은 34~36번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 37 · Branching Histories additions (nothing above this line is changed from the 34–36 shell) ── */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:50px; background:transparent; border:0; border-radius:0; padding:0 4px;
+  color:var(--ink-3); font:400 12.5px/1.15 var(--kr-serif); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:500 8.5px/1 var(--mono); color:var(--ink-4); letter-spacing:.11em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+#maxgenSeg button span{ font:400 8.5px/1 var(--sans); letter-spacing:.01em; margin-top:5px; }
+#maxgenSeg button{ font-family:var(--serif); letter-spacing:.05em; }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="branching"] .dsec[data-for="interference"],
+body[data-mode="branching"] .dsec[data-for="paradox"],
+body[data-mode="interference"] .dsec[data-for="branching"],
+body[data-mode="interference"] .dsec[data-for="paradox"],
+body[data-mode="paradox"] .dsec[data-for="branching"],
+body[data-mode="paradox"] .dsec[data-for="interference"]{ display:none; }
+
+@media (max-width: 430px){
+  #modeTabs .shape .sm{ font-size:6.8px; letter-spacing:-.01em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:9px; letter-spacing:.02em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+
+<body data-mode="branching">
+<canvas id="stage" aria-label="IMAGINARIUM 37 — 시간의 갈림길 · Branching Histories 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">37 · 시간의 갈림길 · BRANCHING HISTORIES</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="branching" aria-selected="true"><span class="sn">BRANCHING</span><span class="sm">갈라지는 세계 · 다세계 분기</span></button>
+      <button class="shape" type="button" role="tab" data-mode="interference" aria-selected="false"><span class="sn">INTERFERENCE</span><span class="sm">다시 만나는 역사 · 합과 상쇄</span></button>
+      <button class="shape" type="button" role="tab" data-mode="paradox" aria-selected="false"><span class="sn">PARADOX</span><span class="sm">닫힌 시간 곡선 · 자기 일관성</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">GEN · 성장 세대</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="0" aria-label="성장 세대">
+        <output id="mainVal" class="val" for="mainRange">n 0.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="branching">
+      <h3>세계 나무 <span class="unit">TREE</span><span class="sub">BRANCHING</span></h3>
+      <div class="seg3" id="maxgenSeg" role="group" aria-label="최대 세대">
+        <button type="button" data-maxgen="6" aria-pressed="false">6<span>64 세계</span></button>
+        <button type="button" data-maxgen="8" class="is-on" aria-pressed="true">8<span>256 세계</span></button>
+        <button type="button" data-maxgen="9" aria-pressed="false">9<span>512 세계</span></button>
+      </div>
+      <div class="crow">
+        <span class="clab">BIAS</span>
+        <input id="biasRange" class="rng" type="range" min="0" max="100" step="1" value="55" aria-label="동전 편향">
+        <span class="cval" id="biasVal">0.55</span>
+      </div>
+      <p class="dnote" id="treeNote"></p>
+      <div class="btnrow"><button id="btnReseed" class="tbtn" type="button">새 우주 · 동전 다시 던지기</button></div>
+    </section>
+
+    <section class="dsec" data-for="interference">
+      <h3>간섭 무대 <span class="unit">INTERFERENCE</span><span class="sub">ψ₁ + ψ₂</span></h3>
+      <div class="crow">
+        <span class="clab">d</span>
+        <input id="dRange" class="rng" type="range" min="14" max="60" step="1" value="36" aria-label="두 틈의 간격">
+        <span class="cval" id="dVal">0.36</span>
+      </div>
+      <div class="crow">
+        <span class="clab">k</span>
+        <input id="kRange" class="rng" type="range" min="40" max="160" step="1" value="90" aria-label="파수">
+        <span class="cval" id="kVal">90</span>
+      </div>
+      <div class="crow">
+        <span class="clab">ρ</span>
+        <input id="rhoRange" class="rng" type="range" min="30" max="130" step="1" value="95" aria-label="진폭비">
+        <span class="cval" id="rhoVal">0.95</span>
+      </div>
+      <p class="dnote" id="ifNote"></p>
+    </section>
+
+    <section class="dsec" data-for="paradox">
+      <h3>되먹임 사상 <span class="unit">FEEDBACK</span><span class="sub">NOVIKOV</span></h3>
+      <div class="crow">
+        <span class="clab">r</span>
+        <input id="rRange" class="rng" type="range" min="140" max="400" step="1" value="260" aria-label="되먹임 강도">
+        <span class="cval" id="rVal">2.60</span>
+      </div>
+      <p class="dnote" id="pxNote"></p>
+      <div class="btnrow"><button id="btnShake" class="tbtn" type="button">초기값 흔들기 · SHAKE</button></div>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 성장</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드만 처음으로 되돌린다. 전체 초기화는 세대·편향·틈·파수·되먹임·시간 배율·해설까지 되돌리고 BRANCHING 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 37 — 시간의 갈림길 / BRANCHING HISTORIES
+   세 개의 무대 —
+   · BRANCHING      — 과거(왼쪽)의 한 점에서 출발한 궤적이 세대마다 둘로 갈라져 2ⁿ 개의 세계를 이룬다.
+                      세계 가지 수 2ⁿ · 분기 엔트로피 H = −Σ p log₂ p · 누르면 새 분기점, 끌면 가지가 휜다.
+   · INTERFERENCE   — 다른 길로 갈라진 두 역사 ψ₁·ψ₂ 가 검출면의 한 점 Q에서 다시 만난다.
+                      |ψ₁+ψ₂|² = A₁² + A₂² + 2A₁A₂ cos Δφ,  Δφ = k(r₁ − r₂) + Δφ₀.
+   · PARADOX        — 미래 문에서 x_out = F(x_in) 으로 바뀐 결과가 과거 문으로 되돌아오는 닫힌 시간 곡선.
+                      자기 일관성 |x_out − x_in| → 0 인 고정점 해만 고리로 닫혀 빛난다. (Novikov)
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점·폴리라인) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const smoother = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+const wrapPi = (a) => { a = a % TAU; if (a > PI) a -= TAU; else if (a <= -PI) a += TAU; return a; };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const degSigned = (v) => { const r = Math.round(v); return (r > 0 ? '+' : (r < 0 ? '−' : '')) + Math.abs(r) + '°'; };
+const SUPS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const sup = (n) => String(n).split('').map(c => SUPS[+c] || c).join('');
+const pow2Str = (g) => '2' + sup(g);
+
+const MODES = ['branching', 'interference', 'paradox'];
+const SPEED_MAX = 2.0;
+const BR_X0 = 0.045, BR_X1 = 0.955, BR_Y = 0.84, BR_MAX_GEN = 9, BR_DEF_GEN = 8;
+const BR_K = 10;                       // samples per branch
+const BR_SEED0 = 1.37;
+
+const IFX = { src: 0.055, bar: 0.30, scr: 0.83, slith: 0.026, prof: 0.105, om: 7.0 };
+const IF_NS = 181;
+const IF_INORM = 0.54 / 4;             // Î = I · 0.54 / 4  (max 1 when two equal beams meet in phase)
+const IF_SWEEP_A = 0.40, IF_SWEEP_W = 0.50, IF_SWEEP_P = 0.95;
+
+const PX_N = 44, PX_EPS = 0.01, PX_LOOP_T = 1.15, PX_RHO_MIN = 0.135, PX_RHO_MAX = 0.365;
+const PX_DEF_R = 2.60, PX_DEF_X0 = -0.70;
+
+const S = {
+  mode: 'branching',
+  timeScale: 1, flow: true, note: true,
+  gen: 0,                 // branching: growth 0..BR.maxGen
+  delta: 0,               // interference: δ₀ (global phase offset)
+  yq: 0,                  // interference: focus position on the screen (wy)
+  x0: PX_DEF_X0,          // paradox: focus initial value
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null
+};
+
+/* ═══════════════ BRANCHING · 세계 나무 ═══════════════ */
+const BR = {
+  maxGen: BR_DEF_GEN, bias: 0.55, seed: BR_SEED0,
+  p: [], H: [0],
+  warps: [], manual: [],
+  hold: 0, cycle: 0, lastG: 0,
+  stat: { gInt: 0, N: 1, frac: 0, Hcur: 0, manual: 0 }
+};
+function brCoin(g, par) {          // deterministic quantum-coin bias for the fork at (g−1, par) → child (g, 2·par | 2·par+1)
+  const s = BR.seed * 12.9898 + g * 78.233 + par * 37.719;
+  const h = Math.sin(s) * 43758.5453;
+  return (h - Math.floor(h)) * 2 - 1;
+}
+function brBuild() {
+  const G = BR.maxGen;
+  BR.p = new Array(G + 1); BR.H = new Array(G + 1);
+  BR.p[0] = [1]; BR.H[0] = 0;
+  for (let g = 1; g <= G; g++) {
+    const n = 1 << g, prev = BR.p[g - 1], arr = new Float64Array(n);
+    for (let par = 0; par < (n >> 1); par++) {
+      const th = PI / 2 + BR.bias * 1.25 * brCoin(g, par);
+      const pLow = Math.cos(th / 2) * Math.cos(th / 2), pUp = Math.sin(th / 2) * Math.sin(th / 2);
+      arr[2 * par] = prev[par] * pLow; arr[2 * par + 1] = prev[par] * pUp;
+    }
+    let h = 0;
+    for (let j = 0; j < n; j++) { const q = arr[j]; if (q > 1e-12) h -= q * Math.log2(q); }
+    BR.p[g] = arr; BR.H[g] = h;
+  }
+  if (S.gen > G) S.gen = G;
+}
+function brNodeX(g) { return BR_X0 + (g / BR.maxGen) * (BR_X1 - BR_X0); }
+function brNodeY(g, j) { return ((2 * j + 1) / (1 << g) - 1) * BR_Y; }
+function brWarp(wx, wy) {
+  let x = wx, y = wy;
+  const W = BR.warps;
+  for (let i = 0; i < W.length; i++) {
+    const w = W[i], dx = (wx - w.x) / 0.15, dy = (wy - w.y) / 0.24;
+    const e = Math.exp(-(dx * dx + dy * dy));
+    x += w.dx * e; y += w.dy * e;
+  }
+  if (y > 1.0) y = 1.0; else if (y < -1.0) y = -1.0;
+  return [x, y];
+}
+function brBranch(base, g, j, t) {     // base = [wx, wy] before warp
+  const yPar = brNodeY(g - 1, j >> 1), yCh = brNodeY(g, j);
+  const wx = lerp(brNodeX(g - 1), brNodeX(g), t);
+  const wy = lerp(yPar, yCh, smoother(t));
+  const w = brWarp(wx, wy);
+  return [w[0], (w[1] + 1) / 2];
+}
+function brResetTree() { BR.warps.length = 0; BR.manual.length = 0; S.gen = 0; BR.hold = 0; BR.lastG = 0; }
+
+/* ═══════════════ INTERFERENCE · 다시 만나는 역사 ═══════════════ */
+const IF = {
+  d: 0.36, k: 90, rho: 0.95,
+  sweepT: 0, arr: null, inc: null,
+  Imax: 1, Imin: 0, Iq: 0, V: 1, dphi: 0, a1: 1, a2: 1, phase0: 0, arg: 0,
+  nR1: 0, nR2: 0, crest: 0, crestN: 0
+};
+IF.arr = new Float64Array(IF_NS); IF.inc = new Float64Array(IF_NS);
+function ifAmp(y) {            // y = position on the detection screen, arena ay ∈ [0,1]
+  const D = IFX.scr - IFX.bar;
+  const r1 = Math.hypot(D, y - (0.5 + IF.d / 2)), r2 = Math.hypot(D, y - (0.5 - IF.d / 2));
+  return [1 / Math.sqrt(r1), IF.rho / Math.sqrt(r2), r1, r2];
+}
+function ifEval(y) {
+  const a = ifAmp(y), a1 = a[0], a2 = a[1], r1 = a[2], r2 = a[3];
+  const dp = wrapPi(IF.k * (r1 - r2) + S.delta);
+  return { I: a1 * a1 + a2 * a2 + 2 * a1 * a2 * Math.cos(dp), inc: a1 * a1 + a2 * a2, a1: a1, a2: a2, r1: r1, r2: r2, dphi: dp };
+}
+function ifCompute() {
+  let mx = 1e-9, mn = 1e9;
+  for (let i = 0; i < IF_NS; i++) {
+    const y = i / (IF_NS - 1), e = ifEval(y);
+    const iv = e.I * IF_INORM;
+    IF.arr[i] = iv; IF.inc[i] = e.inc * IF_INORM;
+    if (iv > mx) mx = iv; if (iv < mn) mn = iv;
+  }
+  IF.Imax = mx; IF.Imin = mn;
+  IF.V = (mx + mn) > 1e-9 ? (mx - mn) / (mx + mn) : 0;
+  const q = ifEval(S.yq);
+  IF.Iq = clamp01(q.I * IF_INORM); IF.dphi = q.dphi; IF.a1 = q.a1; IF.a2 = q.a2;
+  IF.arg = Math.atan2(q.a2 * Math.sin(q.dphi), q.a1 + q.a2 * Math.cos(q.dphi));
+  IF.verdict = IF.Iq > 0.62 ? '보강' : (IF.Iq < 0.22 ? '상쇄' : '부분');
+}
+
+/* ═══════════════ PARADOX · 닫힌 시간 곡선 ═══════════════ */
+const PX = {
+  r: PX_DEF_R, N: PX_N,
+  cand: [], focus: { x: 0, xo: 0, e: 0, xhist: [0], jit: 0 },
+  theta: 0, iter: 0, errHist: [], medHist: [],
+  survivors: 0, eps: PX_EPS, fx: 0.2308, stable: true, shaken: false,
+  lastIter: 0, hitGate: false
+};
+function pxF(x) { const u = (x + 1) / 2; return 2 * PX.r * u * (1 - u) - 1; }
+function pxRho(x) { return PX_RHO_MIN + (PX_RHO_MAX - PX_RHO_MIN) * (x + 1) / 2; }
+function pxRegime() {
+  if (PX.r < 3) return { key: 'fixed', ko: '고정점으로 수렴', en: 'FIXED POINT' };
+  if (PX.r < 3.57) return { key: 'cycle', ko: '주기 발진', en: 'PERIODIC ORBIT' };
+  return { key: 'chaos', ko: '혼돈 — 일관된 고리가 없다', en: 'CHAOS' };
+}
+function pxReset(shake) {
+  const N = PX.N;
+  PX.iter = 0; PX.errHist = []; PX.medHist = []; PX.theta = 0; PX.hitGate = false;
+  PX.fx = 1 - 2 / PX.r; PX.stable = PX.r < 3;
+  const offs = [];
+  for (let i = 0; i < N; i++) offs.push((i + 0.5) / N * 2 - 1);
+  if (shake) for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = offs[i]; offs[i] = offs[j]; offs[j] = t; }
+  PX.cand = new Array(N);
+  for (let i = 0; i < N; i++) {
+    const x0 = shake ? clamp(offs[i] + (Math.random() - 0.5) * 0.06, -1, 1) : offs[i];
+    const xo = pxF(x0);
+    PX.cand[i] = { x: x0, xo: xo, e: Math.abs(xo - x0), ph: i * 2.399963 };
+  }
+  const fx = S.x0, fxo = pxF(fx);
+  PX.focus.x = fx; PX.focus.xo = fxo; PX.focus.e = Math.abs(fxo - fx); PX.focus.xhist = [fx];
+  PX.errHist.push(PX.focus.e);
+  const med = pxMedian(); PX.medHist.push(med);
+  pxSurvivors();
+}
+function pxMedian() {
+  const a = PX.cand.map(c => c.e).sort((p, q) => p - q);
+  return a.length ? a[a.length >> 1] : 0;
+}
+function pxSurvivors() {
+  let n = 0;
+  for (let i = 0; i < PX.cand.length; i++) if (PX.cand[i].e < PX.eps) n++;
+  PX.survivors = n;
+  return n;
+}
+function pxAdvance() {            // one completed loop for every trajectory: x ← x_out, x_out ← F(x)
+  for (let i = 0; i < PX.cand.length; i++) {
+    const c = PX.cand[i]; c.x = c.xo; c.xo = pxF(c.x); c.e = Math.abs(c.xo - c.x);
+  }
+  const f = PX.focus; f.x = f.xo; f.xo = pxF(f.x); f.e = Math.abs(f.xo - f.x);
+  f.xhist.push(f.x); if (f.xhist.length > 90) f.xhist.shift();
+  PX.iter++;
+  PX.errHist.push(f.e); if (PX.errHist.length > 160) PX.errHist.shift();
+  PX.medHist.push(pxMedian()); if (PX.medHist.length > 160) PX.medHist.shift();
+  pxSurvivors();
+  PX.lastIter = performance.now();
+}
+
+/* ═══════════════ init the three worlds ═══════════════ */
+brBuild();
+ifCompute();
+pxReset(false);
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'branching') return ['bcount', 'entropy'];
+  if (S.mode === 'interference') return ['arrival', 'phase'];
+  return ['error', 'cobweb'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.56)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 44, 150);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  const pad = Math.max(9, Math.round(L.sz * 0.036));
+  L.mx0 = L.sx + pad; L.my0 = L.sy + pad; L.mw = Math.max(1, L.sz - 2 * pad); L.mh = L.mw;
+  L.valid = true;
+}
+/* arena (ax, ay ∈ [0,1], ay up) → screen px */
+function A2S(ax, ay) { return [L.mx0 + ax * L.mw, L.my0 + (1 - ay) * L.mh]; }
+function S2A(px, py) { return [(px - L.mx0) / L.mw, 1 - (py - L.my0) / L.mh]; }
+/* world y ∈ [−1,1] → arena ay */
+const WY2A = (wy) => (wy + 1) / 2;
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 37 — 시간의 갈림길 · Branching Histories 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    c.beginPath(); c.arc(d.x, d.y, d.r * 2.9, 0, TAU); c.fillStyle = rgbaA(d.col, d.col[3] * 0.20); c.fill();
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = rgba(d.col); c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  ctx.font = '500 9.5px ' + MONO;
+  const w1 = ctx.measureText(title).width;
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(L.sz - 12, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, 9.5, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════ shared stage helpers ═══════════════ */
+function segA(ax1, ay1, ax2, ay2, col, w) { const a = A2S(ax1, ay1), b = A2S(ax2, ay2); pushSeg(a[0], a[1], b[0], b[1], col, w); }
+function dotA(ax, ay, r, col) { const a = A2S(ax, ay); pushDot(a[0], a[1], r, col); }
+
+const LAST = { manualTip: null, tipCol: null };
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BRANCHING · 갈라지는 세계
+   ═══════════════════════════════════════════════════════════════════════ */
+function sceneBranching() {
+  const G = BR.maxGen, gen = clamp(S.gen, 0, G);
+  const gInt = Math.min(G, Math.floor(gen + 1e-9));
+  const frac = gInt >= G ? 0 : gen - gInt;
+  const N = 1 << gInt;
+  const Hcur = gInt >= G ? BR.H[G] : lerp(BR.H[gInt], BR.H[gInt + 1], frac);
+  BR.stat = { gInt: gInt, N: N, frac: frac, Hcur: Hcur, manual: BR.manual.length };
+
+  /* the growth front — a hairline at the present */
+  if (gen < G) {
+    const nx = brNodeX(gInt) + (brNodeX(gInt + 1) - brNodeX(gInt)) * frac;
+    segA(nx, 0.02, nx, 0.98, [0.925, 0.906, 0.859, 0.085], 1);
+    dotA(nx, 0.985, 1.6, [0.776, 0.616, 0.42, 0.7]);
+    dotA(nx, 0.015, 1.6, [0.776, 0.616, 0.42, 0.7]);
+  }
+
+  /* every branch of every generation up to the present */
+  for (let g = 1; g <= G; g++) {
+    const tv = Math.min(1, gen - (g - 1));
+    if (tv <= 0.004) break;
+    const n = 1 << g, tg = (g - 0.5) / G, pArr = BR.p[g];
+    const steps = Math.max(2, Math.round(BR_K * tv));
+    for (let j = 0; j < n; j++) {
+      const rel = pArr[j] * n;
+      const lum = clamp(0.30 + 0.70 * Math.sqrt(clamp(rel, 0, 4)), 0, 1.18);
+      const pts = new Array(steps + 1);
+      for (let k = 0; k <= steps; k++) { const b = brBranch(null, g, j, tv * k / steps); pts[k] = A2S(b[0], b[1]); }
+      const c = mix3(C_BRONZE, C_IVORY, clamp01((lum - 0.28) * 1.12));
+      const al = 0.15 + 0.66 * Math.min(1.05, lum);
+      const w = (1.45 + 0.55 * lum) * (1.10 - 0.38 * tg);
+      if (lum > 0.50) pushPoly(pts, [c[0], c[1], c[2], 0.035 + 0.055 * lum * lum], w * 4.4);
+      pushPoly(pts, [c[0], c[1], c[2], al], w);
+    }
+  }
+
+  /* the living frontier — one bright point per world of the growing generation */
+  const fg = gInt < G ? gInt + 1 : G;
+  const ftv = gInt < G ? frac : 1;
+  if (ftv > 0.004) {
+    const n = 1 << fg, pArr = BR.p[fg];
+    for (let j = 0; j < n; j++) {
+      const rel = pArr[j] * n;
+      const lum = clamp(0.30 + 0.70 * Math.sqrt(clamp(rel, 0, 4)), 0, 1.18);
+      const b = brBranch(null, fg, j, ftv), s = A2S(b[0], b[1]);
+      const c = mix3(C_BRONZE, C_IVORY, clamp01((lum - 0.28) * 1.12));
+      pushDot(s[0], s[1], 1.0 + 1.05 * lum, [c[0], c[1], c[2], 0.50 + 0.46 * Math.min(1, lum)]);
+    }
+  }
+
+  /* fork points (worlds already split) */
+  const nodeMax = Math.min(gInt, G - 1);
+  for (let g = 1; g <= nodeMax; g++) {
+    const n = 1 << g, pArr = BR.p[g];
+    for (let j = 0; j < n; j++) {
+      const rel = pArr[j] * n;
+      const lum = clamp(0.30 + 0.70 * Math.sqrt(clamp(rel, 0, 4)), 0, 1.18);
+      const a = brWarp(brNodeX(g), brNodeY(g, j)), s = A2S(a[0], (a[1] + 1) / 2);
+      const c = mix3(C_BRONZE, C_IVORY, clamp01((lum - 0.28) * 1.12));
+      pushDot(s[0], s[1], 0.85 + 0.85 * Math.min(1, lum), [c[0], c[1], c[2], 0.30 + 0.50 * Math.min(1, lum)]);
+    }
+  }
+
+  /* the past — one point where everything began */
+  const r0 = brWarp(brNodeX(0), 0), rs = A2S(r0[0], (r0[1] + 1) / 2);
+  pushDot(rs[0], rs[1], 8.5, [0.776, 0.616, 0.42, 0.16]);
+  pushDot(rs[0], rs[1], 2.9, [0.96, 0.93, 0.87, 0.96]);
+
+  /* histories the visitor made — tap = new fork, drag = bent branch */
+  LAST.manualTip = null;
+  for (let i = 0; i < BR.manual.length; i++) {
+    const m = BR.manual[i], age = S.T - m.t0, k = clamp01(age / 0.6);
+    const npts = Math.max(2, Math.ceil(m.pts.length * k));
+    const pts = new Array(npts);
+    for (let q = 0; q < npts; q++) pts[q] = A2S(m.pts[q][0], (m.pts[q][1] + 1) / 2);
+    pushPoly(pts, [0.776, 0.616, 0.42, 0.14], 8.0);
+    pushPoly(pts, [0.776, 0.616, 0.42, 0.30], 3.2);
+    pushPoly(pts, [0.97, 0.94, 0.88, 0.90], 1.6);
+    const tip = pts[pts.length - 1];
+    pushDot(tip[0], tip[1], 7.5, [0.776, 0.616, 0.42, 0.22]);
+    pushDot(tip[0], tip[1], 2.6, [0.99, 0.96, 0.90, 0.96]);
+    if (i === BR.manual.length - 1) LAST.manualTip = { x: tip[0], y: tip[1], age: age, k: k };
+  }
+}
+
+function brPlaceManual(px, py) {
+  if (!L.valid) return false;
+  const a = S2A(px, py);
+  const wx = a[0], wy = a[1] * 2 - 1;
+  if (wx < 0.03 || wx > 0.965 || wy < -1 || wy > 1) return false;
+  const gen = S.gen, G = BR.maxGen;
+  let best = null;
+  for (let g = 1; g <= G; g++) {
+    const tv = Math.min(1, gen - (g - 1)); if (tv <= 0.004) break;
+    const n = 1 << g, steps = Math.max(2, Math.round(BR_K * tv));
+    for (let j = 0; j < n; j++) for (let k = 0; k <= steps; k++) {
+      const b = brBranch(null, g, j, tv * k / steps);
+      const dx = b[0] - wx, dy = (b[1] - a[1]);
+      const d2 = dx * dx + dy * dy;
+      if (!best || d2 < best.d2) best = { d2: d2, g: g, j: j, t: tv * k / steps, ax: b[0], ay: b[1] };
+    }
+  }
+  if (!best || best.d2 > 0.09) return false;
+  const e = 0.02;
+  const b0 = brBranch(null, best.g, best.j, Math.max(0, best.t - e));
+  const b1 = brBranch(null, best.g, best.j, Math.min(1, best.t + e));
+  let ang = Math.atan2(b1[1] - b0[1], Math.max(1e-4, b1[0] - b0[0]));
+  const side = best.ay >= 0.5 ? 1 : -1;
+  ang += side * (0.40 + 0.18 * Math.random());
+  if (Math.abs(ang) > 1.05) ang = side * 1.05;
+  const pts = [];
+  let x = best.ax + Math.cos(ang) * 0.006, y = best.ay + Math.sin(ang) * 0.006;
+  pts.push([x, y * 2 - 1]);
+  for (let i = 0; i < 140; i++) {
+    ang *= 0.958;
+    x += Math.cos(ang) * 0.011; y += Math.sin(ang) * 0.011;
+    if (y > 0.975) { y = 0.975; ang = -Math.abs(ang) * 0.6 - 0.04; }
+    if (y < 0.025) { y = 0.025; ang = Math.abs(ang) * 0.6 + 0.04; }
+    pts.push([x, y * 2 - 1]);
+    if (x > 1.0) break;
+  }
+  BR.manual.push({ pts: pts, t0: S.T });
+  if (BR.manual.length > 14) BR.manual.shift();
+  return true;
+}
+function panelBranchCount(ctx, r) {
+  const st = BR.stat, G = BR.maxGen;
+  const inn = panelHead(ctx, r, 'BRANCH COUNT · 세계 가지 수', '2ⁿ = ' + st.N);
+  const big = inn.h < 110;
+  const ny = inn.y + (big ? 26 : 37);
+  tserif(ctx, String(st.N), inn.x + 1, ny, big ? 25 : 35, INK1, 'left');
+  ctx.font = '400 ' + (big ? 25 : 35) + 'px ' + SERIF;
+  const nw = ctx.measureText(String(st.N)).width;
+  tmono(ctx, '= ' + pow2Str(st.gInt), inn.x + nw + 9, ny - (big ? 12 : 18), 9.4, BRONZE, 'left');
+  tmono(ctx, big ? ('n ' + S.gen.toFixed(2)) : ('n = ' + S.gen.toFixed(2) + ' / ' + G + ' 세대'), inn.x + nw + 9, ny - 2, 7.6, INK3, 'left');
+  if (!big) {
+    tmono(ctx, '수동 분기 +' + st.manual, inn.x + inn.w, ny - 18, 7.8, st.manual ? BRONZE : INK4, 'right');
+    tmono(ctx, '총 ' + (st.N + st.manual) + ' 세계', inn.x + inn.w, ny - 2, 7.8, INK3, 'right');
+    const sy2 = ny + 16;
+    hline(ctx, inn.x, sy2, inn.x + inn.w, sy2, HAIR_S, 1);
+    const cols = [['분기점', String(st.N - 1)], ['다음 세대', S.gen < G - 0.001 ? String(st.N * 2) : '—'], ['엔트로피', st.Hcur.toFixed(2) + ' b']];
+    for (let i = 0; i < 3; i++) {
+      const cx = inn.x + 2 + i * (inn.w - 4) / 3;
+      tmono(ctx, cols[i][0], cx, sy2 + 14, 6.8, INK4, 'left');
+      tmono(ctx, cols[i][1], cx, sy2 + 30, 11.0, INK1, 'left');
+    }
+  }
+  /* the doubling ladder 2⁰ … 2ᴳ */
+  const ly = inn.y + inn.h - (big ? 5 : 19);
+  const x0 = inn.x + 8, x1 = inn.x + inn.w - 8;
+  const X = (g) => x0 + (g / G) * (x1 - x0);
+  const railY = ly - (big ? 22 : 32);
+  hline(ctx, X(0), railY, X(G), railY, HAIR_S, 1);
+  const px = X(clamp(S.gen, 0, G));
+  hline(ctx, X(0), railY, px, railY, 'rgba(198,157,107,.75)', 1.3);
+  for (let g = 0; g <= G; g++) {
+    const on = g <= st.gInt, cur = g === st.gInt, x = X(g);
+    hline(ctx, x, railY - 5, x, railY + 5, on ? 'rgba(236,231,219,.55)' : HAIR_S, 1);
+    if (!big) tmono(ctx, pow2Str(g), x, railY - 9, 7.4, on ? (cur ? BRONZE : INK2) : INK4, g === 0 ? 'left' : (g === G ? 'right' : 'center'));
+    tmono(ctx, String(1 << g), x, ly, big ? 7.2 : 7.8, on ? (cur ? BRONZE : INK2) : INK4, g === 0 ? 'left' : (g === G ? 'right' : 'center'));
+  }
+  dot(ctx, px, railY, 2.4, BRONZE);
+}
+
+function panelEntropy(ctx, r) {
+  const st = BR.stat, G = BR.maxGen;
+  const inn = panelHead(ctx, r, 'ENTROPY · 분기 엔트로피 H = −Σ p log₂ p', 'H ' + st.Hcur.toFixed(2) + ' bits');
+  const x0 = inn.x + 15, x1 = inn.x + inn.w - 4;
+  const y0 = inn.y + 11, y1 = inn.y + inn.h - 15;
+  if (y1 - y0 < 10 || x1 - x0 < 40) return;
+  const X = (g) => x0 + (g / G) * (x1 - x0);
+  const Y = (h) => y1 - clamp01(h / G) * (y1 - y0);
+  for (let g = 0; g <= G; g += 2) hline(ctx, X(g), y0, X(g), y1, HAIR_S, 1);
+  [0, G / 2, G].forEach(h => {
+    hline(ctx, x0, Y(h), x1, Y(h), h === 0 ? HAIR : HAIR_S, 1);
+    tmono(ctx, h === 0 ? '0' : (h === G ? G + 'b' : h + 'b'), x0 - 3, Y(h) + 2.5, 6.4, INK4, 'right');
+  });
+  ctx.setLineDash([3, 3]); hline(ctx, X(0), Y(0), X(G), Y(G), 'rgba(236,231,219,.30)', 1); ctx.setLineDash([]);
+  tmono(ctx, 'log₂ N = n', X(G) - 1, Y(G) + 10, 6.4, INK4, 'right');
+  /* the whole curve of this universe, faint */
+  ctx.beginPath();
+  for (let g = 0; g <= G; g++) { const px = X(g), py = Y(BR.H[g]); if (g === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = 'rgba(198,157,107,.32)'; ctx.lineWidth = 1.1; ctx.setLineDash([]); ctx.stroke();
+  /* the part already lived */
+  const gx = clamp(S.gen, 0, G);
+  ctx.beginPath(); ctx.moveTo(X(0), Y(BR.H[0]));
+  for (let g = 1; g <= st.gInt; g++) ctx.lineTo(X(g), Y(BR.H[g]));
+  ctx.lineTo(X(gx), Y(st.Hcur));
+  ctx.beginPath();
+  ctx.moveTo(X(0), y1); ctx.lineTo(X(0), Y(BR.H[0]));
+  for (let g = 1; g <= st.gInt; g++) ctx.lineTo(X(g), Y(BR.H[g]));
+  ctx.lineTo(X(gx), Y(st.Hcur)); ctx.lineTo(X(gx), y1); ctx.closePath();
+  ctx.fillStyle = 'rgba(198,157,107,.13)'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(X(0), Y(BR.H[0]));
+  for (let g = 1; g <= st.gInt; g++) ctx.lineTo(X(g), Y(BR.H[g]));
+  ctx.lineTo(X(gx), Y(st.Hcur));
+  ctx.strokeStyle = BRONZE; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.stroke();
+  hline(ctx, X(gx), y0, X(gx), y1, 'rgba(198,157,107,.45)', 1);
+  dot(ctx, X(gx), Y(st.Hcur), 2.6, BRONZE);
+  tmono(ctx, '0', X(0), y1 + 10, 6.4, INK4, 'center');
+  tmono(ctx, G + '세대', X(G), y1 + 10, 6.4, INK4, 'right');
+  if (inn.h > 104) tmono(ctx, 'H / log₂N = ' + (gx > 0.05 ? (st.Hcur / gx).toFixed(2) : '—'), x1, y0 + 2, 6.8, INK3, 'right');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   INTERFERENCE · 다시 만나는 역사
+   ═══════════════════════════════════════════════════════════════════════ */
+function ifRibbon(ax0, ay0, ax1, ay1, amp, phase0, col, w, decay) {
+  const dx = ax1 - ax0, dy = ay1 - ay0, Ls = Math.hypot(dx, dy) || 1;
+  const ux = dx / Ls, uy = dy / Ls, nx = -uy, ny = ux;
+  const n = Math.max(12, Math.ceil(Ls / 0.0075));
+  const pts = new Array(n + 1);
+  for (let k = 0; k <= n; k++) {
+    const s = Ls * k / n;
+    const tx = ax0 + dx * k / n, ty = ay0 + dy * k / n;
+    const env = smooth(s / 0.04) * (decay ? Math.sqrt(0.53 / (0.53 + s)) : 1);
+    const off = amp * env * Math.sin(IF.k * s - IFX.om * S.tS + phase0);
+    pts[k] = A2S(tx + nx * off, ty + ny * off);
+  }
+  pushPoly(pts, [col[0], col[1], col[2], 0.085], w * 4.6);
+  pushPoly(pts, [col[0], col[1], col[2], 0.92], w);
+  return pts;
+}
+
+function sceneInterference() {
+  const bar = IFX.bar, scr = IFX.scr, d = IF.d, h = IFX.slith;
+  const yA = 0.5 + d / 2, yB = 0.5 - d / 2;
+
+  /* the fork barrier with two slits */
+  const segs = [[0.012, yB - h], [yB + h, yA - h], [yA + h, 0.988]];
+  for (let i = 0; i < 3; i++) {
+    const s = segs[i]; if (s[1] > s[0] + 0.004) segA(bar, s[0], bar, s[1], [0.925, 0.906, 0.859, 0.30], 1.2);
+  }
+  /* source */
+  const ss = A2S(IFX.src, 0.5);
+  pushDot(ss[0], ss[1], 8.0, [0.776, 0.616, 0.42, 0.16]);
+  pushDot(ss[0], ss[1], 2.6, [0.95, 0.93, 0.87, 0.95]);
+  /* source → slits */
+  segA(IFX.src, 0.5, bar, yA, [0.925, 0.906, 0.859, 0.20], 1);
+  segA(IFX.src, 0.5, bar, yB, [0.776, 0.616, 0.42, 0.30], 1);
+
+  /* wavefronts leaving the two slits */
+  const phase = IFX.om * S.tS;
+  const nMax = Math.ceil(IF.k * 1.2 / TAU) + 1;
+  for (let si = 0; si < 2; si++) {
+    const sy = si ? yB : yA;
+    for (let n = 0; n <= nMax; n++) {
+      const r = (TAU * n + phase) / IF.k;
+      if (r < 0.025) continue;
+      if (r > 1.18) break;
+      const al = 0.026 + 0.072 * clamp01(1 - r / 1.22);
+      const col = [0.88, 0.84, 0.76, al];
+      let run = [];
+      for (let q = 0; q <= 30; q++) {
+        const an = -1.2 + 2.4 * q / 30;
+        const px = bar + r * Math.cos(an), py = sy + r * Math.sin(an);
+        if (px > bar + 0.002 && px < scr - 0.004 && py > 0.004 && py < 0.996) run.push(A2S(px, py));
+        else { if (run.length > 1) pushPoly(run, col, 1); run = []; }
+      }
+      if (run.length > 1) pushPoly(run, col, 1);
+    }
+  }
+
+  /* the two histories: ψ₁ through the upper slit, ψ₂ through the lower one */
+  const amp = 0.0165;
+  ifRibbon(bar, yA, scr, S.yq, amp, 0, C_IVORY, 1.35, true);
+  ifRibbon(bar, yB, scr, S.yq, amp, -S.delta, C_BRONZE, 1.35, true);
+  /* what survives past the meeting point */
+  const iq = Math.sqrt(clamp01(IF.Iq));
+  if (iq > 0.03) {
+    ifRibbon(scr, S.yq, 0.995, S.yq, amp * iq, IF.k * ifEval(S.yq).r1 + IF.arg, [0.96, 0.91, 0.81], 1.5, false);
+  } else {
+    segA(scr, S.yq, 0.995, S.yq, [0.70, 0.66, 0.60, 0.22], 1);
+  }
+
+  /* detection screen + arrival distribution |ψ₁+ψ₂|² */
+  segA(scr, 0.012, scr, 0.988, [0.925, 0.906, 0.859, 0.30], 1);
+  const prof = new Array(IF_NS);
+  for (let i = 0; i < IF_NS; i++) prof[i] = A2S(scr + IFX.prof * IF.arr[i], i / (IF_NS - 1));
+  const poly = [A2S(scr, 0)];
+  for (let i = 0; i < IF_NS; i++) poly.push(prof[i]);
+  poly.push(A2S(scr, 1));
+  pushFill(poly, [0.776, 0.616, 0.42, 0.14]);
+  pushPoly(prof, [0.776, 0.616, 0.42, 0.07], 5.0);
+  pushPoly(prof, [0.95, 0.92, 0.86, 0.90], 1.35);
+
+  /* the meeting point Q on the screen */
+  const qs = A2S(scr, S.yq);
+  if (IF.Iq > 0.04) {
+    pushDot(qs[0], qs[1], 3.0 + 7.5 * IF.Iq, [0.86, 0.72, 0.52, 0.16 + 0.42 * IF.Iq]);
+  }
+  pushDot(qs[0], qs[1], 2.5, [0.99, 0.95, 0.88, 0.95]);
+  segA(scr - 0.026, S.yq, scr - 0.004, S.yq, [0.776, 0.616, 0.42, 0.95], 1.6);
+  segA(scr, S.yq, scr + IFX.prof * IF.Iq, S.yq, [0.776, 0.616, 0.42, 0.9], 1.8);
+  /* slit marks */
+  dotA(bar, yA, 2.0, [0.95, 0.93, 0.87, 0.95]);
+  dotA(bar, yB, 2.0, [0.86, 0.70, 0.50, 0.95]);
+}
+
+function panelArrival(ctx, r) {
+  const inn = panelHead(ctx, r, 'ARRIVAL · |ψ₁ + ψ₂|²', 'Î ' + IF.Iq.toFixed(2) + ' · V ' + IF.V.toFixed(2));
+  const x0 = inn.x + 17, x1 = inn.x + inn.w - 3;
+  const y0 = inn.y + 11, y1 = inn.y + inn.h - 14;
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const X = (ay) => x0 + ay * (x1 - x0);
+  const Y = (v) => y1 - clamp01(v / 1.04) * (y1 - y0);
+  [0.25, 0.5, 0.75, 1].forEach(v => {
+    hline(ctx, x0, Y(v), x1, Y(v), HAIR_S, 1);
+    if (v === 0.5 || v === 1) tmono(ctx, v.toFixed(1), x0 - 4, Y(v) + 2.4, 6.3, INK4, 'right');
+  });
+  hline(ctx, x0, y1, x1, y1, HAIR, 1);
+  [0, 0.5, 1].forEach(ay => tmono(ctx, ay === 0 ? '0' : (ay === 0.5 ? '0.5' : '1'), X(ay), y1 + 10, 6.3, INK4, ay === 0 ? 'left' : (ay === 1 ? 'right' : 'center')));
+  ctx.setLineDash([3, 2]);
+  ctx.beginPath();
+  for (let i = 0; i < IF_NS; i++) { const px = X(i / (IF_NS - 1)), py = Y(IF.inc[i]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = 'rgba(236,231,219,.36)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(X(0), y1);
+  for (let i = 0; i < IF_NS; i++) ctx.lineTo(X(i / (IF_NS - 1)), Y(IF.arr[i]));
+  ctx.lineTo(X(1), y1); ctx.closePath(); ctx.fillStyle = 'rgba(198,157,107,.14)'; ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i < IF_NS; i++) { const px = X(i / (IF_NS - 1)), py = Y(IF.arr[i]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.35; ctx.lineJoin = 'round'; ctx.stroke();
+  hline(ctx, X(clamp01(S.yq)), y0, X(clamp01(S.yq)), y1, 'rgba(198,157,107,.70)', 1);
+  dot(ctx, X(clamp01(S.yq)), Y(IF.Iq), 2.6, BRONZE);
+  if (inn.h > 100) {
+    tmono(ctx, '┈ |ψ₁|²+|ψ₂|² (간섭이 없다면)', x0 + 2, y0 + 1, 6.4, INK4, 'left');
+    tmono(ctx, '검출면 아래 → 위', x0 + 2, y1 + 10, 6.3, INK4, 'left');
+  }
+}
+
+function panelPhase(ctx, r) {
+  const dp = IF.dphi, cs = Math.cos(dp);
+  const inn = panelHead(ctx, r, 'PHASE · Δφ — 두 역사의 위상차', 'Δφ ' + degSigned(dp / DEG));
+  const h = inn.h;
+  const showPh = inn.w >= 236 && h >= 90;
+  let tx = inn.x, tw = inn.w;
+  if (showPh) {
+    const R = Math.min(h / 2 - 4, inn.w * 0.155, 48);
+    const cx = inn.x + R + 10, cy = inn.y + h / 2;
+    tx = inn.x + 2 * R + 30; tw = inn.w - (tx - inn.x);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.stroke();
+    hline(ctx, cx - R - 5, cy, cx + R + 5, cy, HAIR_S, 1);
+    hline(ctx, cx, cy - R - 5, cx, cy + R + 5, HAIR_S, 1);
+    const am = Math.max(IF.a1, IF.a2);
+    const l1 = R * IF.a1 / am, l2 = R * IF.a2 / am;
+    const x1 = cx + l1, y1 = cy;
+    hline(ctx, cx, cy, x1, y1, 'rgba(236,231,219,.88)', 1.5); dot(ctx, x1, y1, 2.0, 'rgba(236,231,219,.96)');
+    const x2 = cx + Math.cos(dp) * l2, y2 = cy - Math.sin(dp) * l2;
+    hline(ctx, cx, cy, x2, y2, 'rgba(198,157,107,.94)', 1.5); dot(ctx, x2, y2, 2.0, 'rgba(198,157,107,.98)');
+    const rx = cx + (IF.a1 + IF.a2 * Math.cos(dp)) / am * R, ry = cy - (IF.a2 * Math.sin(dp)) / am * R;
+    hline(ctx, cx, cy, rx, ry, 'rgba(250,236,214,.98)', 2.2); dot(ctx, rx, ry, 2.6, 'rgba(250,236,214,1)');
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(9, R * 0.36), 0, -dp, dp > 0);
+    ctx.strokeStyle = 'rgba(198,157,107,.62)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+    tmono(ctx, 'ψ₁', Math.min(cx + R + 6, x1 + 4), y1 + 11, 7.2, INK2, 'left');
+    tmono(ctx, 'ψ₂', x2 + 3, y2 - 4, 7.2, BRONZE, 'left');
+    tmono(ctx, '|ψ₁+ψ₂|', rx + 4, ry - 4, 7.0, 'rgba(250,236,214,.92)', 'left');
+    dot(ctx, cx, cy, 1.6, 'rgba(236,231,219,.9)');
+  }
+  const incv = IF.inc[Math.round(clamp01(S.yq) * (IF_NS - 1))];
+  const verdict = IF.Iq > 0.62 ? '보강 · 밝아진다' : (IF.Iq < 0.22 ? '상쇄 · 사라진다' : '부분 간섭');
+  const rows = [
+    ['Δφ', signed(dp, 2) + ' rad  =  ' + degSigned(dp / DEG)],
+    ['cos Δφ', signed(cs, 3) + '   →  ' + verdict],
+    ['|ψ₁+ψ₂|²', IF.Iq.toFixed(3) + '   /  |ψ₁|²+|ψ₂|² ' + incv.toFixed(3)],
+    ['가시도 V', IF.V.toFixed(2) + '   (I최대−I최소)/(I최대+I최소)']
+  ];
+  const rowH = Math.min(21, (h - 2) / 4);
+  for (let i = 0; i < 4; i++) {
+    const y = inn.y + 4 + rowH * (i + 0.74);
+    if (y > inn.y + h + 4) break;
+    tmono(ctx, rows[i][0], tx, y, 7.2, INK4, 'left');
+    const fs = Math.min(8.2, Math.max(7.0, tw / 46));
+    tmono(ctx, rows[i][1], tx + Math.min(52, tw * 0.30), y, fs, i === 1 ? BRONZE : INK2, 'left');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PARADOX · 닫힌 시간 곡선
+   ═══════════════════════════════════════════════════════════════════════ */
+function pxPt(rho, th) { const ph = PI - th; return [0.5 + rho * Math.cos(ph), 0.5 + rho * Math.sin(ph)]; }
+function pxArc(rho, th0, th1, n) {
+  const steps = Math.max(2, Math.ceil(n * Math.abs(th1 - th0) / TAU));
+  const out = new Array(steps + 1);
+  for (let k = 0; k <= steps; k++) { const p = pxPt(rho, lerp(th0, th1, k / steps)); out[k] = A2S(p[0], p[1]); }
+  return out;
+}
+function sceneParadox() {
+  const TH = PX.theta, f = PX.focus, eps = PX.eps;
+
+  /* the two rails of the cylinder of time: the widest and the narrowest state */
+  pushPoly(pxArc(PX_RHO_MAX, 0, TAU, 96), [0.925, 0.906, 0.859, 0.070], 1);
+  pushPoly(pxArc(PX_RHO_MIN, 0, TAU, 96), [0.925, 0.906, 0.859, 0.070], 1);
+
+  /* the ring of self-consistent histories — it brightens with every survivor */
+  const sf = PX.survivors / PX.N;
+  if (sf > 0.001 && isFinite(PX.fx)) {
+    const rr = pxRho(PX.fx);
+    pushPoly(pxArc(rr, 0, TAU, 96), [0.82, 0.68, 0.48, 0.030 + 0.16 * sf], 8.0);
+    pushPoly(pxArc(rr, 0, TAU, 96), [0.88, 0.74, 0.54, 0.22 + 0.62 * sf], 1.7);
+  }
+
+  /* the candidates — every possible starting value trying to close its own loop */
+  for (let i = 0; i < PX.cand.length; i++) {
+    const c = PX.cand[i];
+    const conv = clamp01(1 - c.e / 0.7);
+    const a = 0.070 + 0.13 * Math.pow(conv, 1.7);
+    const base = mix3(C_SLATE, C_IVORY, Math.pow(conv, 0.85));
+    const col = [base[0], base[1], base[2], a];
+    const wob = 0.015 * Math.min(1, c.e) * Math.sin(7 * TH + c.ph);
+    const t1 = Math.min(TH, PI);
+    if (t1 > 0.012) pushPoly(pxArc(pxRho(c.x) + wob, 0, t1, 64), col, 1.0);
+    if (TH > PI + 0.012) pushPoly(pxArc(pxRho(c.xo) + wob, PI, TH, 64), col, 1.0);
+    const hh = pxPt(TH <= PI ? pxRho(c.x) + wob : pxRho(c.xo) + wob, TH), hd = A2S(hh[0], hh[1]);
+    pushDot(hd[0], hd[1], 0.8 + 0.8 * conv, [base[0], base[1], base[2], 0.22 + 0.45 * conv]);
+  }
+
+  /* the focus history — the one initial value the visitor sets */
+  const hist = f.xhist, HN = Math.min(hist.length, 9);
+  for (let k = 1; k < HN; k++) {
+    const xv = hist[hist.length - 1 - k];
+    const al = 0.24 * Math.pow(1 - k / HN, 1.4) + 0.02;
+    pushPoly(pxArc(pxRho(xv), 0, TAU, 84), [0.776, 0.616, 0.42, al], 1.05);
+  }
+  const t1 = Math.min(TH, PI);
+  if (t1 > 0.012) pushPoly(pxArc(pxRho(f.x), 0, t1, 80), [0.99, 0.92, 0.80, 0.95], 2.0);
+  if (TH > PI + 0.012) pushPoly(pxArc(pxRho(f.xo), PI, TH, 80), [0.99, 0.85, 0.62, 0.95], 2.0);
+  const fp = pxPt(TH <= PI ? pxRho(f.x) : pxRho(f.xo), TH), fs = A2S(fp[0], fp[1]);
+  pushDot(fs[0], fs[1], 9.0, [0.85, 0.68, 0.45, 0.20]);
+  pushDot(fs[0], fs[1], 3.2, [1.0, 0.93, 0.80, 0.98]);
+
+  /* the past gate: the state axis, where x_in and x_out must coincide */
+  segA(0.5 - PX_RHO_MAX, 0.5, 0.5 - PX_RHO_MIN, 0.5, [0.925, 0.906, 0.859, 0.34], 1.3);
+  for (let x = -1; x <= 1; x += 1) {
+    const ax = 0.5 - pxRho(x);
+    segA(ax, 0.5 - 0.012, ax, 0.5 + 0.012, [0.925, 0.906, 0.859, 0.42], 1);
+  }
+  /* the gap |x_out − x_in| at the gate */
+  const g1 = 0.5 - pxRho(f.x), g2 = 0.5 - pxRho(f.xo);
+  if (Math.abs(g2 - g1) > 0.0012) {
+    segA(g1, 0.5, g2, 0.5, [0.99, 0.85, 0.62, 0.95], 3.4);
+    dotA(g1, 0.5, 2.2, [0.99, 0.92, 0.80, 0.95]);
+    dotA(g2, 0.5, 2.2, [0.99, 0.85, 0.62, 0.95]);
+  }
+  if (isFinite(PX.fx)) dotA(0.5 - pxRho(PX.fx), 0.5, 2.4, [0.86, 0.72, 0.52, 0.95]);
+
+  /* the future gate: the kick x → F(x) */
+  segA(0.5 + PX_RHO_MAX, 0.5 - 0.012, 0.5 + PX_RHO_MAX, 0.5 + 0.012, [0.925, 0.906, 0.859, 0.42], 1);
+  dotA(0.5 + pxRho(f.x), 0.5, 1.8, [0.86, 0.72, 0.52, PX.theta < PI ? 0.95 : 0.35]);
+  if (PX.theta > PI) dotA(0.5 + pxRho(f.xo), 0.5, 2.4, [0.99, 0.85, 0.62, 0.95]);
+}
+
+function panelError(ctx, r) {
+  const f = PX.focus, reg = pxRegime();
+  const inn = panelHead(ctx, r, 'CONVERGENCE · 수렴 오차 |x_out − x_in|', 'e ' + f.e.toFixed(4));
+  const x0 = inn.x + 25, x1 = inn.x + inn.w - 4;
+  const y0 = inn.y + 10, y1 = inn.y + inn.h - (inn.h > 100 ? 26 : 14);
+  if (y1 - y0 < 8 || x1 - x0 < 40) return;
+  const EH = PX.errHist, len = EH.length, W = 36;
+  const i0 = Math.max(0, len - W);
+  const X = (i) => x0 + (i - i0) / Math.max(1, (len - 1) - i0) * (x1 - x0);
+  const Y = (e) => y0 + (-clamp(Math.log10(Math.max(1e-6, Math.min(1, e))), -4, 0) / 4) * (y1 - y0);
+  const lbl = ['1', '10⁻¹', '10⁻²', '10⁻³', '10⁻⁴'];
+  for (let k = 0; k <= 4; k++) {
+    const y = Y(Math.pow(10, -k));
+    hline(ctx, x0, y, x1, y, k === 0 ? HAIR : HAIR_S, 1);
+    tmono(ctx, lbl[k], x0 - 3, y + 2.4, 6.1, INK4, 'right');
+  }
+  hline(ctx, x0, Y(PX.eps), x1, Y(PX.eps), 'rgba(198,157,107,.55)', 1);
+  tmono(ctx, 'ε ' + PX.eps, inn.h > 100 ? x1 : x0 + 2, Y(PX.eps) - 3, 6.1, BRONZE, inn.h > 100 ? 'right' : 'left');
+  /* median of all candidates */
+  ctx.beginPath();
+  for (let i = i0; i < len; i++) { const px = X(i), py = Y(PX.medHist[i]); if (i === i0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = 'rgba(236,231,219,.42)'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round'; ctx.stroke();
+  /* the focus history */
+  ctx.beginPath();
+  for (let i = i0; i < len; i++) { const px = X(i), py = Y(EH[i]); if (i === i0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = BRONZE; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.stroke();
+  if (len) dot(ctx, X(len - 1), Y(EH[len - 1]), 2.5, BRONZE);
+  tmono(ctx, 'k ' + i0, x0, y1 + 10, 6.2, INK4, 'left');
+  tmono(ctx, 'k ' + (len - 1), x1, y1 + 10, 6.2, INK4, 'right');
+  if (inn.h > 100) tmono(ctx, 'x_in ' + signed(f.x, 4) + ' → x_out ' + signed(f.xo, 4) + ' · 생존 ' + PX.survivors + '/' + PX.N + ' · ' + reg.ko, x0, inn.y + inn.h - 3, 6.6, INK3, 'left');
+}
+
+function panelCobweb(ctx, r) {
+  const reg = pxRegime();
+  const inn = panelHead(ctx, r, 'FEEDBACK MAP · x_out = F(x_in)', 'r ' + PX.r.toFixed(2));
+  const compact = inn.h < 116;
+  const rightW = inn.w >= 300 ? (compact ? 150 : 112) : 0;
+  const side = Math.min(inn.h - (compact ? 4 : 12), inn.w - rightW - 26, 240);
+  if (side < 36) return;
+  const px0 = inn.x + 18, py0 = inn.y + 6;
+  const X = (x) => px0 + (x + 1) / 2 * side;
+  const Y = (v) => py0 + (1 - (v + 1) / 2) * side;
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(X(-1) + 0.5, Y(1) + 0.5, side, side);
+  ctx.setLineDash([3, 3]); hline(ctx, X(-1), Y(-1), X(1), Y(1), 'rgba(236,231,219,.30)', 1); ctx.setLineDash([]);
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) { const x = -1 + 2 * i / 120, y = pxF(x); if (i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y)); }
+  ctx.strokeStyle = 'rgba(236,231,219,.88)'; ctx.lineWidth = 1.4; ctx.lineJoin = 'round'; ctx.stroke();
+  if (isFinite(PX.fx)) dot(ctx, X(PX.fx), Y(PX.fx), 2.6, PX.stable ? BRONZE : 'rgba(198,157,107,.5)');
+  dot(ctx, X(-1), Y(-1), 2.2, 'rgba(236,231,219,.50)');
+  /* the cobweb of the focus trajectory */
+  const hist = PX.focus.xhist;
+  ctx.beginPath();
+  let started = false;
+  const HN = Math.min(hist.length, 14);
+  for (let i = 0; i < HN; i++) {
+    const a = hist[hist.length - HN + i];
+    if (!started) { ctx.moveTo(X(a), Y(a)); started = true; }
+    if (i + 1 < HN) { const b = hist[hist.length - HN + i + 1]; ctx.lineTo(X(a), Y(b)); ctx.lineTo(X(b), Y(b)); }
+  }
+  const cur = hist[hist.length - 1];
+  ctx.lineTo(X(cur), Y(pxF(cur)));
+  ctx.strokeStyle = 'rgba(198,157,107,.92)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.stroke();
+  dot(ctx, X(hist[0]), Y(hist[0]), 2.2, 'rgba(236,231,219,.9)');
+  if (!compact) {
+    tmono(ctx, 'x →', X(1), Y(-1) + 11, 6.4, INK4, 'right');
+    tmono(ctx, '−1', X(-1), Y(-1) + 11, 6.4, INK4, 'left');
+  }
+  if (rightW) {
+    const tx = px0 + side + 14;
+    if (compact) {
+      tmono(ctx, 'x* ' + PX.fx.toFixed(4) + (PX.stable ? ' · 안정' : ' · 불안정'), tx, inn.y + 12, 8.0, BRONZE, 'left');
+      tmono(ctx, 'k ' + PX.iter + ' · ' + reg.ko, tx, inn.y + 28, 7.4, INK2, 'left');
+      tmono(ctx, 'x₀ ' + signed(hist[0], 3) + ' → ' + signed(cur, 3), tx, inn.y + 44, 7.2, INK3, 'left');
+    } else {
+      tmono(ctx, 'F(x) = 2r·u(1−u) − 1', tx, inn.y + 16, 6.9, INK3, 'left');
+      tmono(ctx, 'u = (x + 1) / 2', tx, inn.y + 28, 6.9, INK4, 'left');
+      tmono(ctx, 'x* = ' + PX.fx.toFixed(4), tx, inn.y + 52, 8.2, BRONZE, 'left');
+      tmono(ctx, PX.stable ? '안정 고정점' : (PX.r < 3.57 ? '불안정 · 주기 발진' : '불안정 · 혼돈'), tx, inn.y + 65, 7.0, INK2, 'left');
+      tmono(ctx, 'x₀ = ' + signed(hist[0], 3), tx, inn.y + 86, 7.0, INK2, 'left');
+      tmono(ctx, 'k = ' + PX.iter + ' 반복', tx, inn.y + 99, 7.0, INK3, 'left');
+      tmono(ctx, reg.ko, tx, inn.y + 118, 7.0, BRONZE, 'left');
+    }
+  }
+}
+
+/* ═══════════════ overlay — frame, chip, labels, panels ═══════════════ */
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'branching') {
+    const st = BR.stat;
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('BRANCHING · 2' + sup(st.gInt) + ' = ' + st.N) : ('BRANCHING · 2' + sup(st.gInt) + ' = ' + st.N + ' · n ' + S.gen.toFixed(2) + '/' + BR.maxGen),
+      small ? null : (st.N + '개의 세계 — 갈림길마다 둘로 갈라진다'), 'rgba(198,157,107,.62)');
+    if (L.sz >= 430) {
+      tmono(ctx, '과거 · PAST', L.sx + 14, L.sy + 20, 7.6, INK3, 'left');
+      tmono(ctx, '미래 · FUTURE', L.sx + L.sz - 14, L.sy + 20, 7.6, INK3, 'right');
+    }
+    if (L.sz >= 320) {
+      const ry = L.my0 + L.mh + 9;
+      for (let g = 0; g <= BR.maxGen; g++) {
+        const x = L.mx0 + brNodeX(g) * L.mw, on = g <= st.gInt;
+        hline(ctx, x, ry - 9, x, ry - 4, on ? 'rgba(236,231,219,.35)' : HAIR_S, 1);
+        tmono(ctx, pow2Str(g), x, ry + 3, 6.4, on ? INK3 : INK4, g === 0 ? 'left' : (g === BR.maxGen ? 'right' : 'center'));
+      }
+    }
+    if (LAST.manualTip && LAST.manualTip.age < 4.5 && L.sz >= 260) {
+      const a = clamp01(1 - (LAST.manualTip.age - 3.2) / 1.3);
+      tmono(ctx, '새 역사 +' + BR.manual.length, LAST.manualTip.x + 7, LAST.manualTip.y - 5, 7.4, 'rgba(198,157,107,' + (0.9 * a).toFixed(2) + ')', 'left');
+    }
+  } else if (S.mode === 'interference') {
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('INTERFERENCE · Δφ ' + degSigned(IF.dphi / DEG)) : ('INTERFERENCE · Δφ ' + degSigned(IF.dphi / DEG) + ' · |ψ₁+ψ₂|² ' + IF.Iq.toFixed(2)),
+      small ? null : (IF.verdict === '보강' ? '보강 — 두 역사가 같은 위상으로 만난다' : (IF.verdict === '상쇄' ? '상쇄 — 두 역사가 서로를 지운다' : '부분 간섭 — 위상이 어중간하다')), 'rgba(198,157,107,.62)');
+    const bar = IFX.bar, d = IF.d;
+    const pa = A2S(bar, 0.5 + d / 2), pb = A2S(bar, 0.5 - d / 2);
+    if (!tiny) {
+      const lx = A2S(bar - 0.085, 0.5)[0];
+      tmono(ctx, 'ψ₁', lx, pa[1] - 2, 8.4, INK1, 'right');
+      tmono(ctx, 'ψ₂', lx, pb[1] + 11, 8.4, BRONZE, 'right');
+    }
+    const qs = A2S(IFX.scr, S.yq);
+    tmono(ctx, 'Q', qs[0] - 7, qs[1] + 3, 7.6, BRONZE, 'right');
+    if (L.sz >= 430) {
+      tmono(ctx, '과거 · SOURCE', L.sx + 14, L.sy + L.sz - 10, 7.6, INK3, 'left');
+      tmono(ctx, '검출면 · SCREEN', L.sx + L.sz - 14, L.sy + L.sz - 10, 7.6, INK3, 'right');
+    }
+    if (L.sz >= 330) {
+      /* the fork separation d */
+      const bx = L.mx0 + (bar - 0.062) * L.mw;
+      hline(ctx, bx, pa[1], bx, pb[1], 'rgba(236,231,219,.30)', 1);
+      hline(ctx, bx - 3, pa[1], bx + 3, pa[1], 'rgba(236,231,219,.40)', 1);
+      hline(ctx, bx - 3, pb[1], bx + 3, pb[1], 'rgba(236,231,219,.40)', 1);
+      tmono(ctx, 'd ' + d.toFixed(2), bx - 4, (pa[1] + pb[1]) / 2 + 2.5, 6.6, INK4, 'right');
+    }
+  } else {
+    const reg = pxRegime();
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('PARADOX · |x_out − x_in| ' + PX.focus.e.toFixed(4)) : ('PARADOX · r ' + PX.r.toFixed(2) + ' · |x_out − x_in| ' + PX.focus.e.toFixed(4) + ' · k ' + PX.iter),
+      small ? null : (reg.key === 'fixed' ? '고정점으로 수렴 — 스스로 모순되지 않는 고리만 닫힌다' : (reg.key === 'cycle' ? '주기 발진 — 고리가 두 반지름 사이를 오간다' : '혼돈 — 일관된 고리가 없다')), 'rgba(198,157,107,.62)');
+    if (L.sz >= 430) {
+      tmono(ctx, '과거 문 · PAST GATE', L.sx + 14, L.sy + 20, 7.6, INK3, 'left');
+      tmono(ctx, '미래 문 · FUTURE GATE', L.sx + L.sz - 14, L.sy + 20, 7.6, INK3, 'right');
+    }
+    if (L.sz >= 300) {
+      const gc = A2S(0.5 - (pxRho(PX.focus.x) + pxRho(PX.focus.xo)) / 2, 0.5);
+      tmono(ctx, '|x_out − x_in| ' + PX.focus.e.toFixed(4), gc[0] - 2, gc[1] + 34, 7.0, 'rgba(250,222,180,.92)', 'right');
+      if (isFinite(PX.fx)) tmono(ctx, 'x* ' + PX.fx.toFixed(4), A2S(0.5 - pxRho(PX.fx), 0.5)[0] + 3, A2S(0.5 - pxRho(PX.fx), 0.5)[1] - 8, 6.8, BRONZE, 'center');
+      tmono(ctx, 'k = ' + PX.iter + ' 반복 · 생존 ' + PX.survivors + '/' + PX.N, L.cx, L.sy + L.sz - 10, 7.4, INK3, 'center');
+    }
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'bcount') panelBranchCount(ctx, p);
+  else if (p.kind === 'entropy') panelEntropy(ctx, p);
+  else if (p.kind === 'arrival') panelArrival(ctx, p);
+  else if (p.kind === 'phase') panelPhase(ctx, p);
+  else if (p.kind === 'error') panelError(ctx, p);
+  else if (p.kind === 'cobweb') panelCobweb(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices)
+   ═══════════════════════════════════════════════════════════════════════ */
+const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.05, drone = 0.03;
+      if (S.mode === 'branching') {
+        const gen = S.gen, G = BR.maxGen;
+        for (let k = 0; k < 8; k++) {
+          const gk = (k / 7) * G;
+          const a = clamp01((gen - gk + 0.7) / 0.9);
+          const act = Math.exp(-Math.pow((gen - gk - 0.45) / 0.75, 2));
+          gains[k] = 0.008 + 0.026 * a + 0.046 * act;
+          freqs[k] = VF[k] * (1 + 0.0022 * Math.sin(gk * 1.7 + gen));
+        }
+        pad = 0.072; drone = 0.034;
+      } else if (S.mode === 'interference') {
+        const e = ifEval(S.yq), iq = clamp01(e.I * IF_INORM);
+        const sum = e.a1 + e.a2 || 1;
+        gains[0] = 0.060 * (e.a1 / sum * 2) * (0.20 + 0.80 * iq);
+        gains[1] = 0.060 * (e.a2 / sum * 2) * (0.20 + 0.80 * iq);
+        freqs[0] = 130.81; freqs[1] = 130.81 * 1.5;
+        gains[2] = 0.016 * iq; freqs[2] = 523.25;
+        gains[3] = 0.016 * iq; freqs[3] = 523.25 * 1.006;
+        gains[4] = 0.010 * (1 - iq); freqs[4] = 196.00;
+        pad = 0.052; drone = 0.026;
+      } else {
+        const f = PX.focus, conv = clamp01(1 - f.e / 0.6);
+        const f0 = 130.81 * Math.pow(2, 0.5 * f.xo);
+        gains[0] = 0.028 + 0.052 * conv; freqs[0] = f0;
+        gains[1] = 0.014 + 0.030 * conv; freqs[1] = f0 * 1.5;
+        gains[2] = 0.008 + 0.020 * conv; freqs[2] = f0 * 2;
+        gains[3] = 0.030 * (1 - conv); freqs[3] = 329.63 * (1 + 0.02 * Math.sin(S.T * 2.7));
+        pad = 0.05; drone = 0.03;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const maxgenBtns = $$('#maxgenSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const biasRange = $('#biasRange'), biasVal = $('#biasVal');
+const dRange = $('#dRange'), dVal = $('#dVal'), kRange = $('#kRange'), kVal = $('#kVal'), rhoRange = $('#rhoRange'), rhoVal = $('#rhoVal');
+const rRange = $('#rRange'), rVal = $('#rVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnReseed = $('#btnReseed'), btnShake = $('#btnShake');
+const treeNote = $('#treeNote'), ifNote = $('#ifNote'), pxNote = $('#pxNote'), timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  branching: {
+    a: '과거의 한 점에서 출발한 역사는 갈림길마다 두 갈래로 갈라진다. 세대가 하나 늘 때마다 세계의 수는 두 배가 된다.',
+    b: '왼쪽 끝 한 점(과거)에서 출발한 궤적이 세대마다 둘로 갈라지며 오른쪽(미래)으로 뻗는다. n세대 뒤 세계는 2ⁿ개 — 8세대면 256개다. 밝고 굵은 가지가 확률이 큰 세계, 어둡고 가는 가지가 드문 세계다. 무대를 누르면 그 자리에 새 분기점이 서서 새로운 역사가 돋아나고, 끌면 가지가 휘어 새 역사가 된다. 위 패널은 세계 가지 수 2ⁿ와 분기 엔트로피 H = −Σ p log₂ p를 실시간으로 그린다.'
+  },
+  interference: {
+    a: '다른 길을 걸어온 두 역사가 같은 미래의 한 점에서 다시 만난다. 위상이 맞으면 밝아지고, 어긋나면 서로를 지운다.',
+    b: '과거의 한 점에서 갈라진 두 역사 ψ₁(위 틈)과 ψ₂(아래 틈)가 검출면의 한 점 Q에서 다시 만난다. 두 경로 길이의 차가 파장의 정수배면 보강(밝아짐), 반정수배면 상쇄(어둠)다. 검출면의 무늬는 |ψ₁+ψ₂|² = A₁² + A₂² + 2A₁A₂ cos Δφ, Δφ = k(r₁ − r₂) + Δφ₀. 무대를 누르거나 끌어 만나는 점 Q를 옮기고, 위상차 슬라이더로 두 역사의 위상 어긋남을 바꾼다. 패널은 도착 분포 |ψ₁+ψ₂|²와 위상차 Δφ를 보여 준다.'
+  },
+  paradox: {
+    a: '미래의 결과가 과거의 시작점으로 되돌아온다. 닫힌 시간 고리는 스스로와 모순되지 않을 때에만 닫힌다.',
+    b: '한 바퀴를 돌아 미래 문에서 x_out = F(x_in)으로 바뀐 결과가 과거 문의 시작점으로 되돌아온다. 시작점과 돌아온 값이 같을 때만(|x_out − x_in| → 0) 고리가 매끄럽게 닫혀 빛나고, 어긋난 궤적은 흩어진다. 되먹임 사상은 로지스틱 x_out = 2r·u(1−u) − 1, u = (x_in+1)/2 (Novikov 자기 일관성). 초기값 x₀를 흔들거나 되먹임 강도 r을 바꿔 보라 — r < 3이면 모두 한 고정점으로 수렴하고, 3 < r < 3.57이면 주기 발진, r > 3.57이면 혼돈으로 일관된 고리가 없다. 패널은 수렴 오차 |x_out − x_in|와 거미줄 반복을 그린다.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 세 무대 모두 과거에서 미래로 흐르는 시간을 가로축으로 쓰고, 상아빛은 확률·진폭이 큰 역사, 청동빛은 그 갈림길과 간섭을 나타낸다. ' +
+  '<b>BRANCHING</b> — 세대 g의 세계 j (0 ≤ j &lt; 2^g)는 세로 위치 y<sub>g,j</sub> = ((2j+1)/2<sup>g</sup> − 1)·0.84 에 놓인다. 갈림길마다 양자 동전의 각도 θ = π/2 + bias·1.25·ξ (ξ ∈ [−1,1] 결정론적 해시)가 두 갈래 확률 cos²(θ/2)·sin²(θ/2)를 정하고, 세계의 확률은 경로를 따라 곱해진다. 분기 엔트로피 H(g) = −Σ<sub>j</sub> p<sub>g,j</sub> log₂ p<sub>g,j</sub>, 최대는 log₂ 2<sup>g</sup> = g 비트. 누르면 가장 가까운 가지 위에 새 분기점이 서고, 끌면 가우스 휨장으로 가지가 bend된다. ' +
+  '<b>INTERFERENCE</b> — r₁, r₂ 는 두 틈에서 검출면 위 점까지의 거리, A₁ = 1/√r₁, A₂ = ρ/√r₂, Δφ = k(r₁ − r₂) + Δφ₀ (mod 2π), Î = (A₁² + A₂² + 2A₁A₂ cos Δφ)/(4A₀²) 로 0–1 정규화. 가시도 V = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub>). ' +
+  '<b>PARADOX</b> — 후보 44개의 초기값 x₀ ∈ [−1,1] 이 각자 x<sub>k+1</sub> = F(x<sub>k</sub>) 를 반복한다. 고정점은 x = −1 과 x* = 1 − 2/r 이고, x* 의 안정성은 |F′(x*)| = |2 − r| &lt; 1 ⇔ 1 &lt; r &lt; 3. 오차가 ε = 0.01 아래로 내려간 궤적은 생존해 고리(반지름 ρ(x) = 0.135 + 0.23·(x+1)/2) 를 밝힌다. ' +
+  '<b>조작</b> — 방향키로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=branching&amp;gen=6&amp;bias=0.55&amp;maxgen=8 / ?mode=interference&amp;d=0.36&amp;k=90&amp;rho=0.95&amp;delta=2.1&amp;yq=0.62 / ?mode=paradox&amp;r=2.6&amp;x0=-0.7 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'branching') {
+    const st = BR.stat;
+    if (compact) main = '2' + sup(st.gInt) + ' = <b>' + st.N + '</b> · n <b>' + S.gen.toFixed(2) + '</b> · H <b>' + st.Hcur.toFixed(2) + '</b>';
+    else main = 'BRANCHING · 2' + sup(st.gInt) + ' = <b>' + st.N + '</b> · n <b>' + S.gen.toFixed(2) + '</b>/' + BR.maxGen + ' · 분기점 <b>' + (st.N - 1) + '</b> · 수동 +<b>' + st.manual + '</b> · H <b>' + st.Hcur.toFixed(2) + '</b> bits';
+    hint = compact ? 'TAP · NEW FORK' : 'TAP: NEW FORK · DRAG: BEND';
+  } else if (S.mode === 'interference') {
+    if (compact) main = 'Δφ <b>' + degSigned(IF.dphi / DEG) + '</b> · Î <b>' + IF.Iq.toFixed(2) + '</b>';
+    else main = 'INTERFERENCE · d ' + IF.d.toFixed(2) + ' · k ' + IF.k + ' · Δφ <b>' + degSigned(IF.dphi / DEG) + '</b> · |ψ₁+ψ₂|² <b>' + IF.Iq.toFixed(2) + '</b> · ' + IF.verdict + ' · V <b>' + IF.V.toFixed(2) + '</b>';
+    hint = compact ? 'TAP · DRAG = Q' : 'TAP OR DRAG: MOVE Q · SLIDER: Δφ₀';
+  } else {
+    if (compact) main = '|x_out−x_in| <b>' + PX.focus.e.toFixed(4) + '</b> · k <b>' + PX.iter + '</b>';
+    else main = 'PARADOX · r ' + PX.r.toFixed(2) + ' · x_in <b>' + signed(PX.focus.x, 4) + '</b> → x_out <b>' + signed(PX.focus.xo, 4) + '</b> · |x_out − x_in| <b>' + PX.focus.e.toFixed(4) + '</b> · k <b>' + PX.iter + '</b> · 생존 <b>' + PX.survivors + '/' + PX.N + '</b>';
+    hint = compact ? 'TAP · DRAG = x₀' : 'TAP OR DRAG: SHAKE x₀';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'branching') return { v: clamp01(S.gen / BR.maxGen), txt: 'n ' + S.gen.toFixed(2), label: 'GEN · 성장 세대', aria: '성장 세대' };
+  if (S.mode === 'interference') return { v: clamp01(S.delta / TAU), txt: degSigned(wrapPi(S.delta) / DEG), label: 'Δφ₀ · 위상차', aria: '위상차' };
+  return { v: clamp01((S.x0 + 1) / 2), txt: signed(S.x0, 2), label: 'x₀ · 초기값', aria: '초기값' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function syncMainSlider() { mainRange.value = String(Math.round(mainInfo().v * 100)); setRangeFill(mainRange); }
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  maxgenBtns.forEach(b => { const on = +b.dataset.maxgen === BR.maxGen; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.mode === 'branching' ? '자동 성장' : (S.mode === 'interference' ? '자동 쓸기' : '자동 반복');
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(info.v * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  biasRange.value = String(Math.round(BR.bias * 100)); biasVal.textContent = BR.bias.toFixed(2); setRangeFill(biasRange);
+  dRange.value = String(Math.round(IF.d * 100)); dVal.textContent = IF.d.toFixed(2); setRangeFill(dRange);
+  kRange.value = String(IF.k); kVal.textContent = String(IF.k); setRangeFill(kRange);
+  rhoRange.value = String(Math.round(IF.rho * 100)); rhoVal.textContent = IF.rho.toFixed(2); setRangeFill(rhoRange);
+  rRange.value = String(Math.round(PX.r * 100)); rVal.textContent = PX.r.toFixed(2); setRangeFill(rRange);
+  treeNote.innerHTML = '최대 세대를 고르면 나무의 크기가 바뀐다 — 8세대 <b>256</b> 세계, 9세대 <b>512</b> 세계. <b>BIAS</b>는 갈림길마다 두 갈래로 갈라지는 양자 동전의 치우침이다: 0이면 공정한 동전이라 H = n, 1이면 한쪽으로 크게 기울어 H &lt; n. 「새 우주」는 동전을 다시 던져 같은 세대 수의 다른 세계 나무를 만든다.';
+  ifNote.innerHTML = '틈 간격 <b>d ' + IF.d.toFixed(2) + '</b> — 두 역사가 갈라지는 두 틈의 거리(멀수록 무늬가 촘촘하다). 파수 <b>k ' + IF.k + '</b> → 파장 λ = 2π/k = ' + (TAU / IF.k).toFixed(3) + '. 진폭비 <b>ρ ' + IF.rho.toFixed(2) + '</b> = A₂/A₁ — 1에서 멀어질수록 상쇄가 얕아진다 (가시도 V = ' + IF.V.toFixed(2) + ').';
+  pxNote.innerHTML = '되먹임 강도 <b>r ' + PX.r.toFixed(2) + '</b> — 미래 문에서의 자기 상호작용. r &lt; 3이면 모든 궤적이 고정점 x* = 1 − 2/r = <b>' + PX.fx.toFixed(4) + '</b> 로 수렴해 고리가 닫히고, 3 ≤ r &lt; 3.57이면 주기 발진, r ≥ 3.57이면 혼돈으로 일관된 고리가 없다. 지금: <b>' + pxRegime().ko + '</b>. 「흔들기」는 초기값 x₀를 무작위로 다시 뽑는다.';
+  timeNote.textContent = '×1.0에서 세계 나무는 약 7.5초에 한 번 자라고(8세대), 파동은 1초에 7 rad, 시간 고리는 1.15초에 한 바퀴 돈다.';
+  flowNote.textContent = S.mode === 'branching' ? '자동 성장을 켜면 세대가 0에서 최대 세대까지 자라고, 다 자란 뒤 2.6초가 지나면 새 우주(새 동전)로 다시 시작한다. 무대를 누르거나 끌면 자동 성장이 멈추고 그 자리에 새 분기점·휘어진 가지가 남는다.' : (S.mode === 'interference' ? '자동 쓸기를 켜면 만나는 점 Q가 검출면을 오르내리며 밝은 무늬와 어두운 무늬를 차례로 지난다. 무대를 누르거나 끌면 Q가 손가락을 따라가고 자동 쓸기가 꺼진다.' : '자동 반복을 켜면 시간 고리가 한 바퀴(1.15초)씩 돌며 x → F(x) 반복을 이어 간다. 끄면 지금 자리에서 멈춘다.');
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function setGen(v, user) {
+  S.gen = clamp(isFinite(+v) ? +v : 0, 0, BR.maxGen);
+  if (user) { S.flow = false; BR.hold = 0; }
+  BR.lastG = Math.floor(S.gen + 1e-6);
+  syncMainSlider(); mainVal.textContent = mainInfo().txt;
+  if (user) syncUI();
+  return S.gen;
+}
+function setDelta(v) { S.delta = ((isFinite(+v) ? +v : 0) % TAU + TAU) % TAU; syncMainSlider(); mainVal.textContent = mainInfo().txt; return S.delta; }
+function setYq(v, user) { S.yq = clamp(isFinite(+v) ? +v : 0.5, 0.03, 0.97); if (user) S.flow = false; if (user) syncUI(); return S.yq; }
+function setX0(v, user) {
+  S.x0 = clamp(isFinite(+v) ? +v : 0, -1, 1);
+  pxReset(false);
+  syncMainSlider(); mainVal.textContent = mainInfo().txt;
+  if (user) syncUI();
+  return S.x0;
+}
+function setBias(v) { BR.bias = clamp(+v || 0, 0, 1); brBuild(); syncUI(); return BR.bias; }
+function setMaxGen(g) {
+  g = clamp(Math.round(+g || 8), 6, BR_MAX_GEN);
+  BR.maxGen = g; brBuild(); brResetTree();
+  S.gen = clamp(S.gen, 0, g);
+  syncUI();
+  return BR.maxGen;
+}
+function setD(v) { IF.d = clamp(+v || 0.36, 0.14, 0.60); ifCompute(); syncUI(); return IF.d; }
+function setK(v) { IF.k = clamp(Math.round(+v || 90), 40, 160); ifCompute(); syncUI(); return IF.k; }
+function setRho(v) { IF.rho = clamp(+v || 0.95, 0.30, 1.30); ifCompute(); syncUI(); return IF.rho; }
+function setR(v) { PX.r = clamp(+v || 2.6, 1.4, 4.0); pxReset(false); syncUI(); return PX.r; }
+function resyncFlowTime() {
+  if (S.mode === 'interference') {
+    const a = Math.asin(clamp((S.yq - 0.5) / IF_SWEEP_A, -1, 1));
+    let t = (a - IF_SWEEP_P) / IF_SWEEP_W; const per = TAU / IF_SWEEP_W;
+    while (t < 0) t += per;
+    IF.sweepT = t;
+  }
+}
+function applyMainV(v, user) {
+  v = clamp01(v);
+  if (S.mode === 'branching') { setGen(v * BR.maxGen, user); BR.hold = 0; }
+  else if (S.mode === 'interference') { setDelta(v * TAU); }
+  else { setX0(v * 2 - 1, user); }
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta, true); }
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function brReseed() {
+  BR.seed = Math.random() * 9 + 0.5; BR.cycle++;
+  brBuild(); brResetTree(); BR.lastG = 0;
+  S.flow = true; syncUI();
+  SND.whoosh(0.07, 380, 1900, 0.5); SND.chord(0.028);
+  return BR.seed;
+}
+function pxShake() {
+  S.x0 = Math.round((Math.random() * 1.8 - 0.9) * 100) / 100;
+  pxReset(true);
+  syncUI();
+  SND.knock(0.03, 200); SND.glass(420, 0.025, 0.35);
+  return S.x0;
+}
+const FLOW_MEM = { branching: true, interference: true, paradox: true };
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  FLOW_MEM[S.mode] = S.flow;
+  S.mode = m;
+  S.flow = FLOW_MEM[m] !== false;
+  if (m === 'interference') resyncFlowTime();
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  if (S.mode === 'branching') { brResetTree(); S.flow = true; }
+  else if (S.mode === 'interference') { IF.sweepT = 0; S.yq = 0.5 + IF_SWEEP_A * Math.sin(IF_SWEEP_P); S.delta = 0; S.flow = true; ifCompute(); }
+  else { pxReset(false); S.flow = true; }
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function resetAll() {
+  S.mode = 'branching'; S.timeScale = 1; S.note = true; S.flow = true;
+  FLOW_MEM.branching = FLOW_MEM.interference = FLOW_MEM.paradox = true;
+  BR.maxGen = BR_DEF_GEN; BR.bias = 0.55; BR.seed = BR_SEED0;
+  brBuild(); brResetTree();
+  IF.d = 0.36; IF.k = 90; IF.rho = 0.95; IF.sweepT = 0;
+  S.delta = 0; S.yq = 0.5 + IF_SWEEP_A * Math.sin(IF_SWEEP_P);
+  ifCompute();
+  PX.r = PX_DEF_R; S.x0 = PX_DEF_X0; pxReset(false);
+  syncUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, warp: null, w0: [0, 0] };
+function pxFromRadius(px, py) {
+  const a = S2A(px, py);
+  const r = Math.hypot(a[0] - 0.5, a[1] - 0.5);
+  return clamp((r - PX_RHO_MIN) / (PX_RHO_MAX - PX_RHO_MIN) * 2 - 1, -1, 1);
+}
+function doTap(px, py) {
+  if (!L.valid) return false;
+  const inside = px >= L.sx && px <= L.sx + L.sz && py >= L.sy && py <= L.sy + L.sz;
+  if (!inside) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  const a = S2A(px, py);
+  if (S.mode === 'branching') {
+    const ok = brPlaceManual(px, py);
+    if (ok) { S.flow = false; syncUI(); SND.glass(540, 0.035, 0.55); SND.knock(0.02, 220); }
+    return ok;
+  }
+  if (S.mode === 'interference') {
+    S.yq = clamp(a[1], 0.03, 0.97); S.flow = false; syncUI();
+    SND.tick(0.035, 620 + 700 * IF.Iq, 0.07);
+    return true;
+  }
+  S.x0 = pxFromRadius(px, py); pxReset(false); syncUI();
+  SND.knock(0.03, 190);
+  return true;
+}
+function doDrag(px, py) {
+  const a = S2A(px, py);
+  if (S.mode === 'branching') {
+    if (!P.warp) { P.warp = { x: P.w0[0], y: P.w0[1] * 2 - 1, dx: 0, dy: 0 }; BR.warps.push(P.warp); if (BR.warps.length > 8) BR.warps.shift(); if (S.flow) { S.flow = false; syncUI(); } }
+    P.warp.dx = clamp(a[0] - P.w0[0], -0.24, 0.24);
+    P.warp.dy = clamp((a[1] - P.w0[1]) * 2, -0.55, 0.55);
+  } else if (S.mode === 'interference') {
+    S.yq = clamp(a[1], 0.03, 0.97);
+    if (S.flow) { S.flow = false; syncUI(); }
+  } else {
+    S.x0 = pxFromRadius(px, py); pxReset(false); syncMainSlider(); mainVal.textContent = mainInfo().txt;
+  }
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__bhPtr) return;
+  el.__bhPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0; P.warp = null;
+      if (L.valid && S.mode === 'branching') { const a = S2A(e.clientX, e.clientY); P.w0 = [clamp(a[0], 0, 1), clamp(a[1], 0, 1)]; }
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (P.moved > 5) { doDrag(e.clientX, e.clientY); S.lastInteract = performance.now(); }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null; P.warp = null;
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; P.warp = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+maxgenBtns.forEach(b => b.addEventListener('click', () => { setMaxGen(+b.dataset.maxgen); SND.glass(330 + 60 * (+b.dataset.maxgen - 6), 0.025, 0.35); }));
+biasRange.addEventListener('input', () => { setBias(+biasRange.value / 100); S.lastInteract = performance.now(); });
+dRange.addEventListener('input', () => { setD(+dRange.value / 100); S.lastInteract = performance.now(); });
+kRange.addEventListener('input', () => { setK(+kRange.value); S.lastInteract = performance.now(); });
+rhoRange.addEventListener('input', () => { setRho(+rhoRange.value / 100); S.lastInteract = performance.now(); });
+rRange.addEventListener('input', () => { setR(+rRange.value / 100); S.lastInteract = performance.now(); });
+btnReseed.addEventListener('click', brReseed);
+btnShake.addEventListener('click', pxShake);
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100, true); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => {
+  S.flow = !S.flow;
+  if (S.flow) resyncFlowTime();
+  syncUI();
+  SND.glass(S.flow ? 440 : 300, 0.02, 0.3);
+});
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('branching');
+  else if (e.key === '2') setMode('interference');
+  else if (e.key === '3') setMode('paradox');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() { sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+
+  if (S.mode === 'branching') {
+    if (S.flow) {
+      S.gen += dtS * BR.maxGen / 7.5;
+      if (S.gen >= BR.maxGen) {
+        S.gen = BR.maxGen; BR.hold += dtS;
+        if (BR.hold > 2.6) { BR.hold = 0; BR.cycle++; BR.seed = Math.random() * 9 + 0.5; brBuild(); brResetTree(); S.gen = 0; SND.whoosh(0.06, 360, 1700, 0.5); }
+      } else BR.hold = 0;
+      const gNow = Math.floor(S.gen + 1e-6);
+      if (gNow > BR.lastG) { BR.lastG = gNow; SND.glass(VF[clamp(gNow - 1, 0, 7)], 0.028, 0.6); }
+    }
+  } else if (S.mode === 'interference') {
+    if (S.flow) { IF.sweepT += dtS; S.yq = 0.5 + IF_SWEEP_A * Math.sin(IF_SWEEP_W * IF.sweepT + IF_SWEEP_P); }
+    ifCompute();
+    const m = Math.round(IF.dphi / TAU);
+    if (m !== IF.crest) { if (IF.crest !== undefined && Math.abs(m - IF.crest) === 1) SND.tick(0.022, 780 + 60 * Math.abs(m % 5), 0.06); IF.crest = m; }
+  } else {
+    if (S.flow) {
+      PX.theta += dtS * TAU / PX_LOOP_T;
+      if (PX.theta >= PI) PX.hitGate = true;
+      if (PX.theta >= TAU) {
+        PX.theta -= TAU; PX.hitGate = false;
+        pxAdvance();
+        const f = PX.focus, conv = clamp01(1 - f.e / 0.6);
+        SND.tick(0.030 + 0.012 * conv, 262 * Math.pow(2, 0.6 * f.x), 0.09, clamp(f.x, -0.8, 0.8));
+      }
+    }
+  }
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'branching') sceneBranching();
+    else if (S.mode === 'interference') sceneInterference();
+    else sceneParadox();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); if (S.mode === 'branching' && S.flow) { syncMainSlider(); } }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+let Q_ITER = 0, Q_THETA = -1;
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('speed')) S.timeScale = clamp(+qs.get('speed'), 0, SPEED_MAX);
+    if (qs.has('gen')) { S.gen = clamp(+qs.get('gen'), 0, BR_MAX_GEN); S.flow = false; }
+    if (qs.has('bias')) BR.bias = clamp(+qs.get('bias'), 0, 1);
+    if (qs.has('maxgen')) BR.maxGen = clamp(Math.round(+qs.get('maxgen')), 6, BR_MAX_GEN);
+    if (qs.has('seed')) BR.seed = +qs.get('seed');
+    if (qs.has('d')) IF.d = clamp(+qs.get('d'), 0.14, 0.60);
+    if (qs.has('k')) IF.k = clamp(Math.round(+qs.get('k')), 40, 160);
+    if (qs.has('rho')) IF.rho = clamp(+qs.get('rho'), 0.30, 1.30);
+    if (qs.has('delta')) S.delta = clamp(+qs.get('delta'), 0, TAU);
+    if (qs.has('yq')) { S.yq = clamp(+qs.get('yq'), 0.03, 0.97); S.flow = false; }
+    if (qs.has('r')) PX.r = clamp(+qs.get('r'), 1.4, 4.0);
+    if (qs.has('x0')) { S.x0 = clamp(+qs.get('x0'), -1, 1); }
+    if (qs.has('iter')) Q_ITER = clamp(Math.round(+qs.get('iter')), 0, 60);
+    if (qs.has('theta')) Q_THETA = clamp(+qs.get('theta'), 0, 0.999);
+    if (qs.has('flow')) S.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+readQuery();
+brBuild(); ifCompute();
+if (!isFinite(S.yq) || (S.yq === 0 && S.mode !== 'interference')) S.yq = 0.5;
+if (S.flow && S.mode === 'interference' && !new URLSearchParams(location.search).has('yq')) S.yq = 0.5 + IF_SWEEP_A * Math.sin(IF_SWEEP_P);
+pxReset(false);
+for (let i = 0; i < Q_ITER; i++) pxAdvance();
+pxSurvivors();
+if (Q_THETA >= 0) PX.theta = Q_THETA * TAU;
+BR.lastG = Math.floor(S.gen + 1e-6);
+FLOW_MEM.branching = FLOW_MEM.interference = FLOW_MEM.paradox = true;
+if (!S.flow) FLOW_MEM[S.mode] = false;
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    branching: {
+      gen: +S.gen.toFixed(3), gInt: BR.stat.gInt, N: BR.stat.N, Hcur: +BR.stat.Hcur.toFixed(4), H: BR.H.map(h => +h.toFixed(4)),
+      maxGen: BR.maxGen, bias: BR.bias, seed: +BR.seed.toFixed(3), warps: BR.warps.length, manual: BR.manual.length, cycle: BR.cycle
+    },
+    interference: { d: IF.d, k: IF.k, rho: IF.rho, delta: +S.delta.toFixed(4), yq: +S.yq.toFixed(4), Iq: +IF.Iq.toFixed(4), dphi: +IF.dphi.toFixed(4), V: +IF.V.toFixed(4), Imax: +IF.Imax.toFixed(4), Imin: +IF.Imin.toFixed(4), verdict: IF.verdict },
+    paradox: { r: PX.r, x0: +S.x0.toFixed(4), theta: +PX.theta.toFixed(4), iter: PX.iter, fx: +PX.fx.toFixed(4), stable: PX.stable, survivors: PX.survivors, N: PX.N, eps: PX.eps, regime: pxRegime().key, focus: { x: +PX.focus.x.toFixed(5), xo: +PX.focus.xo.toFixed(5), e: +PX.focus.e.toFixed(6), hist: PX.focus.xhist.length }, errHist: PX.errHist.slice(-8).map(v => +v.toFixed(5)) },
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__BH = {
+  S: S, L: L, G: G, BR: BR, IF: IF, PX: PX, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale,
+  setGen: function (v) { return setGen(v, true); }, setDelta: setDelta, setYq: function (v) { return setYq(v, true); }, setX0: function (v) { return setX0(v, true); },
+  setBias: setBias, setMaxGen: setMaxGen, setD: setD, setK: setK, setRho: setRho, setR: setR,
+  setFlow: function (on) { S.flow = !!on; if (S.flow) resyncFlowTime(); syncUI(); return S.flow; },
+  reseed: brReseed, shake: pxShake, resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, doDrag: doDrag, draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  probeF: pxF, probeRho: pxRho,
+  constants: { MODES: MODES, BR_MAX_GEN: BR_MAX_GEN, IF_NS: IF_NS, PX_N: PX_N, PX_EPS: PX_EPS, PX_LOOP_T: PX_LOOP_T, SPEED_MAX: SPEED_MAX }
+};
+
+})();
+</script>
+</body>
+</html>
