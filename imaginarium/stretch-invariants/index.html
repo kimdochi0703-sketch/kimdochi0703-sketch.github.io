@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · What the Stretch Cannot Change — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 (What the Stretch Cannot Change) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. ACT I · HOLE(오일러): V − E + F = χ = 2 − 2g − b — 정이십면체 12/30/20 → 세분 42/120/80 → 162/480/320 → 642/1920/1280(χ = 2), 원환면 12 × 8 = 96/288/192(χ = 0), 두 손잡이 원환면 189/573/382(χ = −2); SUBDIVIDE(V′ = V + E · E′ = 2E + 3F · F′ = 4F), PUNCH(F − 1 · χ − 1 · b = 1), 꼭짓점을 끌어 늘여도 V · E · F · χ는 그대로. ACT II · BEND(가우스–보네): Σδ = 2πχ — 꼭짓점마다 각결손 δ = 2π − Σθ를 빛으로 그린다. 정이십면체 1회 세분 42 꼭짓점 Σδ = 4π = 12.56637, 원환면 24 × 16 합 0 · 양 +12.3236 · 음 −12.3236, 48 × 32 ±12.5058 → ±4π. INFLATE 슬라이더와 POKE(꼭짓점 찌그러뜨리기). ACT III · KNOT(펜헬–페리–밀너 · 라이데마이스터): 세잎매듭 τ = 4.4405π, 8자매듭 6.6104π, 언노트 2π — PULL λ 슬라이더로 4.4405π → 4.0000π, λ = 1에서 TOUCH ×3 · NOT EMBEDDED. 곁그림 R_I(n ±1 · w ±1) · R_II(n ±2 · w 0) · R_III(n 0 · w 0) — V(t) = t + t³ − t⁴ 불변. Canvas 2D, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/stretch-invariants/">
+<meta property="og:title" content="51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · What the Stretch Cannot Change — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="세 개의 막 — 구멍(오일러의 V − E + F = χ), 곡률(가우스–보네의 Σδ = 2πχ), 매듭(펜헬–페리–밀너의 τ > 4π와 라이데마이스터의 세 손놀림). 늘이고 찌그러뜨리고 비틀어도 변하지 않는 것.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/stretch-invariants/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · What the Stretch Cannot Change — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="세 개의 막 — 구멍(오일러 V − E + F = χ) · 곡률(가우스–보네 Σδ = 2πχ) · 매듭(펜헬–페리–밀너 τ > 4π · 라이데마이스터 I·II·III).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/stretch-invariants/#page", "url": "https://studio-ezy.com/imaginarium/stretch-invariants/", "name": "51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · What the Stretch Cannot Change — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 51 · What the Stretch Cannot Change — an interactive work by Lee Ji Hwan. Three acts on what a stretch cannot move. ACT I · HOLE (Euler): V − E + F = χ = 2 − 2g − b. An icosahedron 12/30/20 subdivided 42/120/80 → 162/480/320 → 642/1920/1280 keeps χ = 2; a 12 × 8 torus is 96/288/192 (χ = 0); a double torus 189/573/382 (χ = −2). SUBDIVIDE: V′ = V + E, E′ = 2E + 3F, F′ = 4F. PUNCH: F − 1, χ − 1, b = 1. Drag a vertex, rotate, subdivide, punch — the numbers do not move. ACT II · BEND (Gauss–Bonnet): Σδ = 2πχ. Every vertex is lit by its angle defect δ = 2π − Σθ — amber for δ > 0, slate for δ < 0. A once-subdivided icosahedron (42 vertices) sums to 4π = 12.56637; a 24 × 16 torus sums to 0 with +12.3236 and −12.3236; 48 × 32 gives ±12.5058 → ±4π. INFLATE flattens and swells the mesh; POKE drags a vertex until a negative defect appears — the sum stays 2πχ. ACT III · KNOT (Fenchel–Fary–Milnor, Reidemeister): trefoil τ = 4.4405π, figure-eight 6.6104π, unknot 2π. PULL λ flattens z → (1 − λ)z so τ falls 4.4405π → 4.2912π → 4.1492π → 4.0413π → 4.0068π → 4.0000π; at λ = 1 the crossings touch — TOUCH ×3 · NOT EMBEDDED. A Reidemeister inset: R_I (crossings ±1, writhe ±1), R_II (±2, 0), R_III (0, 0) — V(t) = t + t³ − t⁴ never changes. Canvas 2D only, no external JS; Web Audio synthesis (off by default).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/*
+   IMAGINARIUM · 50 — 말해지지 않은 것들의 문법 · 차이, 게임, 바벨 / THE GRAMMAR OF WHAT WAS NOT SAID
+   (UI 셸은 34~49번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   세 막 — DIFFERENCE(소쉬르의 보로노이 영토 · 두 언어 · 벤야민의 접선),
+   GAME(비트겐슈타인의 밧줄 · 상자 속 벌레 · 규칙), BABEL(보르헤스와 섀넌의 40 × 80 한 쪽).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* ── 51 · What the Stretch Cannot Change — additions on top of the 34–50 shell ── */
+#modeTabs .shape .sn{ letter-spacing:.05em; }
+
+/* the plate begins right under the tabs — keep the header veil short so its top stays legible */
+.hud-top::before{ height:138px; }
+@media (min-width:820px){ .hud-top::before{ height:150px; } }
+
+/* act-scoped controls in the dock: hole / bend / knot */
+body[data-mode="hole"] .abtn[data-for="bend"], body[data-mode="hole"] .abtn[data-for="knot"],
+body[data-mode="bend"] .abtn[data-for="hole"], body[data-mode="bend"] .abtn[data-for="knot"],
+body[data-mode="knot"] .abtn[data-for="hole"], body[data-mode="knot"] .abtn[data-for="bend"]{ display:none; }
+
+body[data-mode="hole"] .dsec[data-for="bend"], body[data-mode="hole"] .dsec[data-for="knot"],
+body[data-mode="bend"] .dsec[data-for="hole"], body[data-mode="bend"] .dsec[data-for="knot"],
+body[data-mode="knot"] .dsec[data-for="hole"], body[data-mode="knot"] .dsec[data-for="bend"]{ display:none; }
+
+.srow.is-off{ display:none; }
+
+/* act buttons (same quiet hairline box as 49–50) */
+.actrow{ display:flex; gap:6px; margin:0 0 3px; flex-wrap:wrap; }
+.abtn{
+  position:relative; flex:1 1 auto; min-width:62px; height:38px; padding:0 3px;
+  border:1px solid var(--hair); border-radius:0; background:transparent;
+  color:var(--ink-2); font:500 10px/1 var(--mono); letter-spacing:.06em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.abtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.36); }
+.abtn:active{ opacity:.55; }
+.abtn.is-on{ color:rgba(var(--ink),.97); border-color:rgba(var(--ink),.52); }
+.abtn:disabled{ opacity:.32; cursor:default; }
+.abtn.is-dim{ opacity:.34; }
+@media (min-width:820px){
+  .actrow .abtn{ font-size:10px; height:40px; }
+  .dockcol{ max-width:1060px; }
+  .dockcol .note{ max-width:940px; }
+}
+@media (max-width:430px){
+  .actrow{ gap:4px; }
+  .abtn{ font-size:8.2px; letter-spacing:.01em; height:36px; min-width:44px; padding:0 2px; }
+  .abtn.long{ font-size:7.4px; letter-spacing:0; }
+}
+@media (max-width:374px){
+  .abtn{ font-size:7.6px; }
+  .abtn.long{ font-size:6.8px; }
+}
+</style>
+</head>
+<body data-mode="hole">
+<canvas id="stage" aria-label="IMAGINARIUM 51 — 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · What the Stretch Cannot Change 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">51 · 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭 · WHAT THE STRETCH CANNOT CHANGE</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="실험의 세 막">
+      <button class="shape is-on" type="button" role="tab" data-mode="hole" aria-selected="true"><span class="sn">ACT I · HOLE</span><span class="sm">구멍 — 오일러</span></button>
+      <button class="shape" type="button" role="tab" data-mode="bend" aria-selected="false"><span class="sn">ACT II · BEND</span><span class="sm">곡률 — 가우스–보네</span></button>
+      <button class="shape" type="button" role="tab" data-mode="knot" aria-selected="false"><span class="sn">ACT III · KNOT</span><span class="sm">매듭 — 펜헬–페리–밀너</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="actrow" id="actRow">
+        <button class="abtn is-on" data-act="hole:sphere" data-for="hole" type="button">SPHERE</button>
+        <button class="abtn" data-act="hole:torus" data-for="hole" type="button">TORUS</button>
+        <button class="abtn long" data-act="hole:double" data-for="hole" type="button">DOUBLE TORUS</button>
+        <button class="abtn" data-act="hole:subdivide" data-for="hole" type="button">SUBDIVIDE</button>
+        <button class="abtn" data-act="hole:punch" data-for="hole" type="button">PUNCH</button>
+        <button class="abtn" data-act="hole:heal" data-for="hole" type="button">HEAL</button>
+
+        <button class="abtn is-on" data-act="bend:sphere" data-for="bend" type="button">SPHERE 42</button>
+        <button class="abtn" data-act="bend:torus" data-for="bend" type="button">TORUS 24×16</button>
+        <button class="abtn long" data-act="bend:torus48" data-for="bend" type="button">TORUS 48×32</button>
+        <button class="abtn" data-act="bend:unpoke" data-for="bend" type="button">UNPOKE</button>
+
+        <button class="abtn is-on" data-act="knot:trefoil" data-for="knot" type="button">TREFOIL</button>
+        <button class="abtn" data-act="knot:fig8" data-for="knot" type="button">FIGURE-8</button>
+        <button class="abtn" data-act="knot:unknot" data-for="knot" type="button">UNKNOT</button>
+        <button class="abtn" data-act="knot:r1" data-for="knot" type="button" aria-pressed="false">R_I</button>
+        <button class="abtn" data-act="knot:r2" data-for="knot" type="button" aria-pressed="false">R_II</button>
+        <button class="abtn" data-act="knot:r3" data-for="knot" type="button">R_III</button>
+        <button class="abtn is-on" data-act="knot:ref" data-for="knot" type="button" aria-pressed="true">REFERENCE</button>
+      </div>
+      <div class="srow is-off" id="srow">
+        <label class="slab" id="mainSlab" for="mainRange">PULL λ · 평면화</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="1000" step="1" value="0" aria-label="주 슬라이더">
+        <output id="mainVal" class="val" for="mainRange">0.00</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+
+    <section class="dsec" data-for="hole">
+      <h3>오일러 지표의 판 <span class="unit">ACT I · HOLE</span><span class="sub">오일러</span></h3>
+      <p class="dnote">삼각분할된 곡면. 꼭짓점을 끌어 늘이고 찌그러뜨려도, 빈 곳을 끌어 회전해도 <b>V · E · F</b>와 <b>V − E + F = χ</b>는 변하지 않는다. <b>SUBDIVIDE</b>는 삼각형마다 넷으로 나눈다 — V′ = V + E, E′ = 2E + 3F, F′ = 4F. <b>PUNCH</b>는 삼각형 하나를 도려낸다 — F가 1 줄어 χ가 1 줄고, 경계 원 b = 1이 생긴다. 판독은 <b>χ = 2 − 2g − b</b>.</p>
+      <div class="btnrow">
+        <button class="tbtn is-on" data-act="hole:sphere" type="button">SPHERE — 정이십면체</button>
+        <button class="tbtn" data-act="hole:torus" type="button">TORUS — 12 × 8</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="hole:double" type="button">DOUBLE TORUS — 손잡이 둘</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="hole:subdivide" type="button">SUBDIVIDE — 삼각형마다 넷으로</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="hole:punch" type="button">PUNCH — 삼각형 하나 도려내기</button>
+        <button class="tbtn" data-act="hole:heal" type="button">HEAL — 되메우기</button>
+      </div>
+      <p class="dnote">정이십면체 열두 꼭짓점·서른 모서리·스무 면은 <b>12 − 30 + 20 = 2</b>. 세 번 세분하면 642 · 1,920 · 1,280이 되어도 χ = 2다. 원환면은 96 − 288 + 192 = 0, 두 손잡이 원환면은 189 − 573 + 382 = −2. <b>구멍 하나가 χ를 2만큼 깎는다.</b></p>
+    </section>
+
+    <section class="dsec" data-for="hole">
+      <h3>세분의 항등식 <span class="unit">SUBDIVISION</span><span class="sub">V − E + F</span></h3>
+      <p class="dnote">삼각형 하나를 반으로 가르면 E + 1, F + 1 — χ는 그대로다. 삼각형마다 넷으로 나누면 삼각형마다 모서리 셋이 새로 생기고, 모서리 하나는 두 삼각형이 나눠 가지므로 <b>V′ = V + E, E′ = 2E + 3F, F′ = 4F</b>이고 V′ − E′ + F′ = V − E + F. 어떤 쪼개기로도 χ는 쪼개는 방법과 무관한 수다. 경계가 b개면 <b>χ = 2 − 2g − b</b>.</p>
+    </section>
+
+    <section class="dsec" data-for="bend">
+      <h3>가우스–보네의 판 <span class="unit">ACT II · BEND</span><span class="sub">가우스 · 본네</span></h3>
+      <p class="dnote">꼭짓점마다 <b>각결손</b> δ = 2π − Σθ 를 계산해 빛으로 그린다 — δ &gt; 0은 호박빛, δ &lt; 0은 슬레이트, δ = 0은 어둠. <b>INFLATE</b>로 메시를 납작한 데서 둥근 데까지 부풀려도, 꼭짓점을 끌어 찌그러뜨려 음의 δ가 생겨도, <b>Σδ = 2πχ</b>는 그대로다. 빚은 저쪽에서 갚는다.</p>
+      <div class="btnrow">
+        <button class="tbtn is-on" data-act="bend:sphere" type="button">SPHERE — 정이십면체 1회 세분 (42)</button>
+        <button class="tbtn" data-act="bend:torus" type="button">TORUS — 24 × 16 (384)</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="bend:torus48" type="button">TORUS — 48 × 32 (1,536)</button>
+        <button class="tbtn" data-act="bend:unpoke" type="button">UNPOKE — 찌그러뜨린 자 되돌리기</button>
+      </div>
+      <div class="crow">
+        <span class="clab">INFL</span>
+        <input id="inflRange" class="rng" type="range" min="0" max="1000" step="1" value="1000" aria-label="부풀리기 INFLATE">
+        <span class="cval" id="inflVal">1.00</span>
+      </div>
+      <p class="dnote">구면은 어디에나 양의 곡률이다: 정이십면체 1회 세분(42 꼭짓점)의 δ는 0.2738–0.3093, 합은 <b>4π = 12.56637</b>. 원환면은 바깥 절반이 +4π를 빌리고 안쪽 절반이 −4π를 갚는다: 24 × 16에서 <b>+12.3236 · −12.3236</b>, 48 × 32에서 <b>+12.5058 · −12.5058</b> — 격자를 촘촘히 하면 ±4π = ±12.5664에 수렴한다. 합은 늘 0이다.</p>
+    </section>
+
+    <section class="dsec" data-for="bend">
+      <h3>이산 가우스–보네 <span class="unit">DISCRETE</span><span class="sub">Σδ = 2πχ</span></h3>
+      <p class="dnote">δ_v = 2π − Σθ_v 를 모든 꼭짓점에 대해 더하면 2πV − πF 가 되고, 3F = 2E, V − E + F = χ 를 넣으면 <b>Σδ = 2πV − πF = 2πχ</b>. 평평한 면으로만 된 다면체는 면 안의 곡률이 0이므로 각결손의 합이 곧 총곡률이다. 곡면을 잘게 쪼개면 δ는 점점 작아져 0으로 가고, 적분 ∫K dA가 2πχ로 남는다.</p>
+    </section>
+
+    <section class="dsec" data-for="knot">
+      <h3>매듭의 판 <span class="unit">ACT III · KNOT</span><span class="sub">펜헬–페리–밀너</span></h3>
+      <p class="dnote">줄의 빛은 <b>곡률</b>이다 — 구부러진 곳에서 밝게 타오르고 곧게 뻗은 곳에서 어두워진다. 빈 곳을 끌면 3차원으로 돌아간다. <b>PULL</b> 슬라이더는 z를 (1 − λ)만큼 눌러 줄을 평평하게 만든다: 세잎매듭의 총곡률 τ는 4.4405π에서 4.0000π까지 내려가고, λ = 1이 되는 순간 세 교차점의 높이차가 0이 되어 줄이 스스로를 뚫는다 — <b>TOUCH ×3 · NOT EMBEDDED</b>.</p>
+      <div class="btnrow">
+        <button class="tbtn is-on" data-act="knot:trefoil" type="button">TREFOIL — 3₁ · τ 4.4405π</button>
+        <button class="tbtn" data-act="knot:fig8" type="button">FIGURE-EIGHT — 4₁ · τ 6.6104π</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="knot:unknot" type="button">UNKNOT — ○ · τ 2π</button>
+        <button class="tbtn is-on" data-act="knot:ref" type="button">REFERENCE — 2π 기준 원</button>
+      </div>
+      <div class="crow">
+        <span class="clab">λ</span>
+        <input id="pullRange" class="rng" type="range" min="0" max="1000" step="1" value="0" aria-label="평면화 PULL λ">
+        <span class="cval" id="pullVal">0.00</span>
+      </div>
+      <p class="dnote">평평한 원은 <b>2π</b>를 쓴다. 매듭이 되려면 곡률을 적어도 <b>4π</b>만큼 써야 한다(펜헬–페리–밀너). 세잎매듭은 4.4405π — 바닥을 11% 웃돈다. 8자매듭은 6.6104π에 교차점 4개, 거울상과 같은 매듭(양손잡이)이다. 반대로 4π 아래로 내려가는 줄은 반드시 풀려 있다: 언노트 2π.</p>
+    </section>
+
+    <section class="dsec" data-for="knot">
+      <h3>라이데마이스터의 세 손놀림 <span class="unit">REIDEMEISTER I · II · III</span><span class="sub">V(t)</span></h3>
+      <div class="btnrow">
+        <button class="tbtn" data-act="knot:r1" type="button">R_I — 고리 하나 (n ±1 · w ±1)</button>
+        <button class="tbtn" data-act="knot:r2" type="button">R_II — 두 번 스침 (n ±2 · w 0)</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="knot:r3" type="button">R_III — 가로지르기 (n 0 · w 0)</button>
+      </div>
+      <p class="dnote">실을 자르지 않고 할 수 있는 모든 일은 세 손놀림으로 다 적힌다. 곁그림에 R_I을 누르면 줄 한쪽에 고리가 생겨 교차점이 하나 늘고(꼬임 w도 하나 변한다), R_II는 이웃한 줄을 두 번 스쳐 교차점 둘을 만들되 꼬임은 그대로다. R_III는 교차점 위로 줄을 미끄러뜨린다 — 아무 수도 변하지 않는다. 그러나 <b>V(t) = t + t³ − t⁴</b> 는 세 손놀림 어느 것에도 변하지 않는다. 세잎매듭과 거울상은 <b>t ↔ 1/t</b>로 다르다 — V(t⁻¹) = t⁻¹ + t⁻³ − t⁻⁴.</p>
+    </section>
+
+    <section class="dsec" data-for="hole bend knot">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 막의 값(프리셋·세분·구멍 / 메시·INFLATE·찌그러뜨린 자 / 매듭·PULL λ·R 손놀림·REFERENCE)을 처음 자리로 되돌린다. 전체 초기화는 해설·사운드까지 되돌리고 ACT I · HOLE 로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 51 — 늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭
+                       WHAT THE STRETCH CANNOT CHANGE
+   세 개의 막 — 찢지 않고 늘일 수만 있다면, 남는 것은 모양이 아니라 구멍과 꼬임의 수다.
+     · ACT I · HOLE  (오일러)        V − E + F = χ = 2 − 2g − b
+                삼각분할된 곡면을 드래그로 돌리고 꼭짓점을 늘여도 V · E · F · χ는 그대로.
+                정이십면체 12/30/20 → 세분 42/120/80 → 162/480/320 → 642/1920/1280 (χ = 2).
+                원환면 12×8 = 96/288/192 (χ = 0) · 두 손잡이 원환면 189/573/382 (χ = −2).
+                SUBDIVIDE: V′ = V + E, E′ = 2E + 3F, F′ = 4F. PUNCH: F − 1, χ − 1, b = 1.
+     · ACT II · BEND  (가우스–보네)   Σδ = 2πχ
+                꼭짓점마다 각결손 δ = 2π − Σθ 를 빛으로 그린다 (δ > 0 호박빛 #C69D6B · δ < 0 슬레이트 #6A686E).
+                구면 1회 세분 42 꼭짓점: Σδ = 4π = 12.56637.
+                원환면 24×16: 합 0 · 양 +12.3236 · 음 −12.3236. 48×32: ±12.5058 → ±4π.
+                INFLATE 로 부풀리고 꼭짓점을 찌그러뜨려도 합은 2πχ 그대로다.
+     · ACT III · KNOT (펜헬–페리–밀너 · 라이데마이스터)   τ > 4π
+                세잎매듭 3₁ τ = 4.4405π · 8자매듭 4₁ τ = 6.6104π · 언노트 ○ τ = 2π.
+                PULL λ: z → (1 − λ)z, τ = 4.4405π → 4.2912π → 4.1492π → 4.0413π → 4.0068π → 4.0000π.
+                λ = 1 에서 세 교차점이 닫히며 TOUCH ×3 · NOT EMBEDDED.
+                라이데마이스터 곁그림 R_I(n ±1, w ±1) · R_II(n ±2, w 0) · R_III(n 0, w 0) — V(t) = t + t³ − t⁴ 불변.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐) —
+   [SOUND] 버튼 또는 첫 캔버스 조작에서 켜진다(AudioContext.state === 'running').
+   ═══════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+/* ── utils ── */
+const TAU = Math.PI * 2, PI = Math.PI;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function minus(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d); }
+function sgn(v, d) { return (v < 0 ? '−' : (v > 0 ? '+' : '')) + Math.abs(v).toFixed(d); }
+
+/* ── palette (34–50 다크 룸 토큰) ── */
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.56)', INK4 = 'rgba(236,231,219,.42)';
+const HAIR = 'rgba(236,231,219,.14)', HAIRS = 'rgba(236,231,219,.08)';
+const BRONZE = '#C69D6B', SILVER = '#B4AEA4', SLATE = '#6A686E', IVORY = '#ECE7DB';
+const AMBER = 'rgba(226,167,96,.95)';
+const AMBER_SOLID = 'rgb(198,157,107)';
+const SLATE_RGB = 'rgb(146,150,168)';
+const SLATELINE = 'rgba(146,150,168,.72)';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+
+/* ── global state ── */
+const MODES = ['hole', 'bend', 'knot'];
+const S = {
+  mode: 'hole', note: true, T: 0, dt: 0.016, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, msg: '', msgT: 0,
+  visited: { hole: false, bend: false, knot: false },
+  startedAt: 0
+};
+const L = { valid: false, wide: false, main: null, p1: null, p2: null, plate: null };
+
+/* ── layout — plate 520 × 780 (2:3) in every act; p1 / p2 panels beside (wide) or below (narrow) ── */
+const PL_W = 520, PL_H = 780;
+function panelKinds() {
+  if (S.mode === 'hole') return ['holepanel', 'holetable'];
+  if (S.mode === 'bend') return ['bendpanel', 'bendhist'];
+  return ['knotpanel', 'knotdiagram'];
+}
+function aspectRect(m, asp, capH, padX, padY) {
+  const availW = Math.max(40, m.w - padX * 2), availH = Math.max(40, m.h - capH - padY);
+  let w = Math.min(availW, availH * asp), h = w / asp;
+  const x = m.x + (m.w - w) / 2, y = m.y + padY + Math.max(0, (availH - h) / 2);
+  return { x: x, y: y, w: w, h: h, capY: y + h + 16 };
+}
+function computeSubRects() {
+  L.plate = aspectRect(L.main, PL_W / PL_H, 24, L.wide ? 16 : 8, L.wide ? 8 : 2);
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.25;
+  const kinds = panelKinds();
+  L.wide = wide; L.valid = false;
+  if (wide) {
+    const m = 28, gap = 24;
+    const availH = Math.max(90, st.h - 10);
+    const pw = clamp(st.w * 0.30, 300, 470);
+    const fw = st.w - 2 * m - pw - gap;
+    const fh = availH;
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + 8;
+    L.main = { x: x0, y: y0, w: fw, h: fh - 4 };
+    const px0 = x0 + fw + gap;
+    const ph = (fh - gap) / 2;
+    L.p1 = { x: px0, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: px0, y: y0 + ph + gap, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = S.w < 380 ? 8 : 12, gap = 8;
+    const areaW = Math.min(st.w - 2 * m, 560);
+    const areaX = st.x + (st.w - areaW) / 2;
+    let mh = Math.min(st.h * 0.62, (areaW - 12) * 1.5 + 30);
+    mh = Math.max(130, Math.min(mh, st.h - 110));
+    L.main = { x: areaX, y: st.y + 2, w: areaW, h: mh };
+    const py = st.y + 2 + mh + gap;
+    const ph = Math.max(48, st.h - mh - gap - 4);
+    const pw = (areaW - gap) / 2;
+    L.p1 = { x: areaX, y: py, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: areaX + pw + gap, y: py, w: pw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+  computeSubRects();
+}
+
+/* ── canvas & text helpers ── */
+let cv = null, ctx = null, bgCv = null, bgKey = '';
+function tmono(ctx, s, x, y, size, col, align, spacing) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  if (spacing) { try { ctx.letterSpacing = spacing + 'px'; } catch (e) {} }
+  ctx.fillText(s, x, y);
+  if (spacing) { try { ctx.letterSpacing = '0px'; } catch (e) {} }
+}
+function tserif(ctx, s, x, y, size, col, align, italic) {
+  ctx.font = (italic ? 'italic ' : '') + '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function ring(ctx, x, y, r, col, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); }
+function strokePath(ctx, pts, col, w, dash) {
+  if (!pts.length) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.setLineDash(dash || []); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 20, w: r.w - 4, h: r.h - 24 };
+}
+function kvRow(ctx, x, y, w, k, v, opt) {
+  opt = opt || {};
+  const fs = opt.fs || 8.2, fv = opt.fv || 9.4;
+  tmono(ctx, k, x, y, fs, opt.kcol || INK3, 'left');
+  tmono(ctx, v, x + w, y, fv, opt.vcol || INK1, 'right');
+}
+function drawMsg(ctx) {
+  if (S.msgT <= 0) return;
+  const a = clamp01(S.msgT / 0.4);
+  ctx.globalAlpha = a;
+  let my = (L.main ? L.main.y + 10 : 80);
+  tmono(ctx, S.msg, S.w / 2, my, 8.4, AMBER, 'center', 1.2);
+  ctx.globalAlpha = 1;
+}
+function wrapText(ctx, text, x, y, maxW, lh, font, col, align) {
+  const words = String(text).split(' '); let line = '', yy = y;
+  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); yy += lh; line = words[i]; }
+    else line = test;
+  }
+  if (line) { ctx.fillText(line, x, yy); yy += lh; }
+  return yy;
+}
+
+/* ── 3D rotation helpers (cam = Rx(pitch) · Ry(yaw) · p) ── */
+function rotMat(yaw, pitch) {
+  return [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
+}
+function rotApply(m, x, y, z) {
+  const cy = m[0], sy = m[1], cp = m[2], sp = m[3];
+  const x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
+  return [x1, cp * y - sp * z1, sp * y + cp * z1];
+}
+function rotApplyInv(m, x, y, z) {
+  const cy = m[0], sy = m[1], cp = m[2], sp = m[3];
+  const y1 = cp * y + sp * z, z1 = -sp * y + cp * z;
+  return [cy * x - sy * z1, y1, sy * x + cy * z1];
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio 자체 합성 (기본 OFF · 외부 음원 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, comp = null, whiteBuf = null;
+  let bow = null, bowG = null, bowF = null, vib = null, vibG = null;
+  let lastStretch = -9;
+
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.35;
+    master.connect(comp); comp.connect(ac.destination);
+    whiteBuf = makeWhite(2.5);
+    /* KNOT: a bowed-string drone — pitch follows the total curvature τ */
+    bow = ac.createOscillator(); bow.type = 'sawtooth'; bow.frequency.value = 150;
+    bowF = ac.createBiquadFilter(); bowF.type = 'lowpass'; bowF.frequency.value = 520; bowF.Q.value = 1.6;
+    bowG = ac.createGain(); bowG.gain.value = 0;
+    vib = ac.createOscillator(); vib.type = 'sine'; vib.frequency.value = 4.6;
+    vibG = ac.createGain(); vibG.gain.value = 1.6;
+    vib.connect(vibG); vibG.connect(bow.frequency); vib.start();
+    bow.connect(bowF); bowF.connect(bowG); bowG.connect(master); bow.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.85, t, 0.2);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.1); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+
+  /* short pure tick */
+  function tick(vol, freq, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 560, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.025 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.06));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.06) + 0.05);
+    } catch (e) {}
+  }
+  /* dry paper stretch — band-passed noise creeping upward */
+  function stretch(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
+      bp.frequency.setValueAtTime(f0 || 900, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.03, t0 + D * 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0, Math.random() * 1.2, D + 0.05); src.stop(t0 + D + 0.06);
+    } catch (e) {}
+  }
+  /* fine subdivision rustle — a cluster of tiny ticks */
+  function rustle(vol, n, spread) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, cnt = n || 7, sp = spread || 0.22;
+      for (let k = 0; k < cnt; k++) {
+        const tt = t0 + sp * (k / cnt) + Math.random() * 0.012;
+        const src = ac.createBufferSource(); src.buffer = whiteBuf;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.2;
+        bp.frequency.value = 1800 + Math.random() * 2600;
+        const g = ac.createGain(); g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime((vol || 0.02) * (0.5 + Math.random() * 0.6), tt + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05);
+        src.connect(bp); bp.connect(g); g.connect(master); src.start(tt, Math.random() * 1.5, 0.07); src.stop(tt + 0.08);
+      }
+    } catch (e) {}
+  }
+  /* low thud — punch / contact */
+  function knock(vol, freq) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 190, t0); o.frequency.exponentialRampToValueAtTime((freq || 190) * 0.55, t0 + 0.09);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.06 : vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.2);
+      const src = ac.createBufferSource(); src.buffer = whiteBuf;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300;
+      const ng = ac.createGain(); ng.gain.setValueAtTime((vol == null ? 0.03 : vol) * 0.5, t0); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+      src.connect(lp); lp.connect(ng); ng.connect(master); src.start(t0); src.stop(t0 + 0.07);
+    } catch (e) {}
+  }
+  /* short contact "tok" — a little brighter than knock */
+  function tok(vol) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(720, t0); o.frequency.exponentialRampToValueAtTime(430, t0 + 0.06);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.05 : vol, t0 + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.14);
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      if (S.mode === 'knot') {
+        const tp = (KNOT.tauPi || 4.44);
+        bowG.gain.setTargetAtTime(0.045 + (KNOT.lam > 0.98 ? 0.03 : 0), t, 0.25);
+        bow.frequency.setTargetAtTime(52 + 23 * tp, t, 0.12);
+        bowF.frequency.setTargetAtTime(380 + 60 * tp, t, 0.25);
+      } else {
+        bowG.gain.setTargetAtTime(0, t, 0.18);
+      }
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    tick: tick, stretch: stretch, rustle: rustle, knock: knock, tok: tok, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · HOLE — 오일러 지표의 판 (V − E + F = χ = 2 − 2g − b)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const ICO_T = (1 + Math.sqrt(5)) / 2;
+const ICO_V0 = [
+  [-1, ICO_T, 0], [1, ICO_T, 0], [-1, -ICO_T, 0], [1, -ICO_T, 0],
+  [0, -1, ICO_T], [0, 1, ICO_T], [0, -1, -ICO_T], [0, 1, -ICO_T],
+  [ICO_T, 0, -1], [ICO_T, 0, 1], [-ICO_T, 0, -1], [-ICO_T, 0, 1]
+];
+const ICO_F0 = [
+  [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+  [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+  [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+  [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+];
+function norm3(p) { const l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; }
+
+function icosaMesh() {
+  return { V: ICO_V0.map(norm3), F: ICO_F0.map(function (f) { return f.slice(); }) };
+}
+function torusMesh(nu, nv, R, r, cx) {
+  const V = [], F = [];
+  for (let i = 0; i < nu; i++) {
+    const u = TAU * i / nu;
+    for (let j = 0; j < nv; j++) {
+      const v = TAU * j / nv, rr = R + r * Math.cos(v);
+      V.push([(cx || 0) + rr * Math.cos(u), rr * Math.sin(u), r * Math.sin(v)]);
+    }
+  }
+  for (let i = 0; i < nu; i++) {
+    for (let j = 0; j < nv; j++) {
+      const a = i * nv + j, b = ((i + 1) % nu) * nv + j, c = ((i + 1) % nu) * nv + (j + 1) % nv, d = i * nv + (j + 1) % nv;
+      F.push([a, b, c]); F.push([a, c, d]);
+    }
+  }
+  return { V: V, F: F };
+}
+/* 두 손잡이 원환면 — 12×8 원환면 두 개에서 삼각형 하나씩 도려내고 경계를 맞붙인다. V 189 · E 573 · F 382 · χ −2 */
+function doubleTorusMesh() {
+  const CX = 1.05, R = 0.8, r = 0.32, nu = 12, nv = 8;
+  const A = torusMesh(nu, nv, R, r, -CX), B = torusMesh(nu, nv, R, r, CX);
+  function centroid(m, fi) {
+    const f = m.F[fi], p = m.V[f[0]], q = m.V[f[1]], s = m.V[f[2]];
+    return [(p[0] + q[0] + s[0]) / 3, (p[1] + q[1] + s[1]) / 3, (p[2] + q[2] + s[2]) / 3];
+  }
+  let fa = 0, bd = 1e9;
+  for (let fi = 0; fi < A.F.length; fi++) { const c = centroid(A, fi), d = c[0] * c[0] + c[1] * c[1] + c[2] * c[2]; if (d < bd) { bd = d; fa = fi; } }
+  const ca = centroid(A, fa), tgt = [-ca[0], ca[1], ca[2]];
+  let fb = 0; bd = 1e9;
+  for (let fi = 0; fi < B.F.length; fi++) { const c = centroid(B, fi), d = (c[0] - tgt[0]) * (c[0] - tgt[0]) + (c[1] - tgt[1]) * (c[1] - tgt[1]) + (c[2] - tgt[2]) * (c[2] - tgt[2]); if (d < bd) { bd = d; fb = fi; } }
+  const va = A.F[fa], vb = B.F[fb];
+  const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  let best = null;
+  for (const pm of PERMS) {
+    let s = 0;
+    for (let k = 0; k < 3; k++) { const p = A.V[va[k]], q = B.V[vb[pm[k]]]; s += Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
+    if (!best || s < best.s) best = { s: s, pm: pm };
+  }
+  const V = A.V.map(function (p) { return [p[0], p[1], p[2]]; });
+  const map = new Array(B.V.length).fill(-1);
+  for (let k = 0; k < 3; k++) {
+    const ai = va[k], bi = vb[best.pm[k]];
+    map[bi] = ai;
+    V[ai] = [(A.V[ai][0] + B.V[bi][0]) / 2, (A.V[ai][1] + B.V[bi][1]) / 2, (A.V[ai][2] + B.V[bi][2]) / 2];
+  }
+  for (let bi = 0; bi < B.V.length; bi++) if (map[bi] < 0) { map[bi] = V.length; V.push([B.V[bi][0], B.V[bi][1], B.V[bi][2]]); }
+  const F = [];
+  for (let fi = 0; fi < A.F.length; fi++) if (fi !== fa) F.push(A.F[fi].slice());
+  for (let fi = 0; fi < B.F.length; fi++) if (fi !== fb) F.push([map[B.F[fi][0]], map[B.F[fi][1]], map[B.F[fi][2]]]);
+  return { V: V, F: F };
+}
+/* surface projectors — new midpoints are snapped back onto the surface */
+function holeProject(p, preset) {
+  if (preset === 'sphere') return norm3(p);
+  if (preset === 'torus') return torusProject(p, 0, 1.0, 0.4);
+  if (preset === 'double') {
+    const a = torusProject(p, -1.05, 0.8, 0.32), b = torusProject(p, 1.05, 0.8, 0.32);
+    const da = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]), db = Math.hypot(p[0] - b[0], p[1] - b[1], p[2] - b[2]);
+    return da < db ? a : b;
+  }
+  return p;
+}
+function torusProject(p, cx, R, r) {
+  const x = p[0] - cx, y = p[1], z = p[2];
+  const th = Math.atan2(y, x);
+  const rho = Math.hypot(x, y);
+  const phi = Math.atan2(z, rho - R);
+  const rr = R + r * Math.cos(phi);
+  return [cx + rr * Math.cos(th), rr * Math.sin(th), r * Math.sin(phi)];
+}
+function subdivideMesh(mesh, preset) {
+  const V = mesh.V, F = mesh.F;
+  const nV = V.map(function (p) { return [p[0], p[1], p[2]]; });
+  const mid = new Map();
+  function midpoint(a, b) {
+    const key = a < b ? a * 65536 + b : b * 65536 + a;
+    if (mid.has(key)) return mid.get(key);
+    const p = [(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2, (V[a][2] + V[b][2]) / 2];
+    nV.push(holeProject(p, preset));
+    const id = nV.length - 1; mid.set(key, id); return id;
+  }
+  const nF = [];
+  for (let i = 0; i < F.length; i++) {
+    const a = F[i][0], b = F[i][1], c = F[i][2];
+    const ab = midpoint(a, b), bc = midpoint(b, c), ca = midpoint(c, a);
+    nF.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+  }
+  return { V: nV, F: nF };
+}
+
+const HOLE = {
+  preset: 'sphere', level: 0,
+  mesh: null, remSet: new Set(),
+  cnt: { V: 0, E: 0, F: 0, chi: 0, g: 0, b: 0 },
+  edges: [], bEdges: [],
+  baseR: 1, scale: 195, ox: 260, oy: 345,
+  yaw: -0.64, pitch: 0.50,
+  hover: -1, dragV: -1, dragRot: false, lastX: 0, lastY: 0,
+  dirty: true
+};
+const HOLE_MAX = { sphere: 3, torus: 2, double: 1 };
+const HOLE_LABEL = { sphere: 'SPHERE · 정이십면체', torus: 'TORUS · 12 × 8', 'double': 'DOUBLE TORUS · 12 × 8 + 12 × 8 − 2△' };
+
+function holeBuild(preset, level) {
+  HOLE.preset = preset; HOLE.level = level || 0;
+  let m;
+  if (preset === 'sphere') m = icosaMesh();
+  else if (preset === 'torus') m = torusMesh(12, 8, 1.0, 0.4, 0);
+  else m = doubleTorusMesh();
+  HOLE.cx0 = preset === 'double' ? 0 : 0;
+  for (let l = 0; l < (level || 0); l++) m = subdivideMesh(m, preset);
+  HOLE.mesh = m; HOLE.remSet = new Set();
+  let mr = 0;
+  for (let i = 0; i < m.V.length; i++) { const v = m.V[i]; if (preset === 'double') mr = Math.max(mr, Math.hypot(Math.abs(v[0]), v[1], v[2])); else mr = Math.max(mr, Math.hypot(v[0], v[1], v[2])); }
+  HOLE.baseR = mr || 1;
+  HOLE.scale = (preset === 'double' ? 205 : 190) / HOLE.baseR;
+  const nV = m.V.length;
+  HOLE.dotR = nV > 900 ? 1.0 : (nV > 300 ? 1.3 : (nV > 90 ? 1.6 : 2.0));
+  holeRecount();
+  HOLE.dirty = true;
+}
+function holeRecount() {
+  const mesh = HOLE.mesh, rem = HOLE.remSet;
+  const edgeMap = new Map(); const used = new Set(); let F = 0;
+  for (let fi = 0; fi < mesh.F.length; fi++) {
+    if (rem.has(fi)) continue;
+    const f = mesh.F[fi]; F++;
+    for (let k = 0; k < 3; k++) {
+      const a = f[k], b = f[(k + 1) % 3];
+      used.add(a); used.add(b);
+      const key = a < b ? a * 65536 + b : b * 65536 + a;
+      edgeMap.set(key, (edgeMap.get(key) || 0) + 1);
+    }
+  }
+  const edges = [], bEdges = [];
+  edgeMap.forEach(function (n, key) {
+    const a = Math.floor(key / 65536), b = key % 65536;
+    edges.push([a, b]);
+    if (n === 1) bEdges.push([a, b]);
+  });
+  /* boundary loops b — connected components of the boundary-edge graph */
+  let b = 0;
+  if (bEdges.length) {
+    const adj = new Map();
+    for (let i = 0; i < bEdges.length; i++) {
+      const p = bEdges[i][0], q = bEdges[i][1];
+      if (!adj.has(p)) adj.set(p, []); if (!adj.has(q)) adj.set(q, []);
+      adj.get(p).push(q); adj.get(q).push(p);
+    }
+    const seen = new Set();
+    adj.forEach(function (_, v) {
+      if (seen.has(v)) return;
+      b++; const st = [v]; seen.add(v);
+      while (st.length) { const x = st.pop(); const nb = adj.get(x) || []; for (let i = 0; i < nb.length; i++) if (!seen.has(nb[i])) { seen.add(nb[i]); st.push(nb[i]); } }
+    });
+  }
+  const V = used.size, E = edges.length, chi = V - E + F;
+  const g = (2 - b - chi) / 2;
+  HOLE.cnt = { V: V, E: E, F: F, chi: chi, g: g, b: b };
+  HOLE.edges = edges; HOLE.bEdges = bEdges;
+}
+function holeSetPreset(p) {
+  if (p === 'sphere' || p === 'torus' || p === 'double') {
+    holeBuild(p, 0); HOLE.yaw = -0.64; HOLE.pitch = 0.50;
+    SND.tick(0.02, 420, 0.05);
+    showMsg(HOLE_LABEL[p], 1.4);
+    refreshHud(); syncUI();
+  }
+}
+function holeSubdivide() {
+  const maxL = HOLE_MAX[HOLE.preset];
+  if (HOLE.level >= maxL) { showMsg('MAX SUBDIVISION — 이 프리셋의 끝 (' + HOLE.cnt.V + ' / ' + HOLE.cnt.E + ' / ' + HOLE.cnt.F + ')', 1.6); return; }
+  if (HOLE.cnt.b > 0) { showMsg('BOUNDARY OPEN — HEAL FIRST', 1.5); return; }
+  HOLE.mesh = subdivideMesh(HOLE.mesh, HOLE.preset);
+  HOLE.level++; HOLE.remSet = new Set();
+  holeRecount();
+  SND.rustle(0.022, 8, 0.26);
+  showMsg('SUBDIVIDE — V ' + HOLE.cnt.V + ' · E ' + HOLE.cnt.E + ' · F ' + HOLE.cnt.F + ' · χ ' + HOLE.cnt.chi, 1.8);
+  HOLE.dirty = true; refreshHud(); syncUI();
+}
+function holePunch() {
+  const mesh = HOLE.mesh;
+  if (HOLE.cnt.F <= 4) { showMsg('NO FACE LEFT TO PUNCH', 1.4); return; }
+  /* 도려낼 삼각형 — 지금 화면에서 가장 앞에 있는(깊이 최대) 면 */
+  const m = rotMat(HOLE.yaw, HOLE.pitch);
+  let best = -1, bd = -1e9;
+  for (let fi = 0; fi < mesh.F.length; fi++) {
+    if (HOLE.remSet.has(fi)) continue;
+    const f = mesh.F[fi], a = mesh.V[f[0]], b = mesh.V[f[1]], c = mesh.V[f[2]];
+    const dz = (rotApply(m, a[0], a[1], a[2])[2] + rotApply(m, b[0], b[1], b[2])[2] + rotApply(m, c[0], c[1], c[2])[2]) / 3;
+    if (dz > bd) { bd = dz; best = fi; }
+  }
+  if (best < 0) return;
+  const prevF = HOLE.cnt.F, prevChi = HOLE.cnt.chi;
+  HOLE.remSet.add(best); holeRecount();
+  SND.knock(0.05, 210);
+  const chiTxt = function (v) { return v < 0 ? '−' + Math.abs(v) : String(v); };
+  showMsg('PUNCH — F ' + prevF + ' → ' + HOLE.cnt.F + ' · χ ' + chiTxt(prevChi) + ' → ' + chiTxt(HOLE.cnt.chi) + ' · b ' + HOLE.cnt.b, 1.9);
+  HOLE.dirty = true; refreshHud(); syncUI();
+}
+function holeHeal() {
+  if (!HOLE.remSet.size) { showMsg('NO HOLE TO HEAL', 1.2); return; }
+  HOLE.remSet = new Set(); holeRecount();
+  SND.tick(0.03, 500, 0.07);
+  showMsg('HEAL — χ ' + HOLE.cnt.chi + ' · b ' + HOLE.cnt.b, 1.4);
+  HOLE.dirty = true; refreshHud(); syncUI();
+}
+/* project every vertex to plate-logical coordinates */
+function holeProjectVerts() {
+  const pr = L.plate, kx = pr.w / PL_W;
+  const m = rotMat(HOLE.yaw, HOLE.pitch), V = HOLE.mesh.V, n = V.length;
+  const out = HOLE._scr || (HOLE._scr = { x: new Float64Array(n), y: new Float64Array(n), z: new Float64Array(n) });
+  if (out.x.length !== n) { out.x = new Float64Array(n); out.y = new Float64Array(n); out.z = new Float64Array(n); }
+  const sc = HOLE.scale, ox = HOLE.ox, oy = HOLE.oy;
+  for (let i = 0; i < n; i++) {
+    const c = rotApply(m, V[i][0], V[i][1], V[i][2]);
+    out.x[i] = ox + sc * c[0]; out.y[i] = oy - sc * c[1]; out.z[i] = c[2];
+  }
+  return out;
+}
+function holeHit(px, py) {
+  const pr = L.plate; if (!pr) return -1;
+  const kx = pr.w / PL_W, scr = holeProjectVerts();
+  let best = -1, bd = 18 * 18;
+  for (let i = 0; i < scr.x.length; i++) {
+    const sx = pr.x + scr.x[i] * kx, sy = pr.y + scr.y[i] * kx;
+    const d = (sx - px) * (sx - px) + (sy - py) * (sy - py);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+/* ── HOLE plate renderer (offscreen, logical 520 × 780) ── */
+function renderHolePlate(g, pr) {
+  const kx = pr.w / PL_W, S1 = 1 / Math.max(0.05, kx);
+  const scr = holeProjectVerts();
+  const m = rotMat(HOLE.yaw, HOLE.pitch), mesh = HOLE.mesh, rem = HOLE.remSet;
+  /* light direction in camera space */
+  const Lx = -0.36, Ly = 0.52, Lz = 0.78;
+  const NF = mesh.F.length;
+  const order = [];
+  for (let fi = 0; fi < NF; fi++) {
+    if (rem.has(fi)) continue;
+    const f = mesh.F[fi];
+    const z = (scr.z[f[0]] + scr.z[f[1]] + scr.z[f[2]]) / 3;
+    order.push([z, fi]);
+  }
+  order.sort(function (a, b) { return a[0] - b[0]; });
+  const NB = 6, NDB = 7;
+  const cnt = order.length;
+  const bands = [];
+  for (let b = 0; b < NDB; b++) bands.push([]);
+  for (let k = 0; k < cnt; k++) bands[Math.min(NDB - 1, Math.floor(k * NDB / Math.max(1, cnt)))].push(order[k][1]);
+  /* face brightness buckets */
+  function faceBucket(fi) {
+    const f = mesh.F[fi];
+    const p0 = mesh.V[f[0]], p1 = mesh.V[f[1]], p2 = mesh.V[f[2]];
+    const a = rotApply(m, p0[0], p0[1], p0[2]), b = rotApply(m, p1[0], p1[1], p1[2]), c = rotApply(m, p2[0], p2[1], p2[2]);
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    const d = Math.abs(nx * Lx + ny * Ly + nz * Lz);
+    return Math.min(NB - 1, Math.floor(d * NB));
+  }
+  for (let b = 0; b < NDB; b++) {
+    const list = bands[b]; if (!list.length) continue;
+    for (let k = 0; k < NB; k++) {
+      let any = false;
+      g.beginPath();
+      for (let i = 0; i < list.length; i++) {
+        const fi = list[i];
+        if (faceBucket(fi) !== k) continue;
+        const f = mesh.F[fi];
+        g.moveTo(scr.x[f[0]], scr.y[f[0]]); g.lineTo(scr.x[f[1]], scr.y[f[1]]); g.lineTo(scr.x[f[2]], scr.y[f[2]]); g.closePath();
+        any = true;
+      }
+      if (any) {
+        const a = 0.012 + 0.058 * (k / (NB - 1)) + 0.012 * (b / (NDB - 1));
+        g.fillStyle = 'rgba(236,231,219,' + a.toFixed(4) + ')';
+        g.fill();
+      }
+    }
+  }
+  /* edges — all hairline, then boundary in bronze */
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath();
+  for (let i = 0; i < HOLE.edges.length; i++) {
+    const e = HOLE.edges[i];
+    g.moveTo(scr.x[e[0]], scr.y[e[0]]); g.lineTo(scr.x[e[1]], scr.y[e[1]]);
+  }
+  g.lineWidth = 0.9; g.strokeStyle = 'rgba(236,231,219,.26)'; g.stroke();
+  /* vertices */
+  g.beginPath();
+  for (let i = 0; i < scr.x.length; i++) {
+    if (i === HOLE.dragV || i === HOLE.hover) continue;
+    const r = HOLE.dotR || 1.7;
+    g.moveTo(scr.x[i] + r, scr.y[i]); g.arc(scr.x[i], scr.y[i], r, 0, TAU);
+  }
+  g.fillStyle = 'rgba(236,231,219,.86)'; g.fill();
+  if (HOLE.bEdges.length) {
+    g.beginPath();
+    for (let i = 0; i < HOLE.bEdges.length; i++) {
+      const e = HOLE.bEdges[i];
+      g.moveTo(scr.x[e[0]], scr.y[e[0]]); g.lineTo(scr.x[e[1]], scr.y[e[1]]);
+    }
+    g.lineWidth = 1.9; g.strokeStyle = 'rgba(198,157,107,.95)'; g.stroke();
+  }
+  if (HOLE.hover >= 0) {
+    g.beginPath(); g.arc(scr.x[HOLE.hover], scr.y[HOLE.hover], 7.5, 0, TAU); g.lineWidth = 1; g.strokeStyle = 'rgba(198,157,107,.7)'; g.stroke();
+  }
+  if (HOLE.dragV >= 0) {
+    g.beginPath(); g.arc(scr.x[HOLE.dragV], scr.y[HOLE.dragV], 8.5, 0, TAU); g.lineWidth = 1.3; g.strokeStyle = 'rgba(226,167,96,.95)'; g.stroke();
+    g.beginPath(); g.arc(scr.x[HOLE.dragV], scr.y[HOLE.dragV], 3.2, 0, TAU); g.fillStyle = '#F3ECDD'; g.fill();
+  }
+
+  /* plate texts (logical) */
+  const smallP = pr.w < 260;
+  if (!smallP) tmono(g, 'ACT I · HOLE', 16, 24, 8.6 * S1, INK3, 'left', 1.4 * S1);
+  const hname = HOLE.preset === 'sphere' ? 'SPHERE' : (HOLE.preset === 'torus' ? 'TORUS' : '2 TORI');
+  tmono(g, smallP ? hname : HOLE_LABEL[HOLE.preset], 504, 24, 8.6 * S1, INK3, 'right', 0.8 * S1);
+
+  const c = HOLE.cnt;
+  /* live Euler formula inside the plate */
+  const fy = 690;
+  const bigFs = Math.min(24, Math.max(13, 24 * (pr.w / 330)));
+  tmono(g, 'V − E + F = χ', 260, fy - 36, 8.6 * S1, INK4, 'center', 1.8 * S1);
+  g.font = '400 ' + (bigFs * S1) + 'px ' + SERIF; g.fillStyle = 'rgba(236,231,219,.95)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillText(c.V + ' − ' + c.E + ' + ' + c.F + ' = ' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi), 260, fy + 4);
+  const bstr = 'χ = 2 − 2g − b = 2 − ' + (2 * c.g) + ' − ' + c.b + ' = ' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi);
+  tmono(g, bstr, 260, fy + 34, 8.4 * S1, INK3, 'center', 0.6 * S1);
+  tmono(g, 'g = ' + c.g + '  ·  b = ' + c.b + '  ·  V ' + c.V + '  ·  E ' + c.E + '  ·  F ' + c.F, 260, fy + 58, 7.8 * S1, INK4, 'center', 0.5 * S1);
+  if (c.b > 0) tmono(g, 'BOUNDARY OPEN · b = ' + c.b + ' · χ = ' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi), 260, fy + 80, 7.6 * S1, AMBER, 'center', 0.8 * S1);
+}
+function drawHoleCaption(c2, pr) {
+  const small = pr.w < 250;
+  tmono(c2, small ? 'STRETCH IT. THE NUMBERS DO NOT MOVE.' : 'STRETCH IT. THE NUMBERS DO NOT MOVE.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · BEND — 가우스–보네의 판 (Σδ = 2πχ)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const BEND = {
+  mesh: 'sphere', inflate: 1,
+  base: null, off: null, P: null,
+  faces: [], edges: [], vfaces: [], asum: null, delta: null,
+  sum: 0, pos: 0, neg: 0, nPos: 0, nNeg: 0, nZero: 0, chi: 2, maxAbs: 0.3,
+  yaw: -0.58, pitch: 0.44,
+  scale: 195, ox: 260, oy: 340,
+  hover: -1, dragV: -1, dragRot: false, lastX: 0, lastY: 0,
+  baked: 0, dirty: true
+};
+const BEND_LABEL = { sphere: 'SPHERE · 정이십면체 1회 세분 · V 42', torus: 'TORUS · 24 × 16 · V 384', torus48: 'TORUS · 48 × 32 · V 1,536' };
+
+function bendBuild(which) {
+  BEND.mesh = which;
+  let m;
+  if (which === 'sphere') { m = subdivideMesh(icosaMesh(), 'sphere'); }
+  else if (which === 'torus') m = torusMesh(24, 16, 1.0, 0.4, 0);
+  else m = torusMesh(48, 32, 1.0, 0.4, 0);
+  BEND.base = m;
+  const n = m.V.length;
+  BEND.off = new Float64Array(n * 3);
+  BEND.P = new Float64Array(n * 3);
+  BEND.faces = m.F;
+  /* edges + vertex→face adjacency */
+  const emap = new Map();
+  const vf = new Array(n); for (let i = 0; i < n; i++) vf[i] = [];
+  for (let fi = 0; fi < m.F.length; fi++) {
+    const f = m.F[fi];
+    for (let k = 0; k < 3; k++) {
+      const a = f[k], b = f[(k + 1) % 3];
+      vf[a].push(fi);
+      const key = a < b ? a * 65536 + b : b * 65536 + a;
+      if (!emap.has(key)) emap.set(key, [a, b]);
+    }
+  }
+  BEND.vfaces = vf;
+  BEND.edges = []; emap.forEach(function (e) { BEND.edges.push(e); });
+  BEND.asum = new Float64Array(n); BEND.delta = new Float64Array(n);
+  BEND.chi = n - BEND.edges.length + m.F.length;
+  let mr = 0;
+  for (let i = 0; i < n; i++) { const v = m.V[i]; mr = Math.max(mr, Math.hypot(v[0], v[1], v[2])); }
+  BEND.scale = 190 / (mr || 1);
+  bendApply(); bendFull();
+  BEND.dirty = true;
+}
+function bendApply() {
+  const m = BEND.base, n = m.V.length, P = BEND.P, off = BEND.off;
+  const sz = 0.10 + 0.90 * BEND.inflate;
+  for (let i = 0; i < n; i++) {
+    const p = m.V[i];
+    P[i * 3] = p[0] + off[i * 3];
+    P[i * 3 + 1] = p[1] + off[i * 3 + 1];
+    P[i * 3 + 2] = p[2] * sz + off[i * 3 + 2];
+  }
+}
+function bendAngleAt(x, f) {
+  const P = BEND.P;
+  const a = f[0], b = f[1], c = f[2];
+  const ox = P[x * 3], oy = P[x * 3 + 1], oz = P[x * 3 + 2];
+  let y, z;
+  if (x === a) { y = b; z = c; } else if (x === b) { y = c; z = a; } else { y = a; z = b; }
+  const ux = P[y * 3] - ox, uy = P[y * 3 + 1] - oy, uz = P[y * 3 + 2] - oz;
+  const vx = P[z * 3] - ox, vy = P[z * 3 + 1] - oy, vz = P[z * 3 + 2] - oz;
+  const lu = Math.hypot(ux, uy, uz), lv = Math.hypot(vx, vy, vz);
+  if (lu < 1e-12 || lv < 1e-12) return 0;
+  const cs = clamp((ux * vx + uy * vy + uz * vz) / (lu * lv), -1, 1);
+  return Math.acos(cs);
+}
+function bendTotals() {
+  const d = BEND.delta, n = d.length;
+  let sum = 0, pos = 0, neg = 0, nP = 0, nN = 0, nZ = 0, mx = 0;
+  for (let i = 0; i < n; i++) {
+    const v = d[i];
+    sum += v; if (v > 1e-9) { pos += v; nP++; } else if (v < -1e-9) { neg += v; nN++; } else nZ++;
+    const av = Math.abs(v); if (av > mx) mx = av;
+  }
+  BEND.sum = sum; BEND.pos = pos; BEND.neg = neg; BEND.nPos = nP; BEND.nNeg = nN; BEND.nZero = nZ;
+  BEND.maxAbs = Math.max(0.02, mx);
+  BEND.dotR = n > 600 ? 1.15 : (n > 100 ? 1.45 : 2.2);
+}
+function bendFull() {
+  const F = BEND.faces, n = BEND.base.V.length, asum = BEND.asum, delta = BEND.delta;
+  asum.fill(0);
+  for (let fi = 0; fi < F.length; fi++) {
+    const f = F[fi];
+    asum[f[0]] += bendAngleAt(f[0], f); asum[f[1]] += bendAngleAt(f[1], f); asum[f[2]] += bendAngleAt(f[2], f);
+  }
+  for (let i = 0; i < n; i++) delta[i] = TAU - asum[i];
+  bendTotals();
+}
+/* local update after one vertex moves — only that vertex and its neighbours change δ */
+function bendAround(v) {
+  const F = BEND.faces, vf = BEND.vfaces, asum = BEND.asum, delta = BEND.delta;
+  const aff = new Set();
+  aff.add(v);
+  const fl = vf[v];
+  for (let k = 0; k < fl.length; k++) { const f = F[fl[k]]; aff.add(f[0]); aff.add(f[1]); aff.add(f[2]); }
+  aff.forEach(function (x) {
+    let s = 0; const fx = vf[x];
+    for (let k = 0; k < fx.length; k++) s += bendAngleAt(x, F[fx[k]]);
+    asum[x] = s; delta[x] = TAU - s;
+  });
+  bendTotals();
+}
+function bendSetMesh(which) {
+  if (which !== 'sphere' && which !== 'torus' && which !== 'torus48') return;
+  bendBuild(which);
+  SND.tick(0.02, 440, 0.05);
+  showMsg(BEND_LABEL[which] + ' · χ ' + BEND.chi, 1.5);
+  refreshHud(); syncUI();
+}
+function bendSetInflate(v) {
+  BEND.inflate = clamp01(v);
+  bendApply(); bendFull();
+  BEND.dirty = true; refreshHud(); syncUI();
+}
+function bendUnpoke() {
+  BEND.off.fill(0); bendApply(); bendFull();
+  SND.tick(0.025, 380, 0.06);
+  showMsg('UNPOKE — δ 합 ' + (Math.abs(BEND.sum) < 1e-6 ? '0' : BEND.sum.toFixed(5)), 1.4);
+  BEND.dirty = true; refreshHud(); syncUI();
+}
+function bendProjectVerts() {
+  const pr = L.plate, kx = pr.w / PL_W, n = BEND.base.V.length, P = BEND.P;
+  const m = rotMat(BEND.yaw, BEND.pitch);
+  let out = BEND._scr;
+  if (!out || out.x.length !== n) out = BEND._scr = { x: new Float64Array(n), y: new Float64Array(n), z: new Float64Array(n), vx: new Float64Array(n), vy: new Float64Array(n), vz: new Float64Array(n) };
+  const sc = BEND.scale, ox = BEND.ox, oy = BEND.oy;
+  for (let i = 0; i < n; i++) {
+    const c = rotApply(m, P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+    out.vx[i] = c[0]; out.vy[i] = c[1]; out.vz[i] = c[2];
+    out.x[i] = ox + sc * c[0]; out.y[i] = oy - sc * c[1]; out.z[i] = c[2];
+  }
+  return out;
+}
+function bendHit(px, py) {
+  const pr = L.plate; if (!pr) return -1;
+  const kx = pr.w / PL_W, scr = bendProjectVerts();
+  let best = -1, bd = 20 * 20;
+  for (let i = 0; i < scr.x.length; i++) {
+    const sx = pr.x + scr.x[i] * kx, sy = pr.y + scr.y[i] * kx;
+    const d = (sx - px) * (sx - px) + (sy - py) * (sy - py);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+function renderBendPlate(g, pr) {
+  const kx = pr.w / PL_W, S1 = 1 / Math.max(0.05, kx);
+  const scr = bendProjectVerts();
+  const F = BEND.faces, d = BEND.delta, nb = F.length;
+  const Lx = -0.36, Ly = 0.52, Lz = 0.78;
+  const order = new Array(nb);
+  for (let fi = 0; fi < nb; fi++) {
+    const f = F[fi];
+    order[fi] = [(scr.vz[f[0]] + scr.vz[f[1]] + scr.vz[f[2]]) / 3, fi];
+  }
+  order.sort(function (a, b) { return a[0] - b[0]; });
+  const NDB = 7, NLV = 5;
+  const bands = []; for (let b = 0; b < NDB; b++) bands.push([]);
+  for (let k = 0; k < nb; k++) bands[Math.min(NDB - 1, Math.floor(k * NDB / Math.max(1, nb)))].push(order[k][1]);
+  const mx = BEND.maxAbs;
+  function fval(fi) { const f = F[fi]; return (d[f[0]] + d[f[1]] + d[f[2]]) / 3; }
+  function flevel(v) {
+    const t = Math.min(1, Math.sqrt(Math.abs(v) / mx));
+    return Math.min(NLV - 1, Math.floor(t * NLV));
+  }
+  for (let b = 0; b < NDB; b++) {
+    const list = bands[b]; if (!list.length) continue;
+    for (let sgn = 0; sgn < 2; sgn++) {
+      for (let lv = 0; lv < NLV; lv++) {
+        let any = false;
+        g.beginPath();
+        for (let i = 0; i < list.length; i++) {
+          const fi = list[i], v = fval(fi);
+          if ((v > 0 ? 0 : 1) !== sgn) continue;
+          if (flevel(v) !== lv) continue;
+          const f = F[fi];
+          g.moveTo(scr.x[f[0]], scr.y[f[0]]); g.lineTo(scr.x[f[1]], scr.y[f[1]]); g.lineTo(scr.x[f[2]], scr.y[f[2]]); g.closePath();
+          any = true;
+        }
+        if (!any) continue;
+        const a = 0.030 + 0.26 * (lv / (NLV - 1));
+        g.fillStyle = sgn === 0 ? 'rgba(198,157,107,' + a.toFixed(3) + ')' : 'rgba(146,150,168,' + a.toFixed(3) + ')';
+        g.fill();
+      }
+    }
+  }
+  /* faint ivory wash so the silhouette reads — faces by light */
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath();
+  for (let i = 0; i < BEND.edges.length; i++) {
+    const e = BEND.edges[i];
+    g.moveTo(scr.x[e[0]], scr.y[e[0]]); g.lineTo(scr.x[e[1]], scr.y[e[1]]);
+  }
+  g.lineWidth = 0.75; g.strokeStyle = 'rgba(236,231,219,.15)'; g.stroke();
+  /* vertices — colour by the sign of δ, size by |δ| */
+  const pa = [], ps = [];
+  for (let i = 0; i < scr.x.length; i++) (d[i] >= 0 ? pa : ps).push(i);
+  function dotSet(list, col) {
+    if (!list.length) return;
+    g.beginPath();
+    for (let k = 0; k < list.length; k++) {
+      const i = list[k], r = BEND.dotR * (0.72 + 0.55 * Math.min(1, Math.sqrt(Math.abs(d[i]) / mx)));
+      g.moveTo(scr.x[i] + r, scr.y[i]); g.arc(scr.x[i], scr.y[i], r, 0, TAU);
+    }
+    g.fillStyle = col; g.fill();
+  }
+  dotSet(ps, 'rgba(146,150,168,.92)');
+  dotSet(pa, 'rgba(214,172,118,.95)');
+  if (BEND.hover >= 0) { g.beginPath(); g.arc(scr.x[BEND.hover], scr.y[BEND.hover], 8, 0, TAU); g.lineWidth = 1; g.strokeStyle = 'rgba(198,157,107,.7)'; g.stroke(); }
+  if (BEND.dragV >= 0) { g.beginPath(); g.arc(scr.x[BEND.dragV], scr.y[BEND.dragV], 9.5, 0, TAU); g.lineWidth = 1.3; g.strokeStyle = 'rgba(226,167,96,.95)'; g.stroke(); }
+
+  const smallP = pr.w < 260;
+  if (!smallP) tmono(g, 'ACT II · BEND', 16, 24, 8.6 * S1, INK3, 'left', 1.4 * S1);
+  const bname = BEND.mesh === 'sphere' ? 'SPHERE 42' : (BEND.mesh === 'torus' ? 'TORUS 24×16' : 'TORUS 48×32');
+  tmono(g, smallP ? bname : BEND_LABEL[BEND.mesh], 504, 24, 8.6 * S1, INK3, 'right', 0.8 * S1);
+
+  const fy = 690;
+  const bigFs = Math.min(24, Math.max(13, 24 * (pr.w / 330)));
+  tmono(g, 'Σ δ = 2 π χ', 260, fy - 36, 8.6 * S1, INK4, 'center', 1.8 * S1);
+  g.font = '400 ' + (bigFs * S1) + 'px ' + SERIF; g.fillStyle = 'rgba(236,231,219,.95)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const sv = Math.abs(BEND.sum) < 1e-6 ? '0' : sgn(BEND.sum, 5);
+  g.fillText('Σδ = ' + sv, 260, fy + 4);
+  const negTxt = BEND.neg < -1e-9 ? '−' + Math.abs(BEND.neg).toFixed(5) : '0.00000';
+  tmono(g, smallP ? ('POS ' + sgn(BEND.pos, 5) + ' (' + BEND.nPos + ') · NEG ' + negTxt + ' (' + BEND.nNeg + ')') : ('POSITIVE ' + sgn(BEND.pos, 5) + ' (' + BEND.nPos + ')   ·   NEGATIVE ' + negTxt + ' (' + BEND.nNeg + ')   ·   ZERO ' + BEND.nZero), 260, fy + 34, 8.0 * S1, INK3, 'center', 0.5 * S1);
+  tmono(g, '2πχ = ' + sgn(BEND.chi * TAU, 5) + '   ·   χ = ' + BEND.chi, 260, fy + 58, 7.8 * S1, INK4, 'center', 0.6 * S1);
+}
+function drawBendCaption(c2, pr) {
+  const small = pr.w < 250;
+  tmono(c2, 'CURVATURE MOVES. THE SUM DOES NOT.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · KNOT — 매듭의 판 (펜헬–페리–밀너 τ > 4π · 라이데마이스터 I·II·III)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const KNOTS = {
+  trefoil: { key: 'trefoil', name: 'TREFOIL', sub: '3₁', vj: 't + t³ − t⁴', mir: 'V(t⁻¹) = t⁻¹ + t⁻³ − t⁻⁴ ≠ V(t) — CHIRAL', tau0: 4.44052 },
+  fig8: { key: 'fig8', name: 'FIGURE-EIGHT', sub: '4₁', vj: 't² − t + 1 − t⁻¹ + t⁻²', mir: 'V(t) = V(t⁻¹) — AMPHICHIRAL', tau0: 6.61035 },
+  unknot: { key: 'unknot', name: 'UNKNOT', sub: '○', vj: '1', mir: 'V(t) = 1 — UNKNOT', tau0: 2.0 }
+};
+const KNOT = {
+  kind: 'trefoil', lam: 0, N: 1200,
+  P: null, kap: null, bri: null, cval: null,
+  L: 0, tau: 0, tauPi: 0, meanK: 0, cmin: 1, cmax: 1, kmin: 0, kmax: 0,
+  px: null, py: null, pz: null, gapSeg: null,
+  cross: [], nCross: 0, writhe: 0, contact: false,
+  ref: true,
+  yaw: 0.0, pitch: 0.22,
+  ox: 232, oy: 300, sc: 56,
+  drag: false, lastX: 0, lastY: 0,
+  pulseT: -9, dirty: true
+};
+const R0 = 2.0336;   /* 기준 원(언노트)의 반지름 — 세잎매듭의 호장 가중 평균 거리 */
+
+function knotEval() {
+  const N = KNOT.N, lam = KNOT.lam, k = 1 - lam;
+  if (!KNOT.P) { KNOT.P = new Float64Array(N * 3); KNOT.kap = new Float64Array(N); KNOT.bri = new Float64Array(N); KNOT.cval = new Float64Array(N); KNOT.px = new Float64Array(N); KNOT.py = new Float64Array(N); KNOT.pz = new Float64Array(N); KNOT.gapSeg = new Uint8Array(N); }
+  const P = KNOT.P, kap = KNOT.kap, cv = KNOT.cval;
+  let L = 0, tau = 0, kmin = 1e9, kmax = 0;
+  const h = TAU / N;
+  for (let i = 0; i < N; i++) {
+    const t = i * h;
+    let x, y, z, dx, dy, dz, ddx, ddy, ddz;
+    if (KNOT.kind === 'trefoil') {
+      const s1 = Math.sin(t), c1 = Math.cos(t), s2 = Math.sin(2 * t), c2 = Math.cos(2 * t), s3 = Math.sin(3 * t), c3 = Math.cos(3 * t);
+      x = s1 + 2 * s2; y = c1 - 2 * c2; z = -k * s3;
+      dx = c1 + 4 * c2; dy = -s1 + 4 * s2; dz = -3 * k * c3;
+      ddx = -s1 - 8 * s2; ddy = -c1 + 8 * c2; ddz = 9 * k * s3;
+    } else if (KNOT.kind === 'fig8') {
+      const c2 = Math.cos(2 * t), s2 = Math.sin(2 * t), c3 = Math.cos(3 * t), s3 = Math.sin(3 * t), s4 = Math.sin(4 * t), c4 = Math.cos(4 * t);
+      const a = 2 + c2, da = -2 * s2, dda = -4 * c2;
+      x = a * c3; y = a * s3; z = k * s4;
+      dx = da * c3 - 3 * a * s3; dy = da * s3 + 3 * a * c3; dz = 4 * k * c4;
+      ddx = dda * c3 - 6 * da * s3 - 9 * a * c3; ddy = dda * s3 + 6 * da * c3 - 9 * a * s3; ddz = -16 * k * s4;
+    } else {
+      const c1 = Math.cos(t), s1 = Math.sin(t);
+      x = R0 * c1; y = R0 * s1; z = 0;
+      dx = -R0 * s1; dy = R0 * c1; dz = 0;
+      ddx = -R0 * c1; ddy = -R0 * s1; ddz = 0;
+    }
+    P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = z;
+    const sp = Math.hypot(dx, dy, dz);
+    const cx = dy * ddz - dz * ddy, cy = dz * ddx - dx * ddz, cz = dx * ddy - dy * ddx;
+    const kk = Math.hypot(cx, cy, cz) / (sp * sp * sp || 1e-9);
+    kap[i] = kk;
+    const ds = sp * h;
+    L += ds; tau += kk * ds;
+    if (kk < kmin) kmin = kk; if (kk > kmax) kmax = kk;
+  }
+  KNOT.L = L; KNOT.tau = tau; KNOT.tauPi = tau / PI; KNOT.meanK = tau / L;
+  KNOT.kmin = kmin; KNOT.kmax = kmax;
+  KNOT.cmin = kmin / KNOT.meanK; KNOT.cmax = kmax / KNOT.meanK;
+  const cr = KNOT.cmax - KNOT.cmin;
+  for (let i = 0; i < N; i++) {
+    cv[i] = kap[i] / KNOT.meanK;
+    const u = cr > 1e-9 ? clamp01((cv[i] - KNOT.cmin) / cr) : 0.85;
+    KNOT.bri[i] = 0.20 + 0.80 * Math.pow(u, 1.25);
+  }
+  KNOT.contact = lam >= 0.9995;
+  KNOT.dirty = true;
+}
+
+/* generic 2D projected crossing finder (closed polyline N samples) */
+function findCrossings(px, py, pz, N, allowShared) {
+  const EPS = 1e-7;
+  const minx = new Float64Array(N), maxx = new Float64Array(N), miny = new Float64Array(N), maxy = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const j = (i + 1) % N;
+    minx[i] = Math.min(px[i], px[j]); maxx[i] = Math.max(px[i], px[j]);
+    miny[i] = Math.min(py[i], py[j]); maxy[i] = Math.max(py[i], py[j]);
+  }
+  const idx = new Array(N); for (let i = 0; i < N; i++) idx[i] = i;
+  idx.sort(function (a, b) { return minx[a] - minx[b]; });
+  const out = [];
+  for (let ai = 0; ai < N; ai++) {
+    const i = idx[ai], j = (i + 1) % N;
+    const x1 = px[i], y1 = py[i], x2 = px[j], y2 = py[j];
+    for (let bi = ai + 1; bi < N; bi++) {
+      const k = idx[bi];
+      if (minx[k] > maxx[i] + EPS) break;
+      const k2 = (k + 1) % N;
+      if (k === i || k2 === i || k === j) continue;               /* adjacent segments share a vertex */
+      if (maxy[k] < miny[i] - EPS || miny[k] > maxy[i] + EPS) continue;
+      if (maxx[k] < minx[i] - EPS) continue;
+      const x3 = px[k], y3 = py[k], x4 = px[k2], y4 = py[k2];
+      const den = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3);
+      if (Math.abs(den) < 1e-12) continue;
+      let s = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / den;
+      let u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / den;
+      const s0 = s, u0 = u;
+      if (allowShared) {
+        if (s < -EPS || s > 1 + EPS || u < -EPS || u > 1 + EPS) continue;
+        if (Math.abs(s) < EPS || Math.abs(s - 1) < EPS || Math.abs(u) < EPS || Math.abs(u - 1) < EPS) {
+          /* intersection at a segment end — only count if it is NOT a shared vertex of the two segments */
+          if (Math.abs(x1 - x3) < 1e-9 && Math.abs(y1 - y3) < 1e-9) continue;
+          if (Math.abs(x2 - x3) < 1e-9 && Math.abs(y2 - y3) < 1e-9) continue;
+          if (Math.abs(x1 - x4) < 1e-9 && Math.abs(y1 - y4) < 1e-9) continue;
+          if (Math.abs(x2 - x4) < 1e-9 && Math.abs(y2 - y4) < 1e-9) continue;
+        }
+        s = clamp(s, 0, 1); u = clamp(u, 0, 1);
+      } else {
+        if (s < 0 || s >= 1 || u < 0 || u >= 1) continue;
+      }
+      const za = pz[i] + s * (pz[j] - pz[i]);
+      const zb = pz[k] + u * (pz[k2] - pz[k]);
+      const tx = x2 - x1, ty = y2 - y1, ux = x4 - x3, uy = y4 - y3;
+      const det = tx * uy - ty * ux;
+      const overA = za > zb;
+      const sg = overA ? (det > 0 ? 1 : -1) : (-det > 0 ? 1 : -1);
+      out.push({ i: i, k: k, x: x1 + s * (x2 - x1), y: y1 + s * (y2 - y1), dz: za - zb, overA: overA, sg: sg });
+    }
+  }
+  return out;
+}
+
+function knotProject() {
+  const N = KNOT.N, P = KNOT.P, px = KNOT.px, py = KNOT.py, pz = KNOT.pz;
+  const m = rotMat(KNOT.yaw, KNOT.pitch);
+  const sc = KNOT.sc, ox = KNOT.ox, oy = KNOT.oy;
+  for (let i = 0; i < N; i++) {
+    const c = rotApply(m, P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+    px[i] = ox + sc * c[0]; py[i] = oy - sc * c[1]; pz[i] = c[2];
+  }
+  return m;
+}
+function knotUpdateCrossings() {
+  const N = KNOT.N, px = KNOT.px, py = KNOT.py, pz = KNOT.pz;
+  const list = findCrossings(px, py, pz, N, false);
+  /* canvas y grows downward — flip the crossing sign so it matches the right-handed (x right, y up) convention of the diagram */
+  for (let ci = 0; ci < list.length; ci++) list[ci].sg = -list[ci].sg;
+  KNOT.cross = list;
+  KNOT.nCross = list.length;
+  let w = 0; for (let i = 0; i < list.length; i++) w += list[i].sg;
+  KNOT.writhe = w;
+  /* mark gaps on the under strand */
+  const gap = KNOT.gapSeg; gap.fill(0);
+  if (!KNOT.contact) {
+    const GAPR = 9.0;
+    for (let ci = 0; ci < list.length; ci++) {
+      const c = list[ci];
+      const uidx = c.overA ? c.k : c.i;
+      /* walk forward */
+      for (let st = 0; st < 80; st++) {
+        const j = (uidx + st) % N, j2 = (j + 1) % N;
+        if (Math.hypot(px[j2] - c.x, py[j2] - c.y) > GAPR) break;
+        gap[j] = 1;
+      }
+      /* walk backward */
+      for (let st = 1; st < 80; st++) {
+        const j = (uidx - st + N) % N;
+        if (Math.hypot(px[j] - c.x, py[j] - c.y) > GAPR) break;
+        gap[j] = 1;
+      }
+    }
+  }
+}
+/* λ → contact pulse: when λ reaches 1, a brief flash */
+let wasContact = false;
+function knotCheckContact() {
+  if (KNOT.contact && !wasContact) { KNOT.pulseT = S.T; SND.tok(0.07); SND.knock(0.05, 150); }
+  wasContact = KNOT.contact;
+}
+function knotSetKind(kind) {
+  if (!KNOTS[kind]) return;
+  KNOT.kind = kind;
+  knotEval();
+  SND.tick(0.02, 460, 0.05);
+  showMsg(KNOTS[kind].name + ' ' + KNOTS[kind].sub + ' · τ ' + KNOT.tauPi.toFixed(4) + 'π', 1.5);
+  refreshHud(); syncUI(); KNOT.dirty = true;
+}
+function knotSetLam(v) {
+  KNOT.lam = clamp01(v);
+  knotEval();
+  knotCheckContact();
+  if (KNOT.contact) SND.knock(0.04, 170);
+  refreshHud(); syncUI();
+}
+function knotSetRef(on) { KNOT.ref = !!on; KNOT.dirty = true; syncUI(); refreshHud(); }
+
+/* curvature ramp — 82번의 빛의 법칙 */
+const RAMP = [[0.00, 53, 41, 31], [0.35, 106, 75, 46], [0.65, 165, 124, 80], [0.85, 198, 157, 107], [1.00, 243, 236, 221]];
+function rampCol(b) {
+  b = clamp01(b);
+  for (let i = 1; i < RAMP.length; i++) {
+    if (b <= RAMP[i][0]) {
+      const a = RAMP[i - 1], c = RAMP[i], t = (b - a[0]) / (c[0] - a[0]);
+      return 'rgb(' + Math.round(lerp(a[1], c[1], t)) + ',' + Math.round(lerp(a[2], c[2], t)) + ',' + Math.round(lerp(a[3], c[3], t)) + ')';
+    }
+  }
+  return 'rgb(243,236,221)';
+}
+
+function renderKnotPlate(g, pr) {
+  const kx = pr.w / PL_W, S1 = 1 / Math.max(0.05, kx);
+  const m = knotProject();
+  knotUpdateCrossings();
+  const N = KNOT.N, px = KNOT.px, py = KNOT.py, pz = KNOT.pz, bri = KNOT.bri, gap = KNOT.gapSeg;
+  /* reference circle — the unknot at the same mean radius (2π) */
+  if (KNOT.ref) {
+    const seg = 100; g.beginPath();
+    for (let i = 0; i <= seg; i++) {
+      const th = TAU * i / seg;
+      const c = rotApply(m, R0 * Math.cos(th), R0 * Math.sin(th), 0);
+      const X = KNOT.ox + KNOT.sc * c[0], Y = KNOT.oy - KNOT.sc * c[1];
+      if (i === 0) g.moveTo(X, Y); else g.lineTo(X, Y);
+    }
+    g.lineWidth = 1.0; g.strokeStyle = 'rgba(236,231,219,.13)'; g.stroke();
+    /* 2π tick label */
+    const tl = rotApply(m, 0, -R0, 0);
+    tmono(g, '2π · CIRCLE', KNOT.ox + KNOT.sc * tl[0], KNOT.oy - KNOT.sc * tl[1] + 12 * S1, 7.2 * S1, INK4, 'center', 0.5 * S1);
+  }
+  /* knot — batched by brightness level */
+  const NB = 7;
+  const gapOn = !KNOT.contact;
+  for (let lv = 0; lv < NB; lv++) {
+    const lo = lv / NB, hi = (lv + 1) / NB;
+    g.beginPath();
+    let any = false;
+    for (let i = 0; i < N; i++) {
+      const b = bri[i];
+      if (b < lo || b >= hi) continue;
+      if (gapOn && (gap[i])) continue;
+      const j = (i + 1) % N;
+      if (gapOn && gap[j] && Math.hypot(px[j] - px[i], py[j] - py[i]) > 1.2) { /* leave the gap */ }
+      g.moveTo(px[i], py[i]); g.lineTo(px[j], py[j]);
+      any = true;
+    }
+    if (!any) continue;
+    const bc = (lo + hi) / 2;
+    g.lineWidth = 1.35 + 1.9 * bc;
+    g.strokeStyle = rampCol(bc);
+    g.lineCap = 'round'; g.stroke();
+  }
+  /* crossings — ivory touch dots, amber pulse when pulled flat */
+  for (let ci = 0; ci < KNOT.cross.length; ci++) {
+    const c = KNOT.cross[ci];
+    if (KNOT.contact) {
+      const dt = S.T - KNOT.pulseT;
+      const ph = (dt < 2.2) ? (1 - dt / 2.2) : 0;
+      const rr = 4 + 10 * (1 - ph) * (dt < 2.2 ? 1 : 0) + 2 * Math.sin(S.T * 3);
+      g.beginPath(); g.arc(c.x, c.y, Math.max(2.5, rr), 0, TAU);
+      g.lineWidth = 1.4; g.strokeStyle = 'rgba(226,167,96,' + (0.35 + 0.55 * ph).toFixed(3) + ')'; g.stroke();
+      g.beginPath(); g.arc(c.x, c.y, 2.8, 0, TAU); g.fillStyle = AMBER; g.fill();
+    } else {
+      g.beginPath(); g.arc(c.x, c.y, 2.0, 0, TAU); g.fillStyle = 'rgba(236,231,219,.55)'; g.fill();
+    }
+  }
+  /* top labels */
+  const smallP = pr.w < 260;
+  if (!smallP) tmono(g, 'ACT III · KNOT', 16, 24, 8.6 * S1, INK3, 'left', 1.4 * S1);
+  tmono(g, KNOTS[KNOT.kind].name + ' ' + KNOTS[KNOT.kind].sub, 504, 24, 8.6 * S1, INK3, 'right', 0.8 * S1);
+
+  /* vertical gauge 0 – 8π */
+  const gx = 474, gy0 = 600, gy1 = 108;
+  const yOf = function (tauPi) { return gy0 - (tauPi / 8) * (gy0 - gy1); };
+  hline(g, gx, gy0, gx, gy1, HAIRS, 1);
+  for (let k = 0; k <= 8; k++) {
+    const y = yOf(k), major = (k % 2 === 0);
+    hline(g, gx - (major ? 7 : 3.5), y, gx, y, major ? HAIR : HAIRS, 1);
+    if (major) tmono(g, k + 'π', gx + 5, y + 3.5 * S1, 6.6 * S1, INK4, 'left', 0.2 * S1);
+  }
+  tmono(g, 'CIRCLE', gx - 10, yOf(2) + 3.5 * S1, 7.0 * S1, INK3, 'right', 0.5 * S1);
+  tmono(g, 'FÁRY–MILNOR', gx - 10, yOf(4) + 3.5 * S1, 7.0 * S1, AMBER, 'right', 0.4 * S1);
+  /* needle */
+  const yT = clamp(yOf(KNOT.tauPi), gy1 - 30, gy0 + 4);
+  hline(g, gx - 12, yT, gx + 12, yT, AMBER, 1.4);
+  g.beginPath(); g.arc(gx, yT, 2.6, 0, TAU); g.fillStyle = AMBER; g.fill();
+  let tLabY = yT - 7;
+  if (Math.abs(yT - yOf(4)) < 15 || Math.abs(yT - yOf(2)) < 15) tLabY = yT + 15;
+  tmono(g, 'τ ' + KNOT.tauPi.toFixed(4) + 'π', gx - 10, tLabY, 7.4 * S1, AMBER, 'right', 0.4 * S1);
+  tmono(g, '0', gx + 5, gy0 + 3.5 * S1, 6.6 * S1, INK4, 'left');
+  tmono(g, '8π', gx + 5, gy1 + 3.5 * S1, 6.6 * S1, INK4, 'left');
+
+  /* bottom line inside plate */
+  if (KNOT.contact) {
+    tmono(g, 'TOUCH ×' + KNOT.nCross + ' · NOT EMBEDDED', 260, 720, 9.0 * S1, AMBER, 'center', 1.4 * S1);
+  } else if (smallP) {
+    tmono(g, 'τ ' + KNOT.tau.toFixed(3) + ' · ' + KNOT.tauPi.toFixed(4) + 'π · ⟨κ⟩ ' + KNOT.meanK.toFixed(4), 260, 720, 7.6 * S1, INK3, 'center', 0.4 * S1);
+  } else {
+    tmono(g, 'τ = ' + KNOT.tau.toFixed(4) + ' = ' + KNOT.tauPi.toFixed(4) + 'π   ·   L ' + KNOT.L.toFixed(3) + '   ·   ⟨κ⟩ ' + KNOT.meanK.toFixed(4), 260, 720, 8.0 * S1, INK3, 'center', 0.6 * S1);
+  }
+}
+function drawKnotCaption(c2, pr) {
+  const small = pr.w < 250;
+  if (KNOT.contact) tmono(c2, 'TOUCH ×' + KNOT.nCross + ' · NOT EMBEDDED', pr.x + pr.w / 2, pr.capY, small ? 7.4 : 8.8, AMBER, 'center', small ? 0.5 : 1.3);
+  else tmono(c2, small ? 'PULL IT FLAT — τ FALLS TO THE 4π FLOOR.' : 'PULL IT FLAT — A KNOT CANNOT GO BELOW 4π.', pr.x + pr.w / 2, pr.capY, small ? 7.1 : 8.6, INK3, 'center', small ? 0.4 : 1.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REIDEMEISTER 곁그림 — 작은 매듭 그림 위의 세 손놀림
+   ═══════════════════════════════════════════════════════════════════════════ */
+const REID = {
+  on1: false, on2: false, iii: 0, iiiT: -9,
+  X: [], Y: [], Z: [],
+  cross: [], n: 3, w: -3,
+  dirty: true
+};
+const R3 = { sig: 0 };   /* R_III 슬라이드 방향 기호 */
+const REID_N0 = 480;
+function reidBuild() {
+  const N0 = REID_N0, TA = 5.236, DELTA = 0.14, RR = 0.45, EPSANG = 0.28, MM = 100;
+  let X = [], Y = [], Z = [];
+  for (let i = 0; i < N0; i++) {
+    const t = i * TAU / N0;
+    X.push(Math.sin(t) + 2 * Math.sin(2 * t));
+    Y.push(Math.cos(t) - 2 * Math.cos(2 * t));
+    Z.push(-Math.sin(3 * t));
+  }
+  if (REID.on2) {
+    const sig = 0.45, A = 2.4, CL = 2.0;
+    for (let i = 0; i < N0; i++) {
+      const t = i * TAU / N0, b = Math.exp(-((t - PI) / sig) * ((t - PI) / sig));
+      Y[i] += A * b; Z[i] += CL * b;
+    }
+  }
+  if (REID.on1) {
+    const k1 = ((Math.round((TA - DELTA) / TAU * N0) % N0) + N0) % N0;
+    const k2 = ((Math.round((TA + DELTA) / TAU * N0) % N0) + N0) % N0;
+    const Ax = X[k1], Ay = Y[k1], Bx = X[k2], By = Y[k2];
+    const mx = (Ax + Bx) / 2, my = (Ay + By) / 2;
+    let tx = Bx - Ax, ty = By - Ay; const ch = Math.hypot(tx, ty); tx /= ch; ty /= ch;
+    let nx = -ty, ny = tx;
+    const apx = Math.sin(TA) + 2 * Math.sin(2 * TA), apy = Math.cos(TA) - 2 * Math.cos(2 * TA);
+    if ((apx - mx) * nx + (apy - my) * ny > 0) { nx = -nx; ny = -ny; }
+    const h = Math.sqrt(Math.max(1e-9, RR * RR - (ch / 2) * (ch / 2)));
+    const cx = mx + h * nx, cy = my + h * ny;
+    const thA = Math.atan2(Ay - cy, Ax - cx), thB = Math.atan2(By - cy, Bx - cx), thIn = Math.atan2(ny, nx);
+    const mod2 = function (a) { a = a % TAU; return a < 0 ? a + TAU : a; };
+    const dccw = mod2(thB - thA);
+    let sweep = (mod2(thIn - thA) < dccw && dccw > 0.1) ? dccw : -(TAU - dccw);
+    sweep += EPSANG * Math.sign(sweep);
+    const pts = [];
+    for (let m2 = 0; m2 <= MM; m2++) {
+      const th = thA + sweep * m2 / MM;
+      pts.push([cx + RR * Math.cos(th), cy + RR * Math.sin(th), 1.0]);
+    }
+    const nX = X.slice(0, k1 + 1), nY = Y.slice(0, k1 + 1), nZ = Z.slice(0, k1 + 1);
+    for (let m2 = 1; m2 < pts.length; m2++) { nX.push(pts[m2][0]); nY.push(pts[m2][1]); nZ.push(pts[m2][2]); }
+    for (let i = k2; i < N0; i++) { nX.push(X[i]); nY.push(Y[i]); nZ.push(Z[i]); }
+    X = nX; Y = nY; Z = nZ;
+  }
+  REID.X = X; REID.Y = Y; REID.Z = Z;
+  const cr = findCrossings(X, Y, Z, X.length, true);
+  REID.cross = cr; REID.n = cr.length;
+  let w = 0; for (let i = 0; i < cr.length; i++) w += cr[i].sg;
+  REID.w = w; REID.dirty = true;
+}
+function reidToggleI() {
+  REID.on1 = !REID.on1; reidBuild();
+  SND.tick(0.03, REID.on1 ? 620 : 480, 0.06);
+  showMsg('R_I ' + (REID.on1 ? '＋' : '−') + ' — CROSSINGS ' + REID.n + ' · WRITHE ' + (REID.w < 0 ? '−' : '+') + Math.abs(REID.w) + ' · V(t) unchanged', 1.9);
+  syncUI(); refreshHud();
+}
+function reidToggleII() {
+  REID.on2 = !REID.on2; reidBuild();
+  SND.tick(0.03, REID.on2 ? 560 : 440, 0.06);
+  showMsg('R_II ' + (REID.on2 ? '＋2' : '−2') + ' — CROSSINGS ' + REID.n + ' · WRITHE ' + (REID.w < 0 ? '−' : '+') + Math.abs(REID.w) + ' · V(t) unchanged', 1.9);
+  syncUI(); refreshHud();
+}
+function reidPlayIII() {
+  REID.iii++; REID.iiiT = S.T; R3.sig = REID.iii % 2 === 1 ? 1 : -1;
+  SND.tick(0.02, 520, 0.05);
+  showMsg('R_III — SLIDE · CROSSINGS ' + REID.n + ' → ' + REID.n + ' · WRITHE ' + (REID.w < 0 ? '−' : '+') + Math.abs(REID.w) + ' → unchanged · V(t) unchanged', 2.0);
+  refreshHud();
+}
+/* R_III 국소 그림 — 세 가닥이 교차점 위로 미끄러진다 */
+function drawR3Glyph(g, cx, cy, R, s) {
+  g.save();
+  g.translate(cx, cy);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const line = function (pts, col, w) {
+    g.beginPath(); g.moveTo(pts[0][0] * R, pts[0][1] * R);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0] * R, pts[i][1] * R);
+    g.lineWidth = w; g.strokeStyle = col; g.stroke();
+  };
+  /* B: v = u (under everything) — cut where C and A pass over */
+  const gapR = 0.16;
+  const bpts = [];
+  for (let i = 0; i <= 40; i++) {
+    const u = -0.95 + 1.9 * i / 40, v = u;
+    const dC = Math.hypot(u - s, v - s), dA = Math.hypot(u, v);
+    if (dC < gapR || dA < gapR) { if (bpts.length > 1) line(bpts.splice(0), 'rgba(236,231,219,.72)', 1.2); bpts.length = 0; continue; }
+    bpts.push([u, v]);
+  }
+  if (bpts.length > 1) line(bpts, 'rgba(236,231,219,.72)', 1.2);
+  /* A: v = 0 (over B, under C) */
+  const apts = [];
+  for (let i = 0; i <= 40; i++) {
+    const u = -0.95 + 1.9 * i / 40, dC = Math.hypot(u - s, 0 - s);
+    if (dC < gapR) { if (apts.length > 1) line(apts.splice(0), 'rgba(236,231,219,.9)', 1.4); apts.length = 0; continue; }
+    apts.push([u, 0]);
+  }
+  if (apts.length > 1) line(apts, 'rgba(236,231,219,.9)', 1.4);
+  /* C: u = s (over both) — the sliding strand */
+  line([[s, -0.95], [s, 0.95]], AMBER, 1.7);
+  g.restore();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PANELS — live readouts on the right (wide) or below (narrow)
+   ═══════════════════════════════════════════════════════════════════════════ */
+function paintPanel(c2, p) {
+  if (!p) return;
+  switch (p.kind) {
+    case 'holepanel': panelHole(c2, p); break;
+    case 'holetable': panelHoleTable(c2, p); break;
+    case 'bendpanel': panelBend(c2, p); break;
+    case 'bendhist': panelBendHist(c2, p); break;
+    case 'knotpanel': panelKnot(c2, p); break;
+    case 'knotdiagram': panelKnotDiagram(c2, p); break;
+  }
+}
+
+/* ── ACT I · HOLE readout ── */
+function panelHole(c2, p) {
+  const sm = p.w < 290, c = HOLE.cnt;
+  const inn = panelHead(c2, p, 'EULER CHARACTERISTIC · 오일러 지표', HOLE.preset === 'sphere' ? 'SPHERE' : (HOLE.preset === 'torus' ? 'TORUS' : '2 TORI'));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 11.8 : 15.0;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText(c.V + ' − ' + c.E + ' + ' + c.F + ' = ' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi), inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  kvRow(c2, inn.x, y, inn.w, 'VERTICES · V', String(c.V), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'EDGES · E', String(c.E), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'FACES · F', String(c.F), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'χ = V − E + F', (c.chi < 0 ? '−' : '') + Math.abs(c.chi), { fs: fs, fv: fv, vcol: BRONZE }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'GENUS · g', String(c.g), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'BOUNDARY · b', String(c.b), { fs: fs, fv: fv, vcol: c.b ? AMBER : INK1 }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, '2 − 2g − b', String(2 - 2 * c.g - c.b).replace('-', '−'), { fs: fs, fv: fv, vcol: 'rgba(236,231,219,.9)' }); y += rh + (sm ? 2 : 5);
+  if (p.y + p.h - y > 26) {
+    tmono(c2, 'V′ = V + E  ·  E′ = 2E + 3F  ·  F′ = 4F', inn.x, y, sm ? 6.0 : 7.6, INK4, 'left', 0.3); y += sm ? 9 : 12;
+  }
+  if (p.y + p.h - y > 18) {
+    tmono(c2, 'χ = 2 − 2g − b', inn.x, y, sm ? 6.0 : 7.6, INK3, 'left', 0.4); y += sm ? 9 : 12;
+  }
+  if (p.y + p.h - y > 10) tmono(c2, sm ? 'STRETCH IT. THE NUMBERS DO NOT MOVE.' : 'STRETCH IT. THE NUMBERS DO NOT MOVE.', inn.x, p.y + p.h - 6, sm ? 5.4 : 6.8, INK4, 'left', 0.4);
+}
+
+/* ── ACT I · HOLE subdivision table ── */
+const HOLE_TABLE = {
+  sphere: [[12, 30, 20, 2], [42, 120, 80, 2], [162, 480, 320, 2], [642, 1920, 1280, 2]],
+  torus: [[96, 288, 192, 0], [384, 1152, 768, 0], [1536, 4608, 3072, 0]],
+  'double': [[189, 573, 382, -2], [762, 2292, 1528, -2]]
+};
+function panelHoleTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'SUBDIVISION · 세분', 'χ = ' + HOLE.cnt.chi);
+  const rows = HOLE_TABLE[HOLE.preset];
+  const fs = sm ? 6.4 : 7.8, fv = sm ? 7.0 : 8.4, rh = sm ? 11.6 : 14.6;
+  let y = inn.y + (sm ? 8 : 10);
+  /* column header */
+  const cx = [inn.x, inn.x + inn.w * 0.14, inn.x + inn.w * 0.40, inn.x + inn.w * 0.66, inn.x + inn.w * 0.88];
+  tmono(c2, 'LV', cx[0], y, fs, INK4, 'left');
+  tmono(c2, 'V', cx[1], y, fs, INK4, 'right');
+  tmono(c2, 'E', cx[2], y, fs, INK4, 'right');
+  tmono(c2, 'F', cx[3], y, fs, INK4, 'right');
+  tmono(c2, 'χ', cx[4] + inn.w * 0.12, y, fs, INK4, 'right');
+  hline(c2, inn.x, y + 4, inn.x + inn.w, y + 4, HAIRS, 1);
+  y += rh;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], on = i === HOLE.level;
+    const col = on ? 'rgba(236,231,219,.97)' : INK3;
+    const colv = on ? 'rgba(198,157,107,.98)' : INK3;
+    if (on) { c2.fillStyle = 'rgba(236,231,219,.045)'; c2.fillRect(inn.x - 2, y - rh + 3, inn.w + 4, rh - 1); }
+    tmono(c2, 'L' + i, cx[0], y, fs, on ? BRONZE : INK4, 'left');
+    tmono(c2, fmtInt(r[0]), cx[1], y, fv, col, 'right');
+    tmono(c2, fmtInt(r[1]), cx[2], y, fv, col, 'right');
+    tmono(c2, fmtInt(r[2]), cx[3], y, fv, col, 'right');
+    tmono(c2, (r[3] < 0 ? '−' : '') + Math.abs(r[3]), cx[4] + inn.w * 0.12, y, fv, colv, 'right');
+    y += rh;
+  }
+  y += sm ? 4 : 6;
+  hline(c2, inn.x, y - 4, inn.x + inn.w, y - 4, HAIRS, 1);
+  const lines = [
+    'V′ = V + E   ·   E′ = 2E + 3F   ·   F′ = 4F',
+    HOLE.preset === 'sphere' ? 'icosahedron → level 3 : 642 / 1,920 / 1,280 · χ = 2'
+      : (HOLE.preset === 'torus' ? '12×8 → 24×16 → 48×32 · χ = 0' : 'two 12×8 tori, one face each removed and glued · χ = −2'),
+    'V − E + F = 2 − 2g (closed orientable surface)'
+  ];
+  for (let i = 0; i < lines.length; i++) {
+    if (p.y + p.h - y < 10) break;
+    tmono(c2, lines[i], inn.x, y, sm ? 5.8 : 7.4, i === 0 ? INK3 : INK4, 'left', 0.2);
+    y += sm ? 9 : 12;
+  }
+}
+
+/* ── ACT II · BEND readout ── */
+function panelBend(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'GAUSS–BONNET · 가우스–보네', BEND.mesh === 'sphere' ? 'SPHERE 42' : (BEND.mesh === 'torus' ? 'TORUS 24×16' : 'TORUS 48×32'));
+  const fs = sm ? 6.4 : 8.2, fv = sm ? 7.6 : 9.4, rh = sm ? 11.6 : 14.6;
+  const V = BEND.base.V.length, F = BEND.faces.length, E = BEND.edges.length;
+  let y = inn.y + (sm ? 8 : 10);
+  const sumTxt = Math.abs(BEND.sum) < 1e-6 ? '0' : sgn(BEND.sum, 5);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('Σδ = ' + sumTxt, inn.x, y + (sm ? 10 : 13));
+  y += sm ? 19 : 26;
+  kvRow(c2, inn.x, y, inn.w, 'V · E · F', V + ' · ' + fmtInt(E) + ' · ' + fmtInt(F), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'Σδ', sumTxt, { fs: fs, fv: fv, vcol: BRONZE }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, '2πχ', Math.abs(BEND.chi) < 0.5 ? '0' : sgn(BEND.chi * TAU, 5), { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'POSITIVE · δ > 0', sgn(BEND.pos, 5) + ' (' + BEND.nPos + ')', { fs: fs, fv: fv, vcol: 'rgba(214,172,118,.95)' }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'NEGATIVE · δ < 0', (BEND.neg < -1e-9 ? '−' + Math.abs(BEND.neg).toFixed(5) : '0.00000') + ' (' + BEND.nNeg + ')', { fs: fs, fv: fv, vcol: SLATE_RGB }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'ZERO', String(BEND.nZero), { fs: fs, fv: fv }); y += rh + (sm ? 3 : 6);
+  /* two bars scaled to 4π */
+  const scaleV = Math.max(TAU * 2, BEND.pos, Math.abs(BEND.neg));
+  const barX = inn.x + (sm ? 26 : 34);
+  const barW = Math.max(10, inn.w - (sm ? 26 : 34) - (sm ? 34 : 48));
+  function bar(lab, v, col) {
+    if (p.y + p.h - y < 12) return;
+    tmono(c2, lab, inn.x, y + 3, sm ? 6.0 : 7.4, INK4, 'left', 0.3);
+    hline(c2, barX, y, barX + barW, y, HAIRS, 1);
+    const len = barW * clamp01(Math.abs(v) / scaleV);
+    if (len > 0.5) hline(c2, barX, y, barX + len, y, col, sm ? 2 : 2.4);
+    tmono(c2, Math.abs(v).toFixed(2), inn.x + inn.w, y + 3, sm ? 5.8 : 7.2, col, 'right');
+    y += sm ? 13 : 17;
+  }
+  bar('POS', BEND.pos, 'rgba(198,157,107,.95)');
+  bar('NEG', BEND.neg, 'rgba(146,150,168,.9)');
+  if (p.y + p.h - y > 10) tmono(c2, 'CURVATURE MOVES. THE SUM DOES NOT.', inn.x, p.y + p.h - 6, sm ? 5.2 : 6.8, INK4, 'left', 0.4);
+}
+
+/* ── ACT II · BEND histogram ── */
+function panelBendHist(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'δ DISTRIBUTION · 각결손 분포', 'N ' + BEND.delta.length);
+  const d = BEND.delta, n = d.length;
+  const rng = Math.max(0.035, BEND.maxAbs * 1.06);
+  const NBIN = 17;
+  const bins = new Array(NBIN).fill(0);
+  let mn = 1e9, mx = -1e9;
+  for (let i = 0; i < n; i++) {
+    const v = d[i]; if (v < mn) mn = v; if (v > mx) mx = v;
+    let b = Math.floor((v + rng) / (2 * rng) * NBIN); b = clamp(b, 0, NBIN - 1); bins[b]++;
+  }
+  let bmax = 1; for (let i = 0; i < NBIN; i++) if (bins[i] > bmax) bmax = bins[i];
+  const x0 = inn.x, y0 = inn.y + (sm ? 8 : 12);
+  const hw = inn.w, hh = p.y + p.h - y0 - (sm ? 44 : 52);
+  if (hh > 18) {
+    const bw = hw / NBIN;
+    for (let i = 0; i < NBIN; i++) {
+      const c = -rng + (i + 0.5) * (2 * rng / NBIN);
+      const h = bins[i] / bmax * hh;
+      if (bins[i] <= 0 || h < 0.5) continue;
+      c2.fillStyle = c > 0 ? 'rgba(198,157,107,.9)' : 'rgba(146,150,168,.85)';
+      c2.fillRect(x0 + i * bw + 0.5, y0 + hh - h, Math.max(1, bw - 1.5), h);
+    }
+    /* zero line */
+    const zx = x0 + hw * (rng / (2 * rng));
+    hline(c2, zx, y0 - 2, zx, y0 + hh + 2, 'rgba(236,231,219,.34)', 1);
+    hline(c2, x0, y0 + hh + 0.5, x0 + hw, y0 + hh + 0.5, HAIR, 1);
+    tmono(c2, '0', zx, y0 + hh + 9, sm ? 5.6 : 6.8, INK4, 'center');
+    tmono(c2, '−' + rng.toFixed(2), x0, y0 + hh + 9, sm ? 5.6 : 6.8, SLATE_RGB, 'left');
+    tmono(c2, '+' + rng.toFixed(2), x0 + hw, y0 + hh + 9, sm ? 5.6 : 6.8, BRONZE, 'right');
+    tmono(c2, 'MIN ' + (mn < 0 ? '−' + Math.abs(mn).toFixed(4) : mn.toFixed(4)), x0, y0 - 2, sm ? 5.6 : 6.8, INK4, 'left');
+    tmono(c2, 'MAX +' + mx.toFixed(4), x0 + hw, y0 - 2, sm ? 5.6 : 6.8, INK4, 'right');
+  }
+  let y = p.y + p.h - (sm ? 26 : 30);
+  if (BEND.mesh === 'sphere') {
+    tmono(c2, 'SPHERE 42 — every δ > 0 · Σδ = 4π = 12.56637', inn.x, y, sm ? 5.6 : 7.2, INK3, 'left', 0.2); y += sm ? 9 : 11;
+    tmono(c2, 'POKE a vertex → a dent makes NEGATIVE δ', inn.x, y, sm ? 5.6 : 7.2, INK4, 'left', 0.2); y += sm ? 9 : 11;
+  } else {
+    const fine = BEND.mesh === 'torus48';
+    tmono(c2, '24×16  +12.3236 · −12.3236  →  Σ 0', inn.x, y, sm ? 5.6 : 7.2, INK3, 'left', 0.2); y += sm ? 9 : 11;
+    tmono(c2, '48×32  +12.5058 · −12.5058  →  Σ 0', inn.x, y, sm ? 5.6 : 7.2, INK3, 'left', 0.2); y += sm ? 9 : 11;
+    tmono(c2, 'limit  ±4π = ±12.5664  — the mesh is finer, the sum is 0', inn.x, y, sm ? 5.4 : 7.0, INK4, 'left', 0.2); y += sm ? 9 : 11;
+  }
+  if (p.y + p.h - y > 8) tmono(c2, 'Σδ = 2πV − πF = 2πχ', inn.x, p.y + p.h - 6, sm ? 5.4 : 6.8, INK4, 'left', 0.4);
+}
+
+/* ── ACT III · KNOT readout ── */
+function knotWritheShown() {
+  if (KNOT.kind === 'trefoil') return { n: REID.n, w: REID.w, from: 'reid' };
+  return { n: KNOT.nCross, w: KNOT.writhe, from: '3d' };
+}
+function panelKnot(c2, p) {
+  const sm = p.w < 290;
+  const K = KNOTS[KNOT.kind];
+  const inn = panelHead(c2, p, 'KNOT · 매듭', K.name + ' ' + K.sub);
+  const fs = sm ? 6.4 : 8.2, fv = sm ? 7.6 : 9.4, rh = sm ? 11.6 : 14.4;
+  let y = inn.y + (sm ? 8 : 10);
+  c2.font = '400 ' + (sm ? 12.5 : 18) + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)'; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+  c2.fillText('τ = ' + KNOT.tauPi.toFixed(4) + 'π', inn.x, y + (sm ? 10 : 13));
+  tmono(c2, '(' + KNOT.tau.toFixed(4) + ')', inn.x + inn.w, y + (sm ? 8 : 10), sm ? 7.4 : 9, INK3, 'right');
+  y += sm ? 19 : 25;
+  const below = KNOT.tauPi < 4.0 - 1e-9;
+  kvRow(c2, inn.x, y, inn.w, 'TOTAL CURVATURE τ / 2π', KNOT.tauPi.toFixed(4), { fs: fs, fv: fv, vcol: BRONZE }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'FLOOR · FÁRY–MILNOR', '4π = 12.5664', { fs: fs, fv: fv }); y += rh;
+  if (p.y + p.h - y > 90) { kvRow(c2, inn.x, y, inn.w, 'LENGTH · L', KNOT.L.toFixed(4), { fs: fs, fv: fv }); y += rh; }
+  kvRow(c2, inn.x, y, inn.w, 'MEAN κ', KNOT.meanK.toFixed(4), { fs: fs, fv: fv }); y += rh;
+  const ws = knotWritheShown();
+  kvRow(c2, inn.x, y, inn.w, 'CROSSINGS', String(ws.n), { fs: fs, fv: fv, vcol: KNOT.contact ? AMBER : INK1 }); y += rh;
+  const wTxt = (KNOT.kind === 'trefoil' && KNOT.contact) ? '—' : (ws.w < 0 ? '−' + Math.abs(ws.w) : (ws.w > 0 ? '+' + ws.w : '0'));
+  kvRow(c2, inn.x, y, inn.w, 'WRITHE · w', wTxt, { fs: fs, fv: fv }); y += rh;
+  kvRow(c2, inn.x, y, inn.w, 'V(t)', K.vj, { fs: fs, fv: sm ? 7.2 : 9.2, vcol: 'rgba(236,231,219,.94)' }); y += rh;
+  if (below && !KNOT.contact) {
+    tmono(c2, 'τ < 4π  →  UNKNOT (FÁRY–MILNOR)', inn.x, y, sm ? 5.6 : 7.0, AMBER, 'left', 0.3); y += sm ? 9 : 11;
+  } else if (KNOT.contact) {
+    tmono(c2, 'TOUCH ×' + KNOT.nCross + ' · NOT EMBEDDED', inn.x, y, sm ? 5.6 : 7.0, AMBER, 'left', 0.4); y += sm ? 9 : 11;
+  }
+  if (p.y + p.h - y > 10) tmono(c2, K.mir, inn.x, p.y + p.h - 6, sm ? 5.2 : 6.8, INK4, 'left', 0.2);
+}
+
+/* ── ACT III · REIDEMEISTER diagram ── */
+function panelKnotDiagram(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, 'REIDEMEISTER · 곁그림', 'n ' + REID.n + ' · w ' + (REID.w < 0 ? '−' : (REID.w > 0 ? '+' : '')) + Math.abs(REID.w));
+  const footerH = sm ? 26 : 22, linesH = sm ? 24 : 26;
+  const availH = p.y + p.h - inn.y - footerH - linesH;
+  const dw = Math.min(inn.w, Math.max(40, availH));
+  const dh = Math.min(availH, dw * 0.98);
+  const dx = inn.x + (inn.w - dw) / 2, dy = inn.y + 2;
+  /* --- diagram --- */
+  const X = REID.X, Y = REID.Y, Z = REID.Z, N = X.length;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i < N; i++) { if (X[i] < x0) x0 = X[i]; if (X[i] > x1) x1 = X[i]; if (Y[i] < y0) y0 = Y[i]; if (Y[i] > y1) y1 = Y[i]; }
+  const sc = Math.min(dw / (x1 - x0), dh / (y1 - y0)) * 0.94;
+  const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2;
+  const PX = function (i) { return dx + dw / 2 + (X[i] - cxm) * sc; };
+  const PY = function (i) { return dy + dh / 2 - (Y[i] - cym) * sc; };
+  /* gaps on the under strand */
+  const gap = new Uint8Array(N);
+  const GAPR = 0.17;
+  for (let ci = 0; ci < REID.cross.length; ci++) {
+    const c = REID.cross[ci], uidx = c.overA ? c.k : c.i;
+    for (let st = 0; st < 40; st++) {
+      const j = (uidx + st) % N;
+      if (Math.hypot(X[j] - c.x, Y[j] - c.y) > GAPR) break;
+      gap[j] = 1;
+    }
+    for (let st = 1; st < 40; st++) {
+      const j = (uidx - st + N) % N;
+      if (Math.hypot(X[j] - c.x, Y[j] - c.y) > GAPR) break;
+      gap[j] = 1;
+    }
+  }
+  c2.save();
+  c2.lineJoin = 'round'; c2.lineCap = 'round';
+  /* drawn twice: soft halo then core */
+  for (let pass = 0; pass < 2; pass++) {
+    c2.beginPath();
+    for (let i = 0; i < N; i++) {
+      if (gap[i]) continue;
+      const j = (i + 1) % N;
+      c2.moveTo(PX(i), PY(i)); c2.lineTo(PX(j), PY(j));
+    }
+    c2.lineWidth = pass === 0 ? (sm ? 3.2 : 4.0) : (sm ? 1.15 : 1.35);
+    c2.strokeStyle = pass === 0 ? 'rgba(198,157,107,.10)' : 'rgba(236,231,219,.88)';
+    c2.stroke();
+  }
+  for (let ci = 0; ci < REID.cross.length; ci++) {
+    const c = REID.cross[ci];
+    const cx2 = dx + dw / 2 + (c.x - cxm) * sc, cy2 = dy + dh / 2 - (c.y - cym) * sc;
+    c2.beginPath(); c2.arc(cx2, cy2, sm ? 1.6 : 1.9, 0, TAU); c2.fillStyle = 'rgba(198,157,107,.95)'; c2.fill();
+  }
+  c2.restore();
+  /* R_III inset — plays for 2.6 s after the button */
+  const dt3 = S.T - REID.iiiT;
+  if (dt3 >= 0 && dt3 < 2.6) {
+    const u = clamp01(dt3 / 1.1);
+    const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    const s = R3.sig > 0 ? lerp(-0.42, 0.42, ease) : lerp(0.42, -0.42, ease);
+    const boxR = sm ? 22 : 30;
+    c2.fillStyle = 'rgba(10,9,8,.82)';
+    c2.fillRect(dx + dw - boxR * 2.5, dy, boxR * 2.5, boxR * 2.1);
+    hline(c2, dx + dw - boxR * 2.5, dy, dx + dw, dy, HAIRS, 1);
+    drawR3Glyph(c2, dx + dw - boxR * 1.25, dy + boxR * 1.05, boxR, s);
+    tmono(c2, 'R_III', dx + dw - boxR * 2.5 + 4, dy + 9, sm ? 6.2 : 7.0, AMBER, 'left', 0.4);
+  }
+  /* readout lines */
+  let y = dy + dh + (sm ? 10 : 12);
+  tmono(c2, 'CROSSINGS ' + REID.n + '  ·  WRITHE ' + (REID.w < 0 ? '−' : (REID.w > 0 ? '+' : '')) + Math.abs(REID.w), inn.x, y, sm ? 6.6 : 8.0, INK2, 'left', 0.4);
+  y += sm ? 10 : 12;
+  tmono(c2, 'V(t) = t + t³ − t⁴', inn.x, y, sm ? 7.0 : 8.4, BRONZE, 'left', 0.3);
+  /* footer */
+  const fy = p.y + p.h - (sm ? 18 : 6);
+  if (sm) {
+    tmono(c2, 'ONLY THESE THREE MOVES ARE ALLOWED —', inn.x, p.y + p.h - 18, 5.2, INK4, 'left', 0.1);
+    tmono(c2, 'AND V(t) DOES NOT CHANGE.', inn.x, p.y + p.h - 8, 5.2, INK4, 'left', 0.1);
+  } else {
+    tmono(c2, 'ONLY THESE THREE MOVES ARE ALLOWED — AND V(t) DOES NOT CHANGE.', inn.x, fy, 6.8, INK4, 'left', 0.3);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DOM & UI
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal'), srow = $('#srow');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const listenCue = $('#listenCue');
+const inflRange = $('#inflRange'), inflVal = $('#inflVal');
+const pullRange = $('#pullRange'), pullVal = $('#pullVal');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const commonNote = $('#commonNote');
+const actEls = $$('[data-act]');
+
+const CAPS = {
+  hole: {
+    a: '찢지 않고 늘일 수만 있다면, 남는 것은 모양이 아니라 구멍의 수다.',
+    b: '삼각분할된 곡면을 끌어 늘이고 찌그러뜨리고 돌려도 V − E + F = χ는 변하지 않는다. 정이십면체는 12 − 30 + 20 = 2이고, SUBDIVIDE로 삼각형마다 넷으로 나누면 42/120/80 → 162/480/320 → 642/1920/1280이 되어도 χ = 2다. 원환면 12 × 8은 96 − 288 + 192 = 0(구멍 1), 두 손잡이 원환면은 189 − 573 + 382 = −2(구멍 2). PUNCH로 삼각형 하나를 도려내면 F가 1 줄고 χ가 1 줄며 경계 원 b = 1이 생긴다 — 판독은 χ = 2 − 2g − b.',
+    bs: '곡면을 끌어 늘이고 돌려도 χ = V − E + F는 그대로다. 정이십면체 12/30/20 → 세분 42/120/80 → 162/480/320 → 642/1920/1280 (χ = 2) · 원환면 96/288/192 (χ = 0) · 두 손잡이 189/573/382 (χ = −2). PUNCH → F − 1 · χ − 1 · b = 1.'
+  },
+  bend: {
+    a: '곡률을 모두 더하면 구멍의 수가 나오고, 곡률이 움직여도 그 수는 변하지 않는다.',
+    b: '꼭짓점마다 각결손 δ = 2π − Σθ를 계산해 빛으로 그린다: δ > 0은 호박빛, δ < 0은 슬레이트. 정이십면체 1회 세분 42 꼭짓점의 합은 4π = 12.56637. 원환면 24 × 16은 바깥 절반이 +12.3236, 안쪽 절반이 −12.3236으로 정확히 상쇄되어 합이 0이고, 48 × 32에서는 ±12.5058 — 격자를 촘촘히 하면 ±4π에 수렴한다. INFLATE로 부풀리거나 꼭짓점을 끌어 음의 δ를 만들어도 Σδ = 2πχ는 그대로다 — 빚은 저쪽에서 갚는다.',
+    bs: '각결손 δ = 2π − Σθ를 빛으로 그린다: 양은 호박빛, 음은 슬레이트. 구면 42: Σδ = 4π = 12.56637. 원환면 24×16: +12.3236 · −12.3236 → 합 0; 48×32: ±12.5058. 부풀리고 찌그러뜨려도 Σδ = 2πχ 그대로.'
+  },
+  knot: {
+    a: '매듭이 되려면 곡률을 4π보다 더 써야 한다. 평평한 원은 2π로 끝난다.',
+    b: '줄의 빛은 곡률이다. 세잎매듭 3₁의 총곡률 τ는 4.4405π(13.9503) — 펜헬–페리–밀너의 바닥 4π를 11% 웃돈다. 8자매듭 4₁은 6.6104π, 언노트 ○는 2π다. PULL λ 슬라이더는 z를 (1 − λ)만큼 눌러 줄을 평평하게 만든다: τ는 4.4405π → 4.2912π → 4.1492π → 4.0413π → 4.0068π → 4.0000π까지 내려간다. λ = 1에서 세 교차점이 닿으며 TOUCH ×3 · NOT EMBEDDED. 라이데마이스터 곁그림의 R_I(교차점 ±1 · 꼬임 ±1) · R_II(교차점 ±2 · 꼬임 0) · R_III(0 · 0) 어느 것에도 V(t) = t + t³ − t⁴는 변하지 않는다.',
+    bs: '세잎매듭 τ = 4.4405π · 8자매듭 6.6104π · 언노트 2π — 바닥은 4π. PULL λ: 4.4405π → 4.0000π, λ = 1에서 TOUCH ×3 · NOT EMBEDDED. R_I · R_II · R_III 어느 것에도 V(t) = t + t³ − t⁴ 불변.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — Imaginarium 51 《늘여도 변하지 않는 것들 · 구멍, 곡률, 매듭》. 세 막은 각각 "늘여도 변하지 않는 것"을 손으로 만진다: 구멍의 수(V − E + F = χ), 곡률의 총합(Σδ = 2πχ), 그리고 매듭의 곡률 바닥(τ > 4π). ' +
+  '<b>HOLE</b> — 정이십면체(12/30/20) · 원환면 12 × 8(96/288/192) · 두 손잡이 원환면(189/573/382 — 12 × 8 원환면 두 개에서 삼각형 하나씩 도려내고 경계를 맞붙인 것). 끌기: 꼭짓점을 늘이기 / 빈 곳: 기울인 정사영 회전. SUBDIVIDE: 삼각형마다 넷으로 — V′ = V + E, E′ = 2E + 3F, F′ = 4F (최대 세분: 구면 3 · 원환면 2 · 두 손잡이 1). PUNCH: 가장 앞의 삼각형 하나를 도려냄 — F − 1, χ − 1, b = 1. HEAL: 되메우기. 판독 χ = 2 − 2g − b. ' +
+  '<b>BEND</b> — 꼭짓점마다 각결손 δ = 2π − Σθ. 면의 빛과 꼭짓점 점은 δ의 부호(호박빛 +, 슬레이트 −)와 크기. SPHERE 42(정이십면체 1회 세분: V 42 · E 120 · F 80, Σδ = 4π = 12.56637) · TORUS 24 × 16(V 384 · E 1152 · F 768, 합 0 · 양 +12.3236 · 음 −12.3236) · TORUS 48 × 32(V 1,536 · E 4,608 · F 3,072, ±12.5058 → ±4π = ±12.5664에 수렴). INFLATE: z를 0.10–1.00배로 눌러 납작한 데서 둥근 데까지. 끌기: 꼭짓점 찌그러뜨리기(찌그러진 자는 빚을 지고, 이웃이 갚는다) / 빈 곳: 회전. UNPOKE: 되돌리기. ' +
+  '<b>KNOT</b> — 세잎매듭(3₁): x = sin t + 2 sin 2t, y = cos t − 2 cos 2t, z = −sin 3t · 1,200 표본, 해석적 곡률로 τ = ∮κ ds. τ = 13.9503 = 4.4405π, L = 28.8263, ⟨κ⟩ = 0.48394, c ∈ [0.4254, 1.6052]. 8자매듭(4₁): x = (2 + cos 2t) cos 3t, y = (2 + cos 2t) sin 3t, z = sin 4t — τ = 6.6104π, 교차점 4. 언노트: 반지름 2.0336의 원 — τ = 2π. PULL λ: z → (1 − λ)z. 세잎매듭의 τ는 λ = 0.25 → 4.2912π, 0.50 → 4.1492π, 0.75 → 4.0413π, 0.90 → 4.0068π, 1.00 → 4.0000π. λ = 1에서 교차점의 높이차가 0이 되어 TOUCH · NOT EMBEDDED. REFERENCE: 2π 기준 원. 라이데마이스터 곁그림(세잎매듭 평면 그림): R_I = 고리 하나(n +1 · w +1), R_II = 두 번 스침(n +2 · w 0), R_III = 교차점 위로 미끄러짐(n 0 · w 0) — V(t) = t + t³ − t⁴ 불변. 거울상은 t ↔ 1/t: V(t⁻¹) = t⁻¹ + t⁻³ − t⁻⁴. 8자매듭은 V(t) = V(t⁻¹)인 양손잡이 매듭. ' +
+  '<b>소리</b> — Web Audio 자체 합성, 기본 OFF. SOUND 버튼 또는 첫 캔버스 조작에서 켜진다. HOLE: 꼭짓점을 늘이지면 마른 종이 소리, SUBDIVIDE의 잘게 나뉘는 소리, PUNCH의 낮은 소리. BEND: δ의 부호가 바뀌는 꼭짓점의 아주 작은 톡. KNOT: 곡률에 따라 음높이가 오르는 활 현 소리와 접촉의 톡. ' +
+  '<b>조작</b> — 주 슬라이더: INFLATE(BEND) · PULL λ(KNOT). 1·2·3 막, S 소리, Esc 드로어, 방향키 주 슬라이더. 주소에 ?mode=hole|bend|knot&note=0 을 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshNotes() {
+  const c = CAPS[S.mode];
+  const b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = c.a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = b;
+  if (commonNote) commonNote.innerHTML = COMMON_NOTE;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'hole') {
+    const c = HOLE.cnt;
+    main = compact
+      ? 'V <b>' + c.V + '</b> · E <b>' + c.E + '</b> · F <b>' + c.F + '</b> · χ <b>' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi) + '</b> · b <b>' + c.b + '</b>'
+      : 'EULER · V <b>' + c.V + '</b> · E <b>' + c.E + '</b> · F <b>' + c.F + '</b> · V − E + F = χ <b>' + (c.chi < 0 ? '−' : '') + Math.abs(c.chi) + '</b> · g <b>' + c.g + '</b> · b <b>' + c.b + '</b>';
+    hint = compact ? '꼭짓점: 늘이기 · 빈 곳: 회전' : 'DRAG : 꼭짓점 늘이기 · 빈 곳 : 회전 · SUBDIVIDE · PUNCH';
+  } else if (S.mode === 'bend') {
+    const sumTxt = Math.abs(BEND.sum) < 1e-6 ? '0' : sgn(BEND.sum, 5);
+    const negTxt = BEND.neg < -1e-9 ? '−' + Math.abs(BEND.neg).toFixed(5) : '0.00000';
+    main = compact
+      ? 'Σδ <b>' + sumTxt + '</b> · +<b>' + BEND.pos.toFixed(2) + '</b> / −<b>' + Math.abs(BEND.neg).toFixed(2) + '</b>'
+      : 'GAUSS–BONNET · Σδ <b>' + sumTxt + '</b> · 2πχ <b>' + (Math.abs(BEND.chi) < 0.5 ? '0' : sgn(BEND.chi * TAU, 5)) + '</b> · POS <b>+' + BEND.pos.toFixed(5) + '</b> (' + BEND.nPos + ') · NEG <b>' + negTxt + '</b> (' + BEND.nNeg + ')';
+    hint = compact ? '찌그러뜨리기 · INFLATE' : 'DRAG : 꼭짓점 찌그러뜨리기 · 빈 곳 : 회전 · SLIDER : INFLATE (' + BEND.inflate.toFixed(2) + ')';
+  } else {
+    const ws = knotWritheShown();
+    const wTxt = (KNOT.kind === 'trefoil' && KNOT.contact) ? '—' : (ws.w < 0 ? '−' + Math.abs(ws.w) : (ws.w > 0 ? '+' + ws.w : '0'));
+    main = compact
+      ? 'τ <b>' + KNOT.tauPi.toFixed(4) + 'π</b> · n <b>' + ws.n + '</b> · w <b>' + wTxt + '</b>'
+      : 'KNOT · τ <b>' + KNOT.tauPi.toFixed(4) + 'π</b> · CROSSINGS <b>' + ws.n + '</b> · WRITHE <b>' + wTxt + '</b> · V(t) <b>' + KNOTS[KNOT.kind].vj + '</b>';
+    hint = compact ? '드래그: 회전 · 슬라이더: PULL λ' : 'DRAG : 회전 · SLIDER : PULL λ (' + KNOT.lam.toFixed(2) + ') · R_I · R_II · R_III';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'bend') return { show: true, min: 0, max: 1000, step: 1, v: BEND.inflate, txt: BEND.inflate.toFixed(2), label: 'INFLATE · 부풀리기', aria: '부풀리기 INFLATE' };
+  if (S.mode === 'knot') return { show: true, min: 0, max: 1000, step: 1, v: KNOT.lam, txt: KNOT.lam.toFixed(2), label: 'PULL λ · 평면화', aria: '평면화 PULL λ' };
+  return { show: false };
+}
+function paintMainVal() {
+  const mi = mainInfo(); if (!mi.show) return;
+  if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncSlidersFromState() {
+  const mi = mainInfo();
+  srow.classList.toggle('is-off', !mi.show);
+  if (mi.show) {
+    if (mainRange.min !== String(mi.min)) mainRange.min = String(mi.min);
+    if (mainRange.max !== String(mi.max)) mainRange.max = String(mi.max);
+    if (mainRange.step !== String(mi.step)) mainRange.step = String(mi.step);
+    if (mainSlab.textContent !== mi.label) mainSlab.textContent = mi.label;
+    mainRange.setAttribute('aria-label', mi.aria);
+    mainRange.value = String(Math.round(mi.min + mi.v * (mi.max - mi.min)));
+    mainVal.textContent = mi.txt;
+    setRangeFill(mainRange);
+  }
+  if (inflRange) { inflRange.value = String(Math.round(BEND.inflate * 1000)); if (inflVal) inflVal.textContent = BEND.inflate.toFixed(2); setRangeFill(inflRange); }
+  if (pullRange) { pullRange.value = String(Math.round(KNOT.lam * 1000)); if (pullVal) pullVal.textContent = KNOT.lam.toFixed(2); setRangeFill(pullRange); }
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(function (b) { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note); btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  /* act buttons */
+  const onMap = {
+    'hole:sphere': HOLE.preset === 'sphere', 'hole:torus': HOLE.preset === 'torus', 'hole:double': HOLE.preset === 'double',
+    'bend:sphere': BEND.mesh === 'sphere', 'bend:torus': BEND.mesh === 'torus', 'bend:torus48': BEND.mesh === 'torus48',
+    'knot:trefoil': KNOT.kind === 'trefoil', 'knot:fig8': KNOT.kind === 'fig8', 'knot:unknot': KNOT.kind === 'unknot',
+    'knot:r1': REID.on1, 'knot:r2': REID.on2, 'knot:ref': KNOT.ref
+  };
+  actEls.forEach(function (el) {
+    const a = el.dataset.act;
+    if (a in onMap) { el.classList.toggle('is-on', !!onMap[a]); if (a.indexOf('knot:r') === 0 || a === 'knot:ref' || a.indexOf('hole:') === 0 || a.indexOf('bend:sphere') === 0 || a === 'bend:torus' || a === 'bend:torus48') el.setAttribute('aria-pressed', onMap[a] ? 'true' : 'false'); }
+    if (a === 'knot:r1' || a === 'knot:r2' || a === 'knot:r3') { el.disabled = KNOT.kind !== 'trefoil'; el.classList.toggle('is-dim', KNOT.kind !== 'trefoil'); }
+    if (a === 'hole:heal' || a === 'bend:unpoke') { /* always enabled */ }
+  });
+  syncSlidersFromState();
+  refreshNotes(); hudCache = ''; capCache = '';
+  refreshHud(); paintMainVal(); paintSoundUI();
+  measureUI(); planLayouts();
+}
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function applyMainV(t) {
+  t = clamp01(t);
+  if (S.mode === 'bend') { BEND.inflate = t; bendApply(); bendFull(); BEND.dirty = true; }
+  else if (S.mode === 'knot') { KNOT.lam = t; knotEval(); knotCheckContact(); }
+  S.lastInteract = performance.now();
+  syncSlidersFromState(); hudCache = ''; refreshHud(); paintMainVal();
+}
+function nudgeMain(d) { const mi = mainInfo(); if (!mi.show) return; applyMainV(mi.v + d); }
+
+function doAct(a) {
+  if (!a) return;
+  switch (a) {
+    case 'hole:sphere': holeSetPreset('sphere'); return;
+    case 'hole:torus': holeSetPreset('torus'); return;
+    case 'hole:double': holeSetPreset('double'); return;
+    case 'hole:subdivide': holeSubdivide(); return;
+    case 'hole:punch': holePunch(); return;
+    case 'hole:heal': holeHeal(); return;
+    case 'bend:sphere': bendSetMesh('sphere'); return;
+    case 'bend:torus': bendSetMesh('torus'); return;
+    case 'bend:torus48': bendSetMesh('torus48'); return;
+    case 'bend:unpoke': bendUnpoke(); return;
+    case 'knot:trefoil': knotSetKind('trefoil'); return;
+    case 'knot:fig8': knotSetKind('fig8'); return;
+    case 'knot:unknot': knotSetKind('unknot'); return;
+    case 'knot:r1': if (KNOT.kind !== 'trefoil') { showMsg('R MOVES — TREFOIL DIAGRAM ONLY', 1.5); return; } reidToggleI(); return;
+    case 'knot:r2': if (KNOT.kind !== 'trefoil') { showMsg('R MOVES — TREFOIL DIAGRAM ONLY', 1.5); return; } reidToggleII(); return;
+    case 'knot:r3': if (KNOT.kind !== 'trefoil') { showMsg('R MOVES — TREFOIL DIAGRAM ONLY', 1.5); return; } reidPlayIII(); return;
+    case 'knot:ref': knotSetRef(!KNOT.ref); return;
+    case 'reset:scene': resetScene(); return;
+    case 'reset:all': resetAll(); return;
+  }
+}
+function setMode(m) {
+  if (MODES.indexOf(m) < 0) return;
+  S.mode = m; S.visited[m] = true;
+  if (m === 'hole') HOLE.dirty = true;
+  if (m === 'bend') BEND.dirty = true;
+  if (m === 'knot') KNOT.dirty = true;
+  syncUI(); hudCache = ''; refreshHud();
+}
+function resetHole() { holeBuild('sphere', 0); HOLE.yaw = -0.64; HOLE.pitch = 0.50; HOLE.hover = -1; HOLE.dragV = -1; }
+function resetBend() { bendBuild('sphere'); BEND.inflate = 1; BEND.yaw = -0.58; BEND.pitch = 0.44; BEND.hover = -1; BEND.dragV = -1; bendApply(); bendFull(); }
+function resetKnot() {
+  KNOT.kind = 'trefoil'; KNOT.lam = 0; KNOT.yaw = 0.0; KNOT.pitch = 0.22; KNOT.ref = true;
+  REID.on1 = false; REID.on2 = false; REID.iii = 0; REID.iiiT = -9;
+  reidBuild(); knotEval(); wasContact = false;
+}
+function resetScene() {
+  if (S.mode === 'hole') resetHole();
+  else if (S.mode === 'bend') resetBend();
+  else resetKnot();
+  showMsg('장면 초기화', 1.4); syncUI();
+}
+function resetAll() {
+  resetHole(); resetBend(); resetKnot();
+  S.note = true;
+  if (SND.on) SND.disable();
+  setMode('hole');
+  showMsg('전체 초기화', 1.4); syncUI();
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+
+/* ── canvas pointer ── */
+const PTR = { down: false, id: null, kind: '', lastX: 0, lastY: 0 };
+function canvasPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+let lastStretchT = 0;
+function attachPointer(el) {
+  el.addEventListener('pointerdown', function (e) {
+    if (drawer.classList.contains('is-open')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    const p = canvasPos(e);
+    PTR.down = true; PTR.id = e.pointerId; PTR.lastX = p[0]; PTR.lastY = p[1]; PTR.kind = '';
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    S.tapN++; S.lastInteract = performance.now();
+    if (S.mode === 'hole') {
+      const h = holeHit(p[0], p[1]);
+      if (h >= 0) { PTR.kind = 'vert'; HOLE.dragV = h; HOLE.dirty = true; }
+      else { PTR.kind = 'rot'; }
+    } else if (S.mode === 'bend') {
+      const h = bendHit(p[0], p[1]);
+      if (h >= 0) { PTR.kind = 'vert'; BEND.dragV = h; BEND.dirty = true; }
+      else { PTR.kind = 'rot'; }
+    } else { PTR.kind = 'rot'; }
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', function (e) {
+    const p = canvasPos(e);
+    const dx = p[0] - PTR.lastX, dy = p[1] - PTR.lastY;
+    if (!PTR.down) {
+      /* hover ring */
+      if (S.mode === 'hole') { const h = holeHit(p[0], p[1]); if (h !== HOLE.hover) { HOLE.hover = h; HOLE.dirty = true; } }
+      else if (S.mode === 'bend') { const h = bendHit(p[0], p[1]); if (h !== BEND.hover) { BEND.hover = h; BEND.dirty = true; } }
+      PTR.lastX = p[0]; PTR.lastY = p[1]; return;
+    }
+    const pr = L.plate, kx = pr.w / PL_W;
+    if (S.mode === 'hole') {
+      if (PTR.kind === 'vert' && HOLE.dragV >= 0) {
+        const m = rotMat(HOLE.yaw, HOLE.pitch);
+        const cdx = (dx / kx) / HOLE.scale, cdy = -(dy / kx) / HOLE.scale;
+        const w = rotApplyInv(m, cdx, cdy, 0);
+        const v = HOLE.mesh.V[HOLE.dragV];
+        v[0] += w[0]; v[1] += w[1]; v[2] += w[2];
+        HOLE.dirty = true;
+        if (S.T - lastStretchT > 0.28) { SND.stretch(0.02, 700 + Math.random() * 300, 1600 + Math.random() * 500, 0.45); lastStretchT = S.T; }
+      } else if (PTR.kind === 'rot') {
+        HOLE.yaw += dx * 0.0085; HOLE.pitch = clamp(HOLE.pitch + dy * 0.0085, -1.35, 1.35);
+        HOLE.dirty = true;
+      }
+    } else if (S.mode === 'bend') {
+      if (PTR.kind === 'vert' && BEND.dragV >= 0) {
+        const v = BEND.dragV;
+        const m = rotMat(BEND.yaw, BEND.pitch);
+        const cdx = (dx / kx) / BEND.scale, cdy = -(dy / kx) / BEND.scale;
+        const w = rotApplyInv(m, cdx, cdy, 0);
+        /* watch sign flips of δ near the moved vertex */
+        const before = [];
+        const aff0 = new Set([v]); const fl0 = BEND.vfaces[v];
+        for (let k = 0; k < fl0.length; k++) { const f = BEND.faces[fl0[k]]; aff0.add(f[0]); aff0.add(f[1]); aff0.add(f[2]); }
+        aff0.forEach(function (x) { before.push([x, BEND.delta[x] > 0 ? 1 : (BEND.delta[x] < -1e-9 ? -1 : 0)]); });
+        BEND.off[v * 3] += w[0]; BEND.off[v * 3 + 1] += w[1]; BEND.off[v * 3 + 2] += w[2];
+        BEND.P[v * 3] = BEND.base.V[v][0] + BEND.off[v * 3];
+        BEND.P[v * 3 + 1] = BEND.base.V[v][1] + BEND.off[v * 3 + 1];
+        BEND.P[v * 3 + 2] = BEND.base.V[v][2] * (0.10 + 0.90 * BEND.inflate) + BEND.off[v * 3 + 2];
+        bendAround(v);
+        let flipped = 0;
+        for (let k = 0; k < before.length; k++) { const x = before[k][0], s0 = before[k][1], s1 = BEND.delta[x] > 0 ? 1 : (BEND.delta[x] < -1e-9 ? -1 : 0); if (s0 !== s1) flipped++; }
+        if (flipped) SND.tick(0.018, 520 + Math.random() * 180, 0.045);
+        BEND.dirty = true;
+      } else if (PTR.kind === 'rot') {
+        BEND.yaw += dx * 0.0085; BEND.pitch = clamp(BEND.pitch + dy * 0.0085, -1.35, 1.35);
+        BEND.dirty = true;
+      }
+    } else {
+      KNOT.yaw = clamp(KNOT.yaw + dx * 0.0065, -0.70, 0.70);
+      KNOT.pitch = clamp(KNOT.pitch + dy * 0.0065, -0.44, 0.44);
+      KNOT.dirty = true;
+    }
+    PTR.lastX = p[0]; PTR.lastY = p[1];
+  });
+  function endPtr(e) {
+    if (!PTR.down) return;
+    if (S.mode === 'hole' && HOLE.dragV >= 0) { HOLE.dragV = -1; HOLE.dirty = true; }
+    if (S.mode === 'bend' && BEND.dragV >= 0) { BEND.dragV = -1; BEND.dirty = true; }
+    if (S.mode === 'knot') { KNOT.dirty = true; }
+    PTR.down = false; PTR.id = null; PTR.kind = '';
+  }
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', function () { PTR.down = false; PTR.id = null; PTR.kind = ''; HOLE.dragV = -1; BEND.dragV = -1; });
+
+/* ── events ── */
+tabs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+btnNote.addEventListener('click', function () { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', function () { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', function () { SND.enable(); SND.unlock(); paintSoundUI(); });
+btnDrawer.addEventListener('click', function () { openDrawer(!drawer.classList.contains('is-open')); });
+btnCloseDrawer.addEventListener('click', function () { openDrawer(false); });
+scrim.addEventListener('click', function () { openDrawer(false); });
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', function () { resetScene(); });
+btnResetAll.addEventListener('click', function () { resetAll(); });
+actEls.forEach(function (el) { el.addEventListener('click', function () { doAct(el.dataset.act); }); });
+mainRange.addEventListener('input', function () { applyMainV((+mainRange.value) / 1000); });
+if (inflRange) inflRange.addEventListener('input', function () { if (S.mode !== 'bend') return; applyMainV((+inflRange.value) / 1000); });
+if (pullRange) pullRange.addEventListener('input', function () { if (S.mode !== 'knot') return; applyMainV((+pullRange.value) / 1000); });
+window.addEventListener('wheel', function (e) {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  const mi = mainInfo(); if (!mi.show) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  applyMainV(mi.v + dir * 0.04);
+}, { passive: false });
+window.addEventListener('keydown', function (e) {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('hole');
+  else if (e.key === '2') setMode('bend');
+  else if (e.key === '3') setMode('knot');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const mi = mainInfo(); if (!mi.show) return;
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    applyMainV(mi.v + (up ? 1 : -1) / Math.max(1, mi.max - mi.min)); S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout / background ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+}
+function buildBg() {
+  const bw = cv.width, bh = cv.height;
+  bgCv = document.createElement('canvas'); bgCv.width = bw; bgCv.height = bh;
+  const g = bgCv.getContext('2d');
+  const grad = g.createRadialGradient(bw * 0.5, bh * 0.44, 0, bw * 0.5, bh * 0.44, Math.max(bw, bh) * 0.72);
+  grad.addColorStop(0, '#131211'); grad.addColorStop(0.54, '#0C0B09'); grad.addColorStop(1, '#0A0908');
+  g.fillStyle = grad; g.fillRect(0, 0, bw, bh);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function resize() {
+  sizeCanvas();
+  measureUI(); planLayouts();
+  bgKey = '';
+  HOLE.dirty = true; BEND.dirty = true; KNOT.dirty = true;
+  PLATE.key = '';
+  syncUI();
+}
+
+/* ── plate cache ── */
+const PLATE = { cv: null, key: '' };
+function renderPlateToCanvas(pr) {
+  const cw = Math.max(2, Math.round(pr.w * S.dpr)), ch = Math.max(2, Math.round(pr.h * S.dpr));
+  if (!PLATE.cv) PLATE.cv = document.createElement('canvas');
+  if (PLATE.cv.width !== cw || PLATE.cv.height !== ch) { PLATE.cv.width = cw; PLATE.cv.height = ch; }
+  const g = PLATE.cv.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch);
+  g.setTransform(cw / PL_W, 0, 0, ch / PL_H, 0, 0);
+  if (S.mode === 'hole') renderHolePlate(g, pr);
+  else if (S.mode === 'bend') renderBendPlate(g, pr);
+  else renderKnotPlate(g, pr);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+}
+function drawScene(ctx) {
+  const pr = L.plate; if (!pr) return;
+  const key = S.mode + '|' + pr.x.toFixed(1) + '|' + pr.y.toFixed(1) + '|' + pr.w.toFixed(1) + '|' + pr.h.toFixed(1) + '|' + S.dpr;
+  let dirty = false;
+  if (PLATE.key !== key) { PLATE.key = key; dirty = true; }
+  if (S.mode === 'hole') { if (HOLE.dirty) dirty = true; }
+  else if (S.mode === 'bend') { if (BEND.dirty) dirty = true; }
+  else { if (KNOT.dirty) dirty = true; if (S.T - KNOT.pulseT < 2.4) dirty = true; }
+  if (dirty) {
+    renderPlateToCanvas(pr);
+    HOLE.dirty = false; BEND.dirty = false; KNOT.dirty = false;
+  }
+  ctx.drawImage(PLATE.cv, pr.x, pr.y, pr.w, pr.h);
+  ctx.strokeStyle = 'rgba(236,231,219,.13)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(pr.x) + 0.5, Math.round(pr.y) + 0.5, Math.round(pr.w) - 1, Math.round(pr.h) - 1);
+  if (S.mode === 'hole') drawHoleCaption(ctx, pr);
+  else if (S.mode === 'bend') drawBendCaption(ctx, pr);
+  else drawKnotCaption(ctx, pr);
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+  if (!L.valid) planLayouts();
+  if (!bgCv || bgKey !== S.w + 'x' + S.h + 'x' + S.dpr) buildBg();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  drawScene(ctx);
+  paintPanel(ctx, L.p1); paintPanel(ctx, L.p2);
+  drawMsg(ctx);
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+cv = document.getElementById('stage');
+ctx = cv.getContext('2d');
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.note === false) S.note = false;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+S.startedAt = performance.now();
+sizeCanvas();
+holeBuild('sphere', 0);
+bendBuild('sphere');
+reidBuild();
+knotEval();
+attachPointer(cv);
+measureUI(); planLayouts(); syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(function () { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', function () { resize(); });
+window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = function (r) { return r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null; };
+  let dmin = 1e9, dmax = -1e9;
+  for (let i = 0; i < BEND.delta.length; i++) { const v = BEND.delta[i]; if (v < dmin) dmin = v; if (v > dmax) dmax = v; }
+  return {
+    mode: S.mode, note: S.note, T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    layout: { valid: L.valid, wide: L.wide, main: rect(L.main), p1: rect(L.p1), p2: rect(L.p2), plate: rect(L.plate) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    hole: { preset: HOLE.preset, level: HOLE.level, maxLevel: HOLE_MAX[HOLE.preset], V: HOLE.cnt.V, E: HOLE.cnt.E, F: HOLE.cnt.F, chi: HOLE.cnt.chi, g: HOLE.cnt.g, b: HOLE.cnt.b, yaw: +HOLE.yaw.toFixed(4), pitch: +HOLE.pitch.toFixed(4), table: HOLE_TABLE[HOLE.preset] },
+    bend: { mesh: BEND.mesh, inflate: +BEND.inflate.toFixed(4), V: BEND.base.V.length, E: BEND.edges.length, F: BEND.faces.length, chi: BEND.chi, sum: +BEND.sum.toFixed(8), pos: +BEND.pos.toFixed(5), neg: +BEND.neg.toFixed(5), nPos: BEND.nPos, nNeg: BEND.nNeg, nZero: BEND.nZero, min: +dmin.toFixed(5), max: +dmax.toFixed(5), maxAbs: +BEND.maxAbs.toFixed(5) },
+    knot: { kind: KNOT.kind, lam: +KNOT.lam.toFixed(4), tau: +KNOT.tau.toFixed(5), tauPi: +KNOT.tauPi.toFixed(5), L: +KNOT.L.toFixed(4), meanK: +KNOT.meanK.toFixed(5), cmin: +KNOT.cmin.toFixed(4), cmax: +KNOT.cmax.toFixed(4), kmin: +KNOT.kmin.toFixed(5), kmax: +KNOT.kmax.toFixed(5), nCross: KNOT.nCross, writhe: KNOT.writhe, contact: KNOT.contact, ref: KNOT.ref, yaw: +KNOT.yaw.toFixed(4), pitch: +KNOT.pitch.toFixed(4) },
+    reid: { on1: REID.on1, on2: REID.on2, iii: REID.iii, n: REID.n, w: REID.w, cross: REID.cross.map(function (c) { return { x: +c.x.toFixed(3), y: +c.y.toFixed(3), dz: +c.dz.toFixed(3), sg: c.sg }; }) },
+    msg: S.msgT > 0 ? S.msg : '',
+    sound: SND.describe()
+  };
+}
+window.__G51 = {
+  S: S, L: L, HOLE: HOLE, BEND: BEND, KNOT: KNOT, REID: REID, SND: SND, PTR: PTR,
+  getState: getState, setMode: setMode, applyMainV: applyMainV, nudgeMain: nudgeMain, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll,
+  holeSetPreset: holeSetPreset, holeSubdivide: holeSubdivide, holePunch: holePunch, holeHeal: holeHeal, holeHit: holeHit, holeBuild: holeBuild, holeProjectVerts: holeProjectVerts,
+  bendSetMesh: bendSetMesh, bendSetInflate: bendSetInflate, bendUnpoke: bendUnpoke, bendHit: bendHit, bendBuild: bendBuild, bendFull: bendFull, bendProjectVerts: bendProjectVerts,
+  knotSetKind: knotSetKind, knotSetLam: knotSetLam, knotSetRef: knotSetRef,
+  reidToggleI: reidToggleI, reidToggleII: reidToggleII, reidPlayIII: reidPlayIII, reidBuild: reidBuild, findCrossings: findCrossings,
+  doAct: doAct, HOLE_TABLE: HOLE_TABLE, KNOTS: KNOTS
+};
+})();
+
+</script>
+</body>
+</html>
