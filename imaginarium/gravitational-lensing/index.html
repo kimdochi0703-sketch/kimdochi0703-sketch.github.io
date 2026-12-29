@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>45 · 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 45 · 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 (Gravitational Lensing) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 질점 렌즈 뒤의 별이 아인슈타인 고리로 둘러싸이는 EINSTEIN RING, 타원 퍼텐셜이 확장된 은하를 1 · 3 · 5중상과 거대한 빛의 호로 찢는 CAUSTICS &amp; ARCS, 보이지 않는 어두운 천체가 별의 밝기를 종 모양으로 솟구치게 하는 MICROLENSING 세 무대.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/gravitational-lensing/">
+<meta property="og:title" content="45 · 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="정확히 겹칠 때 열리는 빛의 고리(아인슈타인 고리), 길게 찢어진 은하의 호(코우스틱과 임계 곡선), 보이지 않는 별이 지나갈 때의 종 모양 광도 곡선(중력 마이크로렌징) — 세 개의 무대.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/gravitational-lensing/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="45 · 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="아인슈타인 고리 · 코우스틱과 거대한 호 · 파친스키 광도 곡선 — 중력이 휘어 놓은 밤하늘, 세 개의 무대.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/gravitational-lensing/#page", "url": "https://studio-ezy.com/imaginarium/gravitational-lensing/", "name": "45 · 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 45 · Gravitational Lensing — an interactive work by Lee Ji Hwan. EINSTEIN RING: a point mass M bends the light of a background star by the lens equation β = θ − θ_E²/θ; its two images θ± = ½(β ± √(β² + 4θ_E²)) sweep together into a complete Einstein ring as β → 0. Dragging the stage moves the source β, the main slider sets the Einstein radius θ_E (mass M). Panels: RAY BENDING (deflection α = 4GM/c²b, Schwarzschild and Einstein radius diagram) and IMAGE MAGNIFICATION (μ+, μ− and the total μ_tot = (u²+2)/(u√(u²+4)) curve). CAUSTICS & ARCS: an extended, inclined galaxy behind an elliptical potential ψ = ½θ_E² ln(qx² + y²/q + s²). The image plane is rendered by inverse ray-shooting (surface brightness is conserved); crossing the diamond caustic and the radial caustic in the source plane changes the image count 1 ↔ 3 ↔ 5 and tears giant arcs along the critical curve. Panels: SOURCE vs IMAGE PLANE (caustics beside the critical curve) and MULTIPLICITY & FLUX. MICROLENSING: an invisible dark object crossing the line of sight makes the unresolved images brighten as the symmetric Paczyński curve A(u) = (u²+2)/(u√(u²+4)) with u(t) = √(u₀² + ((t−t₀)/t_E)²). The main slider is u₀; a planet companion (binary lens) adds sharp caustic spikes to the light curve. Panels: PACZYŃSKI LIGHT CURVE and IMPACT TRAJECTORY. WebGL2 renderer and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 45 — 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 / GRAVITATIONAL LENSING
+   (UI 셸은 34~44번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 45 · Gravitational Lensing additions (nothing above this line is changed from the 34–44 shell) ── */
+#timeSeg button, #binSeg button{ font-family:var(--serif); letter-spacing:.05em; font-size:12px; }
+#timeSeg button span, #binSeg button span{ font-family:var(--sans); font-size:8.2px; letter-spacing:.01em; margin-top:5px; }
+#timeSeg button.is-on::after, #binSeg button.is-on::after{ left:12%; right:12%; }
+.seg2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--hair); border-radius:0; margin-top:6px; }
+.seg2 button{ position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em; cursor:pointer; touch-action:manipulation; white-space:nowrap; transition:color .3s var(--ease); }
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:12%; right:12%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="ring"] .dsec[data-for="caustics"],
+body[data-mode="ring"] .dsec[data-for="micro"],
+body[data-mode="caustics"] .dsec[data-for="ring"],
+body[data-mode="caustics"] .dsec[data-for="micro"],
+body[data-mode="micro"] .dsec[data-for="ring"],
+body[data-mode="micro"] .dsec[data-for="caustics"]{ display:none; }
+
+/* binary-lens-only row inside the MICROLENSING section */
+body[data-bin="0"] #rowQP{ opacity:.42; }
+body[data-bin="0"] #btnSpike{ opacity:.55; }
+
+.srow.is-idle{ opacity:.42; }
+
+@media (max-width: 430px){
+  .brandmeta .sub{ font-size:6.2px; letter-spacing:0; }
+  #modeTabs .shape .sn{ font-size:9.2px; letter-spacing:.01em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:8.2px; letter-spacing:0; }
+  #modeTabs .shape .sm{ font-size:6.0px; letter-spacing:-.04em; }
+}
+</style>
+</head>
+<body data-mode="ring" data-bin="0">
+<canvas id="stage" aria-label="IMAGINARIUM 45 — 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">45 · 중력 렌즈 · GRAVITATIONAL LENSING</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="ring" aria-selected="true"><span class="sn">EINSTEIN RING</span><span class="sm">점질량 렌즈 · 아인슈타인 고리</span></button>
+      <button class="shape" type="button" role="tab" data-mode="caustics" aria-selected="false"><span class="sn">CAUSTICS &amp; ARCS</span><span class="sm">확장 광원 · 임계 곡선</span></button>
+      <button class="shape" type="button" role="tab" data-mode="micro" aria-selected="false"><span class="sn">MICROLENSING</span><span class="sm">파친스키 광도 곡선</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">θ_E · 아인슈타인 반지름</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="아인슈타인 반지름 θ_E">
+        <output id="mainVal" class="val" for="mainRange">0.90″</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="ring">
+      <h3>배경 별 · SOURCE β <span class="unit">β · φ</span><span class="sub">무대로 끌어도 움직인다</span></h3>
+      <div class="crow">
+        <span class="clab">β</span>
+        <input id="betaRange" class="rng" type="range" min="0" max="100" step="1" value="28" aria-label="배경 별 거리 β">
+        <span class="cval" id="betaVal">0.42″</span>
+      </div>
+      <div class="crow">
+        <span class="clab">φ</span>
+        <input id="phiRange" class="rng cool" type="range" min="0" max="360" step="1" value="24" aria-label="배경 별 방위각 φ">
+        <span class="cval" id="phiVal">24°</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnAlign" class="tbtn" type="button">정렬 · β → 0</button>
+        <button id="btnSplit" class="tbtn" type="button">분리 · β = θ_E</button>
+      </div>
+      <p class="dnote" id="ringNote"></p>
+    </section>
+
+    <section class="dsec" data-for="caustics">
+      <h3>타원 퍼텐셜 · ELLIPTICAL LENS <span class="unit">q · s</span><span class="sub">ψ = ½θ_E² ln(qx² + y²/q + s²)</span></h3>
+      <div class="crow">
+        <span class="clab">φ</span>
+        <input id="cphiRange" class="rng cool" type="range" min="0" max="360" step="1" value="25" aria-label="은하 방위각 φ">
+        <span class="cval" id="cphiVal">25°</span>
+      </div>
+      <div class="crow">
+        <span class="clab">q</span>
+        <input id="qRange" class="rng" type="range" min="0" max="100" step="1" value="11" aria-label="타원율 q">
+        <span class="cval" id="qVal">0.70</span>
+      </div>
+      <div class="crow">
+        <span class="clab">s</span>
+        <input id="coreRange" class="rng" type="range" min="0" max="100" step="1" value="100" aria-label="코어 반지름 s">
+        <span class="cval" id="coreVal">0.34</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnCenter" class="tbtn" type="button">중심 · β = 0</button>
+        <button id="btnOnCaustic" class="tbtn" type="button">코우스틱 위 · ON CAUSTIC</button>
+      </div>
+      <p class="dnote" id="caNote"></p>
+    </section>
+
+    <section class="dsec" data-for="micro">
+      <h3>행성 동반체 · BINARY LENS <span class="unit">q_p · s_p</span><span class="sub">행성의 코우스틱</span></h3>
+      <div class="seg2" id="binSeg" role="group" aria-label="행성 동반체">
+        <button type="button" data-bin="0" class="is-on" aria-pressed="true">단일 렌즈<span>점질량 · 파친스키</span></button>
+        <button type="button" data-bin="1" aria-pressed="false">행성 동반<span>코우스틱 뾰족점</span></button>
+      </div>
+      <div class="crow" id="rowQP">
+        <span class="clab">q_p</span>
+        <input id="qpRange" class="rng" type="range" min="0" max="100" step="1" value="50" aria-label="행성 질량비 q_p">
+        <span class="cval" id="qpVal">0.010</span>
+      </div>
+      <div class="btnrow">
+        <button id="btnSpike" class="tbtn" type="button">코우스틱 통과 · u₀ = 0.35</button>
+      </div>
+      <p class="dnote" id="binNote"></p>
+    </section>
+
+    <section class="dsec" data-for="micro">
+      <h3>아인슈타인 교차 시간 · t_E <span class="unit">t_E</span><span class="sub">5 – 60 d</span></h3>
+      <div class="crow">
+        <span class="clab">t_E</span>
+        <input id="teRange" class="rng cool" type="range" min="5" max="60" step="1" value="18" aria-label="아인슈타인 교차 시간 t_E">
+        <span class="cval" id="teVal">18 d</span>
+      </div>
+      <p class="dnote" id="teNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO SWEEP</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 진행</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 무대의 값(θ_E · β · 은하 · u₀ · t_E)을 처음 자리로 되돌리고 자동 진행을 켠다. 전체 초기화는 시간 배율·해설·행성 동반까지 되돌리고 EINSTEIN RING 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 45 — 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 / GRAVITATIONAL LENSING
+   세 개의 무대 —
+   · EINSTEIN RING — 질점 렌즈(아인슈타인 반지름 θ_E = √(4GM/c² · D_LS/(D_L D_S)), 질량 M) 뒤를
+                    배경 별이 지나간다. 렌즈 방정식 β = θ − θ_E²/θ 의 두 해
+                    θ± = ½(β ± √(β² + 4θ_E²)) 가 상아빛 두 상을 만들고, β → 0 으로 정렬하면
+                    두 상이 둘레를 감아 완전한 아인슈타인 고리가 된다. 배율은
+                    μ± = ½[(u²+2)/(u√(u²+4)) ± 1],  μ_tot = (u²+2)/(u√(u²+4)),  u = β/θ_E.
+                    무대를 끌면 배경 별 β 가 움직이고, 주 슬라이더는 θ_E(질량 M)다.
+                    패널: RAY BENDING(광선 편향각 α = 4GM/c²b · 슈바르츠실트 반지름 r_s = 2GM/c² 도해) ·
+                          IMAGE MAGNIFICATION(μ+, μ− 와 총 배율 μ_tot(u) 실시간 곡선).
+   · CAUSTICS & ARCS — 배경이 점이 아니라 기울어진 확장 은하 원반이고, 앞쪽 렌즈가 타원 퍼텐셜
+                    ψ = ½θ_E² ln(qx² + y²/q + s²) 일 때. 편향각 α = (θ_E² q x, θ_E² y/q)/D,
+                    D = qx² + y²/q + s², 렌즈 방정식 β = θ − α(θ).
+                    광원 평면의 다이아몬드형(아스트로이드) 코우스틱과 안쪽 라디얼 코우스틱을 가로지를
+                    때마다 상의 수가 1 ↔ 3 ↔ 5 로 바뀌고(가운데 코어 상 포함 5중상 — 바깥 네 상이
+                    아인슈타인 십자가), 임계 곡선을 따라 거대한 빛의 호가 찢어진다.
+                    상 평면은 역광선 사격(표면 밝기 보존)으로 픽셀마다 β(θ) 를 풀어(S(β(θ))) 그린다.
+                    무대를 클릭/끌면 은하의 위치 β 가 옮겨간다. 패널: SOURCE vs IMAGE PLANE ·
+                    MULTIPLICITY & FLUX(상 개수 1 · 3 · 5 와 플럭스 증폭 μ_ext).
+   · MICROLENSING — 보이지 않는 어두운 천체(떠돌이 별/행성)가 시선 앞을 지나갈 때. 두 상은 망원경에
+                    분해되지 않지만 배경 별의 전체 밝기는 u(t) = √(u₀² + ((t−t₀)/t_E)²) 를 따라
+                    A(u) = (u²+2)/(u√(u²+4)) 의 완벽히 대칭인 종 모양으로 솟구친다 — 중력 마이크로렌징.
+                    주 슬라이더는 최소 접근 거리 u₀. 드로어에서 행성 동반체(binary lens: 질량비 q_p,
+                    거리 s_p = 1.25, 방위 φ_p = 51°)를 켜면, 궤적이 행성의 코우스틱을 가로지를 때
+                    광도 곡선에 날짜 몇 시간 폭의 날카로운 뾰족점이 솟는다(binary lens equation 을
+                    복소 뉴턴법으로 풀어 Σ 1/|det J| 를 계산).
+                    패널: PACZYŃSKI LIGHT CURVE · IMPACT TRAJECTORY.
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점 + 상 평면 텍스처) 렌더러와 같은 계산·같은 화면의
+   풀해상도 Canvas2D 폴백. 소리는 Web Audio 자체 합성.
+   ══════════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '' };
+function sup(n) { let s = ''; const t = String(n); for (let i = 0; i < t.length; i++) s += (SUP[t[i]] != null ? SUP[t[i]] : t[i]); return s; }
+/* 3.67×10⁻³ */
+function sci(v, d) {
+  if (!isFinite(v)) return '—';
+  if (v === 0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(v)));
+  const m = v / Math.pow(10, e);
+  return m.toFixed(d == null ? 2 : d) + '×10' + sup(e);
+}
+/* plain fixed for ordinary numbers, scientific once they run past 10⁴ */
+function fmt(v, d) {
+  if (!isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e4 || (a > 0 && a < 1e-3)) return sci(v, 2);
+  return v.toFixed(d == null ? 2 : d);
+}
+
+const MODES = ['ring', 'caustics', 'micro'];
+const SPEED_MAX = 2.0;
+const SWEEP_PERIOD = 26.0;           // one full out-and-back sweep (or one microlensing loop), seconds × 1/timeScale
+
+/* ── physical constants & the fiducial lens geometry (D_L 1.0 Gpc · D_S 2.0 Gpc · D_LS 1.0 Gpc) ── */
+const C_LIGHT = 2.99792458e8, G_NEWTON = 6.67430e-11, M_SUN = 1.98847e30;
+const ARCSEC = 4.84813681109536e-6, AU_M = 1.495978707e11, KPC_M = 3.0856775814913673e19;
+const GPC_M = 3.0856775814913673e25;
+const D_L = 1.0 * GPC_M, D_S = 2.0 * GPC_M, D_LS = 1.0 * GPC_M;
+
+/* ── EINSTEIN RING ── */
+const TH_MIN = 0.30, TH_MAX = 1.50, TH_DEF = 0.90;       // Einstein radius θ_E (arcsec)
+const RB_MAX = 1.50, RB_DEF = 0.42;                      // source offset β (arcsec)
+const RPHI_DEF = 24;                                     // source angle φ (deg)
+const VIEW_RING = 2.2;                                   // stage half-width (arcsec)
+const NSTAR = 300;                                       // background field stars
+
+/* ── CAUSTICS & ARCS ── */
+const Q_MIN = 0.68, Q_MAX = 0.86, Q_DEF = 0.70;          // ellipticity q
+const S_MIN = 0.24, S_MAX = 0.34, S_DEF = 0.34;          // core radius s (in θ_E)
+const CB_MAX = 1.40, CB_DEF = 0.26;                      // source galaxy distance β (in θ_E)
+const CPHI_DEF = 25;                                     // source angle φ (deg)
+const EXT_CA = 2.0;                                      // stage half-width (in θ_E)
+const CA_NPHI = 240;                                     // samples on each critical curve / caustic
+/* the source galaxy: an inclined exponential disk + a small bulge, in θ_E units */
+const GAL_RD = 0.10, GAL_RB = 0.05, GAL_BQ = 0.62, GAL_PA = -35 * DEG, GAL_CUT = 0.46;
+const GAL_CORE = 0.55;
+
+/* ── MICROLENSING ── */
+const U0_MIN = 0.05, U0_MAX = 1.50, U0_DEF = 0.35;       // minimum impact parameter u₀
+const TE_MIN = 5, TE_MAX = 60, TE_DEF = 18;              // Einstein crossing time t_E (days)
+const QP_MIN = 0.002, QP_MAX = 0.05, QP_DEF = 0.010;     // planet mass ratio q_p
+const SP_PLANET = 1.25, PHIP_PLANET = 51 * DEG;          // planet separation s_p and angle φ_p (fixed)
+const VIEW_MICRO = 2.6;                                  // stage half-width (in θ_E)
+const TAU_MAX = 2.6;                                     // light-curve half-range in t_E
+const LC_N0 = 241;                                       // coarse light-curve samples
+
+const S = {
+  mode: 'ring',
+  timeScale: 1, flow: true, note: true,
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null,
+  msg: '', msgT: 0,
+  /* EINSTEIN RING */
+  thetaE: TH_DEF, beta: RB_DEF, phi: RPHI_DEF * DEG,
+  /* CAUSTICS & ARCS */
+  q: Q_DEF, core: S_DEF, betaC: CB_DEF, phiC: CPHI_DEF * DEG,
+  /* MICROLENSING */
+  u0: U0_DEF, tE: TE_DEF, bin: false, qp: QP_DEF, tau: -1.8,
+  /* auto sweep: a single phase; its meaning depends on the mode */
+  sweepPh: 0.25,
+  dragId: 0, dragX0: 0, dragY0: 0, dragB0: 0, dragP0: 0, dragU0: 0, dragT0: 0
+};
+
+/* ═══════════════ lensing scales ═══════════════ */
+function lensMassSun(thetaE_arcsec) {          // point-mass M from θ_E: M = θ_E² c² D_L D_S / (4G D_LS)
+  const th = thetaE_arcsec * ARCSEC;
+  return th * th * C_LIGHT * C_LIGHT * D_L * D_S / (4 * G_NEWTON * D_LS) / M_SUN;
+}
+function schwRadiusM(M_kg) { return 2 * G_NEWTON * M_kg / (C_LIGHT * C_LIGHT); }
+function deflectionAngle(M_kg, b_m) { return 4 * G_NEWTON * M_kg / (C_LIGHT * C_LIGHT * b_m); }
+
+/* ═══════════════ EINSTEIN RING — point-mass lens ═══════════════
+   u = β/θ_E.  θ± = ½(β ± √(β²+4θ_E²)).  μ± = ½[(u²+2)/(u√(u²+4)) ± 1]. */
+function pointLensU(u) {
+  u = Math.abs(u);
+  if (u < 1e-7) u = 1e-7;
+  const r = Math.sqrt(u * u + 4);
+  const muTot = (u * u + 2) / (u * r);
+  const muP = 0.5 * (muTot + 1), muM = 0.5 * (muTot - 1);
+  const disc = Math.sqrt(u * u + 4);
+  const tP = 0.5 * (u + disc), tM = 0.5 * (u - disc);      // in θ_E units; tM < 0
+  return { u: u, muTot: muTot, muP: muP, muM: muM, tP: tP, tM: tM };
+}
+function ringVals() {
+  const th = S.thetaE, b = S.beta, ph = S.phi;
+  const bx = b * Math.cos(ph), by = b * Math.sin(ph);
+  const u = b / th;
+  const L = pointLensU(u);
+  return {
+    bx: bx, by: by, u: u,
+    thetaP: L.tP * th, thetaM: L.tM * th,                 // arcsec, θ− negative
+    muP: L.muP, muM: L.muM, muTot: L.muTot
+  };
+}
+/* deterministic star field in the source plane (fixed across the session) */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const STARS = (() => {
+  const rnd = mulberry32(45017), arr = [];
+  for (let i = 0; i < NSTAR; i++) {
+    const x = (rnd() * 2 - 1) * VIEW_RING * 0.985, y = (rnd() * 2 - 1) * VIEW_RING * 0.985;
+    const f = 0.22 + rnd() * rnd() * 1.45;                 // intrinsic flux
+    const c = rnd();
+    arr.push({ x: x, y: y, f: f, c: c });
+  }
+  return arr;
+})();
+
+/* ═══════════════ CAUSTICS & ARCS — elliptical cored potential ═══════════════
+   ψ = ½ θ_E² ln(qx² + y²/q + s²)  →  α = (q x, y/q) / D,  D = qx² + y²/q + s²   (θ_E = 1) */
+const CA = {
+  geomOK: false, geomKey: '',
+  critO: new Float32Array(CA_NPHI * 2), critI: new Float32Array(CA_NPHI * 2),
+  cauO: new Float32Array(CA_NPHI * 2), cauI: new Float32Array(CA_NPHI * 2),
+  rim: new Float64Array(CA_NPHI),                       // |caustic(φ)| of the astroid
+  betaX: 0, betaY: 0,
+  images: [], nImg: 0, muAbs: 0, muSigned: 0, muMax: 0, muExt: 1,
+  Fsrc: 0, dirty: true
+};
+function caAlpha(x, y, q, s) { const D = q * x * x + y * y / q + s * s; return [q * x / D, (y / q) / D]; }
+function caBeta(x, y, q, s) { const D = q * x * x + y * y / q + s * s; return [x - q * x / D, y - (y / q) / D]; }
+function caJac(x, y, q, s) {
+  const D = q * x * x + y * y / q + s * s, D2 = D * D;
+  const a11 = 1 - q * (s * s + y * y / q - q * x * x) / D2;
+  const a12 = 2 * x * y / D2;
+  const a22 = 1 - (1 / q) * (q * x * x + s * s - y * y / q) / D2;
+  return [a11, a12, a22];
+}
+function caDet(x, y, q, s) { const J = caJac(x, y, q, s); return J[0] * J[2] - J[1] * J[1]; }
+
+function caRoot(bx, by, q, s, x0, y0) {
+  let x = x0, y = y0;
+  for (let it = 0; it < 30; it++) {
+    const D = q * x * x + y * y / q + s * s;
+    if (D < 1e-8) return null;
+    const fx = x - q * x / D - bx, fy = y - (y / q) / D - by;
+    const J = caJac(x, y, q, s);
+    const det = J[0] * J[2] - J[1] * J[1];
+    if (Math.abs(det) < 1e-13) return null;
+    const dx = (-fx * J[2] + fy * J[1]) / det;
+    const dy = (-fy * J[0] + fx * J[1]) / det;
+    x += dx; y += dy;
+    if (dx * dx + dy * dy < 1e-22) break;
+  }
+  const D = q * x * x + y * y / q + s * s;
+  const fx = x - q * x / D - bx, fy = y - (y / q) / D - by;
+  if (fx * fx + fy * fy > 1e-11) return null;
+  return [x, y];
+}
+
+/* critical curves & caustics: along 240 rays from the centre, find where det A changes sign */
+function rebuildCausticGeom() {
+  const q = S.q, s = S.core, NP = CA_NPHI;
+  const r0 = 0.02, r1 = 2.8, NR = 620;
+  for (let i = 0; i < NP; i++) {
+    const a = TAU * i / NP, ca = Math.cos(a), sa = Math.sin(a);
+    const hits = [];
+    let prev = caDet(r0 * ca, r0 * sa, q, s);
+    for (let k = 1; k <= NR; k++) {
+      const r = r0 + (r1 - r0) * k / NR;
+      const v = caDet(r * ca, r * sa, q, s);
+      if (prev * v < 0) {
+        let lo = r0 + (r1 - r0) * (k - 1) / NR, hi = r;
+        for (let it = 0; it < 24; it++) {
+          const mid = 0.5 * (lo + hi);
+          if (caDet(mid * ca, mid * sa, q, s) * prev < 0) hi = mid; else lo = mid;
+        }
+        hits.push(0.5 * (lo + hi));
+      }
+      prev = v;
+    }
+    let rin = NaN, rout = NaN;
+    if (hits.length >= 2) { rin = hits[0]; rout = hits[hits.length - 1]; }
+    else if (hits.length === 1) { rout = hits[0]; }
+    if (isFinite(rout)) {
+      CA.critO[i * 2] = rout * ca; CA.critO[i * 2 + 1] = rout * sa;
+      const b = caBeta(rout * ca, rout * sa, q, s); CA.cauO[i * 2] = b[0]; CA.cauO[i * 2 + 1] = b[1];
+      CA.rim[i] = Math.hypot(b[0], b[1]);
+    } else { CA.critO[i * 2] = NaN; CA.critO[i * 2 + 1] = NaN; CA.cauO[i * 2] = NaN; CA.cauO[i * 2 + 1] = NaN; CA.rim[i] = NaN; }
+    if (isFinite(rin)) {
+      CA.critI[i * 2] = rin * ca; CA.critI[i * 2 + 1] = rin * sa;
+      const b = caBeta(rin * ca, rin * sa, q, s); CA.cauI[i * 2] = b[0]; CA.cauI[i * 2 + 1] = b[1];
+    } else { CA.critI[i * 2] = NaN; CA.critI[i * 2 + 1] = NaN; CA.cauI[i * 2] = NaN; CA.cauI[i * 2 + 1] = NaN; }
+  }
+  /* fill any missing angular sample from its nearest valid neighbour */
+  for (const arr of [CA.critO, CA.critI, CA.cauO, CA.cauI]) {
+    for (let i = 0; i < NP; i++) {
+      if (isFinite(arr[i * 2])) continue;
+      for (let d = 1; d < NP / 2; d++) {
+        const j = (i + d) % NP;
+        if (isFinite(arr[j * 2])) { arr[i * 2] = arr[j * 2]; arr[i * 2 + 1] = arr[j * 2 + 1]; break; }
+      }
+    }
+  }
+  for (let i = 0; i < NP; i++) if (!isFinite(CA.rim[i])) { for (let d = 1; d < NP / 2; d++) { const j = (i + d) % NP; if (isFinite(CA.rim[j])) { CA.rim[i] = CA.rim[j]; break; } } }
+  CA.geomOK = true; CA.geomKey = q.toFixed(4) + '|' + s.toFixed(4);
+}
+/* astroid caustic radius along direction φ (linear lookup between angular samples) */
+function causticRadiusAt(phi) {
+  let t = (phi / TAU) % 1; if (t < 0) t += 1;
+  const x = t * CA_NPHI, i = Math.floor(x) % CA_NPHI, f = x - Math.floor(x), j = (i + 1) % CA_NPHI;
+  return CA.rim[i] + (CA.rim[j] - CA.rim[i]) * f;
+}
+
+/* the source galaxy: inclined exponential disk + bulge (offset dx, dy from its centre, in θ_E) */
+function galS(dx, dy) {
+  const c = Math.cos(GAL_PA), sn = Math.sin(GAL_PA);
+  const u = dx * c + dy * sn, v = -dx * sn + dy * c;
+  const rho = Math.sqrt(u * u + (v / GAL_BQ) * (v / GAL_BQ));
+  if (rho >= GAL_CUT) return 0;
+  return Math.exp(-rho / GAL_RD) + GAL_CORE * Math.exp(-(rho / GAL_RB) * (rho / GAL_RB));
+}
+(function sourceFlux() {
+  const N = 320, R = 0.8, inv = 2 * R / N;
+  let sum = 0;
+  for (let j = 0; j < N; j++) {
+    const dy = -R + (j + 0.5) * inv;
+    for (let i = 0; i < N; i++) sum += galS(-R + (i + 0.5) * inv, dy);
+  }
+  CA.Fsrc = sum * inv * inv;
+})();
+
+function caFindImages(bx, by, q, s) {
+  const roots = [], R = 2.45, n = 25;
+  for (let i = 0; i < n; i++) {
+    const x0 = -R + 2 * R * i / (n - 1);
+    for (let j = 0; j < n; j++) {
+      const r = caRoot(bx, by, q, s, x0, -R + 2 * R * j / (n - 1));
+      if (!r) continue;
+      if (Math.abs(r[0]) > 2.7 || Math.abs(r[1]) > 2.7) continue;
+      let dup = false;
+      for (let k = 0; k < roots.length; k++) { const p = roots[k]; if ((p[0] - r[0]) * (p[0] - r[0]) + (p[1] - r[1]) * (p[1] - r[1]) < 1e-7) { dup = true; break; } }
+      if (!dup) roots.push(r);
+    }
+  }
+  let sumAbs = 0, sumSgn = 0, muMax = 0;
+  for (let k = 0; k < roots.length; k++) {
+    const p = roots[k], J = caJac(p[0], p[1], q, s);
+    const det = J[0] * J[2] - J[1] * J[1];
+    const mu = 1 / det;
+    sumAbs += Math.abs(mu); sumSgn += mu;
+    if (Math.abs(mu) > muMax) muMax = Math.abs(mu);
+  }
+  CA.images = roots; CA.nImg = roots.length; CA.muAbs = sumAbs; CA.muSigned = sumSgn; CA.muMax = muMax;
+}
+
+function rebuildCaustic() {
+  if (!CA.geomOK || CA.geomKey !== S.q.toFixed(4) + '|' + S.core.toFixed(4)) rebuildCausticGeom();
+  CA.betaX = S.betaC * Math.cos(S.phiC); CA.betaY = S.betaC * Math.sin(S.phiC);
+  caFindImages(CA.betaX, CA.betaY, S.q, S.core);
+  buildCausticImage();
+  CA.dirty = false;
+}
+
+/* inverse ray-shooting: each image-plane pixel θ takes the source brightness S(β(θ)) —
+   surface brightness is conserved, so magnification is simply the area that lights up */
+function buildCausticImage() {
+  const sz = (S.w < 560 || L.sz < 300) ? 224 : 300;
+  imgAlloc(sz);
+  const d = IMG.data.data, q = S.q, s = S.core, inv = 2 * EXT_CA / sz;
+  const bx0 = CA.betaX, by0 = CA.betaY;
+  const cpa = Math.cos(GAL_PA), spa = Math.sin(GAL_PA);
+  let sum = 0;
+  for (let j = 0; j < sz; j++) {
+    const y = EXT_CA - (j + 0.5) * inv;
+    for (let i = 0; i < sz; i++) {
+      const x = -EXT_CA + (i + 0.5) * inv;
+      const D = q * x * x + y * y / q + s * s;
+      const sx = x - q * x / D - bx0, sy = y - (y / q) / D - by0;
+      let val = 0;
+      const uu = sx * cpa + sy * spa, vv = -sx * spa + sy * cpa;
+      const rho = Math.sqrt(uu * uu + (vv / GAL_BQ) * (vv / GAL_BQ));
+      if (rho < GAL_CUT) val = Math.exp(-rho / GAL_RD) + GAL_CORE * Math.exp(-(rho / GAL_RB) * (rho / GAL_RB));
+      sum += val;
+      const c = fieldCol(val, 1.34, 0.58);
+      const o = (j * sz + i) * 4;
+      d[o] = Math.round(c[0] * 255); d[o + 1] = Math.round(c[1] * 255); d[o + 2] = Math.round(c[2] * 255);
+      d[o + 3] = Math.round(clamp01(c[3]) * 255);
+    }
+  }
+  CA.muExt = CA.Fsrc > 0 ? sum * inv * inv / CA.Fsrc : 1;
+  IMG.dirty = true; IMG.glDirty = true; IMG.ready = true;
+}
+
+/* ═══════════════ MICROLENSING — Paczyński curve & binary lens ═══════════════ */
+function pacA(u) {
+  u = Math.max(Math.abs(u), 1e-7);
+  const u2 = u * u;
+  return (u2 + 2) / (u * Math.sqrt(u2 + 4));
+}
+
+const MIC = {
+  m1: 0, m2: 0, z1: [0, 0], z2: [0, 0], seeds: [],
+  tau: new Float64Array(600), A: new Float64Array(600), Nimg: new Uint8Array(600),
+  n: 0, Amax: 1, tPeak: 0, crossings: [], widthTau: 0,
+  dirty: true, seedKey: ''
+};
+
+function buildBinarySeeds() {
+  const qp = S.qp, sp = SP_PLANET, ph = PHIP_PLANET;
+  const m1 = 1 / (1 + qp), m2 = qp / (1 + qp);
+  const z1 = [-m2 * sp * Math.cos(ph), -m2 * sp * Math.sin(ph)];
+  const z2 = [m1 * sp * Math.cos(ph), m1 * sp * Math.sin(ph)];
+  MIC.m1 = m1; MIC.m2 = m2; MIC.z1 = z1; MIC.z2 = z2;
+  const seeds = [];
+  for (const zk of [z1, z2]) {
+    for (let k = 0; k < 8; k++) {
+      const a = TAU * k / 8;
+      for (const r of [0.10, 0.28, 0.62]) seeds.push([zk[0] + r * Math.cos(a), zk[1] + r * Math.sin(a)]);
+    }
+    /* very close to each lens: the faint planet-side image sits inside the planet's own Einstein ring */
+    for (let k = 0; k < 6; k++) {
+      const a = TAU * k / 6;
+      for (const r of [0.02, 0.05]) seeds.push([zk[0] + r * Math.cos(a), zk[1] + r * Math.sin(a)]);
+    }
+  }
+  for (let k = 0; k < 12; k++) {
+    const a = TAU * k / 12;
+    for (const r of [1.0, 1.8, 2.6]) seeds.push([r * Math.cos(a), r * Math.sin(a)]);
+  }
+  seeds.push([0, 0], [z2[0], z2[1]]);
+  MIC.seeds = seeds;
+  MIC.seedKey = qp.toFixed(5);
+}
+
+function binRoot(bx, by, x0, y0) {
+  const m1 = MIC.m1, m2 = MIC.m2, z1 = MIC.z1, z2 = MIC.z2;
+  let x = x0, y = y0;
+  for (let it = 0; it < 26; it++) {
+    const d1x = x - z1[0], d1y = y - z1[1], r1 = d1x * d1x + d1y * d1y;
+    const d2x = x - z2[0], d2y = y - z2[1], r2 = d2x * d2x + d2y * d2y;
+    if (r1 < 1e-10 || r2 < 1e-10) return null;
+    const fx = x - m1 * d1x / r1 - m2 * d2x / r2 - bx;
+    const fy = y - m1 * d1y / r1 - m2 * d2y / r2 - by;
+    const r1s = r1 * r1, r2s = r2 * r2;
+    const a11 = 1 - m1 * (d1y * d1y - d1x * d1x) / r1s - m2 * (d2y * d2y - d2x * d2x) / r2s;
+    const a22 = 1 - m1 * (d1x * d1x - d1y * d1y) / r1s - m2 * (d2x * d2x - d2y * d2y) / r2s;
+    const a12 = 2 * (m1 * d1x * d1y / r1s + m2 * d2x * d2y / r2s);
+    const det = a11 * a22 - a12 * a12;
+    if (Math.abs(det) < 1e-13) return null;
+    const dx = (-fx * a22 + fy * a12) / det;
+    const dy = (-fy * a11 + fx * a12) / det;
+    x += dx; y += dy;
+    if (dx * dx + dy * dy < 1e-22) break;
+  }
+  const d1x = x - z1[0], d1y = y - z1[1], r1 = d1x * d1x + d1y * d1y;
+  const d2x = x - z2[0], d2y = y - z2[1], r2 = d2x * d2x + d2y * d2y;
+  if (r1 < 1e-10 || r2 < 1e-10) return null;
+  const fx = x - m1 * d1x / r1 - m2 * d2x / r2 - bx;
+  const fy = y - m1 * d1y / r1 - m2 * d2y / r2 - by;
+  if (fx * fx + fy * fy > 1e-10) return null;
+  return [x, y];
+}
+function binJacDet(x, y) {
+  const m1 = MIC.m1, m2 = MIC.m2, z1 = MIC.z1, z2 = MIC.z2;
+  const d1x = x - z1[0], d1y = y - z1[1], r1 = d1x * d1x + d1y * d1y;
+  const d2x = x - z2[0], d2y = y - z2[1], r2 = d2x * d2x + d2y * d2y;
+  const r1s = r1 * r1, r2s = r2 * r2;
+  const a11 = 1 - m1 * (d1y * d1y - d1x * d1x) / r1s - m2 * (d2y * d2y - d2x * d2x) / r2s;
+  const a22 = 1 - m1 * (d1x * d1x - d1y * d1y) / r1s - m2 * (d2x * d2x - d2y * d2y) / r2s;
+  const a12 = 2 * (m1 * d1x * d1y / r1s + m2 * d2x * d2y / r2s);
+  return a11 * a22 - a12 * a12;
+}
+function binaryA(bx, by) {
+  const seeds = MIC.seeds, roots = [];
+  for (let k = 0; k < seeds.length; k++) {
+    const r = binRoot(bx, by, seeds[k][0], seeds[k][1]);
+    if (!r) continue;
+    if (r[0] * r[0] + r[1] * r[1] > 16) continue;
+    let dup = false;
+    for (let q = 0; q < roots.length; q++) {
+      const p = roots[q];
+      if ((p[0] - r[0]) * (p[0] - r[0]) + (p[1] - r[1]) * (p[1] - r[1]) < 1e-7) { dup = true; break; }
+    }
+    if (!dup) roots.push(r);
+  }
+  let sum = 0;
+  for (let k = 0; k < roots.length; k++) {
+    const det = binJacDet(roots[k][0], roots[k][1]);
+    if (Math.abs(det) > 1e-14) sum += 1 / Math.abs(det);
+  }
+  return { A: sum, N: roots.length };
+}
+
+function lcSampleAt(t) {           // magnification at τ = t for the current lens (point or binary)
+  if (!S.bin) return pacA(Math.sqrt(S.u0 * S.u0 + t * t));
+  const r = binaryA(t, S.u0);
+  return r.A;
+}
+
+function rebuildLightCurve() {
+  const arrT = [], arrA = [], arrN = [];
+  if (!S.bin) {
+    for (let i = 0; i < LC_N0; i++) {
+      const t = -TAU_MAX + 2 * TAU_MAX * i / (LC_N0 - 1);
+      arrT.push(t); arrA.push(pacA(Math.sqrt(S.u0 * S.u0 + t * t))); arrN.push(1);
+    }
+    MIC.crossings = [];
+  } else {
+    if (!MIC.seeds.length || MIC.seedKey !== S.qp.toFixed(5)) buildBinarySeeds();
+    const cnt = new Int16Array(LC_N0), vals = new Float64Array(LC_N0), ts = new Float64Array(LC_N0);
+    for (let i = 0; i < LC_N0; i++) {
+      const t = -TAU_MAX + 2 * TAU_MAX * i / (LC_N0 - 1);
+      const r = binaryA(t, S.u0);
+      ts[i] = t; vals[i] = r.A; cnt[i] = r.N;
+    }
+    const extra = [];      // [tau, A] refined points around each caustic crossing
+    const crossings = [];
+    for (let i = 0; i < LC_N0 - 1; i++) {
+      /* a caustic crossing changes the image count by two (3 ↔ 5) — single-image flicker is not a crossing */
+      if (Math.abs(cnt[i + 1] - cnt[i]) < 2) continue;
+      let lo = ts[i], hi = ts[i + 1], slo = cnt[i];
+      const rlo = binaryA(lo, S.u0).N;
+      for (let it = 0; it < 16; it++) {
+        const mid = 0.5 * (lo + hi);
+        const nm = binaryA(mid, S.u0).N;
+        if (nm === rlo) lo = mid; else hi = mid;
+      }
+      const tc = 0.5 * (lo + hi);
+      const insideRight = cnt[i + 1] > cnt[i];
+      crossings.push(tc);
+      for (const d of [0.004, 0.0016, 0.0007, 0.0003]) {
+        const tt = insideRight ? tc + d : tc - d;
+        const rr = binaryA(tt, S.u0);
+        extra.push([tt, Math.min(rr.A, 400)]);
+      }
+      for (const d of [0.0006, 0.002]) {
+        const tt = insideRight ? tc - d : tc + d;
+        const rr = binaryA(tt, S.u0);
+        extra.push([tt, Math.min(rr.A, 400)]);
+      }
+    }
+    const all = [];
+    for (let i = 0; i < LC_N0; i++) all.push([ts[i], vals[i]]);
+    for (const e of extra) all.push(e);
+    all.sort(function (a, b) { return a[0] - b[0]; });
+    for (const e of all) { arrT.push(e[0]); arrA.push(e[1]); arrN.push(0); }
+    MIC.crossings = crossings;
+  }
+  const n = Math.min(arrT.length, 600);
+  MIC.n = n;
+  let amax = 0, tpk = 0;
+  for (let i = 0; i < n; i++) {
+    MIC.tau[i] = arrT[i]; MIC.A[i] = arrA[i]; if (arrA[i] > amax) { amax = arrA[i]; tpk = arrT[i]; }
+  }
+  MIC.Amax = amax; MIC.tPeak = tpk;
+  /* the stretch of the curve that stays above A = 1.1 (the visible width of the bell) */
+  let wlo = null, whi = null;
+  for (let i = 0; i < n; i++) if (arrA[i] >= 1.1) { if (wlo === null) wlo = arrT[i]; whi = arrT[i]; }
+  MIC.widthTau = wlo === null ? 0 : (whi - wlo);
+  MIC.dirty = false;
+}
+function lcInterp(t) {
+  const n = MIC.n; if (!n) return 1;
+  if (t <= MIC.tau[0]) return MIC.A[0];
+  if (t >= MIC.tau[n - 1]) return MIC.A[n - 1];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (MIC.tau[mid] <= t) lo = mid; else hi = mid; }
+  const f = (t - MIC.tau[lo]) / (MIC.tau[hi] - MIC.tau[lo] || 1);
+  return MIC.A[lo] + (MIC.A[hi] - MIC.A[lo]) * f;
+}
+function microU(t) { return Math.sqrt(S.u0 * S.u0 + t * t); }
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const VS_TEX = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+uniform vec2 uRes;
+out vec2 vUV;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV;
+}`;
+const FS_TEX = `#version 300 es
+precision mediump float;
+in vec2 vUV; uniform sampler2D uTex;
+out vec4 o;
+void main(){
+  vec4 t = texture(uTex, vUV);
+  o = vec4(t.rgb * t.a, t.a);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, tex: null, tvao: null, tbuf: null, texOK: false, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    /* the 2D screen image (AIRY) — a straight-alpha RGBA texture drawn over the arena */
+    try {
+      G.prog.tex = glProgram(gl, VS_TEX, FS_TEX);
+      G.U.tex = { uRes: gl.getUniformLocation(G.prog.tex, 'uRes'), uTex: gl.getUniformLocation(G.prog.tex, 'uTex') };
+      G.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, G.tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      G.tvao = gl.createVertexArray(); G.tbuf = gl.createBuffer();
+      gl.bindVertexArray(G.tvao); gl.bindBuffer(gl.ARRAY_BUFFER, G.tbuf);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+      gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null);
+      G.texOK = true;
+    } catch (eTex) { G.texOK = false; G.attempts.push('tex-off'); }
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (L.valid && IMG.ready && G.texOK && IMG.data) {
+    imgSync();
+    const x0 = L.sx, y0 = L.sy, x1 = L.sx + L.sz, y1 = L.sy + L.sz;
+    IMG.px.set([x0, y0, 0, 0, x1, y0, 1, 0, x1, y1, 1, 1, x0, y0, 0, 0, x1, y1, 1, 1, x0, y1, 0, 1]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.tex);
+    if (IMG.glDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, IMG.data); IMG.glDirty = false; }
+    gl.useProgram(G.prog.tex); gl.uniform2f(G.U.tex.uRes, S.w, S.h); gl.uniform1i(G.U.tex.uTex, 0);
+    gl.bindVertexArray(G.tvao); gl.bindBuffer(gl.ARRAY_BUFFER, G.tbuf); gl.bufferData(gl.ARRAY_BUFFER, IMG.px, gl.DYNAMIC_DRAW);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+    gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null);
+  }
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'ring') return ['raybend', 'magnif'];
+  if (S.mode === 'caustics') return ['planes', 'multi'];
+  return ['lightcurve', 'trajectory'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.54)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 46, 170);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  /* the screen itself is the whole arena square — the top chip floats over it with its own dark back */
+  L.mx0 = L.sx; L.my0 = L.sy; L.mw = L.sz; L.mh = L.sz;
+  L.valid = true;
+}
+/* stage coordinate x ∈ [−X, X] → screen px (x to the right) */
+function arenaSX(x, X) { return L.mx0 + (x / X * 0.5 + 0.5) * L.mw; }
+/* stage coordinate y ∈ [−Y, Y] → screen px (y up, so it is flipped) */
+function arenaSY(y, Y) { return L.my0 + (0.5 - y / Y * 0.5) * L.mh; }
+function screenToSX(px, X) { return ((px - L.mx0) / L.mw - 0.5) * 2 * X; }
+function screenToSY(py, Y) { return (0.5 - (py - L.my0) / L.mh) * 2 * Y; }
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 45 — 무거운 별이 휘어 놓은 밤하늘 · 중력 렌즈 · Gravitational Lensing 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+/* the optional 2D screen image (CAUSTICS — the lensed galaxy): a straight-alpha RGBA bitmap, drawn as a texture in WebGL2 and via drawImage in Canvas2D */
+const IMG = { cv: null, ctx: null, size: 0, data: null, dirty: false, glDirty: false, ready: false, px: new Float32Array(24) };
+function imgAlloc(sz) {
+  if (!IMG.cv) { IMG.cv = document.createElement('canvas'); IMG.ctx = IMG.cv.getContext('2d'); }
+  if (IMG.size !== sz) { IMG.cv.width = sz; IMG.cv.height = sz; IMG.size = sz; IMG.data = IMG.ctx.createImageData(sz, sz); }
+}
+function imgSync() { if (IMG.dirty && IMG.data && IMG.ctx) { IMG.ctx.putImageData(IMG.data, 0, 0); IMG.dirty = false; } }
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  if (IMG.ready && IMG.cv && IMG.data) {
+    imgSync();
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
+    c.imageSmoothingEnabled = true;
+    c.drawImage(IMG.cv, Math.round(L.sx * S.dpr), Math.round(L.sy * S.dpr), Math.round(L.sz * S.dpr), Math.round(L.sz * S.dpr));
+  }
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  /* dots: the same radial falloff as FS_GEO's disc shader (full to 0.25 r, smoothstep down to 0 at r) */
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    const g = c.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+    g.addColorStop(0, rgba(d.col)); g.addColorStop(0.25, rgba(d.col));
+    g.addColorStop(0.625, rgbaA(d.col, d.col[3] * 0.5)); g.addColorStop(1, rgbaA(d.col, 0));
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = g; c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  const maxW = L.sz - 8;
+  let tSize = 9.5;
+  ctx.font = '500 ' + tSize + 'px ' + MONO;
+  let w1 = ctx.measureText(title).width;
+  if (w1 + 26 > maxW) {
+    tSize = Math.max(6.4, 9.5 * (maxW - 26) / w1);
+    ctx.font = '500 ' + tSize + 'px ' + MONO;
+    w1 = ctx.measureText(title).width;
+  }
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(maxW, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, tSize, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 45 — 무대(아인슈타인 고리 · 코우스틱 · 마이크로렌징)와 패널
+   ═══════════════════════════════════════════════════════════════════════ */
+function arcPts(cx, cy, R, segs) {
+  const pts = [];
+  for (let k = 0; k <= segs; k++) { const a = TAU * k / segs; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+  return pts;
+}
+function pushCircle(cx, cy, R, col, w) {
+  if (R < 0.6) return;
+  const segs = R > 150 ? 96 : (R > 50 ? 64 : (R > 18 ? 40 : 22));
+  pushPoly(arcPts(cx, cy, R, segs), col, w);
+}
+function tmonoO(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(10,9,8,.72)'; ctx.lineJoin = 'round';
+  ctx.strokeText(s, x, y);
+  ctx.fillStyle = col || INK3; ctx.fillText(s, x, y);
+}
+function dashLine(ctx, x0, y0, x1, y1, col, w, dash) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.setLineDash(dash || [3, 3]); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.stroke(); ctx.setLineDash([]);
+}
+function strokePath(ctx, pts, col, w, dash) {
+  if (!pts.length) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.setLineDash(dash || []); ctx.lineWidth = w || 1; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function fillPath(ctx, pts, col) {
+  if (pts.length < 3) return;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+}
+function clipStroke(ctx, rect, pts, col, w, dash) {
+  ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+  strokePath(ctx, pts, col, w, dash); ctx.restore();
+}
+function clipDot(ctx, rect, x, y, r, col) {
+  if (x < rect.x - 1 || x > rect.x + rect.w + 1 || y < rect.y - 1 || y > rect.y + rect.h + 1) return;
+  dot(ctx, x, y, r, col);
+}
+function hullPts(arr, n, mapX, mapY) {          // closed polygon from a flat [x,y]×n array
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const x = arr[i * 2], y = arr[i * 2 + 1];
+    if (isFinite(x) && isFinite(y)) pts.push([mapX(x), mapY(y)]);
+  }
+  return pts;
+}
+
+/* brightness → colour: low umber → bronze → warm white; alpha carries the brightness */
+function fieldCol(I, norm, gm) {
+  const t0 = clamp01(I / (norm || 1.34));
+  const t = Math.pow(t0, gm == null ? 0.58 : gm);
+  const b = t * 0.97;
+  let c;
+  if (t < 0.42) c = mix3([0.33, 0.215, 0.115], [0.75, 0.55, 0.33], t / 0.42);
+  else c = mix3([0.75, 0.55, 0.33], [0.99, 0.97, 0.92], (t - 0.42) / 0.58);
+  return [c[0], c[1], c[2], b];
+}
+
+/* ═══════════════ EINSTEIN RING — the lensed night sky behind a point mass ═══════════════ */
+function sceneRing() {
+  IMG.ready = false;
+  if (!L.valid) return;
+  const RV = VIEW_RING, th = S.thetaE, half = L.mw * 0.5, cx = L.cx, cy = L.cy;
+  const SX = (x, y) => cx + (x / RV) * half, SY = (x, y) => cy - (y / RV) * half;
+
+  /* the background star field, each star lensed into its two images θ± with magnification |μ±| */
+  for (let i = 0; i < STARS.length; i++) {
+    const st = STARS[i];
+    const b = Math.hypot(st.x, st.y);
+    if (b < 1e-5) continue;
+    const ux = st.x / b, uy = st.y / b;
+    const Lp = pointLensU(b / th);
+    const muP = Lp.muP, muM = Math.abs(Lp.muM);
+    const col = mix3([0.70, 0.73, 0.80], [0.96, 0.93, 0.86], st.c);
+    /* primary image (same side) */
+    {
+      const tp = Lp.tP * th;
+      const px = SX(ux * tp, uy * tp), py = SY(ux * tp, uy * tp);
+      const lg = Math.log10(1 + Math.min(muP, 60));
+      const r = Math.max(0.55, half * 0.0046 * (0.7 + 0.8 * st.c) * (0.85 + 0.5 * lg));
+      const a = clamp(0.26 + 0.22 * lg + 0.12 * st.f, 0, 0.95);
+      pushDot(px, py, r, [col[0], col[1], col[2], a]);
+    }
+    /* secondary image (opposite side, faint, parity flipped) */
+    if (muM > 0.02) {
+      const tm = Lp.tM * th;
+      const px = SX(ux * tm, uy * tm), py = SY(ux * tm, uy * tm);
+      const lg = Math.log10(1 + Math.min(muM, 60));
+      const r = Math.max(0.5, half * 0.0034 * (0.7 + 0.8 * st.c) * (0.85 + 0.45 * lg));
+      const a = clamp(0.18 + 0.18 * lg + 0.09 * st.f, 0, 0.82);
+      pushDot(px, py, r, [col[0] * 0.92, col[1] * 0.88, col[2] * 0.80, a]);
+    }
+  }
+
+  /* the protagonist: the background star at β — two ivory images, and the ring as β → 0 */
+  const V = ringVals();
+  const ux = Math.cos(S.phi), uy = Math.sin(S.phi);
+  const drawImg = (thSigned, mu, big) => {
+    const x = ux * thSigned, y = uy * thSigned;
+    const px = SX(x, y), py = SY(x, y);
+    const lg = Math.log10(1 + Math.min(mu, 200));
+    const r = half * (0.0115 + 0.0075 * lg) * (big ? 1 : 0.72);
+    const a = clamp(0.55 + 0.22 * lg, 0, 1);
+    pushDot(px, py, r * 5.4, [1.0, 0.90, 0.74, 0.06 + 0.055 * lg]);
+    pushDot(px, py, r * 2.4, [0.98, 0.92, 0.80, 0.16 + 0.12 * lg]);
+    pushDot(px, py, r, [1.0, 0.965, 0.90, a]);
+    /* a four-point sparkle */
+    const s = r * 3.6;
+    pushSeg(px - s, py, px + s, py, [1.0, 0.94, 0.82, 0.20 + 0.12 * lg], 1.2);
+    pushSeg(px, py - s, px, py + s, [1.0, 0.94, 0.82, 0.20 + 0.12 * lg], 1.2);
+  };
+  drawImg(V.thetaP, V.muP, true);
+  drawImg(V.thetaM, Math.abs(V.muM), false);
+
+  /* the Einstein ring opening as u = β/θ_E → 0 */
+  const ringAmt = Math.pow(clamp01(1 - V.u / 0.30), 1.45);
+  if (ringAmt > 0.004) {
+    const RE = (th / RV) * half;
+    pushCircle(cx, cy, RE, [1.0, 0.94, 0.84, 0.16 * ringAmt], 7.0 * ringAmt + 2.0);
+    pushCircle(cx, cy, RE, [1.0, 0.96, 0.90, 0.62 * ringAmt], 1.6 + 1.6 * ringAmt);
+  }
+}
+
+/* ═══════════════ CAUSTICS & ARCS — the image plane is the texture built by inverse ray-shooting ═══════════════ */
+function sceneCaustics() {
+  if (!CA.geomOK || CA.geomKey !== S.q.toFixed(4) + '|' + S.core.toFixed(4)) rebuildCausticGeom();
+  /* IMG.ready is cleared while other modes draw — rebuild whenever the texture is missing or the state is dirty */
+  if (CA.dirty || !IMG.ready) rebuildCaustic();
+  /* the IMG texture (built in rebuildCaustic) is painted by glDraw / drawScene2D itself */
+}
+
+/* ═══════════════ MICROLENSING — the sky plane: lens, Einstein ring, trajectory and the brightening star ═══════════════ */
+function sceneMicro() {
+  IMG.ready = false;
+  if (!L.valid) return;
+  if (MIC.dirty) rebuildLightCurve();
+  const MV = VIEW_MICRO, half = L.mw * 0.5, cx = L.cx, cy = L.cy;
+  const SX = (x) => cx + (x / MV) * half, SY = (y) => cy - (y / MV) * half;
+
+  /* a quiet static star field */
+  for (let i = 0; i < 110; i++) {
+    const st = STARS[(i * 5 + 3) % STARS.length];
+    const x = (st.x / VIEW_RING) * MV * 1.12, y = (st.y / VIEW_RING) * MV * 1.12;
+    if (Math.abs(x) > MV || Math.abs(y) > MV) continue;
+    pushDot(SX(x), SY(y), 0.55 + 0.5 * st.c, [0.80, 0.82, 0.88, 0.16 + 0.20 * st.c]);
+  }
+
+  /* the unseen lens — a tiny bronze point at the centre */
+  pushDot(cx, cy, Math.max(1.8, half * 0.006), [0.78, 0.62, 0.42, 0.95]);
+
+  /* planet companion (binary lens) */
+  if (S.bin) {
+    const z2 = MIC.z2, px = SX(z2[0]), py = SY(z2[1]);
+    pushDot(px, py, Math.max(1.6, half * 0.0055), [0.72, 0.76, 0.82, 0.95]);
+  }
+
+  /* the source star — unresolved, so all of the brightening goes into one glow */
+  const A = lcInterp(S.tau);
+  const lg = Math.max(0, Math.log10(Math.max(1.001, A)));
+  const g = clamp01(lg / 1.15);
+  const px = SX(S.tau), py = SY(S.u0);
+  const r = Math.max(1.4, half * (0.0075 + 0.0125 * g));
+  pushDot(px, py, r * 7.0, [1.0, 0.90, 0.72, 0.035 + 0.075 * g]);
+  pushDot(px, py, r * 3.0, [0.99, 0.92, 0.78, 0.09 + 0.16 * g]);
+  pushDot(px, py, r, [1.0, 0.97, 0.90, 0.62 + 0.36 * clamp01(lg / 0.5)]);
+  const sp = r * 2.9;
+  pushSeg(px - sp, py, px + sp, py, [1.0, 0.94, 0.82, 0.14 + 0.22 * g], 1.1);
+  pushSeg(px, py - sp, px, py + sp, [1.0, 0.94, 0.82, 0.14 + 0.22 * g], 1.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── EINSTEIN RING · 1 — RAY BENDING: the thin-lens geometry, α = 4GM/c²b, r_s and θ_E ── */
+function panelRayBending(ctx, r) {
+  const compact = r.h < 150;
+  const th = S.thetaE, V = ringVals();
+  const M = lensMassSun(th), Mkg = M * M_SUN;
+  const rs = schwRadiusM(Mkg);
+  const bE = th * ARCSEC * D_L;
+  const alphaE = deflectionAngle(Mkg, bE) / ARCSEC;
+  const in0 = panelHead(ctx, r, 'RAY BENDING', 'α = 4GM/c²b');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+
+  if (compact) {
+    tmono(ctx, 'θ_E ' + th.toFixed(3) + '″ · M ' + (M / 1e11).toFixed(2) + '×10¹¹ M☉ · r_s ' + fmt(rs / AU_M, 0) + ' AU', p.x + 1, p.y + 10, 6.0, INK2, 'left');
+    tmono(ctx, 'b_E ' + (bE / KPC_M).toFixed(2) + ' kpc · α(b_E) = 4GM/c²b_E = ' + alphaE.toFixed(2) + '″ = ' + (alphaE / th).toFixed(1) + ' θ_E', p.x + 1, p.y + 23, 6.0, INK1, 'left');
+    tmono(ctx, 'θ_E = √(4GM/c² · D_LS / D_L D_S) · D_L 1.0 · D_S 2.0 Gpc · r_s = 2GM/c²', p.x + 1, p.y + 36, 5.8, INK4, 'left');
+    return;
+  }
+
+  /* geometry diagram: observer at the bottom, lens plane at D_L, source plane at D_S (drawn 1.5 × D_L, schematic) */
+  const schW = Math.min(p.w * 0.46, 168);
+  const bx = p.x + 2, by = p.y + 3, bw = schW - 4, bh = p.h - 16;
+  const yS = by + 2, yO = by + bh - 2, yL = yS + (yO - yS) * (2 / 3), cxA = bx + bw * 0.5;
+  const AR = Math.max(1.7, V.thetaP * 1.06, S.beta * 1.06);     // arcsec across the half-width
+  const k = (bw * 0.5 - 3) / AR;                                // px per arcsec (lens plane)
+  const xS = cxA + 1.5 * k * S.beta, xP = cxA + k * V.thetaP;
+  hline(ctx, bx, yS, bx + bw, yS, HAIR_S, 1);
+  hline(ctx, bx, yL, bx + bw, yL, HAIR_S, 1);
+  hline(ctx, bx, yO, bx + bw, yO, HAIR_S, 1);
+  dashLine(ctx, cxA, yS, cxA, yO, 'rgba(236,231,219,.20)', 1, [2, 3]);
+  /* the apparent direction θ+ (dashed bronze) and the actual bent ray S → P → O */
+  dashLine(ctx, cxA, yO, cxA + 1.5 * k * V.thetaP, yS, 'rgba(198,157,107,.85)', 1, [3, 2.5]);
+  strokePath(ctx, [[xS, yS], [xP, yL], [cxA, yO]], 'rgba(236,231,219,.92)', 1.3);
+  /* the incoming ray continued straight past the lens, to show the deflection α */
+  {
+    const dx = xP - xS, dy = yL - yS, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    dashLine(ctx, xP, yL, xP + ux * 26, yL + uy * 26, 'rgba(236,231,219,.50)', 1, [2, 2.5]);
+    tmono(ctx, 'α', xP + ux * 14 + 4, yL + uy * 30, 6.4, BRONZE, 'left');
+  }
+  /* lens mass and the b / θ_E brackets */
+  dot(ctx, cxA, yL, 2.4, 'rgba(198,157,107,.98)');
+  tmono(ctx, 'M', cxA - 6, yL - 5, 6.0, 'rgba(198,157,107,.95)', 'right');
+  hline(ctx, cxA, yL - 5, xP, yL - 5, 'rgba(236,231,219,.42)', 1);
+  hline(ctx, xP, yL - 8, xP, yL - 2, 'rgba(236,231,219,.42)', 1);
+  tmono(ctx, 'b', 0.5 * (cxA + xP), yL - 8, 6.0, INK3, 'center');
+  const xE = cxA + k * th;
+  hline(ctx, cxA, yL + 6, xE, yL + 6, 'rgba(198,157,107,.55)', 1);
+  hline(ctx, xE, yL + 3, xE, yL + 9, 'rgba(198,157,107,.55)', 1);
+  tmono(ctx, 'θ_E D_L', xE + 4, yL + 9, 5.8, 'rgba(198,157,107,.85)', 'left');
+  /* source, image direction, observer */
+  dot(ctx, xS, yS, 2.2, 'rgba(236,231,219,.95)');
+  tmono(ctx, 'β', xS + 4, yS + 9, 6.0, INK2, 'left');
+  tmono(ctx, 'θ+', cxA + 1.5 * k * V.thetaP + 4, yS + 9, 6.0, BRONZE, 'left');
+  dot(ctx, cxA, yO, 2.0, 'rgba(236,231,219,.95)');
+  tmono(ctx, 'O', cxA + 5, yO + 3, 6.0, INK3, 'left');
+  tmono(ctx, 'D_L', bx + 2, 0.5 * (yO + yL), 5.6, INK4, 'left');
+  tmono(ctx, 'D_S', bx + 2, 0.5 * (yO + yS) - 3, 5.6, INK4, 'left');
+  /* a small arc at the observer for θ+ */
+  const angP = Math.atan2(xP - cxA, yO - yL);
+  ctx.beginPath(); ctx.arc(cxA, yO, 18, -PI / 2, -PI / 2 + angP, false);
+  ctx.strokeStyle = 'rgba(198,157,107,.75)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+  tmono(ctx, 'M = θ_E²c²D_LD_S / 4GD_LS', bx + 1, p.y + p.h - 2, 5.2, INK4, 'left');
+
+  /* numeric rows */
+  const tx = p.x + schW + 10, tw = p.x + p.w - tx;
+  const rows = [
+    ['θ_E', th.toFixed(3) + '″ · ' + sci(th * ARCSEC, 2) + ' rad'],
+    ['M (렌즈 질량)', (M / 1e11).toFixed(2) + ' × 10¹¹ M☉'],
+    ['r_s = 2GM/c²', fmt(rs / AU_M, 0) + ' AU'],
+    ['b_E = θ_E D_L', (bE / KPC_M).toFixed(2) + ' kpc'],
+    ['α(b_E) = 4GM/c²b_E', alphaE.toFixed(2) + '″ = ' + (alphaE / th).toFixed(2) + ' θ_E'],
+    ['D_L · D_S', '1.0 · 2.0 Gpc']
+  ];
+  const rowH = Math.min(18, (p.h - 10) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 11 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.1, i === 0 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.1, i === 0 ? 'rgba(236,231,219,.98)' : INK2, 'right');
+  }
+}
+
+/* ── EINSTEIN RING · 2 — IMAGE MAGNIFICATION: μ±(u) and μ_tot = (u²+2)/(u√(u²+4)) ── */
+function panelMagnification(ctx, r) {
+  const compact = r.h < 150;
+  const V = ringVals();
+  const in0 = panelHead(ctx, r, 'IMAGE MAGNIFICATION', 'μ_tot ' + fmt(V.muTot, 2) + '×');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 20) return;
+  const UMAX = 2.5, YMAX = 6;
+
+  if (compact) {
+    tmono(ctx, 'u = β/θ_E ' + V.u.toFixed(3) + ' · θ+ ' + V.thetaP.toFixed(3) + '″ · θ− ' + minus(V.thetaM, 3) + '″', p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    tmono(ctx, 'μ+ ' + fmt(V.muP, 2) + ' · μ− ' + minus(V.muM, 2) + ' · μ_tot ' + fmt(V.muTot, 2) + '×', p.x + 1, p.y + 21, 6.0, INK1, 'left');
+    const q = { x: p.x + 1, y: p.y + 26, w: p.w - 2, h: Math.max(10, p.h - 38) };
+    if (q.h >= 10) {
+      hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR_S, 1);
+      const PX = (u) => q.x + (clamp(u, 0, UMAX) / UMAX) * q.w;
+      const PY = (m) => q.y + q.h - clamp01(m / YMAX) * q.h;
+      const pts = [];
+      for (let i = 0; i <= 90; i++) { const u = 0.03 + (UMAX - 0.03) * i / 90; pts.push([PX(u), PY(pointLensU(u).muTot)]); }
+      clipStroke(ctx, q, pts, 'rgba(236,231,219,.90)', 1.15);
+      const px = PX(V.u);
+      dashLine(ctx, px, q.y, px, q.y + q.h, 'rgba(198,157,107,.80)', 1, [2.5, 2.5]);
+      clipDot(ctx, q, px, PY(V.muTot), 2.2, 'rgba(198,157,107,.98)');
+      tmono(ctx, 'μ_tot(u) · 0 – ' + UMAX + ' · y 0 – ' + YMAX, q.x + 2, q.y + 7, 5.4, INK4, 'left');
+    }
+    return;
+  }
+
+  const plotW = Math.min(p.w * 0.50, 210);
+  const q = { x: p.x + 14, y: p.y + 8, w: plotW - 18, h: p.h - 26 };
+  if (q.h < 16 || q.w < 30) return;
+  const PX = (u) => q.x + (clamp(u, 0, UMAX) / UMAX) * q.w;
+  const PY = (m) => q.y + q.h - clamp01(m / YMAX) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, q.y, q.x, q.y + q.h, HAIR_S, 1);
+  /* grid u = 1, 2 */
+  for (const tv of [1, 2]) dashLine(ctx, PX(tv), q.y, PX(tv), q.y + q.h, HAIR_S, 1, [2, 3]);
+  /* the three curves */
+  const tot = [], pp = [], pm = [];
+  for (let i = 0; i <= 150; i++) {
+    const u = 0.03 + (UMAX - 0.03) * i / 150, L = pointLensU(u);
+    tot.push([PX(u), PY(L.muTot)]); pp.push([PX(u), PY(L.muP)]); pm.push([PX(u), PY(Math.abs(L.muM))]);
+  }
+  clipStroke(ctx, q, pp, 'rgba(198,157,107,.78)', 1.05, [3, 2.5]);
+  clipStroke(ctx, q, pm, 'rgba(180,174,164,.72)', 1.05, [1.5, 2.5]);
+  clipStroke(ctx, q, tot, 'rgba(236,231,219,.95)', 1.35);
+  /* current u */
+  const pxu = PX(V.u);
+  dashLine(ctx, pxu, q.y, pxu, q.y + q.h, 'rgba(198,157,107,.85)', 1, [2.5, 2.5]);
+  clipDot(ctx, q, pxu, PY(Math.abs(V.muM)), 1.9, 'rgba(180,174,164,.95)');
+  clipDot(ctx, q, pxu, PY(V.muP), 1.9, 'rgba(198,157,107,.98)');
+  clipDot(ctx, q, pxu, PY(V.muTot), 2.4, 'rgba(236,231,219,.99)');
+  /* axis labels */
+  tmono(ctx, '0', q.x, q.y + q.h + 10, 5.8, INK4, 'center');
+  tmono(ctx, '1', PX(1), q.y + q.h + 10, 5.8, INK4, 'center');
+  tmono(ctx, '2', PX(2), q.y + q.h + 10, 5.8, INK4, 'center');
+  tmono(ctx, 'u = β/θ_E', q.x + q.w, q.y + q.h + 10, 5.8, INK4, 'right');
+  tmono(ctx, YMAX + '×', q.x - 2, q.y + 6, 5.6, INK4, 'right');
+  tmono(ctx, '1×', q.x - 2, PY(1) + 2, 5.6, INK4, 'right');
+  tmono(ctx, '— μ_tot', q.x + q.w, q.y + 8, 5.6, INK1, 'right');
+  tmono(ctx, '-- μ+', q.x + q.w - 32, q.y + 8, 5.6, 'rgba(198,157,107,.92)', 'right');
+  tmono(ctx, '·· |μ−|', q.x + q.w - 60, q.y + 8, 5.6, 'rgba(180,174,164,.85)', 'right');
+
+  const tx = p.x + plotW + 10, tw = p.x + p.w - tx;
+  const rows = [
+    ['u = β / θ_E', V.u.toFixed(3)],
+    ['θ+', V.thetaP.toFixed(3) + '″'],
+    ['θ−', minus(V.thetaM, 3) + '″'],
+    ['μ+', fmt(V.muP, 2)],
+    ['μ− (음의 부호)', minus(V.muM, 2)],
+    ['μ_tot = Σ|μ|', fmt(V.muTot, 2) + '×']
+  ];
+  const rowH = Math.min(17, (p.h - 4) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 11 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.2, i === 5 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.2, i === 5 ? BRONZE : INK2, 'right');
+  }
+}
+
+/* ── CAUSTICS & ARCS · 1 — SOURCE vs IMAGE PLANE: the caustics beside the critical curve ── */
+function causticVerdict() {
+  const n = CA.nImg;
+  const rim = causticRadiusAt(S.phiC);
+  const near = Math.abs(S.betaC - rim) < 0.055;
+  if (n >= 5) return { ko: near ? '5중상 · 거대 호' : '5중상 · 아인슈타인 십자가', en: '5 IMAGES' };
+  if (n === 3) return { ko: near ? '3중상 · 거대 호' : '3중상 · 코우스틱 사이', en: '3 IMAGES' };
+  if (n === 2) return { ko: near ? '2중상 · 거대 호' : '2중상', en: '2 IMAGES' };
+  return { ko: near ? '1중상 · 거대 호' : '1중상 · 코우스틱 밖', en: '1 IMAGE' };
+}
+
+function panelPlanes(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'SOURCE vs IMAGE PLANE', '1 ↔ 3 ↔ 5');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 24) return;
+  const v = causticVerdict();
+
+  let sq, gap = 8, tx = 0, tw = 0;
+  if (compact) { sq = Math.max(34, Math.min(p.h - 20, 92)); tx = p.x + sq * 2 + gap + 10; tw = p.x + p.w - tx; }
+  else {
+    const txw = Math.min(132, Math.max(100, p.w * 0.32));
+    sq = Math.max(60, Math.min((p.w - txw - 26) / 2, p.h - 24));
+    tx = p.x + sq * 2 + 18; tw = p.x + p.w - tx;
+  }
+  const map = (sxo, syo) => [(x) => sxo + (x / EXT_CA * 0.5 + 0.5) * sq, (y) => syo + (0.5 - y / EXT_CA * 0.5) * sq];
+
+  /* ── SOURCE PLANE (left square): the diamond (astroid) caustic, the radial caustic, the galaxy ── */
+  const sx0 = p.x + 2, sy0 = p.y + 3;
+  const MX1 = (x) => sx0 + (x / EXT_CA * 0.5 + 0.5) * sq, MY1 = (y) => sy0 + (0.5 - y / EXT_CA * 0.5) * sq;
+  ctx.strokeStyle = HAIR_S; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(sx0 + 0.5, sy0 + 0.5, sq - 1, sq - 1);
+  {
+    const rad = hullPts(CA.cauI, CA_NPHI, MX1, MY1);
+    if (rad.length > 3) { rad.push(rad[0]); strokePath(ctx, rad, 'rgba(198,157,107,.42)', 0.9, [2.5, 2.5]); }
+    const ast = hullPts(CA.cauO, CA_NPHI, MX1, MY1);
+    if (ast.length > 3) { ast.push(ast[0]); strokePath(ctx, ast, 'rgba(198,157,107,.95)', 1.25); }
+    /* the source galaxy: an inclined ellipse + bright core, at β */
+    const gx = MX1(CA.betaX), gy = MY1(CA.betaY);
+    const gs = sq / (2 * EXT_CA);            // px per θ_E
+    const a = GAL_CUT * gs, b = GAL_CUT * GAL_BQ * gs;
+    ctx.save(); ctx.translate(gx, gy); ctx.rotate(GAL_PA);
+    ctx.beginPath(); ctx.ellipse(0, 0, Math.max(1.6, a), Math.max(1.0, b), 0, 0, TAU);
+    ctx.fillStyle = 'rgba(236,231,219,.26)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(236,231,219,.85)'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(1.0, 0.05 * gs), 0, TAU); ctx.fillStyle = 'rgba(236,231,219,.95)'; ctx.fill();
+    ctx.restore();
+    if (!compact && sq > 100) {
+      tmono(ctx, 'CAUSTIC', MX1(0), MY1(-0.02) + 0, 5.2, 'rgba(198,157,107,.80)', 'center');
+    }
+    tmono(ctx, 'SOURCE', sx0 + 3, sy0 + 9, 5.8, INK3, 'left');
+  }
+
+  /* ── IMAGE PLANE (right square): the critical curves, the lens centre and the images ── */
+  const sx1 = sx0 + sq + gap, sy1 = sy0;
+  const MX2 = (x) => sx1 + (x / EXT_CA * 0.5 + 0.5) * sq, MY2 = (y) => sy1 + (0.5 - y / EXT_CA * 0.5) * sq;
+  ctx.strokeStyle = HAIR_S; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(sx1 + 0.5, sy1 + 0.5, sq - 1, sq - 1);
+  {
+    const ci = hullPts(CA.critI, CA_NPHI, MX2, MY2);
+    if (ci.length > 3) { ci.push(ci[0]); strokePath(ctx, ci, 'rgba(198,157,107,.45)', 0.9, [2.5, 2.5]); }
+    const co = hullPts(CA.critO, CA_NPHI, MX2, MY2);
+    if (co.length > 3) { co.push(co[0]); strokePath(ctx, co, 'rgba(198,157,107,.95)', 1.25); }
+    /* lens centre */
+    hline(ctx, MX2(0) - 3, MY2(0), MX2(0) + 3, MY2(0), 'rgba(236,231,219,.5)', 1);
+    hline(ctx, MX2(0), MY2(0) - 3, MX2(0), MY2(0) + 3, 'rgba(236,231,219,.5)', 1);
+    /* images */
+    for (let k = 0; k < CA.images.length; k++) {
+      const im = CA.images[k], px = MX2(im[0]), py = MY2(im[1]);
+      if (px < sx1 || px > sx1 + sq || py < sy1 || py > sy1 + sq) continue;
+      dot(ctx, px, py, compact ? 1.9 : 2.6, 'rgba(236,231,219,.96)');
+      ctx.beginPath(); ctx.arc(px, py, compact ? 4.0 : 5.4, 0, TAU);
+      ctx.strokeStyle = 'rgba(236,231,219,.45)'; ctx.lineWidth = 0.9; ctx.setLineDash([]); ctx.stroke();
+    }
+    /* ghost of the source position β */
+    const gx = MX2(CA.betaX), gy = MY2(CA.betaY);
+    ctx.beginPath(); ctx.arc(gx, gy, compact ? 3.2 : 4.4, 0, TAU);
+    ctx.strokeStyle = 'rgba(236,231,219,.55)'; ctx.lineWidth = 1; ctx.setLineDash([1.5, 2]); ctx.stroke(); ctx.setLineDash([]);
+    tmono(ctx, 'IMAGE · N ' + CA.nImg, sx1 + 3, sy1 + 9, 5.8, INK3, 'left');
+  }
+
+  if (compact) {
+    if (tw > 30) {
+      tmono(ctx, 'SOURCE — ' + v.ko, tx, p.y + 11, 6.0, INK1, 'left');
+      tmono(ctx, '코우스틱(아스트로이드) ' + causticRadiusAt(S.phiC).toFixed(2) + ' θ_E', tx, p.y + 24, 5.8, INK3, 'left');
+      tmono(ctx, 'IMAGE — 상 ' + CA.nImg + ' · μ_ext ' + fmt(CA.muExt, 2) + '×', tx, p.y + 37, 6.0, BRONZE, 'left');
+      tmono(ctx, '바깥 = 임계 곡선 · 안 = 라디얼', tx, p.y + 50, 5.6, INK4, 'left');
+    }
+    return;
+  }
+
+  if (tw > 30) {
+    const rows = [
+      ['상태', v.ko],
+      ['은하 거리 β', S.betaC.toFixed(3) + ' θ_E'],
+      ['코우스틱 반지름 (φ)', causticRadiusAt(S.phiC).toFixed(3) + ' θ_E'],
+      ['β / 코우스틱', (S.betaC / Math.max(1e-6, causticRadiusAt(S.phiC))).toFixed(2)],
+      ['상 개수 N', String(CA.nImg)],
+      ['플럭스 증폭 μ_ext', fmt(CA.muExt, 2) + '×']
+    ];
+    const rowH = Math.min(15.5, (p.h - 6) / rows.length);
+    for (let i = 0; i < rows.length; i++) {
+      const y = p.y + 12 + i * rowH;
+      tmono(ctx, rows[i][0], tx, y, 6.1, i === 0 ? INK1 : INK3, 'left');
+      tmono(ctx, rows[i][1], tx + tw, y, 6.1, i === 0 ? BRONZE : INK2, 'right');
+    }
+    tmono(ctx, 'SOURCE ⇄ IMAGE · 코우스틱 ↔ 임계 곡선', tx, p.y + p.h - 2, 5.5, INK4, 'left');
+  }
+}
+
+/* ── CAUSTICS & ARCS · 2 — MULTIPLICITY & FLUX: 1 · 3 · 5 images and the flux amplification ── */
+function panelMultiplicity(ctx, r) {
+  const compact = r.h < 150;
+  const v = causticVerdict();
+  const in0 = panelHead(ctx, r, 'MULTIPLICITY & FLUX', 'μ_ext ' + fmt(CA.muExt, 2) + '×');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const rim = causticRadiusAt(S.phiC);
+  const ratio = S.betaC / Math.max(1e-6, rim);
+
+  if (compact) {
+    tmono(ctx, '상 ' + CA.nImg + ' (바깥 ' + Math.max(0, CA.nImg - 1) + ' + 가운데 ' + (CA.nImg > 1 ? 1 : 0) + ') · ' + v.ko, p.x + 1, p.y + 10, 6.0, INK1, 'left');
+    tmono(ctx, 'μ_ext ' + fmt(CA.muExt, 2) + '× · Σ|μ_i| ' + fmt(CA.muAbs, 2) + '× · Σμ ' + CA.muSigned.toFixed(3), p.x + 1, p.y + 23, 6.0, INK2, 'left');
+    tmono(ctx, 'β ' + S.betaC.toFixed(2) + ' θ_E · 코우스틱 ' + rim.toFixed(2) + ' θ_E · β/rim ' + ratio.toFixed(2), p.x + 1, p.y + 36, 5.8, INK3, 'left');
+    const gy = p.y + 50, gw = p.w - 4;
+    if (gy < p.y + p.h) {
+      hline(ctx, p.x + 2, gy, p.x + 2 + gw, gy, 'rgba(236,231,219,.16)', 3);
+      ctx.fillStyle = 'rgba(198,157,107,.92)'; ctx.fillRect(p.x + 2, gy - 1.5, gw * clamp01(Math.log(Math.max(1, CA.muExt)) / Math.log(6)), 3);
+      tmono(ctx, '1×', p.x + 2, gy + 11, 5.4, INK4, 'left');
+      tmono(ctx, '6×', p.x + 2 + gw, gy + 11, 5.4, INK4, 'right');
+    }
+    return;
+  }
+
+  /* big count on the left */
+  const cw = Math.min(p.w * 0.30, 110);
+  const nx = p.x + cw * 0.5, ny = p.y + p.h * 0.40;
+  tserif(ctx, String(CA.nImg), nx, ny + 6, Math.min(46, p.h * 0.34), 'rgba(236,231,219,.97)', 'center');
+  tmono(ctx, 'IMAGES', nx, ny + 20, 6.6, INK3, 'center');
+  tmono(ctx, CA.nImg > 1 ? ('바깥 ' + (CA.nImg - 1) + ' + 가운데 1') : '단 하나', nx, ny + 33, 6.0, INK4, 'center');
+  tmono(ctx, v.ko, nx, p.y + p.h - 20, 6.2, BRONZE, 'center');
+
+  const tx = p.x + cw + 8, tw = p.x + p.w - tx;
+  let centreMu = null;
+  for (let k = 0; k < CA.images.length; k++) {
+    const im = CA.images[k];
+    if (im[0] * im[0] + im[1] * im[1] < 0.15 * 0.15) {
+      const J = caJac(im[0], im[1], S.q, S.core);
+      centreMu = Math.abs(1 / (J[0] * J[2] - J[1] * J[1]));
+    }
+  }
+  const rows = [
+    ['상 개수 N', String(CA.nImg) + ' · ' + v.en],
+    ['플럭스 증폭 μ_ext', fmt(CA.muExt, 2) + '×'],
+    ['점원 총배율 Σ|μ_i|', fmt(CA.muAbs, 2) + '×'],
+    ['가장 밝은 상 |μ|max', fmt(CA.muMax, 2) + '×'],
+    ['가운데 코어 상 |μ|', centreMu == null ? '—' : fmt(centreMu, 3) + '×'],
+    ['β / 코우스틱', ratio.toFixed(2)]
+  ];
+  const rowH = Math.min(16.5, (p.h - 26) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 11 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.1, i === 1 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.1, i === 1 ? BRONZE : INK2, 'right');
+  }
+  /* log flux bar 1× … 6× */
+  const gy = p.y + p.h - 9, bx0 = tx, bw0 = tw;
+  hline(ctx, bx0, gy, bx0 + bw0, gy, 'rgba(236,231,219,.16)', 3);
+  ctx.fillStyle = 'rgba(198,157,107,.92)';
+  ctx.fillRect(bx0, gy - 1.5, bw0 * clamp01(Math.log(Math.max(1, CA.muExt)) / Math.log(6)), 3);
+  tmono(ctx, 'μ_ext  1×', bx0, gy - 6, 5.3, INK4, 'left');
+  tmono(ctx, '6×', bx0 + bw0, gy - 6, 5.3, INK4, 'right');
+}
+
+/* ── MICROLENSING · 1 — PACZYŃSKI LIGHT CURVE ── */
+function panelLightCurve(ctx, r) {
+  const compact = r.h < 150;
+  if (MIC.dirty) rebuildLightCurve();
+  const curA = lcInterp(S.tau);
+  const in0 = panelHead(ctx, r, 'PACZYŃSKI LIGHT CURVE', 't_E ' + S.tE.toFixed(0) + ' d' + (S.bin ? ' · 행성' : ''));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 20) return;
+  const amax = MIC.Amax;
+  const YMAX = Math.max(1.25, Math.min(70, amax * 1.12));
+
+  if (compact) {
+    tmono(ctx, 'u₀ ' + S.u0.toFixed(3) + ' · A_max ' + fmt(amax, 2) + '× · A(t) ' + fmt(curA, 2) + '× · t−t₀ ' + signed(S.tau * S.tE, 1) + ' d', p.x + 1, p.y + 9, 6.0, INK2, 'left');
+    const q = { x: p.x + 1, y: p.y + 15, w: p.w - 2, h: Math.max(12, p.h - 30) };
+    if (q.h < 12) return;
+    const PX = (t) => q.x + ((clamp(t, -TAU_MAX, TAU_MAX) / (2 * TAU_MAX)) + 0.5) * q.w;
+    const PY = (A) => q.y + q.h - clamp01(A / YMAX) * q.h;
+    hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR_S, 1);
+    const pts = [];
+    if (!S.bin) { for (let i = 0; i <= 80; i++) { const t = -TAU_MAX + 2 * TAU_MAX * i / 80; pts.push([PX(t), PY(pacA(Math.sqrt(S.u0 * S.u0 + t * t)))]); } }
+    else { for (let i = 0; i < MIC.n; i++) pts.push([PX(MIC.tau[i]), PY(MIC.A[i])]); }
+    clipStroke(ctx, q, pts, 'rgba(236,231,219,.92)', 1.15);
+    if (S.bin) {
+      const ref = [];
+      for (let i = 0; i <= 80; i++) { const t = -TAU_MAX + 2 * TAU_MAX * i / 80; ref.push([PX(t), PY(pacA(Math.sqrt(S.u0 * S.u0 + t * t)))]); }
+      clipStroke(ctx, q, ref, 'rgba(198,157,107,.55)', 0.9, [2.5, 2.5]);
+    }
+    dashLine(ctx, q.x, PY(1), q.x + q.w, PY(1), 'rgba(236,231,219,.28)', 1, [2, 3]);
+    const px = PX(S.tau);
+    dashLine(ctx, px, q.y, px, q.y + q.h, 'rgba(198,157,107,.85)', 1, [2.5, 2.5]);
+    clipDot(ctx, q, px, PY(curA), 2.2, 'rgba(198,157,107,.98)');
+    if (amax * 1.12 <= 70) clipDot(ctx, q, PX(MIC.tPeak), PY(amax), 2.0, 'rgba(236,231,219,.95)');
+    tmono(ctx, 'A_max ' + fmt(amax, 2) + '×', PX(MIC.tPeak) + (MIC.tPeak > 0 ? -4 : 4), q.y + 8, 5.4, INK3, MIC.tPeak > 0 ? 'right' : 'left');
+    tmono(ctx, '−' + (TAU_MAX * S.tE).toFixed(0) + ' d', q.x, q.y + q.h + 9, 5.4, INK4, 'left');
+    tmono(ctx, '0', q.x + q.w / 2, q.y + q.h + 9, 5.4, INK4, 'center');
+    tmono(ctx, '+' + (TAU_MAX * S.tE).toFixed(0) + ' d', q.x + q.w, q.y + q.h + 9, 5.4, INK4, 'right');
+    return;
+  }
+
+  const plotW = Math.min(p.w * 0.54, 230);
+  const q = { x: p.x + 16, y: p.y + 8, w: plotW - 20, h: p.h - 26 };
+  if (q.h < 16 || q.w < 30) return;
+  const PX = (t) => q.x + ((clamp(t, -TAU_MAX, TAU_MAX) / (2 * TAU_MAX)) + 0.5) * q.w;
+  const PY = (A) => q.y + q.h - clamp01(A / YMAX) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, q.y, q.x, q.y + q.h, HAIR_S, 1);
+  /* baseline A = 1 */
+  dashLine(ctx, q.x, PY(1), q.x + q.w, PY(1), 'rgba(236,231,219,.30)', 1, [3, 3]);
+  tmono(ctx, '1×', q.x - 2, PY(1) + 2, 5.6, INK4, 'right');
+  tmono(ctx, fmt(YMAX, 1) + '×', q.x - 2, q.y + 6, 5.6, INK4, 'right');
+  /* the point-lens reference (dashed bronze) when the planet is on */
+  if (S.bin) {
+    const ref = [];
+    for (let i = 0; i <= 140; i++) { const t = -TAU_MAX + 2 * TAU_MAX * i / 140; ref.push([PX(t), PY(pacA(Math.sqrt(S.u0 * S.u0 + t * t)))]); }
+    clipStroke(ctx, q, ref, 'rgba(198,157,107,.62)', 1.0, [3, 2.5]);
+  }
+  /* the light curve */
+  const pts = [];
+  if (!S.bin) { for (let i = 0; i <= 180; i++) { const t = -TAU_MAX + 2 * TAU_MAX * i / 180; pts.push([PX(t), PY(pacA(Math.sqrt(S.u0 * S.u0 + t * t)))]); } }
+  else { for (let i = 0; i < MIC.n; i++) pts.push([PX(MIC.tau[i]), PY(MIC.A[i])]); }
+  clipStroke(ctx, q, pts, 'rgba(236,231,219,.95)', 1.35);
+  /* peak marker */
+  if (amax * 1.12 <= 70) {
+    const pkx = PX(MIC.tPeak), pky = PY(amax);
+    dot(ctx, pkx, pky, 2.0, 'rgba(236,231,219,.95)');
+    tmono(ctx, 'A_max ' + fmt(amax, 2) + '×', pkx + (MIC.tPeak >= 0 ? 5 : -5), pky + (pky < q.y + 14 ? 12 : -3), 5.7, INK2, MIC.tPeak >= 0 ? 'left' : 'right');
+  }
+  /* now */
+  const pxn = PX(S.tau), PYN = PY(curA);
+  dashLine(ctx, pxn, q.y, pxn, q.y + q.h, 'rgba(198,157,107,.85)', 1, [2.5, 2.5]);
+  clipDot(ctx, q, pxn, PYN, 2.4, 'rgba(198,157,107,.99)');
+  /* axis labels in days */
+  tmono(ctx, minus(TAU_MAX * S.tE, 0) + ' d', q.x, q.y + q.h + 10, 5.7, INK4, 'left');
+  tmono(ctx, '0', q.x + q.w / 2, q.y + q.h + 10, 5.7, INK4, 'center');
+  tmono(ctx, '+' + (TAU_MAX * S.tE).toFixed(0) + ' d', q.x + q.w, q.y + q.h + 10, 5.7, INK4, 'right');
+  tmono(ctx, 't − t₀', q.x + q.w, q.y + q.h + 20, 5.5, INK4, 'right');
+  if (S.bin) tmono(ctx, '— 행성 · -- 단일 렌즈', q.x + 3, q.y + 8, 5.5, INK4, 'left');
+
+  const tx = p.x + plotW + 8, tw = p.x + p.w - tx;
+  const rows = [
+    ['u₀', S.u0.toFixed(3)],
+    ['A_max' + (S.bin ? ' · 행성' : ''), fmt(amax, 2) + '×'],
+    ['t_E', S.tE.toFixed(0) + ' d'],
+    ['A(t) 지금', fmt(curA, 2) + '×'],
+    ['t − t₀ 지금', signed(S.tau * S.tE, 1) + ' d'],
+    ['A > 1.1 폭', (MIC.widthTau * S.tE).toFixed(0) + ' d']
+  ];
+  const rowH = Math.min(17, (p.h - 4) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 11 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.1, i === 1 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.1, i === 1 ? BRONZE : INK2, 'right');
+  }
+}
+
+/* ── MICROLENSING · 2 — IMPACT TRAJECTORY: u(t) = √(u₀² + ((t−t₀)/t_E)²) on the sky plane ── */
+function panelTrajectory(ctx, r) {
+  const compact = r.h < 150;
+  if (MIC.dirty) rebuildLightCurve();
+  const uNow = microU(S.tau);
+  const curA = lcInterp(S.tau);
+  const in0 = panelHead(ctx, r, 'IMPACT TRAJECTORY', 'u(t) = √(u₀² + ((t−t₀)/t_E)²)');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+
+  const sq = compact ? Math.max(34, Math.min(p.h - 22, 88)) : Math.min(p.h - 10, Math.min(p.w * 0.46, 168));
+  const mx0 = p.x + 2, my0 = p.y + (compact ? 14 : 3);
+  const MX = (x) => mx0 + (x / VIEW_MICRO * 0.5 + 0.5) * sq, MY = (y) => my0 + (0.5 - y / VIEW_MICRO * 0.5) * sq;
+  ctx.strokeStyle = HAIR_S; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(mx0 + 0.5, my0 + 0.5, sq - 1, sq - 1);
+  /* the Einstein ring (θ_E = 1) */
+  strokePath(ctx, arcPts(MX(0), MY(0), sq * 0.5 / VIEW_MICRO, 56), 'rgba(198,157,107,.62)', 1, [3, 2.5]);
+  /* trajectory line at y = u₀ */
+  const ty = MY(S.u0);
+  hline(ctx, mx0 + 1, ty, mx0 + sq - 1, ty, 'rgba(236,231,219,.42)', 1);
+  ctx.beginPath(); ctx.moveTo(mx0 + sq - 1, ty); ctx.lineTo(mx0 + sq - 6, ty - 2.6); ctx.lineTo(mx0 + sq - 6, ty + 2.6); ctx.closePath();
+  ctx.fillStyle = 'rgba(236,231,219,.60)'; ctx.fill();
+  /* closest approach t0 */
+  hline(ctx, MX(0), ty - 4, MX(0), ty + 4, 'rgba(236,231,219,.55)', 1);
+  /* lens centre */
+  dot(ctx, MX(0), MY(0), 1.8, 'rgba(198,157,107,.95)');
+  /* planet */
+  if (S.bin && MIC.z2) {
+    dot(ctx, MX(MIC.z2[0]), MY(MIC.z2[1]), 1.8, 'rgba(160,170,184,.98)');
+    if (!compact && sq > 100) tmono(ctx, '행성', MX(MIC.z2[0]) + 4, MY(MIC.z2[1]) - 2, 5.4, 'rgba(180,186,198,.85)', 'left');
+  }
+  /* caustic crossings on the trajectory */
+  if (S.bin && MIC.crossings.length) {
+    for (const tc of MIC.crossings) {
+      const x = MX(tc);
+      hline(ctx, x, ty - 5, x, ty + 5, 'rgba(198,157,107,.90)', 1.2);
+    }
+  }
+  /* the source star right now */
+  const sx = MX(S.tau), sy = MY(S.u0);
+  const g = clamp01(Math.log10(Math.max(1.001, curA)) / 1.15);
+  ctx.beginPath(); ctx.arc(sx, sy, 4.5 + 4.5 * g, 0, TAU);
+  ctx.fillStyle = 'rgba(255,236,200,' + (0.08 + 0.14 * g).toFixed(3) + ')'; ctx.fill();
+  dot(ctx, sx, sy, 2.0 + 1.6 * g, 'rgba(255,246,228,.98)');
+  /* quiet labels inside the map */
+  if (sq > 74) {
+    tmono(ctx, 'θ_E', MX(0.72), MY(0.72) - 2, 5.2, 'rgba(198,157,107,.80)', 'left');
+    tmono(ctx, 't₀', MX(0) - 4, ty + 10, 5.2, 'rgba(236,231,219,.55)', 'right');
+  }
+
+  if (compact) {
+    const tx = mx0 + sq + 8, tw = p.x + p.w - tx;
+    if (tw > 30) {
+      tmono(ctx, 'u(t) ' + uNow.toFixed(3) + ' · u₀ ' + S.u0.toFixed(3) + ' · t−t₀ ' + signed(S.tau * S.tE, 1) + ' d', tx, p.y + 11, 6.0, INK1, 'left');
+      tmono(ctx, 'A ' + fmt(curA, 2) + '× · t_E ' + S.tE.toFixed(0) + ' d' + (S.bin ? ' · 행성 코우스틱 ' + MIC.crossings.length + '회' : ''), tx, p.y + 24, 6.0, INK2, 'left');
+      tmono(ctx, 'u(t) = √(u₀² + ((t−t₀)/t_E)²)', tx, p.y + 37, 5.6, INK4, 'left');
+    }
+    return;
+  }
+
+  const tx = mx0 + sq + 10, tw = p.x + p.w - tx;
+  const rows = [
+    ['u(t)', uNow.toFixed(3)],
+    ['t − t₀', signed(S.tau * S.tE, 1) + ' d'],
+    ['(t − t₀) / t_E', signed(S.tau, 2)],
+    ['u₀', S.u0.toFixed(3)],
+    ['t_E', S.tE.toFixed(0) + ' d'],
+    ['A(t)', fmt(curA, 2) + '×']
+  ];
+  const rowH = Math.min(17, (p.h - 4) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 11 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.1, i === 0 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.1, i === 0 ? BRONZE : INK2, 'right');
+  }
+}
+
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'raybend') panelRayBending(ctx, p);
+  else if (p.kind === 'magnif') panelMagnification(ctx, p);
+  else if (p.kind === 'planes') panelPlanes(ctx, p);
+  else if (p.kind === 'multi') panelMultiplicity(ctx, p);
+  else if (p.kind === 'lightcurve') panelLightCurve(ctx, p);
+  else if (p.kind === 'trajectory') panelTrajectory(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   OVERLAY — shared by WebGL2 (on #ink) and Canvas2D
+   ═══════════════════════════════════════════════════════════════════════ */
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'ring') {
+    const V = ringVals(), RV = VIEW_RING, half = L.mw * 0.5;
+    const PX = (x) => L.cx + (x / RV) * half, PY = (y) => L.cy - (y / RV) * half;
+    const ux = Math.cos(S.phi), uy = Math.sin(S.phi);
+    /* the Einstein ring circle (always drawn dashed; it glows in the scene as u → 0) */
+    const RE = (S.thetaE / RV) * half;
+    strokePath(ctx, arcPts(L.cx, L.cy, RE, 96), 'rgba(198,157,107,.58)', 1, [3, 3]);
+    if (L.sz >= 250) tmonoO(ctx, 'EINSTEIN RING · θ_E ' + S.thetaE.toFixed(2) + '″', L.cx + RE * 0.71 + 3, L.cy - RE * 0.71 - 3, 5.9, 'rgba(198,157,107,.86)', 'left');
+    /* lens centre */
+    hline(ctx, L.cx - 4, L.cy, L.cx + 4, L.cy, 'rgba(236,231,219,.7)', 1);
+    hline(ctx, L.cx, L.cy - 4, L.cx, L.cy + 4, 'rgba(236,231,219,.7)', 1);
+    if (L.sz >= 300) tmonoO(ctx, 'LENS · M', L.cx + 7, L.cy + 14, 5.8, 'rgba(236,231,219,.62)', 'left');
+    /* the axis through lens and source, and the two image directions */
+    const pPx = PX(ux * V.thetaP), pPy = PY(uy * V.thetaP);
+    const mMx = PX(ux * V.thetaM), mMy = PY(uy * V.thetaM);
+    if (L.sz >= 300) {
+      dashLine(ctx, L.cx, L.cy, pPx, pPy, 'rgba(198,157,107,.52)', 1, [3, 3]);
+      dashLine(ctx, L.cx, L.cy, mMx, mMy, 'rgba(198,157,107,.40)', 1, [3, 3]);
+    }
+    /* source ghost */
+    const gx = PX(V.bx), gy = PY(V.by);
+    strokePath(ctx, arcPts(gx, gy, 5.5, 20), 'rgba(236,231,219,.62)', 1, [2, 2]);
+    hline(ctx, gx - 8, gy, gx + 8, gy, 'rgba(236,231,219,.55)', 1);
+    hline(ctx, gx, gy - 8, gx, gy + 8, 'rgba(236,231,219,.55)', 1);
+    tmonoO(ctx, 'β ' + S.beta.toFixed(2) + '″', gx + (ux >= 0 ? 9 : -9), gy - 8, 5.9, 'rgba(236,231,219,.80)', ux >= 0 ? 'left' : 'right');
+    /* image rings + labels */
+    for (const im of [[pPx, pPy, 'θ+ ' + V.thetaP.toFixed(2) + '″', ux, uy], [mMx, mMy, 'θ− ' + minus(V.thetaM, 2) + '″', -ux, -uy]]) {
+      strokePath(ctx, arcPts(im[0], im[1], L.sz >= 260 ? 7 : 5, 22), 'rgba(236,231,219,.62)', 1);
+      if (L.sz >= 250) tmonoO(ctx, im[2], im[0] + im[3] * 9 + (im[3] >= 0 ? 0 : 0), im[1] + (-im[4]) * 9 + 3, 5.9, 'rgba(236,231,219,.86)', im[3] >= 0 ? 'left' : 'right');
+    }
+    /* scale */
+    tmonoO(ctx, '−' + RV + '″', L.mx0 + 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'left');
+    tmonoO(ctx, '+' + RV + '″', L.mx0 + L.mw - 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'right');
+    const title = tiny ? ('EINSTEIN RING · θ_E ' + S.thetaE.toFixed(2) + '″ · u ' + V.u.toFixed(2))
+      : ('EINSTEIN RING · θ_E ' + S.thetaE.toFixed(2) + '″ · M ' + (lensMassSun(S.thetaE) / 1e11).toFixed(2) + '×10¹¹ M☉ · β ' + S.beta.toFixed(2) + '″ · u ' + V.u.toFixed(2) + ' · μ ' + fmt(V.muTot, 2) + '×');
+    const sub = small ? null : '무대를 끌면 배경 별 β 가 움직인다 — β → 0 이면 고리가 닫힌다 · 주 슬라이더 = θ_E (질량)';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  } else if (S.mode === 'caustics') {
+    const half = L.mw * 0.5;
+    const CX = (x) => L.cx + (x / EXT_CA) * half, CY = (y) => L.cy - (y / EXT_CA) * half;
+    if (!CA.geomOK) rebuildCausticGeom();
+    if (CA.dirty) rebuildCaustic();
+    /* critical curves */
+    const co = hullPts(CA.critO, CA_NPHI, CX, CY); if (co.length > 3) { co.push(co[0]); strokePath(ctx, co, 'rgba(198,157,107,.80)', 1.1, [4, 3]); }
+    const ci = hullPts(CA.critI, CA_NPHI, CX, CY); if (ci.length > 3) { ci.push(ci[0]); strokePath(ctx, ci, 'rgba(198,157,107,.42)', 1, [2, 3]); }
+    /* lens centre */
+    hline(ctx, L.cx - 5, L.cy, L.cx + 5, L.cy, 'rgba(236,231,219,.6)', 1);
+    hline(ctx, L.cx, L.cy - 5, L.cx, L.cy + 5, 'rgba(236,231,219,.6)', 1);
+    /* the images */
+    for (let k = 0; k < CA.images.length; k++) {
+      const im = CA.images[k], px = CX(im[0]), py = CY(im[1]);
+      if (px < L.mx0 || px > L.mx0 + L.mw || py < L.my0 || py > L.my0 + L.mh) continue;
+      const J = caJac(im[0], im[1], S.q, S.core);
+      const det = J[0] * J[2] - J[1] * J[1];
+      const mu = Math.abs(1 / det);
+      const rr = L.sz >= 260 ? clamp(4.5 + 1.6 * Math.log10(1 + mu), 4.5, 11) : 4;
+      strokePath(ctx, arcPts(px, py, rr, 22), det > 0 ? 'rgba(236,231,219,.72)' : 'rgba(198,157,107,.80)', 1);
+      if (L.sz >= 300) tmonoO(ctx, 'μ ' + fmt(mu, 1), px + rr + 3, py - 3, 5.6, 'rgba(236,231,219,.72)', 'left');
+    }
+    /* ghost of the source position β */
+    const gx = CX(CA.betaX), gy = CY(CA.betaY);
+    strokePath(ctx, arcPts(gx, gy, 5.2, 20), 'rgba(236,231,219,.66)', 1, [2, 2]);
+    hline(ctx, gx - 8, gy, gx + 8, gy, 'rgba(236,231,219,.5)', 1);
+    hline(ctx, gx, gy - 8, gx, gy + 8, 'rgba(236,231,219,.5)', 1);
+    if (L.sz >= 260) tmonoO(ctx, 'β ' + S.betaC.toFixed(2) + ' θ_E', gx + 8, gy - 7, 5.8, 'rgba(236,231,219,.80)', 'left');
+    /* scale */
+    tmonoO(ctx, '−' + EXT_CA + ' θ_E', L.mx0 + 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'left');
+    tmonoO(ctx, '0', L.cx, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'center');
+    tmonoO(ctx, '+' + EXT_CA + ' θ_E', L.mx0 + L.mw - 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'right');
+    const v = causticVerdict();
+    const title = tiny ? ('CAUSTICS · β ' + S.betaC.toFixed(2) + ' θ_E · N ' + CA.nImg)
+      : ('CAUSTICS & ARCS · β ' + S.betaC.toFixed(2) + ' θ_E · N ' + CA.nImg + ' · ' + v.ko + ' · μ_ext ' + fmt(CA.muExt, 2) + '× · q ' + S.q.toFixed(2));
+    const sub = small ? null : '무대를 끌면 은하의 위치 β 가 옮겨진다 — 코우스틱을 가로지를 때마다 상이 늘고, 임계 곡선을 따라 거대한 호가 찢어진다';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  } else {
+    if (MIC.dirty) rebuildLightCurve();
+    const MV = VIEW_MICRO, half = L.mw * 0.5;
+    const CX = (x) => L.cx + (x / MV) * half, CY = (y) => L.cy - (y / MV) * half;
+    /* Einstein ring */
+    strokePath(ctx, arcPts(L.cx, L.cy, half / MV, 96), 'rgba(198,157,107,.58)', 1, [3, 3]);
+    if (L.sz >= 250) tmonoO(ctx, 'θ_E', L.cx + half / MV * 0.71 + 3, L.cy - half / MV * 0.71 - 3, 5.9, 'rgba(198,157,107,.86)', 'left');
+    /* lens */
+    hline(ctx, L.cx - 4, L.cy, L.cx + 4, L.cy, 'rgba(236,231,219,.7)', 1);
+    hline(ctx, L.cx, L.cy - 4, L.cx, L.cy + 4, 'rgba(236,231,219,.7)', 1);
+    if (L.sz >= 300) tmonoO(ctx, 'LENS · 어두운 천체', L.cx + 7, L.cy + 14, 5.8, 'rgba(236,231,219,.62)', 'left');
+    /* trajectory */
+    const ty = CY(S.u0);
+    dashLine(ctx, L.mx0 + 1, ty, L.mx0 + L.mw - 1, ty, 'rgba(236,231,219,.34)', 1, [4, 4]);
+    ctx.beginPath(); ctx.moveTo(L.mx0 + L.mw - 2, ty); ctx.lineTo(L.mx0 + L.mw - 10, ty - 3.4); ctx.lineTo(L.mx0 + L.mw - 10, ty + 3.4); ctx.closePath();
+    ctx.fillStyle = 'rgba(236,231,219,.55)'; ctx.fill();
+    /* closest approach */
+    hline(ctx, CX(0), ty - 7, CX(0), ty + 7, 'rgba(236,231,219,.5)', 1);
+    if (L.sz >= 260) tmonoO(ctx, 'u₀ ' + S.u0.toFixed(2), L.mx0 + 7, ty - 6, 5.9, 'rgba(236,231,219,.78)', 'left');
+    /* planet + caustic crossings */
+    if (S.bin && MIC.z2) {
+      strokePath(ctx, arcPts(CX(MIC.z2[0]), CY(MIC.z2[1]), L.sz >= 260 ? 5 : 4, 18), 'rgba(160,170,184,.85)', 1);
+      if (L.sz >= 260) tmonoO(ctx, '행성', CX(MIC.z2[0]) + 8, CY(MIC.z2[1]) - 4, 5.9, 'rgba(180,186,198,.86)', 'left');
+      for (const tc of MIC.crossings) {
+        const x = CX(tc);
+        hline(ctx, x, ty - 10, x, ty + 10, 'rgba(198,157,107,.9)', 1.2);
+      }
+      if (L.sz >= 260 && MIC.crossings.length) {
+        const mid = 0.5 * (MIC.crossings[0] + MIC.crossings[MIC.crossings.length - 1]);
+        tmonoO(ctx, 'CAUSTIC ×' + MIC.crossings.length, CX(mid), ty - 14, 5.4, 'rgba(198,157,107,.88)', 'center');
+      }
+    }
+    /* scale */
+    tmonoO(ctx, '−' + MV + ' θ_E', L.mx0 + 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'left');
+    tmonoO(ctx, '+' + MV + ' θ_E', L.mx0 + L.mw - 6, L.my0 + L.mh - 6, 5.9, 'rgba(236,231,219,.58)', 'right');
+    const curA = lcInterp(S.tau);
+    const title = tiny ? ('MICROLENSING · u₀ ' + S.u0.toFixed(2) + ' · A ' + fmt(curA, 2) + '×')
+      : ('MICROLENSING · u₀ ' + S.u0.toFixed(3) + ' · A(t) ' + fmt(curA, 2) + '× · t − t₀ ' + signed(S.tau * S.tE, 1) + ' d' + (S.bin ? ' · 행성 동반 q_p ' + S.qp.toFixed(3) : '') + ' · t_E ' + S.tE.toFixed(0) + ' d');
+    const sub = small ? null : '보이지 않는 렌즈가 시선 앞을 지난다 — 두 상은 분해되지 않고 별의 전체 밝기만 종 모양으로 솟는다';
+    chip(ctx, L.cx, L.sy + 9, title, sub, 'rgba(198,157,107,.62)');
+  }
+
+  if (S.msgT > 0 && S.msg) {
+    const a = clamp01(S.msgT * 1.6);
+    tmonoO(ctx, S.msg, L.cx, L.my0 + L.mh - 22, 6.8, 'rgba(236,231,219,' + (0.88 * a).toFixed(2) + ')', 'center');
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices)
+   ═══════════════════════════════════════════════════════════════════════ */
+const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+const RB_SWEEP_MAX = 1.35;
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.045, drone = 0.03;
+      if (S.mode === 'ring') {
+        /* as β → θ_E the two images brighten and the ring opens: a high partial gathers over the drone */
+        const V = ringVals();
+        const br = clamp01(Math.log10(1 + Math.min(V.muTot, 200)) / 2.3);
+        const ring = clamp01(1 - V.u / 0.65);
+        freqs[0] = 98.0; freqs[1] = 146.83; freqs[2] = 196.0; freqs[3] = 293.66;
+        freqs[4] = 392.0; freqs[5] = 587.33; freqs[6] = 783.99; freqs[7] = 1174.66;
+        gains[0] = 0.050; gains[1] = 0.026; gains[2] = 0.020 + 0.022 * ring; gains[3] = 0.012 + 0.024 * br;
+        gains[4] = 0.008 + 0.020 * br + 0.010 * ring; gains[5] = 0.005 + 0.026 * ring * ring + 0.010 * br;
+        gains[6] = 0.004 + 0.018 * ring * br; gains[7] = 0.003 + 0.014 * ring * ring * br;
+        pad = 0.034 + 0.020 * br; drone = 0.030;
+      } else if (S.mode === 'caustics') {
+        /* one voice per image (1 · 3 · 5), and the flux amplification opens the upper partials */
+        const n = CA.nImg || 1;
+        const fl = clamp01(Math.log10(Math.max(1, CA.muExt)) / Math.log10(6));
+        freqs[0] = 110.0; freqs[1] = 164.81; freqs[2] = 220.0; freqs[3] = 277.18;
+        freqs[4] = 329.63; freqs[5] = 392.0; freqs[6] = 554.37; freqs[7] = 659.25;
+        gains[0] = 0.050;
+        gains[1] = n >= 3 ? 0.030 + 0.010 * fl : 0.012;
+        gains[2] = n >= 3 ? 0.024 + 0.012 * fl : 0;
+        gains[3] = n >= 5 ? 0.024 + 0.012 * fl : 0;
+        gains[4] = n >= 5 ? 0.018 + 0.014 * fl : 0.004 + 0.010 * fl;
+        gains[5] = 0.005 + 0.020 * fl;
+        gains[6] = 0.003 + 0.016 * fl * fl;
+        gains[7] = 0.002 + 0.012 * fl * fl;
+        pad = 0.032 + 0.020 * fl; drone = 0.030;
+      } else {
+        /* microlensing: the bell swell — more partials as A(t) rises, fading back as it sets */
+        const A = lcInterp(S.tau);
+        const g = clamp01(Math.log10(Math.max(1, A)) / 1.15);
+        freqs[0] = 98.0; freqs[1] = 146.83; freqs[2] = 196.0; freqs[3] = 261.63;
+        freqs[4] = 293.66; freqs[5] = 392.0; freqs[6] = 587.33; freqs[7] = 880.0;
+        gains[0] = 0.050; gains[1] = 0.024; gains[2] = 0.018 + 0.028 * g; gains[3] = 0.010 + 0.028 * g;
+        gains[4] = 0.006 + 0.026 * g * g; gains[5] = 0.006 + 0.022 * g * g;
+        gains[6] = 0.004 + 0.018 * g * g * g; gains[7] = 0.003 + 0.014 * g * g * g;
+        pad = 0.030 + 0.032 * g; drone = 0.028;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const binBtns = $$('#binSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const betaRange = $('#betaRange'), betaVal = $('#betaVal'), phiRange = $('#phiRange'), phiVal = $('#phiVal');
+const cphiRange = $('#cphiRange'), cphiVal = $('#cphiVal'), qRange = $('#qRange'), qVal = $('#qVal');
+const coreRange = $('#coreRange'), coreVal = $('#coreVal');
+const qpRange = $('#qpRange'), qpVal = $('#qpVal'), teRange = $('#teRange'), teVal = $('#teVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnAlign = $('#btnAlign'), btnSplit = $('#btnSplit'), btnCenter = $('#btnCenter'), btnOnCaustic = $('#btnOnCaustic'), btnSpike = $('#btnSpike');
+const ringNote = $('#ringNote'), caNote = $('#caNote'), binNote = $('#binNote'), teNote = $('#teNote');
+const timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  ring: {
+    a: '빛은 질량 곁을 지나며 휜다. 렌즈와 별이 정확히 겹치는 순간, 빛은 사방으로 둘러싸여 하나의 완전한 고리가 된다.',
+    b: '앞쪽 질량 M 이 만드는 아인슈타인 반지름 θ_E = √(4GM/c² · D_LS/(D_L D_S)) 뒤를 배경 별이 지난다. 렌즈 방정식 β = θ − θ_E²/θ 의 두 해 θ± = ½(β ± √(β² + 4θ_E²)) 가 상아빛 두 상을 만들고, β → 0 으로 정렬하면 두 상이 둘레를 감아 완전한 아인슈타인 고리가 된다. 무대를 끌면 배경 별 β 가 움직이고, 주 슬라이더는 아인슈타인 반지름 θ_E(질량 M)다. 위 패널은 RAY BENDING(광선 편향각 α = 4GM/c²b 와 슈바르츠실트 r_s · 아인슈타인 반지름 도해)과 IMAGE MAGNIFICATION(두 상의 배율 μ+, μ− 와 총 배율 μ_tot = (u²+2)/(u√(u²+4)) 곡선)을 보여 준다.',
+    bs: '질점 렌즈(M · θ_E) 뒤를 지나는 배경 별 β. 두 상 θ± 와 β → 0 의 아인슈타인 고리. 무대로 β 를 끌고, 주 슬라이더로 θ_E 를 바꾼다. 패널은 α = 4GM/c²b 도해와 μ± · μ_tot(u) 곡선.'
+  },
+  caustics: {
+    a: '은하가 렌즈의 뒤를 지난다. 다이아몬드 모양의 경계를 한 번 가로지를 때마다 찢어진 상이 하나씩 늘고 — 마침내 임계 곡선을 따라 거대한 빛의 호가 휜다.',
+    b: '배경이 점이 아니라 기울어진 은하 원반이고, 앞쪽 렌즈가 타원 퍼텐셜 ψ = ½θ_E² ln(qx² + y²/q + s²) 일 때 렌즈 방정식은 β = θ − α(θ), α = (qx, y/q)/D, D = qx² + y²/q + s² 다. 상 평면은 픽셀마다 β(θ) 를 계산해 원 은하의 표면 밝기 S(β(θ)) 를 칠하는 역광선 사격으로 그린다 — 표면 밝기는 보존되므로 배율은 빛이 차지하는 면적으로 드러난다. 광원 평면의 다이아몬드형 코우스틱(아스트로이드)과 안쪽 라디얼 코우스틱을 가로지를 때마다 상의 수가 1 ↔ 3 ↔ 5 로 바뀐다 — 가운데 코어 상을 포함한 5중상에서 바깥 네 상이 아인슈타인 십자가를 이루고, 코우스틱 곁에서는 임계 곡선을 따라 거대한 빛의 호가 찢어진다. 무대를 클릭/끌면 은하의 위치 β 가 옮겨가고, 주 슬라이더는 은하의 거리 β. 패널은 SOURCE vs IMAGE PLANE 과 MULTIPLICITY & FLUX(상 개수와 플럭스 증폭 μ_ext).',
+    bs: '기울어진 은하가 타원 퍼텐셜 렌즈 뒤를 지난다. 다이아몬드형 코우스틱을 가로지를 때마다 상이 1 ↔ 3 ↔ 5 로 늘고 임계 곡선을 따라 거대한 호가 찢어진다. 무대로 은하 β 를 옮기고, 주 슬라이더는 β. 패널은 SOURCE vs IMAGE PLANE 과 MULTIPLICITY & FLUX.'
+  },
+  micro: {
+    a: '보이지 않는 별이 시선 앞을 가로지른다. 망원경에는 별 하나가 — 잠깐, 완벽하게 대칭인 종 모양으로 밝아졌다가 돌아온다.',
+    b: '질량이 아무리 작아도 시선 가까이 지나가면 배경 별을 잠깐 밝힌다 — 중력 마이크로렌징. 두 상은 망원경에 분해되지 않지만 전체 밝기는 A(u) = (u²+2)/(u√(u²+4)), u(t) = √(u₀² + ((t−t₀)/t_E)²) 를 따라 종 모양으로 오르내린다. 주 슬라이더로 최소 접근 거리 u₀ 를 바꾸면 피크 배율 A_max 가 달라지고, 드로어에서 행성 동반체(binary lens: 질량비 q_p, 거리 s_p 1.25 θ_E, 방위 51°)를 켜면 궤적이 행성의 코우스틱을 가로지를 때 광도 곡선에 날카로운 뾰족점이 솟는다. 무대를 끌면 별이 천구 위를 움직이고(가로 = 시간, 세로 = u₀), 주 슬라이더는 u₀. 패널은 PACZYŃSKI LIGHT CURVE 와 IMPACT TRAJECTORY.',
+    bs: '보이지 않는 렌즈가 시선 앞을 지나며 별을 종 모양으로 밝힌다 — A(u) = (u²+2)/(u√(u²+4)), u(t) = √(u₀² + ((t−t₀)/t_E)²). 주 슬라이더는 u₀, 드로어에서 행성 동반체를 켜면 코우스틱 뾰족점이 솟는다. 패널은 광도 곡선과 상대 궤적.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 고정 렌즈 기하 D_L 1.0 Gpc · D_S 2.0 Gpc · D_LS 1.0 Gpc(각지름 거리, D_S = 2 D_L). ' +
+  '<b>EINSTEIN RING</b> — 점질량 렌즈. θ_E = √(4GM/c² · D_LS/(D_L D_S)), M = θ_E²c²D_LD_S/(4GD_LS), r_s = 2GM/c², α = 4GM/c²b. β = θ − θ_E²/θ → θ± = ½(β ± √(β² + 4θ_E²)), μ± = ½[(u²+2)/(u√(u²+4)) ± 1], μ_tot = (u²+2)/(u√(u²+4)), u = β/θ_E. θ_E 0.30–1.50″(기본 0.90″) · β 0–1.50″(기본 0.42″) · φ 0–360°(기본 24°) · 무대 ±2.2″. 배경 별밭은 고정된 원천 별 300개를 각각 θ± 로 렌즈한 것. ' +
+  '<b>CAUSTICS & ARCS</b> — 타원 코어 퍼텐셜 ψ = ½θ_E² ln(qx² + y²/q + s²), α = (qx, y/q)/D, D = qx² + y²/q + s². q 0.68–0.86(기본 0.70), s 0.24–0.34 θ_E(기본 0.34), β 0–1.40 θ_E(기본 0.26), φ 0–360°(기본 25°). 은하: 기울어진 지수 원반 + 코어(rd 0.10, rb 0.05, 축비 0.62, 위치각 −35°, 반지름 0.46 θ_E). 상 평면은 300×300(모바일 224) 역광선 사격 — 픽셀마다 β(θ) 를 풀어 S(β(θ)) 를 칠한다. 임계 곡선은 240방향에서 det A = 0 을 찾아 그리고, 그 상(像)이 코우스틱. 상 위치는 25×25 씨앗 뉴턴법, 배율 μ = 1/det A, μ_ext = 상 평면 픽셀 합 / 원 은하 플럭스. ' +
+  '<b>MICROLENSING</b> — A(u) = (u²+2)/(u√(u²+4)), u(t) = √(u₀² + ((t−t₀)/t_E)²). u₀ 0.05–1.50(기본 0.35, 로그), t_E 5–60 d(기본 18 d), τ = (t−t₀)/t_E ∈ [−2.6, 2.6]. 행성 동반체: 총질량 1(θ_E)을 호스트 1/(1+q_p) + 행성 q_p/(1+q_p) 로 나눈 binary lens equation 을 87개 씨앗의 복소 뉴턴법으로 풀어 Σ 1/|det J| 를 계산. q_p 0.002–0.05(기본 0.010), 행성 거리 s_p 1.25 θ_E, 방위 φ_p 51°(고정). 코우스틱 교차는 상 개수 변화를 이분법으로 찾아 그 곁에 촘촘한 표본을 넣어 뾰족점을 그린다. ' +
+  '<b>조작</b> — 방향키/휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=ring|caustics|micro&thetaE=0.9&b=0.42&phi=24&q=0.7&core=0.34&bc=0.26&cphi=25&u0=0.35&te=18&bin=0|1&qp=0.01&tau=-1.8&speed=1&flow=0&note=0 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const a = c.a, b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = a; noteSub.textContent = b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'ring') {
+    const V = ringVals();
+    if (compact) main = 'θ_E <b>' + S.thetaE.toFixed(2) + '″</b> · u <b>' + V.u.toFixed(2) + '</b> · μ <b>' + fmt(V.muTot, 2) + '×</b>';
+    else main = 'EINSTEIN RING · θ_E <b>' + S.thetaE.toFixed(2) + '″</b> · M <b>' + (lensMassSun(S.thetaE) / 1e11).toFixed(2) + '×10¹¹ M☉</b> · β <b>' + S.beta.toFixed(2) + '″</b> · u <b>' + V.u.toFixed(3) + '</b> · μ <b>' + fmt(V.muTot, 2) + '×</b> · θ+ <b>' + V.thetaP.toFixed(2) + '″</b>';
+    hint = compact ? 'DRAG: β' : 'DRAG : SOURCE β · SLIDER : θ_E (M)';
+  } else if (S.mode === 'caustics') {
+    const v = causticVerdict();
+    if (compact) main = 'β <b>' + S.betaC.toFixed(2) + ' θ_E</b> · N <b>' + CA.nImg + '</b> · μ_ext <b>' + fmt(CA.muExt, 2) + '×</b>';
+    else main = 'CAUSTICS &amp; ARCS · β <b>' + S.betaC.toFixed(2) + ' θ_E</b> · N <b>' + CA.nImg + '</b> (' + v.ko + ') · μ_ext <b>' + fmt(CA.muExt, 2) + '×</b> · Σ|μ| <b>' + fmt(CA.muAbs, 2) + '×</b> · q <b>' + S.q.toFixed(2) + '</b> · s <b>' + S.core.toFixed(2) + '</b>';
+    hint = compact ? 'DRAG: β' : 'TAP / DRAG : SOURCE GALAXY β';
+  } else {
+    if (MIC.dirty) rebuildLightCurve();
+    const curA = lcInterp(S.tau);
+    if (compact) main = 'u₀ <b>' + S.u0.toFixed(2) + '</b> · A <b>' + fmt(curA, 2) + '×</b> · t−t₀ <b>' + signed(S.tau * S.tE, 1) + ' d</b>';
+    else main = 'MICROLENSING · u₀ <b>' + S.u0.toFixed(3) + '</b> · A_max <b>' + fmt(MIC.Amax, 2) + '×</b> · A(t) <b>' + fmt(curA, 2) + '×</b> · t − t₀ <b>' + signed(S.tau * S.tE, 1) + ' d</b> · t_E <b>' + S.tE.toFixed(0) + ' d</b>' + (S.bin ? ' · 행성 q_p <b>' + S.qp.toFixed(3) + '</b>' : '');
+    hint = compact ? 'DRAG: TIME · u₀' : 'DRAG ↔ : TIME · ↕ : u₀';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+
+function refreshNotes() {
+  /* RING */
+  const V = ringVals(), M = lensMassSun(S.thetaE), Mkg = M * M_SUN, rs = schwRadiusM(Mkg);
+  const bE = S.thetaE * ARCSEC * D_L, aE = deflectionAngle(Mkg, bE) / ARCSEC;
+  const ringAmt = clamp01(1 - V.u / 0.30);
+  ringNote.innerHTML = '지금 <b>θ_E ' + S.thetaE.toFixed(3) + '″ · M ' + (M / 1e11).toFixed(2) + '×10¹¹ M☉ · r_s ' + fmt(rs / AU_M, 0) + ' AU · β ' + S.beta.toFixed(3) + '″ · φ ' + (S.phi / DEG).toFixed(0) + '° · u ' + V.u.toFixed(3) + '</b>. ' +
+    '두 상 <b>θ+ ' + V.thetaP.toFixed(3) + '″ · θ− ' + minus(V.thetaM, 3) + '″</b>, 배율 <b>μ+ ' + fmt(V.muP, 2) + ' · μ− ' + minus(V.muM, 2) + ' · μ_tot ' + fmt(V.muTot, 2) + '×</b>. ' +
+    'α(b_E) = 4GM/c²b_E = ' + aE.toFixed(2) + '″ = ' + (aE / S.thetaE).toFixed(1) + ' θ_E. ' +
+    (ringAmt > 0.5 ? '지금 β 가 θ_E 안쪽으로 들어와 — 두 상이 둘레를 감아 아인슈타인 고리가 열리고 있다.' : '무대를 끌어 배경 별 β 를 θ_E 안쪽(u → 0)으로 옮기면 두 상이 둘레를 감아 완전한 아인슈타인 고리가 된다.');
+  /* CAUSTICS */
+  const v = causticVerdict(), rim = causticRadiusAt(S.phiC);
+  caNote.innerHTML = '지금 <b>q ' + S.q.toFixed(2) + ' · s ' + S.core.toFixed(2) + ' · β ' + S.betaC.toFixed(3) + ' θ_E · φ ' + (S.phiC / DEG).toFixed(0) + '°</b>. ' +
+    '아스트로이드 코우스틱 반지름(이 방향) <b>' + rim.toFixed(3) + ' θ_E</b> — β/rim = ' + (S.betaC / Math.max(1e-6, rim)).toFixed(2) + '. 상 <b>' + CA.nImg + '개</b>(' + v.ko + '), 플럭스 증폭 <b>μ_ext ' + fmt(CA.muExt, 2) + '×</b>, 점원 총배율 Σ|μ| ' + fmt(CA.muAbs, 2) + '×, 최대 상 |μ|max ' + fmt(CA.muMax, 2) + '×. ' +
+    '코우스틱을 가로지르면 상이 1 ↔ 3 ↔ 5 로 바뀌고, 경계 곁에서 임계 곡선을 따라 거대한 호가 찢어진다.';
+  /* MICRO */
+  const curA = lcInterp(S.tau);
+  binNote.innerHTML = S.bin
+    ? '지금 <b>행성 동반 · q_p ' + S.qp.toFixed(3) + ' · s_p ' + SP_PLANET.toFixed(2) + ' θ_E · φ_p ' + (PHIP_PLANET / DEG).toFixed(0) + '°</b>. 총질량 1(θ_E)을 호스트와 행성으로 나눈 binary lens — 궤적(y = u₀)이 행성의 코우스틱을 가로지르면 광도 곡선에 뾰족점이 솟는다. ' +
+      (MIC.crossings.length ? '지금 u₀ ' + S.u0.toFixed(3) + ' 에서 <b>코우스틱 교차 ' + MIC.crossings.length + '회</b> (τ = ' + MIC.crossings.map(function (x) { return x.toFixed(3); }).join(', ') + ') — 광도 곡선의 날카로운 뾰족점.' : '지금 u₀ ' + S.u0.toFixed(3) + ' 는 코우스틱을 비껴간다 — 「코우스틱 통과 · u₀ = 0.35」를 눌러 뾰족점을 보라.')
+    : '지금 <b>단일 렌즈(점질량)</b> — A(u) = (u²+2)/(u√(u²+4)) 의 완벽히 대칭인 종 모양. 행성 동반을 켜면(binary lens) 궤적이 행성의 코우스틱을 가로지를 때 광도 곡선에 날카로운 뾰족점이 솟는다.';
+  teNote.innerHTML = 't_E = <b>' + S.tE.toFixed(0) + ' 일</b>. 시간축 τ = (t − t₀)/t_E 의 −' + TAU_MAX + ' … +' + TAU_MAX + ' 는 약 <b>±' + (TAU_MAX * S.tE).toFixed(0) + ' 일</b>. t_E 가 클수록 렌즈가 느리게 지나가 종 모양이 넓어진다 — t_E 는 θ_E/μ_rel (아인슈타인 반지름 ÷ 상대 고유운동).';
+  timeNote.textContent = '자동 진행(마이크로렌징에서는 시간의 흐름)이 쓸어 가는 속도를 바꾼다. ×2.0 은 두 배로 빠르게, ×0.5 는 천천히.';
+  flowNote.textContent = '자동 진행은 지금 무대의 주인공(아인슈타인 고리의 배경 별 β · 코우스틱의 은하 β · 마이크로렌징의 시간 t)을 천천히 움직인다. 무대나 주 슬라이더를 만지면 멈춘다 — 다시 켜면 이어진다.';
+  commonNote.innerHTML = COMMON_NOTE;
+}
+
+function mainInfo() {
+  if (S.mode === 'ring') {
+    return { v: clamp01((S.thetaE - TH_MIN) / (TH_MAX - TH_MIN)), txt: S.thetaE.toFixed(2) + '″', label: 'θ_E · 아인슈타인 반지름', aria: '아인슈타인 반지름 θ_E' };
+  }
+  if (S.mode === 'caustics') {
+    return { v: clamp01(S.betaC / CB_MAX), txt: S.betaC.toFixed(2) + ' θE', label: 'β · 은하 거리', aria: '은하의 거리 β' };
+  }
+  return { v: clamp01(Math.log(S.u0 / U0_MIN) / Math.log(U0_MAX / U0_MIN)), txt: S.u0.toFixed(2), label: 'u₀ · 최소 접근 거리', aria: '최소 접근 거리 u₀' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  document.body.dataset.bin = S.bin ? '1' : '0';
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  binBtns.forEach(b => { const on = (b.dataset.bin === '1') === S.bin; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.flow ? '자동 진행 · 켜짐' : '자동 진행 · 꺼짐';
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  betaRange.value = String(Math.round(clamp01(S.beta / RB_MAX) * 100)); betaVal.textContent = S.beta.toFixed(2) + '″'; setRangeFill(betaRange);
+  phiRange.value = String(Math.round((S.phi / DEG + 360) % 360)); phiVal.textContent = Math.round((S.phi / DEG + 360) % 360) + '°'; setRangeFill(phiRange);
+  cphiRange.value = String(Math.round((S.phiC / DEG + 360) % 360)); cphiVal.textContent = Math.round((S.phiC / DEG + 360) % 360) + '°'; setRangeFill(cphiRange);
+  qRange.value = String(Math.round(clamp01((S.q - Q_MIN) / (Q_MAX - Q_MIN)) * 100)); qVal.textContent = S.q.toFixed(2); setRangeFill(qRange);
+  coreRange.value = String(Math.round(clamp01((S.core - S_MIN) / (S_MAX - S_MIN)) * 100)); coreVal.textContent = S.core.toFixed(2); setRangeFill(coreRange);
+  qpRange.value = String(Math.round(clamp01(Math.log(S.qp / QP_MIN) / Math.log(QP_MAX / QP_MIN)) * 100)); qpVal.textContent = S.qp.toFixed(3); setRangeFill(qpRange);
+  teRange.value = String(Math.round(S.tE)); teVal.textContent = Math.round(S.tE) + ' d'; setRangeFill(teRange);
+  refreshNotes();
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters & actions ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0.5, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function setThetaE(v) { S.thetaE = clamp(isFinite(+v) ? +v : TH_DEF, TH_MIN, TH_MAX); return S.thetaE; }
+function setBeta(v) { S.beta = clamp(isFinite(+v) ? +v : RB_DEF, 0, RB_MAX); return S.beta; }
+function setPhi(deg) { S.phi = ((isFinite(+deg) ? +deg : RPHI_DEF) % 360 + 360) % 360 * DEG; return S.phi / DEG; }
+function setRingPos(bx, by) {
+  const b = Math.hypot(bx, by);
+  if (b > RB_MAX) { bx *= RB_MAX / b; by *= RB_MAX / b; }
+  S.beta = Math.min(RB_MAX, b);
+  if (b > 1e-6) S.phi = Math.atan2(by, bx);
+  syncSweep(); return S.beta;
+}
+function setQ(v) { S.q = clamp(isFinite(+v) ? +v : Q_DEF, Q_MIN, Q_MAX); CA.geomKey = ''; CA.dirty = true; return S.q; }
+function setCore(v) { S.core = clamp(isFinite(+v) ? +v : S_DEF, S_MIN, S_MAX); CA.geomKey = ''; CA.dirty = true; return S.core; }
+function setPhiC(deg) { S.phiC = ((isFinite(+deg) ? +deg : CPHI_DEF) % 360 + 360) % 360 * DEG; CA.dirty = true; return S.phiC / DEG; }
+function setBetaC(v) { S.betaC = clamp(isFinite(+v) ? +v : CB_DEF, 0, CB_MAX); CA.dirty = true; return S.betaC; }
+function setCausticPos(bx, by) {
+  const b = Math.hypot(bx, by);
+  if (b > CB_MAX) { bx *= CB_MAX / b; by *= CB_MAX / b; }
+  S.betaC = Math.min(CB_MAX, b);
+  if (b > 1e-6) S.phiC = Math.atan2(by, bx);
+  CA.dirty = true; syncSweep(); return S.betaC;
+}
+function setU0(v) { S.u0 = clamp(isFinite(+v) ? +v : U0_DEF, U0_MIN, U0_MAX); MIC.dirty = true; return S.u0; }
+function setTE(v) { S.tE = clamp(isFinite(+v) ? +v : TE_DEF, TE_MIN, TE_MAX); return S.tE; }
+function setQP(v) { S.qp = clamp(isFinite(+v) ? +v : QP_DEF, QP_MIN, QP_MAX); MIC.seedKey = ''; MIC.dirty = true; return S.qp; }
+function setBin(on) { S.bin = !!on; MIC.dirty = true; return S.bin; }
+function setTau(t) { S.tau = clamp(isFinite(+t) ? +t : -1.8, -TAU_MAX, TAU_MAX); syncSweep(); return S.tau; }
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.8 : sec; }
+function applyMainV(v) {
+  v = clamp01(v);
+  if (S.mode === 'ring') setThetaE(TH_MIN + v * (TH_MAX - TH_MIN));
+  else if (S.mode === 'caustics') setBetaC(v * CB_MAX);
+  else setU0(U0_MIN * Math.pow(U0_MAX / U0_MIN, v));
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+  syncSweep();
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta); S.flow = false; }
+function syncMainSlider() {
+  mainRange.value = String(Math.round(clamp01(mainInfo().v) * 100));
+  setRangeFill(mainRange);
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  syncSweep();
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI(); measureUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+/* the sweep phase whose cosine sits exactly on a normalised value sw ∈ [0,1] (rising) */
+function sweepPhaseFor(sw) { return Math.acos(clamp(1 - 2 * clamp01(sw), -1, 1)) / TAU; }
+/* put the sweep phase exactly on the parameter's present value, so resuming flow never jumps */
+function syncSweep() {
+  if (S.mode === 'ring') S.sweepPh = 1 - sweepPhaseFor((S.beta - 0.03) / (RB_SWEEP_MAX - 0.03));   // the decreasing branch: the sweep heads toward the ring
+  else if (S.mode === 'caustics') S.sweepPh = sweepPhaseFor(S.betaC / CB_MAX);
+  else S.sweepPh = (S.tau + TAU_MAX) / (2 * TAU_MAX);
+}
+function resetScene() {
+  if (S.mode === 'ring') { S.thetaE = TH_DEF; S.beta = RB_DEF; S.phi = RPHI_DEF * DEG; }
+  else if (S.mode === 'caustics') { S.q = Q_DEF; S.core = S_DEF; S.betaC = CB_DEF; S.phiC = CPHI_DEF * DEG; CA.geomKey = ''; CA.dirty = true; }
+  else { S.u0 = U0_DEF; S.tE = TE_DEF; S.bin = false; S.qp = QP_DEF; S.tau = -1.8; MIC.seedKey = ''; MIC.dirty = true; }
+  S.flow = true; S.msg = ''; S.msgT = 0;
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncSweep(); syncUI(); measureUI(); planLayouts();
+}
+function resetAll() {
+  S.mode = 'ring'; S.timeScale = 1; S.note = true; S.flow = true;
+  S.thetaE = TH_DEF; S.beta = RB_DEF; S.phi = RPHI_DEF * DEG;
+  S.q = Q_DEF; S.core = S_DEF; S.betaC = CB_DEF; S.phiC = CPHI_DEF * DEG;
+  S.u0 = U0_DEF; S.tE = TE_DEF; S.bin = false; S.qp = QP_DEF; S.tau = -1.8;
+  S.msg = ''; S.msgT = 0;
+  CA.geomKey = ''; CA.dirty = true; MIC.seedKey = ''; MIC.dirty = true;
+  syncSweep(); syncUI(); measureUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ auto sweep ═══════════════ */
+function updateSweep(dtS) {
+  if (!S.flow) return;
+  S.sweepPh += dtS / SWEEP_PERIOD;
+  if (S.sweepPh > 1000) S.sweepPh -= 1000;
+  if (S.mode === 'micro') {
+    /* time flows as a loop: τ runs −2.6 → +2.6 and wraps */
+    const fr = S.sweepPh - Math.floor(S.sweepPh);
+    const tau = -TAU_MAX + 2 * TAU_MAX * fr;
+    if (tau !== S.tau) S.tau = tau;
+    return;
+  }
+  const sw = 0.5 - 0.5 * Math.cos(TAU * S.sweepPh);          // 0 → 1 → 0
+  if (S.mode === 'ring') {
+    /* sweep the background star β across θ_E: the two images part, close, and the ring opens as β → 0 */
+    const b = 0.03 + sw * (RB_SWEEP_MAX - 0.03);
+    if (b !== S.beta) S.beta = b;
+  } else {
+    const b = sw * CB_MAX;
+    if (b !== S.betaC) { S.betaC = b; CA.dirty = true; }
+  }
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const PTR = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, acc: 0 };
+function inStage(px, py) { return L.valid && px >= L.sx && px <= L.sx + L.sz && py >= L.sy && py <= L.sy + L.sz; }
+function ringFromScreen(px, py) {
+  const half = L.mw * 0.5;
+  return { bx: ((px - L.cx) / half) * VIEW_RING, by: -((py - L.cy) / half) * VIEW_RING };
+}
+function causticFromScreen(px, py) {
+  const half = L.mw * 0.5;
+  return { bx: ((px - L.cx) / half) * EXT_CA, by: -((py - L.cy) / half) * EXT_CA };
+}
+function microFromScreen(px, py) {
+  const half = L.mw * 0.5;
+  return { tau: clamp(((px - L.cx) / half) * VIEW_MICRO, -TAU_MAX, TAU_MAX), u: clamp(Math.abs(-((py - L.cy) / half) * VIEW_MICRO), U0_MIN, U0_MAX) };
+}
+
+function doTap(px, py) {
+  if (!L.valid) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inStage(px, py)) return false;
+  if (S.mode === 'ring') {
+    const p = ringFromScreen(px, py);
+    setRingPos(p.bx, p.by);
+    S.flow = false;
+    SND.glass(300 + 240 * clamp01(S.beta / RB_MAX), 0.032, 0.45);
+    SND.tick(0.02, 720, 0.045, clamp(p.bx / RB_MAX, -0.8, 0.8));
+    S.lastInteract = performance.now();
+    syncUI();
+    return true;
+  }
+  if (S.mode === 'caustics') {
+    const p = causticFromScreen(px, py);
+    setCausticPos(p.bx, p.by);
+    S.flow = false;
+    SND.glass(300 + 200 * clamp01(S.betaC / CB_MAX), 0.03, 0.45); SND.tick(0.02, 640, 0.05);
+    S.lastInteract = performance.now();
+    syncUI();
+    return true;
+  }
+  /* MICROLENSING: a tap jumps time to that x (u₀ untouched) */
+  const m = microFromScreen(px, py);
+  setTau(m.tau);
+  S.flow = false;
+  SND.glass(330 + 180 * clamp01(Math.log10(Math.max(1, lcInterp(S.tau))) / 1.1), 0.03, 0.4); SND.tick(0.02, 620, 0.05);
+  S.lastInteract = performance.now();
+  syncUI();
+  return true;
+}
+
+function attachCanvasPointer(el) {
+  if (!el || el.__ffPtr) return;
+  el.__ffPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      PTR.down = true; PTR.id = e.pointerId; PTR.x0 = PTR.lx = e.clientX; PTR.y0 = PTR.ly = e.clientY; PTR.moved = 0; PTR.acc = 0;
+      PTR.b0 = S.beta; PTR.p0 = S.phi; PTR.cb0 = S.betaC; PTR.cp0 = S.phiC; PTR.u0 = S.u0; PTR.t0 = S.tau;
+      if (S.mode === 'ring' && inStage(e.clientX, e.clientY)) {
+        const p = ringFromScreen(e.clientX, e.clientY); setRingPos(p.bx, p.by); S.flow = false; SND.tick(0.018, 560, 0.04);
+      } else if (S.mode === 'caustics' && inStage(e.clientX, e.clientY)) {
+        const p = causticFromScreen(e.clientX, e.clientY); setCausticPos(p.bx, p.by); S.flow = false; SND.tick(0.018, 560, 0.04);
+      }
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!PTR.down || e.pointerId !== PTR.id) return;
+    const dx = e.clientX - PTR.lx, dy = e.clientY - PTR.ly;
+    PTR.moved += Math.abs(dx) + Math.abs(dy);
+    PTR.lx = e.clientX; PTR.ly = e.clientY;
+    if (PTR.moved <= 4) return;
+    if (S.mode === 'ring') {
+      if (inStage(e.clientX, e.clientY)) {
+        const p = ringFromScreen(e.clientX, e.clientY);
+        setRingPos(p.bx, p.by);
+        PTR.acc += Math.abs(dx) + Math.abs(dy);
+        if (PTR.acc > 26) { PTR.acc = 0; SND.tick(0.011, 480 + 420 * clamp01(S.beta / RB_MAX), 0.03, clamp(p.bx / RB_MAX, -0.8, 0.8)); }
+      }
+      S.flow = false; S.lastInteract = performance.now();
+      syncUI();
+    } else if (S.mode === 'caustics') {
+      if (inStage(e.clientX, e.clientY)) {
+        const p = causticFromScreen(e.clientX, e.clientY);
+        setCausticPos(p.bx, p.by);
+        PTR.acc += Math.abs(dx) + Math.abs(dy);
+        if (PTR.acc > 26) { PTR.acc = 0; SND.tick(0.011, 460 + 360 * clamp01(S.betaC / CB_MAX), 0.03, clamp(p.bx / CB_MAX, -0.8, 0.8)); }
+        syncUI();
+      }
+      S.flow = false; S.lastInteract = performance.now();
+    } else {
+      if (inStage(e.clientX, e.clientY)) {
+        const m = microFromScreen(e.clientX, e.clientY);
+        setTau(m.tau); setU0(m.u);
+        PTR.acc += Math.abs(dx) + Math.abs(dy);
+        if (PTR.acc > 30) { PTR.acc = 0; SND.tick(0.011, 420 + 500 * clamp01(1 - S.u0 / U0_MAX), 0.03, clamp(m.tau / TAU_MAX, -0.8, 0.8)); }
+        syncUI();
+      }
+      S.flow = false; S.lastInteract = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== PTR.id) return;
+    const was = PTR.down, moved = PTR.moved;
+    PTR.down = false; PTR.id = null;
+    if (was && e.type === 'pointerup' && moved < 9) doTap(e.clientX, e.clientY);
+    else if (was && moved >= 9) SND.tick(0.02, 520, 0.04);
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { PTR.down = false; PTR.id = null; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+binBtns.forEach(b => b.addEventListener('click', () => { setBin(b.dataset.bin === '1'); S.flow = false; SND.whoosh(0.05, 500, 1800, 0.35); SND.glass(S.bin ? 392 : 330, 0.028, 0.4); syncUI(); }));
+betaRange.addEventListener('input', () => { setBeta(RB_MAX * (+betaRange.value / 100)); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+phiRange.addEventListener('input', () => { setPhi(+phiRange.value); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+cphiRange.addEventListener('input', () => { setPhiC(+cphiRange.value); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+qRange.addEventListener('input', () => { setQ(Q_MIN + (Q_MAX - Q_MIN) * (+qRange.value / 100)); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+coreRange.addEventListener('input', () => { setCore(S_MIN + (S_MAX - S_MIN) * (+coreRange.value / 100)); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+qpRange.addEventListener('input', () => { setQP(QP_MIN * Math.pow(QP_MAX / QP_MIN, +qpRange.value / 100)); S.flow = false; S.lastInteract = performance.now(); syncUI(); });
+teRange.addEventListener('input', () => { setTE(+teRange.value); S.lastInteract = performance.now(); syncUI(); });
+btnAlign.addEventListener('click', () => { setBeta(0.005); S.phi = S.phi; syncSweep(); S.flow = false; SND.glass(660, 0.03, 0.5); showMsg('β → 0 · 아인슈타인 고리', 1.6); syncUI(); });
+btnSplit.addEventListener('click', () => { setBeta(S.thetaE); syncSweep(); S.flow = false; SND.glass(392, 0.03, 0.45); showMsg('β = θ_E · u = 1', 1.6); syncUI(); });
+btnCenter.addEventListener('click', () => { setBetaC(0); S.flow = false; SND.glass(440, 0.03, 0.45); showMsg('β = 0 · 은하 중심 정렬', 1.6); syncUI(); });
+btnOnCaustic.addEventListener('click', () => { const r = causticRadiusAt(S.phiC); setBetaC(Math.max(0.01, r * 0.998)); S.flow = false; SND.glass(520, 0.03, 0.45); showMsg('코우스틱 위 · 거대 호', 1.6); syncUI(); });
+btnSpike.addEventListener('click', () => { setBin(true); setU0(0.35); S.flow = false; SND.glass(587, 0.03, 0.45); showMsg('행성 코우스틱 통과 · u₀ = 0.35', 1.8); syncUI(); });
+btnFlow.addEventListener('click', () => { S.flow = !S.flow; syncSweep(); syncUI(); SND.glass(S.flow ? 440 : 300, 0.02, 0.3); });
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100); S.flow = false; syncUI(); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+  syncUI();
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('ring');
+  else if (e.key === '2') setMode('caustics');
+  else if (e.key === '3') setMode('micro');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    syncUI();
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts(); bgKey = '';
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+
+  updateSweep(dtS);
+  if (S.mode === 'caustics' && CA.dirty && L.valid) rebuildCaustic();
+  if (S.mode === 'micro' && MIC.dirty) rebuildLightCurve();
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'ring') sceneRing();
+    else if (S.mode === 'caustics') sceneCaustics();
+    else sceneMicro();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+
+  /* a tiny cue when the planet's caustic lifts the light curve */
+  if (S.mode === 'micro' && S.bin) {
+    const a = lcInterp(S.tau), base = pacA(microU(S.tau));
+    const boosted = a > base * 1.25 + 0.12;
+    if (boosted && !S._boost) { SND.glass(660, 0.035, 0.32); SND.tick(0.02, 1320, 0.05); }
+    S._boost = boosted;
+  } else S._boost = false;
+
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 16 === 0) refreshNotes();
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, thetaE: null, b: null, phi: null, q: null, core: null, bc: null, cphi: null, u0: null, te: null, bin: null, qp: null, tau: null, speed: null, flow: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.has('thetaE')) out.thetaE = +qs.get('thetaE');
+    if (qs.has('b')) out.b = +qs.get('b');
+    if (qs.has('phi')) out.phi = +qs.get('phi');
+    if (qs.has('q')) out.q = +qs.get('q');
+    if (qs.has('core')) out.core = +qs.get('core');
+    if (qs.has('bc')) out.bc = +qs.get('bc');
+    if (qs.has('cphi')) out.cphi = +qs.get('cphi');
+    if (qs.has('u0')) out.u0 = +qs.get('u0');
+    if (qs.has('te')) out.te = +qs.get('te');
+    if (qs.has('bin')) out.bin = qs.get('bin') === '1';
+    if (qs.has('qp')) out.qp = +qs.get('qp');
+    if (qs.has('tau')) out.tau = +qs.get('tau');
+    if (qs.has('speed')) out.speed = +qs.get('speed');
+    if (qs.has('flow')) out.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.thetaE != null && isFinite(Q.thetaE)) S.thetaE = clamp(Q.thetaE, TH_MIN, TH_MAX);
+if (Q.b != null && isFinite(Q.b)) S.beta = clamp(Q.b, 0, RB_MAX);
+if (Q.phi != null && isFinite(Q.phi)) S.phi = ((Q.phi % 360) + 360) % 360 * DEG;
+if (Q.q != null && isFinite(Q.q)) S.q = clamp(Q.q, Q_MIN, Q_MAX);
+if (Q.core != null && isFinite(Q.core)) S.core = clamp(Q.core, S_MIN, S_MAX);
+if (Q.bc != null && isFinite(Q.bc)) S.betaC = clamp(Q.bc, 0, CB_MAX);
+if (Q.cphi != null && isFinite(Q.cphi)) S.phiC = ((Q.cphi % 360) + 360) % 360 * DEG;
+if (Q.u0 != null && isFinite(Q.u0)) S.u0 = clamp(Q.u0, U0_MIN, U0_MAX);
+if (Q.te != null && isFinite(Q.te)) S.tE = clamp(Q.te, TE_MIN, TE_MAX);
+if (Q.bin != null) S.bin = Q.bin;
+if (Q.qp != null && isFinite(Q.qp)) S.qp = clamp(Q.qp, QP_MIN, QP_MAX);
+if (Q.tau != null && isFinite(Q.tau)) S.tau = clamp(Q.tau, -TAU_MAX, TAU_MAX);
+if (Q.speed != null && isFinite(Q.speed)) S.timeScale = clamp(Q.speed, 0.5, SPEED_MAX);
+if (Q.flow === false) S.flow = false;
+if (Q.note === false) S.note = false;
+syncSweep();
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+CA.geomKey = ''; CA.dirty = true; MIC.seedKey = ''; MIC.dirty = true;
+rebuildCausticGeom();
+rebuildLightCurve();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); measureUI(); planLayouts(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); measureUI(); planLayouts(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const V = ringVals();
+  const v = causticVerdict();
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note,
+    T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    ring: {
+      thetaE: +S.thetaE.toFixed(6), beta: +S.beta.toFixed(6), phiDeg: +(S.phi / DEG).toFixed(3), u: +V.u.toFixed(6),
+      thetaP: +V.thetaP.toFixed(6), thetaM: +V.thetaM.toFixed(6), muP: +V.muP.toFixed(5), muM: +V.muM.toFixed(5), muTot: +V.muTot.toFixed(5),
+      mass: +(lensMassSun(S.thetaE)).toFixed(2), rsAU: +(schwRadiusM(lensMassSun(S.thetaE) * M_SUN) / AU_M).toFixed(1),
+      bEkpc: +(S.thetaE * ARCSEC * D_L / KPC_M).toFixed(4),
+      alphaE: +(deflectionAngle(lensMassSun(S.thetaE) * M_SUN, S.thetaE * ARCSEC * D_L) / ARCSEC).toFixed(5),
+      bx: +V.bx.toFixed(5), by: +V.by.toFixed(5)
+    },
+    caustics: {
+      q: +S.q.toFixed(4), core: +S.core.toFixed(4), betaC: +S.betaC.toFixed(5), phiDeg: +(S.phiC / DEG).toFixed(3),
+      betaX: +CA.betaX.toFixed(5), betaY: +CA.betaY.toFixed(5),
+      nImg: CA.nImg, muAbs: +CA.muAbs.toFixed(4), muSigned: +CA.muSigned.toFixed(4), muMax: +CA.muMax.toFixed(4),
+      muExt: +CA.muExt.toFixed(4), Fsrc: +CA.Fsrc.toFixed(6), rim: +causticRadiusAt(S.phiC).toFixed(4), verdict: v.ko,
+      images: CA.images.map(function (p) { return [+p[0].toFixed(6), +p[1].toFixed(6)]; }),
+      geomOK: CA.geomOK, critN: CA_NPHI
+    },
+    micro: {
+      u0: +S.u0.toFixed(5), tE: +S.tE.toFixed(2), bin: S.bin, qp: +S.qp.toFixed(5), tau: +S.tau.toFixed(5),
+      uT: +microU(S.tau).toFixed(5), A: +lcInterp(S.tau).toFixed(5), Amax: +MIC.Amax.toFixed(5), tPeak: +MIC.tPeak.toFixed(5),
+      widthTau: +(MIC.widthTau || 0).toFixed(4), nLC: MIC.n, crossings: MIC.crossings.map(function (x) { return +x.toFixed(5); }),
+      ApointMax: +pacA(S.u0).toFixed(5), ApointNow: +pacA(microU(S.tau)).toFixed(5),
+      z2: MIC.z2 ? [+MIC.z2[0].toFixed(4), +MIC.z2[1].toFixed(4)] : null, seeds: MIC.seeds.length
+    },
+    msg: S.msgT > 0 ? S.msg : '',
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), cx: +L.cx.toFixed(1), cy: +L.cy.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), mh: +L.mh.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    img: { ready: IMG.ready, size: IMG.size, dirty: IMG.dirty, glDirty: IMG.glDirty, texOK: G.texOK },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+window.__G45 = {
+  S: S, L: L, G: G, CA: CA, MIC: MIC, STARS: STARS, SND: SND, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale, setThetaE: setThetaE, setBeta: setBeta, setPhi: setPhi, setRingPos: setRingPos,
+  setQ: setQ, setCore: setCore, setPhiC: setPhiC, setBetaC: setBetaC, setCausticPos: setCausticPos,
+  setU0: setU0, setTE: setTE, setQP: setQP, setBin: setBin, setTau: setTau,
+  applyMainV: applyMainV, nudgeMain: nudgeMain, doTap: doTap, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll, syncSweep: syncSweep,
+  rebuildCausticGeom: rebuildCausticGeom, rebuildCaustic: rebuildCaustic, buildCausticImage: buildCausticImage,
+  rebuildLightCurve: rebuildLightCurve, buildBinarySeeds: buildBinarySeeds,
+  ringVals: ringVals, causticVerdict: causticVerdict, causticRadiusAt: causticRadiusAt, lcInterp: lcInterp, microU: microU,
+  physics: { pointLensU: pointLensU, pacA: pacA, binaryA: binaryA, caAlpha: caAlpha, caBeta: caBeta, caJac: caJac, caDet: caDet, caRoot: caRoot, galS: galS, lensMassSun: lensMassSun, schwRadiusM: schwRadiusM, deflectionAngle: deflectionAngle },
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  constants: { MODES: MODES, SPEED_MAX: SPEED_MAX, SWEEP_PERIOD: SWEEP_PERIOD, TH_MIN: TH_MIN, TH_MAX: TH_MAX, TH_DEF: TH_DEF, RB_MAX: RB_MAX, RB_DEF: RB_DEF, RPHI_DEF: RPHI_DEF, VIEW_RING: VIEW_RING, NSTAR: NSTAR, Q_MIN: Q_MIN, Q_MAX: Q_MAX, Q_DEF: Q_DEF, S_MIN: S_MIN, S_MAX: S_MAX, S_DEF: S_DEF, CB_MAX: CB_MAX, CB_DEF: CB_DEF, CPHI_DEF: CPHI_DEF, EXT_CA: EXT_CA, CA_NPHI: CA_NPHI, GAL_RD: GAL_RD, GAL_RB: GAL_RB, GAL_BQ: GAL_BQ, GAL_PA: GAL_PA, GAL_CUT: GAL_CUT, U0_MIN: U0_MIN, U0_MAX: U0_MAX, U0_DEF: U0_DEF, TE_MIN: TE_MIN, TE_MAX: TE_MAX, TE_DEF: TE_DEF, QP_MIN: QP_MIN, QP_MAX: QP_MAX, QP_DEF: QP_DEF, SP_PLANET: SP_PLANET, PHIP_PLANET: PHIP_PLANET, VIEW_MICRO: VIEW_MICRO, TAU_MAX: TAU_MAX, LC_N0: LC_N0, D_L: D_L, D_S: D_S, D_LS: D_LS, ARCSEC: ARCSEC, AU_M: AU_M, KPC_M: KPC_M }
+};
+
+})();
+</script>
+</body>
+</html>
