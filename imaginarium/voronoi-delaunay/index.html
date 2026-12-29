@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>43 · 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi &amp; Delaunay — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 43 · 가장 가까운 점들의 영토 · 보로노이와 딜로네 (Voronoi &amp; Delaunay) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 씨앗 점마다 가장 가까운 공간만을 차지해 만드는 보로노이 세포(무대를 누르면 새 씨앗이 태어나고, 점을 끌면 영토가 갈라지고 합쳐진다), 보로노이 세포의 쌍대 그래프인 딜로네 삼각분할(외접원 안에 다른 점이 하나도 들어오지 않는 Empty Circle Property), 무작위 배치가 스스로 육각형 결정으로 잦아드는 로이드 완화(Lloyd relaxation) 세 무대.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/voronoi-delaunay/">
+<meta property="og:title" content="43 · 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi &amp; Delaunay — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="가장 가까운 점의 영토(보로노이), 서로의 외접원을 침범하지 않는 그물(딜로네), 스스로 육각형으로 잦아드는 질서(로이드 완화) — 세 개의 무대.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/voronoi-delaunay/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="43 · 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi &amp; Delaunay — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="가장 가까운 점의 영토(보로노이) · 외접원을 침범하지 않는 그물(딜로네) · 육각형으로 잦아드는 질서(로이드 완화).">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/voronoi-delaunay/#page", "url": "https://studio-ezy.com/imaginarium/voronoi-delaunay/", "name": "43 · 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi & Delaunay — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 43 · Voronoi & Delaunay — an interactive work by Lee Ji Hwan. VORONOI: N = 40–160 ivory seed points share the unit square, each taking only the space closer to it than to any other seed — its convex Voronoi cell. Tapping the stage births a new seed at that spot; dragging a seed splits and merges neighbouring territories in real time. Cells are washed with an area heat (bronze for the larger, dim ivory for the smaller). Panels: CELL AREA DISTRIBUTION (histogram of cell areas against the mean 1/N, with the coefficient of variation CV = σ/μ) and NEIGHBOR DEGREE (distribution of the number of neighbours k = 3–9, Euler relation ⟨k⟩ = 6). DELAUNAY: the dual mesh — the Delaunay triangulation joining neighbouring seeds, drawn over the faint Voronoi diagram. Tapping the stage selects the triangle under the finger and lifts its circumcircle as a faint ivory ring with the three equal radii and the circumcentre; no other seed lies inside it (Empty Circle Property, margin shown). Tapping a seed selects it and shows the circumcircles of all triangles incident to it; seeds can be dragged. Panels: ANGLE DISTRIBUTION (minimum interior angle histogram and the fraction of thin triangles below 30°) and DUAL ALIGNMENT (share of interior Delaunay edges whose dual Voronoi edge is orthogonal to them, with the angular deviation). RELAXATION: Lloyd's relaxation — at every step each seed moves to the centroid of its Voronoi cell, so a Poisson random placement settles into a hexagonal lattice. The main slider sets the step rate, the drawer adds a thermal jitter. Panels: QUANTIZATION ENERGY (the decreasing curve E(t) = (1/N) Σ ∫|x − p_i|² dA) and HEXAGONAL ORDER (share of six-sided cells and the hexatic order parameter |ψ6| = |⟨e^{i6θ}⟩|). WebGL2 renderer (gradient background, batched line quads, translucent fills, dots) and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 43 — 가장 가까운 점들의 영토 · 보로노이와 딜로네 / VORONOI & DELAUNAY
+   (UI 셸은 34~42번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 43 · Voronoi & Delaunay additions (nothing above this line is changed from the 34–42 shell) ── */
+#arrSeg button, #nSeg button, #timeSeg button{ font-family:var(--serif); letter-spacing:.05em; font-size:12px; }
+#arrSeg button span, #nSeg button span, #timeSeg button span{ font-family:var(--sans); font-size:8.2px; letter-spacing:.01em; margin-top:5px; }
+#arrSeg button.is-on::after, #nSeg button.is-on::after, #timeSeg button.is-on::after{ left:12%; right:12%; }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="voronoi"] .dsec[data-for="delaunay"],
+body[data-mode="voronoi"] .dsec[data-for="relaxation"],
+body[data-mode="delaunay"] .dsec[data-for="voronoi"],
+body[data-mode="delaunay"] .dsec[data-for="relaxation"],
+body[data-mode="relaxation"] .dsec[data-for="voronoi"],
+body[data-mode="relaxation"] .dsec[data-for="delaunay"]{ display:none; }
+
+.srow.is-idle{ opacity:.42; }
+
+@media (max-width: 430px){
+  .brandmeta .sub{ font-size:6.2px; letter-spacing:0; }
+  #modeTabs .shape .sn{ font-size:10px; letter-spacing:.015em; }
+  #modeTabs .shape .sm{ font-size:6.6px; letter-spacing:-.02em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:8.6px; letter-spacing:0; }
+  #modeTabs .shape .sm{ font-size:6.0px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+<body data-mode="voronoi">
+<canvas id="stage" aria-label="IMAGINARIUM 43 — 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi &amp; Delaunay 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">43 · 가장 가까운 점들의 영토 · 보로노이 &amp; 딜로네 · VORONOI</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="voronoi" aria-selected="true"><span class="sn">VORONOI</span><span class="sm">나만의 가장 가까운 영토 · 보로노이</span></button>
+      <button class="shape" type="button" role="tab" data-mode="delaunay" aria-selected="false"><span class="sn">DELAUNAY</span><span class="sm">외접원을 침범하지 않는 그물 · 딜로네</span></button>
+      <button class="shape" type="button" role="tab" data-mode="relaxation" aria-selected="false"><span class="sn">RELAXATION</span><span class="sm">육각형으로 잦아드는 질서 · 로이드 완화</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow">
+        <label class="slab" id="mainSlab" for="mainRange">N · 씨앗 수</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="43" aria-label="씨앗 수">
+        <output id="mainVal" class="val" for="mainRange">N 90</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="voronoi">
+      <h3>나만의 영토 · VORONOI <span class="unit">CELLS</span><span class="sub">탭 · 끌기</span></h3>
+      <p class="dnote" id="vorNote"></p>
+      <div class="btnrow">
+        <button id="btnSplit" class="tbtn" type="button">가장 넓은 세포에 씨앗</button>
+        <button id="btnPrune" class="tbtn" type="button">가장 좁은 세포 비우기</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="delaunay">
+      <h3>외접원 · CIRCUMCIRCLE <span class="unit">EMPTY CIRCLE</span><span class="sub">탭 · 선택</span></h3>
+      <p class="dnote" id="delNote"></p>
+      <div class="btnrow">
+        <button id="btnAllCircles" class="tbtn" type="button" aria-pressed="false">모든 외접원 보기</button>
+        <button id="btnThinnest" class="tbtn" type="button">가장 얇은 삼각형</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnClearSel" class="tbtn" type="button">선택 해제</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="relaxation">
+      <h3>완화 · LLOYD <span class="unit">RELAXATION</span><span class="sub">스텝 · 열 요동</span></h3>
+      <div class="btnrow">
+        <button id="btnStep" class="tbtn" type="button">한 스텝 · STEP</button>
+        <button id="btnAutoRelax" class="tbtn is-on" type="button" aria-pressed="true">자동 완화</button>
+      </div>
+      <div class="crow">
+        <span class="clab">JITTER</span>
+        <input id="jitRange" class="rng" type="range" min="0" max="100" step="1" value="0" aria-label="열 요동">
+        <span class="cval" id="jitVal">0.00</span>
+      </div>
+      <p class="dnote" id="relNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>씨앗 배치 · ARRANGEMENT <span class="unit">POISSON · SQUARE · HEX</span><span class="sub">다시 흩기</span></h3>
+      <div class="seg3" id="arrSeg" role="group" aria-label="씨앗 배치">
+        <button type="button" data-arr="poisson" class="is-on" aria-pressed="true">POISSON<span>무작위 배치</span></button>
+        <button type="button" data-arr="square" aria-pressed="false">SQUARE<span>정방 격자</span></button>
+        <button type="button" data-arr="hex" aria-pressed="false">HEX<span>육각 격자</span></button>
+      </div>
+      <p class="dnote" id="arrNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>씨앗 수 · N <span class="unit">SEEDS</span><span class="sub">40 · 90 · 160</span></h3>
+      <div class="seg3" id="nSeg" role="group" aria-label="씨앗 수">
+        <button type="button" data-n="40" aria-pressed="false">40<span>드문드문</span></button>
+        <button type="button" data-n="90" class="is-on" aria-pressed="true">90<span>기본</span></button>
+        <button type="button" data-n="160" aria-pressed="false">160<span>촘촘하게</span></button>
+      </div>
+      <p class="dnote" id="nNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 진행</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 씨앗을 새로 흩고(포아송) 선택·완화 기록을 지운다. 전체 초기화는 씨앗 수·배치·완화 속도·열 요동·시간 배율·해설까지 되돌리고 VORONOI 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 43 — 가장 가까운 점들의 영토 · 보로노이와 딜로네 / VORONOI & DELAUNAY
+   세 개의 무대 —
+   · VORONOI     — 단위 정사각형 [0,1]² 위에 N = 40~160 개의 상아빛 씨앗 점. 씨앗 하나하나는
+                   자기에게 가장 가까운 공간만을 차지한다 — 반평면(수직 이등분선)으로 잘라 낸 볼록 다각형,
+                   보로노이 세포. 세포 면적을 평균 1/N 에 견주어 청동빛(넓은 세포)에서 흐린 상아빛(좁은 세포)으로
+                   물들이고, 무대를 누르면 그 자리에 새 씨앗이 태어나고, 점을 끌면 실시간으로 영토가
+                   갈라지고 합쳐진다. CELL AREA DISTRIBUTION(세포 면적 분포 히스토그램 + 변동계수 CV = σ/μ)과
+                   NEIGHBOR DEGREE(이웃 변 수 k = 3..9 분포, 오일러 정리 ⟨k⟩ = 6)를 실시간으로 그린다.
+   · DELAUNAY    — 보로노이 세포의 쌍대 그래프 — 이웃한 씨앗을 잇는 딜로네 삼각분할(Bowyer–Watson)을
+                   보로노이 세포 위에 겹쳐 그린다. 무대를 누르면 그 자리의 삼각형(또는 누른 씨앗에 붙은 모든
+                   삼각형)의 외접원(circumcircle)을 희미한 상아빛 원으로 띄운다 — 원 안에는 다른 어떤 씨앗도
+                   들어가지 않는다(Empty Circle Property). ANGLE DISTRIBUTION(최소 내각 분포와 30° 미만
+                   얇은 삼각형 비율)과 DUAL ALIGNMENT(보로노이·딜로네 직교 쌍대 비율 — 마주보는 두 외접원의
+                   중심을 잇는 쌍대 변과 딜로네 변이 이루는 각의 90° 편차)를 그린다.
+   · RELAXATION  — 로이드 완화(Lloyd's relaxation). 매 스텝 각 보로노이 세포의 무게중심(centroid)으로
+                   씨앗 점을 옮긴다. 무작위 포아송 배치가 스스로 고른 육각형 결정(Hexagonal Lattice)으로
+                   잦아드는 과정. 주 슬라이더 = 완화 속도(스텝/초), 드로어 = 열 요동(thermal jitter).
+                   QUANTIZATION ENERGY(세포 내 거리 제곱 적분 에너지 E(t) = (1/N) Σ ∫|x−p_i|² dA 의 감소 곡선)와
+                   HEXAGONAL ORDER(6변 세포 비율 % 및 육방 질서 파라미터 |ψ₆| = |⟨e^{i6θ}⟩|)를 그린다.
+   WebGL2(배경 그라디언트 + 선-쿼드·반투명 면·점) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+(() => {
+'use strict';
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeRng(seed) {
+  const f = mulberry32(seed >>> 0);
+  return {
+    u: f,
+    gauss() { let u1 = 0; while (u1 === 0) u1 = f(); const u2 = f(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(TAU * u2); }
+  };
+}
+
+const MODES = ['voronoi', 'delaunay', 'relaxation'];
+const SPEED_MAX = 2.0;
+
+/* ── seeds & arrangements ── */
+const N_MIN = 40, N_MAX = 160, N_DEF = 90;
+const SEED0 = 0x5000;
+const BIRTH_MIN_D = 0.011;           // a newborn seed keeps this far from any other (world units)
+const DRAG_MIN_D = 0.006;            // a dragged seed is stopped this far from another
+const EDGE_MARGIN = 0.004;           // seeds never leave [m, 1−m]²
+
+/* ── relaxation ── */
+const RATE_MIN = 0.25, RATE_MAX = 16, RATE_DEF = 3.0;
+const RATE_DEF_V = Math.log2(RATE_DEF / RATE_MIN) / 6;   // 0..1 on the main slider
+const JIT_SIG = 0.024;               // thermal jitter σ at jitter = 1 (world units)
+const TRACE_MAX = 240;               // samples kept (one per Lloyd step)
+
+/* ── statistics bins ── */
+const A_BINS = 18, A_XMAX = 2.6;     // cell area / mean, 0 .. 2.6
+const K_BINS = 7;                    // neighbour degree k = 3..9 (k<3 → 3, k>9 → 9)
+const ANG_BINS = 12, ANG_MAX = 60;   // minimum interior angle 0° .. 60°, 5° bins
+
+const S = {
+  mode: 'voronoi',
+  timeScale: 1, flow: true, note: true, autoRelax: true, allCircles: false,
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null,
+  stepRate: RATE_DEF, jitter: 0,
+  selTri: -1, selPoint: -1, selTapX: 0, selTapY: 0,
+  relaxSteps: 0, relaxAcc: 0, stepFlash: 0,
+  dragId: -1, dragOX: 0, dragOY: 0,
+  birthFlash: 0, birthX: 0, birthY: 0, msg: '', msgT: 0, arrKind: 'poisson',
+  seenDelaunay: false, seenRelax: false
+};
+
+/* ── the seeds (world coordinates, y up) ── */
+const P = {
+  n: N_DEF,
+  x: new Float64Array(N_MAX + 4), y: new Float64Array(N_MAX + 4),
+  age: new Float32Array(N_MAX + 4), flash: new Float32Array(N_MAX + 4),
+  mx: new Float32Array(N_MAX + 4), my: new Float32Array(N_MAX + 4), mAge: new Float32Array(N_MAX + 4),
+  seed: SEED0, seeds: 0, rng: makeRng(0x9E37)
+};
+
+/* ── the computed geometry: Voronoi cells (clipped to the square) + Delaunay triangulation ── */
+const V = {
+  ready: false,
+  cells: [], uedges: [],            // cells: {poly:[[x,y]..], area, cx, cy, k, energy}; uedges: {x1,y1,x2,y2,b,k1,k2}
+  meanArea: 0, cv: 0, aHist: new Int32Array(A_BINS), aMinR: 1, aMaxR: 1, areaSum: 1,
+  kHist: new Int32Array(K_BINS), meanK: 0, kMin: 0, kMax: 0, kSidesMean: 0,
+  tris: [], edges: [], nHull: 0, hullPts: 0,
+  angHist: new Int32Array(ANG_BINS), thin: 0, meanMinAng: 0, minAngAll: 0, maxMinAng: 0,
+  dualPairs: 0, dualAligned: 0, dualMeanDev: 0, dualMaxDev: 0, dualDeg: 0,
+  adj: [],
+  sixFrac: 0, psi6: 0, energy: 0, sixInt: 0, psiInt: 0, nInt: 0,
+  B: new Float64Array(0)
+};
+let geoDirty = true;
+
+const TR = {
+  e: new Float32Array(TRACE_MAX), psi: new Float32Array(TRACE_MAX), six: new Float32Array(TRACE_MAX),
+  step: new Int32Array(TRACE_MAX), head: 0, fill: 0, e0: 0, eMin: 0, eMax: 0, n: N_DEF, total: 0
+};
+
+/* ═══════════════ geometry: half-plane clipping for the Voronoi cell ═══════════════
+   keep (x − mx)·nx + (y − my)·ny ≤ 0  (the side of the bisector nearer to seed i) */
+function clipHalf(poly, mx, my, nx, ny) {
+  const out = [];
+  const m = poly.length;
+  for (let k = 0; k < m; k++) {
+    const a = poly[k], b = poly[(k + 1) % m];
+    const da = (a[0] - mx) * nx + (a[1] - my) * ny;
+    const db = (b[0] - mx) * nx + (b[1] - my) * ny;
+    const ina = da <= 0, inb = db <= 0;
+    if (ina) out.push(a);
+    if (ina !== inb) {
+      const t = da / (da - db);
+      const px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+      const last = out.length ? out[out.length - 1] : null;
+      if (!last || Math.abs(last[0] - px) + Math.abs(last[1] - py) > 1e-13) out.push([px, py]);
+    }
+  }
+  return out;
+}
+
+function clipCell(i, order) {
+  const xi = P.x[i], yi = P.y[i];
+  let poly = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  let R2 = 0;
+  for (let k = 0; k < 4; k++) { const dx = poly[k][0] - xi, dy = poly[k][1] - yi; const d2 = dx * dx + dy * dy; if (d2 > R2) R2 = d2; }
+  for (let q = 0; q < order.length; q++) {
+    const j = order[q];
+    const dx = P.x[j] - xi, dy = P.y[j] - yi;
+    const d2 = dx * dx + dy * dy;
+    if (d2 > 4 * R2 + 1e-13) break;              // sorted by distance: no further bisector can reach the cell
+    if (d2 < 1e-16) continue;                    // a coincident seed cannot cut anything
+    const mx = xi + dx * 0.5, my = yi + dy * 0.5;
+    poly = clipHalf(poly, mx, my, dx, dy);
+    const m = poly.length;
+    if (m < 3) return poly;
+    R2 = 0;
+    for (let k = 0; k < m; k++) { const ax = poly[k][0] - xi, ay = poly[k][1] - yi; const a2 = ax * ax + ay * ay; if (a2 > R2) R2 = a2; }
+  }
+  /* drop any zero-length side left by a bisector grazing a corner */
+  const out = [];
+  const m = poly.length;
+  for (let k = 0; k < m; k++) {
+    const a = poly[k], b = poly[(k + 1) % m];
+    if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 1e-12) out.push(a);
+  }
+  return out;
+}
+
+/* ═══════════════ geometry: Bowyer–Watson Delaunay triangulation ═══════════════ */
+function Delaunay(n) {
+  const m = n + 3;
+  const X = new Float64Array(m), Y = new Float64Array(m);
+  for (let i = 0; i < n; i++) { X[i] = P.x[i]; Y[i] = P.y[i]; }
+  X[n] = -6; Y[n] = -6; X[n + 1] = 10; Y[n + 1] = -6; X[n + 2] = -6; Y[n + 2] = 10;   // super-triangle covers [0,1]² (x + y ≤ 4)
+  let tris = [];
+  function mk(a, b, c) {
+    let ax = X[a], ay = Y[a], bx = X[b], by = Y[b], cx = X[c], cy = Y[c];
+    const cr = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (cr < 0) { const t = b; b = c; c = t; bx = X[b]; by = Y[b]; cx = X[c]; cy = Y[c]; }
+    const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+    if (Math.abs(d) < 1e-20) return null;
+    const a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+    const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+    const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+    return { a: a, b: b, c: c, cx: ux, cy: uy, r2: (ux - ax) * (ux - ax) + (uy - ay) * (uy - ay) };
+  }
+  const t0 = mk(n, n + 1, n + 2);
+  tris.push(t0);
+  const ec = new Map();
+  for (let k = 0; k < n; k++) {
+    const kx = X[k], ky = Y[k];
+    const bad = [];
+    for (let ti = 0; ti < tris.length; ti++) {
+      const t = tris[ti];
+      const dx = kx - t.cx, dy = ky - t.cy;
+      if (dx * dx + dy * dy < t.r2 * (1 - 1e-12) - 1e-16) bad.push(ti);
+    }
+    if (!bad.length) {
+      /* numerical fallback: take the triangle whose circumcircle the point is closest to entering */
+      let bi = 0, bd = 1e9;
+      for (let ti = 0; ti < tris.length; ti++) {
+        const t = tris[ti]; const dx = kx - t.cx, dy = ky - t.cy;
+        const dd = Math.sqrt(dx * dx + dy * dy) - Math.sqrt(t.r2);
+        if (dd < bd) { bd = dd; bi = ti; }
+      }
+      bad.push(bi);
+    }
+    ec.clear();
+    for (let q = 0; q < bad.length; q++) {
+      const t = tris[bad[q]];
+      const k1 = Math.min(t.a, t.b) * 512 + Math.max(t.a, t.b);
+      const k2 = Math.min(t.b, t.c) * 512 + Math.max(t.b, t.c);
+      const k3 = Math.min(t.c, t.a) * 512 + Math.max(t.c, t.a);
+      ec.set(k1, (ec.get(k1) || 0) + 1);
+      ec.set(k2, (ec.get(k2) || 0) + 1);
+      ec.set(k3, (ec.get(k3) || 0) + 1);
+    }
+    const next = [];
+    for (let ti = 0; ti < tris.length; ti++) {
+      if (bad.indexOf(ti) < 0) next.push(tris[ti]);
+    }
+    for (let q = 0; q < bad.length; q++) {
+      const t = tris[bad[q]];
+      const ee = [[t.a, t.b], [t.b, t.c], [t.c, t.a]];
+      for (let e = 0; e < 3; e++) {
+        const u = ee[e][0], v = ee[e][1];
+        if (ec.get(Math.min(u, v) * 512 + Math.max(u, v)) === 1) {
+          const nt = mk(u, v, k);
+          if (nt) next.push(nt);
+        }
+      }
+    }
+    tris = next;
+  }
+  const real = [];
+  for (let ti = 0; ti < tris.length; ti++) {
+    const t = tris[ti];
+    if (t.a < n && t.b < n && t.c < n) real.push(t);
+  }
+  return real;
+}
+
+function angleAt(ax, ay, bx, by, cx, cy) {
+  const ux = bx - ax, uy = by - ay, vx = cx - ax, vy = cy - ay;
+  return Math.atan2(Math.abs(ux * vy - uy * vx), ux * vx + uy * vy);
+}
+
+/* ═══════════════ rebuild — Voronoi cells, Delaunay mesh, statistics, traces of order ═══════════════ */
+function rebuildGeo() {
+  geoDirty = false;
+  const n = P.n, px = P.x, py = P.y;
+  const cells = V.cells; cells.length = 0;
+  const uedges = V.uedges; uedges.length = 0;
+  const edgeSeen = new Map();
+  const order = new Int16Array(Math.max(1, n - 1));
+  V.kHist.fill(0); V.aHist.fill(0); V.angHist.fill(0);
+  let sumA = 0, sumK = 0, eSum = 0, aMinR = 1e9, aMaxR = 0, kMin = 99, kMax = 0, kSides = 0;
+  let minAngAll = 999, maxMinAng = 0;
+
+  for (let i = 0; i < n; i++) {
+    let k = 0;
+    for (let j = 0; j < n; j++) if (j !== i) order[k++] = j;
+    const xi = px[i], yi = py[i];
+    order.sort((a, b) => {
+      const ax = px[a] - xi, ay = py[a] - yi, bx = px[b] - xi, by = py[b] - yi;
+      return (ax * ax + ay * ay) - (bx * bx + by * by);
+    });
+    let poly = clipCell(i, order);
+    let m = poly.length;
+    /* shoelace: signed area and centroid */
+    let A2 = 0, cxs = 0, cys = 0;
+    for (let q = 0; q < m; q++) {
+      const a = poly[q], b = poly[(q + 1) % m];
+      const cr = a[0] * b[1] - a[1] * b[0];
+      A2 += cr; cxs += (a[0] + b[0]) * cr; cys += (a[1] + b[1]) * cr;
+    }
+    let area = A2 * 0.5;
+    if (area < 0) { poly.reverse(); area = -area; cxs = -cxs; cys = -cys; }
+    let cx = xi, cy = yi;
+    if (area > 1e-12) { cx = cxs / (6 * area); cy = cys / (6 * area); }
+    if (!isFinite(cx) || !isFinite(cy)) { cx = xi; cy = yi; }
+    /* quantization energy of the cell: ∫ |x − p_i|² dA as a fan of triangles about the seed */
+    let en = 0;
+    for (let q = 0; q < m; q++) {
+      const a = poly[q], b = poly[(q + 1) % m];
+      const ax = a[0] - xi, ay = a[1] - yi, bx = b[0] - xi, by = b[1] - yi;
+      const cr = ax * by - ay * bx;
+      en += cr * (ax * ax + ay * ay + ax * bx + ay * by + bx * bx + by * by) / 12;
+    }
+    if (en < 0) en = 0;
+    /* neighbour sides (not lying on the square boundary) and the unique wall list */
+    let nb = 0;
+    for (let q = 0; q < m; q++) {
+      const a = poly[q], b = poly[(q + 1) % m];
+      const onB = (Math.abs(a[0]) < 1e-9 && Math.abs(b[0]) < 1e-9) || (Math.abs(a[0] - 1) < 1e-9 && Math.abs(b[0] - 1) < 1e-9) ||
+        (Math.abs(a[1]) < 1e-9 && Math.abs(b[1]) < 1e-9) || (Math.abs(a[1] - 1) < 1e-9 && Math.abs(b[1] - 1) < 1e-9);
+      if (!onB) nb++;
+    }
+    for (let q = 0; q < m; q++) {
+      const a = poly[q], b = poly[(q + 1) % m];
+      const onB = (Math.abs(a[0]) < 1e-9 && Math.abs(b[0]) < 1e-9) || (Math.abs(a[0] - 1) < 1e-9 && Math.abs(b[0] - 1) < 1e-9) ||
+        (Math.abs(a[1]) < 1e-9 && Math.abs(b[1]) < 1e-9) || (Math.abs(a[1] - 1) < 1e-9 && Math.abs(b[1] - 1) < 1e-9);
+      const k1 = Math.round(a[0] * 1e5) + ',' + Math.round(a[1] * 1e5);
+      const k2 = Math.round(b[0] * 1e5) + ',' + Math.round(b[1] * 1e5);
+      const key = k1 < k2 ? k1 + '|' + k2 : k2 + '|' + k1;
+      const ue = edgeSeen.get(key);
+      if (ue) { ue.k2 = nb; }
+      else { const nu = { x1: a[0], y1: a[1], x2: b[0], y2: b[1], b: onB ? 1 : 0, k1: nb, k2: nb }; edgeSeen.set(key, nu); uedges.push(nu); }
+    }
+    const cell = { poly: poly, area: area, cx: cx, cy: cy, k: nb, nv: m, energy: en, onB: false };
+    for (let q = 0; q < m; q++) { const v = poly[q]; if (v[0] < 1e-9 || v[0] > 1 - 1e-9 || v[1] < 1e-9 || v[1] > 1 - 1e-9) { cell.onB = true; break; } }
+    cells.push(cell);
+    sumA += area; eSum += en; sumK += nb; kSides += m;
+    if (nb < kMin) kMin = nb; if (nb > kMax) kMax = nb;
+    V.kHist[clamp(nb - 3, 0, K_BINS - 1)]++;
+  }
+
+  const meanA = n > 0 ? sumA / n : 1;
+  V.areaSum = sumA; V.meanArea = meanA;
+  let sd = 0;
+  for (let i = 0; i < n; i++) {
+    const c = cells[i];
+    const r = c.area / meanA;
+    V.aHist[clamp(Math.floor(r / A_XMAX * A_BINS), 0, A_BINS - 1)]++;
+    if (r < aMinR) aMinR = r; if (r > aMaxR) aMaxR = r;
+    const dd = c.area - meanA; sd += dd * dd;
+  }
+  V.cv = meanA > 0 ? Math.sqrt(sd / Math.max(1, n)) / meanA : 0;
+  V.aMinR = aMinR; V.aMaxR = aMaxR;
+  V.meanK = n > 0 ? sumK / n : 0; V.kMin = kMin; V.kMax = kMax; V.kSidesMean = n > 0 ? kSides / n : 0;
+  V.energy = n > 0 ? eSum / n : 0;
+
+  /* ── Delaunay triangulation (independent of the Voronoi clipping above) ── */
+  const tris = Delaunay(n);
+  V.tris = tris;
+  const emap = new Map();
+  function addEdge(a, b, ti) {
+    let i = a, j = b; if (i > j) { const tt = i; i = j; j = tt; }
+    const key = i * 512 + j;
+    const e = emap.get(key);
+    if (e) e.t2 = ti; else emap.set(key, { i: i, j: j, t1: ti, t2: -1 });
+  }
+  for (let ti = 0; ti < tris.length; ti++) {
+    const t = tris[ti];
+    const ax = px[t.a], ay = py[t.a], bx = px[t.b], by = py[t.b], cx = px[t.c], cy = py[t.c];
+    const A = angleAt(ax, ay, bx, by, cx, cy) / DEG;
+    const B = angleAt(bx, by, cx, cy, ax, ay) / DEG;
+    const C = angleAt(cx, cy, ax, ay, bx, by) / DEG;
+    const mn = Math.min(A, B, C);
+    t.minAng = mn; t.r = Math.sqrt(t.r2);
+    t.A = A; t.B = B; t.C = C;
+    V.angHist[clamp(Math.floor(mn / (ANG_MAX / ANG_BINS)), 0, ANG_BINS - 1)]++;
+    if (mn < minAngAll) minAngAll = mn;
+    if (mn > maxMinAng) maxMinAng = mn;
+    addEdge(t.a, t.b, ti); addEdge(t.b, t.c, ti); addEdge(t.c, t.a, ti);
+  }
+  const edges = [];
+  let nHull = 0, dPairs = 0, dAl = 0, dMax = 0, dSum = 0, dDeg = 0, angSum = 0, thin = 0;
+  const adj = V.adj; adj.length = n;
+  for (let i = 0; i < n; i++) adj[i] = [];
+  emap.forEach(function (e) {
+    const t1 = tris[e.t1], t2 = e.t2 >= 0 ? tris[e.t2] : null;
+    e.hull = !t2;
+    edges.push(e);
+    adj[e.i].push(e.j); adj[e.j].push(e.i);
+    if (!t2) { nHull++; return; }
+    const vx = t2.cx - t1.cx, vy = t2.cy - t1.cy;
+    const vl = Math.hypot(vx, vy);
+    const ex = px[e.j] - px[e.i], ey = py[e.j] - py[e.i];
+    const el = Math.hypot(ex, ey);
+    if (vl < 1e-9 || el < 1e-9) { dDeg++; return; }
+    const cosv = clamp((ex * vx + ey * vy) / (el * vl), -1, 1);
+    const th = Math.acos(cosv) / DEG;
+    const dev = Math.abs(th - 90);
+    dPairs++; dSum += dev; if (dev > dMax) dMax = dev; if (dev <= 0.5) dAl++;
+  });
+  V.edges = edges; V.nHull = nHull;
+  for (let ti = 0; ti < tris.length; ti++) { const mn = tris[ti].minAng; angSum += mn; if (mn < 30) thin++; }
+  V.thin = thin;
+  V.meanMinAng = tris.length ? angSum / tris.length : 0;
+  V.minAngAll = minAngAll; V.maxMinAng = maxMinAng;
+  V.dualPairs = dPairs; V.dualAligned = dAl; V.dualDeg = dDeg;
+  V.dualMeanDev = dPairs ? dSum / dPairs : 0; V.dualMaxDev = dMax;
+
+  /* ── hexagonal order: share of six-sided cells and the hexatic parameter |ψ6| ──
+     (all cells, and — for the crystal reading — only the cells untouched by the square boundary) ── */
+  let six = 0, sixI = 0, nI = 0;
+  for (let i = 0; i < n; i++) {
+    if (cells[i].k === 6) six++;
+    if (!cells[i].onB) { nI++; if (cells[i].k === 6) sixI++; }
+  }
+  V.sixFrac = n > 0 ? six / n : 0;
+  V.sixInt = nI > 0 ? sixI / nI : 0;
+  V.nInt = nI;
+  let re = 0, im = 0, reI = 0, imI = 0;
+  for (let i = 0; i < n; i++) {
+    const nb = adj[i];
+    if (!nb.length) continue;
+    let sx = 0, sy = 0;
+    for (let q = 0; q < nb.length; q++) {
+      const j = nb[q];
+      const th = Math.atan2(py[j] - py[i], px[j] - px[i]);
+      sx += Math.cos(6 * th); sy += Math.sin(6 * th);
+    }
+    const lx = sx / nb.length, ly = sy / nb.length;
+    re += lx; im += ly;
+    if (!cells[i].onB) { reI += lx; imI += ly; }
+  }
+  V.psi6 = n > 0 ? Math.hypot(re, im) / n : 0;
+  V.psiInt = nI > 0 ? Math.hypot(reI, imI) / nI : 0;
+
+  V.ready = true;
+  /* keep the selection meaningful after the mesh changed */
+  if (S.selPoint >= n) S.selPoint = -1;
+  if (S.selTri >= tris.length) S.selTri = -1;
+  if (S.selTri >= 0 && S.selPoint < 0) {
+    const ti = findTriangleAt(S.selTapX, S.selTapY);
+    S.selTri = ti;
+  }
+}
+
+/* ═══════════════ selection helpers ═══════════════ */
+function cross2(ax, ay, bx, by) { return ax * by - ay * bx; }
+function pointInTri(wx, wy, t) {
+  const ax = P.x[t.a], ay = P.y[t.a], bx = P.x[t.b], by = P.y[t.b], cx = P.x[t.c], cy = P.y[t.c];
+  const d1 = cross2(bx - ax, by - ay, wx - ax, wy - ay);
+  const d2 = cross2(cx - bx, cy - by, wx - bx, wy - by);
+  const d3 = cross2(ax - cx, ay - cy, wx - cx, wy - cy);
+  return (d1 >= -1e-12 && d2 >= -1e-12 && d3 >= -1e-12);
+}
+function findTriangleAt(wx, wy) {
+  const tris = V.tris;
+  for (let ti = 0; ti < tris.length; ti++) if (pointInTri(wx, wy, tris[ti])) return ti;
+  let bi = -1, bd = 1e9;
+  for (let ti = 0; ti < tris.length; ti++) {
+    const t = tris[ti];
+    const ccx = (P.x[t.a] + P.x[t.b] + P.x[t.c]) / 3, ccy = (P.y[t.a] + P.y[t.b] + P.y[t.c]) / 3;
+    const dd = (ccx - wx) * (ccx - wx) + (ccy - wy) * (ccy - wy);
+    if (dd < bd) { bd = dd; bi = ti; }
+  }
+  return bi;
+}
+function nearestPoint(wx, wy, maxR) {
+  let bi = -1, bd = maxR * maxR;
+  for (let i = 0; i < P.n; i++) {
+    const dx = P.x[i] - wx, dy = P.y[i] - wy;
+    const d2 = dx * dx + dy * dy;
+    if (d2 <= bd) { bd = d2; bi = i; }
+  }
+  return bi;
+}
+function trianglesOfPoint(i) {
+  const out = [];
+  for (let ti = 0; ti < V.tris.length; ti++) { const t = V.tris[ti]; if (t.a === i || t.b === i || t.c === i) out.push(ti); }
+  return out;
+}
+function selTriInfo() {
+  const ti = S.selTri;
+  if (ti < 0 || ti >= V.tris.length) return null;
+  const t = V.tris[ti];
+  let inside = 0, margin = 1e9;
+  for (let j = 0; j < P.n; j++) {
+    if (j === t.a || j === t.b || j === t.c) continue;
+    const d = Math.hypot(P.x[j] - t.cx, P.y[j] - t.cy) - t.r;
+    if (d < margin) margin = d;
+    if (d < -1e-9) inside++;
+  }
+  return { ti: ti, t: t, inside: inside, margin: margin };
+}
+function selPointStar() {
+  if (S.selPoint < 0) return null;
+  const tis = trianglesOfPoint(S.selPoint);
+  return { point: S.selPoint, tris: tis };
+}
+
+/* ═══════════════ arrangements ═══════════════ */
+function clearPointFx() {
+  for (let i = 0; i < N_MAX + 4; i++) { P.age[i] = 1; P.flash[i] = 0; P.mx[i] = 0; P.my[i] = 0; P.mAge[i] = 0; }
+}
+function arrPoisson(seed, n) {
+  n = clamp(n || P.n, N_MIN, N_MAX);
+  const rn = makeRng(seed == null ? P.seed : seed);
+  const minD = 0.30 / Math.sqrt(n);
+  const minD2 = minD * minD;
+  const mrg = Math.max(0.012, 0.34 / Math.sqrt(n));     // keeps seeds off the wall so boundary cells are not slivers
+  let count = 0, guard = 0;
+  while (count < n && guard < 30000) {
+    guard++;
+    const x = mrg + rn.u() * (1 - 2 * mrg), y = mrg + rn.u() * (1 - 2 * mrg);
+    let ok = true;
+    for (let j = 0; j < count; j++) { const dx = P.x[j] - x, dy = P.y[j] - y; if (dx * dx + dy * dy < minD2) { ok = false; break; } }
+    if (ok) { P.x[count] = x; P.y[count] = y; count++; }
+  }
+  P.n = count;
+  clearPointFx();
+}
+function arrSquare(n) {
+  const g = clamp(Math.round(Math.sqrt(n)), 2, 12);
+  let c = 0;
+  for (let r = 0; r < g; r++) for (let q = 0; q < g; q++) { P.x[c] = (q + 0.5) / g; P.y[c] = (r + 0.5) / g; c++; }
+  P.n = c;
+  clearPointFx();
+}
+function arrHex(n) {
+  const ratio = Math.sqrt(3) / 2;
+  let best = null;
+  const nWant = clamp(n || P.n, N_MIN, N_MAX);
+  for (let cols = 2; cols <= 22; cols++) {
+    for (let dr = -1; dr <= 2; dr++) {
+      const rows = Math.max(2, Math.round(nWant / cols) + dr);
+      const count = cols * rows;
+      if (count < N_MIN || count > N_MAX) continue;
+      const pts = [];
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (let r = 0; r < rows; r++) {
+        const off = (r % 2) * 0.5;
+        for (let q = 0; q < cols; q++) {
+          const xx = q + off, yy = r * ratio;
+          pts.push(xx, yy);
+          if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+        }
+      }
+      const bw = x1 - x0, bh = y1 - y0;
+      const S = Math.min(0.976 / bw, 0.976 / bh);
+      if (!best || S > best.S || (Math.abs(S - best.S) < 1e-9 && Math.abs(count - nWant) < Math.abs(best.count - nWant))) {
+        best = { S: S, pts: pts, count: count, x0: x0, x1: x1, y0: y0, y1: y1 };
+      }
+    }
+  }
+  if (!best) { arrPoisson(P.seed + 7, nWant); return; }
+  const Sc = best.S, ox = 0.5 - Sc * (best.x0 + best.x1) / 2, oy = 0.5 - Sc * (best.y0 + best.y1) / 2;
+  const rn = makeRng(0x484558 + nWant);
+  const jit = 0.0016 * Sc;                    // a hair of jitter breaks exact cocircularity so Delaunay picks the short diagonals
+  for (let i = 0; i < best.count; i++) { P.x[i] = ox + Sc * best.pts[i * 2] + rn.gauss() * jit; P.y[i] = oy + Sc * best.pts[i * 2 + 1] + rn.gauss() * jit; }
+  P.n = best.count;
+  clearPointFx();
+}
+
+function setArrangement(kind) {
+  S.arrKind = kind;
+  S.relaxSteps = 0; S.relaxAcc = 0;
+  S.selTri = -1; S.selPoint = -1;
+  if (kind === 'square') arrSquare(P.n);
+  else if (kind === 'hex') arrHex(P.n);
+  else { P.seeds++; arrPoisson(P.seed + P.seeds * 131 + 17, P.n); }
+  clearTrace();
+  geoDirty = true; rebuildGeo();
+  pushTrace();
+  S.lastInteract = performance.now();
+  return P.n;
+}
+
+/* ═══════════════ editing seeds ═══════════════ */
+function addSeedAt(x, y) {
+  if (P.n >= N_MAX) return -1;
+  const nx = clamp(x, EDGE_MARGIN, 1 - EDGE_MARGIN), ny = clamp(y, EDGE_MARGIN, 1 - EDGE_MARGIN);
+  const i = P.n;
+  P.x[i] = nx; P.y[i] = ny; P.age[i] = 0; P.flash[i] = 1; P.mx[i] = 0; P.my[i] = 0; P.mAge[i] = 0;
+  P.n = i + 1;
+  geoDirty = true;
+  S.arrKind = 'edit';
+  return i;
+}
+function removeSeed(i) {
+  if (i < 0 || i >= P.n) return false;
+  const last = P.n - 1;
+  if (i !== last) {
+    P.x[i] = P.x[last]; P.y[i] = P.y[last]; P.age[i] = P.age[last]; P.flash[i] = P.flash[last];
+    P.mx[i] = P.mx[last]; P.my[i] = P.my[last]; P.mAge[i] = P.mAge[last];
+  }
+  P.n = last;
+  if (S.selPoint === last) S.selPoint = -1;
+  if (S.selTri >= 0) { /* selection re-found after rebuild */ }
+  geoDirty = true;
+  S.arrKind = 'edit';
+  return true;
+}
+function setN(target) {
+  target = clamp(Math.round(target), N_MIN, N_MAX);
+  if (target === P.n) return P.n;
+  if (geoDirty) rebuildGeo();
+  if (target > P.n) {
+    const idx = [];
+    for (let i = 0; i < P.n; i++) idx.push(i);
+    idx.sort((a, b) => V.cells[b].area - V.cells[a].area);
+    let added = 0;
+    for (let q = 0; q < idx.length && P.n < target; q++) {
+      const c = V.cells[idx[q]];
+      let ok = true;
+      for (let j = 0; j < P.n; j++) { const dx = P.x[j] - c.cx, dy = P.y[j] - c.cy; if (dx * dx + dy * dy < 0.006 * 0.006) { ok = false; break; } }
+      if (!ok) continue;
+      addSeedAt(c.cx, c.cy); added++;
+    }
+    while (P.n < target) {   // fall back to random births if the centroids ran out
+      const rn = P.rng; const x = EDGE_MARGIN + rn.u() * (1 - 2 * EDGE_MARGIN), y = EDGE_MARGIN + rn.u() * (1 - 2 * EDGE_MARGIN);
+      addSeedAt(x, y);
+    }
+  } else {
+    const idx = [];
+    for (let i = 0; i < P.n; i++) idx.push(i);
+    idx.sort((a, b) => V.cells[a].area - V.cells[b].area);
+    const kill = idx.slice(0, P.n - target).sort((a, b) => b - a);
+    for (let q = 0; q < kill.length; q++) removeSeed(kill[q]);
+    if (S.selPoint >= P.n) S.selPoint = -1;
+  }
+  S.arrKind = 'edit';
+  clearTrace();
+  geoDirty = true; rebuildGeo();
+  pushTrace();
+  S.lastInteract = performance.now();
+  return P.n;
+}
+function splitLargest() {
+  if (P.n >= N_MAX) return false;
+  if (geoDirty) rebuildGeo();
+  let bi = 0; for (let i = 1; i < P.n; i++) if (V.cells[i].area > V.cells[bi].area) bi = i;
+  const c = V.cells[bi];
+  addSeedAt(c.cx, c.cy);
+  clearTrace(); rebuildGeo(); pushTrace();
+  return true;
+}
+function pruneSmallest() {
+  if (P.n <= N_MIN) return false;
+  if (geoDirty) rebuildGeo();
+  let bi = 0; for (let i = 1; i < P.n; i++) if (V.cells[i].area < V.cells[bi].area) bi = i;
+  removeSeed(bi);
+  clearTrace(); rebuildGeo(); pushTrace();
+  return true;
+}
+
+/* ═══════════════ Lloyd relaxation ═══════════════ */
+function clearTrace() { TR.head = 0; TR.fill = 0; TR.e0 = 0; TR.total = 0; }
+function pushTrace() {
+  if (geoDirty) rebuildGeo();
+  const k = TR.head;
+  TR.e[k] = V.energy; TR.psi[k] = V.psi6; TR.six[k] = V.sixFrac; TR.step[k] = S.relaxSteps;
+  TR.head = (k + 1) % TRACE_MAX;
+  if (TR.fill < TRACE_MAX) TR.fill++;
+  TR.total++;
+  if (TR.fill === 1) { TR.e0 = V.energy; TR.eMin = V.energy; TR.eMax = V.energy; }
+  else { if (V.energy < TR.eMin) TR.eMin = V.energy; if (V.energy > TR.eMax) TR.eMax = V.energy; }
+  TR.n = P.n;
+}
+function lloydStep() {
+  if (geoDirty) rebuildGeo();
+  const n = P.n, rn = P.rng, sig = S.jitter * JIT_SIG;
+  for (let i = 0; i < n; i++) {
+    const c = V.cells[i];
+    let nx = c.cx, ny = c.cy;
+    if (sig > 0) { nx += rn.gauss() * sig; ny += rn.gauss() * sig; }
+    nx = clamp(nx, EDGE_MARGIN, 1 - EDGE_MARGIN); ny = clamp(ny, EDGE_MARGIN, 1 - EDGE_MARGIN);
+    P.mx[i] = nx - P.x[i]; P.my[i] = ny - P.y[i]; P.mAge[i] = 1;
+    P.x[i] = nx; P.y[i] = ny;
+  }
+  S.relaxSteps++;
+  S.stepFlash = 1;
+  geoDirty = true; rebuildGeo();
+  pushTrace();
+  return true;
+}
+function updateRelax(dtS) {
+  if (S.mode !== 'relaxation') return;
+  if (!S.flow || !S.autoRelax) return;
+  S.relaxAcc += dtS * S.stepRate;
+  let guard = 0;
+  while (S.relaxAcc >= 1 && guard < 4) { S.relaxAcc -= 1; lloydStep(); guard++; }
+  if (S.relaxAcc > 4) S.relaxAcc = 0;
+}
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + batched line-quads, translucent faces, dots ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_GEO = `#version 300 es
+layout(location=0) in vec2 aPos;
+layout(location=1) in vec2 aUV;
+layout(location=2) in vec4 aCol;
+layout(location=3) in float aShape;
+uniform vec2 uRes;
+out vec2 vUV; out vec4 vCol; out float vShape;
+void main(){
+  vec2 ndc = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV; vCol = aCol; vShape = aShape;
+}`;
+const FS_GEO = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vShape;
+out vec4 o;
+void main(){
+  float a = 1.0;
+  if (vShape > 0.5 && vShape < 1.5) {
+    float d = abs(vUV.x);
+    a = 1.0 - smoothstep(0.42, 1.0, d);
+  } else if (vShape > 1.5) {
+    float r = length(vUV);
+    a = 1.0 - smoothstep(0.25, 1.0, r);
+  }
+  float al = vCol.a * a;
+  o = vec4(vCol.rgb * al, al);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vao: null, vaoEmpty: null, buf: null, startedAt: 0 };
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.prog.geo = glProgram(gl, VS_GEO, FS_GEO);
+    G.U.geo = { uRes: gl.getUniformLocation(G.prog.geo, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    G.vao = gl.createVertexArray();
+    G.buf = gl.createBuffer();
+    gl.bindVertexArray(G.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 36, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 36, 32);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!L.valid || !GEO.arr || !GEO.total) return;
+  gl.useProgram(G.prog.geo);
+  gl.uniform2f(G.U.geo.uRes, S.w, S.h);
+  gl.bindVertexArray(G.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, GEO.arr, gl.DYNAMIC_DRAW);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(L.sx * cv.width / S.w), Math.round((S.h - L.sy - L.sz) * cv.height / S.h), Math.round(L.sz * cv.width / S.w), Math.round(L.sz * cv.height / S.h));
+  gl.enable(gl.BLEND);
+  if (GEO.nFill) {
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, GEO.nFill);
+  }
+  if (GEO.nOther) {
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, GEO.nFill, GEO.nOther);
+  }
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+
+/* ═══════════════ layout ═══════════════ */
+const L = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'voronoi') return ['cellarea', 'neighbordegree'];
+  if (S.mode === 'delaunay') return ['angledist', 'dualalignment'];
+  return ['quantenergy', 'hexorder'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  L.valid = false; L.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    L.fx = x0; L.fy = y0; L.fw = fw; L.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    L.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    L.fx = st.x + (st.w - sz) / 2; L.fy = st.y + 1; L.fw = sz; L.fh = sz;
+    L.p1 = null; L.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.54)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 46, 170);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    L.fx = x0; L.fy = y0; L.fw = sz; L.fh = sz;
+    L.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    L.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  L.sz = Math.min(L.fw, L.fh);
+  L.sx = L.fx + (L.fw - L.sz) / 2; L.sy = L.fy + (L.fh - L.sz) / 2;
+  L.cx = L.sx + L.sz / 2; L.cy = L.sy + L.sz / 2;
+  const pad = Math.max(7, Math.round(L.sz * 0.030));
+  /* the unit square sits below the top chip: the band holds the chip (23 px on small screens, 37 px wide) */
+  const band = (S.w < 560 || L.sz < 300) ? 9 + 23 + 10 : 9 + 37 + 10;
+  const inner = Math.max(60, L.sz - 2 * pad - band);
+  L.mw = inner; L.mh = inner;
+  L.mx0 = L.sx + (L.sz - inner) / 2; L.my0 = L.sy + pad + band;
+  L.valid = true;
+}
+/* arena (ax, ay ∈ [0,1], ay up) → screen px */
+function A2S(ax, ay) { return [L.mx0 + ax * L.mw, L.my0 + (1 - ay) * L.mh]; }
+function S2A(px, py) { return [(px - L.mx0) / L.mw, 1 - (py - L.my0) / L.mh]; }
+/* world y ∈ [−1,1] → arena ay */
+const WY2A = (wy) => (wy + 1) / 2;
+
+/* ═══════════════ renderer state & shared draw lists ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 43 — 가장 가까운 점들의 영토 · 보로노이와 딜로네 · Voronoi & Delaunay 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+const DL = { fills: [], polys: [], dots: [] };
+const GEO = { arr: null, nFill: 0, nOther: 0, total: 0 };
+
+const C_IVORY = [0.925, 0.906, 0.859], C_BRONZE = [0.776, 0.616, 0.42], C_SILVER = [0.62, 0.64, 0.70], C_SLATE = [0.40, 0.41, 0.46];
+function mix3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function rgba(c) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(c[3]).toFixed(3) + ')'; }
+function rgbaA(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + clamp01(a).toFixed(3) + ')'; }
+function pushPoly(pts, col, w) { if (pts && pts.length >= 2) DL.polys.push({ pts: pts, col: col, w: w }); }
+function pushSeg(x1, y1, x2, y2, col, w) { DL.polys.push({ pts: [[x1, y1], [x2, y2]], col: col, w: w }); }
+function pushDot(x, y, r, col) { DL.dots.push({ x: x, y: y, r: r, col: col }); }
+function pushFill(pts, col) { DL.fills.push({ pts: pts, col: col }); }
+
+/* ── pack DL into the interleaved WebGL vertex array (9 floats/vertex) ── */
+let _geoBuf = new Float32Array(120000 * 9);
+function geoPush(i, x, y, u, v, c, a, shape) {
+  const o = i * 9;
+  _geoBuf[o] = x; _geoBuf[o + 1] = y; _geoBuf[o + 2] = u; _geoBuf[o + 3] = v;
+  _geoBuf[o + 4] = c[0]; _geoBuf[o + 5] = c[1]; _geoBuf[o + 6] = c[2]; _geoBuf[o + 7] = a; _geoBuf[o + 8] = shape;
+}
+function packDL() {
+  let nFill = 0;
+  for (let i = 0; i < DL.fills.length; i++) if (DL.fills[i].pts.length >= 3) nFill += (DL.fills[i].pts.length - 2) * 3;
+  let nOther = 0;
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const pts = DL.polys[pi].pts;
+    for (let k = 0; k < pts.length - 1; k++) if (Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) >= 1e-4) nOther += 6;
+  }
+  nOther += DL.dots.length * 6;
+  GEO.nFill = nFill; GEO.nOther = nOther; GEO.total = nFill + nOther;
+  if (G.kind !== 'webgl2') { GEO.arr = null; return; }
+  const need = GEO.total * 9;
+  if (_geoBuf.length < need) _geoBuf = new Float32Array(Math.ceil(need * 1.5));
+  let i = 0;
+  for (let fi = 0; fi < DL.fills.length; fi++) {
+    const f = DL.fills[fi]; if (f.pts.length < 3) continue;
+    const c = f.col, al = c[3], A = f.pts[0];
+    for (let k = 1; k < f.pts.length - 1; k++) {
+      const B = f.pts[k], C = f.pts[k + 1];
+      geoPush(i++, A[0], A[1], 0, 0, c, al, 0);
+      geoPush(i++, B[0], B[1], 0, 0, c, al, 0);
+      geoPush(i++, C[0], C[1], 0, 0, c, al, 0);
+    }
+  }
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts, c = P.col, al = c[3], hw = Math.max(0.55, P.w * 0.5);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const A = pts[k], B = pts[k + 1];
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+      if (len < 1e-4) continue;
+      const nx = -dy / len, ny = dx / len;
+      const ax = A[0] + nx * hw, ay = A[1] + ny * hw, bx = A[0] - nx * hw, by = A[1] - ny * hw;
+      const cx = B[0] + nx * hw, cy = B[1] + ny * hw, ex = B[0] - nx * hw, ey = B[1] - ny * hw;
+      geoPush(i++, ax, ay, 1, 0, c, al, 1); geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+      geoPush(i++, bx, by, -1, 0, c, al, 1); geoPush(i++, ex, ey, -1, 1, c, al, 1); geoPush(i++, cx, cy, 1, 1, c, al, 1);
+    }
+  }
+  for (let di = 0; di < DL.dots.length; di++) {
+    const d = DL.dots[di], r = d.r, c = d.col, al = c[3];
+    const x0 = d.x - r, x1 = d.x + r, y0 = d.y - r, y1 = d.y + r;
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y0, 1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2);
+    geoPush(i++, x0, y0, -1, -1, c, al, 2); geoPush(i++, x1, y1, 1, 1, c, al, 2); geoPush(i++, x0, y1, -1, 1, c, al, 2);
+  }
+  GEO.arr = _geoBuf.subarray(0, i * 9);
+  if (i !== GEO.total) { GEO.nOther = Math.max(0, i - GEO.nFill); GEO.total = i; }
+}
+
+/* ═══════════════ Canvas2D FALLBACK — the same DL drawn as vectors ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!L.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  c.save();
+  c.beginPath(); c.rect(L.sx, L.sy, L.sz, L.sz); c.clip();
+  for (let i = 0; i < DL.fills.length; i++) {
+    const f = DL.fills[i]; if (f.pts.length < 3) continue;
+    c.beginPath(); c.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let k = 1; k < f.pts.length; k++) c.lineTo(f.pts[k][0], f.pts[k][1]);
+    c.closePath(); c.fillStyle = rgba(f.col); c.fill();
+  }
+  c.globalCompositeOperation = 'lighter';
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pi = 0; pi < DL.polys.length; pi++) {
+    const P = DL.polys[pi], pts = P.pts;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]);
+    c.strokeStyle = rgba(P.col); c.lineWidth = P.w; c.stroke();
+  }
+  for (let i = 0; i < DL.dots.length; i++) {
+    const d = DL.dots[i];
+    c.beginPath(); c.arc(d.x, d.y, d.r * 1.75, 0, TAU); c.fillStyle = rgbaA(d.col, d.col[3] * 0.13); c.fill();
+    c.beginPath(); c.arc(d.x, d.y, d.r, 0, TAU); c.fillStyle = rgba(d.col); c.fill();
+  }
+  c.restore();
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.09)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  const maxW = L.sz - 8;
+  let tSize = 9.5;
+  ctx.font = '500 ' + tSize + 'px ' + MONO;
+  let w1 = ctx.measureText(title).width;
+  if (w1 + 26 > maxW) {
+    tSize = Math.max(6.4, 9.5 * (maxW - 26) / w1);
+    ctx.font = '500 ' + tSize + 'px ' + MONO;
+    w1 = ctx.measureText(title).width;
+  }
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(maxW, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, tSize, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 43 — 장면(보로노이 세포 · 딜로네 그물 · 로이드 완화)과 패널
+   ═══════════════════════════════════════════════════════════════════════ */
+function chipHeight() { return (S.w < 560 || L.sz < 300) ? 23 : 37; }
+function arcPts(cx, cy, R, segs) {
+  const pts = [];
+  for (let k = 0; k <= segs; k++) { const a = TAU * k / segs; pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+  return pts;
+}
+function pushCircle(cx, cy, R, col, w) {
+  if (R < 0.6) return;
+  const segs = R > 150 ? 96 : (R > 50 ? 64 : (R > 18 ? 40 : 22));
+  pushPoly(arcPts(cx, cy, R, segs), col, w);
+}
+
+/* the ivory seed dots, with a birth burst and a highlight halo while flashed / dragged */
+function drawSeeds() {
+  const baseR = clamp(L.sz * 0.0068, 2.0, 4.0);
+  for (let i = 0; i < P.n; i++) {
+    const p = A2S(P.x[i], P.y[i]);
+    const fl = clamp01(P.flash[i]);
+    const age = P.age[i];
+    const burst = age < 0.9 ? (1 - age / 0.9) : 0;
+    const r = baseR * (0.90 + 0.32 * fl) * (1 + 0.55 * burst);
+    pushDot(p[0], p[1], r, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.95]);
+    if (burst > 0.02) pushCircle(p[0], p[1], baseR * (2.6 + 7.5 * (1 - burst)), [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.72 * burst], 1.25);
+    if (fl > 0.05) pushCircle(p[0], p[1], baseR * 2.5 + 2.4 * fl, [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.78 * fl], 1.25);
+  }
+}
+
+function updateFx(dt) {
+  for (let i = 0; i < P.n; i++) {
+    if (P.age[i] < 1.2) P.age[i] += dt;
+    let f = P.flash[i] * Math.exp(-dt * 3.4);
+    if (i === S.dragId) f = Math.max(f, 0.85);
+    P.flash[i] = f < 0.002 ? 0 : f;
+    if (P.mAge[i] > 0) { P.mAge[i] *= Math.exp(-dt * 2.6); if (P.mAge[i] < 0.02) P.mAge[i] = 0; }
+  }
+  S.birthFlash *= Math.exp(-dt * 2.6);
+  S.stepFlash *= Math.exp(-dt * 4.0);
+  if (S.msgT > 0) S.msgT -= dt;
+}
+
+/* ═══════════════ VORONOI — cell area heat, walls once, seeds ═══════════════ */
+function sceneVoronoi() {
+  const n = P.n, cells = V.cells, mean = V.meanArea || 1;
+  for (let i = 0; i < n; i++) {
+    const c = cells[i], poly = c.poly, m = poly.length;
+    const t = clamp01((c.area / mean - 0.35) / 1.9);
+    const col = mix3(C_IVORY, C_BRONZE, t);
+    const pts = [];
+    for (let q = 0; q < m; q++) pts.push(A2S(poly[q][0], poly[q][1]));
+    pushFill(pts, [col[0], col[1], col[2], 0.016 + 0.140 * t * t]);
+  }
+  const ue = V.uedges;
+  for (let k = 0; k < ue.length; k++) {
+    const e = ue[k];
+    const a = A2S(e.x1, e.y1), b = A2S(e.x2, e.y2);
+    if (e.b) pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.46], 1.3);
+    else pushSeg(a[0], a[1], b[0], b[1], [0.85, 0.77, 0.65, 0.50], 1.0);
+  }
+  drawSeeds();
+}
+
+/* ═══════════════ DELAUNAY — faint Voronoi ground, Delaunay mesh, circumcircles ═══════════════ */
+function sceneDelaunay() {
+  const n = P.n, cells = V.cells;
+  for (let i = 0; i < n; i++) {
+    const c = cells[i], poly = c.poly, m = poly.length, pts = [];
+    for (let q = 0; q < m; q++) pts.push(A2S(poly[q][0], poly[q][1]));
+    pushFill(pts, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.018]);
+  }
+  const ue = V.uedges;
+  for (let k = 0; k < ue.length; k++) {
+    const e = ue[k]; const a = A2S(e.x1, e.y1), b = A2S(e.x2, e.y2);
+    pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], e.b ? 0.26 : 0.15], 1.0);
+  }
+  const ed = V.edges;
+  for (let k = 0; k < ed.length; k++) {
+    const e = ed[k]; const a = A2S(P.x[e.i], P.y[e.i]), b = A2S(P.x[e.j], P.y[e.j]);
+    if (e.hull) pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.60], 1.3);
+    else pushSeg(a[0], a[1], b[0], b[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.62], 1.05);
+  }
+  const tris = V.tris;
+  if (S.allCircles) {
+    for (let ti = 0; ti < tris.length; ti++) {
+      const t = tris[ti]; const c = A2S(t.cx, t.cy);
+      pushCircle(c[0], c[1], t.r * L.mw, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.10], 1.0);
+    }
+  }
+  /* a selected seed: the star of circumcircles of every triangle touching it */
+  const star = selPointStar();
+  if (star) {
+    for (let q = 0; q < star.tris.length; q++) {
+      const t = tris[star.tris[q]]; const c = A2S(t.cx, t.cy);
+      const pa = A2S(P.x[t.a], P.y[t.a]), pb = A2S(P.x[t.b], P.y[t.b]), pc = A2S(P.x[t.c], P.y[t.c]);
+      pushFill([pa, pb, pc], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.055]);
+      pushCircle(c[0], c[1], t.r * L.mw, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.36], 1.15);
+      pushSeg(pa[0], pa[1], pb[0], pb[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.80], 1.35);
+      pushSeg(pb[0], pb[1], pc[0], pc[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.80], 1.35);
+      pushSeg(pc[0], pc[1], pa[0], pa[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.80], 1.35);
+      pushDot(c[0], c[1], 1.8, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.78]);
+    }
+    const sp = A2S(P.x[star.point], P.y[star.point]);
+    pushCircle(sp[0], sp[1], clamp(L.sz * 0.0068, 2.0, 4.0) * 3.3 + 2, [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.94], 1.5);
+  }
+  /* the selected triangle: its circumcircle, the three radii, the circumcentre, and the three dual edges */
+  const st = selTriInfo();
+  if (st) {
+    const t = st.t;
+    const pa = A2S(P.x[t.a], P.y[t.a]), pb = A2S(P.x[t.b], P.y[t.b]), pc = A2S(P.x[t.c], P.y[t.c]);
+    const c = A2S(t.cx, t.cy); const R = t.r * L.mw;
+    pushFill(arcPts(c[0], c[1], R, 72), [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.035]);
+    pushCircle(c[0], c[1], R, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.70], 1.5);
+    pushSeg(c[0], c[1], pa[0], pa[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.34], 0.9);
+    pushSeg(c[0], c[1], pb[0], pb[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.34], 0.9);
+    pushSeg(c[0], c[1], pc[0], pc[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.34], 0.9);
+    pushFill([pa, pb, pc], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.11]);
+    pushSeg(pa[0], pa[1], pb[0], pb[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.96], 1.9);
+    pushSeg(pb[0], pb[1], pc[0], pc[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.96], 1.9);
+    pushSeg(pc[0], pc[1], pa[0], pa[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.96], 1.9);
+    pushSeg(c[0] - 4, c[1], c[0] + 4, c[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.9], 1.1);
+    pushSeg(c[0], c[1] - 4, c[0], c[1] + 4, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.9], 1.1);
+    pushDot(c[0], c[1], 1.8, [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.95]);
+    for (let k = 0; k < V.edges.length; k++) {
+      const e = V.edges[k];
+      if (e.t2 < 0 || (e.t1 !== st.ti && e.t2 !== st.ti)) continue;
+      const o = e.t1 === st.ti ? tris[e.t2] : tris[e.t1];
+      const oc = A2S(o.cx, o.cy);
+      pushSeg(c[0], c[1], oc[0], oc[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.88], 1.35);
+      pushDot(oc[0], oc[1], 1.7, [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.9]);
+    }
+  }
+  drawSeeds();
+}
+
+/* ═══════════════ RELAXATION — cells drifting to their centroids ═══════════════ */
+function sceneRelaxation() {
+  const n = P.n, cells = V.cells, mean = V.meanArea || 1;
+  for (let i = 0; i < n; i++) {
+    const c = cells[i], poly = c.poly, m = poly.length, pts = [];
+    const t = clamp01((c.area / mean - 0.35) / 1.9);
+    const col = mix3(C_IVORY, C_BRONZE, t);
+    for (let q = 0; q < m; q++) pts.push(A2S(poly[q][0], poly[q][1]));
+    pushFill(pts, [col[0], col[1], col[2], 0.012 + 0.070 * t * t]);
+  }
+  const ue = V.uedges;
+  for (let k = 0; k < ue.length; k++) {
+    const e = ue[k]; const a = A2S(e.x1, e.y1), b = A2S(e.x2, e.y2);
+    if (e.b) pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.34], 1.2);
+    else if (e.k1 === 6 && e.k2 === 6) pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.50], 1.05);
+    else if (e.k1 === 6 || e.k2 === 6) pushSeg(a[0], a[1], b[0], b[1], [C_IVORY[0], C_IVORY[1], C_IVORY[2], 0.30], 0.95);
+    else pushSeg(a[0], a[1], b[0], b[1], [0.62, 0.55, 0.48, 0.26], 0.9);
+  }
+  const ed = V.edges;
+  for (let k = 0; k < ed.length; k++) {
+    const e = ed[k]; const a = A2S(P.x[e.i], P.y[e.i]), b = A2S(P.x[e.j], P.y[e.j]);
+    pushSeg(a[0], a[1], b[0], b[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.14], 0.85);
+  }
+  for (let i = 0; i < n; i++) {
+    const ma = P.mAge[i]; if (ma <= 0.02) continue;
+    const p = A2S(P.x[i], P.y[i]), p0 = A2S(P.x[i] - P.mx[i], P.y[i] - P.my[i]);
+    pushSeg(p0[0], p0[1], p[0], p[1], [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.85 * ma], 1.4);
+    pushDot(p0[0], p0[1], 1.6, [C_BRONZE[0], C_BRONZE[1], C_BRONZE[2], 0.55 * ma]);
+  }
+  drawSeeds();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANELS
+   ═══════════════════════════════════════════════════════════════════════ */
+function panelCellArea(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'CELL AREA DISTRIBUTION', 'CV ' + (V.cv * 100).toFixed(0) + '% · N ' + P.n);
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const topGap = compact ? 2 : 7, botLab = compact ? 9 : 15;
+  const q = { x: p.x + 1, y: p.y + topGap, w: p.w - 2, h: p.h - topGap - botLab };
+  if (q.h < 12) return;
+  let mx = 1;
+  for (let b = 0; b < A_BINS; b++) if (V.aHist[b] > mx) mx = V.aHist[b];
+  const bw = q.w / A_BINS;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  for (let b = 0; b < A_BINS; b++) {
+    const hh = (V.aHist[b] / mx) * (q.h - 1);
+    if (hh <= 0.2) continue;
+    const rMid = (b + 0.5) / A_BINS * A_XMAX;
+    const t = clamp01((rMid - 0.35) / 1.9);
+    const col = mix3(C_IVORY, C_BRONZE, t);
+    ctx.fillStyle = rgbaA(col, 0.26 + 0.62 * t);
+    ctx.fillRect(q.x + b * bw + 0.7, q.y + q.h - hh, Math.max(1, bw - 1.4), hh);
+  }
+  const mxx = q.x + q.w * (1 / A_XMAX);
+  ctx.setLineDash([2.5, 2.5]); hline(ctx, mxx, q.y, mxx, q.y + q.h, 'rgba(236,231,219,.55)', 1); ctx.setLineDash([]);
+  tmono(ctx, '0', q.x, q.y + q.h + 10, 5.8, INK4, 'left');
+  tmono(ctx, A_XMAX.toFixed(1) + '× mean', q.x + q.w, q.y + q.h + 10, 5.8, INK4, 'right');
+  if (!compact) {
+    tmono(ctx, '1× (mean)', mxx + 3, q.y + 8, 5.8, INK3, 'left');
+    tmono(ctx, 'σ/μ ' + V.cv.toFixed(3) + ' · 최소 ' + V.aMinR.toFixed(2) + '× · 최대 ' + V.aMaxR.toFixed(2) + '×', q.x + q.w, q.y + 8, 5.8, INK3, 'right');
+  }
+}
+
+function panelNeighborDegree(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'NEIGHBOR DEGREE', '⟨k⟩ ' + V.meanK.toFixed(2) + ' · 6변 ' + (V.sixFrac * 100).toFixed(0) + '%');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const topGap = compact ? 2 : 7, botLab = compact ? 10 : 15;
+  const q = { x: p.x + 1, y: p.y + topGap, w: p.w - 2, h: p.h - topGap - botLab };
+  if (q.h < 12) return;
+  let mx = 1;
+  for (let b = 0; b < K_BINS; b++) if (V.kHist[b] > mx) mx = V.kHist[b];
+  const bw = q.w / K_BINS;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  for (let b = 0; b < K_BINS; b++) {
+    const k = b + 3;
+    const hh = (V.kHist[b] / mx) * (q.h - 1);
+    const is6 = k === 6;
+    const col = is6 ? C_IVORY : C_BRONZE;
+    if (hh > 0.2) {
+      ctx.fillStyle = rgbaA(col, is6 ? 0.90 : 0.60);
+      ctx.fillRect(q.x + b * bw + bw * 0.24, q.y + q.h - hh, Math.max(1, bw * 0.52), hh);
+    }
+    tmono(ctx, String(k), q.x + b * bw + bw / 2, q.y + q.h + 10, 5.8, is6 ? 'rgba(236,231,219,.92)' : INK4, 'center');
+  }
+  const x6 = q.x + 5.5 * bw;
+  ctx.setLineDash([2.5, 2.5]); hline(ctx, x6, q.y, x6, q.y + q.h, 'rgba(236,231,219,.30)', 1); ctx.setLineDash([]);
+  if (!compact) {
+    tmono(ctx, 'EULER ⟨k⟩ = 6', x6 + 4, q.y + 8, 5.8, 'rgba(236,231,219,.55)', 'left');
+    tmono(ctx, 'k ' + V.kMin + '–' + V.kMax + ' · k<3 → 3, k>9 → 9', q.x + q.w, q.y + 8, 5.8, INK4, 'right');
+  }
+}
+
+function panelAngleDist(ctx, r) {
+  const compact = r.h < 150;
+  const pct = V.tris.length ? (V.thin / V.tris.length * 100) : 0;
+  const in0 = panelHead(ctx, r, 'ANGLE DISTRIBUTION', 'min α < 30° ' + pct.toFixed(1) + '%');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const topGap = compact ? 2 : 7, botLab = compact ? 10 : 15;
+  const q = { x: p.x + 1, y: p.y + topGap, w: p.w - 2, h: p.h - topGap - botLab };
+  if (q.h < 12) return;
+  let mx = 1;
+  for (let b = 0; b < ANG_BINS; b++) if (V.angHist[b] > mx) mx = V.angHist[b];
+  const bw = q.w / ANG_BINS;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  for (let b = 0; b < ANG_BINS; b++) {
+    const hh = (V.angHist[b] / mx) * (q.h - 1);
+    if (hh <= 0.2) continue;
+    const mid = (b + 0.5) * (ANG_MAX / ANG_BINS);
+    const thin = mid < 30;
+    const col = thin ? C_BRONZE : C_IVORY;
+    ctx.fillStyle = rgbaA(col, thin ? 0.88 : 0.72);
+    ctx.fillRect(q.x + b * bw + 0.7, q.y + q.h - hh, Math.max(1, bw - 1.4), hh);
+  }
+  const x30 = q.x + q.w * 0.5;
+  ctx.setLineDash([2.5, 2.5]); hline(ctx, x30, q.y, x30, q.y + q.h, 'rgba(236,231,219,.48)', 1); ctx.setLineDash([]);
+  tmono(ctx, '0°', q.x, q.y + q.h + 10, 5.8, INK4, 'left');
+  tmono(ctx, '30°', x30, q.y + q.h + 10, 5.8, 'rgba(236,231,219,.70)', 'center');
+  tmono(ctx, '60°', q.x + q.w, q.y + q.h + 10, 5.8, INK4, 'right');
+  if (!compact) {
+    tmono(ctx, 'THIN < 30°', q.x + 1, q.y + 8, 5.8, 'rgba(198,157,107,.92)', 'left');
+    tmono(ctx, '평균 최소각 ' + V.meanMinAng.toFixed(1) + '° · 가장 얇은 삼각형 ' + V.minAngAll.toFixed(1) + '° · TRI ' + V.tris.length, q.x + q.w, q.y + 8, 5.8, INK3, 'right');
+  }
+}
+
+function panelDualAlignment(ctx, r) {
+  const compact = r.h < 150;
+  const pct = V.dualPairs ? (V.dualAligned / V.dualPairs * 100) : 0;
+  const in0 = panelHead(ctx, r, 'DUAL ALIGNMENT', '직교 ' + pct.toFixed(1) + '%');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const schW = compact ? 0 : Math.min(p.w * 0.34, 118);
+  if (!compact && schW > 60 && p.h > 64) {
+    const cx = p.x + schW / 2, cy = p.y + p.h / 2 - 6;
+    const ex = schW * 0.42, ey = Math.min(p.h * 0.40, 46);
+    hline(ctx, cx - ex, cy, cx + ex, cy, 'rgba(198,157,107,.92)', 1.7);
+    hline(ctx, cx, cy - ey, cx, cy + ey, 'rgba(236,231,219,.82)', 1.35);
+    hline(ctx, cx + 7, cy - 7, cx + 7, cy, HAIR, 1);
+    hline(ctx, cx, cy - 7, cx + 7, cy - 7, HAIR, 1);
+    dot(ctx, cx, cy, 2.1, 'rgba(236,231,219,.92)');
+    tmono(ctx, 'DELAUNAY', cx, cy + ey + 11, 5.6, INK3, 'center');
+    tmono(ctx, 'VORONOI*', cx + 3, cy - ey - 4, 5.6, INK3, 'left');
+    tmono(ctx, '90°', cx + 4, cy - 10, 5.6, INK4, 'left');
+  }
+  const tx = p.x + schW + (compact ? 0 : 12), tw = p.w - schW - (compact ? 0 : 12);
+  if (compact) {
+    tmono(ctx, 'pairs ' + V.dualPairs + ' · 직교 ' + V.dualAligned + ' · mean ' + V.dualMeanDev.toFixed(4) + '° · max ' + V.dualMaxDev.toFixed(4) + '°', tx, p.y + 10, 5.8, INK2, 'left');
+    tmono(ctx, '딜로네 변 ⊥ 마주보는 두 외접원 중심을 잇는 쌍대 변', tx, p.y + 22, 5.8, INK4, 'left');
+    const gy = p.y + p.h - 6;
+    hline(ctx, tx, gy, tx + tw, gy, 'rgba(236,231,219,.16)', 3);
+    ctx.fillStyle = 'rgba(236,231,219,.88)'; ctx.fillRect(tx, gy - 1.5, tw * clamp01(pct / 100), 3);
+    return;
+  }
+  const rows = [
+    ['paired edges', V.dualPairs + ''],
+    ['orthogonal (≤ 0.5°)', V.dualAligned + ' (' + pct.toFixed(1) + '%)'],
+    ['mean |90° − θ|', V.dualMeanDev.toFixed(4) + '°'],
+    ['max |90° − θ|', V.dualMaxDev.toFixed(4) + '°'],
+    ['hull edges (no dual)', V.nHull + (V.dualDeg ? ' · deg ' + V.dualDeg : '')]
+  ];
+  const rowH = Math.min(15, (p.h - 26) / rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const y = p.y + 10 + i * rowH;
+    tmono(ctx, rows[i][0], tx, y, 6.4, i === 1 ? INK1 : INK3, 'left');
+    tmono(ctx, rows[i][1], tx + tw, y, 6.4, i === 1 ? 'rgba(236,231,219,.98)' : INK2, 'right');
+  }
+  const gy = p.y + p.h - 5;
+  tmono(ctx, '직교 쌍대 비율', tx, gy - 4, 5.8, INK4, 'left');
+  tmono(ctx, pct.toFixed(1) + '%', tx + tw, gy - 4, 5.8, INK2, 'right');
+  hline(ctx, tx, gy + 3, tx + tw, gy + 3, 'rgba(236,231,219,.16)', 3);
+  ctx.fillStyle = 'rgba(236,231,219,.88)'; ctx.fillRect(tx, gy + 1.5, tw * clamp01(pct / 100), 3);
+}
+
+function panelQuantEnergy(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'QUANTIZATION ENERGY', 'E×10⁴ ' + (V.energy * 1e4).toFixed(3));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const topGap = compact ? 2 : 7, botLab = compact ? 9 : 14;
+  const q = { x: p.x + (compact ? 2 : 4), y: p.y + topGap, w: p.w - (compact ? 4 : 8), h: p.h - topGap - botLab };
+  if (q.h < 12) return;
+  if (TR.fill < 1) {
+    tmono(ctx, '아직 스텝이 없다 — 무대를 누르거나 「한 스텝」', q.x, q.y + 12, 6.2, INK4, 'left');
+    return;
+  }
+  let lo = TR.e0, hi = TR.e0;
+  for (let k = 0; k < TR.fill; k++) {
+    const idx = (TR.head - 1 - k + TRACE_MAX * 4) % TRACE_MAX;
+    const v = TR.e[idx]; if (v < lo) lo = v; if (v > hi) hi = v;
+  }
+  const padY = (hi - lo) * 0.10 + 1e-9;
+  lo = Math.max(0, lo - padY); hi = hi + padY;
+  const yOf = (v) => q.y + q.h - (clamp(v, lo, hi) - lo) / (hi - lo) * q.h;
+  const xOf = (kq) => q.x + (TR.fill > 1 ? q.w * kq / (TR.fill - 1) : q.w);
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  const first = (TR.head - TR.fill + TRACE_MAX * 4) % TRACE_MAX;
+  ctx.beginPath();
+  for (let kq = 0; kq < TR.fill; kq++) {
+    const idx = (first + kq) % TRACE_MAX;
+    const x = xOf(kq), y = yOf(TR.e[idx]);
+    if (kq === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.lineTo(xOf(TR.fill - 1), q.y + q.h); ctx.lineTo(xOf(0), q.y + q.h); ctx.closePath();
+  ctx.fillStyle = 'rgba(198,157,107,.075)'; ctx.fill();
+  ctx.beginPath();
+  for (let kq = 0; kq < TR.fill; kq++) {
+    const idx = (first + kq) % TRACE_MAX;
+    const x = xOf(kq), y = yOf(TR.e[idx]);
+    if (kq === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.setLineDash([]); ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = compact ? 1.1 : 1.35;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  const lastIdx = (TR.head - 1 + TRACE_MAX) % TRACE_MAX;
+  dot(ctx, xOf(TR.fill - 1), yOf(TR.e[lastIdx]), 2.2, 'rgba(236,231,219,.96)');
+  dot(ctx, xOf(0), yOf(TR.e[first]), 1.8, 'rgba(198,157,107,.92)');
+  const drop = TR.e0 > 0 ? (1 - V.energy / TR.e0) * 100 : 0;
+  tmono(ctx, 'STEP ' + TR.step[first] + ' → ' + TR.step[lastIdx] + ' · ' + TR.fill + ' 스텝', q.x, q.y + q.h + 10, 5.8, INK4, 'left');
+  tmono(ctx, 'E₀ ' + (TR.e0 * 1e4).toFixed(3) + ' → ' + (V.energy * 1e4).toFixed(3) + ' (' + (drop >= 0 ? '−' : '+') + Math.abs(drop).toFixed(0) + '%)', q.x + q.w, q.y + q.h + 10, 5.8, INK3, 'right');
+  if (!compact) {
+    tmono(ctx, 'E(t) = (1/N) Σ ∫|x − pᵢ|² dA', q.x + 1, q.y + 8, 5.8, INK4, 'left');
+    tmono(ctx, 'y ' + (lo * 1e4).toFixed(3) + '–' + (hi * 1e4).toFixed(3), q.x + q.w, q.y + 8, 5.8, INK4, 'right');
+  }
+}
+
+function panelHexOrder(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'HEXAGONAL ORDER', '|ψ₆| ' + V.psi6.toFixed(3));
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (p.h < 22) return;
+  const gH = compact ? 5 : 7;
+  const labW = compact ? 40 : 52, valW = compact ? 40 : 46;
+  const bx = p.x + labW, bw = Math.max(20, p.w - labW - valW);
+  /* gauge 1 — six-sided cells */
+  const g1 = p.y + (compact ? 5 : 10);
+  tmono(ctx, '6변 세포', p.x + 1, g1 + 6, compact ? 6.0 : 6.6, INK3, 'left');
+  ctx.fillStyle = 'rgba(236,231,219,.16)'; ctx.fillRect(bx, g1 + 3 - gH / 2, bw, gH);
+  ctx.fillStyle = 'rgba(236,231,219,.88)'; ctx.fillRect(bx, g1 + 3 - gH / 2, bw * clamp01(V.sixFrac), gH);
+  tmono(ctx, (V.sixFrac * 100).toFixed(1) + '%', p.x + p.w - 1, g1 + 6, compact ? 6.4 : 7.0, 'rgba(236,231,219,.96)', 'right');
+  /* gauge 2 — hexatic order */
+  const g2 = g1 + (compact ? 15 : 22);
+  tmono(ctx, '|ψ₆|', p.x + 1, g2 + 6, compact ? 6.0 : 6.6, INK3, 'left');
+  ctx.fillStyle = 'rgba(236,231,219,.16)'; ctx.fillRect(bx, g2 + 3 - gH / 2, bw, gH);
+  ctx.fillStyle = 'rgba(198,157,107,.92)'; ctx.fillRect(bx, g2 + 3 - gH / 2, bw * clamp01(V.psi6), gH);
+  /* reference tick at a random Poisson's typical ~0.2 */
+  hline(ctx, bx + bw * 0.2, g2 + 3 - gH / 2 - 1.5, bx + bw * 0.2, g2 + 3 + gH / 2 + 1.5, 'rgba(236,231,219,.46)', 1);
+  tmono(ctx, V.psi6.toFixed(3), p.x + p.w - 1, g2 + 6, compact ? 6.4 : 7.0, 'rgba(236,231,219,.96)', 'right');
+  if (compact) return;
+  /* the same two orders measured only on the cells untouched by the square boundary */
+  tmono(ctx, '안쪽 ' + V.nInt + '세포 · 6변 ' + (V.sixInt * 100).toFixed(0) + '% · |ψ₆| ' + V.psiInt.toFixed(2), p.x + 1, g2 + 16, 5.8, INK3, 'left');
+  tmono(ctx, '무작위 0.2 · 육각 1', p.x + p.w - 1, g2 + 16, 5.8, INK4, 'right');
+  /* sparkline of both orders over the recent steps */
+  const q = { x: p.x + 4, y: g2 + 22, w: p.w - 8, h: p.y + p.h - (g2 + 22) - 12 };
+  if (q.h < 14 || TR.fill < 2) return;
+  const yOf = (v) => q.y + q.h - clamp01(v) * q.h;
+  const xOf = (kq) => q.x + q.w * (TR.fill > 1 ? kq / (TR.fill - 1) : 0);
+  const first = (TR.head - TR.fill + TRACE_MAX * 4) % TRACE_MAX;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  ctx.setLineDash([2, 3]); hline(ctx, q.x, yOf(0.2), q.x + q.w, yOf(0.2), 'rgba(236,231,219,.18)', 1); ctx.setLineDash([]);
+  function line(arr, col, w) {
+    ctx.beginPath();
+    for (let kq = 0; kq < TR.fill; kq++) { const idx = (first + kq) % TRACE_MAX; const x = xOf(kq), y = yOf(arr[idx]); if (kq === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.setLineDash([]); ctx.stroke();
+  }
+  line(TR.six, 'rgba(198,157,107,.90)', 1.15);
+  line(TR.psi, 'rgba(236,231,219,.94)', 1.3);
+  dot(ctx, xOf(TR.fill - 1), yOf(TR.psi[(TR.head - 1 + TRACE_MAX) % TRACE_MAX]), 2.0, 'rgba(236,231,219,.96)');
+  dot(ctx, xOf(TR.fill - 1), yOf(TR.six[(TR.head - 1 + TRACE_MAX) % TRACE_MAX]), 1.8, 'rgba(198,157,107,.92)');
+  tmono(ctx, '|ψ₆| · 최근 ' + TR.fill + ' 스텝', q.x, q.y + q.h + 10, 5.6, INK4, 'left');
+  tmono(ctx, '6변 비율', q.x + q.w, q.y + q.h + 10, 5.6, 'rgba(198,157,107,.80)', 'right');
+}
+
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'cellarea') panelCellArea(ctx, p);
+  else if (p.kind === 'neighbordegree') panelNeighborDegree(ctx, p);
+  else if (p.kind === 'angledist') panelAngleDist(ctx, p);
+  else if (p.kind === 'dualalignment') panelDualAlignment(ctx, p);
+  else if (p.kind === 'quantenergy') panelQuantEnergy(ctx, p);
+  else if (p.kind === 'hexorder') panelHexOrder(ctx, p);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   OVERLAY — shared by WebGL2 (on #ink) and Canvas2D
+   ═══════════════════════════════════════════════════════════════════════ */
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!L.valid) return;
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(L.sx) + 0.5, Math.round(L.sy) + 0.5, Math.round(L.sz) - 1, Math.round(L.sz) - 1);
+  ctx.strokeStyle = 'rgba(236,231,219,.22)';
+  ctx.strokeRect(Math.round(L.mx0) + 0.5, Math.round(L.my0) + 0.5, Math.round(L.mw) - 1, Math.round(L.mh) - 1);
+  const small = S.w < 560 || L.sz < 300;
+  const tiny = L.sz < 230;
+
+  if (S.mode === 'voronoi') {
+    const cvPct = (V.cv * 100).toFixed(0);
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('VORONOI · N ' + P.n + ' · CV ' + cvPct + '%')
+        : ('VORONOI · N ' + P.n + ' · CV ' + cvPct + '% · ⟨k⟩ ' + V.meanK.toFixed(2) + ' · 6변 ' + (V.sixFrac * 100).toFixed(0) + '% · 최대 ' + V.aMaxR.toFixed(2) + '×'),
+      small ? null : '무대를 누르면 그 자리에 새 씨앗이 태어난다 — 씨앗을 끌면 영토가 갈라지고 합쳐진다',
+      'rgba(198,157,107,.62)');
+    if (L.sz >= 270) {
+      tmono(ctx, 'SEEDS ' + P.n + ' · MEAN AREA 1/N', L.mx0 + 2, L.my0 - 6, 6.0, 'rgba(236,231,219,.44)', 'left');
+      tmono(ctx, 'TAP · BIRTH    DRAG · MOVE', L.mx0 + L.mw - 2, L.my0 - 6, 6.0, 'rgba(236,231,219,.44)', 'right');
+    }
+  } else if (S.mode === 'delaunay') {
+    const pct = V.tris.length ? (V.thin / V.tris.length * 100) : 0;
+    const dPct = V.dualPairs ? V.dualAligned / V.dualPairs * 100 : 0;
+    const st = selTriInfo(), star = selPointStar();
+    let sub = '무대를 누르면 그 자리의 삼각형이, 씨앗을 누르면 그 점에 붙은 모든 외접원이 떠오른다';
+    let selTag = '';
+    if (st) {
+      selTag = ' · TRI #' + (st.ti + 1);
+      sub = 'α ' + st.t.minAng.toFixed(1) + '° · R ' + st.t.r.toFixed(4) + ' · 원 안의 다른 씨앗 ' + st.inside + '개 · 여유 ' + signed(st.margin, 4) + ' — 외접원은 비어 있다';
+    } else if (star) {
+      selTag = ' · POINT #' + (star.point + 1);
+      sub = '이 씨앗에 붙은 삼각형 ' + star.tris.length + '개의 외접원 — 어느 원에도 다른 씨앗은 들어가지 않는다';
+    }
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('DELAUNAY · TRI ' + V.tris.length + ' · <30° ' + pct.toFixed(0) + '%')
+        : ('DELAUNAY · TRI ' + V.tris.length + ' · min α < 30° ' + pct.toFixed(1) + '% · 직교 쌍대 ' + dPct.toFixed(0) + '%' + selTag),
+      small ? null : sub,
+      'rgba(198,157,107,.62)');
+    if (L.sz >= 270) {
+      tmono(ctx, 'EDGES ' + V.edges.length + ' · HULL ' + V.nHull + ' · EMPTY CIRCLE PROPERTY', L.mx0 + 2, L.my0 - 6, 6.0, 'rgba(236,231,219,.44)', 'left');
+      tmono(ctx, S.allCircles ? 'ALL CIRCUMCIRCLES · ON' : 'TAP TRIANGLE · TAP SEED · DRAG SEED', L.mx0 + L.mw - 2, L.my0 - 6, 6.0, S.allCircles ? 'rgba(198,157,107,.86)' : 'rgba(236,231,219,.44)', 'right');
+    }
+  } else {
+    const sixPct = (V.sixFrac * 100).toFixed(0);
+    let sub = '매 스텝 씨앗이 제 세포의 무게중심으로 옮겨 간다 — 무작위 배치가 스스로 고른 육각형으로 잦아든다';
+    if (S.jitter > 0.02) sub = '열 요동(JITTER ' + S.jitter.toFixed(2) + ')이 더해져 결정이 흔들린다 — 0 으로 내리면 육각형으로 잦아든다';
+    if (!S.autoRelax) sub = '자동 완화가 멈춰 있다 — 무대를 누르거나 「한 스텝」으로 한 걸음씩 옮긴다';
+    else if (!S.flow) sub = '일시정지 — 「자동 진행」을 켜면 완화가 이어진다';
+    chip(ctx, L.cx, L.sy + 9,
+      tiny ? ('LLOYD · STEP ' + S.relaxSteps + ' · |ψ₆| ' + V.psi6.toFixed(2))
+        : ('LLOYD · STEP ' + S.relaxSteps + ' · s ' + S.stepRate.toFixed(1) + '/s' + (S.jitter > 0.004 ? ' · jitter ' + S.jitter.toFixed(2) : '') + ' · E×10⁴ ' + (V.energy * 1e4).toFixed(3) + ' · 6변 ' + sixPct + '% · |ψ₆| ' + V.psi6.toFixed(3)),
+      small ? null : sub,
+      'rgba(198,157,107,.62)');
+    if (L.sz >= 270) {
+      tmono(ctx, 'E = (1/N) Σ ∫|x − pᵢ|² dA', L.mx0 + 2, L.my0 - 6, 6.0, 'rgba(236,231,219,.44)', 'left');
+      tmono(ctx, 'STEP ' + S.relaxSteps + ' · ' + (S.autoRelax && S.flow ? 'AUTO · ' + S.stepRate.toFixed(1) + '/s' : 'PAUSED'), L.mx0 + L.mw - 2, L.my0 - 6, 6.0, 'rgba(236,231,219,.44)', 'right');
+    }
+  }
+
+  if (S.msgT > 0 && S.msg) {
+    const a = clamp01(S.msgT * 1.6);
+    tmono(ctx, S.msg, L.cx, L.my0 + L.mh - 8, 6.8, 'rgba(236,231,219,' + (0.88 * a).toFixed(2) + ')', 'center');
+  }
+
+  if (L.p1) paintPanel(ctx, L.p1);
+  if (L.p2) paintPanel(ctx, L.p2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices)
+   ═══════════════════════════════════════════════════════════════════════ */
+const VF = [98.00, 130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25];
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null;
+  const voices = [];
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = VF[k];
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.045, drone = 0.03;
+      if (S.mode === 'voronoi') {
+        const dis = clamp01(V.cv / 0.55);      // disorder: Poisson ~0.55, hexagonal lattice ~0.0
+        freqs[0] = 110.0; freqs[1] = 164.81; freqs[2] = 220.0; freqs[3] = 261.63;
+        freqs[4] = 329.63; freqs[5] = 440.0; freqs[6] = 392.0; freqs[7] = 587.33;
+        gains[0] = 0.050; gains[1] = 0.030; gains[2] = 0.024 + 0.024 * dis; gains[3] = 0.012 + 0.020 * dis;
+        gains[4] = 0.008 + 0.024 * dis * dis; gains[5] = 0.012 * dis * dis; gains[6] = 0.016; gains[7] = 0.008 * dis;
+        pad = 0.036 + 0.022 * dis; drone = 0.030;
+      } else if (S.mode === 'delaunay') {
+        const thin = V.tris.length ? V.thin / V.tris.length : 0;
+        freqs[0] = 130.81; freqs[1] = 196.0; freqs[2] = 261.63; freqs[3] = 329.63;
+        freqs[4] = 392.0; freqs[5] = 523.25; freqs[6] = 293.66; freqs[7] = 587.33;
+        gains[0] = 0.050; gains[1] = 0.030; gains[2] = 0.026 + 0.018 * (1 - thin); gains[3] = 0.020 * (1 - thin);
+        gains[4] = 0.012 + 0.014 * (1 - thin); gains[5] = 0.012; gains[6] = 0.024 * thin; gains[7] = 0.010;
+        pad = 0.036 + 0.018 * (1 - thin); drone = 0.028;
+      } else {
+        const ord = clamp01(V.psi6);
+        freqs[0] = 98.0; freqs[1] = 146.83; freqs[2] = 196.0; freqs[3] = 261.63;
+        freqs[4] = 329.63; freqs[5] = 392.0; freqs[6] = 493.88; freqs[7] = 523.25;
+        gains[0] = 0.050; gains[1] = 0.030; gains[2] = 0.024 + 0.020 * ord; gains[3] = 0.016 + 0.022 * ord;
+        gains[4] = 0.008 + 0.024 * ord * ord; gains[5] = 0.012 * ord; gains[6] = 0.012 * (1 - ord); gains[7] = 0.010 * ord * ord;
+        pad = 0.034 + 0.024 * ord; drone = 0.030;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const arrBtns = $$('#arrSeg button');
+const nBtns = $$('#nSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const jitRange = $('#jitRange'), jitVal = $('#jitVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnSplit = $('#btnSplit'), btnPrune = $('#btnPrune');
+const btnAllCircles = $('#btnAllCircles'), btnThinnest = $('#btnThinnest'), btnClearSel = $('#btnClearSel');
+const btnStep = $('#btnStep'), btnAutoRelax = $('#btnAutoRelax');
+const vorNote = $('#vorNote'), delNote = $('#delNote'), relNote = $('#relNote');
+const arrNote = $('#arrNote'), nNote = $('#nNote'), timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  voronoi: {
+    a: '평면 위에 흩어진 점 하나하나가 자기에게 가장 가까운 공간만을 차지한다. 그렇게 나뉜 볼록 다각형들이 보로노이 세포 — 점이 태어나면 영토가 갈라지고, 점을 끌면 이웃과의 경계가 실시간으로 따라 움직인다.',
+    b: '씨앗 점 N개(40–160)의 보로노이 다각형. 무대를 누르면 그 자리에 새 씨앗이 태어나고, 씨앗을 끌면 세포가 갈라지고 합쳐진다. 세포 면적을 평균 1/N에 견주어 클수록 청동빛으로 물들이고, 위 패널은 세포 면적 분포(변동계수 CV = σ/μ)와 이웃 변 수 k의 분포(오일러 정리 ⟨k⟩ = 6)를 실시간으로 보여 준다. 주 슬라이더는 씨앗 수 N이다.',
+    bs: '씨앗 점 N개의 보로노이 세포. 무대를 누르면 새 씨앗이 태어나고, 씨앗을 끌면 세포가 갈라지고 합쳐진다. 패널은 세포 면적 분포(CV)와 변 수 k의 분포(⟨k⟩ → 6). 주 슬라이더는 씨앗 수 N.'
+  },
+  delaunay: {
+    a: '보로노이 세포의 쌍대 그래프 — 이웃한 세 씨앗을 잇는 딜로네 삼각분할. 어느 삼각형의 외접원 안에도 다른 씨앗은 하나도 들어오지 못한다.',
+    b: '이웃한 씨앗을 잇는 딜로네 삼각분할을 보로노이 세포 위에 겹쳐 그린다. 무대를 누르면 그 자리의 삼각형을 골라 외접원(희미한 상아빛 원)과 세 꼭짓점까지의 반지름을 띄운다 — 원 안에는 다른 어떤 씨앗도 없다(Empty Circle Property). 씨앗을 누르면 그 점에 붙은 모든 삼각형의 외접원을 한꺼번에 보여 주고, 씨앗은 끌어 옮길 수 있으며 외접원이 실시간으로 따라온다. 위 패널은 삼각형의 최소 내각 분포(30° 미만 얇은 삼각형 비율)와 보로노이·딜로네 직교 쌍대 비율이다.',
+    bs: '보로노이 세포의 쌍대 — 이웃한 씨앗을 잇는 딜로네 삼각분할. 무대를 누르면 그 삼각형의 외접원이 떠오르고, 원 안에 다른 씨앗은 하나도 없다. 씨앗을 누르면 그 점에 붙은 외접원을 모두 보여 준다. 패널은 최소 내각 분포(30° 미만 비율)와 직교 쌍대 비율.'
+  },
+  relaxation: {
+    a: '무작위로 흩어진 점들이 한 걸음씩 제 세포의 무게중심으로 옮겨 간다. 그러다 어느 순간, 저마다 고른 육각형이 드러난다.',
+    b: '로이드 완화(Lloyd\'s relaxation) — 매 스텝 각 보로노이 세포의 무게중심(centroid)으로 씨앗을 옮긴다. 포아송 무작위 배치에서 시작해 스스로 고른 육각형 결정(Hexagonal Lattice)으로 잦아드는 과정을 그린다. 위 패널은 세포 안 거리 제곱 적분 에너지 E(t) = (1/N) Σ ∫|x − p_i|² dA 의 감소 곡선과, 6변 세포 비율 · 육방 질서 파라미터 |ψ₆| = |⟨e^{i6θ}⟩| 를 보여 준다. 주 슬라이더는 완화 속도(스텝/초), 드로어의 노이즈(thermal jitter)는 매 스텝 씨앗에 더하는 열 요동이다.',
+    bs: '로이드 완화 — 매 스텝 씨앗을 제 세포의 무게중심으로 옮긴다. 무작위 포아송 배치가 스스로 육각형 결정으로 잦아든다. 패널은 거리 제곱 적분 에너지 E(t)의 감소 곡선과 6변 세포 비율 · 육방 질서 |ψ₆|. 주 슬라이더는 완화 속도, 드로어의 노이즈는 열 요동.'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 씨앗 점은 단위 정사각형 [0,1]² 안(가장자리 0.004 안쪽)에 놓이고, 보로노이 세포는 수직 이등분선 반평면으로 잘라 낸 볼록 다각형이다(정사각형 경계로 잘림). ' +
+  '<b>VORONOI</b> — N 40–160(기본 90). 무대 탭 = 그 자리에 새 씨앗(다른 씨앗과 0.011 이상), 끌기 = 씨앗 이동(다른 씨앗과 0.006 이상). 면적 히트는 면적/평균 0.35× → 2.25× 를 청동으로. CV = σ/μ(모집단 표준편차). k = 정사각형 경계가 아닌 세포 변의 수(이웃 수), 히스토그램은 k<3 → 3, k>9 → 9 로 셈. ' +
+  '<b>DELAUNAY</b> — Bowyer–Watson 삼각분할, 모든 삼각형은 반시계 방향. Empty Circle Property: 외접원 안에 다른 씨앗이 없다(여유 = 가장 가까운 다른 씨앗까지 거리 − R ≥ 0). 최소 내각 = 세 내각 중 가장 작은 것. 직교 쌍대 = 안쪽 딜로네 변과 마주보는 두 외접원 중심을 잇는 쌍대 변(보로노이 변)이 이루는 각의 90° 편차가 0.5° 이하인 비율 — 볼록 껍질 변에는 쌍대 변이 없다. ' +
+  '<b>RELAXATION</b> — 로이드 알고리즘: 매 스텝 p_i ← 세포 무게중심 + N(0, (jitter·0.024)²), 완화 속도 0.25–16 스텝/초(기본 3.0). E = (1/N) Σ ∫_{cell_i} |x−p_i|² dA. 6변 세포 비율 = 이웃 수 k = 6 인 세포의 비율, |ψ₆| = |(1/N) Σ_j (1/k_j) Σ_{m∈N(j)} e^{i6θ_jm}| (육방 질서). 패널의 「안쪽」은 정사각형 경계에 닿지 않고 잘리지 않은 세포만 세어, 잘린 경계 세포에 낮아지는 값을 덜어 낸 것이다. ' +
+  '<b>조작</b> — 방향키/휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=voronoi|delaunay|relaxation&n=90&arr=poisson|square|hex&rate=3&jitter=0&speed=1&flow=0&note=0 의 형태로 붙일 수 있다.';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode];
+  const a = c.a, b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = a; noteSub.textContent = b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  const cvPct = (V.cv * 100).toFixed(0), sixPct = (V.sixFrac * 100).toFixed(0);
+  if (S.mode === 'voronoi') {
+    if (compact) main = 'N <b>' + P.n + '</b> · CV <b>' + cvPct + '%</b> · ⟨k⟩ <b>' + V.meanK.toFixed(2) + '</b>';
+    else main = 'VORONOI · N <b>' + P.n + '</b> · CV <b>' + cvPct + '%</b> · ⟨k⟩ <b>' + V.meanK.toFixed(2) + '</b> · k ' + V.kMin + '–' + V.kMax + ' · 6변 <b>' + sixPct + '%</b> · 최대 <b>' + V.aMaxR.toFixed(2) + '×</b>';
+    hint = compact ? 'TAP: SEED · DRAG' : 'TAP STAGE: NEW SEED · DRAG A SEED';
+  } else if (S.mode === 'delaunay') {
+    const pct = V.tris.length ? (V.thin / V.tris.length * 100) : 0;
+    const dPct = V.dualPairs ? V.dualAligned / V.dualPairs * 100 : 0;
+    if (compact) main = 'TRI <b>' + V.tris.length + '</b> · &lt;30° <b>' + pct.toFixed(0) + '%</b> · 직교 <b>' + dPct.toFixed(0) + '%</b>';
+    else main = 'DELAUNAY · TRI <b>' + V.tris.length + '</b> · min α <b>' + V.meanMinAng.toFixed(1) + '°</b> · min α &lt; 30° <b>' + pct.toFixed(1) + '%</b> · 직교 쌍대 <b>' + V.dualAligned + '/' + V.dualPairs + '</b>' + (S.selTri >= 0 ? ' · TRI #' + (S.selTri + 1) : (S.selPoint >= 0 ? ' · PT #' + (S.selPoint + 1) : ''));
+    hint = compact ? 'TAP: TRI · TAP SEED' : 'TAP STAGE: TRIANGLE · TAP SEED: STAR';
+  } else {
+    if (compact) main = 'STEP <b>' + S.relaxSteps + '</b> · E×10⁴ <b>' + (V.energy * 1e4).toFixed(3) + '</b> · |ψ₆| <b>' + V.psi6.toFixed(2) + '</b>';
+    else main = 'LLOYD · STEP <b>' + S.relaxSteps + '</b> · s <b>' + S.stepRate.toFixed(1) + '</b>/s · E×10⁴ <b>' + (V.energy * 1e4).toFixed(3) + '</b> · E₀ <b>' + (TR.e0 * 1e4).toFixed(3) + '</b> · 6변 <b>' + sixPct + '%</b> · |ψ₆| <b>' + V.psi6.toFixed(3) + '</b>';
+    hint = compact ? 'TAP: STEP' : 'TAP STAGE: ONE STEP · SLIDER: STEP RATE';
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+
+function refreshNotes() {
+  const cvPct = (V.cv * 100).toFixed(0);
+  vorNote.innerHTML = '지금 <b>N ' + P.n + '</b> 개의 씨앗 · 세포 면적 변동계수 <b>CV ' + cvPct + '%</b> · 평균 변 수 <b>⟨k⟩ ' + V.meanK.toFixed(2) + '</b>. 무대를 누르면 그 자리에 새 씨앗이 태어나고(최대 160), 씨앗을 끌면 이웃과의 경계가 실시간으로 따라 움직인다. 세포 면적이 평균 1/N 보다 넓을수록 청동빛이 진해진다.';
+  const pct = V.tris.length ? (V.thin / V.tris.length * 100) : 0;
+  delNote.innerHTML = '지금 <b>딜로네 삼각형 ' + V.tris.length + '개 · 변 ' + V.edges.length + '(볼록 껍질 ' + V.nHull + ')</b>. 최소 내각 30° 미만인 얇은 삼각형 <b>' + pct.toFixed(1) + '%</b>, 직교 쌍대 <b>' + V.dualAligned + '/' + V.dualPairs + '</b> (평균 편차 ' + V.dualMeanDev.toFixed(4) + '°, 최대 ' + V.dualMaxDev.toFixed(4) + '°). 무대를 누르면 그 자리의 삼각형이, 씨앗을 누르면 그 점에 붙은 모든 삼각형의 외접원이 떠오른다 — 외접원 안에는 다른 어떤 씨앗도 들어가지 않는다. 씨앗은 끌어 옮길 수 있다.';
+  relNote.innerHTML = '지금 <b>' + S.relaxSteps + '스텝</b> · 완화 속도 <b>' + S.stepRate.toFixed(1) + '스텝/초</b> · 열 요동 <b>' + S.jitter.toFixed(2) + '</b>(σ = ' + (S.jitter * JIT_SIG).toFixed(3) + '). 6변 세포 <b>' + (V.sixFrac * 100).toFixed(0) + '%</b> · |ψ₆| <b>' + V.psi6.toFixed(3) + '</b> — 경계에 닿지 않은 안쪽 ' + V.nInt + '세포만 세면 6변 <b>' + (V.sixInt * 100).toFixed(0) + '%</b> · |ψ₆| <b>' + V.psiInt.toFixed(3) + '</b>. 매 스텝 씨앗을 제 세포의 무게중심으로 옮긴다 — 노이즈 0 이면 로이드 완화가 육각형 결정으로 잦아든다. 「한 스텝」은 지금 한 걸음만, 「자동 완화」를 끄면 멈춰 선다.';
+  arrNote.textContent = 'POISSON 은 무작위 배치, SQUARE 는 정방 격자(모든 세포가 네 변 · |ψ₆| ≈ 0.3), HEX 는 완벽한 육각 격자(안쪽 세포는 모두 여섯 변 · |ψ₆| → 1 · 경계는 잘려 30°–120° 삼각형이 생김)다. 어느 배치든 완화 기록과 선택을 지우고 다시 시작한다.';
+  nNote.textContent = '씨앗 수 N (40–160). 40 · 90 · 160 을 누르면 포아송으로 다시 흩는다. VORONOI·DELAUNAY 무대의 주 슬라이더는 N 이고, 늘리면 가장 넓은 세포의 무게중심에 새 씨앗이 심긴다.';
+  timeNote.textContent = '×1.0 은 완화가 초당 3스텝 남짓. ×2.0 은 두 배로 빠르게, ×0.5 는 천천히 보여 준다.';
+  flowNote.textContent = '자동 진행을 끄면 완화가 지금 자리에서 멈춘다 — 멈춰 세워 한 스텝씩 옮겨 볼 수 있다.';
+  commonNote.innerHTML = COMMON_NOTE;
+}
+
+function mainInfo() {
+  if (S.mode === 'relaxation') {
+    const v = Math.log2(S.stepRate / RATE_MIN) / 6;
+    return { v: clamp01(v), txt: 's ' + S.stepRate.toFixed(1) + '/s', label: 's · 완화 속도 (스텝/초)', aria: '완화 속도' };
+  }
+  return { v: (P.n - N_MIN) / (N_MAX - N_MIN), txt: 'N ' + P.n, label: 'N · 씨앗 수', aria: '씨앗 수' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  arrBtns.forEach(b => { const on = b.dataset.arr === S.arrKind; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  nBtns.forEach(b => { const on = +b.dataset.n === P.n; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note);
+  btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow);
+  btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = '자동 진행';
+  btnAutoRelax.classList.toggle('is-on', S.autoRelax);
+  btnAutoRelax.setAttribute('aria-pressed', S.autoRelax ? 'true' : 'false');
+  btnAllCircles.classList.toggle('is-on', S.allCircles);
+  btnAllCircles.setAttribute('aria-pressed', S.allCircles ? 'true' : 'false');
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  jitRange.value = String(Math.round(S.jitter * 100)); jitVal.textContent = S.jitter.toFixed(2); setRangeFill(jitRange);
+  refreshNotes();
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+
+/* ═══════════════ setters & actions ═══════════════ */
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0.5, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  hudCache = '';
+  return S.timeScale;
+}
+function setRate(v) {
+  S.stepRate = clamp(isFinite(+v) ? +v : RATE_DEF, RATE_MIN, RATE_MAX);
+  mainVal.textContent = mainInfo().txt; syncMainSlider();
+  return S.stepRate;
+}
+function setJitter(v) {
+  S.jitter = clamp(isFinite(+v) ? +v : 0, 0, 1);
+  jitRange.value = String(Math.round(S.jitter * 100)); jitVal.textContent = S.jitter.toFixed(2); setRangeFill(jitRange);
+  return S.jitter;
+}
+function setNValue(n) {
+  const before = P.n;
+  const out = setN(n);
+  syncUI();
+  return out;
+}
+function rearrange(kind, nOverride) {
+  if (nOverride != null) P.n = clamp(Math.round(nOverride), N_MIN, N_MAX);
+  S.relaxSteps = 0; S.relaxAcc = 0;
+  S.selTri = -1; S.selPoint = -1;
+  S.arrKind = kind;
+  if (kind === 'square') arrSquare(P.n);
+  else if (kind === 'hex') arrHex(P.n);
+  else arrPoisson(P.seed + (++P.seeds) * 131 + 17, P.n);
+  clearTrace(); geoDirty = true; rebuildGeo(); pushTrace();
+  S.lastInteract = performance.now();
+  return P.n;
+}
+function setArrangement(kind) {
+  if (['poisson', 'square', 'hex'].indexOf(kind) < 0) return P.n;
+  const n = rearrange(kind);
+  syncUI();
+  return n;
+}
+function setNPreset(n) {
+  const out = rearrange('poisson', n);
+  syncUI();
+  return out;
+}
+function toggleAllCircles() {
+  S.allCircles = !S.allCircles;
+  syncUI();
+  SND.tick(0.03, S.allCircles ? 660 : 440, 0.06);
+  return S.allCircles;
+}
+function selectThinnest() {
+  if (geoDirty) rebuildGeo();
+  let bi = -1, bm = 999;
+  for (let ti = 0; ti < V.tris.length; ti++) if (V.tris[ti].minAng < bm) { bm = V.tris[ti].minAng; bi = ti; }
+  if (bi < 0) return false;
+  const t = V.tris[bi];
+  S.selTri = bi; S.selPoint = -1;
+  S.selTapX = (P.x[t.a] + P.x[t.b] + P.x[t.c]) / 3; S.selTapY = (P.y[t.a] + P.y[t.b] + P.y[t.c]) / 3;
+  syncUI();
+  SND.glass(330, 0.03, 0.5); SND.tick(0.02, 600, 0.05);
+  return true;
+}
+function clearSel() {
+  S.selTri = -1; S.selPoint = -1;
+  syncUI();
+  SND.tick(0.02, 420, 0.05);
+  return true;
+}
+function toggleAutoRelax() {
+  S.autoRelax = !S.autoRelax;
+  syncUI();
+  SND.tick(0.03, S.autoRelax ? 660 : 440, 0.06);
+  return S.autoRelax;
+}
+function stepOnce() {
+  if (geoDirty) rebuildGeo();
+  lloydStep();
+  SND.tick(0.02, 520, 0.04); SND.knock(0.016, 150);
+  return S.relaxSteps;
+}
+function showMsg(text, sec) {
+  S.msg = text; S.msgT = sec == null ? 1.8 : sec;
+}
+function applyMainV(v) {
+  v = clamp01(v);
+  if (S.mode === 'relaxation') setRate(RATE_MIN * Math.pow(2, v * 6));
+  else setNValue(Math.round(N_MIN + v * (N_MAX - N_MIN)));
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta); }
+function syncMainSlider() {
+  mainRange.value = String(Math.round(clamp01(mainInfo().v) * 100));
+  setRangeFill(mainRange);
+}
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  S.mode = m;
+  if (m === 'delaunay') S.seenDelaunay = true;
+  if (m === 'relaxation') { S.seenRelax = true; if (TR.fill === 0) { geoDirty = true; pushTrace(); } }
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  syncUI(); measureUI(); planLayouts();
+  S.lastInteract = performance.now();
+}
+function resetScene() {
+  S.relaxSteps = 0; S.relaxAcc = 0; S.selTri = -1; S.selPoint = -1;
+  P.seeds++;
+  arrPoisson(P.seed + P.seeds * 131 + 17, P.n);
+  S.arrKind = 'poisson';
+  clearTrace(); geoDirty = true; rebuildGeo(); pushTrace();
+  S.flow = true;
+  SND.knock(0.03, 170);
+  S.lastInteract = performance.now();
+  syncUI();
+  return P.n;
+}
+function resetAll() {
+  S.mode = 'voronoi'; S.timeScale = 1; S.note = true; S.flow = true; S.autoRelax = true; S.allCircles = false;
+  S.stepRate = RATE_DEF; S.jitter = 0; S.relaxSteps = 0; S.relaxAcc = 0;
+  S.selTri = -1; S.selPoint = -1; S.arrKind = 'poisson'; S.msg = ''; S.msgT = 0;
+  P.seed = SEED0; P.seeds = 0; P.n = N_DEF;
+  arrPoisson(SEED0, N_DEF);
+  clearTrace(); geoDirty = true; rebuildGeo(); pushTrace();
+  syncUI(); measureUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const PTR = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0, grab: -1, offX: 0, offY: 0, dragAcc: 0 };
+function inStage(px, py) { return L.valid && px >= L.sx && px <= L.sx + L.sz && py >= L.sy && py <= L.sy + L.sz; }
+function inWorld(px, py) { return L.valid && px >= L.mx0 && px <= L.mx0 + L.mw && py >= L.my0 && py <= L.my0 + L.mh; }
+function grabRadiusPx() { return Math.max(15, L.sz * 0.028); }
+
+function doTap(px, py, nearIdx) {
+  if (!L.valid) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (!inStage(px, py)) return false;
+  if (S.mode === 'voronoi') {
+    if (!inWorld(px, py)) return false;
+    const w = S2A(px, py);
+    let pi = (nearIdx != null && nearIdx >= 0) ? nearIdx : nearestPoint(w[0], w[1], BIRTH_MIN_D * 1.4);
+    if (pi >= 0) { P.flash[pi] = 1; SND.tick(0.02, 660, 0.04); return true; }
+    if (P.n >= N_MAX) { showMsg('N 160 · 최대 씨앗 수'); SND.tick(0.02, 320, 0.05); return false; }
+    let nx = w[0], ny = w[1];
+    if (nearestPoint(nx, ny, BIRTH_MIN_D) >= 0) {
+      let bi = -1, bd = 1e9;
+      for (let i = 0; i < P.n; i++) { const dx = P.x[i] - w[0], dy = P.y[i] - w[1]; const d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; bi = i; } }
+      if (bi >= 0) {
+        const d = Math.sqrt(bd) || 1e-6, k = (BIRTH_MIN_D + 0.001) / d;
+        nx = clamp(w[0] + (w[0] - P.x[bi]) * k, EDGE_MARGIN, 1 - EDGE_MARGIN);
+        ny = clamp(w[1] + (w[1] - P.y[bi]) * k, EDGE_MARGIN, 1 - EDGE_MARGIN);
+      }
+      if (nearestPoint(nx, ny, BIRTH_MIN_D * 0.85) >= 0) { SND.tick(0.02, 380, 0.05); return false; }
+    }
+    const i = addSeedAt(nx, ny);
+    if (i < 0) return false;
+    S.birthFlash = 1; S.birthX = nx; S.birthY = ny;
+    clearTrace(); geoDirty = true; rebuildGeo(); pushTrace();
+    SND.glass(330 + 260 * ny, 0.032, 0.5); SND.tick(0.02, 780, 0.05, (nx - 0.5) * 1.2);
+    S.lastInteract = performance.now();
+    syncUI();
+    return true;
+  }
+  if (S.mode === 'delaunay') {
+    const w = S2A(px, py);
+    if (!inWorld(px, py)) return false;
+    const gR = grabRadiusPx() / L.mw;
+    const pi = (nearIdx != null && nearIdx >= 0) ? nearIdx : nearestPoint(w[0], w[1], gR);
+    if (pi >= 0) {
+      S.selPoint = pi; S.selTri = -1;
+      SND.glass(392, 0.032, 0.45); SND.tick(0.022, 700, 0.045);
+    } else {
+      const ti = findTriangleAt(w[0], w[1]);
+      S.selTri = ti; S.selPoint = -1; S.selTapX = w[0]; S.selTapY = w[1];
+      SND.glass(330, 0.03, 0.5); SND.chord(0.014);
+    }
+    S.lastInteract = performance.now();
+    syncUI();
+    return true;
+  }
+  /* relaxation: one more Lloyd step */
+  if (!inWorld(px, py)) return false;
+  stepOnce();
+  return true;
+}
+
+function attachCanvasPointer(el) {
+  if (!el || el.__vdPtr) return;
+  el.__vdPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      PTR.down = true; PTR.id = e.pointerId; PTR.x0 = PTR.lx = e.clientX; PTR.y0 = PTR.ly = e.clientY; PTR.moved = 0; PTR.grab = -1; PTR.dragAcc = 0;
+      if ((S.mode === 'voronoi' || S.mode === 'delaunay') && inWorld(e.clientX, e.clientY)) {
+        const w = S2A(e.clientX, e.clientY);
+        const gi = nearestPoint(w[0], w[1], grabRadiusPx() / L.mw);
+        if (gi >= 0) {
+          PTR.grab = gi; PTR.offX = P.x[gi] - w[0]; PTR.offY = P.y[gi] - w[1];
+          S.dragId = gi; P.flash[gi] = 1;
+          SND.tick(0.02, 640, 0.04);
+        }
+      }
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!PTR.down || e.pointerId !== PTR.id) return;
+    const dx = e.clientX - PTR.lx, dy = e.clientY - PTR.ly;
+    PTR.moved += Math.abs(dx) + Math.abs(dy);
+    PTR.lx = e.clientX; PTR.ly = e.clientY;
+    if (PTR.grab >= 0 && PTR.moved > 2 && inStage(e.clientX, e.clientY)) {
+      const w = S2A(e.clientX, e.clientY);
+      const gi = PTR.grab;
+      const nx = clamp(w[0] + PTR.offX, EDGE_MARGIN, 1 - EDGE_MARGIN), ny = clamp(w[1] + PTR.offY, EDGE_MARGIN, 1 - EDGE_MARGIN);
+      let ok = true;
+      for (let j = 0; j < P.n; j++) {
+        if (j === gi) continue;
+        const ddx = P.x[j] - nx, ddy = P.y[j] - ny;
+        if (ddx * ddx + ddy * ddy < DRAG_MIN_D * DRAG_MIN_D) { ok = false; break; }
+      }
+      if (ok) {
+        const mv = Math.hypot(nx - P.x[gi], ny - P.y[gi]);
+        P.x[gi] = nx; P.y[gi] = ny; P.flash[gi] = 1;
+        geoDirty = true; S.arrKind = 'edit';
+        PTR.dragAcc += mv;
+        if (PTR.dragAcc > 0.05) { PTR.dragAcc = 0; SND.tick(0.011, 480 + 420 * (1 - ny), 0.03, clamp((nx - 0.5) * 1.6, -0.8, 0.8)); }
+      }
+      S.lastInteract = performance.now();
+    }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== PTR.id) return;
+    const was = PTR.down, moved = PTR.moved, grab = PTR.grab;
+    PTR.down = false; PTR.id = null; PTR.grab = -1;
+    if (grab >= 0) {
+      S.dragId = -1;
+      if (moved > 8) {
+        cleanAfterEdit(); syncUI();
+        SND.tick(0.02, 520, 0.04);
+      } else if (was && e.type === 'pointerup' && moved < 8) {
+        doTap(e.clientX, e.clientY, grab);
+      }
+    } else if (was && e.type === 'pointerup' && moved < 8) {
+      doTap(e.clientX, e.clientY, -1);
+    }
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+function cleanAfterEdit() {
+  if (geoDirty) rebuildGeo();
+  clearTrace(); pushTrace();
+}
+window.addEventListener('blur', () => { PTR.down = false; PTR.id = null; PTR.grab = -1; S.dragId = -1; });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+arrBtns.forEach(b => b.addEventListener('click', () => { setArrangement(b.dataset.arr); SND.whoosh(0.05, 500, 1800, 0.35); SND.glass(b.dataset.arr === 'hex' ? 523.25 : (b.dataset.arr === 'square' ? 392 : 330), 0.028, 0.4); }));
+nBtns.forEach(b => b.addEventListener('click', () => { setNPreset(+b.dataset.n); SND.knock(0.03, 170); SND.glass(330, 0.022, 0.35); }));
+btnSplit.addEventListener('click', () => { if (splitLargest()) { syncUI(); SND.glass(440 + 200 * Math.random(), 0.03, 0.45); } else { showMsg('N 160 · 최대 씨앗 수'); SND.tick(0.02, 320, 0.05); } });
+btnPrune.addEventListener('click', () => { if (pruneSmallest()) { syncUI(); SND.tick(0.025, 300, 0.06); } else { showMsg('N 40 · 최소 씨앗 수'); SND.tick(0.02, 320, 0.05); } });
+btnAllCircles.addEventListener('click', toggleAllCircles);
+btnThinnest.addEventListener('click', selectThinnest);
+btnClearSel.addEventListener('click', clearSel);
+btnStep.addEventListener('click', stepOnce);
+btnAutoRelax.addEventListener('click', toggleAutoRelax);
+jitRange.addEventListener('input', () => { setJitter(+jitRange.value / 100); S.lastInteract = performance.now(); });
+btnFlow.addEventListener('click', () => { S.flow = !S.flow; syncUI(); SND.glass(S.flow ? 440 : 300, 0.02, 0.3); });
+mainRange.addEventListener('input', () => { applyMainV(+mainRange.value / 100); syncUI(); S.lastInteract = performance.now(); });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('voronoi');
+  else if (e.key === '2') setMode('delaunay');
+  else if (e.key === '3') setMode('relaxation');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts(); bgKey = '';
+}
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+
+  updateFx(dt);
+  if (geoDirty) rebuildGeo();
+  updateRelax(S.flow ? dtS : 0);
+  if (geoDirty) rebuildGeo();
+
+  DL.fills.length = 0; DL.polys.length = 0; DL.dots.length = 0;
+  if (L.valid) {
+    if (S.mode === 'voronoi') sceneVoronoi();
+    else if (S.mode === 'delaunay') sceneDelaunay();
+    else sceneRelaxation();
+  }
+  if (G.kind === 'webgl2') { packDL(); glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 16 === 0) refreshNotes();
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  const out = { mode: null, n: null, arr: null, rate: null, jitter: null, speed: null, flow: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode');
+    if (qs.has('n')) out.n = +qs.get('n');
+    if (qs.has('arr')) out.arr = qs.get('arr');
+    if (qs.has('rate')) out.rate = +qs.get('rate');
+    if (qs.has('jitter')) out.jitter = +qs.get('jitter');
+    if (qs.has('speed')) out.speed = +qs.get('speed');
+    if (qs.has('flow')) out.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.n != null && isFinite(Q.n)) P.n = clamp(Math.round(Q.n), N_MIN, N_MAX);
+if (Q.rate != null && isFinite(Q.rate)) S.stepRate = clamp(Q.rate, RATE_MIN, RATE_MAX);
+if (Q.jitter != null && isFinite(Q.jitter)) S.jitter = clamp(Q.jitter, 0, 1);
+if (Q.speed != null && isFinite(Q.speed)) S.timeScale = clamp(Q.speed, 0.5, SPEED_MAX);
+if (Q.flow === false) S.flow = false;
+if (Q.note === false) S.note = false;
+if (Q.arr && ['poisson', 'square', 'hex'].indexOf(Q.arr) >= 0) S.arrKind = Q.arr;
+S.lastInteract = performance.now();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+if (S.arrKind === 'square') arrSquare(P.n);
+else if (S.arrKind === 'hex') arrHex(P.n);
+else arrPoisson(P.seed, P.n);
+clearTrace(); geoDirty = true; rebuildGeo(); pushTrace();
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); measureUI(); planLayouts(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); measureUI(); planLayouts(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const st = selTriInfo();
+  const star = selPointStar();
+  const lastIdx = TR.fill ? (TR.head - 1 + TRACE_MAX) % TRACE_MAX : -1;
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, autoRelax: S.autoRelax, allCircles: S.allCircles,
+    T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    n: P.n, arrKind: S.arrKind, stepRate: +S.stepRate.toFixed(3), jitter: +S.jitter.toFixed(3), relaxSteps: S.relaxSteps,
+    dragId: S.dragId, msg: S.msgT > 0 ? S.msg : '',
+    sel: {
+      tri: S.selTri, point: S.selPoint, tapX: +S.selTapX.toFixed(4), tapY: +S.selTapY.toFixed(4),
+      info: st ? { ti: st.ti, a: st.t.a, b: st.t.b, c: st.t.c, r: +st.t.r.toFixed(5), ccx: +st.t.cx.toFixed(5), ccy: +st.t.cy.toFixed(5), minAng: +st.t.minAng.toFixed(2), inside: st.inside, margin: +st.margin.toFixed(5), area: +((cross2(P.x[st.t.b] - P.x[st.t.a], P.y[st.t.b] - P.y[st.t.a], P.x[st.t.c] - P.x[st.t.a], P.y[st.t.c] - P.y[st.t.a])) / 2).toFixed(6) } : null,
+      starCount: star ? star.tris.length : 0
+    },
+    geo: {
+      cv: +V.cv.toFixed(4), meanArea: +V.meanArea.toFixed(6), areaSum: +V.areaSum.toFixed(6), aMinR: +V.aMinR.toFixed(3), aMaxR: +V.aMaxR.toFixed(3),
+      meanK: +V.meanK.toFixed(3), kMin: V.kMin, kMax: V.kMax, sixFrac: +V.sixFrac.toFixed(4), psi6: +V.psi6.toFixed(4), sixInt: +V.sixInt.toFixed(4), psiInt: +V.psiInt.toFixed(4), nInt: V.nInt, energy: V.energy,
+      nTri: V.tris.length, nEdges: V.edges.length, nHull: V.nHull, nCells: V.cells.length, nUedges: V.uedges.length,
+      thin: V.thin, thinFrac: V.tris.length ? +(V.thin / V.tris.length).toFixed(4) : 0, meanMinAng: +V.meanMinAng.toFixed(2), minAngAll: +V.minAngAll.toFixed(2), maxMinAng: +V.maxMinAng.toFixed(2),
+      dualPairs: V.dualPairs, dualAligned: V.dualAligned, dualMeanDev: +V.dualMeanDev.toFixed(5), dualMaxDev: +V.dualMaxDev.toFixed(5), dualDeg: V.dualDeg,
+      aHist: Array.from(V.aHist), kHist: Array.from(V.kHist), angHist: Array.from(V.angHist)
+    },
+    trace: { fill: TR.fill, head: TR.head, total: TR.total, e0: TR.e0, eMin: TR.eMin, eMax: TR.eMax, lastE: lastIdx >= 0 ? TR.e[lastIdx] : 0, lastPsi: lastIdx >= 0 ? TR.psi[lastIdx] : 0, lastSix: lastIdx >= 0 ? TR.six[lastIdx] : 0, lastStep: lastIdx >= 0 ? TR.step[lastIdx] : 0 },
+    layout: { valid: L.valid, wide: L.wide, sx: +L.sx.toFixed(1), sy: +L.sy.toFixed(1), sz: +L.sz.toFixed(1), mx0: +L.mx0.toFixed(1), my0: +L.my0.toFixed(1), mw: +L.mw.toFixed(1), mh: +L.mh.toFixed(1), p1: rect(L.p1), p2: rect(L.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    dl: { fills: DL.fills.length, polys: DL.polys.length, dots: DL.dots.length },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0 },
+    sound: SND.describe()
+  };
+}
+function dumpGeometry() {
+  return {
+    pts: { x: Array.from(P.x.subarray(0, P.n)), y: Array.from(P.y.subarray(0, P.n)) },
+    cells: V.cells.map(c => ({ area: c.area, cx: c.cx, cy: c.cy, k: c.k, nv: c.nv, poly: c.poly })),
+    tris: V.tris.map(t => ({ a: t.a, b: t.b, c: t.c, cx: t.cx, cy: t.cy, r: t.r, minAng: t.minAng })),
+    edges: V.edges.map(e => ({ i: e.i, j: e.j, t1: e.t1, t2: e.t2, hull: !!e.hull }))
+  };
+}
+window.__VD = {
+  S: S, L: L, G: G, P: P, V: V, TR: TR, SND: SND, getState: getState, dumpGeometry: dumpGeometry,
+  setMode: setMode, setTimeScale: setTimeScale, setRate: setRate, setJitter: setJitter,
+  setN: setNValue, setNPreset: setNPreset, setArrangement: setArrangement,
+  splitLargest: splitLargest, pruneSmallest: pruneSmallest, addSeedAt: addSeedAt, removeSeed: removeSeed,
+  lloydStep: lloydStep, stepOnce: stepOnce, toggleAutoRelax: toggleAutoRelax, toggleAllCircles: toggleAllCircles,
+  selectThinnest: selectThinnest, clearSel: clearSel, applyMainV: applyMainV, nudgeMain: nudgeMain,
+  doTap: doTap, openDrawer: openDrawer, resetScene: resetScene, resetAll: resetAll, rebuildGeo: rebuildGeo,
+  findTriangleAt: findTriangleAt, selTriInfo: selTriInfo, selPointStar: selPointStar, nearestPoint: nearestPoint,
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  constants: { MODES: MODES, SPEED_MAX: SPEED_MAX, N_MIN: N_MIN, N_MAX: N_MAX, N_DEF: N_DEF, SEED0: SEED0, BIRTH_MIN_D: BIRTH_MIN_D, DRAG_MIN_D: DRAG_MIN_D, EDGE_MARGIN: EDGE_MARGIN, RATE_MIN: RATE_MIN, RATE_MAX: RATE_MAX, RATE_DEF: RATE_DEF, JIT_SIG: JIT_SIG, TRACE_MAX: TRACE_MAX, A_BINS: A_BINS, A_XMAX: A_XMAX, K_BINS: K_BINS, ANG_BINS: ANG_BINS, ANG_MAX: ANG_MAX }
+};
+
+})();
+</script>
+</body>
+</html>
