@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>40 · 스핀들의 합창 · 상전이 · Ising Phase Transition — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 40 · 스핀들의 합창 · 상전이 (Ising Phase Transition) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. 128×128 이징 격자에서 온도 T를 바꾸며 질서와 무질서가 줄다리기하는 METROPOLIS, 임계 온도 Tc = 2.269에서 볼프 클러스터로 모든 크기의 무리가 생겼다 사라지는 CRITICAL, 빠른 담금질과 느린 서랭으로 구역 벽의 운명을 지켜보는 ANNEALING 세 무대.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/ising-criticality/">
+<meta property="og:title" content="40 · 스핀들의 합창 · 상전이 · Ising Phase Transition — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="128×128 이징 격자 — 온도와 자화 M(T), Tc = 2.269 의 볼프 클러스터, 담금질과 서랭의 구역 벽. 세 개의 무대.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/ising-criticality/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="40 · 스핀들의 합창 · 상전이 · Ising Phase Transition — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="온도와 자화 · 임계점의 볼프 클러스터 · 담금질과 서랭의 구역 벽 — 세 개의 무대.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/ising-criticality/#page", "url": "https://studio-ezy.com/imaginarium/ising-criticality/", "name": "40 · 스핀들의 합창 · 상전이 · Ising Phase Transition — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 40 · Ising Phase Transition — an interactive work by Lee Ji Hwan. A 128×128 two-dimensional Ising lattice (spin +1 ivory, −1 bronze, periodic boundary, J = 1) runs in three stages. METROPOLIS: single-spin Metropolis sweeps at temperature T from 0.8 to 4.0 J/kB; pressing or dragging the stage applies a local magnetic field H that flips spins, and the panels show the live magnetization M(t), the Onsager curve m(T) = (1 − sinh(2/T)^−4)^(1/8) with Tc = 2/ln(1+√2) ≈ 2.269 marked, and the susceptibility χ(T) and specific heat Cv(T) peaks measured in T bins. CRITICAL: at T = Tc a Wolff cluster algorithm grows a cluster with bond probability p = 1 − e^{−2J/T} and flips it whole, showing scale invariance without critical slowing down — a log-log cluster size distribution n_s ∝ s^−τ (τ = 31/15 ≈ 2.067) and the correlation length ξ from the second moment of the structure factor and from the decay of C(r) = ⟨s₀ s_r⟩. ANNEALING: starting from the hot phase at T = 3.8, the system cools as T(t) = T0 (Tf/T0)^(t/τ) to Tf = 0.8; a fast quench freezes a mosaic of domain walls while a slow anneal coarsens into one large domain — the panels trace the domain wall density ρ(t) and the energy E(t). WebGL2 renderer (gradient background, 128×128 spin texture) and an identical full-resolution Canvas2D fallback. Sound: Web Audio synthesis.", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+/*
+   IMAGINARIUM · 40 — 스핀들의 합창 · 상전이 / ISING PHASE TRANSITION
+   · METROPOLIS — 128×128 2차원 이징 격자(스핀 +1 상아 / −1 청동)를 메트로폴리스 열평형으로 굴린다.
+                  온도 T(0.8–4.0 J/kB)가 Tc = 2/ln(1+√2) ≈ 2.269 를 지날 때 자발적 대칭이 깨진다 —
+                  자화 M(t), 온사거의 M(T), 자화율 χ(T), 비열 Cv(T). 무대를 누르면 국소 자기장 H.
+   · CRITICAL    — T = Tc 에서 볼프(Wolff) 클러스터 플립. p = 1 − e^{−2J/T} 로 자란 덩어리 전체를 한 번에 뒤집어
+                  임계 감속 없이 모든 크기의 무리가 생겼다 사라진다 — n_s ∝ s^{−τ} (τ = 31/15), 상관 거리 ξ.
+   · ANNEALING   — 고온 3.8 에서 출발해 T(t) = T0 (Tf/T0)^{t/τ} 로 0.8 까지 식힌다. 빠른 담금질은 구역 벽을
+                  얼려 두고, 느린 서랭은 하나의 큰 자구로 합친다 — 구역 경계 밀도 ρ(t), 에너지 E(t).
+   WebGL2(배경 그라디언트 + 128×128 스핀 텍스처) 렌더러와 같은 계산·같은 화면의 풀해상도 Canvas2D 폴백.
+   (UI 셸은 34~39번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda","Hahmlet",Georgia,"AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 44px; width:44px; font:500 10px/1 var(--mono); letter-spacing:.1em; color:var(--ink-3);
+}
+.crow .cval{
+  flex:0 0 48px; width:48px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* overlay ink canvas (2D annotations above the WebGL2 stage; hidden in the Canvas2D fallback) */
+#ink{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; background:transparent; }
+
+
+/* ── 40 · Ising Phase Transition additions (nothing above this line is changed from the 34–39 shell) ── */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:50px; background:transparent; border:0; border-radius:0; padding:0 4px;
+  color:var(--ink-3); font:400 12.5px/1.15 var(--kr-serif); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button span{ display:block; margin-top:4px; font:500 8.5px/1 var(--mono); color:var(--ink-4); letter-spacing:.07em; }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on span{ color:var(--ink-3); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+/* drawer sections that belong to one mode only */
+body[data-mode="metropolis"] .dsec[data-for="critical"],
+body[data-mode="metropolis"] .dsec[data-for="annealing"],
+body[data-mode="critical"] .dsec[data-for="metropolis"],
+body[data-mode="critical"] .dsec[data-for="annealing"],
+body[data-mode="critical"] .dsec[data-for="field"],
+body[data-mode="annealing"] .dsec[data-for="metropolis"],
+body[data-mode="annealing"] .dsec[data-for="critical"]{ display:none; }
+
+.srow.is-idle{ opacity:.42; }
+
+@media (max-width: 430px){
+  #modeTabs .shape .sm{ font-size:6.8px; letter-spacing:-.01em; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:9px; letter-spacing:.02em; }
+  #modeTabs .shape .sm{ font-size:6.4px; letter-spacing:-.03em; }
+}
+</style>
+</head>
+
+<body data-mode="metropolis">
+<canvas id="stage" aria-label="IMAGINARIUM 40 — 스핀들의 합창 · 상전이 · Ising Phase Transition 캔버스"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">40 · 스핀들의 합창 · 상전이 · ISING PHASE TRANSITION</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="작품 모드">
+      <button class="shape is-on" type="button" role="tab" data-mode="metropolis" aria-selected="true"><span class="sn">METROPOLIS</span><span class="sm">열과 질서 · M(T)</span></button>
+      <button class="shape" type="button" role="tab" data-mode="critical" aria-selected="false"><span class="sn">CRITICAL</span><span class="sm">임계점 · 볼프 클러스터</span></button>
+      <button class="shape" type="button" role="tab" data-mode="annealing" aria-selected="false"><span class="sn">ANNEALING</span><span class="sm">식어 가는 자석 · ρ(t)</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="srow" id="mainRow">
+        <label class="slab" id="mainSlab" for="mainRange">T · 온도</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="100" step="1" value="41" aria-label="온도">
+        <output id="mainVal" class="val" for="mainRange">2.10 J/kB</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+    <section class="dsec" data-for="metropolis">
+      <h3>메트로폴리스 · 열평형 <span class="unit">METROPOLIS</span><span class="sub">M(T) · χ · Cv</span></h3>
+      <p class="dnote" id="mpNote"></p>
+      <div class="btnrow">
+        <button id="btnSweepT" class="tbtn" type="button">T 훑기 · SWEEP T</button>
+        <button id="btnClearBins" class="tbtn" type="button">M(T) 지우기 · CLEAR</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="critical">
+      <h3>임계점 · 볼프 클러스터 <span class="unit">CRITICAL</span><span class="sub">T · p · ξ</span></h3>
+      <p class="dnote" id="crNote"></p>
+      <div class="btnrow">
+        <button id="btnPinTc" class="tbtn" type="button">Tc에 고정 · PIN Tc</button>
+        <button id="btnHl" class="tbtn is-on" type="button" aria-pressed="true">클러스터 강조</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnClearSizes" class="tbtn" type="button">분포·상관 다시 재기 · CLEAR</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="annealing">
+      <h3>담금질과 서랭 <span class="unit">ANNEALING</span><span class="sub">τ · T0 → Tf</span></h3>
+      <div class="seg2" id="protoSeg" role="group" aria-label="냉각 방식">
+        <button type="button" data-proto="quench" aria-pressed="false">담금질<span>QUENCH · 0.25 s</span></button>
+        <button type="button" data-proto="anneal" aria-pressed="false">서랭<span>ANNEAL · 34 s</span></button>
+      </div>
+      <p class="dnote" id="anNote"></p>
+      <div class="btnrow">
+        <button id="btnRerun" class="tbtn" type="button">다시 식히기 · RE-RUN</button>
+      </div>
+    </section>
+
+    <section class="dsec" data-for="field">
+      <h3>국소 자기장 <span class="unit">FIELD</span><span class="sub">H · R · 극성</span></h3>
+      <div class="seg2" id="polSeg" role="group" aria-label="자기장 극성">
+        <button type="button" data-pol="1" class="is-on" aria-pressed="true">+H · 상아<span>+1 쪽으로</span></button>
+        <button type="button" data-pol="-1" aria-pressed="false">−H · 청동<span>−1 쪽으로</span></button>
+      </div>
+      <div class="crow">
+        <span class="clab">H</span>
+        <input id="hRange" class="rng" type="range" min="1.5" max="6" step="0.1" value="3" aria-label="자기장 세기">
+        <span class="cval" id="hVal">3.0 J</span>
+      </div>
+      <div class="crow">
+        <span class="clab">R</span>
+        <input id="brRange" class="rng" type="range" min="3" max="14" step="1" value="6" aria-label="브러시 반지름">
+        <span class="cval" id="brVal">6 칸</span>
+      </div>
+      <p class="dnote" id="fieldNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>시간 배율 <span class="unit">TIME</span><span class="sub">×0.5 – ×2</span></h3>
+      <div class="seg3" id="timeSeg" role="group" aria-label="시간 배율">
+        <button type="button" data-time="0.5" aria-pressed="false">×0.5<span>느리게</span></button>
+        <button type="button" data-time="1" class="is-on" aria-pressed="true">×1.0<span>본래의 시간</span></button>
+        <button type="button" data-time="2" aria-pressed="false">×2.0<span>빠르게</span></button>
+      </div>
+      <p class="dnote" id="timeNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>진행 <span class="unit">FLOW</span><span class="sub">AUTO</span></h3>
+      <div class="btnrow">
+        <button id="btnFlow" class="tbtn is-on" type="button" aria-pressed="true"><span id="flowLab">자동 갱신</span></button>
+      </div>
+      <p class="dnote" id="flowNote"></p>
+    </section>
+
+    <section class="dsec" data-for="all">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 모드만 처음으로 되돌린다. 전체 초기화는 온도·자기장·브러시·극성·냉각 시간·시간 배율·해설까지 되돌리고 METROPOLIS 모드로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 40 — 스핀들의 합창 · 상전이 / ISING PHASE TRANSITION
+   세 개의 무대 —
+   · METROPOLIS — 128×128 2차원 이징 격자(스핀 +1 상아 / −1 청동, 주기 경계, J = 1)를
+                  메트로폴리스 알고리즘으로 열평형에 굴린다. ΔE = 2 s_i (Σ_이웃 s_j + H).
+                  온도 T(0.8–4.0 J/kB) · 자화 M(t) · 온사거 M(T) · 자화율 χ(T) · 비열 Cv(T).
+                  상전이 온도 Tc = 2 / ln(1 + √2) = 2.269185… (온사거 1944).
+   · CRITICAL    — T = Tc 에서 볼프(Wolff) 클러스터 알고리즘. 결합 확률 p = 1 − e^{−2J/T} 로
+                  같은 방향 스핀의 덩어리를 키워 통째로 뒤집는다 — 임계 감속 없이 모든 크기의
+                  무리가 나타났다 사라진다. 클러스터 크기 분포 n_s ∝ s^{−τ} (τ = 31/15), 상관 거리 ξ.
+   · ANNEALING   — 고온 T0 = 3.8 에서 T(t) = T0 (Tf/T0)^{t/τ} 로 Tf = 0.8 까지 식힌다.
+                  빠른 담금질(quench)은 구역 벽을 얼려 두고, 느린 서랭(anneal)은 하나의 큰 자구로
+                  합친다 — 구역 경계 밀도 ρ(t) = (e + 2)/4, 에너지 E(t) = N·e.
+   WebGL2(배경 그라디언트 + 128×128 스핀 텍스처) 렌더러와 같은 계산·같은 화면의 Canvas2D 폴백.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+const TAU = Math.PI * 2, PI = Math.PI, DEG = PI / 180;
+const clamp = (v, a, b) => (v < a ? a : (v > b ? b : v));
+const clamp01 = (v) => (v < 0 ? 0 : (v > 1 ? 1 : v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const signed = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const minus = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+
+const MODES = ['metropolis', 'critical', 'annealing'];
+const SPEED_MAX = 2.0;
+
+/* ── 128×128 Ising lattice (periodic, J = 1, kB = 1) ── */
+const L = 128, N = L * L, HALF = N / 2, LM = L - 1;
+const TC = 2 / Math.log(1 + Math.sqrt(2));        // 2.269185314213022
+const T_MIN = 0.8, T_MAX = 4.0, T_DEF = 2.10;
+const DET_MIN = TC - 0.25, DET_MAX = TC + 0.25;   // CRITICAL — T fine range around Tc
+const T_SNAP = 0.012;                              // snap-to-Tc window
+const TAU_MIN = 0.15, TAU_MAX = 45, TAU_DEF = 8;
+const TAU_QUENCH = 0.25, TAU_ANNEAL = 34, TAU_CLASS = 1.2;
+const T0_AN = 3.8, TF_AN = 0.8;
+const RMAX = 40;                                   // correlation r = 1 … 40
+const CNB = 42;                                    // log-spaced cluster-size bins
+const NBIN = 65, BIN0 = 0.8, BW = 0.05;           // T bins 0.8 … 4.0 (step 0.05, centered on T)
+const SCAN_SPS = 360;                              // T-sweep sweeps per sim second
+
+const S = {
+  mode: 'metropolis',
+  timeScale: 1, flow: true, note: true,
+  T: 0, tS: 0, dt: 0.016, fade: 0, ready: false,
+  w: 0, h: 0, dpr: 1,
+  ui: { top: 110, bot: 640, stageH: 500 },
+  tapN: 0, lastInteract: 0, err: null, qT: null,
+  brush: { on: false, px: 0, py: 0, cx: 64, cy: 64 },
+  seenCritical: false, seenAnneal: false
+};
+
+/* ═══════════════ LATTICE — spins, bonds, energy ═══════════════ */
+const SP = new Int8Array(N);                       // spin ±1
+const NBL = new Int32Array(N), NBR = new Int32Array(N), NBU = new Int32Array(N), NBD = new Int32Array(N);
+const IE = new Int32Array(HALF), IO = new Int32Array(HALF);   // checkerboard sublattices
+const HF = new Float32Array(N);                    // local magnetic field (J units) — brush
+const MARK = new Int32Array(N), STK = new Int32Array(N), CLU = new Int32Array(N);
+const XCORR = new Float32Array(L), YCORR = new Float32Array(L);
+let MSUM = 0, ESUM = 0, MARKSTAMP = 0;
+
+(function buildTopology() {
+  let ie = 0, io = 0;
+  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+    const p = y * L + x;
+    NBL[p] = y * L + ((x + L - 1) & LM); NBR[p] = y * L + ((x + 1) & LM);
+    NBU[p] = ((y + L - 1) & LM) * L + x; NBD[p] = ((y + 1) & LM) * L + x;
+    if (((x + y) & 1) === 0) IE[ie++] = p; else IO[io++] = p;
+  }
+  for (let x = 0; x < L; x++) { XCORR[x] = Math.cos(TAU * x / L); YCORR[x] = Math.sin(TAU * x / L); }
+})();
+
+function recomputeME() {
+  let m = 0, e = 0;
+  for (let p = 0; p < N; p++) { m += SP[p]; e -= SP[p] * (SP[NBR[p]] + SP[NBD[p]]); }
+  MSUM = m; ESUM = e;
+}
+function latticeOrdered() { SP.fill(1); recomputeME(); }
+function latticeRandom() { for (let p = 0; p < N; p++) SP[p] = Math.random() < 0.5 ? 1 : -1; recomputeME(); }
+function rhoNow() { return (ESUM / N + 2) / 4; }   // broken bonds / 2N  (e = −2 + 4ρ)
+
+/* ── checkerboard Metropolis sweep (one sweep = N spin attempts) ── */
+function sweepMetropolis(T, p4, p8) {
+  for (let pass = 0; pass < 2; pass++) {
+    const idx = pass ? IO : IE;
+    for (let k = 0; k < HALF; k++) {
+      const p = idx[k];
+      const s = SP[p];
+      const dE = 2 * s * (SP[NBL[p]] + SP[NBR[p]] + SP[NBU[p]] + SP[NBD[p]]);
+      const hs = HF[p];
+      let flip;
+      if (hs === 0) {
+        if (dE <= 0) flip = true;
+        else if (dE === 4) flip = Math.random() < p4;
+        else if (dE === 8) flip = Math.random() < p8;
+        else flip = Math.random() < Math.exp(-dE / T);
+      } else {
+        const dEt = dE + 2 * s * hs;
+        flip = dEt <= 0 || Math.random() < Math.exp(-dEt / T);
+      }
+      if (flip) { SP[p] = -s; MSUM -= 2 * s; ESUM += dE; }
+    }
+  }
+}
+
+/* ── Wolff single-cluster step: grow with p = 1 − e^{−2/T}, flip whole cluster ── */
+function wolffStep(p0, hl) {
+  MARKSTAMP++;
+  if (MARKSTAMP > 2000000000) { MARK.fill(0); MARKSTAMP = 1; }
+  const stamp = MARKSTAMP;
+  const s0 = SP[p0], pAdd = CR.pAdd;
+  let top = 0, cn = 0;
+  MARK[p0] = stamp; STK[top++] = p0;
+  while (top > 0) {
+    const p = STK[--top];
+    CLU[cn++] = p;
+    let q = NBL[p]; if (MARK[q] !== stamp && SP[q] === s0 && Math.random() < pAdd) { MARK[q] = stamp; STK[top++] = q; }
+    q = NBR[p]; if (MARK[q] !== stamp && SP[q] === s0 && Math.random() < pAdd) { MARK[q] = stamp; STK[top++] = q; }
+    q = NBU[p]; if (MARK[q] !== stamp && SP[q] === s0 && Math.random() < pAdd) { MARK[q] = stamp; STK[top++] = q; }
+    q = NBD[p]; if (MARK[q] !== stamp && SP[q] === s0 && Math.random() < pAdd) { MARK[q] = stamp; STK[top++] = q; }
+  }
+  let dE = 0;
+  for (let i = 0; i < cn; i++) {
+    const p = CLU[i];
+    let q = NBL[p]; if (MARK[q] !== stamp) dE += 2 * s0 * SP[q];
+    q = NBR[p]; if (MARK[q] !== stamp) dE += 2 * s0 * SP[q];
+    q = NBU[p]; if (MARK[q] !== stamp) dE += 2 * s0 * SP[q];
+    q = NBD[p]; if (MARK[q] !== stamp) dE += 2 * s0 * SP[q];
+  }
+  /* boundary segments + centroid (only for the highlighted cluster) */
+  let bndN = 0, cxs = 0, cys = 0;
+  const doBnd = hl && CR.hlOn;
+  const bnd = CR.lastBnd, cap = CR.lastBnd.length;
+  if (doBnd) {
+    for (let i = 0; i < cn; i++) {
+      const p = CLU[i], x = p & LM, y = p >> 7;
+      cxs += x + 0.5; cys += y + 0.5;
+      let q;
+      q = NBL[p]; if (MARK[q] !== stamp && bndN + 4 <= cap) { bnd[bndN++] = x; bnd[bndN++] = y; bnd[bndN++] = x; bnd[bndN++] = y + 1; }
+      q = NBR[p]; if (MARK[q] !== stamp && bndN + 4 <= cap) { bnd[bndN++] = x + 1; bnd[bndN++] = y; bnd[bndN++] = x + 1; bnd[bndN++] = y + 1; }
+      q = NBU[p]; if (MARK[q] !== stamp && bndN + 4 <= cap) { bnd[bndN++] = x; bnd[bndN++] = y; bnd[bndN++] = x + 1; bnd[bndN++] = y; }
+      q = NBD[p]; if (MARK[q] !== stamp && bndN + 4 <= cap) { bnd[bndN++] = x; bnd[bndN++] = y + 1; bnd[bndN++] = x + 1; bnd[bndN++] = y + 1; }
+    }
+  }
+  for (let i = 0; i < cn; i++) SP[CLU[i]] = -s0;
+  MSUM -= 2 * s0 * cn; ESUM += dE;
+  if (hl) {
+    CR.lastBndN = bndN >> 2;
+    CR.lastSize = cn; CR.lastAt = S.tS;
+    if (cn > 0) { CR.lastCx = cxs / cn; CR.lastCy = cys / cn; }
+    if (CR.hlOn) {
+      CR.flash.fill(0);
+      CR.flashAmp = cn > 3000 ? 0.28 : (cn > 800 ? 0.55 : 1.0);
+      for (let i = 0; i < cn; i++) CR.flash[CLU[i]] = 1;
+    }
+  }
+  return cn;
+}
+
+/* ═══════════════ METROPOLIS state — T, field, T-binned statistics, scan ═══════════════ */
+const MP = {
+  T: T_DEF, H: 3.0, R: 6, pol: 1,
+  sweepsPerSec: 60, sweepAcc: 0,
+  p4: Math.exp(-4 / T_DEF), p8: 0,
+  n: new Int32Array(NBIN), sM: new Float64Array(NBIN), sM2: new Float64Array(NBIN),
+  sE: new Float64Array(NBIN), sE2: new Float64Array(NBIN),
+  sampAcc: 0, SAMP_DT: 0.2,
+  mt: [], mm: [], MTWIN: 30, mtAcc: 0,
+  scan: { on: false, list: [], i: 0, k: 0, acc: 0, T: 0.8 }
+};
+MP.p8 = MP.p4 * MP.p4;
+
+function setTempMetro(T, snap) {
+  T = clamp(isFinite(+T) ? +T : T_DEF, T_MIN, T_MAX);
+  if (snap !== false && Math.abs(T - TC) < T_SNAP) T = TC;
+  MP.T = T;
+  MP.p4 = Math.exp(-4 / T); MP.p8 = MP.p4 * MP.p4;
+  return T;
+}
+function mpSampleAt(T) {
+  const m = MSUM / N, e = ESUM / N;
+  const b = clamp(Math.round((T - BIN0) / BW), 0, NBIN - 1);
+  MP.n[b]++; MP.sM[b] += Math.abs(m); MP.sM2[b] += m * m; MP.sE[b] += e; MP.sE2[b] += e * e;
+}
+function binStat(b) {
+  const n = MP.n[b]; if (n < 3) return null;
+  const Tb = BIN0 + b * BW;
+  const ma = MP.sM[b] / n, m2 = MP.sM2[b] / n, e = MP.sE[b] / n, e2 = MP.sE2[b] / n;
+  return { n: n, T: Tb, M: ma, chi: Math.max(0, N / Tb * (m2 - ma * ma)), Cv: Math.max(0, N / (Tb * Tb) * (e2 - e * e)), e: e };
+}
+function curBin() { return clamp(Math.round((MP.T - BIN0) / BW), 0, NBIN - 1); }
+function curStat() { return binStat(curBin()); }
+function peakStats() {
+  let chi = { v: 0, T: 0 }, cv = { v: 0, T: 0 };
+  for (let b = 0; b < NBIN; b++) {
+    const st = binStat(b); if (!st || st.n < 8) continue;
+    if (st.chi > chi.v) chi = { v: st.chi, T: st.T };
+    if (st.Cv > cv.v) cv = { v: st.Cv, T: st.T };
+  }
+  return { chi: chi, cv: cv };
+}
+function mpTracePush(dtS) {
+  MP.mtAcc += dtS;
+  if (MP.mtAcc >= 0.05) {
+    MP.mtAcc -= 0.05;
+    MP.mt.push(S.tS); MP.mm.push(MSUM / N);
+    while (MP.mt.length && S.tS - MP.mt[0] > MP.MTWIN) { MP.mt.shift(); MP.mm.shift(); }
+  }
+}
+
+/* ── T-sweep scan: heat an ordered state from 0.8 to 3.8 and measure M, χ, Cv in T bins ── */
+function buildScanList() {
+  const arr = [];
+  for (let T = 0.8; T < 1.9 - 1e-9; T += 0.1) arr.push(Math.round(T * 100) / 100);
+  for (let T = 1.9; T <= 2.6 + 1e-9; T += 0.05) arr.push(Math.round(T * 100) / 100);
+  for (let T = 2.7; T <= 3.8 + 1e-9; T += 0.15) arr.push(Math.round(T * 100) / 100);
+  return arr;
+}
+function mpClearBins() { MP.n.fill(0); MP.sM.fill(0); MP.sM2.fill(0); MP.sE.fill(0); MP.sE2.fill(0); }
+function startScan(clear) {
+  const sw = MP.scan;
+  sw.on = true; sw.list = buildScanList(); sw.i = 0; sw.k = 0; sw.acc = 0;
+  if (clear) mpClearBins();
+  MP.mt.length = 0; MP.mm.length = 0; MP.sampAcc = 0; MP.mtAcc = 0;
+  latticeOrdered();
+  setTempMetro(sw.list[0], false);
+  S.flow = true;
+  S.lastInteract = performance.now();
+  syncUI();
+}
+function scanSweep() {
+  const sw = MP.scan;
+  const T = sw.list[sw.i];
+  if (MP.T !== T) setTempMetro(T, false);
+  const near = (T >= 1.85 && T <= 2.65);
+  const warm = near ? 24 : 10, meas = near ? 50 : 12;
+  sweepMetropolis(T, MP.p4, MP.p8);
+  sw.k++;
+  if (sw.k > warm) mpSampleAt(T);
+  if (sw.k >= warm + meas) { sw.k = 0; sw.i++; if (sw.i >= sw.list.length) scanDone(); }
+}
+function scanDone() {
+  const sw = MP.scan; sw.on = false;
+  const T1 = S.qT != null ? S.qT : T_DEF;
+  S.qT = null;
+  setTempMetro(T1, false);
+  latticeOrdered();
+  MP.mt.length = 0; MP.mm.length = 0; MP.sampAcc = 0; MP.mtAcc = 0;
+  syncUI();
+}
+function scanAdvance(dtS) {
+  const sw = MP.scan;
+  sw.acc += dtS * SCAN_SPS;
+  let guard = 0;
+  while (sw.acc >= 1 && guard < 10 && sw.on) { sw.acc -= 1; guard++; scanSweep(); }
+  if (sw.acc > 4) sw.acc = 0;
+}
+
+/* ═══════════════ Onsager exact solution (2D square lattice, zero field) ═══════════════ */
+function ellipK(k) {
+  let a = 1, b = Math.sqrt(Math.max(0, 1 - k * k));
+  if (b === 0) return 1e9;
+  for (let i = 0; i < 40; i++) { const an = 0.5 * (a + b); b = Math.sqrt(a * b); a = an; if (Math.abs(a - b) < 1e-14) break; }
+  return Math.PI / (2 * a);
+}
+function onsagerU(T) {
+  const x = 2 / T, th = Math.tanh(x), sh = Math.sinh(x), ch = Math.cosh(x);
+  let k = 2 * sh / (ch * ch); if (k > 1) k = 1 - 1e-12;
+  const K = ellipK(k);
+  return -(1 / th) * (1 + (2 / Math.PI) * (2 * th * th - 1) * K);
+}
+function onsagerCv(T) {
+  const h = 1e-3;
+  return (onsagerU(T + h) - onsagerU(T - h)) / (2 * h);
+}
+function onsagerM(T) {
+  if (T >= TC) return 0;
+  const v = 1 - Math.pow(Math.sinh(2 / T), -4);
+  return v > 0 ? Math.pow(v, 1 / 8) : 0;
+}
+
+/* ═══════════════ CRITICAL — Wolff cluster state, histogram, correlations ═══════════════ */
+const CR = {
+  T: TC, pAdd: 1 - Math.exp(-2 / TC),
+  stepsPerSec: 96, stepAcc: 0, hlAcc: 0, tickEvery: 0.25,
+  nSteps: 0, sumS: 0, maxS: 0,
+  hCnt: new Float64Array(CNB), hW: new Float64Array(CNB),
+  hEdge: new Float64Array(CNB + 1), hDex: Math.log10(N) / CNB,
+  nSamp: 0, sumC: new Float64Array(RMAX + 1), C: new Float64Array(RMAX + 1),
+  qSamp: 0, qSumM: 0, qSumM2: 0, qSumAbsM: 0, qSumA0: 0, qSumAk: 0, qAcc: 0, Q_DT: 0.05, settleUntil: 0,
+  sampAcc: 0, SAMP_DT: 0.5,
+  lastSize: 0, lastAt: -99, lastCx: 64, lastCy: 64,
+  lastBnd: new Float32Array(4 * 12000), lastBndN: 0,
+  flash: new Float32Array(N), flashAmp: 1,
+  tauFit: 0, tauK: 0, xi: 0, xiKind: '2nd', ratio: 0, mbar: 0,
+  hlOn: true
+};
+(function initHistEdges() { for (let i = 0; i <= CNB; i++) CR.hEdge[i] = Math.pow(10, i * CR.hDex); })();
+
+function setTempCrit(T, snap) {
+  T = clamp(isFinite(+T) ? +T : TC, DET_MIN, DET_MAX);
+  if (snap !== false && Math.abs(T - TC) < T_SNAP) T = TC;
+  const changed = Math.abs(T - CR.T) > 1e-9;
+  CR.T = T;
+  CR.pAdd = 1 - Math.exp(-2 / T);
+  if (changed) { crResetCorr(); crResetHist(); CR.settleUntil = S.tS + 1.0; }
+  return T;
+}
+function crResetHist() { CR.nSteps = 0; CR.sumS = 0; CR.maxS = 0; CR.hCnt.fill(0); CR.hW.fill(0); CR.tauFit = 0; CR.tauK = 0; }
+function crResetCorr() {
+  CR.nSamp = 0; CR.sumC.fill(0); CR.C.fill(0);
+  CR.qSamp = 0; CR.qSumM = 0; CR.qSumM2 = 0; CR.qSumAbsM = 0; CR.qSumA0 = 0; CR.qSumAk = 0; CR.qAcc = 0;
+  CR.xi = 0; CR.xiKind = '2nd'; CR.ratio = 0; CR.mbar = 0;
+}
+function crResetAll() {
+  crResetHist(); crResetCorr();
+  CR.lastSize = 0; CR.lastAt = -99; CR.lastBndN = 0; CR.flash.fill(0);
+  CR.stepAcc = 0; CR.hlAcc = 0; CR.sampAcc = 0;
+}
+function crWarm(n) {
+  for (let i = 0; i < (n || 40); i++) wolffStep((Math.random() * N) | 0, false);
+}
+function crRecord(s) {
+  const b = Math.min(CNB - 1, Math.floor(Math.log10(s) / CR.hDex));
+  CR.hCnt[b]++; CR.hW[b] += 1 / s;
+  CR.nSteps++; CR.sumS += s; if (s > CR.maxS) CR.maxS = s;
+}
+function crAdvance(dtS) {
+  CR.stepAcc += dtS * CR.stepsPerSec;
+  CR.hlAcc += dtS;
+  let guard = 0;
+  while (CR.stepAcc >= 1 && guard < 12) {
+    CR.stepAcc -= 1; guard++;
+    const doHl = CR.hlAcc >= CR.tickEvery;
+    if (doHl) CR.hlAcc = 0;
+    const s = wolffStep((Math.random() * N) | 0, doHl);
+    crRecord(s);
+  }
+  if (CR.stepAcc > 4) CR.stepAcc = 0;
+  if (S.tS < CR.settleUntil) return;
+  CR.qAcc += dtS;
+  if (CR.qAcc >= CR.Q_DT) { CR.qAcc = 0; crQuick(); }
+  CR.sampAcc += dtS;
+  if (CR.sampAcc >= CR.SAMP_DT) { CR.sampAcc = 0; crMeasure(); }
+}
+/* cheap structure-factor sample: A0 = (Σs)², Ak = |Σ s e^{i2πx/L}|², m — every 0.08 s */
+function crQuick() {
+  const m = MSUM / N, A0 = MSUM * MSUM;
+  let re = 0, im = 0;
+  for (let x = 0; x < L; x++) {
+    let sx = 0;
+    for (let y = 0; y < L; y++) sx += SP[y * L + x];
+    re += sx * XCORR[x]; im += sx * YCORR[x];
+  }
+  CR.qSamp++; CR.qSumM += m; CR.qSumM2 += m * m; CR.qSumAbsM += Math.abs(m); CR.qSumA0 += A0; CR.qSumAk += re * re + im * im;
+  deriveCorr();
+}
+function crMeasure() {
+  for (let r = 1; r <= RMAX; r++) {
+    let sx = 0, sy = 0;
+    for (let y = 0; y < L; y++) {
+      const row = y * L;
+      for (let x = 0; x < L; x++) {
+        const a = SP[row + x];
+        sx += a * SP[row + ((x + r) & LM)];
+        sy += a * SP[((y + r) & LM) * L + x];
+      }
+    }
+    CR.sumC[r] += 0.5 * (sx + sy) / N;
+  }
+  CR.nSamp++;
+  deriveCorr();
+}
+function deriveCorr() {
+  if (CR.qSamp < 3) return;
+  const n = CR.qSamp;
+  const mb = CR.qSumM / n;
+  CR.mbar = mb;
+  const ns = CR.nSamp;
+  /* below Tc use the broken-symmetry connected correlator: subtract <|m|>² */
+  const mabs = CR.qSumAbsM / n;
+  const m2sub = (CR.T < TC - 0.03) ? mabs * mabs : mb * mb;
+  for (let r = 1; r <= RMAX; r++) CR.C[r] = ns > 0 ? CR.sumC[r] / ns - m2sub : 0;
+  const A0 = CR.qSumA0 / n, Ak = CR.qSumAk / n;
+  CR.ratio = Ak > 0 ? A0 / Ak : 0;
+  /* exponential fit of the connected correlation C(r) — valid away from Tc */
+  const C1 = CR.C[1];
+  let xiExp = 0;
+  if (C1 > 1e-7) {
+    let rmaxFit = 1;
+    for (let r = 1; r <= 18; r++) { if (CR.C[r] > 0.05 * C1) rmaxFit = r; else break; }
+    if (rmaxFit >= 2) {
+      let sr = 0, sr2 = 0, sy = 0, sry = 0;
+      for (let r = 1; r <= rmaxFit; r++) { const y = Math.log(CR.C[r]); sr += r; sr2 += r * r; sy += y; sry += r * y; }
+      const slope = (rmaxFit * sry - sr * sy) / (rmaxFit * sr2 - sr * sr);
+      if (slope < -1e-4) xiExp = -1 / slope;
+    }
+  }
+  xiExp = clamp(xiExp || 0.3, 0.3, 200);
+  const atTc = Math.abs(CR.T - TC) < 0.08;
+  if (atTc && CR.ratio > 1.02) { CR.xi = Math.sqrt(CR.ratio - 1) / (2 * Math.sin(PI / L)); CR.xiKind = '2nd'; }
+  else { CR.xi = xiExp; CR.xiKind = 'exp'; }
+  CR.tauFit = fitTau();
+}
+function fitTau() {
+  if (CR.nSteps < 40) return 0;
+  let sx = 0, sy = 0, sxx = 0, sxy = 0, k = 0;
+  for (let b = 0; b < CNB; b++) {
+    const cnt = CR.hCnt[b]; if (cnt < 8) continue;
+    const lo = CR.hEdge[b], hi = CR.hEdge[b + 1], c = Math.sqrt(lo * hi);
+    if (c < 4 || c > 1500) continue;
+    const ns = CR.hW[b] / (CR.nSteps * (hi - lo));
+    const x = Math.log10(c), y = Math.log10(ns);
+    sx += x; sy += y; sxx += x * x; sxy += x * y; k++;
+  }
+  CR.tauK = k;
+  if (k < 4) return 0;
+  return -((k * sxy - sx * sy) / (k * sxx - sx * sx));
+}
+function crDecayFlash(dt) {
+  const fl = CR.flash, k = Math.exp(-dt / 0.18);
+  for (let p = 0; p < N; p++) { const v = fl[p]; if (v > 0.002) fl[p] = v * k; else if (v !== 0) fl[p] = 0; }
+}
+
+/* ═══════════════ ANNEALING — cooling protocol state & trace ═══════════════ */
+const AN = {
+  T0: T0_AN, Tf: TF_AN, tau: TAU_DEF,
+  t: 0, run: false, done: false, recorded: false,
+  sweepsPerSec: 150, sweepAcc: 0,
+  traceT: [], traceR: [], traceE: [],
+  trAcc: 0, TR_DT: 0.08,
+  lastQuench: null, lastAnneal: null,
+  T: T0_AN, p4: Math.exp(-4 / T0_AN), p8: 0,
+  freezeRho: null
+};
+AN.p8 = AN.p4 * AN.p4;
+
+function annT(t) { return t < AN.tau ? AN.T0 * Math.pow(AN.Tf / AN.T0, t / AN.tau) : AN.Tf; }
+function annSample() {
+  AN.traceT.push(AN.t); AN.traceR.push(rhoNow()); AN.traceE.push(ESUM / N);
+  if (AN.traceT.length > 2400) { AN.traceT.shift(); AN.traceR.shift(); AN.traceE.shift(); }
+}
+function annStart(tau) {
+  AN.tau = clamp(isFinite(+tau) ? +tau : TAU_DEF, TAU_MIN, TAU_MAX);
+  AN.t = 0; AN.done = false; AN.recorded = false; AN.freezeRho = null;
+  AN.traceT.length = 0; AN.traceR.length = 0; AN.traceE.length = 0;
+  AN.trAcc = 0; AN.sweepAcc = 0;
+  HF.fill(0);
+  latticeRandom();
+  /* brief hot equilibration at T0 (silent) */
+  const T = AN.T0, p4 = Math.exp(-4 / T), p8 = p4 * p4;
+  for (let i = 0; i < 8; i++) sweepMetropolis(T, p4, p8);
+  AN.T = T; AN.p4 = p4; AN.p8 = p8;
+  AN.run = true; S.flow = true;
+  annSample();
+  S.lastInteract = performance.now();
+  if (S.mode === 'annealing') syncUI();
+}
+function annAdvance(dtS) {
+  if (!AN.run) return;
+  AN.t += dtS;
+  const T = annT(AN.t);
+  AN.T = T;
+  AN.p4 = Math.exp(-4 / T); AN.p8 = AN.p4 * AN.p4;
+  AN.sweepAcc += dtS * AN.sweepsPerSec;
+  let guard = 0;
+  while (AN.sweepAcc >= 1 && guard < 14) { AN.sweepAcc -= 1; guard++; sweepMetropolis(T, AN.p4, AN.p8); }
+  if (AN.sweepAcc > 4) AN.sweepAcc = 0;
+  AN.trAcc += dtS;
+  const trdt = (AN.t < AN.tau * 1.5) ? Math.max(0.004, Math.min(AN.TR_DT, AN.tau / 90)) : AN.TR_DT;
+  if (AN.trAcc >= trdt) { AN.trAcc = 0; annSample(); }
+  if (!AN.done && AN.t >= AN.tau) {
+    AN.done = true; AN.freezeRho = rhoNow();
+    const rec = { rho: AN.freezeRho, tau: AN.tau };
+    if (AN.tau <= TAU_CLASS) AN.lastQuench = rec; else AN.lastAnneal = rec;
+    AN.recorded = true;
+    S.flow = false;                       // hold the snapshot: cooled state stays on screen
+    syncUI();
+  }
+}
+function annViewMax() {
+  const tEnd = AN.traceT.length ? AN.traceT[AN.traceT.length - 1] : 0;
+  return Math.max(0.3, AN.tau * 1.3, tEnd * 1.02, AN.t * 1.02);
+}
+
+/* ═══════════════ WebGL2 RENDERER — gradient background + 128×128 spin texture ═══════════════ */
+const VS_BG = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+const FS_BG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+out vec4 o;
+void main(){
+  vec2 q = gl_FragCoord.xy / uRes - vec2(0.50, 0.44);
+  q.x *= uRes.x / uRes.y;
+  float d = length(q) / 0.62;
+  vec3 c0 = vec3(19.0, 18.0, 17.0) / 255.0;
+  vec3 c1 = vec3(12.0, 11.0, 9.0) / 255.0;
+  vec3 c2 = vec3(10.0, 9.0, 8.0) / 255.0;
+  vec3 c = mix(c0, c1, smoothstep(0.0, 0.54, d));
+  c = mix(c, c2, smoothstep(0.54, 1.0, d));
+  o = vec4(c, 1.0);
+}`;
+const VS_TEX = `#version 300 es
+layout(location=0) in vec2 aUV;
+uniform vec4 uRect;
+uniform vec2 uRes;
+out vec2 vUV;
+void main(){
+  vec2 p = uRect.xy + aUV * uRect.zw;
+  vec2 ndc = vec2(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0);
+  gl_Position = vec4(ndc, 0.0, 1.0);
+  vUV = aUV;
+}`;
+const FS_TEX = `#version 300 es
+precision mediump float;
+uniform sampler2D uTex;
+in vec2 vUV;
+out vec4 o;
+void main(){
+  vec4 c = texture(uTex, vec2(vUV.x, 1.0 - vUV.y));
+  o = vec4(c.rgb, 1.0);
+}`;
+
+const G = { gl: null, kind: 'none', err: null, attempts: [], lost: false, prog: {}, U: {}, vaoEmpty: null,
+  startedAt: 0, texProg: null, tex: null, texVao: null, texBuf: null, texReady: false };
+
+function glShader(gl, type, src) {
+  const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(sh) || 'compile'; gl.deleteShader(sh); throw new Error(log.slice(0, 320)); }
+  return sh;
+}
+function glProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, glShader(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, glShader(gl, gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error((gl.getProgramInfoLog(p) || 'link').slice(0, 320));
+  return p;
+}
+function initGL() {
+  let gl = null, err = null;
+  try {
+    const onErr = (e) => { err = String((e && e.statusMessage) || 'webglcontextcreationerror').slice(0, 160); };
+    cv.addEventListener('webglcontextcreationerror', onErr, false);
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    cv.removeEventListener('webglcontextcreationerror', onErr, false);
+  } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+  if (!gl) { G.err = err || 'webgl2:null'; G.attempts.push('webgl2:null'); return false; }
+  try {
+    G.gl = gl;
+    G.prog.bg = glProgram(gl, VS_BG, FS_BG);
+    G.U.bg = { uRes: gl.getUniformLocation(G.prog.bg, 'uRes') };
+    G.vaoEmpty = gl.createVertexArray();
+    /* spin-lattice texture path */
+    G.texProg = glProgram(gl, VS_TEX, FS_TEX);
+    G.U.tex = { uRect: gl.getUniformLocation(G.texProg, 'uRect'), uRes: gl.getUniformLocation(G.texProg, 'uRes'), uTex: gl.getUniformLocation(G.texProg, 'uTex') };
+    G.texVao = gl.createVertexArray();
+    G.texBuf = gl.createBuffer();
+    gl.bindVertexArray(G.texVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.texBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+    G.tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, G.tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, L, L, 0, gl.RGBA, gl.UNSIGNED_BYTE, FLD.px);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    G.texReady = true;
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    G.kind = 'webgl2';
+    cv.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (G.lost) return; G.lost = true;
+      G.attempts.push('lost@' + ((performance.now() - G.startedAt) / 1000).toFixed(1));
+      start2D('webglcontextlost');
+    }, false);
+    return true;
+  } catch (e) {
+    G.err = String((e && e.message) || e).slice(0, 260); G.attempts.push('gl-fail');
+    G.kind = 'none';
+    return false;
+  }
+}
+function glDrawField() {
+  const gl = G.gl; if (!gl || !G.texReady) return;
+  gl.useProgram(G.texProg);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, G.tex);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, L, L, gl.RGBA, gl.UNSIGNED_BYTE, FLD.px);
+  gl.uniform1i(G.U.tex.uTex, 0);
+  gl.uniform2f(G.U.tex.uRes, S.w, S.h);
+  gl.uniform4f(G.U.tex.uRect, Lr.mx0, Lr.my0, Lr.mw, Lr.mh);
+  gl.bindVertexArray(G.texVao);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor(Math.round(Lr.mx0 * cv.width / S.w), Math.round((S.h - Lr.my0 - Lr.mh) * cv.height / S.h),
+    Math.round(Lr.mw * cv.width / S.w), Math.round(Lr.mh * cv.height / S.h));
+  gl.disable(gl.BLEND);
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+  gl.disable(gl.SCISSOR_TEST);
+  gl.bindVertexArray(null);
+}
+function glDraw() {
+  const gl = G.gl; if (!gl) return;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(G.prog.bg);
+  gl.uniform2f(G.U.bg.uRes, cv.width, cv.height);
+  gl.bindVertexArray(G.vaoEmpty);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (!Lr.valid) return;
+  glDrawField();
+}
+
+/* ═══════════════ layout ═══════════════ */
+const Lr = { valid: false, wide: false, fx: 0, fy: 0, fw: 0, fh: 0, sx: 0, sy: 0, sz: 0, cx: 0, cy: 0, p1: null, p2: null, mx0: 0, my0: 0, mw: 1, mh: 1 };
+function panelKinds() {
+  if (S.mode === 'metropolis') return ['mag', 'chicv'];
+  if (S.mode === 'critical') return ['cluster', 'corr'];
+  return ['walls', 'energy'];
+}
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.35;
+  const asp = wide ? 1.0 : 1.22;
+  const kinds = panelKinds();
+  Lr.valid = false; Lr.wide = wide;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availW = st.w - 2 * m, availH = Math.max(80, st.h - 14);
+    const pw = clamp(st.w * 0.27, 270, 420);
+    const fwMax = availW - pw - gap;
+    let fh = Math.min(availH, fwMax / asp);
+    let fw = fh * asp;
+    if (fw > fwMax) { fw = fwMax; fh = fw / asp; }
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + (st.h - fh) / 2;
+    Lr.fx = x0; Lr.fy = y0; Lr.fw = fw; Lr.fh = fh;
+    const ph = Math.max(60, (fh - gap) / 2);
+    Lr.p1 = { x: x0 + fw + gap, y: y0, w: pw, h: ph, kind: kinds[0] };
+    Lr.p2 = { x: x0 + fw + gap, y: y0 + fh - ph, w: pw, h: ph, kind: kinds[1] };
+  } else if (st.h < 236) {
+    const m = 14;
+    const sz = Math.max(80, Math.min(st.w - 2 * m, Math.floor(st.h - 2)));
+    Lr.fx = st.x + (st.w - sz) / 2; Lr.fy = st.y + 1; Lr.fw = sz; Lr.fh = sz;
+    Lr.p1 = null; Lr.p2 = null;
+  } else {
+    const m = 14, gap = 10;
+    const fwMax = Math.min(st.w - 2 * m, 560);
+    const sz = Math.max(120, Math.min(fwMax, Math.floor(st.h * 0.46)));
+    const ph = clamp((st.h - sz - gap * 2) / 2, 46, 170);
+    const totalH = sz + gap * 2 + ph * 2;
+    const x0 = st.x + (st.w - sz) / 2;
+    const y0 = st.y + Math.max(2, (st.h - totalH) / 2);
+    Lr.fx = x0; Lr.fy = y0; Lr.fw = sz; Lr.fh = sz;
+    Lr.p1 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap, w: fwMax, h: ph, kind: kinds[0] };
+    Lr.p2 = { x: st.x + (st.w - fwMax) / 2, y: y0 + sz + gap * 2 + ph, w: fwMax, h: ph, kind: kinds[1] };
+  }
+  Lr.sz = Math.min(Lr.fw, Lr.fh);
+  Lr.sx = Lr.fx + (Lr.fw - Lr.sz) / 2; Lr.sy = Lr.fy + (Lr.fh - Lr.sz) / 2;
+  Lr.cx = Lr.sx + Lr.sz / 2; Lr.cy = Lr.sy + Lr.sz / 2;
+  const pad = Math.max(7, Math.round(Lr.sz * 0.030));
+  Lr.mx0 = Lr.sx + pad; Lr.my0 = Lr.sy + pad; Lr.mw = Math.max(1, Lr.sz - 2 * pad); Lr.mh = Lr.mw;
+  Lr.valid = true;
+}
+/* arena (u, v ∈ [0,1], v up) → screen px */
+function A2S(au, av) { return [Lr.mx0 + au * Lr.mw, Lr.my0 + (1 - av) * Lr.mh]; }
+function S2A(px, py) { return [(px - Lr.mx0) / Lr.mw, 1 - (py - Lr.my0) / Lr.mh]; }
+/* lattice cell (x col, y row) → screen px */
+function C2S(cx, cy) { return [Lr.mx0 + cx * Lr.mw / L, Lr.my0 + cy * Lr.mh / L]; }
+function P2C(px, py) { return [(px - Lr.mx0) * L / Lr.mw, (py - Lr.my0) * L / Lr.mh]; }
+
+/* ═══════════════ renderer state & field image buffer ═══════════════ */
+let cv = document.getElementById('stage');
+let ink = document.getElementById('ink');
+let ictx = ink.getContext('2d');
+let c2 = null;
+const STAGE_LABEL = 'IMAGINARIUM 40 — 스핀들의 합창 · 상전이 · Ising Phase Transition 캔버스';
+const Rn = { kind: 'none', err: null };
+let bgCv = null, bgKey = '';
+
+/* spin-lattice image (RGBA, L×L, row 0 = top) */
+const FLD = { px: new Uint8ClampedArray(N * 4), cv: null, ctx: null, img: null, on: true };
+
+/* ═══════════════ Canvas2D FALLBACK — the same background + spin texture ═══════════════ */
+function buildBg2D() {
+  const w = Math.max(2, Math.round(S.w * S.dpr)), h = Math.max(2, Math.round(S.h * S.dpr));
+  if (!bgCv) bgCv = document.createElement('canvas');
+  bgCv.width = w; bgCv.height = h;
+  const g = bgCv.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  const gr = g.createRadialGradient(S.w * 0.5, S.h * 0.44, 0, S.w * 0.5, S.h * 0.44, Math.max(S.w, S.h) * 0.78);
+  gr.addColorStop(0, '#131211'); gr.addColorStop(0.54, '#0C0B09'); gr.addColorStop(1, '#0A0908');
+  g.fillStyle = gr; g.fillRect(0, 0, S.w, S.h);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function drawScene2D(c) {
+  if (!bgCv || bgKey !== (S.w + 'x' + S.h + 'x' + S.dpr)) buildBg2D();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.drawImage(bgCv, 0, 0, cv.width, cv.height);
+  if (!Lr.valid) return;
+  c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  if (FLD.on) {
+    if (!FLD.cv) { FLD.cv = document.createElement('canvas'); FLD.cv.width = L; FLD.cv.height = L; FLD.ctx = FLD.cv.getContext('2d'); FLD.img = FLD.ctx.createImageData(L, L); }
+    FLD.img.data.set(FLD.px); FLD.ctx.putImageData(FLD.img, 0, 0);
+    c.imageSmoothingEnabled = false;
+    c.drawImage(FLD.cv, Lr.mx0, Lr.my0, Lr.mw, Lr.mh);
+    c.imageSmoothingEnabled = true;
+  }
+}
+function start2D(reason) {
+  try {
+    const old = cv;
+    const nc = document.createElement('canvas');
+    nc.id = 'stage'; nc.setAttribute('aria-label', STAGE_LABEL); nc.className = old.className || '';
+    old.parentNode.replaceChild(nc, old);
+    cv = nc; c2 = null;
+    G.kind = 'none'; G.gl = null;
+    Rn.kind = 'canvas2d'; Rn.err = reason || G.err;
+    ink.style.display = 'none';
+    sizeCanvas();
+    attachCanvasPointer(cv);
+    c2 = cv.getContext('2d');
+    bgKey = '';
+    sizeCanvas(); measureUI(); planLayouts();
+  } catch (e) { Rn.err = String((e && e.message) || e).slice(0, 200); }
+}
+function draw2D() {
+  const c = c2; if (!c) return;
+  drawScene2D(c);
+  paintOverlay(c);
+}
+
+/* ═══════════════ OVERLAY helpers — shared by WebGL2 (on #ink) and Canvas2D ═══════════════ */
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+const SANS = 'Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const SERIF = '"Cormorant Garamond",Georgia,"Times New Roman",serif';
+const KRSERIF = '"Noto Serif KR","Hahmlet",Georgia,"AppleMyungjo",serif';
+const INK1 = 'rgba(236,231,219,.96)', INK2 = 'rgba(236,231,219,.70)', INK3 = 'rgba(236,231,219,.52)', INK4 = 'rgba(236,231,219,.38)';
+const BRONZE = 'rgba(198,157,107,.92)', BRONZE_S = 'rgba(198,157,107,.55)', HAIR = 'rgba(236,231,219,.16)', HAIR_S = 'rgba(236,231,219,.08)';
+
+function tmono(ctx, s, x, y, size, col, align) {
+  ctx.font = '500 ' + size + 'px ' + MONO; ctx.fillStyle = col || INK3;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tserif(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + SERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function tkrs(ctx, s, x, y, size, col, align) {
+  ctx.font = '400 ' + size + 'px ' + KRSERIF; ctx.fillStyle = col || INK1;
+  ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+function hline(ctx, x0, y0, x1, y1, col, w) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+  ctx.lineWidth = w || 1; ctx.strokeStyle = col || HAIR; ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.stroke();
+}
+function dot(ctx, x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+function fillCol(ctx, x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); }
+function chip(ctx, cx, y, title, sub, accent) {
+  ctx.save();
+  const maxW = Lr.sz - 8;
+  let tSize = 9.5;
+  ctx.font = '500 ' + tSize + 'px ' + MONO;
+  let w1 = ctx.measureText(title).width;
+  if (w1 + 26 > maxW) {
+    tSize = Math.max(6.8, 9.5 * (maxW - 26) / w1);
+    ctx.font = '500 ' + tSize + 'px ' + MONO;
+    w1 = ctx.measureText(title).width;
+  }
+  ctx.font = '400 10.5px ' + SANS;
+  const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.min(maxW, Math.max(w1, w2) + 26), h = sub ? 37 : 23;
+  const x = Math.round(cx - w / 2);
+  ctx.fillStyle = 'rgba(10,9,8,.86)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = accent || 'rgba(236,231,219,.30)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  tmono(ctx, title, cx, y + 15, tSize, accent ? INK1 : 'rgba(236,231,219,.94)', 'center');
+  if (sub) { ctx.font = '400 10.5px ' + SANS; ctx.fillStyle = 'rgba(236,231,219,.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(sub, cx, y + 30, w - 8); }
+  ctx.restore();
+  return h;
+}
+function panelHead(ctx, r, title, right) {
+  hline(ctx, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(ctx, title, r.x + 1, r.y + 13, 8.2, INK3, 'left');
+  if (right) tmono(ctx, right, r.x + r.w - 1, r.y + 13, 8.2, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 19, w: r.w - 4, h: r.h - 23 };
+}
+
+/* ═══════════════ spin-lattice image (RGBA, L×L, row 0 = top) ═══════════════ */
+function buildFieldPixels() {
+  const px = FLD.px, sp = SP;
+  const isCrit = S.mode === 'critical';
+  const fl = CR.flash, amp = CR.flashAmp;
+  for (let p = 0; p < N; p++) {
+    const s = sp[p];
+    const nb = sp[NBL[p]] + sp[NBR[p]] + sp[NBU[p]] + sp[NBD[p]];
+    const same = s * nb;                              // −4 … +4
+    const x = p & LM, y = p >> 7;
+    const dx = (x + 0.5) / L - 0.5, dy = (y + 0.5) / L - 0.5;
+    const vg = 1 - 0.32 * (dx * dx + dy * dy);       // 1 center → 0.84 corners
+    const lum = (0.76 + 0.22 * (same + 4) / 8) * vg; // aligned brighter, isolated dimmer
+    const o = p * 4;
+    let r, g, b;
+    if (s > 0) { r = 236; g = 231; b = 219; } else { r = 198; g = 157; b = 107; }
+    r *= lum; g *= lum; b *= lum;
+    const hf = HF[p];
+    if (hf !== 0) { r += (255 - r) * 0.16; g += (250 - g) * 0.16; b += (240 - b) * 0.16; }
+    if (isCrit) {
+      const f = fl[p];
+      if (f > 0.004) { const t = f * 0.82 * amp; r += (255 - r) * t; g += (250 - g) * t; b += (236 - b) * t; }
+    }
+    px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
+  }
+}
+
+/* ═══════════════ small drawing helpers ═══════════════ */
+function boxLabel(ctx, x, y, txt, size, col, align, bg) {
+  ctx.font = '500 ' + size + 'px ' + MONO;
+  const w = ctx.measureText(txt).width + 8;
+  let bx = x - 4;
+  if (align === 'center') bx = x - w / 2; else if (align === 'right') bx = x - w + 4;
+  ctx.fillStyle = bg || 'rgba(10,9,8,.76)';
+  ctx.fillRect(bx, y - size - 2, w, size + 7);
+  tmono(ctx, txt, x, y, size, col, align);
+}
+function legendRow(ctx, x, y, col, txt) {
+  ctx.fillStyle = col; ctx.fillRect(x, y - 5, 6, 6);
+  tmono(ctx, txt, x + 9, y, 6.4, INK2, 'left');
+}
+
+/* ═══════════════ scene overlay — frame, chip, legends, marks, panels ═══════════════ */
+function chipInfo() {
+  const small = S.w < 560 || Lr.sz < 300;
+  const tiny = Lr.sz < 230;
+  if (S.mode === 'metropolis') {
+    if (MP.scan.on) {
+      const sw = MP.scan;
+      return [
+        (tiny ? 'T 스윕 ' : 'METROPOLIS · T 훑기 · ') + (sw.i + 1) + '/' + sw.list.length + ' · T ' + MP.T.toFixed(2),
+        (tiny || small) ? null : '온도를 0.8 → 3.8 J/kB 로 올리며 M(T) · χ(T) · Cv(T) 를 잰다',
+        'rgba(198,157,107,.62)'];
+    }
+    const M = MSUM / N, st = curStat();
+    const tcTag = Math.abs(MP.T - TC) < 1e-6 ? ' = Tc' : '';
+    return [
+      tiny ? ('METROPOLIS · T ' + MP.T.toFixed(2) + tcTag) :
+        ('METROPOLIS · T ' + MP.T.toFixed(2) + tcTag + ' J/kB · M ' + signed(M, 2) + ' · ⟨|M|⟩ ' + (st ? st.M.toFixed(2) : '—')),
+      small ? null : '열과 질서의 줄다리기 — 자발적 대칭 깨짐', 'rgba(198,157,107,.62)'];
+  }
+  if (S.mode === 'critical') {
+    const tcTag = Math.abs(CR.T - TC) < 1e-6 ? ' = Tc' : '';
+    const xiTxt = CR.xi > 0 ? (CR.xi >= 100 ? Math.round(CR.xi) : CR.xi.toFixed(1)) : '—';
+    return [
+      tiny ? ('CRITICAL · T ' + CR.T.toFixed(3)) :
+        ('CRITICAL · T ' + CR.T.toFixed(3) + tcTag + ' · s ' + (CR.lastSize ? CR.lastSize.toLocaleString('en-US') : '—') + ' · ξ ' + xiTxt + ' a'),
+      small ? null : (Math.abs(CR.T - TC) < 0.08 ? '임계점의 프랙탈 — 모든 크기의 무리가 같은 규칙으로' : 'Tc에서 멀어지면 큰 무리가 잘리고 ξ가 주저앉는다'),
+      'rgba(198,157,107,.62)'];
+  }
+  const ph = !AN.run ? 'T 3.80' : (AN.done ? 'T 0.80' : 'T ' + AN.T.toFixed(2));
+  return [
+    tiny ? ('ANNEALING · T ' + AN.T.toFixed(2)) :
+      ('ANNEALING · ' + ph + ' · t ' + AN.t.toFixed(1) + ' / τ ' + AN.tau.toFixed(AN.tau < 1 ? 2 : 1) + ' s · ρ ' + (rhoNow() * 100).toFixed(1) + '%'),
+    small ? null : (AN.done ? '냉각 완료 — 단면을 붙잡아 두었다 · 자동 냉각을 켜면 구역이 더 자란다' : '식어 가는 자석 — T(t) = T0 (Tf/T0)^(t/τ)'),
+    'rgba(198,157,107,.62)'];
+}
+
+function drawBrush(ctx) {
+  if (!S.brush.on || S.mode === 'critical') return;
+  const px = S.brush.px, py = S.brush.py;
+  const rpx = MP.R * Lr.mw / L;
+  const col = MP.pol > 0 ? 'rgba(236,231,219,.85)' : 'rgba(198,157,107,.92)';
+  ctx.save();
+  ctx.beginPath(); ctx.rect(Lr.mx0, Lr.my0, Lr.mw, Lr.mh); ctx.clip();
+  ctx.beginPath(); ctx.arc(px, py, rpx, 0, TAU);
+  ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+  dot(ctx, px, py, 2.2, col);
+  ctx.restore();
+  const lab = 'H ' + (MP.pol > 0 ? '+' : '−') + MP.H.toFixed(1) + ' J · R ' + MP.R;
+  const ly = py - rpx - 8 < Lr.my0 + 14 ? py + rpx + 16 : py - rpx - 8;
+  boxLabel(ctx, clamp(px, Lr.mx0 + 40, Lr.mx0 + Lr.mw - 40), ly, lab, 7.2, INK1, 'center');
+}
+
+function drawClusterMarks(ctx) {
+  const age = S.tS - CR.lastAt;
+  if (CR.lastBndN > 0 && age < 0.75) {
+    const a = Math.max(0, 1 - age / 0.75);
+    const sc = Lr.mw / L, b = CR.lastBnd;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(Lr.mx0, Lr.my0, Lr.mw, Lr.mh); ctx.clip();
+    ctx.beginPath();
+    for (let i = 0; i < CR.lastBndN; i++) {
+      const o = i * 4;
+      ctx.moveTo(Lr.mx0 + b[o] * sc, Lr.my0 + b[o + 1] * sc);
+      ctx.lineTo(Lr.mx0 + b[o + 2] * sc, Lr.my0 + b[o + 3] * sc);
+    }
+    ctx.strokeStyle = 'rgba(255,250,235,' + (0.28 + 0.64 * a).toFixed(2) + ')';
+    ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.restore();
+  }
+  if (CR.lastSize > 0 && age < 0.9 && Lr.sz >= 230) {
+    const s = C2S(CR.lastCx, CR.lastCy);
+    const tx = clamp(s[0], Lr.mx0 + 46, Lr.mx0 + Lr.mw - 46);
+    const ty = clamp(s[1] - 8, Lr.sy + 54, Lr.my0 + Lr.mh - 10);
+    boxLabel(ctx, tx, ty, 's = ' + CR.lastSize.toLocaleString('en-US'), 7.4, INK1, 'center', 'rgba(10,9,8,.82)');
+  }
+}
+
+function paintOverlay(ctx) {
+  if (G.kind === 'webgl2') {
+    ictx.setTransform(1, 0, 0, 1, 0, 0); ictx.clearRect(0, 0, ink.width, ink.height);
+    ctx = ictx;
+  }
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  if (!Lr.valid) return;
+
+  const small = S.w < 560 || Lr.sz < 300;
+  const tiny = Lr.sz < 230;
+
+  /* frame + faint 16-cell guide grid */
+  ctx.strokeStyle = 'rgba(236,231,219,.12)'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.strokeRect(Math.round(Lr.mx0) + 0.5, Math.round(Lr.my0) + 0.5, Math.round(Lr.mw) - 1, Math.round(Lr.mh) - 1);
+  if (!tiny) {
+    ctx.save(); ctx.beginPath(); ctx.rect(Lr.mx0, Lr.my0, Lr.mw, Lr.mh); ctx.clip();
+    for (let k = 1; k < 8; k++) {
+      if (k === 4) continue;
+      const x = Lr.mx0 + Lr.mw * k / 8, y = Lr.my0 + Lr.mh * k / 8;
+      hline(ctx, x, Lr.my0, x, Lr.my0 + Lr.mh, 'rgba(236,231,219,.045)', 1);
+      hline(ctx, Lr.mx0, y, Lr.mx0 + Lr.mw, y, 'rgba(236,231,219,.045)', 1);
+    }
+    ctx.restore();
+  }
+
+  /* marks first, then the chip and legends on top */
+  if (S.mode === 'critical') drawClusterMarks(ctx);
+  else drawBrush(ctx);
+
+  /* chip */
+  const ci = chipInfo();
+  chip(ctx, Lr.cx, Lr.sy + 6, ci[0], ci[1], ci[2]);
+
+  /* corner legends */
+  if (!tiny) {
+    boxLabel(ctx, Lr.mx0 + 4, Lr.my0 + Lr.mh - 7, '128 × 128 · 주기 경계 · J = 1', 6.4, INK3, 'left');
+    if (!small) {
+      const ly = Lr.my0 + Lr.mh - 7;
+      legendRow(ctx, Lr.mx0 + Lr.mw - 120, ly, 'rgb(236,231,219)', '+1 상아');
+      legendRow(ctx, Lr.mx0 + Lr.mw - 62, ly, 'rgb(198,157,107)', '−1 청동');
+    }
+  }
+
+  if (Lr.p1) paintPanel(ctx, Lr.p1);
+  if (Lr.p2) paintPanel(ctx, Lr.p2);
+}
+function paintPanel(ctx, p) {
+  if (!p) return;
+  if (p.kind === 'mag') panelMag(ctx, p);
+  else if (p.kind === 'chicv') panelChiCv(ctx, p);
+  else if (p.kind === 'cluster') panelCluster(ctx, p);
+  else if (p.kind === 'corr') panelCorr(ctx, p);
+  else if (p.kind === 'walls') panelWalls(ctx, p);
+  else if (p.kind === 'energy') panelEnergy(ctx, p);
+}
+
+/* ═══════════════ METROPOLIS panels ═══════════════ */
+function binSeries(minN) {
+  const out = [];
+  for (let b = 0; b < NBIN; b++) { const st = binStat(b); if (st && st.n >= (minN || 6)) out.push(st); }
+  return out;
+}
+function drawMTrace(ctx, q, small) {
+  /* M(t) — rolling 30 s window, y ∈ [−1, +1] */
+  const yOf = (v) => q.y + q.h - (v + 1) / 2 * q.h;
+  const t1 = Math.max(MP.MTWIN, S.tS), t0 = t1 - MP.MTWIN;
+  hline(ctx, q.x, yOf(1), q.x + q.w, yOf(1), HAIR_S, 1);
+  hline(ctx, q.x, yOf(0), q.x + q.w, yOf(0), HAIR, 1);
+  hline(ctx, q.x, yOf(-1), q.x + q.w, yOf(-1), HAIR_S, 1);
+  if (!small) {
+    tmono(ctx, '+1', q.x - 4, yOf(1) + 2.5, 5.8, INK4, 'right');
+    tmono(ctx, '0', q.x - 4, yOf(0) + 2.5, 5.8, INK4, 'right');
+    tmono(ctx, '−1', q.x - 4, yOf(-1) + 2.5, 5.8, INK4, 'right');
+    tmono(ctx, 'M(t) · 30 s', q.x + q.w, q.y + 7, 6.2, INK4, 'right');
+  }
+  const n = MP.mt.length;
+  if (n >= 2) {
+    ctx.beginPath();
+    let started = false, lx = 0, ly = 0;
+    for (let i = 0; i < n; i++) {
+      const t = MP.mt[i]; if (t < t0) continue;
+      const x = q.x + clamp01((t - t0) / MP.MTWIN) * q.w, y = yOf(clamp(MP.mm[i], -1, 1));
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      lx = x; ly = y;
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.93)'; ctx.lineWidth = 1.2; ctx.lineJoin = 'round'; ctx.stroke();
+    if (started) dot(ctx, lx, ly, 2.0, 'rgba(198,157,107,.95)');
+  }
+}
+function drawMTcurve(ctx, q, opts) {
+  /* M(T) — m(T) against T ∈ [0.8, 4.0] */
+  const xOf = (T) => q.x + (T - T_MIN) / (T_MAX - T_MIN) * q.w;
+  const yOf = (v) => q.y + q.h - clamp01(v) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, yOf(1), q.x + q.w, yOf(1), HAIR_S, 1);
+  if (opts.axis) {
+    hline(ctx, q.x, yOf(0.5), q.x + q.w, yOf(0.5), HAIR_S, 1);
+    tmono(ctx, '1', q.x - 4, yOf(1) + 2.5, 5.8, INK4, 'right');
+    tmono(ctx, '0', q.x - 4, yOf(0) + 2.5, 5.8, INK4, 'right');
+  }
+  /* Onsager exact curve — bronze dashed */
+  ctx.save(); ctx.setLineDash([2.5, 2.5]); ctx.beginPath();
+  let st0 = false;
+  for (let T = T_MIN; T < TC - 0.002; T += 0.02) {
+    const x = xOf(T), y = yOf(onsagerM(T));
+    if (!st0) { ctx.moveTo(x, y); st0 = true; } else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = 'rgba(198,157,107,.62)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+  /* Tc hairline */
+  const xTc = xOf(TC);
+  hline(ctx, xTc, q.y + 2, xTc, q.y + q.h, BRONZE_S, 1);
+  if (opts.labels) tmono(ctx, 'Tc 2.269', xTc, q.y - 3, 6.0, BRONZE, 'center');
+  /* measured bins */
+  const ser = binSeries(opts.minN || 6);
+  if (ser.length >= 2) {
+    ctx.beginPath();
+    for (let i = 0; i < ser.length; i++) {
+      const x = xOf(ser[i].T), y = yOf(ser[i].M);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.55)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  for (let i = 0; i < ser.length; i++) dot(ctx, xOf(ser[i].T), yOf(ser[i].M), opts.axis ? 2.1 : 1.6, 'rgba(236,231,219,.95)');
+  /* current T marker */
+  const cur = curStat();
+  const xc = xOf(MP.T);
+  hline(ctx, xc, q.y + q.h - 4, xc, q.y + q.h + 3, BRONZE, 1.4);
+  if (cur) dot(ctx, xc, yOf(cur.M), opts.axis ? 2.8 : 2.2, 'rgba(198,157,107,.95)');
+  if (opts.axis) {
+    tmono(ctx, '0.8', q.x, q.y + q.h + 11, 6.0, INK4, 'left');
+    tmono(ctx, '4.0', q.x + q.w, q.y + q.h + 11, 6.0, INK4, 'right');
+    tmono(ctx, 'T (J/kB)', q.x + q.w / 2, q.y + q.h + 11, 6.0, INK4, 'center');
+    tmono(ctx, 'm(T) · Onsager 점선 · 측정 점', q.x, q.y + 8, 6.0, INK3, 'left');
+  }
+}
+function panelMag(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'MAGNETIZATION', compact ? 'Tc 2.269' : 'M(t) · M(T) · Tc 2.269');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  const m = MSUM / N, st = curStat();
+  if (compact) {
+    if (p.h < 44) return;
+    tserif(ctx, signed(m, 2), p.x, p.y + Math.min(24, p.h * 0.5), Math.min(22, p.h * 0.5), INK1, 'left');
+    tmono(ctx, '⟨|M|⟩ ' + (st ? st.M.toFixed(2) : '—'), p.x, p.y + p.h - 1, 6.2, INK3, 'left');
+    const qx = p.x + 72, qw = p.w - 72;
+    const mth = p.h >= 46 ? Math.max(11, Math.round(p.h * 0.26)) : 0;
+    if (mth > 0) drawMTrace(ctx, { x: qx + 2, y: p.y, w: qw - 2, h: mth }, true);
+    const y0 = p.y + (mth ? mth + 4 : 0);
+    drawMTcurve(ctx, { x: qx, y: y0, w: qw, h: p.h - (mth ? mth + 4 : 0) - 1 }, { axis: false, labels: p.h >= 54, minN: 4 });
+    return;
+  }
+  /* wide: left readout + right split (M(t) above, M(T) below) */
+  const lw = 124;
+  tmono(ctx, 'M · 자화', p.x, p.y + 8, 7, INK4, 'left');
+  const big = clamp(Math.round(p.h * 0.17), 22, 34);
+  tserif(ctx, signed(m, 2), p.x, p.y + 12 + big, big, INK1, 'left');
+  tmono(ctx, '⟨|M|⟩ ' + (st ? st.M.toFixed(2) : '—'), p.x, p.y + big + 26, 7.2, INK3, 'left');
+  tmono(ctx, 'T ' + MP.T.toFixed(2) + (Math.abs(MP.T - TC) < 1e-6 ? ' = Tc' : ''), p.x, p.y + big + 38, 7.2, INK3, 'left');
+  const qx = p.x + lw, qw = p.w - lw;
+  const topH = Math.round((p.h - 8) * 0.40);
+  drawMTrace(ctx, { x: qx, y: p.y + 2, w: qw, h: topH }, false);
+  drawMTcurve(ctx, { x: qx + 8, y: p.y + topH + 18, w: qw - 14, h: p.h - topH - 18 - 15 }, { axis: true, labels: true, minN: 6 });
+}
+
+function plotVsT(ctx, q, key, ymax, series, theory, ylab) {
+  const xOf = (T) => q.x + (T - T_MIN) / (T_MAX - T_MIN) * q.w;
+  const yOf = (v) => q.y + q.h - clamp01(v / ymax) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  const xTc = xOf(TC);
+  hline(ctx, xTc, q.y, xTc, q.y + q.h, BRONZE_S, 1);
+  if (theory) {
+    ctx.save(); ctx.setLineDash([2.5, 2.5]); ctx.beginPath();
+    let started = false;
+    for (let T = T_MIN; T <= T_MAX + 1e-9; T += 0.02) {
+      const v = Math.min(theory(T), ymax);
+      const x = xOf(T), y = yOf(v);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(198,157,107,.62)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+  }
+  if (series.length >= 2) {
+    ctx.beginPath();
+    for (let i = 0; i < series.length; i++) {
+      const x = xOf(series[i].T), y = yOf(series[i][key]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.55)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  for (let i = 0; i < series.length; i++) dot(ctx, xOf(series[i].T), yOf(series[i][key]), 2.0, 'rgba(236,231,219,.95)');
+  tmono(ctx, ylab, q.x, q.y + 7, 6.2, INK4, 'left');
+  tmono(ctx, ymax >= 10 ? ymax.toFixed(0) : ymax.toFixed(1), q.x - 3, q.y + 6, 5.8, INK4, 'right');
+}
+function panelChiCv(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'SUSCEPTIBILITY & HEAT', compact ? 'χ · Cv' : 'χ · Cv · 피크');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  const st = curStat(), pk = peakStats();
+  const ser = binSeries(compact ? 4 : 6);
+  if (compact) {
+    if (p.h < 44) return;
+    tmono(ctx, 'χ', p.x, p.y + 13, 6.6, INK4, 'left');
+    tserif(ctx, st ? st.chi.toFixed(1) : '—', p.x + 12, p.y + 15, Math.min(17, p.h * 0.34), INK1, 'left');
+    tmono(ctx, 'Cv', p.x, p.y + p.h - 2, 6.6, INK4, 'left');
+    tserif(ctx, st ? st.Cv.toFixed(2) : '—', p.x + 16, p.y + p.h, Math.min(17, p.h * 0.34), INK1, 'left');
+    const q = { x: p.x + 76, y: p.y + 1, w: p.w - 76, h: p.h - 2 };
+    const xOf = (T) => q.x + (T - T_MIN) / (T_MAX - T_MIN) * q.w;
+    hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+    hline(ctx, xOf(TC), q.y, xOf(TC), q.y + q.h, BRONZE_S, 1);
+    /* normalised χ and Cv peaks */
+    const mxChi = Math.max(pk.chi.v, 1e-6), mxCv = Math.max(pk.cv.v, 1e-6);
+    if (ser.length >= 2) {
+      ctx.beginPath();
+      for (let i = 0; i < ser.length; i++) { const x = xOf(ser[i].T), y = q.y + q.h - clamp01(ser[i].chi / mxChi) * q.h; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.strokeStyle = 'rgba(236,231,219,.9)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.beginPath();
+      for (let i = 0; i < ser.length; i++) { const x = xOf(ser[i].T), y = q.y + q.h - clamp01(ser[i].Cv / mxCv) * q.h; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.strokeStyle = 'rgba(198,157,107,.85)'; ctx.lineWidth = 1.1; ctx.stroke();
+    }
+    tmono(ctx, 'χ', q.x + q.w - 26, q.y + q.h - 3, 6.2, INK2, 'left');
+    tmono(ctx, 'Cv', q.x + q.w - 14, q.y + q.h - 3, 6.2, BRONZE, 'left');
+    return;
+  }
+  /* wide */
+  tmono(ctx, 'χ · 자화율', p.x, p.y + 8, 7, INK4, 'left');
+  tserif(ctx, st ? st.chi.toFixed(1) : '—', p.x, p.y + 40, 28, INK1, 'left');
+  tmono(ctx, 'peak ' + (pk.chi.v > 0 ? pk.chi.v.toFixed(1) + ' @ ' + pk.chi.T.toFixed(2) : '—'), p.x, p.y + 53, 6.2, INK3, 'left');
+  tmono(ctx, 'Cv · 비열', p.x, p.y + 82, 7, INK4, 'left');
+  tserif(ctx, st ? st.Cv.toFixed(2) : '—', p.x, p.y + 114, 28, INK1, 'left');
+  tmono(ctx, 'peak ' + (pk.cv.v > 0 ? pk.cv.v.toFixed(2) + ' @ ' + pk.cv.T.toFixed(2) : '—'), p.x, p.y + 127, 6.2, INK3, 'left');
+  tmono(ctx, 'Onsager Cv → ∞', p.x, p.y + 144, 6.0, INK4, 'left');
+  const qx = p.x + 98, qw = p.w - 98;
+  const hh = (p.h - 24) / 2;
+  const q1 = { x: qx, y: p.y + 2, w: qw, h: hh };
+  const q2 = { x: qx, y: p.y + 2 + hh + 14, w: qw, h: hh };
+  const ymaxChi = clamp(pk.chi.v * 1.15, 2, 60);
+  const ymaxCv = clamp(Math.max(pk.cv.v * 1.25, 1.8), 1.8, 4.5);
+  plotVsT(ctx, q1, 'chi', ymaxChi, ser, null, 'χ(T)');
+  plotVsT(ctx, q2, 'Cv', ymaxCv, ser, onsagerCv, 'Cv(T)');
+  const xOf = (T) => q2.x + (T - T_MIN) / (T_MAX - T_MIN) * q2.w;
+  tmono(ctx, '0.8', q2.x, q2.y + q2.h + 11, 6.0, INK4, 'left');
+  tmono(ctx, 'Tc', xOf(TC), q2.y + q2.h + 11, 6.0, BRONZE, 'center');
+  tmono(ctx, '4.0', q2.x + q2.w, q2.y + q2.h + 11, 6.0, INK4, 'right');
+  tmono(ctx, 'T', q2.x + q2.w - 14, q2.y + q2.h + 11, 6.0, INK4, 'right');
+}
+
+/* ═══════════════ CRITICAL panels ═══════════════ */
+function clusterSeries() {
+  const out = [];
+  if (!CR.nSteps) return out;
+  let maxNs = 0, minY = 0;
+  for (let b = 0; b < CNB; b++) {
+    const cnt = CR.hCnt[b]; if (cnt < 1) continue;
+    const lo = CR.hEdge[b], hi = CR.hEdge[b + 1], c = Math.sqrt(lo * hi);
+    const ns = CR.hW[b] / (CR.nSteps * (hi - lo));
+    const y = Math.log10(ns);
+    out.push({ c: c, cnt: cnt, x: Math.log10(c), y: y });
+    if (ns > maxNs) maxNs = ns;
+    if (y < minY) minY = y;
+  }
+  return { bins: out, top: Math.log10(Math.max(maxNs, 1e-12)), bot: minY };
+}
+function drawClusterPlot(ctx, q, small) {
+  const ser = clusterSeries();
+  const xMax = Math.log10(N);
+  const xOf = (lx) => q.x + lx / xMax * q.w;
+  const yTop = (ser.bins ? ser.top : 0) + 0.3, span = 8.0;
+  const yOf = (y) => q.y + (yTop - y) / span * q.h;
+  /* decade grid */
+  for (let d = 0; d <= 4; d++) {
+    hline(ctx, xOf(d), q.y, xOf(d), q.y + q.h, d === 0 ? HAIR : HAIR_S, 1);
+    if (!small || d % 2 === 0) tmono(ctx, d === 0 ? '1' : (d === 1 ? '10' : (d === 2 ? '100' : (d === 3 ? '1k' : '10k'))), xOf(d), q.y + q.h + 10, 5.8, INK4, d === 0 ? 'left' : (d === 4 ? 'right' : 'center'));
+  }
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  /* reference power law slope −31/15 through the 5…60 anchor */
+  if (ser.bins && ser.bins.length) {
+    let ax = 0, ay = 0, an = 0;
+    for (let i = 0; i < ser.bins.length; i++) {
+      const b = ser.bins[i];
+      if (b.c >= 5 && b.c <= 60 && b.cnt >= 4) { ax += b.x; ay += b.y; an++; }
+    }
+    if (an > 0) {
+      ax /= an; ay /= an;
+      const tauRef = 31 / 15;
+      ctx.save(); ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xOf(Math.max(0.3, ax - 2.2)), yOf(ay - tauRef * (Math.max(0.3, ax - 2.2) - ax)));
+      ctx.lineTo(xOf(Math.min(xMax, ax + 3.0)), yOf(ay - tauRef * (Math.min(xMax, ax + 3.0) - ax)));
+      ctx.strokeStyle = 'rgba(198,157,107,.72)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.restore();
+      if (CR.tauFit > 0 && !small) {
+        ctx.save(); ctx.setLineDash([1.5, 2.5]);
+        ctx.beginPath();
+        ctx.moveTo(xOf(0.3), yOf(ay - CR.tauFit * (0.3 - ax)));
+        ctx.lineTo(xOf(xMax), yOf(ay - CR.tauFit * (xMax - ax)));
+        ctx.strokeStyle = 'rgba(236,231,219,.42)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+      }
+    }
+    /* measured bins */
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < ser.bins.length; i++) {
+      const b = ser.bins[i]; if (b.cnt < 2) continue;
+      const x = xOf(b.x), y = yOf(b.y);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.28)'; ctx.lineWidth = 1; ctx.stroke();
+    for (let i = 0; i < ser.bins.length; i++) {
+      const b = ser.bins[i];
+      dot(ctx, xOf(b.x), yOf(b.y), b.cnt >= 6 ? 1.9 : 1.4, 'rgba(236,231,219,.95)');
+    }
+  }
+}
+function panelCluster(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'CLUSTER SIZE DISTRIBUTION', compact ? 'P(s) ∝ s^−τ' : 'n_s ∝ s^−τ · τ 31/15 = 2.067');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  if (compact) {
+    if (p.h < 44) return;
+    tmono(ctx, 'τ', p.x, p.y + 9, 6.4, INK4, 'left');
+    tserif(ctx, CR.tauFit > 0 ? CR.tauFit.toFixed(2) : '—', p.x, p.y + Math.min(30, p.h * 0.55), Math.min(24, p.h * 0.52), INK1, 'left');
+    tmono(ctx, 'N ' + CR.nSteps.toLocaleString('en-US'), p.x, p.y + p.h - 1, 6.0, INK3, 'left');
+    drawClusterPlot(ctx, { x: p.x + 74, y: p.y + 1, w: p.w - 74, h: p.h - 12 }, true);
+    return;
+  }
+  /* wide */
+  tmono(ctx, 'τ fit · s 4…1500', p.x, p.y + 8, 6.8, INK4, 'left');
+  tserif(ctx, CR.tauFit > 0 ? CR.tauFit.toFixed(2) : '—', p.x, p.y + 40, 30, INK1, 'left');
+  tmono(ctx, 'theory 31/15 = 2.067  (점선)', p.x, p.y + 53, 6.4, BRONZE, 'left');
+  tmono(ctx, 'N ' + CR.nSteps.toLocaleString('en-US') + ' · ⟨s⟩ ' + (CR.nSteps ? Math.round(CR.sumS / CR.nSteps).toLocaleString('en-US') : '0') + ' · max ' + CR.maxS.toLocaleString('en-US'), p.x + p.w, p.y + 8, 6.8, INK3, 'right');
+  tmono(ctx, '클러스터 수밀도 n_s — 볼프 표본에 1/s 무게', p.x + p.w, p.y + 53, 6.2, INK4, 'right');
+  drawClusterPlot(ctx, { x: p.x + 8, y: p.y + 64, w: p.w - 14, h: p.h - 64 - 16 }, false);
+}
+
+function drawCorrPlot(ctx, q, small) {
+  const xMax = Math.log10(RMAX);
+  const xOf = (lx) => q.x + lx / xMax * q.w;
+  const C1 = Math.max(CR.C[1], 1e-6);
+  const yTop = Math.log10(C1) + 0.12;
+  let minY = yTop;
+  if (CR.nSamp >= 3) for (let r = 1; r <= RMAX; r++) if (CR.C[r] > 0) { const ly = Math.log10(CR.C[r]); if (ly < minY) minY = ly; }
+  const span = clamp(yTop - (minY - 0.12), 0.42, 1.4);
+  const yOf = (y) => q.y + (yTop - y) / span * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  const ticks = [1, 2, 4, 8, 16, 32];
+  for (let i = 0; i < ticks.length; i++) {
+    hline(ctx, xOf(Math.log10(ticks[i])), q.y, xOf(Math.log10(ticks[i])), q.y + q.h, HAIR_S, 1);
+    if (!small || ticks[i] === 1 || ticks[i] === 8 || ticks[i] === 32) tmono(ctx, String(ticks[i]), xOf(Math.log10(ticks[i])), q.y + q.h + 10, 5.8, INK4, i === 0 ? 'left' : (i === ticks.length - 1 ? 'right' : 'center'));
+  }
+  /* reference */
+  if (CR.nSamp >= 4 && CR.C[1] > 1e-7) {
+    const atTc = CR.xiKind === '2nd';
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.beginPath();
+    for (let r = 1; r <= RMAX; r++) {
+      const y = atTc ? Math.log10(C1) - 0.25 * Math.log10(r)
+        : Math.log10(C1) - (r - 1) / (Math.max(CR.xi, 0.3) * Math.LN10);
+      const x = xOf(Math.log10(r)), yy = yOf(y);
+      if (r === 1) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.strokeStyle = 'rgba(198,157,107,.72)'; ctx.lineWidth = 1.1; ctx.stroke(); ctx.restore();
+  }
+  /* measured */
+  if (CR.nSamp >= 3) {
+    ctx.beginPath(); let st0 = false;
+    for (let r = 1; r <= RMAX; r++) {
+      if (!(CR.C[r] > 0)) continue;
+      const x = xOf(Math.log10(r)), y = yOf(Math.log10(CR.C[r]));
+      if (!st0) { ctx.moveTo(x, y); st0 = true; } else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.92)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.stroke();
+    for (let r = 1; r <= RMAX; r++) if (CR.C[r] > 0) dot(ctx, xOf(Math.log10(r)), yOf(Math.log10(CR.C[r])), 1.5, 'rgba(236,231,219,.95)');
+  }
+}
+function panelCorr(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'CORRELATION LENGTH', compact ? 'ξ · C(r)' : 'ξ · C(r) = ⟨s₀ s_r⟩');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  const atTc = CR.xiKind === '2nd';
+  const xiTxt = CR.xi > 0 ? (CR.xi >= 100 ? Math.round(CR.xi).toString() : CR.xi.toFixed(1)) : '—';
+  if (compact) {
+    if (p.h < 44) return;
+    tmono(ctx, 'ξ', p.x, p.y + 9, 6.4, INK4, 'left');
+    tserif(ctx, xiTxt + ' a', p.x, p.y + Math.min(30, p.h * 0.55), Math.min(22, p.h * 0.5), INK1, 'left');
+    tmono(ctx, atTc ? ('ξ/L ' + (CR.xi / L).toFixed(2)) : ('T ' + CR.T.toFixed(2)), p.x, p.y + p.h - 1, 6.0, INK3, 'left');
+    drawCorrPlot(ctx, { x: p.x + 84, y: p.y + 1, w: p.w - 84, h: p.h - 12 }, true);
+    return;
+  }
+  tmono(ctx, 'ξ · 상관 거리 (격자 간격 a)', p.x, p.y + 8, 6.8, INK4, 'left');
+  tserif(ctx, xiTxt + ' a', p.x, p.y + 42, 30, INK1, 'left');
+  tmono(ctx, atTc ? ('ξ/L ' + (CR.xi / L).toFixed(2) + ' · 2차 모멘트 (Tc)') : ('C(r) ∝ e^{−r/ξ} · 지수 감쇠'), p.x, p.y + 55, 6.4, atTc ? BRONZE : INK3, 'left');
+  tmono(ctx, atTc ? 'η 0.25  (점선 r^−¼)' : ('T ' + CR.T.toFixed(3) + (Math.abs(CR.T - TC) < 1e-6 ? ' = Tc' : '')), p.x + p.w, p.y + 8, 6.8, INK3, 'right');
+  tmono(ctx, 'n ' + CR.nSamp + ' 표본 · 로그-로그', p.x + p.w, p.y + 55, 6.2, INK4, 'right');
+  drawCorrPlot(ctx, { x: p.x + 8, y: p.y + 66, w: p.w - 14, h: p.h - 66 - 16 }, false);
+}
+
+/* ═══════════════ ANNEALING panels ═══════════════ */
+function drawAnnAxes(ctx, q, small) {
+  const vm = annViewMax();
+  const xOf = (t) => q.x + clamp01(t / vm) * q.w;
+  const xTau = xOf(AN.tau);
+  /* cooling interval shade + marker */
+  ctx.fillStyle = 'rgba(236,231,219,.055)';
+  ctx.fillRect(q.x, q.y, Math.max(1, xTau - q.x), q.h);
+  hline(ctx, xTau, q.y, xTau, q.y + q.h, BRONZE_S, 1);
+  if (!small) {
+    tmono(ctx, '냉각', q.x + 3, q.y + 8, 5.8, INK4, 'left');
+    tmono(ctx, 'τ ' + AN.tau.toFixed(AN.tau < 1 ? 2 : 1) + ' s', xTau + 3, q.y + 8, 5.8, BRONZE, 'left');
+    tmono(ctx, vm >= 20 ? Math.round(vm) + ' s' : vm.toFixed(1) + ' s', q.x + q.w, q.y + q.h + 10, 5.8, INK4, 'right');
+    tmono(ctx, '0', q.x, q.y + q.h + 10, 5.8, INK4, 'left');
+  }
+  return { xOf: xOf, vm: vm };
+}
+function panelWalls(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'DOMAIN WALL DENSITY', compact ? 'ρ(t)' : 'ρ(t) = 깨진 결합 / 2N');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  const rho = rhoNow();
+  const rhoTxt = (rho * 100 >= 10 ? (rho * 100).toFixed(1) : (rho * 100).toFixed(2)) + '%';
+  const qRef = compact ? { x: p.x + 78, qw: p.w - 78 } : { x: p.x + 8, qw: p.w - 14 };
+  if (compact) {
+    if (p.h < 44) return;
+    tmono(ctx, 'ρ', p.x, p.y + 9, 6.4, INK4, 'left');
+    tserif(ctx, rhoTxt, p.x, p.y + Math.min(30, p.h * 0.55), Math.min(22, p.h * 0.5), INK1, 'left');
+    tmono(ctx, 'T ' + AN.T.toFixed(2), p.x, p.y + p.h - 1, 6.0, INK3, 'left');
+    const q = { x: qRef.x, y: p.y + 1, w: qRef.qw, h: p.h - 11 };
+    const ax = drawAnnAxes(ctx, q, true);
+    drawWallsTrace(ctx, q, ax);
+    return;
+  }
+  tmono(ctx, 'ρ · 구역 경계 밀도', p.x, p.y + 8, 6.8, INK4, 'left');
+  tserif(ctx, rhoTxt, p.x, p.y + 40, 30, INK1, 'left');
+  tmono(ctx, (AN.done ? '냉각 완료' : '냉각 중') + ' · T ' + AN.T.toFixed(2) + ' J/kB', p.x, p.y + 53, 6.4, INK3, 'left');
+  const qcX = p.x + p.w - 168;
+  tmono(ctx, 'QUENCH ' + (AN.lastQuench ? (AN.lastQuench.rho * 100).toFixed(2) + '%' : '—'), qcX, p.y + 32, 7.2, INK1, 'left');
+  tmono(ctx, 'ANNEAL ' + (AN.lastAnneal ? (AN.lastAnneal.rho * 100).toFixed(2) + '%' : '—'), qcX, p.y + 46, 7.2, AN.lastAnneal ? 'rgba(198,157,107,.95)' : INK3, 'left');
+  tmono(ctx, '냉각이 끝난 순간의 ρ (t = τ)', qcX, p.y + 58, 5.8, INK4, 'left');
+  const q = { x: p.x + 8, y: p.y + 68, w: p.w - 14, h: p.h - 68 - 16 };
+  const ax = drawAnnAxes(ctx, q, false);
+  drawWallsTrace(ctx, q, ax);
+}
+function drawWallsTrace(ctx, q, ax) {
+  /* log scale: 0.05% … 50% (three decades) */
+  const L0 = Math.log10(0.0005), L1 = Math.log10(0.5);
+  const yOf = (v) => q.y + q.h - (Math.log10(clamp(v, 0.0005, 0.5)) - L0) / (L1 - L0) * q.h;
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  const gl = [[0.5, '50%'], [0.1, '10%'], [0.01, '1%'], [0.001, '0.1%']];
+  for (let i = 0; i < gl.length; i++) {
+    const y = yOf(gl[i][0]);
+    hline(ctx, q.x, y, q.x + q.w, y, HAIR_S, 1);
+    tmono(ctx, gl[i][1], q.x - 3, y + 2, 5.6, INK4, 'right');
+  }
+  const n = AN.traceT.length;
+  if (n >= 2) {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const x = ax.xOf(AN.traceT[i]), y = yOf(Math.max(AN.traceR[i], 0.0005));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.93)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.stroke();
+    dot(ctx, ax.xOf(AN.traceT[n - 1]), yOf(Math.max(AN.traceR[n - 1], 0.0005)), 2.0, 'rgba(198,157,107,.95)');
+  }
+}
+function panelEnergy(ctx, r) {
+  const compact = r.h < 150;
+  const in0 = panelHead(ctx, r, 'ENERGY TRACE', compact ? 'E(t)' : 'E(t) · per spin · e = −2 + 4ρ');
+  const p = { x: in0.x, y: in0.y + 2, w: in0.w, h: in0.h - 2 };
+  const e = ESUM / N;
+  const eTxt = e > -0.005 ? '0.00' : '−' + Math.abs(e).toFixed(2);
+  if (compact) {
+    if (p.h < 44) return;
+    tmono(ctx, 'e', p.x, p.y + 9, 6.4, INK4, 'left');
+    tserif(ctx, eTxt, p.x, p.y + Math.min(30, p.h * 0.55), Math.min(22, p.h * 0.5), INK1, 'left');
+    tmono(ctx, 'E/N', p.x, p.y + p.h - 1, 6.0, INK3, 'left');
+    const q = { x: p.x + 78, y: p.y + 1, w: p.w - 78, h: p.h - 11 };
+    const ax = drawAnnAxes(ctx, q, true);
+    drawEnergyTrace(ctx, q, ax);
+    return;
+  }
+  tmono(ctx, 'e · 에너지 (스핀당)', p.x, p.y + 8, 6.8, INK4, 'left');
+  tserif(ctx, eTxt, p.x, p.y + 40, 30, INK1, 'left');
+  tmono(ctx, 'e = E/N = −2 + 4ρ · T ' + AN.T.toFixed(2), p.x, p.y + 53, 6.4, INK3, 'left');
+  tmono(ctx, 'Tc 에서 −√2 = −1.414', p.x + p.w, p.y + 8, 6.4, BRONZE, 'right');
+  tmono(ctx, '−2 완전 질서 · 0 무질서', p.x + p.w, p.y + 53, 6.2, INK4, 'right');
+  const q = { x: p.x + 8, y: p.y + 68, w: p.w - 14, h: p.h - 68 - 16 };
+  const ax = drawAnnAxes(ctx, q, false);
+  drawEnergyTrace(ctx, q, ax);
+}
+function drawEnergyTrace(ctx, q, ax) {
+  const yOf = (v) => q.y + q.h - clamp01((v + 2) / 2) * q.h;
+  hline(ctx, q.x, q.y + q.h, q.x + q.w, q.y + q.h, HAIR, 1);
+  hline(ctx, q.x, q.y, q.x + q.w, q.y, HAIR_S, 1);
+  const yT = yOf(-Math.SQRT2);
+  ctx.save(); ctx.setLineDash([2.5, 2.5]); hline(ctx, q.x, yT, q.x + q.w, yT, BRONZE_S, 1); ctx.restore();
+  if (q.h >= 70) tmono(ctx, '−√2', q.x + q.w, yT - 3, 5.8, BRONZE, 'right');
+  const n = AN.traceT.length;
+  if (n >= 2) {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const x = ax.xOf(AN.traceT[i]), y = yOf(AN.traceE[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(236,231,219,.93)'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.stroke();
+    dot(ctx, ax.xOf(AN.traceT[n - 1]), yOf(AN.traceE[n - 1]), 2.0, 'rgba(198,157,107,.95)');
+  }
+  tmono(ctx, '0', q.x - 3, q.y + 6, 5.6, INK4, 'right');
+  tmono(ctx, '−2', q.x - 3, q.y + q.h, 5.6, INK4, 'right');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio self-synthesis (drone + 8 voices + air + cluster bells)
+   ═══════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null };
+  let ac = null, master = null, revIn = null, revOut = null, whiteBuf = null, droneG = null, padG = null, noiseG = null, noiseF = null;
+  const voices = [];
+  const BELL = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36].map(k => 110 * Math.pow(2, k / 12));
+  function makeImpulse(sec, pow) {
+    const rate = ac.sampleRate, len = Math.floor(rate * sec);
+    const buf = ac.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) { const tt = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, pow); } }
+    return buf;
+  }
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
+    master.connect(comp); comp.connect(ac.destination);
+    revIn = ac.createGain(); revIn.gain.value = 1;
+    const conv = ac.createConvolver(); conv.buffer = makeImpulse(4.2, 2.0);
+    revOut = ac.createGain(); revOut.gain.value = 0.44;
+    revIn.connect(conv); conv.connect(revOut); revOut.connect(master);
+    whiteBuf = makeWhite(3.0);
+    /* looping air / thermal noise */
+    const ns = ac.createBufferSource(); ns.buffer = whiteBuf; ns.loop = true;
+    noiseF = ac.createBiquadFilter(); noiseF.type = 'bandpass'; noiseF.Q.value = 0.7; noiseF.frequency.value = 900;
+    noiseG = ac.createGain(); noiseG.gain.value = 0;
+    ns.connect(noiseF); noiseF.connect(noiseG); noiseG.connect(master);
+    ns.start();
+    droneG = ac.createGain(); droneG.gain.value = 0; droneG.connect(master);
+    [55.0, 82.5, 110.0].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.14 : (i ? 0.26 : 0.50);
+      o.connect(g); g.connect(droneG); o.start();
+    });
+    padG = ac.createGain(); padG.gain.value = 0; padG.connect(master);
+    { const rs = ac.createGain(); rs.gain.value = 0.62; padG.connect(rs); rs.connect(revIn); }
+    for (let k = 0; k < 8; k++) {
+      const o = ac.createOscillator(); o.type = k >= 5 ? 'sine' : 'triangle'; o.frequency.value = 110;
+      const g = ac.createGain(); g.gain.value = 0;
+      if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (k % 2 ? 1 : -1) * (0.14 + 0.09 * k); o.connect(g); g.connect(p); p.connect(padG); }
+      else { o.connect(g); g.connect(padG); }
+      o.start();
+      voices.push({ o: o, g: g });
+    }
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.72, t, 0.25);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.12); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function blip(freq, vol, dur, type, pan, when) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let dest = g;
+      if (pan != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); dest = p; }
+      dest.connect(master);
+      const rs = ac.createGain(); rs.gain.value = 0.5; dest.connect(rs); rs.connect(revIn);
+      o.connect(g); o.start(t0); o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function whoosh(vol, f0, f1, dur) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t0 = ac.currentTime, D = dur || 0.5, src = ac.createBufferSource(); src.buffer = whiteBuf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(f0 || 300, t0); bp.frequency.exponentialRampToValueAtTime(f1 || 2400, t0 + D);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + D);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + D + 0.05);
+    } catch (e) {}
+  }
+  function glass(freq, vol, dur) { blip(freq, vol == null ? 0.04 : vol, dur == null ? 0.6 : dur, 'sine'); }
+  function knock(vol, f) { blip(f || 170, vol == null ? 0.03 : vol, 0.16, 'triangle'); }
+  function chord(vol) { blip(220, vol || 0.03, 0.9, 'sine', .35); blip(330, vol || 0.03, 0.9, 'sine', 0, .04); blip(440, vol || 0.03, 0.9, 'sine', -.35, .08); }
+  function tick(vol, freq, dur, pan) { blip(freq || 880, vol == null ? 0.025 : vol, dur == null ? 0.05 : dur, 'sine', pan); }
+  /* a flipped Wolff cluster rings one bell — size s sets pitch (big = low, long) */
+  function clusterBell(s, pan) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    const u = clamp01(Math.log10(Math.max(1, s)) / Math.log10(N));
+    const idx = Math.round((1 - u) * (BELL.length - 1));
+    blip(BELL[idx], 0.010 + 0.034 * u, 0.7 + 1.9 * u, 'sine', clamp(pan, -0.8, 0.8));
+    if (u > 0.45) blip(BELL[Math.min(BELL.length - 1, idx + 5)], 0.008 + 0.010 * u, 1.1 + 1.2 * u, 'sine', -clamp(pan, -0.8, 0.8), 0.02);
+  }
+  const ORD = [55, 82.41, 110, 164.81, 220, 329.63, 440, 659.25];
+  const DIS = [55, 58.27, 82.41, 87.31, 110, 116.54, 155.56, 164.81];
+  const G_BASE = [0.032, 0.024, 0.022, 0.017, 0.014, 0.012, 0.010, 0.008];
+  function frame(dt) {
+    if (!api.on || !ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime;
+      const gains = [0, 0, 0, 0, 0, 0, 0, 0], freqs = [0, 0, 0, 0, 0, 0, 0, 0];
+      let pad = 0.04, drone = 0.03, noise = 0;
+      if (S.mode === 'metropolis') {
+        const st = curStat();
+        const order = clamp01(st ? st.M : Math.abs(MSUM / N));
+        for (let k = 0; k < 8; k++) {
+          freqs[k] = Math.exp(lerp(Math.log(DIS[k]), Math.log(ORD[k]), order));
+          gains[k] = G_BASE[k] * (0.10 + 0.90 * order);
+        }
+        pad = 0.026 + 0.046 * order; drone = 0.030 + 0.018 * order;
+        noise = 0.030 * (1 - order);
+      } else if (S.mode === 'critical') {
+        const atTc = Math.abs(CR.T - TC) < 0.08;
+        const cf = [110, 164.81, 220, 246.94, 329.63, 440, 659.25, 880];
+        const cg = [0.026, 0.018, 0.020, 0.012, 0.015, 0.011, 0.008, 0.005];
+        const det = atTc ? 1 : 0.985;
+        for (let k = 0; k < 8; k++) { freqs[k] = cf[k] * (k > 2 ? det : 1); gains[k] = cg[k] * (atTc ? 1 : 0.55); }
+        pad = atTc ? 0.062 : 0.030; drone = 0.030; noise = 0;
+      } else {
+        const u = clamp01((AN.T - TF_AN) / (T0_AN - TF_AN));
+        const order = clamp01(Math.abs(MSUM / N));
+        for (let k = 0; k < 8; k++) { freqs[k] = ORD[k]; gains[k] = G_BASE[k] * (0.06 + 0.94 * order); }
+        pad = 0.026 + 0.048 * order; drone = 0.030 + 0.016 * order;
+        noise = 0.052 * u * u;
+      }
+      for (let k = 0; k < 8; k++) {
+        voices[k].g.gain.setTargetAtTime(gains[k], t, 0.09);
+        voices[k].o.frequency.setTargetAtTime(freqs[k], t, 0.09);
+      }
+      padG.gain.setTargetAtTime(pad, t, 0.3);
+      droneG.gain.setTargetAtTime(drone, t, 0.35);
+      if (noiseG) noiseG.gain.setTargetAtTime(noise, t, 0.3);
+      api.state = ac.state;
+    } catch (e) {}
+  }
+  return {
+    get on() { return api.on; }, get mode() { return api.mode; }, api: api,
+    enable: enable, disable: disable, toggle: toggle, unlock: unlock,
+    glass: glass, whoosh: whoosh, chord: chord, knock: knock, tick: tick, clusterBell: clusterBell, frame: frame,
+    describe: function () { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : null, error: api.error, master: ac && master ? +master.gain.value.toFixed(3) : null }; }
+  };
+})();
+
+/* ═══════════════ DOM ═══════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const timeBtns = $$('#timeSeg button');
+const protoBtns = $$('#protoSeg button');
+const polBtns = $$('#polSeg button');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainRow = $('#mainRow');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal');
+const hRange = $('#hRange'), hVal = $('#hVal'), brRange = $('#brRange'), brVal = $('#brVal');
+const btnFlow = $('#btnFlow'), flowLab = $('#flowLab');
+const btnSweepT = $('#btnSweepT'), btnClearBins = $('#btnClearBins');
+const btnPinTc = $('#btnPinTc'), btnHl = $('#btnHl'), btnClearSizes = $('#btnClearSizes');
+const btnRerun = $('#btnRerun');
+const mpNote = $('#mpNote'), crNote = $('#crNote'), anNote = $('#anNote'), fieldNote = $('#fieldNote');
+const timeNote = $('#timeNote'), flowNote = $('#flowNote'), commonNote = $('#commonNote');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const listenCue = $('#listenCue');
+
+/* ═══════════════ captions ═══════════════ */
+const CAPS = {
+  metropolis: {
+    a: '차가우면 스핀이 한쪽으로 모이고, 뜨거우면 제각각으로 흩어진다. 그 사이 어딘가에서, 아무도 시키지 않았는데 질서가 스스로 태어난다.',
+    b: '128×128 격자에 스핀 +1(상아)·−1(청동)이 한 칸씩 앉는다. 이웃과 같으면 결합 에너지 −J, 다르면 +J — E = −J Σ s_i s_j, 자화 M = (1/N) Σ s_i. 메트로폴리스는 무작위 스핀을 하나 뒤집어 ΔE = 2 s_i (Σ_이웃 s_j + H) 가 0보다 작거나 exp(−ΔE/T) 확률을 통과하면 받아들인다. 온도가 Tc = 2/ln(1+√2) ≈ 2.269 J/kB 를 지나면 질서가 무질서로 무너진다 — 그 아래에서 자화 ⟨|M|⟩ 은 온사거의 정확해 m(T) = (1 − sinh(2/T)^−4)^(1/8) 를 따르고, 부근에서 자화율 χ(T) 와 비열 Cv(T) 가 함께 치솟는다(128² 유한 격자에서는 발산이 매끄럽게 둥글려진다). 무대를 누르거나 끌면 반지름 6칸에 자기장 H = +3 J 가 걸려 상아(청동) 자구를 직접 써 넣는다. 「T 훑기」는 T 를 0.8 → 3.8 로 올리며 M(T)·χ(T)·Cv(T) 를 다시 잰다.'
+  },
+  critical: {
+    a: '임계점에서는 크고 작은 무리들이 모두 같은 규칙으로 살았다 사라진다. 어느 크기도 특별한 크기가 아니다.',
+    b: 'T 를 Tc = 2.269 에 고정하면 격자는 스스로를 닮은 여러 크기의 무늬가 된다. 이곳에서는 한 스핀씩 뒤집는 메트로폴리스가 임계 감속으로 느려터지지만, 볼프(Wolff) 클러스터는 무작위 스핀에서 시작해 같은 방향 이웃과 p = 1 − exp(−2/T) (= 0.586) 확률로 결합해 덩어리를 키우고 통째로 뒤집는다 — 상관 시간이 격자 크기에 거의 무관해져 규모 불변의 무리를 그대로 보여 준다. 크기 s 인 클러스터의 수밀도 n_s ∝ s^−τ, 2차원 이징의 정확한 τ = 31/15 ≈ 2.067 이다 — 표본마다 1/s 무게를 주어 로그 구간에 쌓고 기울기를 맞춘다. 상관 함수 C(r) = ⟨s₀ s_r⟩ 의 감쇠에서 상관 거리 ξ 를 재면 Tc 에서 ξ/L ≈ 0.9 (2차 모멘트, ξ ≈ 116 a), C(r) ∝ r^−¼ 의 긴 꼬리가 남는다. 온도를 살짝 돌려 Tc 를 벗어나면 ξ 가 몇 격자로 주저앉고 분포의 꼬리도 잘린다. 무대를 누르면 그 자리에서 클러스터 하나를 키워 뒤집는다.'
+  },
+  annealing: {
+    a: '빠르게 식은 것은 흔적을 얼려 두고, 천천히 식은 것은 하나의 질서로 돌아간다.',
+    b: '고온 T = 3.8 의 무질서에서 T(t) = T0 (Tf/T0)^(t/τ) 로 Tf = 0.8 까지 식힌다. 빠르게(τ ≈ 0.25초) 식히면 Tc 를 건널 틈이 없어 잘게 부서진 자기 구역이 얼어붙어 구역 벽 밀도 ρ(t) 가 높게 남고, 천천히(τ ≈ 34초) 식히면 구역이 자랄 시간을 얻어 하나의 큰 자구로 합쳐지며 ρ→0 이 된다. ρ 는 서로 다른 스핀이 맞닿은 결합 수를 전체 결합 2N 으로 나눈 값 — 에너지와는 e = E/N = −2 + 4ρ 로 이어지므로 두 패널은 같은 곡선을 벽의 밀도와 에너지로 나누어 보여 준다. 냉각이 끝나는 순간(t = τ) 시계를 멈춰 그 단면을 붙잡아 둔다 — 「자동 냉각 FLOW」을 다시 켜면 구역이 더 자란다. 「담금질 QUENCH」와 「서랭 ANNEAL」은 냉각 시간을 바꿔 다시 시작하고, 두 결과 ρ 를 패널에 나란히 남긴다. 무대를 누르면 국소 자기장으로 새 구역을 심는다(청동 극성은 드로어에서).'
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — 무대는 128×128 2차원 이징 격자(주기 경계, J = 1, kB = 1, 스핀 ±1). 에너지 E = −J Σ_⟨ij⟩ s_i s_j, 자화 M = (1/N) Σ s_i, 스핀당 e = E/N, 깨진 결합 밀도 ρ = (e + 2)/4. ' +
+  '<b>METROPOLIS</b> — 짝수·홀수 체커보드 두 무리로 나누어 한 스윕에 N = 16,384 개 스핀을 모두 제안한다. 수락 확률 min(1, exp(−ΔE/T)), ΔE = 2 s_i (Σ_이웃 s_j + H). T 를 0.8 → 3.8 로 올리며 T 구간(폭 0.1)마다 ⟨|M|⟩, χ = (N/T)(⟨m²⟩−⟨|M|⟩²), Cv = (N/T²)(⟨e²⟩−⟨e⟩²) 를 누적한다. 이론 곡선은 온사거의 정확해 m(T) = (1 − sinh(2/T)^−4)^(1/8) (T < Tc), Cv 는 완전 타원 적분 K(k) 로 쓴 내부 에너지 U(T) 의 미분. ' +
+  '<b>CRITICAL</b> — 볼프 클러스터: 무작위 스핀에서 시작해 같은 방향 이웃과 p = 1 − e^{−2/T} 로 결합하며 덩어리를 키우고 통째로 뒤집는다(상세 균형을 지키는 정확한 알고리즘). 크기 s 인 클러스터의 수밀도 n_s ∝ s^{−τ}, 2차원 이징의 정확한 τ = 31/15 = 2.067 — 표본마다 1/s 무게를 주어 로그 구간 42개에 쌓는다. 상관 거리는 구조 인자 F(0)/F(k₁) = ⟨|Σ s|²⟩/⟨|Σ s e^{i2πx/L}|²⟩ 로부터 ξ = (1/2 sin(π/L))·√(F(0)/F(k₁) − 1) (Tc 에서 ξ/L ≈ 0.9), Tc 에서 멀면 C(r) = ⟨s₀ s_r⟩ − ⟨m⟩² 의 지수 감쇠에서 잰다. ' +
+  '<b>ANNEALING</b> — T(t) = T0 (Tf/T0)^{t/τ}, T0 = 3.8 → Tf = 0.8, ×1 에서 초당 150 스윕. ρ(t) = (깨진 결합)/(2N), e = −2 + 4ρ. ' +
+  '<b>조작</b> — 무대 누르기/끌기: METROPOLIS·ANNEALING 은 국소 자기장 H(반지름 R, 극성은 드로어), CRITICAL 은 그 자리에서 클러스터 하나 뒤집기. 방향키·휠로 주 슬라이더, 1·2·3 모드, S 소리, Esc 드로어. 주소에 ?mode=metropolis&t=2.1 / ?mode=critical&t=2.269 / ?mode=annealing&tau=8 의 형태로 붙일 수 있다.';
+
+/* ═══════════════ captions / HUD / UI sync ═══════════════ */
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+let capCache = '';
+function refreshCaption() {
+  const c = CAPS[S.mode]; const key = c.a + '|' + c.b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = c.b;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'metropolis') {
+    if (MP.scan.on) {
+      const sw = MP.scan;
+      if (compact) main = 'T 훑기 <b>' + (sw.i + 1) + '/' + sw.list.length + '</b> · T <b>' + MP.T.toFixed(2) + '</b>';
+      else main = 'METROPOLIS · T 훑기 ' + (sw.i + 1) + '/' + sw.list.length + ' · T <b>' + MP.T.toFixed(2) + '</b> J/kB · 홀수/짝수 체커보드 메트로폴리스';
+      hint = compact ? 'T 훑기 중' : 'SWEEP T · 0.8 → 3.8 J/kB';
+    } else {
+      const m = MSUM / N, st = curStat(), pk = peakStats();
+      const tcTag = Math.abs(MP.T - TC) < 1e-6 ? ' = Tc' : '';
+      if (compact) main = 'T <b>' + MP.T.toFixed(2) + tcTag + '</b> · M <b>' + signed(m, 2) + '</b> · ⟨|M|⟩ <b>' + (st ? st.M.toFixed(2) : '—') + '</b>';
+      else main = 'METROPOLIS · T ' + MP.T.toFixed(2) + tcTag + ' J/kB · M <b>' + signed(m, 2) + '</b> · ⟨|M|⟩ <b>' + (st ? st.M.toFixed(2) : '—') + '</b> · χ <b>' + (st ? st.chi.toFixed(1) : '—') + '</b> · Cv <b>' + (st ? st.Cv.toFixed(2) : '—') + '</b> · e <b>' + minus(ESUM / N, 2) + '</b>';
+      hint = compact ? 'DRAG: H · SLIDER: T' : 'DRAG: 국소 자기장 H · SLIDER: T · DRAWER: T 훑기';
+    }
+  } else if (S.mode === 'critical') {
+    const tcTag = Math.abs(CR.T - TC) < 1e-6 ? ' = Tc' : '';
+    const xiTxt = CR.xi > 0 ? (CR.xi >= 100 ? Math.round(CR.xi).toString() : CR.xi.toFixed(1)) : '—';
+    if (compact) main = 'T <b>' + CR.T.toFixed(3) + tcTag + '</b> · ξ <b>' + xiTxt + '</b>a · τ <b>' + (CR.tauFit > 0 ? CR.tauFit.toFixed(2) : '—') + '</b>';
+    else main = 'CRITICAL · T ' + CR.T.toFixed(3) + tcTag + ' · p <b>' + CR.pAdd.toFixed(3) + '</b> · τ <b>' + (CR.tauFit > 0 ? CR.tauFit.toFixed(2) : '—') + '</b> · ξ <b>' + xiTxt + '</b> a (' + (CR.xiKind === '2nd' ? 'ξ/L ' + (CR.xi / L).toFixed(2) : '지수 감쇠') + ') · N <b>' + CR.nSteps.toLocaleString('en-US') + '</b> · ⟨s⟩ <b>' + (CR.nSteps ? Math.round(CR.sumS / CR.nSteps).toLocaleString('en-US') : '0') + '</b>';
+    hint = compact ? 'TAP: 클러스터 뒤집기 · SLIDER: T' : 'TAP: 클러스터 하나 뒤집기 · SLIDER: T (Tc 부근)';
+  } else {
+    const rho = rhoNow();
+    if (compact) main = 'T <b>' + AN.T.toFixed(2) + '</b> · ρ <b>' + (rho * 100).toFixed(2) + '%</b> · t <b>' + AN.t.toFixed(1) + '</b> s';
+    else main = 'ANNEALING · T ' + AN.T.toFixed(2) + ' J/kB · t <b>' + AN.t.toFixed(1) + '</b> / τ ' + (AN.tau < 1 ? AN.tau.toFixed(2) : AN.tau.toFixed(1)) + ' s · ρ <b>' + (rho * 100).toFixed(2) + '%</b> · e <b>' + minus(ESUM / N, 2) + '</b> · ' + (AN.done ? '냉각 완료' : '냉각 중');
+    hint = compact ? 'DRAG: H · DRAWER: 담금질/서랭' : (AN.done ? '냉각 완료 · FLOW 켜면 구역이 더 자란다 · DRAWER: 담금질 QUENCH / 서랭 ANNEAL' : 'DRAG: 국소 자기장 H · SLIDER: τ · DRAWER: 담금질 QUENCH / 서랭 ANNEAL');
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'metropolis') {
+    return { v: (MP.T - T_MIN) / (T_MAX - T_MIN), txt: (Math.abs(MP.T - TC) < 1e-6 ? '2.269 Tc' : MP.T.toFixed(2) + ' J/kB'), label: 'T · 온도', aria: '온도' };
+  }
+  if (S.mode === 'critical') {
+    return { v: (CR.T - DET_MIN) / (DET_MAX - DET_MIN), txt: (Math.abs(CR.T - TC) < 1e-6 ? '2.269 Tc' : CR.T.toFixed(3) + ' J'), label: 'T · 온도 (Tc 부근)', aria: '온도' };
+  }
+  const v = Math.log(AN.tau / TAU_MIN) / Math.log(TAU_MAX / TAU_MIN);
+  return { v: v, txt: AN.tau < 1 ? AN.tau.toFixed(2) + ' s' : AN.tau.toFixed(1) + ' s', label: 'τ · 냉각 시간', aria: '냉각 시간' };
+}
+function paintMainVal() {
+  const info = mainInfo();
+  if (mainVal.textContent !== info.txt) mainVal.textContent = info.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncUI() {
+  const info = mainInfo();
+  document.body.dataset.mode = S.mode;
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - S.timeScale) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  protoBtns.forEach(b => {
+    const on = b.dataset.proto === 'quench' ? AN.tau <= TAU_CLASS : AN.tau >= 20;
+    b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  polBtns.forEach(b => { const on = +b.dataset.pol === MP.pol; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  btnHl.classList.toggle('is-on', CR.hlOn); btnHl.setAttribute('aria-pressed', CR.hlOn ? 'true' : 'false');
+  btnNote.classList.toggle('is-on', S.note); btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  btnFlow.classList.toggle('is-on', S.flow); btnFlow.setAttribute('aria-pressed', S.flow ? 'true' : 'false');
+  flowLab.textContent = S.mode === 'metropolis' ? '자동 갱신' : (S.mode === 'critical' ? '자동 클러스터' : '자동 냉각');
+  mainSlab.textContent = info.label; mainRange.setAttribute('aria-label', info.aria);
+  mainRange.value = String(Math.round(clamp01(info.v) * 100)); mainVal.textContent = info.txt; setRangeFill(mainRange);
+  mainRow.classList.toggle('is-idle', S.mode === 'annealing' && !AN.run);
+  hRange.value = String(MP.H); hVal.textContent = MP.H.toFixed(1) + ' J'; setRangeFill(hRange);
+  brRange.value = String(MP.R); brVal.textContent = MP.R + ' 칸'; setRangeFill(brRange);
+  /* drawer notes */
+  const st = curStat(), pk = peakStats();
+  mpNote.innerHTML = '지금 <b>T ' + MP.T.toFixed(3) + '</b> J/kB' + (Math.abs(MP.T - TC) < 1e-6 ? ' (Tc)' : '') + ' · ⟨|M|⟩ <b>' + (st ? st.M.toFixed(3) : '—') + '</b> · χ <b>' + (st ? st.chi.toFixed(2) : '—') + '</b> · Cv <b>' + (st ? st.Cv.toFixed(2) : '—') + '</b> · e <b>' + minus(ESUM / N, 3) + '</b>. ' +
+    'Tc = 2/ln(1+√2) = <b>2.269185</b>. 자화율 χ = (N/T)(⟨m²⟩ − ⟨|M|⟩²), 비열 Cv = (N/T²)(⟨e²⟩ − ⟨e⟩²) — 온사거의 정확해 m(T) = (1 − sinh(2/T)^−4)^(1/8), Cv 는 Tc 에서 로그로 발산한다. ' +
+    '측정된 피크: χ ' + (pk.chi.v > 0 ? pk.chi.v.toFixed(1) + ' @ T ' + pk.chi.T.toFixed(2) : '—') + ' · Cv ' + (pk.cv.v > 0 ? pk.cv.v.toFixed(2) + ' @ T ' + pk.cv.T.toFixed(2) : '—') + '. ' +
+    '「T 훑기」는 질서 있는 격자를 0.8 → 3.8 로 올리며 각 T 구간에서 M·χ·Cv 를 다시 잰다(약 5초).';
+  crNote.innerHTML = '지금 <b>T ' + CR.T.toFixed(3) + '</b> J/kB' + (Math.abs(CR.T - TC) < 1e-6 ? ' (= Tc)' : '') + ' · 결합 확률 p = 1 − e^(−2/T) = <b>' + CR.pAdd.toFixed(4) + '</b> · 클러스터 <b>' + CR.nSteps.toLocaleString('en-US') + '</b>개 (⟨s⟩ ' + (CR.nSteps ? Math.round(CR.sumS / CR.nSteps).toLocaleString('en-US') : '0') + ', 최대 ' + CR.maxS.toLocaleString('en-US') + ') · τ fit <b>' + (CR.tauFit > 0 ? CR.tauFit.toFixed(3) : '—') + '</b> (이론 31/15 = 2.067) · ξ <b>' + (CR.xi > 0 ? (CR.xi >= 100 ? Math.round(CR.xi) : CR.xi.toFixed(1)) : '—') + '</b> a (' + (CR.xiKind === '2nd' ? 'ξ/L ' + (CR.xi / L).toFixed(3) + ' · 2차 모멘트' : '지수 감쇠') + ') · n ' + CR.nSamp + ' 표본. ' +
+    '볼프 표본은 크기로 무게가 실리므로 표본마다 1/s 무게를 주어 n_s 를 추정하고, s ∈ [4, 1500] 구간의 기울기를 맞춘다. Tc 에서 벗어나면 ξ 가 급히 줄고 분포의 꼬리가 잘린다 — 「Tc에 고정」으로 되돌린다.';
+  anNote.innerHTML = '냉각 시간 <b>τ ' + (AN.tau < 1 ? AN.tau.toFixed(2) : AN.tau.toFixed(1)) + ' s</b> (×1 기준 ' + Math.round(AN.tau * AN.sweepsPerSec).toLocaleString('en-US') + ' 스윕) · T(t) = 3.8 · (0.8/3.8)^(t/τ) → Tf = 0.8 · 지금 T <b>' + AN.T.toFixed(3) + '</b> · t <b>' + AN.t.toFixed(2) + '</b> s · ρ <b>' + (rhoNow() * 100).toFixed(2) + '%</b> · e <b>' + minus(ESUM / N, 3) + '</b>. ' +
+    '「담금질 QUENCH」 τ = 0.25 s — Tc 를 건널 틈 없이 식어 구역 벽이 얼어붙는다. 「서랭 ANNEAL」 τ = 34 s — 구역이 자랄 시간을 얻어 하나의 큰 자구로 합쳐진다. ' +
+    '냉각이 끝나면(t = τ) 시계를 멈춰 그 단면을 붙잡아 둔다 — 「자동 냉각」을 다시 켜면 구역이 더 자란다. 슬라이더로 τ 를 바꾸면 놓는 순간 새 τ 로 처음부터 다시 식힌다.';
+  fieldNote.innerHTML = '무대를 누르거나 끌면 반지름 <b>R ' + MP.R + '</b> 칸 안의 스핀에 자기장 <b>H ' + (MP.pol > 0 ? '+' : '−') + MP.H.toFixed(1) + ' J</b> 가 걸린다 — ΔE = 2 s (Σ_이웃 + H). +H 는 스핀을 +1(상아)로, −H 는 −1(청동)로 기울인다. H 가 셀수록, T 가 낮을수록 자구가 또렷하게 써진다. (ANNEALING 에서는 냉각 중에도 쓸 수 있다.)';
+  timeNote.textContent = '×1.0에서 METROPOLIS 는 초당 60 스윕(스핀 하나가 초당 60번 뒤집기 시도), CRITICAL 은 초당 96 볼프 스텝(그중 4번은 클러스터를 강조), ANNEALING 은 초당 150 스윕을 굴린다. ×2.0은 두 배, ×0.5는 절반의 빠르기.';
+  flowNote.textContent = S.mode === 'metropolis' ? '자동 갱신을 끄면 메트로폴리스 스윕(과 T 훑기)이 지금 자리에서 멈춘다. 다시 켜면 그 자리에서 이어진다.' : (S.mode === 'critical' ? '자동 클러스터를 끄면 볼프 클러스터 플립과 측정이 멈춘다. 다시 켜면 이어진다.' : '자동 냉각을 끄면 냉각 시계와 스윕이 지금 자리에서 멈춘다. 다시 켜면 이어진다.');
+  commonNote.innerHTML = COMMON_NOTE;
+  capCache = ''; hudCache = '';
+  refreshCaption(); refreshHud(); paintSoundUI();
+}
+function HUD() { hudCache = ''; }
+
+/* ═══════════════ parameter changes ═══════════════ */
+function abortScan() { if (MP.scan.on) { MP.scan.on = false; } }
+function setMetroT(v, user) {
+  abortScan();
+  setTempMetro(v, true);
+  if (user) syncUI();
+  HUD();
+  return MP.T;
+}
+function setCritT(v, user) {
+  setTempCrit(v, true);
+  if (user) syncUI();
+  HUD();
+  return CR.T;
+}
+function setMetroH(v) { MP.H = clamp(isFinite(+v) ? +v : 3, 1.5, 6); HUD(); return MP.H; }
+function setBrushR(v) { MP.R = clamp(Math.round(+v), 3, 14); HUD(); return MP.R; }
+function setPol(p) { MP.pol = +p < 0 ? -1 : 1; syncUI(); return MP.pol; }
+function setTau(v, restart) {
+  AN.tau = clamp(isFinite(+v) ? +v : TAU_DEF, TAU_MIN, TAU_MAX);
+  if (restart) annStart(AN.tau);
+  syncUI();
+  return AN.tau;
+}
+function setTimeScale(v) {
+  v = clamp(isFinite(+v) ? +v : 1, 0, SPEED_MAX);
+  v = Math.round(v * 100) / 100;
+  S.timeScale = v;
+  timeBtns.forEach(b => { const on = Math.abs(+b.dataset.time - v) < 1e-6; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  HUD();
+  return S.timeScale;
+}
+function applyMainV(v, restart) {
+  v = clamp01(v);
+  if (S.mode === 'metropolis') { setMetroT(T_MIN + v * (T_MAX - T_MIN), false); }
+  else if (S.mode === 'critical') { setCritT(DET_MIN + v * (DET_MAX - DET_MIN), false); }
+  else { AN.tau = TAU_MIN * Math.pow(TAU_MAX / TAU_MIN, v); if (restart) annStart(AN.tau); }
+  mainVal.textContent = mainInfo().txt; setRangeFill(mainRange);
+  HUD();
+}
+function nudgeMain(delta) { applyMainV(mainInfo().v + delta, true); }
+function openDrawer(open) {
+  drawer.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  scrim.classList.toggle('is-open', open);
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btnDrawer.classList.toggle('is-on', open);
+}
+function setMode(m) {
+  if (!m || S.mode === m || MODES.indexOf(m) < 0) return;
+  abortScan();
+  HF.fill(0); S.brush.on = false;
+  S.mode = m;
+  SND.whoosh(0.075, 420, 2100, 0.42);
+  if (m === 'critical') {
+    if (!S.seenCritical) {
+      CR.T = TC; CR.pAdd = 1 - Math.exp(-2 / TC);
+      latticeOrdered(); crResetAll(); crWarm(40); crMeasure();
+      S.seenCritical = true;
+    } else crResetCorr();
+  } else if (m === 'annealing') {
+    if (!S.seenAnneal) { S.seenAnneal = true; annStart(AN.tau); }
+  }
+  S.lastInteract = performance.now();
+  syncUI(); planLayouts(); HUD();
+}
+function resetScene() {
+  if (S.mode === 'metropolis') {
+    MP.H = 3.0; MP.R = 6; MP.pol = 1;
+    startScan(true);
+    SND.knock(0.03, 170);
+  } else if (S.mode === 'critical') {
+    CR.T = TC; CR.pAdd = 1 - Math.exp(-2 / TC); CR.hlOn = true;
+    latticeOrdered(); crResetAll(); crWarm(40); crMeasure();
+    S.flow = true; SND.knock(0.03, 170);
+  } else {
+    AN.lastQuench = null; AN.lastAnneal = null; AN.tau = TAU_DEF;
+    annStart(AN.tau); SND.knock(0.03, 170);
+  }
+  S.lastInteract = performance.now();
+  syncUI(); planLayouts();
+}
+function resetAll() {
+  S.mode = 'metropolis'; S.timeScale = 1; S.note = true; S.flow = true;
+  MP.H = 3.0; MP.R = 6; MP.pol = 1;
+  CR.T = TC; CR.pAdd = 1 - Math.exp(-2 / TC); CR.hlOn = true;
+  AN.tau = TAU_DEF; AN.lastQuench = null; AN.lastAnneal = null; AN.run = false; AN.t = 0; AN.done = false;
+  S.seenCritical = false; S.seenAnneal = false;
+  HF.fill(0); S.brush.on = false;
+  crResetAll(); MP.sweepAcc = 0; AN.traceT.length = 0; AN.traceR.length = 0; AN.traceE.length = 0;
+  startScan(true);
+  syncUI(); planLayouts();
+  SND.whoosh(0.06, 300, 1500, 0.4);
+}
+
+/* ═══════════════ pointer ═══════════════ */
+const P = { down: false, id: null, x0: 0, y0: 0, lx: 0, ly: 0, moved: 0 };
+function inArena(px, py) { return px >= Lr.mx0 && px <= Lr.mx0 + Lr.mw && py >= Lr.my0 && py <= Lr.my0 + Lr.mh; }
+function updateBrushAt(px, py) {
+  const c = P2C(px, py);
+  S.brush.cx = clamp(c[0], 0, L - 0.001); S.brush.cy = clamp(c[1], 0, L - 0.001);
+  S.brush.px = px; S.brush.py = py;
+}
+function applyBrushField() {
+  HF.fill(0);
+  if (!S.brush.on) return;
+  const cx = S.brush.cx, cy = S.brush.cy, R = MP.R, R2 = R * R;
+  const x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(L - 1, Math.floor(cx + R));
+  const y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(L - 1, Math.floor(cy + R));
+  const h = MP.pol * MP.H;
+  for (let y = y0; y <= y1; y++) {
+    const dy = y + 0.5 - cy;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x + 0.5 - cx;
+      if (dx * dx + dy * dy <= R2) HF[y * L + x] = h;
+    }
+  }
+}
+function flipClusterAt(px, py) {
+  const c = P2C(px, py);
+  const x = clamp(Math.floor(c[0]), 0, L - 1), y = clamp(Math.floor(c[1]), 0, L - 1);
+  const s = wolffStep(y * L + x, true);
+  crRecord(s);
+  SND.clusterBell(s, (x / L) * 2 - 1);
+  return s;
+}
+function doTap(px, py) {
+  if (!Lr.valid || !inArena(px, py)) return false;
+  S.tapN = (S.tapN || 0) + 1;
+  if (S.mode === 'critical') { flipClusterAt(px, py); return true; }
+  abortScan();
+  updateBrushAt(px, py);
+  S.brush.on = true;
+  applyBrushField();
+  const T = S.mode === 'annealing' ? annT(AN.t) : MP.T;
+  const p4 = Math.exp(-4 / T), p8 = p4 * p4;
+  for (let i = 0; i < 4; i++) sweepMetropolis(T, p4, p8);
+  S.brush.on = false;
+  HF.fill(0);
+  SND.knock(0.02, 180);
+  return true;
+}
+function doDrag(px, py) {
+  if (!Lr.valid) return;
+  if (S.mode === 'critical') {
+    const now = performance.now();
+    if (now - (doDrag._last || 0) > 140) { doDrag._last = now; if (inArena(px, py)) flipClusterAt(px, py); }
+    return;
+  }
+  if (!inArena(px, py)) return;
+  updateBrushAt(px, py);
+  S.brush.on = true;
+}
+function attachCanvasPointer(el) {
+  if (!el || el.__iscPtr) return;
+  el.__iscPtr = true;
+  const pts = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (!SND.on) { SND.enable(); paintSoundUI(); }
+    SND.unlock();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      P.down = true; P.id = e.pointerId; P.x0 = P.lx = e.clientX; P.y0 = P.ly = e.clientY; P.moved = 0;
+      if (S.mode !== 'critical' && inArena(e.clientX, e.clientY)) { updateBrushAt(e.clientX, e.clientY); S.brush.on = true; }
+    }
+    S.lastInteract = performance.now();
+  });
+  el.addEventListener('pointermove', (e) => {
+    const cur = pts.get(e.pointerId); if (!cur) return;
+    cur.x = e.clientX; cur.y = e.clientY;
+    if (!P.down || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.lx, dy = e.clientY - P.ly;
+    P.moved += Math.abs(dx) + Math.abs(dy);
+    P.lx = e.clientX; P.ly = e.clientY;
+    if (P.moved > 5) { doDrag(e.clientX, e.clientY); S.lastInteract = performance.now(); }
+  });
+  const endPtr = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (e.pointerId !== P.id) return;
+    const was = P.down, moved = P.moved;
+    P.down = false; P.id = null;
+    S.brush.on = false; HF.fill(0);
+    if (was && e.type === 'pointerup' && moved < 8) doTap(e.clientX, e.clientY);
+    else if (was) { SND.knock(0.02, 200); }
+    if (S.mode !== 'critical') { S.brush.on = false; }
+    S.lastInteract = performance.now();
+  };
+  el.addEventListener('pointerup', endPtr);
+  el.addEventListener('pointercancel', endPtr);
+}
+window.addEventListener('blur', () => { P.down = false; P.id = null; S.brush.on = false; HF.fill(0); });
+
+/* ═══════════════ events ═══════════════ */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+timeBtns.forEach(b => b.addEventListener('click', () => { setTimeScale(+b.dataset.time); SND.glass(+b.dataset.time === 2 ? 520 : (+b.dataset.time === 0.5 ? 300 : 420), 0.02, 0.3); }));
+protoBtns.forEach(b => b.addEventListener('click', () => {
+  const tau = b.dataset.proto === 'quench' ? TAU_QUENCH : TAU_ANNEAL;
+  annStart(tau); SND.glass(tau < 1 ? 300 : 440, 0.025, 0.4); SND.whoosh(0.04, 400, 1400, 0.35);
+  syncUI();
+}));
+polBtns.forEach(b => b.addEventListener('click', () => { setPol(+b.dataset.pol); SND.knock(0.02, 190); }));
+hRange.addEventListener('input', () => { setMetroH(+hRange.value); hVal.textContent = MP.H.toFixed(1) + ' J'; setRangeFill(hRange); syncUI(); });
+brRange.addEventListener('input', () => { setBrushR(+brRange.value); brVal.textContent = MP.R + ' 칸'; setRangeFill(brRange); syncUI(); });
+btnSweepT.addEventListener('click', () => { startScan(true); SND.glass(392, 0.025, 0.4); SND.whoosh(0.04, 400, 1400, 0.35); });
+btnClearBins.addEventListener('click', () => { abortScan(); mpClearBins(); SND.knock(0.02, 220); syncUI(); });
+btnPinTc.addEventListener('click', () => { setCritT(TC, true); SND.glass(440, 0.025, 0.4); });
+btnHl.addEventListener('click', () => { CR.hlOn = !CR.hlOn; if (!CR.hlOn) CR.flash.fill(0); syncUI(); });
+btnClearSizes.addEventListener('click', () => { crResetHist(); crResetCorr(); SND.knock(0.02, 220); syncUI(); });
+btnRerun.addEventListener('click', () => { annStart(AN.tau); SND.glass(392, 0.025, 0.4); SND.whoosh(0.04, 400, 1400, 0.35); syncUI(); });
+mainRange.addEventListener('input', () => {
+  const v = +mainRange.value / 100;
+  if (S.mode === 'annealing') { AN.tau = TAU_MIN * Math.pow(TAU_MAX / TAU_MIN, v); mainVal.textContent = mainInfo().txt; setRangeFill(mainRange); HUD(); }
+  else { applyMainV(v, true); }
+  S.lastInteract = performance.now();
+});
+mainRange.addEventListener('change', () => { if (S.mode === 'annealing') { annStart(AN.tau); syncUI(); } });
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); measureUI(); planLayouts(); });
+btnSound.addEventListener('click', () => { SND.toggle(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', resetScene);
+btnResetAll.addEventListener('click', resetAll);
+btnFlow.addEventListener('click', () => { S.flow = !S.flow; syncUI(); SND.glass(S.flow ? 440 : 300, 0.02, 0.3); });
+window.addEventListener('wheel', (e) => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  nudgeMain(-dir * 0.05);
+}, { passive: false });
+window.addEventListener('keydown', (e) => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('metropolis');
+  else if (e.key === '2') setMode('critical');
+  else if (e.key === '3') setMode('annealing');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); paintSoundUI(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const up = (e.key === 'ArrowRight' || e.key === 'ArrowUp');
+    nudgeMain(up ? 0.04 : -0.04);
+    S.lastInteract = performance.now();
+  }
+});
+
+/* ═══════════════ sizing / layout measure ═══════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (ink.width !== bw || ink.height !== bh) { ink.width = bw; ink.height = bh; }
+}
+function resize() { sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; }
+
+/* ═══════════════ main loop ═══════════════ */
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  if (frameN === 0) raw = 0;
+  const dt = Math.min(raw, 0.05);
+  S.dt = dt; S.T += dt;
+  S.fade += (1 - S.fade) * Math.min(1, dt * 4.5);
+  const dtS = dt * S.timeScale;
+  S.tS += dtS;
+
+  if (S.mode === 'metropolis') {
+    if (S.flow) {
+      if (MP.scan.on) scanAdvance(dtS);
+      else {
+        MP.sweepAcc += dtS * MP.sweepsPerSec;
+        let guard = 0;
+        while (MP.sweepAcc >= 1 && guard < 8) { MP.sweepAcc -= 1; guard++; sweepMetropolis(MP.T, MP.p4, MP.p8); }
+        if (MP.sweepAcc > 4) MP.sweepAcc = 0;
+        MP.sampAcc += dtS;
+        if (MP.sampAcc >= MP.SAMP_DT) { MP.sampAcc -= MP.SAMP_DT; mpSampleAt(MP.T); }
+        mpTracePush(dtS);
+      }
+    }
+  } else if (S.mode === 'critical') {
+    if (S.flow) crAdvance(dtS);
+    crDecayFlash(dt);
+  } else {
+    if (S.flow) annAdvance(dtS);
+  }
+
+  if (S.mode !== 'critical') applyBrushField(); else HF.fill(0);
+  buildFieldPixels();
+  if (G.kind === 'webgl2') { glDraw(); paintOverlay(ictx); }
+  else draw2D();
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+  if (frameN % 24 === 0) paintSoundUI();
+}
+
+/* ═══════════════ init ═══════════════ */
+function readQuery() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    const m = qs.get('mode'); if (m && MODES.indexOf(m) >= 0) S.mode = m;
+    if (qs.has('speed')) S.timeScale = clamp(+qs.get('speed'), 0, SPEED_MAX);
+    if (qs.has('t')) {
+      const T = +qs.get('t');
+      if (S.mode === 'critical') CR.T = clamp(isFinite(T) ? T : TC, DET_MIN, DET_MAX);
+      else { setTempMetro(T, false); S.qT = MP.T; }
+    }
+    if (qs.has('h')) MP.H = clamp(+qs.get('h'), 1.5, 6);
+    if (qs.has('r')) MP.R = clamp(Math.round(+qs.get('r')), 3, 14);
+    if (qs.has('pol')) MP.pol = +qs.get('pol') < 0 ? -1 : 1;
+    if (qs.has('tau')) AN.tau = clamp(+qs.get('tau'), TAU_MIN, TAU_MAX);
+    if (qs.has('flow')) S.flow = qs.get('flow') !== '0';
+    if (qs.get('note') === '0') S.note = false;
+  } catch (e) {}
+}
+readQuery();
+CR.pAdd = 1 - Math.exp(-2 / CR.T);
+MP.p4 = Math.exp(-4 / MP.T); MP.p8 = MP.p4 * MP.p4;
+latticeOrdered();
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+G.startedAt = performance.now();
+sizeCanvas();
+const glOK = initGL();
+Rn.kind = glOK ? 'webgl2' : 'canvas2d';
+if (!glOK) { Rn.err = G.err || 'gl-failed'; start2D(G.err || 'gl-failed'); }
+else attachCanvasPointer(cv);
+measureUI(); planLayouts();
+HF.fill(0);
+if (S.mode === 'metropolis') {
+  const keepFlow = S.flow;
+  startScan(true);
+  if (!keepFlow) { S.flow = false; }
+} else if (S.mode === 'critical') {
+  S.seenCritical = true;
+  CR.T = clamp(CR.T, DET_MIN, DET_MAX); CR.pAdd = 1 - Math.exp(-2 / CR.T);
+  latticeOrdered(); crResetAll(); crWarm(40); crMeasure();
+} else {
+  S.seenAnneal = true;
+  const keepFlow = S.flow;
+  annStart(AN.tau);
+  if (!keepFlow) S.flow = false;
+}
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(function () {});
+}
+window.addEventListener('resize', () => { resize(); syncUI(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { resize(); syncUI(); }, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════ diagnostics & quiet debug handle ═══════════════ */
+function getState() {
+  const rect = (r) => r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null;
+  const st = curStat(), pk = peakStats();
+  const bins = [];
+  for (let b = 0; b < NBIN; b++) { const s = binStat(b); if (s) bins.push({ T: +s.T.toFixed(2), n: s.n, M: +s.M.toFixed(3), chi: +s.chi.toFixed(2), Cv: +s.Cv.toFixed(2) }); }
+  return {
+    mode: S.mode, timeScale: S.timeScale, flow: S.flow, note: S.note, T: +S.T.toFixed(2), tS: +S.tS.toFixed(2), frameN: frameN, ready: S.ready,
+    dpr: S.dpr, w: S.w, h: S.h, tapN: S.tapN || 0,
+    metro: {
+      T: +MP.T.toFixed(4), H: MP.H, R: MP.R, pol: MP.pol, M: +(MSUM / N).toFixed(4), e: +(ESUM / N).toFixed(4), rho: +rhoNow().toFixed(4),
+      stat: st ? { n: st.n, M: +st.M.toFixed(3), chi: +st.chi.toFixed(2), Cv: +st.Cv.toFixed(2) } : null,
+      peak: pk, bins: bins,
+      scan: { on: MP.scan.on, i: MP.scan.i, len: MP.scan.list.length },
+      mtN: MP.mt.length
+    },
+    crit: {
+      T: +CR.T.toFixed(4), pAdd: +CR.pAdd.toFixed(4), nSteps: CR.nSteps, meanS: CR.nSteps ? +(CR.sumS / CR.nSteps).toFixed(1) : 0, maxS: CR.maxS,
+      tauFit: +CR.tauFit.toFixed(3), tauK: CR.tauK, xi: +CR.xi.toFixed(2), xiKind: CR.xiKind, ratio: +CR.ratio.toFixed(3), nSamp: CR.nSamp, qSamp: CR.qSamp, mbar: +CR.mbar.toFixed(4),
+      lastSize: CR.lastSize, lastBndN: CR.lastBndN, hlOn: CR.hlOn,
+      hCnt: Array.from(CR.hCnt), hW: Array.from(CR.hW), C: Array.from(CR.C).map(v => +v.toFixed(5))
+    },
+    anneal: {
+      tau: +AN.tau.toFixed(3), t: +AN.t.toFixed(2), done: AN.done, recorded: AN.recorded, run: AN.run, T: +AN.T.toFixed(4),
+      rho: +rhoNow().toFixed(4), e: +(ESUM / N).toFixed(4), traceN: AN.traceT.length, view: +annViewMax().toFixed(2),
+      lastQuench: AN.lastQuench, lastAnneal: AN.lastAnneal, freezeRho: AN.freezeRho == null ? null : +AN.freezeRho.toFixed(4)
+    },
+    layout: { valid: Lr.valid, wide: Lr.wide, sx: +Lr.sx.toFixed(1), sy: +Lr.sy.toFixed(1), sz: +Lr.sz.toFixed(1), mx0: +Lr.mx0.toFixed(1), my0: +Lr.my0.toFixed(1), mw: +Lr.mw.toFixed(1), mh: +Lr.mh.toFixed(1), p1: rect(Lr.p1), p2: rect(Lr.p2) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    renderer: { kind: G.kind === 'webgl2' ? 'webgl2' : 'canvas2d', glKind: G.kind, rnKind: Rn.kind, lost: G.lost, err: G.err || Rn.err, attempts: G.attempts.slice(-6), bw: cv ? cv.width : 0, bh: cv ? cv.height : 0, texReady: G.texReady },
+    sound: SND.describe()
+  };
+}
+window.__ISC = {
+  S: S, Lr: Lr, G: G, MP: MP, CR: CR, AN: AN, SND: SND, FLD: FLD, getState: getState,
+  setMode: setMode, setTimeScale: setTimeScale,
+  setMetroT: function (v) { return setMetroT(v, true); }, setCritT: function (v) { return setCritT(v, true); },
+  setTau: function (v, restart) { return setTau(v, restart); }, annStart: annStart, startScan: startScan, scanDone: scanDone,
+  setMetroH: function (v) { setMetroH(v); syncUI(); return MP.H; }, setBrushR: function (v) { setBrushR(v); syncUI(); return MP.R; }, setPol: setPol,
+  setFlow: function (on) { S.flow = !!on; syncUI(); return S.flow; },
+  toggleHL: function () { CR.hlOn = !CR.hlOn; if (!CR.hlOn) CR.flash.fill(0); syncUI(); return CR.hlOn; },
+  clearBins: function () { mpClearBins(); syncUI(); }, clearSizes: function () { crResetHist(); crResetCorr(); syncUI(); },
+  pinTc: function () { setCritT(TC, true); },
+  resetScene: resetScene, resetAll: resetAll, openDrawer: openDrawer,
+  doTap: doTap, doDrag: doDrag, crMeasure: crMeasure, crWarm: crWarm, wolffStep: wolffStep,
+  draw2D: draw2D, glDraw: glDraw, paintOverlay: paintOverlay,
+  constants: { L: L, N: N, TC: TC, T_MIN: T_MIN, T_MAX: T_MAX, T_DEF: T_DEF, DET_MIN: DET_MIN, DET_MAX: DET_MAX, TAU_MIN: TAU_MIN, TAU_MAX: TAU_MAX, TAU_DEF: TAU_DEF, TAU_QUENCH: TAU_QUENCH, TAU_ANNEAL: TAU_ANNEAL, T0_AN: T0_AN, TF_AN: TF_AN, RMAX: RMAX, CNB: CNB, NBIN: NBIN, MODES: MODES, SPEED_MAX: SPEED_MAX }
+};
+
+})();
+</script>
+</body>
+</html>
