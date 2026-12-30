@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>64 · 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발 · 512 bit/frame · S(ℓ) = (c/3) ln((L/π) sin(πℓ/L)) · α* = 70.528779° · S = L/4G_N · No Floor Beneath the Surface — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 64 · 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발 (No Floor Beneath the Surface: Veil, Entanglement, Geodesic, Emergence) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · VEIL(지각의 막): 16 × 16 = 256 소자 · 4단계 세기 → 256 × log₂4 = 512 bit/frame · 10 Hz면 5120 bit/s · 시신경 8.75 Mbit/s(Koch et al. 2006) 대비 1/1709.0; NOISE 0–60 %와 PRIOR 0–100 %(이웃 평균)로 숨은 원·정사각형·삼각형을 판독; 256 소자로 “본다”. ACT II · SPIN(얽힘): L = 64 주기 XX 사슬(c = 1) 마요라나 상관행렬 · S(ℓ) = (c/3) ln((L/πa) sin(πℓ/L)) + c′₁. ℓ = 1 → 2 → 4 → 8 → 12 → 16 → 24 → 32: S = 0.693147 · 0.947508 · 1.184802 · 1.410452 · 1.534867 · 1.615313 · 1.704480 · 1.730878; S − (1/3) ln((64/π) sin(πℓ/64)) → 0.7261; ℓ = 8의 ν_k 여덟: 0.48669 ×2, 0.94433 ×2, 0.99786 ×2, 0.999971 ×2; 적합 기울기 0.333546 → c_est = 3 × 기울기 = 1.00064. ACT III · GEODESIC(측지선): 푸앵카레 원판 K = −1, L(θ; ε) = 2 ln(2 sin(θ/2)/ε) (기울기 1.999988 vs 2); 류–타카야나기 S = L/4G_N, c = 6a (XX 0.166708 → c_est 1.000246 · 임계 이징 0.083338 → 0.500028); 두 구간의 짝짓기는 교차비 x = sin((θ₂−θ₁)/2) sin((θ₄−θ₃)/2) / [sin((θ₃−θ₁)/2) sin((θ₄−θ₂)/2)] = 1/2에서 뒤집힌다 — 대칭 구간 α* = 2 arctan(1/√2) = 70.528779°; α = 60° → x 0.333333, S_dis −1.38629, S_cross −0.69315; α = 70° → x 0.490291, −1.11173 / −1.07289; α = 80° → x 0.704088, −0.88388 / −1.75072; 무작위 네 점 2000/2000 일치. ACT IV · EMERGENT(창발): S(λ) = λS₀, L_min = 6λS₀ (S₀ = 1.730878, c = 1, 4G_N = 6/c), d(λ) = 2 ln(2/λ); λ = 1.00 → S 1.730878 · L_min 10.385271 · d 1.386294; 0.75 → 1.298159 · 7.788953 · 1.961659; 0.50 → 0.865439 · 5.192635 · 2.772589; 0.25 → 0.432720 · 2.596318 · 4.158883; 0.10 → 0.173088 · 1.038527 · 5.991465; 0.01 → 0.017309 · 0.103853 · 10.596635; 홀로그래피 비트 log₁₀ S = A/(4 l_P² ln 2): 1 m² 69.140 · 태양 질량 블랙홀 77.180 · 지구 표면 83.848 · Sgr A* 90.447 · M87* 96.806 · 허블 반경 구 110.514. Canvas 2D 전용, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/no-floor-beneath/">
+<meta property="og:title" content="64 · 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발 · No Floor Beneath the Surface — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="지각의 막(256 소자 · 512 bit/frame · 1/1709)에서 시작해, L = 64 XX 사슬의 얽힘 엔트로피(기울기 1/3 → c = 1.00064), 원판 위 두 구간의 상전이(x = 1/2 · α* = 70.528779°), 얽힘을 지우면 찢어지는 공간(L_min = 6λS₀ · d = 2 ln(2/λ))까지 — 네 막의 인터랙티브 실험.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/no-floor-beneath/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/no-floor-beneath/#page","url":"https://studio-ezy.com/imaginarium/no-floor-beneath/","name":"64 · 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발 · No Floor Beneath the Surface: Veil, Entanglement, Geodesic, Emergence — Imaginarium — Lee Ji Hwan","description":"Imaginarium 64 · No Floor Beneath the Surface — an interactive work by Lee Ji Hwan. Four acts: VEIL (16 × 16 = 256 cells, 4 levels, 512 bit/frame, 5120 bit/s at 10 Hz, 1/1709 of the optic nerve's 8.75 Mbit/s; NOISE and PRIOR inference of a hidden circle, square or triangle), SPIN (periodic XX chain L = 64, c = 1: S(ℓ) = (c/3) ln((L/πa) sin(πℓ/L)) + c′₁; S(1…32) = 0.693147, 0.947508, 1.184802, 1.410452, 1.534867, 1.615313, 1.704480, 1.730878; c′₁ → 0.7261; ν_k at ℓ = 8 = 0.48669 ×2, 0.94433 ×2, 0.99786 ×2, 0.999971 ×2; slope 0.333546 → c_est 1.00064), GEODESIC (Poincaré disk K = −1, L(θ; ε) = 2 ln(2 sin(θ/2)/ε), slope 1.999988; Ryu–Takayanagi S = L/4G_N, c = 6a, c_est 1.000246 XX / 0.500028 Ising; two-interval pairing transition at cross ratio x = 1/2, α* = 70.528779°; α = 60° x 0.333333, S_dis −1.38629, S_cross −0.69315; 70° x 0.490291, −1.11173 / −1.07289; 80° x 0.704088, −0.88388 / −1.75072; 2000/2000 random quadruples obey the rule), EMERGENT (S(λ) = λS₀, L_min = 6λS₀, d(λ) = 2 ln(2/λ) with S₀ = 1.730878; λ = 1, 0.75, 0.5, 0.25, 0.1, 0.01 → L_min 10.385271, 7.788953, 5.192635, 2.596318, 1.038527, 0.103853 and d 1.386294, 1.961659, 2.772589, 4.158883, 5.991465, 10.596635; holographic bits log₁₀ = 69.140, 77.180, 83.848, 90.447, 96.806, 110.514). Canvas 2D only, no external requests, Web Audio synthesis (off by default).","inLanguage":["ko","en"],"isPartOf":{"@id":"https://studio-ezy.com/imaginarium/#page"},"about":{"@id":"https://studio-ezy.com/#artist"}}</script>
+<style>
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 64 — 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발
+   NO FLOOR BENEATH THE SURFACE: VEIL, ENTANGLEMENT, GEODESIC, EMERGENCE
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="veil"] .blk[data-act="veil"],
+body[data-act="spin"] .blk[data-act="spin"],
+body[data-act="geodesic"] .blk[data-act="geodesic"],
+body[data-act="emergent"] .blk[data-act="emergent"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile4 .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.05em; font-size:8.8px; padding:0 2px; }
+.seg.tile4 .tbtn:last-child{ border-right:0; }
+.seg.tile4 .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg.tile4 .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile8{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile8 .tbtn{ border:0; border-right:1px solid var(--hair2); border-bottom:1px solid var(--hair2); height:30px; letter-spacing:.02em; font-size:9.2px; }
+.seg.tile8 .tbtn:nth-child(4n){ border-right:0; }
+.seg.tile8 .tbtn:nth-child(n+5){ border-bottom:0; }
+.seg.preset6{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.preset6 .tbtn{ border:0; border-right:1px solid var(--hair2); border-bottom:1px solid var(--hair2); height:34px; letter-spacing:.01em; font-size:8.9px; padding:0 3px; }
+.seg.preset6 .tbtn:nth-child(3n){ border-right:0; }
+.seg.preset6 .tbtn:nth-child(n+4){ border-bottom:0; }
+.seg .tbtn span{ display:block; font-size:7.6px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+
+
+</style>
+</head>
+<body data-act="veil">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">64</span></div>
+    <div class="sub">표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발 · NO FLOOR BENEATH THE SURFACE: VEIL, ENTANGLEMENT, GEODESIC, EMERGENCE</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 64 — 표면 아래에 바닥이 없다 · 막, 얽힘, 측지선, 창발 · No Floor Beneath the Surface — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · VEIL ══════════ -->
+    <div class="blk" data-act="veil">
+      <div class="kicker">ACT I · VEIL — 지각의 막</div>
+      <h2 class="t">막은 512비트만 나른다<small>16 × 16 = 256 소자 · 4단계 · 10 Hz에서 5120 bit/s</small></h2>
+      <p class="lede">막 뒤에 숨은 도형은 원·정사각형·삼각형 하나다. 격자는 그 안팎을 소자마다 네 단계의 세기(<span class="mono">0 · 1/3 · 2/3 · 1</span>)로만 보여 준다 — 한 프레임 <span class="mono">256 × log₂4 = 512 bit</span>, 시신경이 뇌로 보내는 <span class="mono">8.75 Mbit/s</span>의 <b>1/1709</b>다. <b>NOISE</b>를 올리면 소자가 흔들리고, <b>PRIOR</b>를 올리면 “도형은 매끄럽다”는 예측으로 이웃을 평균내며 읽는다. <b>READ</b>로 판독하면 막 위에 추측한 윤곽이 그려진다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgNoise">NOISE · 잡음<b>소자별 0–60 %</b></label>
+          <input id="rgNoise" type="range" min="0" max="60" step="1" value="20" aria-label="NOISE (0–60 %)">
+          <output id="outNoise" for="rgNoise">20%</output>
+        </div>
+        <div class="srow">
+          <label for="rgPrior">PRIOR · 예측<b>이웃 평균 0–100 %</b></label>
+          <input id="rgPrior" type="range" min="0" max="100" step="1" value="50" aria-label="PRIOR (0–100 %)">
+          <output id="outPrior" for="rgPrior">50%</output>
+        </div>
+        <div class="seg tile4" role="group" aria-label="SHAPE">
+          <button class="tbtn" type="button" data-shape="circle" aria-pressed="true">원<span>CIRCLE</span></button>
+          <button class="tbtn" type="button" data-shape="square" aria-pressed="false">정사각형<span>SQUARE</span></button>
+          <button class="tbtn" type="button" data-shape="triangle" aria-pressed="false">삼각형<span>TRIANGLE</span></button>
+          <button class="tbtn" type="button" data-shape="random">무작위<span>SEED</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="veil:read">READ</button>
+          <button class="tbtn" type="button" data-act="veil:step">STEP</button>
+          <button class="tbtn" type="button" data-act="veil:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roVeil" aria-live="off"></div>
+      <p class="cap">THE VEIL CARRIES ONLY 512 BITS. YOU STILL SEE.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>정보율</b> — 256 소자 × log₂4 = <b>512 bit/frame</b>; 10 Hz → <b>5120 bit/s</b>; 시신경 8.75 Mbit/s(Koch et al. 2006) / 5120 = <b>1709.0</b>배 → 1/1709. 1 m²의 홀로그래픽 비트 1.380686 × 10⁶⁹개(log₁₀ 69.140)와 같은 막의 두 끝.</p>
+        <p><b>판독</b> — 소자 세기는 도형의 5×5 부분 표본 덮임을 네 단계로 양자화한다. NOISE는 시드 PRNG로 같은 시드에 같은 잡음을 주고(±1.5·NOISE), PRIOR는 이웃 평균 8회 완화(p = 0.5·PRIOR)다. 판독은 후보 셋(원·정사각형·삼각형)의 덮임 지도와의 피어슨 상관 최댓값 — NOISE 0 %에서 0.997, 20 % · PRIOR 50 %에서 0.97, 60 % · PRIOR 0 %에서 0.61–0.64까지 내려가고, PRIOR를 지나치게 올리면(100 %) 각진 도형을 원으로 잘못 읽기도 한다 — NOISE 60 % · PRIOR 100 %에서 정사각형 40회 중 5회 오독(과한 사전).</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · SPIN ══════════ -->
+    <div class="blk" data-act="spin">
+      <div class="kicker">ACT II · SPIN — 1차원 사슬의 얽힘</div>
+      <h2 class="t">얽힘은 로그로 자란다<small>L = 64 XX 사슬 (c = 1) · S(ℓ) = (c/3) ln((L/πa) sin(πℓ/L)) + c′₁</small></h2>
+      <p class="lede"><span class="mono">L = 64</span>개의 스핀이 원 위에 있고, 밝은 블록 <span class="mono">ℓ</span>개와 나머지 사이의 얽힘 엔트로피 <span class="mono">S(ℓ)</span>를 마요라나 상관행렬로 직접 잰 값이다. <b>CUT</b>으로 블록을 늘리면 안쪽의 <b>ν<sub>k</sub></b> 막대가 하나씩 태어나 <span class="mono">1</span>을 향해 자라고, <span class="mono">S(ℓ)</span>는 <span class="mono">(1/3) ln((64/π) sin(πℓ/64)) + c′₁</span>을 따라 오른다 — 기울기가 곧 <span class="mono">c/3</span>다. <b>SPECTRUM</b>과 <b>CURVE</b>로 겹쳐 본다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgCut">CUT · ℓ<b>블록 길이 1–32</b></label>
+          <input id="rgCut" type="range" min="1" max="32" step="1" value="8" aria-label="CUT ℓ (1–32)">
+          <output id="outCut" for="rgCut">8</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="spin:spec" aria-pressed="true">SPECTRUM</button>
+          <button class="tbtn" type="button" data-act="spin:curve" aria-pressed="true">CURVE</button>
+          <button class="tbtn" type="button" data-act="spin:step">STEP</button>
+          <button class="tbtn" type="button" data-act="spin:play" aria-pressed="false">PLAY</button>
+          <button class="tbtn" type="button" data-act="spin:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roSpin" aria-live="off"></div>
+      <p class="cap">ENTANGLEMENT GROWS LIKE LOG SIN — AND ITS SLOPE IS c/3.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>S(ℓ), L = 64 (주기 XX)</b> — ℓ = 1: 0.693147 · 2: 0.947508 · 4: 1.184802 · 8: 1.410452 · 12: 1.534867 · 16: 1.615313 · 24: 1.704480 · 32: 1.730878. 이론 (1/3) ln((64/π) sin(πℓ/64)): −0.000134 · 0.230513 · 0.459954 · 0.684535 · 0.808798 · 0.889193 · 0.978327 · 1.004718. 차 S − 이론: 0.693281 · 0.716995 · 0.724849 · 0.725917 · 0.726069 · 0.726120 · 0.726154 · 0.726161 → 0.7261.</p>
+        <p><b>ℓ = 8의 ν<sub>k</sub> 여덟</b> — 0.48669, 0.48669, 0.94433, 0.94433, 0.99786, 0.99786, 0.999971, 0.999971. <b>기울기</b> — ℓ = 8…32 최소제곱 0.333546 → c_est = 3 × 기울기 = 1.00064 (해석 1/3 → 1). ℓ = 1의 S = ln 2(한 사이트의 최대 혼합).</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · GEODESIC ══════════ -->
+    <div class="blk" data-act="geodesic">
+      <div class="kicker">ACT III · GEODESIC — 원판의 두 구간과 상전이</div>
+      <h2 class="t">x = 1/2에서 뒤집힌다<small>류–타카야나기 S = L/4G_N · c = 6a · α* = 70.528779°</small></h2>
+      <p class="lede">경계 원 위의 두 조각 <span class="mono">A = [θ₁, θ₂]</span>, <span class="mono">B = [θ₃, θ₄]</span>를 잇는 최소 곡면은 세 후보(분리·교차·엇갈림) 중 하나다. 어느 것이 가장 짧은지는 <b>교차비 x</b> 하나가 <span class="mono">1/2</span>을 지나는 순간에 바뀐다. 대칭 구간 <span class="mono">A = [0, α]</span>, <span class="mono">B = [180°−α, 180°]</span>에서는 <span class="mono">x = tan²(α/2)</span>, 전이는 <span class="mono">α* = 2 arctan(1/√2)</span>다. <b>DRAG</b>로 네 점을 아무 데나 끌어도 규칙은 같다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgAlpha">ALPHA · α<b>대칭 두 구간 30–89°</b></label>
+          <input id="rgAlpha" type="range" min="30" max="89" step="1" value="80" aria-label="ALPHA α (30–89도)">
+          <output id="outAlpha" for="rgAlpha">80°</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="geod:drag" aria-pressed="false">DRAG</button>
+          <button class="tbtn" type="button" data-act="geod:pairs" aria-pressed="false">PAIRS</button>
+          <button class="tbtn" type="button" data-act="geod:step">STEP</button>
+          <button class="tbtn" type="button" data-act="geod:play" aria-pressed="false">PLAY</button>
+          <button class="tbtn" type="button" data-act="geod:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roGeod" aria-live="off"></div>
+      <p class="cap">THE PAIRING SWITCHES AT x = 1/2.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>전이</b> — α* = 2 arctan(1/√2) = 1.23095942 rad = <b>70.528779°</b> (x = 0.5, S_dis = S_cross = −1.09861). ℓ(θᵢ, θⱼ) = ln sin(|θⱼ−θᵢ|/2).</p>
+        <p><b>표본</b> — α = 60°: x 0.333333 · S_dis −1.38629 · S_cross −0.69315. α = 70°: x 0.490291 · −1.11173 / −1.07289. α = 80°: x 0.704088 · −0.88388 / −1.75072. x &lt; 1/2이면 분리, x &gt; 1/2이면 교차가 최소.</p>
+        <p><b>무작위 네 점 2000개</b> — x &lt; 1/2 → 분리, x &gt; 1/2 → 교차: 2000/2000 일치. “엇갈림” (θ₁,θ₃)+(θ₂,θ₄)이 최소인 경우 0. <b>측지선</b> — L(θ; ε) = 2 ln(2 sin(θ/2)/ε), 이산 극소 곡선의 기울기 ∂L/∂ln sin(θ/2) = 1.999988 (해석 2). 류–타카야나기 S = a·L + b: XX a = 0.166708 → c_est = 6a = 1.000246 · 임계 이징 a = 0.083338 → 0.500028.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · EMERGENT ══════════ -->
+    <div class="blk" data-act="emergent">
+      <div class="kicker">ACT IV · EMERGENT — 얽힘을 지우면 공간이 찢어진다</div>
+      <h2 class="t">얽힘을 지우면 찢어진다<small>S(λ) = λS₀ · L_min = 6λS₀ · d(λ) = 2 ln(2/λ)</small></h2>
+      <p class="lede">원판 안의 두 반쪽을 잇는 목(neck)의 최소 곡면 길이는 <span class="mono">L_min = 6λS₀</span>다(<span class="mono">S₀ = 1.730878</span>, <span class="mono">c = 1</span>, <span class="mono">4G_N = 6/c</span>). <b>SEAM</b>으로 얽힘 <span class="mono">λ</span>를 지우면 목은 가늘어지고 두 반쪽 사이의 벌크 거리 <span class="mono">d(λ) = 2 ln(2/λ)</span>는 무한으로 간다. 아래 띠는 경계 넓이 <span class="mono">A</span>에 담기는 홀로그래픽 비트 <span class="mono">log₁₀ S = log₁₀(A / 4 l_P² ln 2)</span> 여섯 점이다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgSeam">SEAM · λ<b>남은 얽힘 0.01–1.00</b></label>
+          <input id="rgSeam" type="range" min="0.01" max="1" step="0.01" value="1" aria-label="SEAM λ (0.01–1.00)">
+          <output id="outSeam" for="rgSeam">1.00</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="emer:cut" aria-pressed="false">CUT</button>
+          <button class="tbtn" type="button" data-act="emer:step">STEP</button>
+          <button class="tbtn" type="button" data-act="emer:play" aria-pressed="false">PLAY</button>
+          <button class="tbtn" type="button" data-act="emer:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roEmer" aria-live="false"></div>
+      <p class="cap">DISENTANGLE, AND THE SPACE TEARS APART.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>표</b> — λ = 1.00: S 1.730878 · L_min 10.385271 · d 1.386294. 0.75: 1.298159 · 7.788953 · 1.961659. 0.50: 0.865439 · 5.192635 · 2.772589. 0.25: 0.432720 · 2.596318 · 4.158883. 0.10: 0.173088 · 1.038527 · 5.991465. 0.01: 0.017309 · 0.103853 · 10.596635.</p>
+        <p><b>홀로그래피 비트 log₁₀</b> — 1 m² 평면 69.140 · 태양 질량 블랙홀 77.180 · 지구 표면 83.848 · Sgr A* 90.447 · M87* 96.806 · 허블 반경 구 110.514. 1 m² = 1.380686 × 10⁶⁹ bits (S = A / 4 l_P² ln 2).</p>
+        <p><b>무엇이 정설이고 무엇이 가설인가</b> — 블랙홀 엔트로피의 A/4와 임계 사슬의 로그 법칙은 확립된 계산이고, “공간이 얽힘으로 꿰매진다”는 AdS/CFT 안의 강한 증거를 가진 가설이다.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="veil" aria-selected="true"><b>I</b><span class="tn">VEIL</span><span class="tk">지각의 막</span></button>
+  <button class="tab" type="button" role="tab" data-act="spin" aria-selected="false"><b>II</b><span class="tn">SPIN</span><span class="tk">얽힘</span></button>
+  <button class="tab" type="button" role="tab" data-act="geodesic" aria-selected="false"><b>III</b><span class="tn">GEODESIC</span><span class="tk">측지선</span></button>
+  <button class="tab" type="button" role="tab" data-act="emergent" aria-selected="false"><b>IV</b><span class="tn">EMERGENT</span><span class="tk">창발</span></button>
+</nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 64 — 표면 아래에 바닥이 없다 — 막, 얽힘, 측지선, 창발
+   NO FLOOR BENEATH THE SURFACE: VEIL, ENTANGLEMENT, GEODESIC, EMERGENCE
+   ACT I · VEIL     — 256 소자 · 4단계 · 512 bit/frame · 10 Hz → 5120 bit/s · 시신경 8.75 Mbit/s의 1/1709
+   ACT II · SPIN    — L = 64 XX 사슬 (c = 1) · S(ℓ) = (c/3) ln((L/πa) sin(πℓ/L)) + c′₁ · ν_k · 기울기 1/3 → c = 1
+   ACT III · GEODESIC — 푸앵카레 원판 · L(θ) = 2 ln(2 sin(θ/2)/ε) · S = L/4G_N · c = 6a · 두 구간 상전이 x = 1/2
+   ACT IV · EMERGENT  — S(λ) = λS₀ · L_min = 6λS₀ · d = 2 ln(2/λ) · 홀로그래피 비트 A / 4 l_P²
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI, D2R = PI / 180, R2D = 180 / PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const sup = n => String(n).split('').map(c => ({ '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻', '+': '' }[c] || c)).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ───────────────────────── ACT I · VEIL — 256 소자 ───────────────────────── */
+const VN = 16, VCELL = 16, VPITCH = 18, VX0 = 116, VY0 = 66, VGRID = 288;
+const VSHAPES = ['circle', 'square', 'triangle'];
+const VNAME = { circle: '원', square: '정사각형', triangle: '삼각형' };
+const VEN = { circle: 'CIRCLE', square: 'SQUARE', triangle: 'TRIANGLE' };
+const VNOTR = { dx: 0, dy: 0, s: 1, rot: 0 };
+
+/* 도형 안쪽인가 — 좌표는 격자 한가운데 (0,0), y는 아래로 */
+function veilInside(shape, x, y, tr) {
+  tr = tr || VNOTR;
+  const px = (x - tr.dx) / tr.s, py = (y - tr.dy) / tr.s;
+  const c = Math.cos(tr.rot), s = Math.sin(tr.rot);
+  const u = px * c - py * s, v = px * s + py * c;
+  if (shape === 'circle') return u * u + v * v <= 0.34 * 0.34;
+  if (shape === 'square') return Math.abs(u) <= 0.27 && Math.abs(v) <= 0.27;
+  /* triangle — 꼭짓점 (0,−0.42), (−0.42, 0.34), (0.42, 0.34) */
+  const ax = 0, ay = -0.42, bx = -0.42, by = 0.34, cx_ = 0.42, cy = 0.34;
+  const d1 = (u - bx) * (ay - by) - (ax - bx) * (v - by);
+  const d2 = (u - cx_) * (by - cy) - (bx - cx_) * (v - cy);
+  const d3 = (u - ax) * (cy - ay) - (cx_ - ax) * (v - ay);
+  const neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+  return !(neg && pos);
+}
+/* 소자 하나의 덮임 (4×4 부분 표본 평균, 0..1) — n×n 격자 */
+function veilCoverage(shape, tr, n) {
+  n = n || VN; const arr = new Float64Array(n * n), SS = 4;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    let c = 0;
+    for (let sj = 0; sj < SS; sj++) for (let si = 0; si < SS; si++) {
+      const x = (i + (si + 0.5) / SS) / n - 0.5, y = (j + (sj + 0.5) / SS) / n - 0.52;
+      if (veilInside(shape, x, y, tr)) c++;
+    }
+    arr[j * n + i] = c / (SS * SS);
+  }
+  return arr;
+}
+/* 도형마다 하나씩 — 판독의 세 후보 지도 (기본 자리, 덮임 값 그대로) */
+const VEIL_TPL = {};
+(function () { for (const s of VSHAPES) VEIL_TPL[s] = veilCoverage(s, VNOTR, VN); })();
+
+/* 시드가 정하는 무작위 도형 — 도형 하나 + 작은 어긋남 */
+function veilRandom(seed) {
+  const rng = makeRng((seed * 2654435761) >>> 0);
+  const shape = VSHAPES[Math.floor(rng() * 3) % 3];
+  const tr = { dx: (rng() - 0.5) * 0.10, dy: (rng() - 0.5) * 0.10, s: 0.93 + rng() * 0.10, rot: (rng() - 0.5) * 0.6 };
+  return { shape: shape, tr: tr };
+}
+function veilCfg(shape, seed) {
+  if (shape === 'random') { const r = veilRandom(seed); return { shape: r.shape, tr: r.tr, random: true }; }
+  return { shape: shape, tr: VNOTR, random: false };
+}
+/* 양자화: 소자 세기 → 단계 0..3 (값 0, 1/3, 2/3, 1) */
+const vQuantLevel = v => clamp(Math.round(clamp(v, 0, 1) * 3), 0, 3);
+/* 감각 — 시드 PRNG의 잡음을 더해 네 단계로만 남긴다 */
+function veilObserve(tru, noise, seed) {
+  const rng = makeRng((seed * 40503 + 0x9E3779B9) >>> 0), out = new Int8Array(VN * VN);
+  let lit = 0;
+  for (let i = 0; i < VN * VN; i++) {
+    const v = tru[i] / 3 + (noise / 100) * 1.5 * (2 * rng() - 1);
+    const q = vQuantLevel(v); out[i] = q; if (q > 0) lit++;
+  }
+  return { obs: out, lit: lit };
+}
+/* 사전 — "도형은 매끄럽다": 이웃 평균 8회 완화 (p = 0.5 · PRIOR) */
+function veilPosterior(obs, prior) {
+  const F = new Float64Array(VN * VN); for (let i = 0; i < VN * VN; i++) F[i] = obs[i] / 3;
+  const p = (prior / 100) * 0.5; if (p <= 0) return F;
+  const G = new Float64Array(VN * VN);
+  for (let it = 0; it < 8; it++) {
+    for (let j = 0; j < VN; j++) for (let i = 0; i < VN; i++) {
+      let s = 0, k = 0;
+      if (i > 0) { s += F[j * VN + i - 1]; k++; } if (i < VN - 1) { s += F[j * VN + i + 1]; k++; }
+      if (j > 0) { s += F[(j - 1) * VN + i]; k++; } if (j < VN - 1) { s += F[(j + 1) * VN + i]; k++; }
+      G[j * VN + i] = F[j * VN + i] + p * (s / k - F[j * VN + i]);
+    }
+    F.set(G);
+  }
+  return F;
+}
+/* 피어슨 상관 */
+function vCorr(A, B) {
+  const n = A.length; let ma = 0, mb = 0;
+  for (let i = 0; i < n; i++) { ma += A[i]; mb += B[i]; } ma /= n; mb /= n;
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { const a = A[i] - ma, b = B[i] - mb; num += a * b; da += a * a; db += b * b; }
+  return num / Math.sqrt(da * db || 1);
+}
+function veilInfer(F) {
+  const sc = {}; let best = 'circle', bv = -2;
+  for (const s of VSHAPES) { sc[s] = vCorr(F, VEIL_TPL[s]); if (sc[s] > bv) { bv = sc[s]; best = s; } }
+  return { scores: sc, best: best, r: bv };
+}
+
+/* ───────────────────────── ACT II · SPIN — L = 64 XX 사슬 ───────────────────────── */
+/* 마요라나 상관행렬로 직접 잰 값 (Peschel 2003) — ℓ = 1…32, L = 64 주기 XX (c = 1) */
+const SPIN_S = [0.69314718,0.94750829,1.08817897,1.1848022,1.2585519,1.31810632,1.3678801,1.41045208,1.44746905,1.48004919,1.50898693,1.53486684,1.55813127,1.57912266,1.59811119,1.61531336,1.63090496,1.64503028,1.65780881,1.66934022,1.67970808,1.68898273,1.69722348,1.70448031,1.71079522,1.71620331,1.72073357,1.72440959,1.72725004,1.72926907,1.73047657,1.73087843];
+const SPIN_NU = [
+  [0.0],
+  [0.636876,0.636876],
+  [0.0,0.900678,0.900678],
+  [0.553669,0.553669,0.977569,0.977569],
+  [0.0,0.849851,0.849851,0.995446,0.995446],
+  [0.512449,0.512449,0.959066,0.959066,0.999128,0.999128],
+  [0.0,0.817264,0.817264,0.990242,0.990242,0.999839,0.999839],
+  [0.48669,0.48669,0.94433,0.94433,0.99786,0.99786,0.999971,0.999971],
+  [0.0,0.79405,0.79405,0.985286,0.985286,0.999557,0.999557,0.999995,0.999995],
+  [0.468717,0.468717,0.932423,0.932423,0.99646,0.99646,0.999912,0.999912,0.999999,0.999999],
+  [0.0,0.776516,0.776516,0.9808,0.9808,0.999204,0.999204,0.999983,0.999983,1.0,1.0],
+  [0.455377,0.455377,0.922661,0.922661,0.995061,0.995061,0.99983,0.99983,0.999997,0.999997,1.0,1.0],
+  [0.0,0.762802,0.762802,0.976825,0.976825,0.998819,0.998819,0.999965,0.999965,1.0,1.0,1.0,1.0],
+  [0.445103,0.445103,0.914579,0.914579,0.993731,0.993731,0.999734,0.999734,0.999993,0.999993,1.0,1.0,1.0,1.0],
+  [0.0,0.751851,0.751851,0.973348,0.973348,0.998429,0.998429,0.999943,0.999943,0.999999,0.999999,1.0,1.0,1.0,1.0],
+  [0.437013,0.437013,0.90786,0.90786,0.992507,0.992507,0.99963,0.99963,0.999988,0.999988,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.74301,0.74301,0.97034,0.97034,0.998054,0.998054,0.999918,0.999918,0.999998,0.999998,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.430572,0.430572,0.902281,0.902281,0.991409,0.991409,0.999527,0.999527,0.999983,0.999983,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.735856,0.735856,0.967772,0.967772,0.997707,0.997707,0.999892,0.999892,0.999996,0.999996,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.425434,0.425434,0.897681,0.897681,0.990449,0.990449,0.999429,0.999429,0.999977,0.999977,0.999999,0.999999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.730099,0.730099,0.965617,0.965617,0.997397,0.997397,0.999866,0.999866,0.999995,0.999995,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.421365,0.421365,0.893944,0.893944,0.989631,0.989631,0.999339,0.999339,0.99997,0.99997,0.999999,0.999999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.725537,0.725537,0.963854,0.963854,0.997131,0.997131,0.999843,0.999843,0.999994,0.999994,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.418206,0.418206,0.890984,0.890984,0.988961,0.988961,0.999263,0.999263,0.999965,0.999965,0.999999,0.999999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.722029,0.722029,0.962464,0.962464,0.996913,0.996913,0.999823,0.999823,0.999993,0.999993,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.415845,0.415845,0.88874,0.88874,0.988438,0.988438,0.9992,0.9992,0.99996,0.99996,0.999999,0.999999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.719475,0.719475,0.961433,0.961433,0.996747,0.996747,0.999807,0.999807,0.999992,0.999992,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.414208,0.414208,0.887166,0.887166,0.988064,0.988064,0.999155,0.999155,0.999957,0.999957,0.999998,0.999998,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.717807,0.717807,0.960751,0.960751,0.996635,0.996635,0.999796,0.999796,0.999991,0.999991,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.413244,0.413244,0.886232,0.886232,0.98784,0.98784,0.999127,0.999127,0.999954,0.999954,0.999998,0.999998,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.0,0.716983,0.716983,0.960412,0.960412,0.996579,0.996579,0.999791,0.999791,0.999991,0.999991,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  [0.412926,0.412926,0.885923,0.885923,0.987765,0.987765,0.999118,0.999118,0.999954,0.999954,0.999998,0.999998,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0]
+];
+const SPIN_L = 64;
+const SPIN_THEORY = SPIN_S.map((_, i) => { const ell = i + 1; return (1 / 3) * Math.log((SPIN_L / PI) * Math.sin(PI * ell / SPIN_L)); });
+/* 기울기 — S(ℓ) 을 ln sin(πℓ/L) 에 최소제곱 적합 (ℓ = 8…32) */
+const SPIN_FIT = (function () {
+  const a = 8, b = 32; let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let ell = a; ell <= b; ell++) {
+    const x = Math.log(Math.sin(PI * ell / SPIN_L)), y = SPIN_S[ell - 1];
+    n++; sx += x; sy += y; sxx += x * x; sxy += x * y;
+  }
+  const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), b0 = (sy - slope * sx) / n;
+  let rms = 0; for (let ell = a; ell <= b; ell++) { const x = Math.log(Math.sin(PI * ell / SPIN_L)); const e = SPIN_S[ell - 1] - (slope * x + b0); rms += e * e; }
+  return { slope: slope, c: 3 * slope, b: b0, rms: Math.sqrt(rms / n), a: a, b: b };
+})();
+
+/* ───────────────────────── ACT III · GEODESIC — 원판 위 두 구간 ───────────────────────── */
+const GEO = { cx: 260, cy: 250, R: 180 };
+const GEOD_ALPHA_STAR = 2 * Math.atan(1 / Math.sqrt(2)) * R2D;   /* 70.528779° */
+function geoSeg(a, b) { return Math.log(Math.sin(Math.abs(b - a) * D2R / 2)); }
+function geoSym(alpha) { return [0, alpha, 180 - alpha, 180]; }
+/* 네 경계점 θ₁<θ₂<θ₃<θ₄ (도) — 세 후보와 교차비 x */
+function geoEval(th) {
+  const dis = geoSeg(th[0], th[1]) + geoSeg(th[2], th[3]);
+  const cross = geoSeg(th[0], th[3]) + geoSeg(th[1], th[2]);
+  const alt = geoSeg(th[0], th[2]) + geoSeg(th[1], th[3]);
+  const num = Math.sin((th[1] - th[0]) * D2R / 2) * Math.sin((th[3] - th[2]) * D2R / 2);
+  const den = Math.sin((th[2] - th[0]) * D2R / 2) * Math.sin((th[3] - th[1]) * D2R / 2);
+  const x = num / den;
+  let pair = 'dis', mn = dis;
+  if (cross < mn) { pair = 'cross'; mn = cross; }
+  if (alt < mn) { pair = 'alt'; mn = alt; }
+  const aeff = 2 * Math.atan(Math.sqrt(clamp(x, 0, 1e9))) * R2D;   /* x = tan²(α/2) 의 역 — 소리와 표시에 */
+  return { th: th, dis: dis, cross: cross, alt: alt, x: x, pair: pair, min: mn, dS: dis - cross, aeff: aeff };
+}
+function geoFreqDis(alphaDeg) { const a = alphaDeg * D2R; return 660 * Math.sin(a / 2) * Math.sin(a / 2); }
+function geoFreqCross(alphaDeg) { return 660 * Math.cos(alphaDeg * D2R); }
+/* 원판 위 두 경계점을 잇는 측지선의 직교원 (캔버스 픽셀) — Δ>180°면 보완 호 */
+function geoArc(t1, t2) {
+  let d = Math.abs(t2 - t1), mid = (t1 + t2) / 2;
+  if (d > 180) { d = 360 - d; mid += 180; }
+  const P1 = { x: GEO.cx + GEO.R * Math.cos(t1 * D2R), y: GEO.cy - GEO.R * Math.sin(t1 * D2R) };
+  const P2 = { x: GEO.cx + GEO.R * Math.cos(t2 * D2R), y: GEO.cy - GEO.R * Math.sin(t2 * D2R) };
+  if (Math.abs(d - 180) < 1e-9) return { straight: true, P1: P1, P2: P2 };
+  const h = d * D2R / 2, sec = 1 / Math.cos(h), rad = Math.tan(h);
+  const Cx = GEO.cx + GEO.R * sec * Math.cos(mid * D2R), Cy = GEO.cy - GEO.R * sec * Math.sin(mid * D2R);
+  const rr = GEO.R * rad;
+  const a0 = Math.atan2(P1.y - Cy, P1.x - Cx), a1 = Math.atan2(P2.y - Cy, P2.x - Cx);
+  let da = a1 - a0; while (da > PI) da -= TAU; while (da < -PI) da += TAU;
+  /* 짧은 쪽의 중점이 원판 안인지 본다 */
+  const am = a0 + da / 2, mx = Cx + rr * Math.cos(am), my = Cy + rr * Math.sin(am);
+  const u = (mx - GEO.cx) / GEO.R, v = -(my - GEO.cy) / GEO.R;
+  let sweep = da; if (u * u + v * v > 1) sweep = da > 0 ? da - TAU : da + TAU;
+  return { straight: false, P1: P1, P2: P2, Cx: Cx, Cy: Cy, r: rr, a0: a0, sweep: sweep };
+}
+
+/* ───────────────────────── ACT IV · EMERGENT — 창발하는 공간 ───────────────────────── */
+const S0 = SPIN_S[31];                 /* S_XX(L = 64, ℓ = 32) = 1.73087843 */
+const G4N = 6;                         /* 4G_N = 6/c, c = 1 → L_min = 6 λ S₀ */
+const EMER_LMAX = G4N * S0;            /* 10.385271 */
+function emerEval(lam) { return { lam: lam, S: lam * S0, Lmin: G4N * lam * S0, d: 2 * Math.log(2 / lam) }; }
+/* 홀로그래피 비트 — 경계 넓이 A 에 담기는 비트 S = A / (4 l_P² ln 2) → log₁₀ */
+const HOLO = [
+  { name: '1 m²', ko: '1 m² 평면', log: 69.140 },
+  { name: '태양 BH', ko: '태양 질량 블랙홀', log: 77.180 },
+  { name: '지구', ko: '지구 표면', log: 83.848 },
+  { name: 'Sgr A*', ko: 'Sgr A*', log: 90.447 },
+  { name: 'M87*', ko: 'M87*', log: 96.806 },
+  { name: '허블 R', ko: '허블 반경 구', log: 110.514 }
+];
+
+/* ═══════════ 상태 ═══════════ */
+const $ = id => document.getElementById(id);
+const MODES = ['veil', 'spin', 'geodesic', 'emergent'];
+let ACT = 'veil';
+
+const VEIL = { shape: 'circle', noise: 20, prior: 50, seed: 20261230, read: false, scanning: false, scan: 0, _k: '', _c: null };
+const SPIN = { ell: 8, spec: true, curve: true, play: false, dir: 1, anim: 8 };
+const GEOD = { alpha: 80, drag: false, pairs: false, play: false, dir: 1, t4: null, dragIdx: -1, anim: 80 };
+const EMER = { lam: 1.0, cut: false, play: false, dir: 1, anim: 0 };
+
+/* ═══════════ ACT I · VEIL — 파생과 판독 ═══════════ */
+function veilState() {
+  const cfg = veilCfg(VEIL.shape, VEIL.seed);
+  const key = [cfg.shape, VEIL.noise, VEIL.prior, VEIL.seed, cfg.tr.dx, cfg.tr.dy, cfg.tr.s, cfg.tr.rot].join('|');
+  if (VEIL._k !== key || !VEIL._c) {
+    const cov = veilCoverage(cfg.shape, cfg.tr, VN);
+    const tru = new Int8Array(VN * VN); for (let i = 0; i < VN * VN; i++) tru[i] = vQuantLevel(cov[i]);
+    const o = veilObserve(tru, VEIL.noise, VEIL.seed);
+    const F = veilPosterior(o.obs, VEIL.prior);
+    const inf = veilInfer(F);
+    VEIL._c = { cfg: cfg, tru: tru, obs: o.obs, lit: o.lit, F: F, scores: inf.scores, best: inf.best, r: inf.r, key: key };
+    VEIL._k = key;
+  }
+  return VEIL._c;
+}
+/* 막이 나르는 비트 — 256 소자 × log₂4 = 512 bit/frame; 10 Hz → 5120 bit/s; 8.75 Mbit/s → 1709.0배 */
+const VEIL_BITS = { cells: 256, levels: 4, frame: 256 * Math.log2(4), hz: 10, rate: 256 * Math.log2(4) * 10, optic: 8.75e6 };
+VEIL_BITS.ratio = VEIL_BITS.optic / VEIL_BITS.rate;
+
+/* ═══════════ ACT II · SPIN — 파생과 판독 ═══════════ */
+function spinState() {
+  const ell = clamp(Math.round(SPIN.ell), 1, 32);
+  const S = SPIN_S[ell - 1], th = SPIN_THEORY[ell - 1], nu = SPIN_NU[ell - 1];
+  return { ell: ell, S: S, th: th, diff: S - th, nu: nu, v1: nu[0], vmax: nu[nu.length - 1] };
+}
+
+/* ═══════════ ACT III · GEODESIC — 파생과 판독 ═══════════ */
+function geodState() {
+  const th = GEOD.t4 ? GEOD.t4.slice() : geoSym(GEOD.alpha);
+  const e = geoEval(th);
+  e.sym = !GEOD.t4;
+  e.ok = (e.x < 0.5) ? (e.pair === 'dis') : (e.pair !== 'dis');
+  return e;
+}
+const GPAIR_NAME = { dis: '분리', cross: '교차', alt: '엇갈림' };
+const GPAIR_KO = { dis: '분리 (θ₁θ₂) + (θ₃θ₄)', cross: '교차 (θ₁θ₄) + (θ₂θ₃)', alt: '엇갈림 (θ₁θ₃) + (θ₂θ₄)' };
+
+/* ═══════════ ACT IV · EMERGENT — 파생과 판독 ═══════════ */
+function emerState() {
+  const e = emerEval(clamp(EMER.lam, 0.01, 1));
+  e.q = clamp(e.Lmin / EMER_LMAX, 0, 1);   /* 목의 열림 비 — λ 그 자체 */
+  return e;
+}
+
+/* ═══════════ 판독 패널 ═══════════ */
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+function roVeil() {
+  const s = veilState(); let h = '';
+  h += row('CELLS · 16 × 16', '256 소자');
+  h += row('LEVELS · 4단계', '2 bit / 소자');
+  h += row('FRAME · 256 × log₂4', fx(VEIL_BITS.frame, 0) + ' bit', 'hi');
+  h += row('RATE · 10 Hz', fx(VEIL_BITS.rate, 0) + ' bit/s');
+  h += row('시신경 · 8.75 Mbit/s', '1 / ' + fx(VEIL_BITS.ratio, 1) + ' <em>8.75×10⁶ ÷ 5120</em>', 'grp');
+  h += row('NOISE · 잡음', VEIL.noise + ' %');
+  h += row('PRIOR · 예측', VEIL.prior + ' %');
+  h += row('켜진 소자', s.lit + ' / 256');
+  if (VEIL.read) {
+    const ok = s.best === s.cfg.shape;
+    h += row('PERCEIVED · 판독', VNAME[s.best] + ' <em>' + VEN[s.best] + '</em>', 'grp hi');
+    h += row('확신도 · r', fx(s.r, 4));
+    h += row('숨은 도형', VNAME[s.cfg.shape] + (ok ? ' · ✓' : ' · ✗ 오독'));
+    h += row('원 · 정사각 · 삼각', fx(s.scores.circle, 3) + ' · ' + fx(s.scores.square, 3) + ' · ' + fx(s.scores.triangle, 3));
+  } else {
+    h += row('READ', VEIL.scanning ? '읽는 중…' : '— READ를 누르세요', 'grp lo');
+  }
+  return h;
+}
+function roSpin() {
+  const s = spinState(); let h = '';
+  h += row('ℓ · CUT', String(s.ell));
+  h += row('S(ℓ)', fx(s.S, 6), 'hi');
+  h += row('이론 (1/3) ln(…)', fx(s.th, 6));
+  h += row('S − 이론', fx(s.diff, 6));
+  h += row('ν₁ · 가장 얽힌 모드', fx(s.v1, 6), 'grp');
+  h += row('ν_max', fx(s.vmax, 6));
+  h += row('모드 수', s.ell + ' <em>양수 ν_k</em>');
+  h += row('기울기 · ℓ 8–32', fx(SPIN_FIT.slope, 6), 'grp');
+  h += row('c_est = 3 × 기울기', fx(SPIN_FIT.c, 5), 'hi');
+  h += row('적합 RMS', '1.7×10⁻⁵ <em>c = 1</em>');
+  return h;
+}
+function roGeod() {
+  const s = geodState(); let h = '';
+  h += row('α · 대칭 두 구간', s.sym ? GEOD.alpha + '°' : '— <em>DRAG</em>');
+  h += row('θ₁ · θ₂ · θ₃ · θ₄', s.th.map(v => v.toFixed(1) + '°').join(' · '), 'grp');
+  h += row('교차비 x', fx(s.x, 6), 'hi');
+  h += row('상', (s.pair === 'dis' ? '분리 · DISCONNECTED' : '연결 · CONNECTED'), 'hi');
+  h += row('S_dis', fx(s.dis, 5), 'grp');
+  h += row('S_cross', fx(s.cross, 5));
+  h += row('S_alt', fx(s.alt, 5));
+  h += row('ΔS = S_dis − S_cross', fx(s.dS, 5));
+  h += row('최소 짝짓기', GPAIR_NAME[s.pair] + (s.ok ? ' ✓' : ' ✗'));
+  h += row('전이 α*', '70.528779° <em>x = 1/2</em>', 'grp');
+  h += row('x = tan²(α/2)', s.sym ? fx(Math.tan(GEOD.alpha * D2R / 2) * Math.tan(GEOD.alpha * D2R / 2), 6) : fx(s.x, 6));
+  return h;
+}
+function roEmer() {
+  const s = emerState(); let h = '';
+  h += row('λ · SEAM', s.lam.toFixed(2));
+  h += row('S(λ) = λS₀', fx(s.S, 6), 'hi');
+  h += row('L_min = 6λS₀', fx(s.Lmin, 6), 'hi');
+  h += row('d(λ) = 2 ln(2/λ)', fx(s.d, 6), 'hi');
+  h += row('목 열림 q = L_min / L_max', fx(s.q, 4));
+  h += row('S₀ · L_max', '1.730878 · 10.385271', 'grp');
+  h += row('4G_N = 6/c', '6');
+  h += row('홀로그래피 비트 log₁₀', '69.140 → 110.514', 'grp');
+  h += row('1 m² = 1.380686×10⁶⁹', 'bit <em>A / 4 l_P² ln 2</em>');
+  return h;
+}
+
+/* ═══════════ 새로 그리기 ═══════════ */
+let dirty = true;
+function refresh() {
+  $('outNoise').textContent = VEIL.noise + '%';
+  $('outPrior').textContent = VEIL.prior + '%';
+  $('outCut').textContent = String(SPIN.ell);
+  $('outAlpha').textContent = GEOD.t4 ? '—' : GEOD.alpha + '°';
+  $('outSeam').textContent = EMER.lam.toFixed(2);
+  $('rgNoise').value = VEIL.noise; $('rgPrior').value = VEIL.prior;
+  $('rgCut').value = SPIN.ell;
+  $('rgAlpha').value = GEOD.t4 ? clamp(Math.round(geodState().aeff), 30, 89) : GEOD.alpha;
+  $('rgAlpha').disabled = !!GEOD.t4;
+  $('rgSeam').value = EMER.lam;
+  document.querySelectorAll('[data-shape]').forEach(b => {
+    const k = b.getAttribute('data-shape');
+    b.setAttribute('aria-pressed', (k === VEIL.shape) ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-act^="spin:"]').forEach(b => {
+    const k = b.getAttribute('data-act').slice(5);
+    if (k === 'spec') b.setAttribute('aria-pressed', SPIN.spec ? 'true' : 'false');
+    if (k === 'curve') b.setAttribute('aria-pressed', SPIN.curve ? 'true' : 'false');
+    if (k === 'play') b.setAttribute('aria-pressed', SPIN.play ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-act^="geod:"]').forEach(b => {
+    const k = b.getAttribute('data-act').slice(5);
+    if (k === 'drag') b.setAttribute('aria-pressed', GEOD.t4 ? 'true' : 'false');
+    if (k === 'pairs') b.setAttribute('aria-pressed', GEOD.pairs ? 'true' : 'false');
+    if (k === 'play') b.setAttribute('aria-pressed', GEOD.play ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-act^="emer:"]').forEach(b => {
+    const k = b.getAttribute('data-act').slice(5);
+    if (k === 'cut') b.setAttribute('aria-pressed', EMER.cut ? 'true' : 'false');
+    if (k === 'play') b.setAttribute('aria-pressed', EMER.play ? 'true' : 'false');
+  });
+  if (ACT === 'veil') $('roVeil').innerHTML = roVeil();
+  else if (ACT === 'spin') $('roSpin').innerHTML = roSpin();
+  else if (ACT === 'geodesic') $('roGeod').innerHTML = roGeod();
+  else $('roEmer').innerHTML = roEmer();
+  dirty = true;
+  if (typeof AUDIO !== 'undefined' && AUDIO && AUDIO.update) AUDIO.update();
+}
+
+/* ═══════════ 동작 ═══════════ */
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh(); if (window.__audUpdate) window.__audUpdate();
+}
+function veilRead() {
+  VEIL.read = false; VEIL.scan = 0; VEIL.scanning = true;
+  if (REDUCED) { VEIL.scan = 1; VEIL.scanning = false; VEIL.read = true; }
+  refresh();
+}
+function veilReset() { VEIL.shape = 'circle'; VEIL.noise = 20; VEIL.prior = 50; VEIL.read = false; VEIL.scanning = false; VEIL.scan = 0; refresh(); }
+function veilStepShape() { const i = VSHAPES.indexOf(VEIL.shape); if (VEIL.shape === 'random') VEIL.shape = 'circle'; else if (i === 2) VEIL.shape = 'random'; else VEIL.shape = VSHAPES[i + 1]; VEIL.read = false; VEIL.scanning = false; VEIL.scan = 0; refresh(); }
+
+function spinReset() { SPIN.ell = 8; SPIN.anim = 8; SPIN.spec = true; SPIN.curve = true; SPIN.play = false; SPIN.dir = 1; refresh(); }
+function geodReset() { GEOD.alpha = 80; GEOD.t4 = null; GEOD.dragIdx = -1; GEOD.pairs = false; GEOD.play = false; GEOD.dir = 1; GEOD.anim = 80; refresh(); }
+function emerReset() { EMER.lam = 1.0; EMER.cut = false; EMER.play = false; EMER.dir = 1; EMER.anim = 0; refresh(); }
+const EMER_STEPS = [1.0, 0.75, 0.5, 0.25, 0.1, 0.01];
+function emerStep() {
+  let i = 0, bd = 9;
+  for (let k = 0; k < EMER_STEPS.length; k++) { const d = Math.abs(EMER_STEPS[k] - EMER.lam); if (d < bd - 1e-9) { bd = d; i = k; } }
+  EMER.lam = EMER_STEPS[(i + 1) % EMER_STEPS.length]; EMER.play = false; refresh();
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const sh = ev.target.closest('[data-shape]'); if (sh) {
+    const k = sh.getAttribute('data-shape');
+    if (k === 'random') { VEIL.seed = (VEIL.seed + 1) >>> 0; VEIL.shape = 'random'; }
+    else VEIL.shape = k;
+    VEIL.read = false; VEIL.scanning = false; VEIL.scan = 0; refresh(); return;
+  }
+  const btn = ev.target.closest('[data-act]'); if (!btn) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'veil:read') veilRead();
+  else if (a === 'veil:step') veilStepShape();
+  else if (a === 'veil:reset') veilReset();
+  else if (a === 'spin:spec') { SPIN.spec = !SPIN.spec; refresh(); }
+  else if (a === 'spin:curve') { SPIN.curve = !SPIN.curve; refresh(); }
+  else if (a === 'spin:step') { SPIN.play = false; SPIN.ell = SPIN.ell >= 32 ? 1 : SPIN.ell + 1; SPIN.anim = SPIN.ell; refresh(); }
+  else if (a === 'spin:play') { SPIN.play = !SPIN.play; if (SPIN.play) { SPIN.anim = SPIN.ell; SPIN.dir = SPIN.ell >= 32 ? -1 : 1; } refresh(); }
+  else if (a === 'spin:reset') spinReset();
+  else if (a === 'geod:drag') {
+    GEOD.play = false;
+    if (GEOD.t4) { GEOD.t4 = null; GEOD.dragIdx = -1; }
+    else { GEOD.t4 = geoSym(GEOD.alpha); }
+    refresh();
+  }
+  else if (a === 'geod:pairs') { GEOD.pairs = !GEOD.pairs; refresh(); }
+  else if (a === 'geod:step') {
+    if (GEOD.t4) { GEOD.alpha = clamp(Math.round(geodState().aeff), 30, 89); GEOD.t4 = null; GEOD.dragIdx = -1; }
+    else GEOD.alpha = GEOD.alpha >= 89 ? 30 : GEOD.alpha + 1;
+    GEOD.play = false; refresh();
+  }
+  else if (a === 'geod:play') {
+    GEOD.play = !GEOD.play;
+    if (GEOD.play) { if (GEOD.t4) { GEOD.alpha = clamp(Math.round(geodState().aeff), 30, 89); GEOD.t4 = null; GEOD.dragIdx = -1; } GEOD.anim = GEOD.alpha; GEOD.dir = GEOD.alpha >= 89 ? -1 : 1; }
+    refresh();
+  }
+  else if (a === 'geod:reset') geodReset();
+  else if (a === 'emer:cut') { EMER.cut = !EMER.cut; refresh(); }
+  else if (a === 'emer:step') emerStep();
+  else if (a === 'emer:play') { EMER.play = !EMER.play; if (EMER.play) { EMER.anim = Math.log10(EMER.lam); EMER.dir = EMER.lam <= 0.05 ? 1 : -1; } refresh(); }
+  else if (a === 'emer:reset') emerReset();
+});
+$('rgNoise').addEventListener('input', ev => { VEIL.noise = +ev.target.value; refresh(); });
+$('rgPrior').addEventListener('input', ev => { VEIL.prior = +ev.target.value; refresh(); });
+$('rgCut').addEventListener('input', ev => { SPIN.play = false; SPIN.ell = +ev.target.value; SPIN.anim = SPIN.ell; refresh(); });
+$('rgAlpha').addEventListener('input', ev => { GEOD.play = false; GEOD.t4 = null; GEOD.dragIdx = -1; GEOD.alpha = +ev.target.value; GEOD.anim = GEOD.alpha; refresh(); });
+$('rgSeam').addEventListener('input', ev => { EMER.play = false; EMER.lam = +ev.target.value; EMER.anim = Math.log10(EMER.lam); refresh(); });
+
+/* ═══════════ 애니메이션 ═══════════ */
+function animate(dt) {
+  if (ACT === 'veil') {
+    if (VEIL.scanning) {
+      VEIL.scan += dt / 0.9;
+      if (VEIL.scan >= 1) { VEIL.scan = 1; VEIL.scanning = false; VEIL.read = true; refresh(); }
+      dirty = true;
+    }
+  } else if (ACT === 'spin') {
+    SPIN.anim += dt * 8 * SPIN.dir;
+    if (SPIN.anim >= 32) { SPIN.anim = 32; SPIN.dir = -1; }
+    if (SPIN.anim <= 1) { SPIN.anim = 1; SPIN.dir = 1; }
+    const e = clamp(Math.round(SPIN.anim), 1, 32);
+    if (e !== SPIN.ell) { SPIN.ell = e; refresh(); }
+  } else if (ACT === 'geodesic') {
+    GEOD.anim += dt * 14 * GEOD.dir;
+    if (GEOD.anim >= 89) { GEOD.anim = 89; GEOD.dir = -1; }
+    if (GEOD.anim <= 30) { GEOD.anim = 30; GEOD.dir = 1; }
+    const a = clamp(Math.round(GEOD.anim), 30, 89);
+    if (a !== GEOD.alpha) { GEOD.alpha = a; refresh(); }
+  } else if (ACT === 'emergent') {
+    EMER.anim += dt * 0.9 * EMER.dir;
+    if (EMER.anim >= 0) { EMER.anim = 0; EMER.dir = -1; }
+    if (EMER.anim <= -2) { EMER.anim = -2; EMER.dir = 1; }
+    const l = clamp(Math.round(Math.pow(10, EMER.anim) * 100) / 100, 0.01, 1);
+    if (l !== EMER.lam) { EMER.lam = l; refresh(); }
+  }
+}
+
+/* ═══════════ 캔버스 ═══════════ */
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+let DPR = 1, KSCALE = 1;
+
+/* ═══════════ 그리기 도우미 ═══════════ */
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function bpx(deg, rad) { const r = GEO.R * (rad === undefined ? 1 : rad); return { x: GEO.cx + r * Math.cos(deg * D2R), y: GEO.cy - r * Math.sin(deg * D2R) }; }
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txt(g, right, 494, 31, '500 8.4px ' + MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+/* 측지선 호를 현재 경로에 잇는다 (P2 로 lineTo/arc) */
+function geoPath(g, arc, reverse) {
+  if (arc.straight) { const P = reverse ? arc.P1 : arc.P2; g.lineTo(P.x, P.y); return; }
+  const sweep = reverse ? -arc.sweep : arc.sweep;
+  g.arc(arc.Cx, arc.Cy, arc.r, reverse ? arc.a0 + arc.sweep : arc.a0, (reverse ? arc.a0 + arc.sweep : arc.a0) + sweep, sweep < 0);
+}
+
+/* ═══════════ ACT I · VEIL ═══════════ */
+function veilMapPoint(tr, u, v) {
+  const c = Math.cos(tr.rot), s = Math.sin(tr.rot);
+  const px = u * c + v * s, py = -u * s + v * c;
+  return { x: (px * tr.s + tr.dx + 0.5) * VGRID, y: (py * tr.s + tr.dy + 0.52) * VGRID };
+}
+function veilOutline(g, shape, tr, ox, oy) {
+  const P = (u, v) => { const p = veilMapPoint(tr, u, v); return { x: VX0 + p.x, y: VY0 + p.y }; };
+  g.beginPath();
+  if (shape === 'circle') {
+    for (let k = 0; k <= 72; k++) { const a = k / 72 * TAU; const p = P(0.34 * Math.cos(a), 0.34 * Math.sin(a)); if (k === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); }
+    g.closePath();
+  } else if (shape === 'square') {
+    const cs = [[-0.27, -0.27], [0.27, -0.27], [0.27, 0.27], [-0.27, 0.27]];
+    cs.forEach((c, i) => { const p = P(c[0], c[1]); if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); }); g.closePath();
+  } else {
+    const vs = [[0, -0.42], [-0.42, 0.34], [0.42, 0.34]];
+    vs.forEach((c, i) => { const p = P(c[0], c[1]); if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); }); g.closePath();
+  }
+}
+function drawVeil(g) {
+  chrome(g, 'I', 'VEIL', '256 CELLS · 4 LEVELS · 512 bit / FRAME', 'THE VEIL CARRIES ONLY 512 BITS. YOU STILL SEE.');
+  const s = veilState();
+  /* 막의 테두리 */
+  g.strokeStyle = INK_A(.11); g.lineWidth = 1; g.strokeRect(VX0 - 10.5, VY0 - 10.5, VGRID + 19, VGRID + 19);
+  /* 소자 256 */
+  const scanCol = VEIL.scanning ? VEIL.scan * VN : VN + 1;
+  for (let j = 0; j < VN; j++) for (let i = 0; i < VN; i++) {
+    const q = s.obs[j * VN + i], x = VX0 + i * VPITCH, y = VY0 + j * VPITCH;
+    g.globalAlpha = (i + 0.5 > scanCol) ? 0.22 : 1;
+    if (q === 0) { g.fillStyle = INK_A(.022); g.fillRect(x, y, VCELL, VCELL); g.strokeStyle = INK_A(.085); g.lineWidth = 1; g.strokeRect(x + .5, y + .5, VCELL - 1, VCELL - 1); }
+    else if (q === 1) { g.fillStyle = SIL_A(.34); g.fillRect(x, y, VCELL, VCELL); }
+    else if (q === 2) { g.fillStyle = BRZ_A(.52); g.fillRect(x, y, VCELL, VCELL); }
+    else { g.fillStyle = BRZ_A(.94); g.fillRect(x, y, VCELL, VCELL); }
+  }
+  g.globalAlpha = 1;
+  /* 읽는 중 — 훑는 선 */
+  if (VEIL.scanning) {
+    const sx = VX0 + VEIL.scan * VN * VPITCH;
+    line(g, sx, VY0 - 8, sx, VY0 + VGRID + 6, INK_A(.9), 1.4);
+  }
+  /* 판독 뒤 — 추측한 윤곽(청동)과 숨은 도형(점선) */
+  if (VEIL.read) {
+    const ok = s.best === s.cfg.shape;
+    g.save(); g.setLineDash([2, 3]);
+    veilOutline(g, s.cfg.shape, s.cfg.tr); g.strokeStyle = INK_A(.55); g.lineWidth = 1.2; g.stroke();
+    g.restore();
+    veilOutline(g, s.best, VNOTR); g.strokeStyle = BRZ_A(.95); g.lineWidth = 1.8; g.stroke();
+    txt(g, 'GUESS', VX0 - 10, VY0 - 16, '500 8px ' + MONO, BRZ_A(.95), 'left', '1.2px');
+    txt(g, 'HIDDEN', VX0 + VGRID + 10, VY0 - 16, '500 8px ' + MONO, INK_A(.55), 'right', '1.2px');
+    txt(g, ok ? '✓' : '✗', VX0 + VGRID + 18, VY0 - 15, '500 10px ' + MONO, ok ? BRZ_A(.95) : INK_A(.7), 'left');
+  } else {
+    txt(g, VEIL.scanning ? 'READING …' : 'BEHIND THE VEIL', VX0 + VGRID + 10, VY0 - 16, '500 8px ' + MONO, INK_A(.4), 'right', '1.2px');
+  }
+  /* ── 정보율 사다리: 5120 bit/s vs 8.75 Mbit/s ── */
+  const AX0 = 50, AX1 = 492, AY = 398, l0 = 3, l1 = 7.5;
+  const BX = v => AX0 + (Math.log10(v) - l0) / (l1 - l0) * (AX1 - AX0);
+  txt(g, 'BITS / SECOND · log₁₀', 26, 376, '500 8.2px ' + MONO, INK_A(.52), 'left', '1.3px');
+  line(g, AX0, AY, AX1, AY, SLT_A(.7), 1);
+  for (let k = 3; k <= 7; k++) {
+    const x = BX(Math.pow(10, k)); line(g, x, AY - 3, x, AY + 3, SLT_A(.8), 1);
+    txt(g, k === 3 ? '1 k' : k === 6 ? '1 M' : '10' + '⁰¹²³⁴⁵⁶⁷'[k] + (k === 4 ? '' : ''), x, AY + 15, '500 7.6px ' + MONO, INK_A(.42), 'center');
+  }
+  const xv = BX(VEIL_BITS.rate), xo = BX(VEIL_BITS.optic);
+  line(g, xv, AY, xo, AY, BRZ_A(.45), 1.4);
+  dot(g, xv, AY, 3.6, BRONZE); ring(g, xv, AY, 6.2, INK_A(.6), 1);
+  txt(g, 'VEIL · 5120 bit/s', xv + 2, AY - 12, '500 8.2px ' + MONO, BRZ_A(.95), 'left', '0.6px');
+  dot(g, xo, AY, 3.2, INK); ring(g, xo, AY, 5.6, BRZ_A(.7), 1);
+  txt(g, 'OPTIC NERVE · 8.75 Mbit/s', xo, AY - 12, '500 8.2px ' + MONO, INK_A(.8), 'right', '0.6px');
+  txt(g, '× 1 / ' + VEIL_BITS.ratio.toFixed(1), (xv + xo) / 2, AY + 30, '500 8.2px ' + MONO, INK_A(.55), 'center', '1px');
+  /* ── 사후 지도 (PRIOR 평균) ── */
+  txt(g, 'POSTERIOR · 이웃 평균 8회', 32, 444, '500 8.2px ' + MONO, INK_A(.52), 'left', '1.2px');
+  if (VEIL.read) {
+    const PX = 32, PY = 452, PC = 7, PP = 8;
+    for (let j = 0; j < VN; j++) for (let i = 0; i < VN; i++) {
+      const v = clamp(s.F[j * VN + i], 0, 1);
+      if (v < 0.04) { g.fillStyle = INK_A(.03); g.fillRect(PX + i * PP, PY + j * PP, PC, PC); }
+      else { g.fillStyle = BRZ_A(0.07 + 0.85 * v); g.fillRect(PX + i * PP, PY + j * PP, PC, PC); }
+    }
+  } else {
+    g.strokeStyle = INK_A(.12); g.lineWidth = 1; g.strokeRect(32.5, 452.5, 127, 127);
+    txt(g, 'READ', 96, 519, '500 8px ' + MONO, INK_A(.35), 'center', '1.6px');
+  }
+  /* ── 후보 셋의 상관 ── */
+  const SX0 = 186, SX1 = 424, SW = SX1 - SX0;
+  txt(g, 'TEMPLATE MATCH · r', SX0, 444, '500 8.2px ' + MONO, INK_A(.52), 'left', '1.2px');
+  for (let k = 0; k < 3; k++) {
+    const sh = VSHAPES[k], y = 468 + k * 40, r = s.scores[sh];
+    const win = VEIL.read && s.best === sh;
+    txt(g, VEN[sh], SX0, y + 4, '500 8.4px ' + MONO, win ? BRZ_A(.98) : INK_A(.55), 'left', '1px');
+    line(g, SX0, y + 14, SX1, y + 14, INK_A(.13), 1);
+    if (VEIL.read) {
+      const len = clamp(r, 0, 1) * SW;
+      line(g, SX0, y + 14, SX0 + len, y + 14, win ? BRZ_A(.95) : SLT_A(.95), win ? 3 : 2);
+      txt(g, fx(r, 3), SX1 + 8, y + 17, '500 8.6px ' + MONO, win ? BRZ_A(.98) : INK_A(.6), 'left');
+    } else txt(g, '—', SX1 + 8, y + 17, '500 8.6px ' + MONO, INK_A(.3), 'left');
+  }
+  /* 결과 한 줄 */
+  if (VEIL.read) {
+    const ok = s.best === s.cfg.shape;
+    txt(g, 'PERCEIVED · ' + VEN[s.best] + ' · r = ' + s.r.toFixed(3) + (ok ? ' ✓' : ' ✗ ' + VEN[s.cfg.shape] + ' HIDDEN'), 32, 614, '500 9px ' + MONO, ok ? BRZ_A(.95) : INK_A(.85), 'left', '1.3px');
+  } else {
+    txt(g, VEIL.scanning ? 'SENSING 256 CELLS …' : 'SENSE → PRIOR → POSTERIOR → ARGMAX', 32, 614, '500 8.2px ' + MONO, INK_A(.42), 'left', '1.3px');
+  }
+  txt(g, 'NOISE ' + VEIL.noise + '% · PRIOR ' + VEIL.prior + '% · LIT ' + s.lit + ' / 256', 32, 634, '500 8.2px ' + MONO, INK_A(.5), 'left', '1.2px');
+}
+
+/* ═══════════ ACT II · SPIN ═══════════ */
+function drawSpin(g) {
+  chrome(g, 'II', 'SPIN', 'L = 64 · XX CHAIN · c = 1 · S(ℓ) = (c/3) ln((L/π) sin(πℓ/L)) + c′₁', 'ENTANGLEMENT GROWS LIKE LOG SIN — AND ITS SLOPE IS c/3.');
+  const s = spinState();
+  const OX = 260, OY = 192, RR = 118;
+  ring(g, OX, OY, RR, SLT_A(.45), 1);
+  /* 64 스핀 — 위에서 시계 방향으로 ℓ개가 밝은 블록 */
+  const step = 360 / SPIN_L, a0 = 90 - step / 2;
+  for (let i = 0; i < SPIN_L; i++) {
+    const a = a0 - i * step, p = { x: OX + RR * Math.cos(a * D2R), y: OY - RR * Math.sin(a * D2R) };
+    const inb = i < s.ell;
+    if (inb) dot(g, p.x, p.y, 2.7, BRONZE); else dot(g, p.x, p.y, 1.4, SLT_A(.85));
+  }
+  /* 블록 호 — 안쪽에 굵게 */
+  if (s.ell >= 1) {
+    const aStart = (a0 - (s.ell - 1) * step) * D2R, aEnd = (a0 + step / 2) * D2R;
+    g.beginPath(); g.arc(OX, OY, RR - 7, aStart, aEnd, true); g.strokeStyle = BRZ_A(.55); g.lineWidth = 3.2; g.stroke();
+    const am = (a0 - (s.ell - 1) * step / 2);
+    const lp = { x: OX + (RR + 15) * Math.cos(am * D2R), y: OY - (RR + 15) * Math.sin(am * D2R) };
+    txt(g, 'ℓ = ' + s.ell, lp.x, lp.y + 3, '500 8.4px ' + MONO, BRZ_A(.95), 'center', '0.5px');
+  }
+  /* 안쪽의 ν_k 막대 (방사형) — 양수 ℓ개, 길이 = ν, 0–1 */
+  const r0 = 32, r1 = 94;
+  ring(g, OX, OY, r0, SLT_A(.6), 1);
+  g.save(); g.setLineDash([2, 4]); ring(g, OX, OY, r1, SLT_A(.4), 1); g.restore();
+  if (SPIN.spec) {
+    for (let k = 0; k < s.ell; k++) {
+      const nu = s.nu[k], ang = (90 - (k + 0.5) * 360 / s.ell) * D2R;
+      const len = (r1 - r0) * clamp(nu, 0, 1);
+      const c = Math.cos(ang), sn = Math.sin(ang);
+      if (len > 0.4) {
+        line(g, OX + r0 * c, OY - r0 * sn, OX + (r0 + len) * c, OY - (r0 + len) * sn, BRZ_A(0.32 + 0.62 * (1 - nu)), 1.8);
+        dot(g, OX + (r0 + len) * c, OY - (r0 + len) * sn, 1.9, INK_A(.75));
+      } else {
+        dot(g, OX + r0 * c, OY - r0 * sn, 1.7, INK_A(.45));
+      }
+    }
+    txt(g, 'ν_k', OX, OY - 2, '400 11px ' + SERIF, INK_A(.8), 'center', '0.4px');
+    txt(g, s.ell + ' mode' + (s.ell > 1 ? 's' : ''), OX, OY + 11, '500 7.2px ' + MONO, INK_A(.45), 'center');
+  } else {
+    txt(g, 'SPECTRUM OFF', OX, OY + 3, '500 7.6px ' + MONO, INK_A(.4), 'center', '1px');
+  }
+  /* ── S(ℓ) 곡선 ── */
+  const X0 = 66, X1 = 486, Y0 = 350, Y1 = 640;
+  const X = ell => X0 + (ell - 1) / 31 * (X1 - X0);
+  const Y = S => Y1 - (clamp(S, 0.60, 1.80) - 0.60) / 1.20 * (Y1 - Y0);
+  line(g, X0, Y1, X1, Y1, SLT_A(.7), 1); line(g, X0, Y0, X0, Y1, SLT_A(.7), 1);
+  for (const v of [0.6, 0.9, 1.2, 1.5, 1.8]) { line(g, X0 - 4, Y(v), X0, Y(v), SLT_A(.7), 1); txt(g, v.toFixed(1), X0 - 8, Y(v) + 3, '500 7.8px ' + MONO, INK_A(.45), 'right'); }
+  for (const e of [1, 8, 16, 24, 32]) { line(g, X(e), Y1, X(e), Y1 + 4, SLT_A(.7), 1); txt(g, String(e), X(e), Y1 + 16, '500 7.8px ' + MONO, INK_A(.45), 'center'); }
+  txt(g, 'S(ℓ) · nats', X0 - 8, Y0 - 8, '500 8px ' + MONO, INK_A(.55), 'left', '1.1px');
+  txt(g, 'ℓ', X1, Y1 + 30, '500 8.4px ' + MONO, INK_A(.55), 'right');
+  for (let db = 0; db < 4; db++) { g.save(); g.setLineDash([1, 4]); line(g, X0, Y0 + db * (Y1 - Y0) / 3, X1, Y0 + db * (Y1 - Y0) / 3, INK_A(.055), 1); g.restore(); }
+  /* 측정된 S(ℓ) — 32점 실선 */
+  g.beginPath(); for (let e = 1; e <= 32; e++) { const x = X(e), y = Y(SPIN_S[e - 1]); if (e === 1) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.strokeStyle = INK_A(.78); g.lineWidth = 1.5; g.stroke();
+  for (let e = 1; e <= 32; e++) dot(g, X(e), Y(SPIN_S[e - 1]), 1.5, INK_A(.55));
+  /* 이론 곡선 + c′₁ = 0.726068 */
+  if (SPIN.curve) {
+    g.save(); g.setLineDash([4, 4]);
+    g.beginPath(); for (let e = 1; e <= 32; e++) { const x = X(e), y = Y(SPIN_THEORY[e - 1] + 0.726068); if (e === 1) g.moveTo(x, y); else g.lineTo(x, y); }
+    g.strokeStyle = BRZ_A(.9); g.lineWidth = 1.3; g.stroke(); g.restore();
+    txt(g, '— THEORY · (1/3) ln((64/π) sin(πℓ/64)) + 0.726', X0 + 6, Y0 + 11, '500 7.8px ' + MONO, BRZ_A(.85), 'left', '0.4px');
+  }
+  txt(g, '— S(ℓ) · MEASURED', X1 - 6, Y1 - 10, '500 7.8px ' + MONO, INK_A(.7), 'right', '0.4px');
+  /* 현재 ℓ 표시 */
+  const cx0 = X(s.ell), cy0 = Y(s.S);
+  g.save(); g.setLineDash([2, 4]); line(g, cx0, cy0, cx0, Y1, INK_A(.35), 1); g.restore();
+  ring(g, cx0, cy0, 7.2, BRZ_A(.9), 1.2); dot(g, cx0, cy0, 3.6, BRONZE);
+  txt(g, 'S(' + s.ell + ') = ' + s.S.toFixed(6), clamp(cx0 + 10, X0 + 4, X1 - 130), clamp(cy0 - 12, Y0 + 22, Y1 - 6), '500 8.4px ' + MONO, INK_A(.9), 'left', '0.3px');
+  txt(g, 'c′₁ → 0.7261 · c_est = ' + SPIN_FIT.c.toFixed(5), X1, Y1 + 30, '500 8px ' + MONO, INK_A(.55), 'right', '0.6px');
+}
+
+/* ═══════════ ACT III · GEODESIC ═══════════ */
+function drawGeod(g) {
+  chrome(g, 'III', 'GEODESIC', 'x = 1/2 · α* = 70.528779° · S = L / 4G_N', 'THE PAIRING SWITCHES AT x = 1/2.');
+  const s = geodState(), th = s.th;
+  ring(g, GEO.cx, GEO.cy, GEO.R, SLT_A(.5), 1);
+  /* 두 조각 A = [θ1,θ2], B = [θ3,θ4] 의 캡 */
+  for (const seg2 of [[th[0], th[1]], [th[2], th[3]]]) {
+    const arc = geoArc(seg2[0], seg2[1]);
+    g.beginPath(); g.moveTo(arc.P1.x, arc.P1.y);
+    g.arc(GEO.cx, GEO.cy, GEO.R, -seg2[0] * D2R, -seg2[1] * D2R, true);
+    geoPath(g, arc, true);
+    g.closePath(); g.fillStyle = BRZ_A(.11); g.fill();
+    g.beginPath(); g.arc(GEO.cx, GEO.cy, GEO.R, -seg2[0] * D2R, -seg2[1] * D2R, true); g.strokeStyle = BRZ_A(.95); g.lineWidth = 3.2; g.stroke();
+  }
+  /* 후보 셋 */
+  const pairs = { dis: [[0, 1], [2, 3]], cross: [[0, 3], [1, 2]], alt: [[0, 2], [1, 3]] };
+  function drawPair(key, style, w, dash) {
+    g.save(); if (dash) g.setLineDash(dash);
+    for (const pr of pairs[key]) {
+      const arc = geoArc(th[pr[0]], th[pr[1]]);
+      g.beginPath(); g.moveTo(arc.P1.x, arc.P1.y); geoPath(g, arc, false);
+      g.strokeStyle = style; g.lineWidth = w; g.stroke();
+    }
+    g.restore();
+  }
+  if (GEOD.pairs) {
+    for (const key of ['dis', 'cross', 'alt']) if (key !== s.pair) drawPair(key, SLT_A(.9), 1.1, key === 'alt' ? [1, 4] : [3, 4]);
+  }
+  drawPair(s.pair, INK_A(.95), 1.9, null);
+  /* 경계점 넷 */
+  const names = ['θ₁', 'θ₂', 'θ₃', 'θ₄'];
+  for (let i = 0; i < 4; i++) {
+    const p = bpx(th[i]);
+    dot(g, p.x, p.y, 3.3, INK);
+    if (GEOD.t4) ring(g, p.x, p.y, 7, BRZ_A(.9), 1.1);
+    const q = bpx(th[i], 0.90);
+    txt(g, names[i], q.x, q.y + 3, '500 8.4px ' + MONO, INK_A(.75), 'center', '0.2px');
+  }
+  /* 판독 문구 — 위 */
+  if (GEOD.pairs) {
+    txt(g, 'S_dis ' + fx(s.dis, 3) + ' · S_cross ' + fx(s.cross, 3) + ' · S_alt ' + fx(s.alt, 3), 26, 57, '500 8px ' + MONO, INK_A(.6), 'left', '0.4px');
+  }
+  txt(g, 'x = ' + s.x.toFixed(4) + ' · ' + (s.pair === 'dis' ? 'DISCONNECTED' : 'CONNECTED'), 494, 57, '500 8.2px ' + MONO, s.pair === 'dis' ? SIL_A(.95) : BRZ_A(.95), 'right', '0.6px');
+  /* ── 아래 차트 ── */
+  const BX0 = 66, BX1 = 470, BY0 = 452, BY1 = 676;
+  if (s.sym) {
+    const X = a => BX0 + (a - 30) / 59 * (BX1 - BX0);
+    const Y = S => BY1 - (clamp(S, -2.8, 0) + 2.8) / 2.8 * (BY1 - BY0);
+    line(g, BX0, BY1, BX1, BY1, SLT_A(.7), 1); line(g, BX0, BY0, BX0, BY1, SLT_A(.7), 1);
+    for (const v of [0, -0.7, -1.4, -2.1, -2.8]) { line(g, BX0 - 4, Y(v), BX0, Y(v), SLT_A(.7), 1); txt(g, fx(v, 1), BX0 - 8, Y(v) + 3, '500 7.8px ' + MONO, INK_A(.45), 'right'); }
+    for (const a of [30, 40, 50, 60, 70, 80, 89]) { line(g, X(a), BY1, X(a), BY1 + 4, SLT_A(.7), 1); txt(g, a + '°', X(a), BY1 + 16, '500 7.8px ' + MONO, INK_A(.45), 'center'); }
+    txt(g, 'S', BX0 - 8, BY0 - 8, '500 8px ' + MONO, INK_A(.55), 'left', '1px');
+    txt(g, 'α', BX1, BY1 + 30, '500 8.4px ' + MONO, INK_A(.55), 'right');
+    g.save(); g.beginPath(); g.rect(BX0, BY0 - 1, BX1 - BX0, BY1 - BY0 + 1); g.clip();
+    g.beginPath(); for (let a = 30; a <= 89; a += 0.5) { const v = 2 * Math.log(Math.sin(a * D2R / 2)); const x = X(a), y = Y(v); if (a === 30) g.moveTo(x, y); else g.lineTo(x, y); }
+    g.strokeStyle = INK_A(.9); g.lineWidth = 1.7; g.stroke();
+    g.beginPath(); for (let a = 30; a <= 89; a += 0.5) { const v = Math.log(Math.cos(a * D2R)); const x = X(a), y = Y(v); if (a === 30) g.moveTo(x, y); else g.lineTo(x, y); }
+    g.strokeStyle = BRZ_A(.95); g.lineWidth = 1.7; g.stroke();
+    g.restore();
+    /* 전이점 α* */
+    const xs = X(GEOD_ALPHA_STAR), ys = Y(-1.0986123);
+    g.save(); g.setLineDash([3, 4]); line(g, xs, BY0, xs, BY1, SLT_A(.9), 1); g.restore();
+    ring(g, xs, ys, 4.4, BRZ_A(.95), 1.2);
+    txt(g, 'α* 70.529° · x = 1/2', xs + 6, BY0 + 12, '500 8px ' + MONO, INK_A(.72), 'left', '0.5px');
+    /* 현재 α */
+    const xa = X(GEOD.alpha), ya1 = Y(2 * Math.log(Math.sin(GEOD.alpha * D2R / 2))), ya2 = Y(Math.log(Math.cos(GEOD.alpha * D2R)));
+    g.save(); g.setLineDash([2, 4]); line(g, xa, BY0, xa, BY1, INK_A(.3), 1); g.restore();
+    dot(g, xa, ya1, 3.8, INK); ring(g, xa, ya1, 6.4, INK_A(.5), 1);
+    dot(g, xa, ya2, 3.8, BRONZE); ring(g, xa, ya2, 6.4, BRZ_A(.8), 1);
+    txt(g, 'S_dis → 2 ln sin(α/2)', BX0 + 4, BY0 - 9, '500 7.8px ' + MONO, INK_A(.7), 'left', '0.3px');
+    txt(g, 'S_cross → ln cos α', BX1, BY0 - 9, '500 7.8px ' + MONO, BRZ_A(.9), 'right', '0.3px');
+  } else {
+    /* DRAG — 세 후보를 막대로 */
+    txt(g, 'CANDIDATES · 세 후보의 S', BX0, BY0 + 4, '500 8px ' + MONO, INK_A(.55), 'left', '1.1px');
+    txt(g, 'x = ' + s.x.toFixed(4) + ' · MIN ' + GPAIR_NAME[s.pair].toUpperCase() + ' · ΔS = ' + fx(s.dS, 3), BX1, BY0 + 4, '500 8px ' + MONO, BRZ_A(.9), 'right', '0.6px');
+    const keys = ['dis', 'cross', 'alt'], lab = ['S_dis', 'S_cross', 'S_alt'];
+    for (let k = 0; k < 3; k++) {
+      const y = BY0 + 44 + k * 58, v = s[keys[k]], win = s.pair === keys[k];
+      txt(g, lab[k], BX0, y - 2, '500 8.4px ' + MONO, win ? BRZ_A(.98) : INK_A(.6), 'left');
+      line(g, BX0, y + 10, BX1 - 60, y + 10, INK_A(.14), 1);
+      const len = clamp(-v / 2.8, 0, 1) * (BX1 - 60 - BX0);
+      line(g, BX0, y + 10, BX0 + Math.max(1, len), y + 10, win ? BRZ_A(.95) : SLT_A(.95), win ? 3.4 : 2);
+      txt(g, fx(v, 5) + (win ? '  MIN' : ''), BX1, y + 13, '500 8.4px ' + MONO, win ? BRZ_A(.98) : INK_A(.65), 'right');
+    }
+    txt(g, 'x < 1/2 → 분리 · x > 1/2 → 교차', BX0, BY1 - 6, '500 8px ' + MONO, INK_A(.55), 'left', '0.6px');
+  }
+}
+
+/* ═══════════ ACT IV · EMERGENT ═══════════ */
+function drawEmer(g) {
+  chrome(g, 'IV', 'EMERGENT', 'S = L / 4G_N · L_min = 6λS₀ · d = 2 ln(2/λ)', 'DISENTANGLE, AND THE SPACE TEARS APART.');
+  const s = emerState(), q = s.q;
+  const C = GEO.cx, Cy = GEO.cy, R = GEO.R;
+  ring(g, C, Cy, R, SLT_A(.45), 1);
+  /* CUT — 두 반쪽과 절단면 */
+  if (EMER.cut) {
+    g.beginPath(); g.moveTo(C, Cy - R); g.arc(C, Cy, R, -PI / 2, PI / 2, false); g.closePath(); g.fillStyle = INK_A(.055); g.fill();
+    g.beginPath(); g.moveTo(C, Cy + R); g.arc(C, Cy, R, PI / 2, 3 * PI / 2, false); g.closePath(); g.fillStyle = BRZ_A(.065); g.fill();
+  }
+  /* 목 — 두 반쪽을 잇는 시간 팽이 모양 곡선 */
+  const prof = x => Math.sqrt(Math.max(0, R * R - x * x)) * (1 - (1 - q) * Math.exp(-Math.pow(x / (0.45 * R), 2)));
+  g.beginPath();
+  for (let i = 0; i <= 80; i++) { const x = -R + 2 * R * i / 80; const y = Cy - prof(x); if (i === 0) g.moveTo(C + x, y); else g.lineTo(C + x, y); }
+  for (let i = 80; i >= 0; i--) { const x = -R + 2 * R * i / 80; const y = Cy + prof(x); g.lineTo(C + x, y); }
+  g.closePath(); g.fillStyle = BRZ_A(0.035 + 0.10 * q); g.fill();
+  g.strokeStyle = INK_A(.42); g.lineWidth = 1.3;
+  g.beginPath(); for (let i = 0; i <= 80; i++) { const x = -R + 2 * R * i / 80; const y = Cy - prof(x); if (i === 0) g.moveTo(C + x, y); else g.lineTo(C + x, y); } g.stroke();
+  g.beginPath(); for (let i = 0; i <= 80; i++) { const x = -R + 2 * R * i / 80; const y = Cy + prof(x); if (i === 0) g.moveTo(C + x, y); else g.lineTo(C + x, y); } g.stroke();
+  /* 경계의 두 반쪽 — 굵은 호 */
+  g.beginPath(); g.arc(C, Cy, R, -PI / 2, PI / 2, false); g.strokeStyle = BRZ_A(.85); g.lineWidth = 2.4; g.stroke();
+  g.beginPath(); g.arc(C, Cy, R, PI / 2, 3 * PI / 2, false); g.strokeStyle = SIL_A(.75); g.lineWidth = 2.4; g.stroke();
+  /* 최소 곡면 — 목의 세로 선, 길이 2·R·q */
+  const hh = R * q;
+  if (EMER.cut) {
+    g.save(); g.setLineDash([4, 4]); line(g, C, Cy - R - 3, C, Cy + R + 3, SLT_A(.9), 1); g.restore();
+    txt(g, 'CUT', C + 6, Cy - R + 15, '500 8px ' + MONO, INK_A(.6), 'left', '1.2px');
+  }
+  line(g, C, Cy - hh, C, Cy + hh, BRZ_A(.98), 2.6);
+  dot(g, C, Cy - hh, 3.2, BRONZE); dot(g, C, Cy + hh, 3.2, BRONZE);
+  txt(g, 'L_min = ' + s.Lmin.toFixed(3), C + 9, clamp(Cy - hh + 12, Cy - R + 14, Cy + R - 10), '500 8.4px ' + MONO, BRZ_A(.98), 'left', '0.4px');
+  /* 두 반쪽의 대표점 (θ = 0, 180°) */
+  const pr = bpx(0), pl = bpx(180);
+  dot(g, pr.x, pr.y, 3.2, INK); dot(g, pl.x, pl.y, 3.2, INK);
+  txt(g, 'A', pl.x + 12, pl.y - 10, '500 9px ' + MONO, INK_A(.7), 'left');
+  txt(g, 'B', pr.x - 12, pr.y - 10, '500 9px ' + MONO, INK_A(.7), 'right');
+  txt(g, 'λ = ' + s.lam.toFixed(2) + ' · d = ' + s.d.toFixed(3), C, Cy - R - 16, '500 8.2px ' + MONO, INK_A(.62), 'center', '1px');
+  /* ── 곡선 차트 ── */
+  const X0 = 72, X1 = 468, Y0 = 462, Y1 = 618;
+  const Xl = lg => X0 + (lg + 2) / 2 * (X1 - X0);
+  const YL = L => Y1 - clamp(L / EMER_LMAX, 0, 1) * (Y1 - Y0);
+  const YD = d => Y1 - clamp(d / 10.6, 0, 1) * (Y1 - Y0);
+  line(g, X0, Y1, X1, Y1, SLT_A(.7), 1); line(g, X0, Y0, X0, Y1, SLT_A(.7), 1); line(g, X1, Y0, X1, Y1, SLT_A(.7), 1);
+  for (const lg of [-2, -1, 0]) { line(g, Xl(lg), Y1, Xl(lg), Y1 + 4, SLT_A(.7), 1); txt(g, lg === 0 ? '1.00' : lg === -1 ? '0.10' : '0.01', Xl(lg), Y1 + 15, '500 7.8px ' + MONO, INK_A(.45), 'center'); }
+  txt(g, 'λ', X1, Y1 + 28, '500 8.4px ' + MONO, INK_A(.55), 'right');
+  txt(g, fx(EMER_LMAX, 2), X0 - 5, Y0 + 3, '500 7.4px ' + MONO, BRZ_A(.8), 'right');
+  txt(g, '0', X0 - 5, Y1 + 3, '500 7.4px ' + MONO, INK_A(.45), 'right');
+  txt(g, '10.60', X1 + 5, Y0 + 3, '500 7.4px ' + MONO, INK_A(.7), 'left');
+  txt(g, '0', X1 + 5, Y1 + 3, '500 7.4px ' + MONO, INK_A(.45), 'left');
+  /* L_min 곡선 */
+  g.beginPath(); for (let i = 0; i <= 120; i++) { const lg = -2 + 2 * i / 120, L = G4N * Math.pow(10, lg) * S0; const x = Xl(lg), y = YL(L); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.strokeStyle = BRZ_A(.95); g.lineWidth = 1.7; g.stroke();
+  /* d 곡선 */
+  g.beginPath(); for (let i = 0; i <= 120; i++) { const lg = -2 + 2 * i / 120, d = 2 * Math.log(2 / Math.pow(10, lg)); const x = Xl(lg), y = YD(d); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.strokeStyle = INK_A(.82); g.lineWidth = 1.5; g.stroke();
+  /* 표의 여섯 λ */
+  for (const lv of EMER_STEPS) { const lg = Math.log10(lv); dot(g, Xl(lg), YL(G4N * lv * S0), 2.2, BRZ_A(.9)); }
+  /* 현재 λ */
+  const lg = Math.log10(s.lam), xc = Xl(lg);
+  g.save(); g.setLineDash([2, 4]); line(g, xc, Y0, xc, Y1, INK_A(.35), 1); g.restore();
+  dot(g, xc, YL(s.Lmin), 3.8, BRONZE); ring(g, xc, YL(s.Lmin), 6.4, BRZ_A(.85), 1);
+  dot(g, xc, YD(s.d), 3.8, INK); ring(g, xc, YD(s.d), 6.4, INK_A(.6), 1);
+  txt(g, '— L_min = 6λS₀', X0, Y0 - 10, '500 7.8px ' + MONO, BRZ_A(.9), 'left', '0.3px');
+  txt(g, '— d = 2 ln(2/λ)', X1, Y0 - 10, '500 7.8px ' + MONO, INK_A(.78), 'right', '0.3px');
+  /* ── 홀로그래피 비트 띠 ── */
+  const HX0 = 62, HX1 = 480, HY = 684;
+  const HX = b => HX0 + (b - 65) / 50 * (HX1 - HX0);
+  txt(g, 'HOLOGRAPHIC BITS · log₁₀ S = log₁₀(A / 4 l_P² ln 2)', 26, 654, '500 8px ' + MONO, INK_A(.52), 'left', '1px');
+  line(g, HX0, HY, HX1, HY, SLT_A(.7), 1);
+  for (let i = 0; i < HOLO.length; i++) {
+    const h = HOLO[i], x = HX(h.log);
+    line(g, x, HY - 4, x, HY + 4, INK_A(.6), 1);
+    dot(g, x, HY, 2.6, i === 0 || i === 3 ? BRONZE : INK);
+    if (i % 2 === 0) txt(g, h.name, x, HY - 9, '500 7.8px ' + (i === 0 ? MONO : KRSERIF), i === 0 ? BRZ_A(.9) : INK_A(.78), 'center');
+    else txt(g, h.name, x, HY + 19, '500 7.8px ' + (i === 1 ? KRSERIF : MONO), INK_A(.78), 'center');
+  }
+  txt(g, '65', HX0, HY + 19, '500 7.2px ' + MONO, INK_A(.35), 'left');
+  txt(g, '115', HX1, HY + 19, '500 7.2px ' + MONO, INK_A(.35), 'right');
+}
+
+function draw() {
+  const g = ctx;
+  if (ACT === 'veil') drawVeil(g);
+  else if (ACT === 'spin') drawSpin(g);
+  else if (ACT === 'geodesic') drawGeod(g);
+  else drawEmer(g);
+}
+
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐) ═══════════ */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, curAct = '', voices = [], err = null, noise = null;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function stopVoices() {
+    for (const v of voices) { try { v.o.stop(); } catch (e) { } try { v.o.disconnect(); v.g.disconnect(); } catch (e) { } }
+    voices = [];
+    if (noise) { try { noise.src.stop(); } catch (e) { } try { noise.src.disconnect(); noise.g.disconnect(); } catch (e) { } noise = null; }
+  }
+  function osc(freq, vol, type) {
+    const o = ac.createOscillator(); o.type = type || 'sine'; o.frequency.value = freq;
+    const g = ac.createGain(); g.gain.value = vol; o.connect(g); g.connect(master); o.start();
+    const v = { o: o, g: g }; voices.push(v); return v;
+  }
+  function setF(v, f) { try { v.o.frequency.setTargetAtTime(f, ac.currentTime, 0.05); } catch (e) { v.o.frequency.value = f; } }
+  function setG(v, g) { try { v.g.gain.setTargetAtTime(g, ac.currentTime, 0.07); } catch (e) { v.g.gain.value = g; } }
+  function fold(f) { while (f < 170) f *= 2; while (f > 1250) f /= 2; return f; }
+  /* VEIL — 격자 소자의 세기를 432 Hz 기준 배음으로, NOISE를 올리면 잡음을 섞는다 */
+  function makeNoise() {
+    try {
+      const len = Math.floor(ac.sampleRate * 1.0), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      let s = 0x5EED1234;
+      for (let i = 0; i < len; i++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; d[i] = (s / 4294967296 - 0.5) * 1.4; }
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const g = ac.createGain(); g.gain.value = 0; src.connect(g); g.connect(master); src.start();
+      noise = { src: src, g: g };
+    } catch (e) { noise = null; }
+  }
+  function build() {
+    stopVoices(); curAct = ACT;
+    if (ACT === 'veil') { for (let n = 0; n < 4; n++) osc(432, 0.0); makeNoise(); }
+    else if (ACT === 'spin') { for (let n = 0; n < 32; n++) osc(fold(330 * (n + 1)), 0.0); }
+    else if (ACT === 'geodesic') { osc(330, 0.05); osc(330, 0.05); }
+    else { osc(220, 0.07); osc(140, 0.03); }
+    update();
+  }
+  function update() {
+    if (!on || !ac) return;
+    if (curAct !== ACT) { build(); return; }
+    if (ACT === 'veil') {
+      const s = veilState();
+      for (let lv = 1; lv <= 3; lv++) {
+        let c = 0; for (let i = 0; i < VN * VN; i++) if (s.obs[i] === lv) c++;
+        setF(voices[lv], 432 * (lv + 1));
+        setG(voices[lv], 0.012 + 0.075 * (c / 256) * lv / 2);
+      }
+      setF(voices[0], 432); setG(voices[0], 0.045);
+      if (noise) { try { noise.g.gain.setTargetAtTime(0.085 * (VEIL.noise / 60), ac.currentTime, 0.1); } catch (e) { noise.g.gain.value = 0.085 * (VEIL.noise / 60); } }
+    } else if (ACT === 'spin') {
+      const s = spinState();
+      for (let n = 0; n < 32; n++) {
+        setF(voices[n], fold(330 * (n + 1)));
+        setG(voices[n], n < s.ell ? 0.055 * (1 - s.nu[n]) : 0.0);
+      }
+    } else if (ACT === 'geodesic') {
+      const s = geodState();
+      const aeff = s.sym ? GEOD.alpha : s.aeff;
+      setF(voices[0], clamp(geoFreqDis(aeff), 24, 1400));
+      setF(voices[1], clamp(geoFreqCross(aeff), 24, 1400));
+      setG(voices[0], s.pair === 'dis' ? 0.075 : 0.03);
+      setG(voices[1], s.pair === 'cross' ? 0.075 : 0.03);
+    } else {
+      const s = emerState();
+      setF(voices[0], clamp(220 * s.lam, 18, 220)); setG(voices[0], 0.08);
+      setF(voices[1], clamp(330 / (1 + s.d), 18, 330)); setG(voices[1], 0.035);
+    }
+  }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.5, ac.currentTime, 0.15); } catch (e) { master.gain.value = 0.5; }
+    build(); return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.08); } catch (e) { master.gain.value = 0; } }
+    stopVoices(); curAct = '';
+  }
+  function toggle() {
+    const r = on ? (disable(), false) : enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return { toggle: toggle, update: update, isOn: function () { return on; }, describe: function () { return { on: on, state: ac ? ac.state : 'none', act: curAct, voices: voices.length, noise: !!noise, err: err }; } };
+})();
+
+/* ═══════════ 크기 · 포인터 · 루프 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.52, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+function evAngleDeg(p) {
+  let a = Math.atan2(-(p.y - GEO.cy), p.x - GEO.cx) * R2D;
+  if (a < 0) a += 360;
+  return a;
+}
+cv.addEventListener('pointerdown', ev => {
+  if (ACT !== 'geodesic' || !GEOD.t4) return;
+  const p = evToPlate(ev);
+  let best = -1, bd = 34;
+  for (let i = 0; i < 4; i++) { const q = bpx(GEOD.t4[i]); const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = i; } }
+  if (best < 0) return;
+  GEOD.dragIdx = best; GEOD.play = false;
+  try { cv.setPointerCapture(ev.pointerId); } catch (e) { }
+  ev.preventDefault(); refresh();
+});
+cv.addEventListener('pointermove', ev => {
+  if (ACT !== 'geodesic' || GEOD.dragIdx < 0 || !GEOD.t4) return;
+  const p = evToPlate(ev), a = evAngleDeg(p), t = GEOD.t4.slice(), i = GEOD.dragIdx, GAP = 6;
+  let lo = 0, hi = 360;
+  if (i > 0) lo = t[i - 1] + GAP; if (i < 3) hi = t[i + 1] - GAP;
+  t[i] = clamp(a, lo, hi);
+  GEOD.t4 = t; refresh();
+});
+cv.addEventListener('pointerup', () => { if (GEOD.dragIdx >= 0) { GEOD.dragIdx = -1; refresh(); } });
+cv.addEventListener('pointercancel', () => { GEOD.dragIdx = -1; });
+
+document.getElementById('btnSound').addEventListener('click', () => { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+let lastT = 0, frameCount = 0;
+function frame(t) {
+  const dt = Math.min(0.06, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  const busy = (ACT === 'veil' && VEIL.scanning) || (ACT === 'spin' && SPIN.play) || (ACT === 'geodesic' && GEOD.play) || (ACT === 'emergent' && EMER.play);
+  if (busy && !REDUCED) animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  requestAnimationFrame(frame);
+}
+
+/* ═══════════ 검증용 API (window.__G64) ═══════════ */
+window.__G64 = {
+  setAct: setAct,
+  getState: function () {
+    const v = veilState(), sp = spinState(), gd = geodState(), em = emerState();
+    return {
+      act: ACT,
+      veil: { shape: VEIL.shape, noise: VEIL.noise, prior: VEIL.prior, seed: VEIL.seed, read: VEIL.read, scanning: VEIL.scanning, scan: VEIL.scan, best: v.best, r: v.r, lit: v.lit, trueShape: v.cfg.shape },
+      spin: { ell: SPIN.ell, spec: SPIN.spec, curve: SPIN.curve, play: SPIN.play, S: sp.S },
+      geod: { alpha: GEOD.alpha, drag: !!GEOD.t4, t4: GEOD.t4 ? GEOD.t4.slice() : null, pairs: GEOD.pairs, play: GEOD.play, x: gd.x, pair: gd.pair },
+      emer: { lam: EMER.lam, cut: EMER.cut, play: EMER.play, Lmin: em.Lmin, d: em.d, S: em.S },
+      sound: AUDIO.describe(), frames: frameCount,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR }
+    };
+  },
+  veilState: veilState, spinState: spinState, geodState: geodState, emerState: emerState,
+  roVeil: roVeil, roSpin: roSpin, roGeod: roGeod, roEmer: roEmer,
+  readNow: function () { VEIL.scanning = false; VEIL.scan = 1; VEIL.read = true; refresh(); },
+  setVeil: function (o) { Object.assign(VEIL, o); refresh(); },
+  setSpin: function (o) { Object.assign(SPIN, o); refresh(); if (AUDIO && AUDIO.update) AUDIO.update(); },
+  setGeod: function (o) { if ('alpha' in o && !('t4' in o)) { GEOD.t4 = null; GEOD.dragIdx = -1; } Object.assign(GEOD, o); refresh(); if (AUDIO && AUDIO.update) AUDIO.update(); },
+  setEmer: function (o) { Object.assign(EMER, o); refresh(); if (AUDIO && AUDIO.update) AUDIO.update(); },
+  dragOn: function (on) { GEOD.play = false; if (on) { if (!GEOD.t4) GEOD.t4 = geoSym(GEOD.alpha); } else { GEOD.t4 = null; GEOD.dragIdx = -1; } refresh(); },
+  chk: {}, util: { makeRng: makeRng, veilCfg: veilCfg, veilCoverage: veilCoverage, veilObserve: veilObserve, veilPosterior: veilPosterior, veilInfer: veilInfer, VEIL_TPL: VEIL_TPL, geoEval: geoEval, geoSym: geoSym, geoArc: geoArc, geoFreqDis: geoFreqDis, geoFreqCross: geoFreqCross, emerEval: emerEval, HOLO: HOLO, SPIN_S: SPIN_S, SPIN_THEORY: SPIN_THEORY, SPIN_NU: SPIN_NU, SPIN_FIT: SPIN_FIT, S0: S0 }
+};
+window.__G64.chk.bits = function () {
+  return { cells: VEIL_BITS.cells, levels: VEIL_BITS.levels, frame: VEIL_BITS.frame, rate: VEIL_BITS.rate, optic: VEIL_BITS.optic, ratio: VEIL_BITS.ratio, frameOk: VEIL_BITS.frame === 512, rateOk: VEIL_BITS.rate === 5120, ratioText: VEIL_BITS.ratio.toFixed(1) };
+};
+window.__G64.chk.veil = function () {
+  const out = {};
+  for (const shape of ['circle', 'square', 'triangle']) {
+    for (const cfg of [[0, 0], [20, 50], [40, 0], [60, 0], [60, 50], [60, 100]]) {
+      const save = { shape: VEIL.shape, noise: VEIL.noise, prior: VEIL.prior, seed: VEIL.seed };
+      VEIL.shape = shape; VEIL.noise = cfg[0]; VEIL.prior = cfg[1]; VEIL.seed = 20261230; VEIL._k = '';
+      const s = veilState();
+      out[shape + '@' + cfg[0] + '/' + cfg[1]] = { best: s.best, r: +s.r.toFixed(4), lit: s.lit, ok: s.best === shape, scores: { c: +s.scores.circle.toFixed(3), s: +s.scores.square.toFixed(3), t: +s.scores.triangle.toFixed(3) } };
+      Object.assign(VEIL, save); VEIL._k = '';
+    }
+  }
+  return out;
+};
+window.__G64.chk.veilRepro = function () {
+  const a = (function () { VEIL._k = ''; VEIL.seed = 777; VEIL.shape = 'random'; VEIL.noise = 35; VEIL.prior = 40; const s = veilState(); return JSON.stringify(Array.from(s.obs)); })();
+  const b = (function () { VEIL._k = ''; const s = veilState(); return JSON.stringify(Array.from(s.obs)); })();
+  return { same: a === b, n: a.length, sample: a.slice(0, 40) };
+};
+window.__G64.chk.veilSeeds = function () {
+  /* 무작위 시드 도형 — 시드가 다르면 다른 도형/자리가 나오는지 */
+  const seen = {};
+  for (let sd = 1; sd <= 12; sd++) { const c = veilCfg('random', sd); seen[sd] = c.shape + ':' + c.tr.dx.toFixed(2) + ',' + c.tr.dy.toFixed(2); }
+  return seen;
+};
+window.__G64.chk.spin = function () {
+  const tab = [1, 2, 4, 8, 12, 16, 24, 32].map(ell => ({ ell: ell, S: +SPIN_S[ell - 1].toFixed(6), theory: +SPIN_THEORY[ell - 1].toFixed(6), diff: +(SPIN_S[ell - 1] - SPIN_THEORY[ell - 1]).toFixed(6) }));
+  return { tab: tab, nu8: SPIN_NU[7].map(v => +v.toFixed(6)), S32: +SPIN_S[31].toFixed(6), fit: { slope: +SPIN_FIT.slope.toFixed(6), c: +SPIN_FIT.c.toFixed(5), b: +SPIN_FIT.b.toFixed(6), rms: SPIN_FIT.rms }, nuMax: [1, 2, 4, 8, 12, 16, 24, 32].map(e => +SPIN_NU[e - 1][e - 1].toFixed(6)) };
+};
+window.__G64.chk.geod = function () {
+  const A = GEOD_ALPHA_STAR;
+  const cases = [60, 70, A, 80].map(a => { const e = geoEval(geoSym(a)); return { alpha: +a.toFixed(6), x: +e.x.toFixed(6), dis: +e.dis.toFixed(5), cross: +e.cross.toFixed(5), alt: +e.alt.toFixed(5), pair: e.pair }; });
+  /* 전이 검산: α±0.001° */
+  const lo = geoEval(geoSym(A - 0.001)), hi = geoEval(geoSym(A + 0.001));
+  /* 소리 */
+  const fr = [30, A, 90].map(a => ({ a: a, fdis: +geoFreqDis(a).toFixed(4), fcross: +geoFreqCross(a).toFixed(4) }));
+  /* x = 1/2 부근 선형: x = 0.5±δ */
+  const near = [0.501, 0.51, 0.6].map(x => { const a = 2 * Math.atan(Math.sqrt(x)) * R2D; const e = geoEval(geoSym(a)); return { x: x, dS: +(e.dis - e.cross).toFixed(6) }; });
+  return { alphaStar: +A.toFixed(6), cases: cases, transition: { below: lo.pair, above: hi.pair, xBelow: +lo.x.toFixed(6), xAbove: +hi.x.toFixed(6) }, freqs: fr, near: near };
+};
+window.__G64.chk.geodRandom = function (N) {
+  N = N || 2000; const rng = makeRng(20261230); let match = 0, altWin = 0, dis = 0, cross = 0;
+  for (let k = 0; k < N; k++) {
+    /* 원 위 네 점 — 정렬해 θ₁<θ₂<θ₃<θ₄, 간격은 최소 2° 이상이 되게 */
+    const cut = [rng(), rng(), rng()].sort((a, b) => a - b);
+    const th = [0, cut[0] * 360, cut[1] * 360, cut[2] * 360];
+    const shift = rng() * 360; const t4 = th.map(v => (v + shift) % 360).sort((a, b) => a - b);
+    if (t4[1] - t4[0] < 1e-3 || t4[2] - t4[1] < 1e-3 || t4[3] - t4[2] < 1e-3) continue;
+    const e = geoEval(t4);
+    if (e.pair === 'alt') altWin++;
+    if (e.pair === 'dis') dis++; else if (e.pair === 'cross') cross++;
+    const rule = e.x < 0.5 ? 'dis' : 'cross';
+    if (e.pair === rule) match++;
+  }
+  return { N: N, match: match, altWin: altWin, dis: dis, cross: cross, rate: match / N };
+};
+window.__G64.chk.emer = function () {
+  const tab = [1, 0.75, 0.5, 0.25, 0.1, 0.01].map(l => { const e = emerEval(l); return { lam: l, S: +e.S.toFixed(6), Lmin: +e.Lmin.toFixed(6), d: +e.d.toFixed(6) }; });
+  const px = [1, 0.5, 0.25, 0.1, 0.01].map(l => ({ lam: l, Lpx: +(GEO.R * clamp(G4N * l * S0 / EMER_LMAX, 0, 1)).toFixed(3) }));
+  return { tab: tab, px: px, S0: S0, Lmax: EMER_LMAX, holo: HOLO.map(h => ({ name: h.name, log: h.log })), holoSpan: [HOLO[0].log, HOLO[HOLO.length - 1].log] };
+};
+window.__G64.chk.reproduce = function () {
+  /* 시드 재현성 — 같은 시드 → 같은 잡음 / 같은 판독 / 같은 무작위 도형 */
+  const save = { shape: VEIL.shape, noise: VEIL.noise, prior: VEIL.prior, seed: VEIL.seed };
+  const run = () => { VEIL._k = ''; VEIL.shape = 'random'; VEIL.noise = 30; VEIL.prior = 50; VEIL.seed = 4242; const s = veilState(); return { obs: Array.from(s.obs).join(','), best: s.best, r: +s.r.toFixed(6), tru: Array.from(s.tru).join(',') }; };
+  const a = run(), b = run();
+  const c1 = veilRandom(4242), c2 = veilRandom(4242);
+  Object.assign(VEIL, save); VEIL._k = ''; refresh();
+  return { obsSame: a.obs === b.obs, truSame: a.tru === b.tru, bestSame: a.best === b.best, rSame: a.r === b.r, randSame: JSON.stringify(c1) === JSON.stringify(c2), sample: { best: a.best, r: a.r, shape: c1.shape } };
+};
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+
+})();
+</script>
+</body>
+</html>
