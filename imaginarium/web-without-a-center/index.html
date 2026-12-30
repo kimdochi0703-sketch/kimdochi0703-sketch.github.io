@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>67 · 중앙 없는 망 — 미로, 흐름, 나무, 그물 · A Web Without a Center: Maze, Flow, Tree, Web — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 67 · 중앙 없는 망 — 미로, 흐름, 나무, 그물 (A Web Without a Center: Maze, Flow, Tree, Web) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · MAZE(미로): 13노드 들로네 27간선 위에 한 쌍의 유동을 흘린다 — dD/dt = |Q| − D, dt 0.05, 흐르는 관은 굵어지고 마른 관은 사라진다. 기본 0→7은 최단 경로 0–11–8–7(3간선, 길이 9.009) 하나만 남는다(본니파치–멜혼–바르마 2012). ACT II · FLOW(흐름): μ 하나로 78쌍 평균 유동을 적응시킨다 — 27간선(μ 0.5·0.8) → 19(1.0) → 16(1.2) → 15(1.5, 다리 0) → 13(2.0, 다리 5, FT 0.385); TL/TL_MST 2.828 → 1.090, MD/MD_MST 0.692 → 0.909. ACT III · TREE(나무): 3×3 격자 간선 12개를 껐다 켜며 2¹² = 4,096 부분그래프 전수의 파레토 전선을 읽는다 — 연결 431 · 신장 나무 192(키르히호프 192) · 파레토 세 점 (8, 1) · (9, 1/9, MD 2.4444) · (10, 0, MD 2.2778). ACT IV · WEB(그물): 간선을 무작위로 하나씩 지워 끊길 때까지 센다 — 3,000회 참조 평균 1.00(MST) · 1.63(μ 2.0) · 3.28(μ 1.5) · 5.52(μ 1.0) · 11.75(들로네). Canvas 2D 전용, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/web-without-a-center/">
+<meta property="og:title" content="67 · 중앙 없는 망 — 미로, 흐름, 나무, 그물 · A Web Without a Center: Maze, Flow, Tree, Web — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="중앙 없이도 길은 생긴다 — 그리고 그 대가는 파레토 전선 위에 적힌다. MAZE: 한 쌍의 유동이 최단 경로 0–11–8–7(3간선 · 9.009) 하나를 남긴다. FLOW: μ 하나가 27간선과 13간선 사이를 오간다(μ 2.0 → 13간선 · 다리 5 · FT 0.385). TREE: 3×3 격자 4,096개 부분그래프의 파레토 전선은 세 점 (8, 1) · (9, 1/9) · (10, 0) — 신장 나무 192. WEB: 무작위 제거에 끊길 때까지 지운 수 1.00 · 1.63 · 3.28 · 5.52 · 11.75.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/web-without-a-center/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/web-without-a-center/#page","url":"https://studio-ezy.com/imaginarium/web-without-a-center/","name":"67 · 중앙 없는 망 — 미로, 흐름, 나무, 그물 · A Web Without a Center: Maze, Flow, Tree, Web — Imaginarium — Lee Ji Hwan","description":"Imaginarium 67 · A Web Without a Center: Maze, Flow, Tree, Web — an interactive work by Lee Ji Hwan. Four acts on a 13-node Delaunay city graph (27 edges). ACT I · MAZE: one pair of nodes, mu = 1, dD/dt = |Q| - D, dt = 0.05, threshold 0.02; the default pair 0 to 7 leaves the single shortest path 0-11-8-7 (3 edges, length 9.009; Bonifaci-Mehlhorn-Varma 2012); 77 of 78 pairs settle within 4,000 steps, pair 2-10 (6.169 vs 6.183) needs 37,218. ACT II · FLOW: all 78 pairs averaged, 4,000 steps: mu 0.5 and 0.8 to 27 edges (TL/TL_MST 2.828, MD/MD_MST 0.692), 1.0 to 19 (1.740, 0.743), 1.2 to 16 (1.384, 0.785), 1.5 to 15 (1.291, 0.806, 0 bridges), 2.0 to 13 (1.090, 0.909, 5 bridges, FT 0.385); MST 12 (1.000, 1.000, FT 1.000); Delaunay 27 (2.828, 0.692). ACT III · TREE: 3x3 grid, 12 edges, all 4,096 subgraphs: 431 connected, 192 spanning trees (Kirchhoff determinant 192), exact Pareto frontier (8, 1.0) (9, 1/9, MD 2.4444) (10, 0, MD 2.2778); no 2-edge-connected graph at TL 9, six at TL 10. ACT IV · WEB: random single-edge removal until the graph disconnects, 3,000 trials: mean removals 1.00 (MST), 1.63 (mu 2.0), 3.28 (mu 1.5), 3.82 (mu 1.2), 5.52 (mu 1.0), 11.75 (Delaunay); single-failure FT 1.000, 0.385, 0, 0, 0, 0. Canvas 2D only, no external requests, Web Audio synthesis (off by default).","inLanguage":["ko","en"],"isPartOf":{"@id":"https://studio-ezy.com/imaginarium/#page"},"about":{"@id":"https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 67 — 중앙 없는 망 — 미로, 흐름, 나무, 그물
+   A WEB WITHOUT A CENTER: MAZE, FLOW, TREE, WEB
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="maze"] .blk[data-act="maze"],
+body[data-act="flow"] .blk[data-act="flow"],
+body[data-act="tree"] .blk[data-act="tree"],
+body[data-act="web"] .blk[data-act="web"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+</style>
+</head>
+<body data-act="maze">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">67</span></div>
+    <div class="sub">중앙 없는 망 — 미로, 흐름, 나무, 그물 · A WEB WITHOUT A CENTER: MAZE, FLOW, TREE, WEB</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 67 — 중앙 없는 망 · 미로, 흐름, 나무, 그물 · A Web Without a Center — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · MAZE ══════════ -->
+    <div class="blk" data-act="maze">
+      <div class="kicker">ACT I · MAZE — 미로</div>
+      <h2 class="t">한 쌍의 유동이 최단 경로 하나를 남긴다<small>13노드 · 들로네 27간선 · μ = 1 · 한 쌍 0 → 7</small></h2>
+      <p class="lede">도시가 열셋 있고, 들로네 삼각망이 그 사이에 관 스물일곱 개를 그어 놓았다. 모두 굵기 1에서 출발한다. 원천에서 싱크로 단위 유동을 흘리면 <b>흐르는 관은 굵어지고</b> (<span class="mono">D ← (D + dt·|Q|)/(1 + dt)</span>, <span class="mono">dt = 0.05</span>) 흐름이 없는 관은 마른다. <b>노드를 두 번 누르면</b> 원천과 싱크가 바뀐다 — 기본은 0 → 7이고, 거기서 살아남는 것은 최단 경로 <span class="mono">0–11–8–7</span> 하나, 세 간선, 길이 <span class="mono">9.009</span>다. μ = 1에서는 어느 쌍이든 최단 경로가 이긴다(본니파치–멜혼–바르마 2012). 다만 정리는 수렴을 약속하고 속도는 약속하지 않는다 — 두 후보가 0.2 % 차이인 2 → 10은 37,218걸음이 걸린다.</p>
+      <div class="ctl">
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="maze:play" id="btnMazePlay" aria-pressed="false">PLAY</button>
+          <button class="tbtn" type="button" data-act="maze:step">STEP</button>
+          <button class="tbtn" type="button" data-act="maze:reset">RESET</button>
+          <button class="tbtn" type="button" data-act="maze:pick" id="btnMazePick" aria-pressed="false">PICK · 원천과 싱크</button>
+        </div>
+      </div>
+      <div class="ro" id="roMaze" aria-live="off"></div>
+      <p class="cap">ONE PAIR. ONE SHORTEST PATH. NO CENTER.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>기본 0 → 7</b> — 최단 경로 <b>0–11–8–7</b>(e03, e17, e21) · 4.3658 + 2.3409 + 2.3022 = <b>9.0089</b> · 살아남은 간선 <b>3</b> · 다리 3 · 수렴 걸음 <b>1,956</b>(살아 있는 간선 집합이 마지막으로 바뀐 걸음, 문턱 D ≥ 0.02). 4,000걸음에서 세 간선의 D는 1.000이다.</p>
+        <p><b>다른 쌍</b> — 0 → 1: 간선 하나 e00(1.985), 133걸음 · 1 → 5: 3간선 8.051, 1,069걸음 · 3 → 8: 2간선 5.370, 304걸음 · 6 → 10: 3간선 8.529, 1,386걸음 · 4 → 9: 2간선 7.073, 1,807걸음. 78쌍 가운데 77쌍이 4,000걸음 안에 최단 경로 하나로 수렴한다(그중 가장 느린 쌍 2,048걸음).</p>
+        <p><b>느린 쌍 2 → 10</b> — 두 후보 2–11–10(6.169)과 2–0–10(6.183)의 차가 0.2 %다. 4,000걸음에서도 두 길이 함께 남고(0.603 / 0.397), 37,218걸음에 이르러서야 긴 쪽이 0.02 아래로 내려간다. “μ = 1이면 어느 쌍이든 최단 경로”는 점근적인 정리이고, 거의 같은 두 길에서는 느리다.</p>
+        <p><b>조작</b> — PLAY는 D = 1에서 다시 시작해 프레임마다 12걸음(dt 0.05)을 굴린다. STEP은 40걸음. RESET은 D = 1. PICK을 누르면 원천 → 싱크 순서로 노드를 고른다(같은 노드는 싱크로 받지 않는다). 4,000걸음이 예산이고, 수렴 걸음 수는 살아 있는 간선 집합이 마지막으로 바뀐 걸음이다 — 0 → 7은 1,956걸음에서 마지막으로 바뀌고 4,000걸음까지 그대로다. 중간에 간선 수가 8개에서 1,500걸음 가까이 멈춰 있는 고원이 있으므로, 짧은 정지로 수렴을 판정하지 않는다.</p>
+        <p><b>소리</b> — 간선이 사라지는 순간마다 짧은 클릭. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · FLOW ══════════ -->
+    <div class="blk" data-act="flow">
+      <div class="kicker">ACT II · FLOW — 흐름</div>
+      <h2 class="t">μ 하나가 27간선과 13간선 사이를 오간다<small>13노드 들로네 27간선 · dD/dt = |Q|^μ − D · 78쌍 평균</small></h2>
+      <p class="lede">같은 13노드, 같은 27개 후보 관. 이번에는 78개 쌍 하나하나에 단위 유동을 흘려 <span class="mono">|Q|^μ</span>의 평균으로 관을 굵게 하거나 마르게 한다. 지수 <span class="mono">μ</span> 하나가 망의 운명을 가른다 — μ가 1보다 작으면 고리가 남고(0.5·0.8 → 27간선), 1보다 크면 마른 관이 무너져 내린다(2.0 → 13간선, 다리 5개, FT 0.385). 슬라이더를 움직이면 μ가 바뀔 때마다 굵기가 1에서 다시 굳는다 — 4,000걸음, dt 0.05, 문턱 <span class="mono">D ≥ 0.02</span>. 프리셋 여섯 값 근처에서 멈추면 슬라이더가 그 값에 붙는다. <span class="mono">ONE PAIR 0→7</span>로 바꾸면 같은 μ로 한 쌍만 흘린다 — 1 이상이면 3간선 경로 하나, 0.8이면 21간선, 0.5면 27간선.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgMu">μ · 지수<b>0.5–2.0 (기본 1.5)</b></label>
+          <input id="rgMu" type="range" min="0.5" max="2" step="0.01" value="1.5" list="muTicks" aria-label="μ 지수 (0.5–2.0)">
+          <output id="outMu" for="rgMu">1.50</output>
+        </div>
+        <datalist id="muTicks">
+          <option value="0.5"></option><option value="0.8"></option><option value="1"></option><option value="1.2"></option><option value="1.5"></option><option value="2"></option>
+        </datalist>
+        <div class="seg tile6" role="group" aria-label="μ 프리셋 (ALL PAIRS 간선 수)">
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="0.5">0.5<span>27</span></button>
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="0.8">0.8<span>27</span></button>
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="1">1.0<span>19</span></button>
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="1.2">1.2<span>16</span></button>
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="1.5">1.5<span>15</span></button>
+          <button class="tbtn" type="button" data-act="flow:mu" data-mu="2">2.0<span>13</span></button>
+        </div>
+        <div class="seg tile2" role="group" aria-label="프로토콜">
+          <button class="tbtn" type="button" data-act="flow:mode" data-mode="all" aria-pressed="true">ALL PAIRS<span>78쌍 평균</span></button>
+          <button class="tbtn" type="button" data-act="flow:mode" data-mode="one" aria-pressed="false">ONE PAIR 0→7<span>한 쌍</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="flow:play" id="btnFlowPlay" aria-pressed="false">PLAY</button>
+          <button class="tbtn" type="button" data-act="flow:step">STEP</button>
+          <button class="tbtn" type="button" data-act="flow:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roFlow" aria-live="off"></div>
+      <p class="cap">THE EXPONENT DECIDES HOW MUCH YOU KEEP.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>μ 표</b> (ALL PAIRS, 4,000걸음, dt 0.05) — 0.5 → 27간선 · TL 74.481 · TL/TL_MST 2.828 · MD/MD_MST 0.692 · 다리 0 · FT 0 · 0.8 → 같음 · 1.0 → 19 · 45.839 · 1.740 · 0.743 · 0 · 0 · 1.2 → 16 · 36.452 · 1.384 · 0.785 · 0 · 0 · 1.5 → 15 · 34.016 · 1.291 · 0.806 · 0 · 0 · 2.0 → 13 · 28.718 · 1.090 · 0.909 · 5 · <b>0.385</b>.</p>
+        <p><b>기준 망</b> — MST 12간선 · TL 26.341 · TL_MST 1.000 · MD 7.305 · MD_MST 1.000 · 다리 12 · FT 1.000. 들로네 전체 27간선 · TL 74.481 · 2.828 · MD 5.052 · 0.692 · 다리 0 · FT 0.</p>
+        <p><b>생존 집합</b> — μ = 2.0의 13간선은 탐욕 “MST+1”과 정확히 같다(e00, e04, e06, e07, e08, e10, e13, e15, e17, e20, e21, e23, e26). μ = 1.5의 15간선은 탐욕 2-간선연결과 간선 하나만 다르다(e16 ↔ e12). μ = 1.0은 19간선, μ = 1.2는 16간선.</p>
+        <p><b>ONE PAIR 0 → 7</b> — μ 0.5 → 27간선 74.481 · 0.8 → 21간선 54.781 · 1.0 이상 → 3간선 9.009(0–11–8–7). 같은 μ = 1인데 78쌍 평균은 19간선 — 한 쌍의 문제와 모든 쌍의 문제는 다르다.</p>
+        <p><b>조작</b> — μ를 바꾸면 D = 1에서 다시 4,000걸음을 굴린다(프레임마다 56걸음, 약 1.2초). STEP은 400걸음. RESET은 D = 1 · 4,000걸음. PLAY / PAUSE는 한 번에 남은 걸음을 이어서 굴린다.</p>
+        <p><b>소리</b> — μ를 움직일 때 평균 전도도를 음높이로(220 · 2^(10·meanD) Hz). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · TREE ══════════ -->
+    <div class="blk" data-act="tree">
+      <div class="kicker">ACT III · TREE — 나무</div>
+      <h2 class="t">3×3 격자 간선 12개를 껐다 켜며 파레토 전선을 읽는다<small>2¹² = 4,096 부분그래프 · 연결 431 · 신장 나무 192</small></h2>
+      <p class="lede">격자의 노드는 아홉, 간선은 열둘이고 모두 길이 1이다. <b>간선을 누르면</b> 꺼지고 켜진다. 켜진 간선 하나가 끊겨 망이 둘로 갈라지면 그 간선은 다리다 — 다리 수를 간선 수로 나눈 것이 FT(끊길 확률)이고, TL은 켜진 간선 수(총길이), MD는 모든 쌍의 평균 최단거리다. 4,096개를 전수로 세면 연결된 망이 431개, 그중 신장 나무가 192개(키르히호프 행렬식 192와 같다), 비용과 취약성 어느 쪽도 다른 망에 지지 않는 점은 딱 셋이다: <span class="mono">(TL 8, FT 1)</span> · <span class="mono">(TL 9, FT 1/9)</span> · <span class="mono">(TL 10, FT 0)</span>. 지금 상태가 그 셋과 같으면 ON THE FRONTIER가 켜진다.</p>
+      <div class="ctl">
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="tree:mst">MST</button>
+          <button class="tbtn" type="button" data-act="tree:f9">FRONTIER 9</button>
+          <button class="tbtn" type="button" data-act="tree:f10">FRONTIER 10</button>
+          <button class="tbtn" type="button" data-act="tree:all">ALL 12</button>
+          <button class="tbtn" type="button" data-act="tree:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roTree" aria-live="off"></div>
+      <p class="cap">THE PRICE OF ONE MORE LOOP IS WRITTEN.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>전수</b> — 2¹² = 4,096 부분그래프 → 연결 431 → 신장 나무(8간선) <b>192</b> — 환원 라플라시안 행렬식 <b>192</b>와 일치(키르히호프). TL 8: 192개 · TL 9: 164개 · TL 10: 62개 · TL 11: 12개 · TL 12: 1개.</p>
+        <p><b>파레토 전선</b> — (TL 8, FT 1.000, 다리 8, MD 2.8333) · (TL 9, FT 1/9 = 0.1111, 다리 1, MD 2.4444, 12개) · (TL 10, FT 0, 다리 0, MD 2.2778, 6개). TL 9에서 다리 0인 망은 0개 — 홀수 노드의 이분 그래프라 해밀턴 순환이 없다. TL 10에서 처음 6개. 다리 없는 망의 최소 가격은 10으로 나무보다 25 % 비싸다. (TL 10, FT 0) 여섯 가운데 가장 좋은 MD는 2.1667(간선 0,1,2,3,4,6,8,9,10,11).</p>
+        <p><b>예시 간선</b> — FRONTIER 9: e0, e1, e2, e4, e6, e7, e8, e9, e10 (0-1, 0-3, 1-2, 2-5, 3-6, 4-5, 4-7, 5-8, 6-7) → TL 9 · FT 1/9 · MD 2.4444. FRONTIER 10: e0, e1, e2, e3, e4, e5, e6, e9, e10, e11 (0-1, 0-3, 1-2, 1-4, 2-5, 3-4, 3-6, 5-8, 6-7, 7-8) → TL 10 · FT 0 · MD 2.2778. MST: e0, e1, e2, e3, e4, e6, e8, e9 (0-1, 0-3, 1-2, 1-4, 2-5, 3-6, 4-7, 5-8) → TL 8 · FT 1 · MD 2.8333.</p>
+        <p><b>조작</b> — 간선을 누르면 토글된다(누르는 자리가 간선에서 16 px 안이면 잡는다). MST · FRONTIER 9 · FRONTIER 10 · ALL 12 버튼은 그 상태를 바로 켜고, RESET은 기본(FRONTIER 9)으로 돌아간다. MD는 연결된 쌍만 평균한다(끊어진 망이면 “—”).</p>
+        <p><b>소리</b> — 간선을 토글할 때 그 뒤의 TL(총길이, 간선은 모두 길이 1)을 음높이로: TL 8..12 → 220 · 233.1 · 246.9 · 261.6 · 277.2 Hz. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · WEB ══════════ -->
+    <div class="blk" data-act="web">
+      <div class="kicker">ACT IV · WEB — 그물</div>
+      <h2 class="t">무작위로 간선을 지워 끊길 때까지 센다<small>13노드 · 다섯 망 · 3,000회 참조</small></h2>
+      <p class="lede">한 간선이 끊길 확률(FT)로는 μ = 1.2·1.0·1.5가 모두 0으로 같다. 그러나 간선을 무작위 순서로 하나씩 지워 나가면 이야기가 갈린다 — 망이 처음으로 둘로 갈라질 때까지 지운 간선 수의 평균은 <span class="mono">1.00</span>(MST) · <span class="mono">1.63</span>(μ 2.0) · <span class="mono">3.28</span>(μ 1.5) · <span class="mono">5.52</span>(μ 1.0) · <span class="mono">11.75</span>(들로네)다. 칩으로 망을 고르고 <span class="mono">REMOVE</span>를 누르면 한 간선이 사라진다. 끊어졌으면 REMOVE가 새 시도를 시작한다. 제거 순서는 시드 PRNG가 정하므로 같은 시드는 같은 순서를 낸다.</p>
+      <div class="ctl">
+        <div class="seg tile5" role="group" aria-label="다섯 망">
+          <button class="tbtn" type="button" data-act="web:chip" data-chip="0">MST<span>12간선</span></button>
+          <button class="tbtn" type="button" data-act="web:chip" data-chip="1">μ 2.0<span>13간선</span></button>
+          <button class="tbtn" type="button" data-act="web:chip" data-chip="2" aria-pressed="true">μ 1.5<span>15간선</span></button>
+          <button class="tbtn" type="button" data-act="web:chip" data-chip="3">μ 1.0<span>19간선</span></button>
+          <button class="tbtn" type="button" data-act="web:chip" data-chip="4">들로네<span>27간선</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="web:remove" id="btnWebRemove">REMOVE</button>
+          <button class="tbtn" type="button" data-act="web:run">RUN ×100</button>
+          <button class="tbtn" type="button" data-act="web:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roWeb" aria-live="off"></div>
+      <p class="cap">ONE FAILURE IS NOT THE SAME AS MANY.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>참조 3,000회(노트, 시드 7)</b> — 끊길 때까지 지운 간선 수의 평균: MST <b>1.00</b> · μ 2.0 <b>1.63</b> · μ 1.5 <b>3.28</b> · 탐욕 2-간선연결 3.29 · μ 1.2 3.82 · μ 1.0 <b>5.52</b> · 들로네(= μ ≤ 0.8) <b>11.75</b>. 한 간선 FT: 1.000 · 0.385 · 0 · 0 · 0 · 0.</p>
+        <p><b>표준편차</b> — 제거 수의 표준편차 0.00 · 0.48 · 0.73 · 1.59 · 2.64 (MST · μ 2.0 · μ 1.5 · μ 1.0 · 들로네). 제거 비율(= 제거 수 / 간선 수)의 표준편차는 0.0 · 3.7 · 4.8 · 8.4 · 9.8 %p다.</p>
+        <p><b>이 페이지의 몫</b> — 시드 1000–3999로 3,000회를 스스로 돌려 평균을 보여 준다: 1.000 · 1.592 · 3.282 · 5.527 · 11.853. 참조와 0.11 안에서 같다(같은 기댓값을 다른 난수로 뽑은 것이라 소수 둘째 자리는 흔들린다 — 평균의 표준오차는 0.009 · 0.013 · 0.029 · 0.047).</p>
+        <p><b>정의</b> — 끊김 = 노드 13개가 둘 이상의 성분으로 갈라진 것. 제거 순서는 시드마다 제거 순서를 섞어(피셔–예이츠) 정하고, 한 번의 시도에서 망이 끊기면 멈춘다.</p>
+        <p><b>소리</b> — 간선을 지울 때마다 반음씩 내려가고(440 · 2^(−k/12) Hz), 끊기는 순간 낮은 종(98 Hz). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="maze" aria-selected="true"><b>I</b><span class="tn">MAZE</span><span class="tk">미로</span></button>
+  <button class="tab" type="button" role="tab" data-act="flow" aria-selected="false"><b>II</b><span class="tn">FLOW</span><span class="tk">흐름</span></button>
+  <button class="tab" type="button" role="tab" data-act="tree" aria-selected="false"><b>III</b><span class="tn">TREE</span><span class="tk">나무</span></button>
+  <button class="tab" type="button" role="tab" data-act="web" aria-selected="false"><b>IV</b><span class="tn">WEB</span><span class="tk">그물</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 67 — 중앙 없는 망 — 미로, 흐름, 나무, 그물
+   A WEB WITHOUT A CENTER: MAZE, FLOW, TREE, WEB
+   ACT I · MAZE  — 13노드 들로네 27간선 · 한 쌍 · μ = 1 · Q = D(p_u − p_v)/L · dD/dt = |Q| − D
+   ACT II · FLOW — 78쌍 평균 · dD/dt = |Q|^μ − D · μ 0.5–2.0 · 4,000걸음 · dt 0.05 · 문턱 0.02
+   ACT III · TREE — 3×3 격자 12간선 2¹² = 4,096 전수 · 파레토 세 점 (8,1) (9,1/9) (10,0)
+   ACT IV · WEB  — 무작위 간선 제거 · 끊길 때까지 지운 수 · 시드 PRNG · 3,000회 참조
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const sup = n => String(n).split('').map(c => ({ '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻', '+': '' })[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffleInPlace(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+
+/* ═══════════ 13노드 도시형 그래프 — STUDY 21의 좌표와 들로네 27간선 ═══════════ */
+const NC = 13, NE = 27;
+const CITY = [
+  [0.0, 1.4], [1.5, 0.1], [3.3, 0.8], [5.1, 0.0], [7.0, 1.0], [8.9, 2.3], [8.3, 4.6],
+  [6.4, 6.0], [4.2, 5.2], [2.1, 5.9], [0.4, 4.2], [4.1, 2.9], [6.2, 3.3]
+];
+/* e00 … e26 — 노드 번호 순 */
+const EDGE = [
+  [0, 1], [0, 2], [0, 10], [0, 11], [1, 2], [1, 3], [2, 3], [2, 11], [3, 4], [3, 11],
+  [4, 5], [4, 11], [4, 12], [5, 6], [5, 12], [6, 7], [6, 12], [7, 8], [7, 9], [7, 12],
+  [8, 9], [8, 11], [8, 12], [9, 10], [9, 11], [10, 11], [11, 12]
+];
+const ELEN = EDGE.map(e => Math.hypot(CITY[e[0]][0] - CITY[e[1]][0], CITY[e[0]][1] - CITY[e[1]][1]));
+const DTHR = 0.02, DT = 0.05, LAM = 1e-8;
+const MST_L = 26.341231, MST_MD = 7.304584, DEL_TL = 74.481138, DEL_MD = 5.051679;
+
+/* 기준 망들의 생존 간선 (STUDY 21 §8.1 · city_networks.json) */
+const NET_MST = [0, 4, 6, 7, 8, 10, 15, 17, 20, 21, 23, 26];
+const NET_MU20 = [0, 4, 6, 7, 8, 10, 13, 15, 17, 20, 21, 23, 26];
+const NET_MU15 = [0, 2, 4, 6, 7, 8, 10, 13, 15, 16, 17, 20, 21, 23, 26];
+const NET_MU12 = [0, 2, 4, 6, 7, 8, 10, 12, 13, 15, 16, 17, 20, 21, 23, 26];
+const NET_MU10 = [0, 2, 4, 6, 7, 8, 10, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26];
+const NET_DEL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+function maskFromList(list, m) { const a = new Uint8Array(m || NE); for (const e of list) a[e] = 1; return a; }
+
+/* ═══════════ 망 도구 — 성분 · 다리(타잔) · 최단거리 · 지표 ═══════════ */
+function compsOf(n, edges, alive) {
+  /* 연결 성분 라벨 (작은 쪽이 앞 번호) — 반환 {count, label} */
+  const label = new Int16Array(n).fill(-1); let count = 0;
+  const adj = new Array(n); for (let i = 0; i < n; i++) adj[i] = [];
+  for (let e = 0; e < edges.length; e++) if (alive[e]) { const u = edges[e][0], v = edges[e][1]; adj[u].push(v); adj[v].push(u); }
+  for (let s = 0; s < n; s++) {
+    if (label[s] !== -1) continue;
+    const stack = [s]; label[s] = count;
+    while (stack.length) { const u = stack.pop(); for (const v of adj[u]) if (label[v] === -1) { label[v] = count; stack.push(v); } }
+    count++;
+  }
+  return { count: count, label: label };
+}
+function bridgesOf(n, edges, alive) {
+  /* 타잔 — 지워졌을 때 성분 수를 늘리는 간선들의 목록 */
+  const adj = new Array(n); for (let i = 0; i < n; i++) adj[i] = [];
+  for (let e = 0; e < edges.length; e++) if (alive[e]) { const u = edges[e][0], v = edges[e][1]; adj[u].push([v, e]); adj[v].push([u, e]); }
+  const tin = new Int32Array(n).fill(-1), low = new Int32Array(n); let timer = 0; const out = [];
+  const dfs = (v, pe) => {
+    tin[v] = low[v] = timer++;
+    for (const it of adj[v]) {
+      const to = it[0], e = it[1];
+      if (e === pe) continue;
+      if (tin[to] !== -1) { low[v] = Math.min(low[v], tin[to]); }
+      else { dfs(to, e); low[v] = Math.min(low[v], low[to]); if (low[to] > tin[v]) out.push(e); }
+    }
+  };
+  for (let v = 0; v < n; v++) if (tin[v] === -1) dfs(v, -1);
+  return out;
+}
+function shortestPaths(n, edges, lens, alive, s) {
+  /* Dijkstra (이진 힙 없이 O(n²) — n ≤ 13) */
+  const dist = new Float64Array(n).fill(1e18), prevE = new Int32Array(n).fill(-1), prevV = new Int32Array(n).fill(-1), done = new Uint8Array(n);
+  dist[s] = 0;
+  for (let it = 0; it < n; it++) {
+    let u = -1, best = 1e18;
+    for (let i = 0; i < n; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; }
+    if (u < 0) break; done[u] = 1;
+    for (let e = 0; e < edges.length; e++) {
+      if (!alive[e]) continue;
+      const a = edges[e][0], b = edges[e][1]; let v = -1;
+      if (a === u) v = b; else if (b === u) v = a; else continue;
+      const nd = dist[u] + lens[e];
+      if (nd < dist[v] - 1e-12) { dist[v] = nd; prevE[v] = e; prevV[v] = u; }
+    }
+  }
+  return { dist: dist, prevE: prevE, prevV: prevV };
+}
+function pathTo(n, sp, s, t) {
+  /* sp = shortestPaths(s)의 결과 — t까지의 간선 목록과 노드 순서 */
+  const eds = [], nodes = [t]; let x = t;
+  while (x !== s) { const e = sp.prevE[x]; if (e < 0) return null; eds.push(e); x = sp.prevV[x]; nodes.push(x); }
+  eds.reverse(); nodes.reverse();
+  return { edges: eds, nodes: nodes };
+}
+function metricsOf(n, edges, lens, alive) {
+  let cnt = 0, TL = 0;
+  for (let e = 0; e < edges.length; e++) if (alive[e]) { cnt++; TL += lens[e]; }
+  const comp = compsOf(n, edges, alive);
+  const br = bridgesOf(n, edges, alive);
+  const INF = 1e18, d = new Float64Array(n * n).fill(INF);
+  for (let i = 0; i < n; i++) d[i * n + i] = 0;
+  for (let e = 0; e < edges.length; e++) if (alive[e]) { const u = edges[e][0], v = edges[e][1]; d[u * n + v] = d[v * n + u] = lens[e]; }
+  for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) { const dik = d[i * n + k]; if (dik >= INF) continue; for (let j = 0; j < n; j++) { const nd = dik + d[k * n + j]; if (nd < d[i * n + j]) d[i * n + j] = nd; } }
+  let s = 0, np = 0;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const v = d[i * n + j]; if (v < INF / 2) { s += v; np++; } }
+  return { cnt: cnt, TL: TL, nBridge: br.length, FT: cnt ? br.length / cnt : NaN, MD: np ? s / np : NaN, comps: comp.count, pairs: np };
+}
+
+/* ═══════════ 테로 전도도 적응 — 유동 Q = D(p_u − p_v)/L, dD/dt = |Q|^μ − D ═══════════ */
+const _A = new Float64Array(NC * NC), _R = new Float64Array(NC * NC), _T = new Float64Array(NE * NC);
+const _M = new Float64Array(NC * (NC + 1)), _P = new Float64Array(NC), _W = new Float64Array(NC * 2 * NC);
+function buildLap(D, A) {
+  for (let i = 0; i < NC * NC; i++) A[i] = 0;
+  for (let e = 0; e < NE; e++) {
+    const g = D[e] / ELEN[e], u = EDGE[e][0], v = EDGE[e][1];
+    A[u * NC + u] += g; A[v * NC + v] += g; A[u * NC + v] -= g; A[v * NC + u] -= g;
+  }
+  for (let i = 0; i < NC; i++) A[i * NC + i] += LAM;   /* λ = 10⁻⁸ — 마른 관으로 성분이 갈라져도 풀린다 */
+}
+function invertCenter(A, inv) {
+  /* 가우스–조던 역행렬 (13×13) → 열 평균을 빼서 의사역행렬 L⁺로 (상수 성분은 유동 차에서 사라진다) */
+  const n = NC, W = 2 * n, MW = _W;   /* 13×26 작업 행렬 */
+  for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) MW[i * W + j] = A[i * n + j]; for (let j = 0; j < n; j++) MW[i * W + n + j] = i === j ? 1 : 0; }
+  for (let c = 0; c < n; c++) {
+    let piv = c, best = Math.abs(MW[c * W + c]);
+    for (let r = c + 1; r < n; r++) { const v = Math.abs(MW[r * W + c]); if (v > best) { best = v; piv = r; } }
+    if (piv !== c) for (let j = 0; j < W; j++) { const t = MW[c * W + j]; MW[c * W + j] = MW[piv * W + j]; MW[piv * W + j] = t; }
+    const d = MW[c * W + c]; if (Math.abs(d) < 1e-300) continue;
+    const id = 1 / d;
+    for (let j = 0; j < W; j++) MW[c * W + j] *= id;
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue; const f = MW[r * W + c]; if (f === 0) continue;
+      for (let j = 0; j < W; j++) MW[r * W + j] -= f * MW[c * W + j];
+    }
+  }
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) inv[i * n + j] = MW[i * W + n + j];
+  for (let j = 0; j < n; j++) { let s = 0; for (let i = 0; i < n; i++) s += inv[i * n + j]; s /= n; for (let i = 0; i < n; i++) inv[i * n + j] -= s; }
+}
+function transferMatrix(D) {
+  /* _T[e*NC + a] = g_e (L⁺[u][a] − L⁺[v][a]) → 임의의 쌍 (a,b)의 유동 Q_e = _T[e*NC+a] − _T[e*NC+b] */
+  buildLap(D, _A); invertCenter(_A, _R);
+  for (let e = 0; e < NE; e++) {
+    const g = D[e] / ELEN[e], u = EDGE[e][0], v = EDGE[e][1];
+    for (let a = 0; a < NC; a++) _T[e * NC + a] = g * (_R[u * NC + a] - _R[v * NC + a]);
+  }
+}
+const PAIRS78 = (function () { const p = []; for (let a = 0; a < NC; a++) for (let b = a + 1; b < NC; b++) p.push(a, b); return Int8Array.from(p); })();
+function fAllPairs(D, mu, F) {
+  /* 78쌍 평균 f_e = (1/78) Σ |Q_e(a,b)|^μ — _T를 채우고 F(길이 27)를 돌려준다 */
+  transferMatrix(D);
+  const np = PAIRS78.length / 2;
+  for (let e = 0; e < NE; e++) {
+    const base = e * NC; let s = 0;
+    for (let k = 0; k < np; k++) {
+      const q = Math.abs(_T[base + PAIRS78[2 * k]] - _T[base + PAIRS78[2 * k + 1]]);
+      s += mu === 1 ? q : mu === 2 ? q * q : Math.pow(q, mu);
+    }
+    F[e] = s / np;
+  }
+}
+function solvePairFlow(D, s, t, Q) {
+  /* 한 쌍 (s→t): (L + λI) p = e_s − e_t 를 가우스 소거로 풀고 |Q_e| = g_e |p_u − p_v| 를 Q에 채운다 */
+  const n = NC, W = n + 1, M = _M;
+  for (let i = 0; i < n * W; i++) M[i] = 0;
+  for (let e = 0; e < NE; e++) {
+    const g = D[e] / ELEN[e], u = EDGE[e][0], v = EDGE[e][1];
+    M[u * W + u] += g; M[v * W + v] += g; M[u * W + v] -= g; M[v * W + u] -= g;
+  }
+  for (let i = 0; i < n; i++) M[i * W + i] += LAM;
+  M[s * W + n] += 1; M[t * W + n] -= 1;
+  for (let c = 0; c < n; c++) {
+    let piv = c, best = Math.abs(M[c * W + c]);
+    for (let r = c + 1; r < n; r++) { const v = Math.abs(M[r * W + c]); if (v > best) { best = v; piv = r; } }
+    if (piv !== c) for (let j = c; j < W; j++) { const tm = M[c * W + j]; M[c * W + j] = M[piv * W + j]; M[piv * W + j] = tm; }
+    const d = M[c * W + c]; if (Math.abs(d) < 1e-300) continue;
+    for (let r = c + 1; r < n; r++) { const f = M[r * W + c] / d; if (f === 0) continue; for (let j = c; j < W; j++) M[r * W + j] -= f * M[c * W + j]; }
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    let sm = M[i * W + n];
+    for (let j = i + 1; j < n; j++) sm -= M[i * W + j] * _P[j];
+    const d = M[i * W + i]; _P[i] = Math.abs(d) > 1e-300 ? sm / d : 0;
+  }
+  for (let e = 0; e < NE; e++) { const g = D[e] / ELEN[e]; Q[e] = g * (_P[EDGE[e][0]] - _P[EDGE[e][1]]); }   /* 부호 있는 유동 Q (u→v) */
+}
+/* 한 걸음: D ← (D + dt·|F|)/(1 + dt) */
+function teroAdvance(D, F) { for (let e = 0; e < NE; e++) { const f = F[e] < 0 ? -F[e] : F[e]; D[e] = (D[e] + DT * f) / (1 + DT); } }
+
+/* ═══════════ 3×3 격자 — 노드 9 · 간선 12 (모두 길이 1) ═══════════ */
+const GN = 9, GE = 12;
+const GEDGE = [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 6], [4, 5], [4, 7], [5, 8], [6, 7], [7, 8]];
+const GLEN = new Float64Array(GE).fill(1);
+const G_MST = [0, 1, 2, 3, 4, 6, 8, 9];          /* 8간선 신장 나무 예시 — TL 8 · FT 1 · MD 2.8333 */
+const G_F9 = [0, 1, 2, 4, 6, 7, 8, 9, 10];       /* 파레토 (9, 1/9) — TL 9 · FT 1/9 · MD 2.4444 */
+const G_F10 = [0, 1, 2, 3, 4, 5, 6, 9, 10, 11];  /* 파레토 (10, 0) — TL 10 · FT 0 · MD 2.2778 */
+function gmask(list) { let m = 0; for (const e of list) m |= (1 << e); return m; }
+function galive(mask) { const a = new Uint8Array(GE); for (let e = 0; e < GE; e++) a[e] = (mask >> e) & 1; return a; }
+
+/* 4,096 부분그래프 전수 — 연결 431 · 신장 나무 192 · 정확한 파레토 전선 3점 */
+const GRID_ALL = (function () {
+  let connected = 0, trees = 0; const byTL = {}; const bestFT = {}; // TL → {ft, count, md, countAll}
+  for (let mask = 0; mask < (1 << GE); mask++) {
+    const alive = galive(mask);
+    const comp = compsOf(GN, GEDGE, alive);
+    if (comp.count !== 1) continue;
+    connected++;
+    const cnt = alive.reduce((a, b) => a + b, 0);
+    if (cnt === 8) trees++;
+    byTL[cnt] = (byTL[cnt] || 0) + 1;
+    const br = bridgesOf(GN, GEDGE, alive);
+    const ft = br.length / cnt;
+    if (!bestFT[cnt] || ft < bestFT[cnt].ft - 1e-12) bestFT[cnt] = { ft: ft, count: 1, mask: mask };
+    else if (Math.abs(ft - bestFT[cnt].ft) < 1e-12) bestFT[cnt].count++;
+  }
+  const pareto = []; let minFT = 2;
+  Object.keys(bestFT).map(Number).sort((a, b) => a - b).forEach(tl => {
+    const b = bestFT[tl];
+    if (b.ft < minFT - 1e-12) { const mm = metricsOf(GN, GEDGE, GLEN, galive(b.mask)); pareto.push({ tl: tl, ft: b.ft, md: mm.MD, count: b.count, mask: b.mask }); minFT = b.ft; }
+  });
+  return { connected: connected, trees: trees, byTL: byTL, bestFT: bestFT, pareto: pareto };
+})();
+const G_FRONTIER_MASKS = GRID_ALL.pareto.map(p => p.mask);
+
+/* 격자 전수의 결과는 GRID_ALL에 그대로 두고, ACT II ONE PAIR 0→7의 μ 표는 FLOW_TABLE에 적는다 */
+
+/* ═══════════ ACT I · MAZE — 한 쌍의 유동이 최단 경로 하나를 남긴다 ═══════════ */
+const MAZE_FRAME_STEPS = 12, MAZE_STEP_BTN = 40, MAZE_QUIET = 400, MAZE_BUDGET = 4000;   /* MAZE_QUIET는 검증용 기록에만 남긴다 — 수렴은 4,000걸음 예산에서 */
+const MAZE = {
+  s: 0, t: 7,
+  D: new Float64Array(NE).fill(1),
+  Q: new Float64Array(NE),
+  alive: new Uint8Array(NE).fill(1),
+  aliveCnt: NE,
+  step: 0, lastChange: 0, sinceChange: MAZE_QUIET,
+  running: false, converged: true,
+  picking: 0,             /* 0 꺼짐 · 1 원천 고르는 중 · 2 싱크 고르는 중 */
+  hist: [],               /* [step, aliveCnt] — 살아 있는 간선 수의 궤적 */
+  shortest: null,         /* {dist, edges, nodes, ways} */
+  flowPhase: 0,
+  picks: 0, silent: false
+};
+function mazeComputeShortest() {
+  const sp = shortestPaths(NC, EDGE, ELEN, new Uint8Array(NE).fill(1), MAZE.s);
+  const path = pathTo(NC, sp, MAZE.s, MAZE.t);
+  if (!path) { MAZE.shortest = null; return; }
+  /* 최단 경로가 몇 개인가 — 거리 순서대로 ways를 더한다 */
+  const order = []; for (let i = 0; i < NC; i++) order.push(i);
+  order.sort((a, b) => sp.dist[a] - sp.dist[b]);
+  const ways = new Float64Array(NC); ways[MAZE.s] = 1;
+  for (const u of order) {
+    if (ways[u] === 0) continue;
+    for (let e = 0; e < NE; e++) {
+      const a = EDGE[e][0], b = EDGE[e][1]; let v = -1;
+      if (a === u) v = b; else if (b === u) v = a; else continue;
+      if (Math.abs(sp.dist[u] + ELEN[e] - sp.dist[v]) < 1e-9) ways[v] += ways[u];
+    }
+  }
+  MAZE.shortest = { dist: sp.dist[MAZE.t], edges: path.edges, nodes: path.nodes, ways: Math.round(ways[MAZE.t]) };
+}
+function mazeSyncAlive(first) {
+  /* D에서 살아 있는 간선 집합을 다시 — 바뀌면 lastChange 갱신, 사라진 간선이 있으면 클릭 한 번 */
+  let cnt = 0, changed = false, died = 0;
+  for (let e = 0; e < NE; e++) {
+    const on = MAZE.D[e] >= DTHR ? 1 : 0;
+    if (on !== MAZE.alive[e]) { if (!on) died++; MAZE.alive[e] = on; changed = true; }
+    cnt += on;
+  }
+  MAZE.aliveCnt = cnt;
+  if (changed && !first) { MAZE.lastChange = MAZE.step; if (died > 0 && !MAZE.silent) AUDIO.click(); }
+  return changed;
+}
+function mazeReset(keepRunning) {
+  MAZE.D.fill(1); MAZE.alive.fill(1); MAZE.aliveCnt = NE;
+  MAZE.step = 0; MAZE.lastChange = 0; MAZE.sinceChange = 0; MAZE.converged = false;
+  MAZE.running = !!keepRunning; MAZE.hist = [[0, NE]];
+  MAZE.flowPhase = 0;
+  solvePairFlow(MAZE.D, MAZE.s, MAZE.t, MAZE.Q);
+}
+function mazeStepOnce() {
+  if (MAZE.converged) return false;
+  solvePairFlow(MAZE.D, MAZE.s, MAZE.t, MAZE.Q);
+  teroAdvance(MAZE.D, MAZE.Q);
+  MAZE.step++;
+  mazeSyncAlive(false);
+  if (MAZE.step >= MAZE_BUDGET) {
+    MAZE.running = false;
+    /* 4,000걸음 예산에서 살아 있는 간선 집합이 최단 경로와 같을 때만 “수렴” — 2→10처럼 느린 쌍은 paused */
+    MAZE.converged = mazeMatchesShortest();
+  }
+  if (MAZE.step % 12 === 0 || MAZE.lastChange === MAZE.step) {
+    if (MAZE.hist.length < 420) MAZE.hist.push([MAZE.step, MAZE.aliveCnt]);
+    else if (MAZE.step % 36 === 0) MAZE.hist.push([MAZE.step, MAZE.aliveCnt]);
+  }
+  return true;
+}
+function mazeRunSync(maxSteps) {
+  const lim = MAZE.step + (maxSteps || MAZE_BUDGET);
+  MAZE.silent = true;
+  while (!MAZE.converged && MAZE.step < lim) mazeStepOnce();
+  MAZE.silent = false;
+  return MAZE.step;
+}
+function mazeSetPair(s, t, runNow) {
+  if (s === t) return false;
+  MAZE.s = s; MAZE.t = t;
+  mazeComputeShortest();
+  mazeReset(false);
+  if (runNow) mazeRunSync(MAZE_BUDGET);
+  return true;
+}
+function mazeMetrics() { return metricsOf(NC, EDGE, ELEN, MAZE.alive); }
+function mazeMatchesShortest() {
+  if (!MAZE.shortest) return false;
+  if (MAZE.aliveCnt !== MAZE.shortest.edges.length) return false;
+  for (const e of MAZE.shortest.edges) if (!MAZE.alive[e]) return false;
+  return true;
+}
+function mazeAtPlate(p) {
+  /* 가장 가까운 노드 (반지름 15) */
+  let best = -1, bd = 1e9;
+  for (let i = 0; i < NC; i++) {
+    const x = 40 + 44 * CITY[i][0], y = 400 - 44 * CITY[i][1];
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < 15 && d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+/* ═══════════ ACT II · FLOW — μ 하나가 27간선과 13간선 사이를 오간다 ═══════════ */
+const FLOW_TARGET = 4000, FLOW_FRAME_STEPS = 56, FLOW_STEP_BTN = 400;
+const FLOW_PRESETS = [0.5, 0.8, 1.0, 1.2, 1.5, 2.0];
+const FLOW = {
+  mu: 1.5, mode: 'all', s: 0, t: 7,
+  D: new Float64Array(NE).fill(1),
+  F: new Float64Array(NE), Q: new Float64Array(NE),
+  step: 0, converged: true, running: false,
+  flowPhase: 0, meanD: 1
+};
+function flowMeanD() { let s = 0; for (let e = 0; e < NE; e++) s += FLOW.D[e]; return s / NE; }
+function flowAdvance(n) {
+  for (let k = 0; k < n && FLOW.step < FLOW_TARGET; k++) {
+    if (FLOW.mode === 'all') {
+      fAllPairs(FLOW.D, FLOW.mu, FLOW.F);
+      for (let e = 0; e < NE; e++) FLOW.D[e] = (FLOW.D[e] + DT * FLOW.F[e]) / (1 + DT);
+    } else {
+      solvePairFlow(FLOW.D, FLOW.s, FLOW.t, FLOW.Q);
+      const mu = FLOW.mu;
+      for (let e = 0; e < NE; e++) {
+        const q = Math.abs(FLOW.Q[e]), f = mu === 1 ? q : mu === 2 ? q * q : Math.pow(q, mu);
+        FLOW.D[e] = (FLOW.D[e] + DT * f) / (1 + DT);
+      }
+    }
+    FLOW.step++;
+  }
+  FLOW.meanD = flowMeanD();
+  if (FLOW.step >= FLOW_TARGET) { FLOW.converged = true; FLOW.running = false; }
+}
+function flowRestart(immediate) {
+  FLOW.D.fill(1); FLOW.step = 0; FLOW.converged = false; FLOW.running = !immediate; FLOW.meanD = 1; FLOW.flowPhase = 0;
+  if (immediate || REDUCED) { FLOW.running = false; flowAdvance(FLOW_TARGET); }
+}
+function flowSetMu(mu, immediate) {
+  FLOW.mu = clamp(Math.round(mu * 100) / 100, 0.5, 2.0);
+  flowRestart(immediate);
+}
+function flowSetMode(mode, immediate) {
+  FLOW.mode = mode === 'one' ? 'one' : 'all';
+  flowRestart(immediate);
+}
+function flowAlive() {
+  const a = new Uint8Array(NE); for (let e = 0; e < NE; e++) a[e] = FLOW.D[e] >= DTHR ? 1 : 0; return a;
+}
+function flowMetrics() { return metricsOf(NC, EDGE, ELEN, flowAlive()); }
+function flowSnapPreset(v) {
+  /* 프리셋 여섯 값 근처(±0.035)에서 멈추면 그 값에 붙인다 */
+  let best = v, bd = 0.035;
+  for (const p of FLOW_PRESETS) { const d = Math.abs(v - p); if (d < bd) { bd = d; best = p; } }
+  return best;
+}
+
+/* ═══════════ ACT III · TREE — 3×3 격자의 간선 12개를 손으로 껐다 켜며 파레토 전선을 읽는다 ═══════════ */
+const TREE = { mask: gmask(G_F9), pulse: new Float64Array(GE), lastKind: '' };
+function treeAlive() { return galive(TREE.mask); }
+function treeMetrics() { return metricsOf(GN, GEDGE, GLEN, galive(TREE.mask)); }
+function treeBridgeMask() { const br = bridgesOf(GN, GEDGE, galive(TREE.mask)); let m = 0; for (const e of br) m |= (1 << e); return m; }
+function treeFrontierPoint(m) {
+  /* 지금 상태가 파레토 점 (TL, FT)과 같으면 그 점, 아니면 null — 연결된 망일 때만 */
+  const g = treeMetrics();
+  if (g.comps !== 1) return null;
+  for (const p of GRID_ALL.pareto) {
+    if (p.tl === g.cnt && Math.abs(p.ft - g.FT) < 1e-9) return p;
+  }
+  return null;
+}
+function treeSet(kind) {
+  if (kind === 'mst') TREE.mask = gmask(G_MST);
+  else if (kind === 'f9') TREE.mask = gmask(G_F9);
+  else if (kind === 'f10') TREE.mask = gmask(G_F10);
+  else if (kind === 'all') TREE.mask = (1 << GE) - 1;
+  else TREE.mask = gmask(G_F9);
+  TREE.lastKind = kind;
+  return TREE.mask;
+}
+function treeToggle(e) {
+  if (e < 0 || e >= GE) return false;
+  TREE.mask ^= (1 << e);
+  TREE.pulse[e] = 1; TREE.lastKind = 'edit';
+  return true;
+}
+/* 격자 좌표 — 노드 n: (110 + 52·(n%3), 370 − 52·floor(n/3)) */
+const TREE_GEO = { SC: 52, X0: 110, Y0: 370 };
+function treeNodeXY(n) { return [TREE_GEO.X0 + TREE_GEO.SC * (n % 3), TREE_GEO.Y0 - TREE_GEO.SC * Math.floor(n / 3)]; }
+function treeEdgeAtPlate(p) {
+  /* 간선까지의 거리 < 16 px */
+  let best = -1, bd = 16;
+  for (let e = 0; e < GE; e++) {
+    const a = treeNodeXY(GEDGE[e][0]), b = treeNodeXY(GEDGE[e][1]);
+    const vx = b[0] - a[0], vy = b[1] - a[1], wx = p.x - a[0], wy = p.y - a[1];
+    const t = clamp((wx * vx + wy * vy) / (vx * vx + vy * vy), 0, 1);
+    const d = Math.hypot(p.x - (a[0] + t * vx), p.y - (a[1] + t * vy));
+    if (d < bd) { bd = d; best = e; }
+  }
+  return best;
+}
+
+/* ═══════════ ACT IV · WEB — 무작위로 간선을 지워 끊길 때까지 센다 ═══════════ */
+const WEB_NETS = [
+  { id: 'mst', label: 'MST', pick: 'MST', alive: NET_MST, ref: 1.00, refSd: 0.00, refPct: 0.0 },
+  { id: 'mu20', label: 'μ 2.0', pick: '2.0', alive: NET_MU20, ref: 1.63, refSd: 0.48, refPct: 3.7 },
+  { id: 'mu15', label: 'μ 1.5', pick: '1.5', alive: NET_MU15, ref: 3.28, refSd: 0.73, refPct: 4.8 },
+  { id: 'mu10', label: 'μ 1.0', pick: '1.0', alive: NET_MU10, ref: 5.52, refSd: 1.59, refPct: 8.4 },
+  { id: 'del', label: '들로네', pick: 'DEL', alive: NET_DEL, ref: 11.75, refSd: 2.64, refPct: 9.8 }
+];
+const WEB_REF_ALL = [1.00, 1.63, 3.28, 3.82, 5.52, 11.75];      /* MST · μ2.0 · μ1.5 · μ1.2 · μ1.0 · 들로네 */
+const WEB_SEED0 = 1000, WEB_NSTAT = 3000;
+const _par = new Int8Array(NC);
+function dsuFind(x) { while (_par[x] !== x) { _par[x] = _par[_par[x]]; x = _par[x]; } return x; }
+function compsFast(alive) {
+  for (let i = 0; i < NC; i++) _par[i] = i;
+  let c = NC;
+  for (let e = 0; e < NE; e++) if (alive[e]) { const a = dsuFind(EDGE[e][0]), b = dsuFind(EDGE[e][1]); if (a !== b) { _par[a] = b; c--; } }
+  return c;
+}
+function webCountFromIdx(idx, seed) {
+  /* 한 번의 시도 — idx(살아 있는 간선 번호)의 제거 순서를 시드로 섞고, 끊길 때까지 지운 수 */
+  const order = shuffleInPlace(idx.slice(), makeRng(seed));
+  const alive = new Uint8Array(NE); for (let i = 0; i < idx.length; i++) alive[idx[i]] = 1;
+  let removed = 0;
+  for (let i = 0; i < order.length; i++) {
+    alive[order[i]] = 0; removed++;
+    if (compsFast(alive) > 1) break;
+  }
+  return removed;
+}
+function webIdxOf(aliveMaskArr) { const out = []; for (let e = 0; e < NE; e++) if (aliveMaskArr[e]) out.push(e); return out; }
+/* 이 페이지가 시드 1000–3999로 스스로 돌린 3,000회의 평균과 표준편차 */
+const WEB_STATS = (function () {
+  const out = [];
+  for (const net of WEB_NETS) {
+    const idx = webIdxOf(maskFromList(net.alive));
+    let s = 0, s2 = 0;
+    for (let i = 0; i < WEB_NSTAT; i++) { const c = webCountFromIdx(idx, WEB_SEED0 + i); s += c; s2 += c * c; }
+    const mean = s / WEB_NSTAT, varr = Math.max(0, s2 / WEB_NSTAT - mean * mean);
+    out.push({ mean: mean, sd: Math.sqrt(varr), n: idx.length });
+  }
+  return out;
+})();
+const WEB = {
+  chip: 2,                     /* 기본 μ 1.5 */
+  alive: new Uint8Array(NE),   /* 지금 시도의 남은 간선 */
+  order: [], ptr: 0, removed: 0, broken: false, comps: 1,
+  trial: 0, seq: 0, seed: 0, counts: [],
+  live: { n: 0, sum: 0, sumSq: 0 },
+  lastCount: 0, lastAt: 0, flash: 0, flashEdge: -1
+};
+function webNetAlive() { return maskFromList(WEB_NETS[WEB.chip].alive); }
+function webStartTrial(nextSeed) {
+  const net = WEB_NETS[WEB.chip];
+  WEB.trial++; WEB.seq++;
+  WEB.seed = nextSeed == null ? (WEB_SEED0 + WEB.seq) : nextSeed;
+  WEB.order = shuffleInPlace(webIdxOf(maskFromList(net.alive)), makeRng(WEB.seed));
+  WEB.ptr = 0; WEB.removed = 0; WEB.broken = false; WEB.comps = 1;
+  WEB.alive = maskFromList(net.alive);
+  WEB.flashEdge = -1;
+  return WEB.seed;
+}
+function webSetChip(i) {
+  if (i < 0 || i >= WEB_NETS.length) return;
+  WEB.chip = i;
+  WEB.live = { n: 0, sum: 0, sumSq: 0 };
+  webStartTrial();
+}
+function webRemove(quiet) {
+  /* 한 간선 제거 — 이미 끊어졌으면 새 시도를 시작하고 그 첫 간선을 지운다 */
+  if (WEB.broken || WEB.ptr >= WEB.order.length) webStartTrial();
+  const e = WEB.order[WEB.ptr++];
+  WEB.alive[e] = 0; WEB.removed++;
+  WEB.flashEdge = e; WEB.flash = 1;
+  WEB.comps = compsFast(WEB.alive);
+  if (WEB.comps > 1) { WEB.broken = true; WEB.lastCount = WEB.removed; WEB.lastAt = Date.now(); }
+  if (!quiet) {
+    if (WEB.broken) AUDIO.lowBell(); else AUDIO.webTone(WEB.removed);
+  }
+  return { edge: e, removed: WEB.removed, broken: WEB.broken, comps: WEB.comps };
+}
+function webRun100() {
+  /* 지금 망으로 100회를 이어서 돌려 평균을 더한다 — 보이는 판은 마지막 시도의 끊긴 상태 */
+  const net = WEB_NETS[WEB.chip], idx = webIdxOf(maskFromList(net.alive));
+  for (let j = 0; j < 100; j++) {
+    WEB.seq++;
+    const seed = WEB_SEED0 + WEB.seq;
+    const c = webCountFromIdx(idx, seed);
+    WEB.live.n++; WEB.live.sum += c; WEB.live.sumSq += c * c;
+    WEB.counts.push(c); if (WEB.counts.length > 400) WEB.counts.shift();
+  }
+  /* 마지막 시도를 판 위에 놓는다 */
+  WEB.trial++;
+  WEB.seed = WEB_SEED0 + WEB.seq;
+  WEB.order = shuffleInPlace(idx.slice(), makeRng(WEB.seed));
+  WEB.alive = maskFromList(net.alive);
+  let rem = 0;
+  for (let i = 0; i < WEB.order.length; i++) { WEB.alive[WEB.order[i]] = 0; rem++; if (compsFast(WEB.alive) > 1) break; }
+  WEB.ptr = rem; WEB.removed = rem; WEB.broken = true; WEB.comps = compsFast(WEB.alive); WEB.lastCount = rem; WEB.flash = 0;
+  return { n: WEB.live.n, mean: WEB.live.sum / WEB.live.n };
+}
+function webLiveStats() {
+  const n = WEB.live.n; if (!n) return { n: 0, mean: NaN, sd: NaN };
+  const mean = WEB.live.sum / n; const varr = Math.max(0, WEB.live.sumSq / n - mean * mean);
+  return { n: n, mean: mean, sd: Math.sqrt(varr) };
+}
+function webResetAll() {
+  WEB.live = { n: 0, sum: 0, sumSq: 0 }; WEB.counts = [];
+  webStartTrial();
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txt(g, right, 494, 31, '500 8.2px ' + MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+function slicePath(g, pts) {
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++) { const p = pts[i]; if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+}
+
+/* 13노드 배치 — (X0 + SC·x, Y0 − SC·y) */
+const GEO1 = { SC: 44, X0: 40, Y0: 400 };   /* ACT I */
+const GEO2 = { SC: 44, X0: 40, Y0: 364 };   /* ACT II · IV */
+function cityXY(i, geo) { return [geo.X0 + geo.SC * CITY[i][0], geo.Y0 - geo.SC * CITY[i][1]]; }
+
+/* ═══════════ ACT I · MAZE ═══════════ */
+function drawMaze(g) {
+  const geo = GEO1;
+  const right = 'PAIR ' + MAZE.s + ' → ' + MAZE.t + ' · μ = 1' + (MAZE.picking === 1 ? ' · PICK SOURCE' : MAZE.picking === 2 ? ' · PICK SINK' : '');
+  chrome(g, 'I', 'MAZE', right, 'ONE PAIR. ONE SHORTEST PATH. NO CENTER.');
+  const m = mazeMetrics();
+  const sp = MAZE.shortest;
+  /* ── 위 판독 4열 ── */
+  txt(g, 'ALIVE EDGES', 40, 60, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, 'PATH LENGTH', 150, 60, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, 'SHORTEST', 290, 60, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, 'BRIDGES', 410, 60, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, String(MAZE.aliveCnt), 40, 99, '400 30px ' + SERIF, mazeMatchesShortest() ? BRONZE : INK, 'left');
+  const wA = g.measureText(String(MAZE.aliveCnt)).width;
+  txt(g, '/ 27', 40 + wA + 4, 99, '400 14px ' + SERIF, INK_A(.48), 'left');
+  txt(g, m.TL.toFixed(3), 150, 99, '400 30px ' + SERIF, MAZE.converged ? INK : INK_A(.8), 'left');
+  txt(g, sp ? sp.dist.toFixed(3) : '—', 290, 99, '400 30px ' + SERIF, INK_A(.92), 'left');
+  txt(g, String(m.nBridge), 410, 99, '400 30px ' + SERIF, m.nBridge === 0 ? INK_A(.55) : INK, 'left');
+  txt(g, 'of 27 candidates', 40, 113, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+  txt(g, 'D ≥ 0.02 인 간선의 길이 합', 150, 113, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+  txt(g, sp ? (sp.nodes.join('–') + ' · ' + sp.edges.length + '간선' + (sp.ways > 1 ? ' · ' + sp.ways + '개 동률' : '')) : '—', 290, 113, '500 7px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  txt(g, '다리 · 끊으면 갈라지는 간선', 410, 113, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+
+  /* ── 그래프 ── */
+  const P = []; for (let i = 0; i < NC; i++) P.push(cityXY(i, geo));
+  for (let e = 0; e < NE; e++) {
+    const a = P[EDGE[e][0]], b = P[EDGE[e][1]];
+    if (MAZE.alive[e]) {
+      const onPath = sp && sp.edges.indexOf(e) >= 0;
+      const w = 1.0 + 5.4 * Math.min(1, MAZE.D[e]);
+      line(g, a[0], a[1], b[0], b[1], onPath ? BRZ_A(.30 + .62 * Math.min(1, MAZE.D[e])) : INK_A(.22 + .58 * Math.min(1, MAZE.D[e])), w);
+    } else {
+      dash(g, a[0], a[1], b[0], b[1], INK_A(.075), 1, [2, 5]);
+    }
+  }
+  /* 흐름 점 — |Q|가 있는 관을 따라 움직인다 */
+  for (let e = 0; e < NE; e++) {
+    if (!MAZE.alive[e]) continue;
+    const q = MAZE.Q[e]; const aq = Math.abs(q);
+    if (aq < 0.02) continue;
+    const a = P[EDGE[e][0]], b = P[EDGE[e][1]];
+    const from = q >= 0 ? a : b, to = q >= 0 ? b : a;
+    const nd = aq > 0.35 ? 2 : 1;
+    for (let k = 0; k < nd; k++) {
+      const t = ((MAZE.flowPhase * 0.35 + e * 0.27 + k / nd) % 1 + 1) % 1;
+      if (t < 0.06 || t > 0.94) continue;
+      const x = lerp(from[0], to[0], t), y = lerp(from[1], to[1], t);
+      dot(g, x, y, 1.7 + 1.1 * Math.min(1, aq), 'rgba(236,231,219,' + (0.35 + 0.55 * Math.min(1, aq)).toFixed(3) + ')');
+    }
+  }
+  /* 노드 */
+  for (let i = 0; i < NC; i++) {
+    const x = P[i][0], y = P[i][1], isS = i === MAZE.s, isT = i === MAZE.t;
+    if (isS || isT) { dot(g, x, y, 11.5, isS ? BRONZE : INK); }
+    else { dot(g, x, y, 9.5, '#0A0908'); }
+    ring(g, x, y, isS || isT ? 11.5 : 9.5, isS ? BRZ_A(.95) : isT ? INK_A(.95) : INK_A(.38), 1);
+    txt(g, String(i), x, y + 2.8, '500 8px ' + MONO, (isS || isT) ? '#0A0908' : INK_A(.78), 'center');
+    if (isS) txt(g, 'S', x + 15, y + 2.6, '500 7.4px ' + MONO, BRZ_A(.95), 'left', '0.6px');
+    if (isT) txt(g, 'T', x + 15, y + 2.6, '500 7.4px ' + MONO, INK_A(.8), 'left', '0.6px');
+  }
+  if (MAZE.picking) {
+    txt(g, MAZE.picking === 1 ? 'PICK — 원천이 될 노드를 누르세요' : 'PICK — 싱크가 될 노드를 누르세요', 260, 423, '500 8px ' + MONO, BRZ_A(.9), 'center', '1px');
+  }
+
+  /* ── 살아 있는 간선 수의 궤적 (0 → 4,000걸음) ── */
+  const cx0 = 40, cx1 = 480, cyT = 446, cyB = 512;
+  const X = s => cx0 + (s / MAZE_BUDGET) * (cx1 - cx0), Y = c => cyB - (c / NE) * (cyB - cyT);
+  txt(g, 'ALIVE EDGES · STEP 0 → 4,000', cx0, 436, '500 7.6px ' + MONO, INK_A(.42), 'left', '1px');
+  txt(g, 'step ' + fmtInt(MAZE.step), cx1, 436, '500 7.6px ' + MONO, INK_A(.42), 'right', '0.4px');
+  line(g, cx0, cyB, cx1, cyB, INK_A(.18), 1);
+  for (const s of [0, 1000, 2000, 3000, 4000]) {
+    line(g, X(s), cyB, X(s), cyB + 4, INK_A(.24), 1);
+    txt(g, fmtInt(s), X(s), cyB + 14, '500 6.6px ' + MONO, INK_A(.32), s === 0 ? 'left' : s === 4000 ? 'right' : 'center');
+  }
+  dash(g, cx0, Y(NE), cx1, Y(NE), INK_A(.10), 1, [2, 4]);
+  txt(g, '27', cx0 - 5, Y(NE) + 2.5, '500 6.6px ' + MONO, INK_A(.32), 'right');
+  txt(g, '0', cx0 - 5, cyB + 2.5, '500 6.6px ' + MONO, INK_A(.32), 'right');
+  if (MAZE.hist.length > 1) {
+    const pts = [];
+    for (let i = 0; i < MAZE.hist.length; i++) {
+      const h = MAZE.hist[i];
+      if (i > 0) pts.push([X(h[0]), Y(MAZE.hist[i - 1][1])]);
+      pts.push([X(h[0]), Y(h[1])]);
+    }
+    slicePath(g, pts); g.strokeStyle = BRZ_A(.9); g.lineWidth = 1.4; g.stroke();
+  }
+  if (MAZE.lastChange > 0) {
+    const lx = X(Math.min(MAZE.lastChange, MAZE_BUDGET));
+    dash(g, lx, cyT - 4, lx, cyB, BRZ_A(.55), 1, [2, 3]);
+    txt(g, fmtInt(MAZE.lastChange), lx + 3, cyT - 2, '500 7px ' + MONO, BRZ_A(.95), 'left', '0.3px');
+  }
+  dot(g, X(Math.min(MAZE.step, MAZE_BUDGET)), Y(MAZE.aliveCnt), 2.6, MAZE.converged ? BRONZE : INK);
+
+  /* ── D 27개 막대 ── */
+  const bx0 = 40, bp = (480 - 40) / NE, bw = 9, byB = 584, bh = 40;
+  txt(g, 'D · 전도도 27개 (0 … 1)', bx0, 548, '500 7.6px ' + MONO, INK_A(.42), 'left', '1px');
+  for (let e = 0; e < NE; e++) {
+    const x = bx0 + e * bp, h = Math.max(0.6, Math.min(1, MAZE.D[e]) * bh);
+    g.fillStyle = MAZE.alive[e] ? (MAZE.D[e] > 0.5 ? BRZ_A(.9) : INK_A(.72)) : INK_A(.12);
+    g.fillRect(x, byB - h, bw, h);
+    txt(g, String(e), x + bw / 2, byB + 10, '500 5.8px ' + MONO, INK_A(.26), 'center');
+  }
+  line(g, bx0, byB, 480, byB, INK_A(.18), 1);
+
+  /* ── 아래 문장들 ── */
+  const st = MAZE.converged ? 'converged' : (MAZE.running ? 'running' : 'paused');
+  txt(g, 'STEP ' + fmtInt(MAZE.step) + ' / 4,000 · ' + st + ' · 수렴 걸음 ' + (MAZE.lastChange ? fmtInt(MAZE.lastChange) : '—'), bx0, 614, '500 8.2px ' + MONO, MAZE.converged ? INK_A(.8) : INK_A(.55), 'left', '0.3px');
+  txt(g, 'Q = D(p_u − p_v)/L  ·  dD/dt = |Q| − D  ·  D ← (D + dt·|Q|)/(1 + dt)  ·  dt 0.05  ·  D ≥ 0.02 생존', bx0, 632, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.2px');
+  txt(g, 'μ = 1 — 본니파치–멜혼–바르마 2012: 어느 쌍이든 최단 경로 하나로 수렴. 78쌍 가운데 77쌍이 4,000걸음 안에, 느린 쌍은 2→10 (37,218걸음)', bx0, 650, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.2px');
+  if (sp) txt(g, '최단 ' + sp.nodes.join('–') + ' · ' + sp.edges.map(e => 'e' + String(e).padStart(2, '0')).join(' ') + ' · ' + sp.dist.toFixed(4) + ' · 동률 최단경로 ' + sp.ways + '개', bx0, 668, '500 7.6px ' + MONO, BRZ_A(.82), 'left', '0.2px');
+}
+
+/* ═══════════ ACT II · FLOW ═══════════ */
+const FLOW_ALL_EDGES = [27, 27, 19, 16, 15, 13], FLOW_ONE_EDGES = [27, 21, 3, 3, 3, 3];
+function drawFlow(g) {
+  const geo = GEO2;
+  const right = 'μ = ' + FLOW.mu.toFixed(2) + ' · ' + (FLOW.mode === 'all' ? 'ALL 78 PAIRS' : 'ONE PAIR 0→7') + (FLOW.converged ? '' : ' · RUNNING');
+  chrome(g, 'II', 'FLOW', right, 'THE EXPONENT DECIDES HOW MUCH YOU KEEP.');
+  const m = flowMetrics();
+  const one = FLOW.mode === 'one';
+  /* ── 그래프 ── */
+  const P = []; for (let i = 0; i < NC; i++) P.push(cityXY(i, geo));
+  for (let e = 0; e < NE; e++) {
+    const a = P[EDGE[e][0]], b = P[EDGE[e][1]];
+    const D = FLOW.D[e];
+    if (D >= DTHR) {
+      const k = Math.min(1, D);
+      line(g, a[0], a[1], b[0], b[1], INK_A(.30 + .56 * Math.min(1, D * 1.5)), 0.9 + 5.4 * k);
+    } else {
+      dash(g, a[0], a[1], b[0], b[1], INK_A(.065), 1, [2, 5]);
+    }
+  }
+  for (let i = 0; i < NC; i++) {
+    const x = P[i][0], y = P[i][1];
+    dot(g, x, y, 4.2, INK_A(.88));
+    txt(g, String(i), x + 7, y + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'left');
+  }
+  /* ── 판독 4열 ── */
+  const mk = (ch) => ch;
+  txt(g, one ? 'EDGES' : 'EDGES', 40, 388, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, one ? 'PATH LENGTH' : 'TL / TL_MST', 140, 388, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, one ? 'SHORTEST' : 'MD / MD_MST', 300, 388, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, one ? 'BRIDGES' : 'FT · BRIDGES', 420, 388, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, String(m.cnt), 40, 422, '400 27px ' + SERIF, INK, 'left');
+  if (one) {
+    txt(g, m.TL.toFixed(3), 140, 422, '400 27px ' + SERIF, INK_A(.94), 'left');
+    txt(g, FLOW_ONE_SHORTEST.toFixed(3), 300, 422, '400 27px ' + SERIF, INK_A(.92), 'left');
+    txt(g, String(m.nBridge), 420, 422, '400 27px ' + SERIF, INK, 'left');
+  } else {
+    txt(g, m.TL.toFixed(3), 140, 422, '400 27px ' + SERIF, INK_A(.94), 'left');
+    txt(g, (m.TL / MST_L).toFixed(3), 140 + g.measureText(m.TL.toFixed(3)).width + 5, 422, '400 15px ' + SERIF, INK_A(.5), 'left');
+    txt(g, m.MD.toFixed(3), 300, 422, '400 27px ' + SERIF, INK_A(.94), 'left');
+    txt(g, (m.MD / MST_MD).toFixed(3), 300 + g.measureText(m.MD.toFixed(3)).width + 5, 422, '400 15px ' + SERIF, INK_A(.5), 'left');
+    txt(g, m.FT.toFixed(3), 420, 422, '400 27px ' + SERIF, m.FT > 0 ? BRONZE : INK_A(.9), 'left');
+    txt(g, '· ' + m.nBridge, 420 + g.measureText(m.FT.toFixed(3)).width + 4, 422, '400 15px ' + SERIF, INK_A(.5), 'left');
+  }
+  txt(g, 'of 27', 40, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+  if (!one) {
+    txt(g, 'MST ' + MST_L.toFixed(3) + ' · ' + MST_MD.toFixed(3), 140, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+    txt(g, 'MST ' + MST_MD.toFixed(3), 300, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+    txt(g, '다리 ' + m.nBridge + ' / ' + m.cnt + ' 간선', 420, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+  } else {
+    txt(g, '살아 있는 길이 합', 140, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+    txt(g, '0–11–8–7', 300, 435, '500 6.8px ' + MONO, BRZ_A(.8), 'left', '0.2px');
+    txt(g, '다리 수 · ' + m.comps + ' 조각', 420, 435, '500 6.8px ' + MONO, INK_A(.32), 'left', '0.2px');
+  }
+
+  /* ── EDGES vs μ — 프리셋 여섯 값 ── */
+  const tbl = one ? FLOW_ONE_EDGES : FLOW_ALL_EDGES;
+  const cx0 = 70, cx1 = 470, cyT = 500, cyB = 574;
+  const cmin = one ? 0 : 12, cmax = 27;
+  const X = mu => cx0 + (mu - 0.5) / 1.5 * (cx1 - cx0);
+  const Y = c => cyB - (clamp(c, cmin, cmax) - cmin) / (cmax - cmin) * (cyB - cyT);
+  txt(g, 'EDGES vs μ — 프리셋 여섯 값 (' + (one ? 'ONE PAIR 0→7' : '78쌍 평균') + ', 4,000걸음)', 40, 466, '500 7.6px ' + MONO, INK_A(.42), 'left', '0.6px');
+  line(g, cx0, cyB, cx1, cyB, INK_A(.18), 1);
+  for (let i = 0; i < 6; i++) {
+    const mu = FLOW_PRESETS[i], x = X(mu);
+    line(g, x, cyB, x, cyB + 4, INK_A(.24), 1);
+    txt(g, mu.toFixed(1), x, cyB + 15, '500 7px ' + MONO, Math.abs(mu - FLOW.mu) < 0.001 ? BRONZE : INK_A(.4), 'center');
+  }
+  dash(g, cx0, Y(cmax), cx1, Y(cmax), INK_A(.09), 1, [2, 4]);
+  txt(g, String(cmax), cx0 - 6, Y(cmax) + 2.4, '500 6.6px ' + MONO, INK_A(.32), 'right');
+  txt(g, String(cmin), cx0 - 6, Y(cmin) + 2.4, '500 6.6px ' + MONO, INK_A(.32), 'right');
+  const pts = []; for (let i = 0; i < 6; i++) pts.push([X(FLOW_PRESETS[i]), Y(tbl[i])]);
+  slicePath(g, pts); g.strokeStyle = BRZ_A(.38); g.lineWidth = 1.1; g.stroke();
+  for (let i = 0; i < 6; i++) {
+    const x = X(FLOW_PRESETS[i]), y = Y(tbl[i]);
+    dot(g, x, y, 3.2, Math.abs(FLOW_PRESETS[i] - FLOW.mu) < 0.001 ? BRONZE : INK_A(.62));
+    txt(g, String(tbl[i]), x, y - 7, '500 7px ' + MONO, Math.abs(FLOW_PRESETS[i] - FLOW.mu) < 0.001 ? BRZ_A(.95) : INK_A(.42), 'center');
+  }
+  /* 지금 μ와 지금 간선 수 */
+  const mx = X(FLOW.mu), my = Y(m.cnt);
+  line(g, mx, cyT - 12, mx, cyB, BRZ_A(.5), 1);
+  ring(g, mx, my, 6, BRZ_A(.5), 1); dot(g, mx, my, 3.4, INK);
+
+  /* ── 아래 문장들 ── */
+  txt(g, 'STEP ' + fmtInt(FLOW.step) + ' / 4,000 · ' + (FLOW.converged ? 'converged' : (FLOW.running ? 'running' : 'paused')) + ' · D 평균 ' + FLOW.meanD.toFixed(3), 40, 606, '500 8px ' + MONO, FLOW.converged ? INK_A(.78) : INK_A(.52), 'left', '0.3px');
+  txt(g, 'MST       12 · TL ' + MST_L.toFixed(3) + ' · 1.000 · MD ' + MST_MD.toFixed(3) + ' · 1.000 · 다리 12 · FT 1.000', 40, 624, '500 7.4px ' + MONO, INK_A(.40), 'left', '0.2px');
+  txt(g, 'DELAUNAY  27 · TL ' + DEL_TL.toFixed(3) + ' · 2.828 · MD ' + DEL_MD.toFixed(3) + ' · 0.692 · 다리  0 · FT 0.000', 40, 640, '500 7.4px ' + MONO, INK_A(.40), 'left', '0.2px');
+  txt(g, 'dD/dt = |Q|^μ − D · Q = D(p_u − p_v)/L · dt 0.05 · D ≥ 0.02 생존 · 4,000걸음', 40, 660, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.2px');
+  const listAlive = []; for (let e = 0; e < NE; e++) if (FLOW.D[e] >= DTHR) listAlive.push('e' + String(e).padStart(2, '0'));
+  txt(g, '생존: ' + (listAlive.join(' ') || '—'), 40, 678, '500 7.2px ' + MONO, BRZ_A(.72), 'left', '0.1px');
+}
+
+/* ═══════════ ACT III · TREE ═══════════ */
+const TREE_FRONTIER_TXT = ['(8, 1)', '(9, 1/9)', '(10, 0)'];
+function drawTree(g) {
+  const alive = treeAlive();
+  const m = treeMetrics();
+  const brMask = treeBridgeMask();
+  const fp = treeFrontierPoint(TREE.mask);
+  const connected = m.comps === 1;
+  const right = connected ? ('TL ' + m.cnt + ' · FT ' + m.FT.toFixed(3) + ' · ' + (fp ? 'ON THE FRONTIER' : 'OFF THE FRONTIER')) : ('DISCONNECTED · ' + m.comps + ' 조각');
+  chrome(g, 'III', 'TREE', right, 'THE PRICE OF ONE MORE LOOP IS WRITTEN.');
+  /* ── 위 판독 3열 ── */
+  txt(g, 'TL · 총길이', 40, 62, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, 'FT · 다리 / 간선', 175, 62, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, 'MD · 평균 최단거리', 345, 62, '500 8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, String(m.cnt), 40, 118, '400 52px ' + SERIF, fp && fp.tl === m.cnt ? BRONZE : INK, 'left');
+  txt(g, '/ 12', 40 + g.measureText(String(m.cnt)).width + 4, 118, '400 17px ' + SERIF, INK_A(.48), 'left');
+  const ftStr = isNaN(m.FT) ? '—' : m.FT.toFixed(3);
+  txt(g, ftStr, 175, 118, '400 46px ' + SERIF, m.FT === 0 && connected ? BRONZE : INK, 'left');
+  txt(g, connected ? ('다리 ' + m.nBridge + ' / 간선 ' + m.cnt) : (m.nBridge + ' / ' + m.cnt), 175, 134, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+  txt(g, connected ? m.MD.toFixed(4) : '—', 345, 118, '400 46px ' + SERIF, connected ? INK : INK_A(.35), 'left');
+  txt(g, connected ? '36쌍 평균 · 간선 길이 1' : '연결된 쌍만 평균', 345, 134, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+  txt(g, 'of 12', 40, 134, '500 7px ' + MONO, INK_A(.32), 'left', '0.2px');
+  line(g, 26, 150.5, 494, 150.5, INK_A(.10), 1);
+
+  /* ── 3×3 격자 ── */
+  const NP = []; for (let i = 0; i < GN; i++) NP.push(treeNodeXY(i));
+  for (let e = 0; e < GE; e++) {
+    const a = NP[GEDGE[e][0]], b = NP[GEDGE[e][1]];
+    const on = (TREE.mask >> e) & 1;
+    if (on) {
+      const isBr = (brMask >> e) & 1;
+      line(g, a[0], a[1], b[0], b[1], isBr ? BRZ_A(.92) : INK_A(.86), 2.6);
+      if (TREE.pulse[e] > 0) { line(g, a[0], a[1], b[0], b[1], 'rgba(236,231,219,' + (0.55 * TREE.pulse[e]).toFixed(3) + ')', 2.6 + 4 * TREE.pulse[e]); }
+    } else {
+      line(g, a[0], a[1], b[0], b[1], INK_A(.13), 1);
+      if (TREE.pulse[e] > 0) { line(g, a[0], a[1], b[0], b[1], BRZ_A(0.55 * TREE.pulse[e]), 1.5); }
+    }
+  }
+  for (let i = 0; i < GN; i++) {
+    const x = NP[i][0], y = NP[i][1];
+    dot(g, x, y, 9, '#0A0908'); ring(g, x, y, 9, INK_A(.5), 1);
+    txt(g, String(i), x, y + 2.6, '500 7.6px ' + MONO, INK_A(.8), 'center');
+  }
+  /* 격자 옆 상태 */
+  txt(g, 'STATE · 4,096 전수의 파레토', 250, 268, '500 7.4px ' + MONO, INK_A(.4), 'left', '1px');
+  if (!connected) {
+    txt(g, 'DISCONNECTED', 250, 296, '400 23px ' + KRSERIF, INK_A(.85), 'left');
+    txt(g, m.comps + ' 조각으로 갈라짐 — 연결된 망이 아니다', 250, 314, '500 7.6px ' + MONO, INK_A(.5), 'left', '0.2px');
+  } else if (fp) {
+    txt(g, 'ON THE FRONTIER', 250, 296, '400 23px ' + SERIF, BRONZE, 'left', '0.6px');
+    txt(g, '파레토 점 (TL ' + fp.tl + ', FT ' + (fp.tl === 9 ? '1/9' : fp.tl === 8 ? '1' : '0') + ') · 이 점의 망 ' + fp.count + '개', 250, 314, '500 7.6px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  } else {
+    txt(g, 'OFF THE FRONTIER', 250, 296, '400 23px ' + SERIF, INK_A(.62), 'left', '0.6px');
+    txt(g, '다른 망이 더 싸거나 더 굳건하다 — 파레토: (8, 1) · (9, 1/9) · (10, 0)', 250, 314, '500 7.6px ' + MONO, INK_A(.5), 'left', '0.2px');
+  }
+  txt(g, '간선 ' + m.cnt + ' / 12 · 다리 ' + m.nBridge + ' · ' + (connected ? '1 조각' : m.comps + ' 조각') + (fp ? ' · MD ' + m.MD.toFixed(4) : ''), 250, 336, '500 8px ' + MONO, INK_A(.6), 'left', '0.2px');
+  txt(g, '청동 = 다리 · 상아 = 고리 위 간선 · 가는 실 = 꺼진 간선', 250, 356, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+  txt(g, '간선을 누르면 꺼지고 켜진다', 40, 398, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+
+  /* ── 파레토 전선 미니 그래프 (TL 8..10 × FT 0..1) ── */
+  const px0 = 110, px1 = 430, pyB = 612, pyT = 472;
+  const PX = tl => px0 + (tl - 8) / 2 * (px1 - px0);
+  const PY = ft => pyB - ft * (pyB - pyT);
+  txt(g, 'TL–FT · 4,096개 부분그래프 전수 — 지배되지 않는 점 세 개', 40, 446, '500 7.6px ' + MONO, INK_A(.42), 'left', '0.6px');
+  line(g, px0 - 20, pyB, px1 + 24, pyB, INK_A(.18), 1);
+  line(g, px0 - 20, pyT, px0 - 20, pyB, INK_A(.14), 1);
+  for (const tl of [8, 9, 10]) { line(g, PX(tl), pyB, PX(tl), pyB + 4, INK_A(.24), 1); txt(g, 'TL ' + tl, PX(tl), pyB + 16, '500 7px ' + MONO, INK_A(.42), 'center'); }
+  txt(g, '1', px0 - 26, pyT + 2.5, '500 6.8px ' + MONO, INK_A(.36), 'right');
+  txt(g, '1/9', px0 - 26, PY(1 / 9) + 2.5, '500 6.8px ' + MONO, INK_A(.36), 'right');
+  txt(g, '0', px0 - 26, pyB + 2.5, '500 6.8px ' + MONO, INK_A(.36), 'right');
+  txt(g, 'FT', px0 - 26, pyT - 8, '500 6.8px ' + MONO, INK_A(.36), 'right', '0.6px');
+  /* 계단선 */
+  const stepPts = [[PX(8), PY(1)], [PX(9), PY(1)], [PX(9), PY(1 / 9)], [PX(10), PY(1 / 9)], [PX(10), PY(0)], [PX(10.42), PY(0)]];
+  slicePath(g, stepPts); g.strokeStyle = BRZ_A(.42); g.lineWidth = 1.3; g.stroke();
+  const pareto = GRID_ALL.pareto;
+  for (let i = 0; i < pareto.length; i++) {
+    const p = pareto[i], x = PX(p.tl), y = PY(p.ft);
+    dot(g, x, y, 4.6, i === 0 ? INK : BRONZE);
+    if (p.tl === 8) txt(g, 'FT 1 · MD 2.8333 · 192개', x, y - 10, '500 7px ' + MONO, INK_A(.62), 'center', '0.2px');
+    else if (p.tl === 9) txt(g, 'FT 1/9 · MD 2.4444 · 12개', x - 14, y + 3, '500 7px ' + MONO, BRZ_A(.9), 'right', '0.2px');
+    else txt(g, 'FT 0 · MD 2.2778 · 6개', 490, y - 9, '500 7px ' + MONO, BRZ_A(.9), 'right', '0.2px');
+  }
+  /* 지금 상태 */
+  if (connected) {
+    const x = PX(m.cnt), y = PY(m.FT);
+    ring(g, x, y, 9, fp ? BRONZE : INK_A(.6), fp ? 1.6 : 1.1);
+    dot(g, x, y, 2.2, fp ? BRONZE : INK_A(.7));
+  }
+  /* ── 아래 문장들 ── */
+  txt(g, '4,096 부분그래프 → 연결 431 → 신장 나무 192 (키르히호프 환원 라플라시안 행렬식 192)', 40, 652, '500 7.6px ' + MONO, INK_A(.46), 'left', '0.2px');
+  txt(g, 'TL 9에서 FT 0인 망 : 0개 (홀수 노드 이분 그래프, 해밀턴 순환 없음) · TL 10에서 처음 6개 — 다리 없는 망의 최소 가격 10 (+25 %)', 40, 668, '500 7.6px ' + MONO, INK_A(.46), 'left', '0.2px');
+  txt(g, '(TL 10, FT 0) 여섯 가운데 가장 좋은 MD 2.1667 (간선 0,1,2,3,4,6,8,9,10,11)', 40, 684, '500 7.6px ' + MONO, INK_A(.46), 'left', '0.2px');
+}
+
+/* ═══════════ ACT IV · WEB ═══════════ */
+function drawWeb(g) {
+  const geo = GEO2;
+  const net = WEB_NETS[WEB.chip];
+  const netAlive = maskFromList(net.alive);
+  let netCnt = 0; for (let e = 0; e < NE; e++) if (netAlive[e]) netCnt++;
+  const right = net.label + ' · ' + netCnt + ' EDGES · ' + (WEB.broken ? WEB.comps + ' 조각' : 'CONNECTED');
+  chrome(g, 'IV', 'WEB', right, 'ONE FAILURE IS NOT THE SAME AS MANY.');
+  /* ── 위 판독 ── */
+  txt(g, 'REMOVED · 끊길 때까지 지운 간선', 40, 58, '500 8px ' + MONO, INK_A(.44), 'left', '1px');
+  txt(g, 'TRIAL #' + WEB.trial + ' · SEED ' + WEB.seed, 494, 58, '500 7.6px ' + MONO, INK_A(.4), 'right', '0.4px');
+  txt(g, String(WEB.removed), 40, 91, '400 30px ' + SERIF, WEB.broken ? BRONZE : INK, 'left');
+  txt(g, '/ ' + netCnt, 40 + g.measureText(String(WEB.removed)).width + 5, 91, '400 14px ' + SERIF, INK_A(.48), 'left');
+  const ftOne = net.id === 'mst' ? '1.000' : net.id === 'mu20' ? '0.385' : '0.000';
+  txt(g, WEB.broken ? ('BROKEN · ' + WEB.comps + ' 조각') : 'CONNECTED · 1 조각', 494, 76, '400 17px ' + SERIF, WEB.broken ? BRONZE : INK_A(.72), 'right', '0.3px');
+  txt(g, WEB.broken ? (WEB.removed + '개에서 끊어졌다 — REMOVE는 새 시도') : ('남은 간선 ' + (netCnt - WEB.removed) + ' / ' + netCnt + ' · 1간선 FT ' + ftOne), 494, 90, '500 7.2px ' + MONO, INK_A(.42), 'right', '0.2px');
+
+  /* ── 그래프 ── */
+  const P = []; for (let i = 0; i < NC; i++) P.push(cityXY(i, geo));
+  for (let e = 0; e < NE; e++) {
+    const a = P[EDGE[e][0]], b = P[EDGE[e][1]];
+    if (!netAlive[e]) { line(g, a[0], a[1], b[0], b[1], INK_A(.05), 1); continue; }
+    if (WEB.alive[e]) line(g, a[0], a[1], b[0], b[1], INK_A(.84), 2.6);
+    else if (e === WEB.flashEdge && WEB.flash > 0) line(g, a[0], a[1], b[0], b[1], BRZ_A(0.85 * WEB.flash), 2.4);
+    else dash(g, a[0], a[1], b[0], b[1], INK_A(.16), 1, [1.5, 3.5]);
+  }
+  /* 끊어졌으면 가장 작은 성분의 노드를 청동으로 */
+  let inMain = null;
+  if (WEB.broken) {
+    const c = compsOf(NC, EDGE, WEB.alive);
+    const sizes = []; for (let k = 0; k < c.count; k++) sizes.push(0);
+    for (let i = 0; i < NC; i++) sizes[c.label[i]]++;
+    let bi = 0; for (let k = 1; k < c.count; k++) if (sizes[k] > sizes[bi]) bi = k;
+    inMain = new Uint8Array(NC); for (let i = 0; i < NC; i++) inMain[i] = c.label[i] === bi ? 1 : 0;
+  }
+  for (let i = 0; i < NC; i++) {
+    const x = P[i][0], y = P[i][1];
+    dot(g, x, y, 4.4, WEB.broken && inMain && !inMain[i] ? BRONZE : INK_A(.88));
+    txt(g, String(i), x + 7, y + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'left');
+  }
+
+  /* ── 다섯 막대 ── */
+  const bx = [90, 180, 270, 360, 450], bw = 44, barB = 604, barH = 168;
+  txt(g, 'MEAN EDGES REMOVED UNTIL DISCONNECTED — 3,000 TRIALS', 40, 388, '500 7.6px ' + MONO, INK_A(.42), 'left', '0.6px');
+  line(g, 40, barB, 480, barB, INK_A(.18), 1);
+  for (let i = 0; i < 5; i++) {
+    const v = WEB_NETS[i].ref, h = v / 11.75 * barH;
+    const on = i === WEB.chip;
+    g.fillStyle = on ? BRZ_A(.85) : INK_A(.22);
+    g.fillRect(bx[i] - bw / 2, barB - h, bw, h);
+    txt(g, v.toFixed(2), bx[i], barB - h - 6, '500 8.4px ' + MONO, on ? BRZ_A(.95) : INK_A(.5), 'center', '0.3px');
+    txt(g, WEB_NETS[i].id === 'del' ? 'DELAUNAY' : WEB_NETS[i].pick === 'MST' ? 'MST' : 'μ ' + WEB_NETS[i].pick, bx[i], barB + 14, '500 7.4px ' + MONO, on ? INK_A(.9) : INK_A(.42), 'center', '0.3px');
+    txt(g, WEB_NETS[i].alive.length + 'e', bx[i], barB + 25, '500 6.6px ' + MONO, INK_A(.3), 'center');
+  }
+  const ls = webLiveStats();
+  if (ls.n > 0) {
+    const i = WEB.chip, h = Math.min(ls.mean, 11.75) / 11.75 * barH;
+    line(g, bx[i] - bw / 2 - 6, barB - h, bx[i] + bw / 2 + 6, barB - h, INK_A(.9), 1.4);
+    txt(g, 'live ' + ls.mean.toFixed(2), bx[i] + bw / 2 + 9, barB - h + 2.5, '500 6.8px ' + MONO, INK_A(.8), 'left', '0.2px');
+  }
+  /* ── 아래 문장들 ── */
+  txt(g, 'REFERENCE 3,000 — 1.00 · 1.63 · 3.28 · 5.52 · 11.75  (μ 1.2 3.82 · 탐욕 2-연결 3.29)', 40, 652, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.2px');
+  txt(g, 'THIS PAGE 3,000 (seeds 1000–3999) — ' + WEB_STATS.map(s => s.mean.toFixed(3)).join(' · '), 40, 668, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.2px');
+  txt(g, ls.n > 0 ? ('LIVE ×' + ls.n + ' — mean ' + ls.mean.toFixed(3) + ' · sd ' + ls.sd.toFixed(3) + ' (지금 고른 망)') : 'LIVE — RUN ×100을 누르면 시도가 쌓인다', 40, 684, '500 7.6px ' + MONO, ls.n > 0 ? BRZ_A(.85) : INK_A(.36), 'left', '0.2px');
+  txt(g, '한 간선 FT — 1.000 · 0.385 · 0 · 0 · 0  ·  끊김 = 13노드가 둘 이상의 성분으로 갈라짐', 40, 700, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+}
+
+function draw() {
+  const g = ctx;
+  if (ACT === 'maze') drawMaze(g);
+  else if (ACT === 'flow') drawFlow(g);
+  else if (ACT === 'tree') drawTree(g);
+  else drawWeb(g);
+}
+
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════ */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, glideTo, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.04);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  /* MAZE — 간선이 사라질 때마다 짧은 클릭 */
+  function click() { tone(1250, 0.028, 0.045, 'square'); }
+  /* FLOW — μ를 움직일 때 평균 전도도를 음높이로: 220 · 2^(10·meanD) Hz */
+  function tuneD(meanD) { tone(220 * Math.pow(2, 10 * clamp(meanD, 0, 1)), 0.16, 0.07, 'sine'); }
+  /* TREE — 간선을 토글할 때 그 뒤의 TL(총길이)을 음높이로: TL 8..12 → 220·2^((TL−8)/12) */
+  function treeTone(tl) { const f = 220 * Math.pow(2, clamp(tl - 8, 0, 12) / 12); tone(f, 0.24, 0.09, 'sine'); tone(f * 2.005, 0.12, 0.026, 'sine'); }
+  /* WEB — 간선을 지울 때마다 반음씩 내려가고(440·2^(−k/12)), 끊기는 순간 낮은 종 */
+  function webTone(k) { tone(440 * Math.pow(2, -clamp(k, 0, 36) / 12), 0.22, 0.085, 'triangle'); }
+  function lowBell() { tone(98, 1.10, 0.16, 'sine'); tone(98 * 2.003, 0.60, 0.05, 'sine'); tone(49, 1.30, 0.07, 'sine'); }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, click: click, tuneD: tuneD, treeTone: treeTone, webTone: webTone, lowBell: lowBell, tone: tone,
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const $ = id => document.getElementById(id);
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['maze', 'flow', 'tree', 'web'];
+let ACT = 'maze';
+const FLOW_ONE_SHORTEST = (function () { const sp = shortestPaths(NC, EDGE, ELEN, new Uint8Array(NE).fill(1), 0); return sp.dist[7]; })();
+
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+function eList(alive) { const o = []; for (let e = 0; e < NE; e++) if (alive[e]) o.push('e' + String(e).padStart(2, '0')); return o.join(' ') || '—'; }
+
+function roMaze() {
+  const m = mazeMetrics(), sp = MAZE.shortest;
+  let s = '';
+  s += row('PAIR · 원천 → 싱크', MAZE.s + ' → ' + MAZE.t);
+  s += row('ALIVE EDGES · 살아 있는 간선', MAZE.aliveCnt + ' / 27', mazeMatchesShortest() ? 'hi' : '');
+  s += row('PATH LENGTH · 살아 있는 길이', m.TL.toFixed(3));
+  s += row('SHORTEST · 최단 경로', sp ? (sp.dist.toFixed(3) + ' · ' + sp.nodes.join('–')) : '—', 'hi');
+  s += row('SHORTEST EDGES', sp ? sp.edges.map(e => 'e' + String(e).padStart(2, '0')).join(' ') : '—');
+  s += row('TIES · 동률 최단경로', sp ? sp.ways + '개' : '—');
+  s += row('BRIDGES · 다리', String(m.nBridge));
+  s += row('STEP · 지금 걸음', fmtInt(MAZE.step) + ' / 4,000');
+  s += row('CONVERGED AT STEP · 수렴 걸음', MAZE.lastChange ? fmtInt(MAZE.lastChange) + '걸음' : '—', MAZE.converged ? 'hi' : '');
+  s += row('STATE', MAZE.converged ? 'converged' : (MAZE.running ? 'running' : 'paused'), MAZE.converged ? 'hi' : '');
+  if (MAZE.picking) s += row('PICK', MAZE.picking === 1 ? 'PICK SOURCE · 원천' : 'PICK SINK · 싱크', 'hi');
+  return s;
+}
+function roFlow() {
+  const m = flowMetrics(), one = FLOW.mode === 'one';
+  const alive = flowAlive();
+  let s = '';
+  s += row('μ · 지수', FLOW.mu.toFixed(2));
+  s += row('MODE · 프로토콜', one ? 'ONE PAIR 0 → 7' : 'ALL PAIRS · 78쌍 평균');
+  s += row('EDGES · 살아남은 간선', m.cnt + ' / 27');
+  s += row('TL · 총길이', m.TL.toFixed(3));
+  s += row('TL / TL_MST', (m.TL / MST_L).toFixed(3));
+  s += row('MD · 평균 최단거리', isNaN(m.MD) ? '—' : m.MD.toFixed(3));
+  s += row('MD / MD_MST', isNaN(m.MD) ? '—' : (m.MD / MST_MD).toFixed(3));
+  s += row('BRIDGES · 다리', String(m.nBridge), m.nBridge > 0 ? 'hi' : '');
+  s += row('FT · 끊길 확률', isNaN(m.FT) ? '—' : m.FT.toFixed(3), m.FT > 0 ? 'hi' : '');
+  s += row('COMPONENTS · 조각', String(m.comps));
+  if (one) s += row('SHORTEST 0 → 7', FLOW_ONE_SHORTEST.toFixed(3) + ' · 0–11–8–7');
+  s += row('STEP · 걸음', fmtInt(FLOW.step) + ' / 4,000');
+  s += row('STATE', FLOW.converged ? 'converged' : (FLOW.running ? 'running' : 'paused'), FLOW.converged ? 'hi' : '');
+  s += rowStack('생존 간선', eList(alive));
+  return s;
+}
+function roTree() {
+  const m = treeMetrics(), fp = treeFrontierPoint(TREE.mask), connected = m.comps === 1;
+  let s = '';
+  s += row('TL · 총길이(간선 수)', m.cnt + ' / 12', fp ? 'hi' : '');
+  s += row('FT · 다리 / 간선', isNaN(m.FT) ? '—' : (m.FT.toFixed(4) + (m.nBridge > 0 ? ' · ' + m.nBridge + ' / ' + m.cnt : '')));
+  s += row('MD · 평균 최단거리', connected ? m.MD.toFixed(4) : '— (끊어짐)');
+  s += row('BRIDGES · 다리', String(m.nBridge));
+  s += row('COMPONENTS · 조각', String(m.comps), connected ? '' : 'hi');
+  s += row('STATE', !connected ? 'disconnected' : (fp ? 'ON THE FRONTIER' : 'off the frontier'), fp ? 'hi' : '');
+  s += row('FRONTIER POINT', fp ? ('(TL ' + fp.tl + ', FT ' + (fp.tl === 9 ? '1/9' : fp.tl === 8 ? '1' : '0') + ') · 이 점의 망 ' + fp.count + '개') : '—', fp ? 'hi' : 'lo');
+  s += row('4,096 → 연결 → 신장 나무', '4,096 → 431 → 192');
+  s += row('파레토 세 점 (TL, FT)', '(8, 1) · (9, 1/9) · (10, 0)');
+  s += row('TL 9에서 FT 0 · TL 10에서', '0개 · 6개');
+  s += rowStack('ON EDGES · 켜진 간선', (function () { const o = []; for (let e = 0; e < GE; e++) if ((TREE.mask >> e) & 1) o.push('e' + e); return o.join(' ') || '—'; })());
+  return s;
+}
+function roWeb() {
+  const net = WEB_NETS[WEB.chip], netCnt = net.alive.length, ls = webLiveStats();
+  let s = '';
+  s += row('NET · 고른 망', net.label + ' · ' + netCnt + '간선');
+  s += row('1간선 FT', net.id === 'mst' ? '1.000' : net.id === 'mu20' ? '0.385' : '0.000');
+  s += row('TRIAL · 시도', '#' + WEB.trial + ' · seed ' + WEB.seed);
+  s += row('REMOVED · 지운 간선', WEB.removed + ' / ' + netCnt, WEB.broken ? 'hi' : '');
+  s += row('STATE', WEB.broken ? ('BROKEN · ' + WEB.comps + ' 조각') : ('connected · ' + WEB.comps + ' 조각'), WEB.broken ? 'hi' : '');
+  s += row('REFERENCE · 3,000회 평균', net.ref.toFixed(2) + ' ± ' + net.refSd.toFixed(2) + ' · σ 비율 ' + net.refPct.toFixed(1) + ' %p');
+  s += row('THIS PAGE · 3,000회', WEB_STATS[WEB.chip].mean.toFixed(3) + ' ± ' + WEB_STATS[WEB.chip].sd.toFixed(3));
+  s += row('LIVE ×N · 지금까지', ls.n ? (ls.n + '회 · mean ' + ls.mean.toFixed(3) + ' · sd ' + ls.sd.toFixed(3)) : '— (RUN ×100)', ls.n ? 'hi' : 'lo');
+  s += row('LAST TRIAL · 마지막 시도', WEB.lastCount ? (WEB.lastCount + '개에서 끊어짐') : '—');
+  s += row('다섯 망 참조 평균', '1.00 · 1.63 · 3.28 · 5.52 · 11.75');
+  s += row('전체 참조 (μ 1.2 · 탐욕 2-연결)', '3.82 · 3.29');
+  return s;
+}
+
+function refresh() {
+  const om = $('outMu'), rm = $('rgMu');
+  if (om) om.textContent = FLOW.mu.toFixed(2);
+  if (rm) rm.value = String(FLOW.mu);
+  const bp = $('btnMazePlay'); if (bp) { bp.textContent = MAZE.running ? 'PAUSE' : 'PLAY'; bp.setAttribute('aria-pressed', MAZE.running ? 'true' : 'false'); }
+  const bk = $('btnMazePick'); if (bk) bk.setAttribute('aria-pressed', MAZE.picking ? 'true' : 'false');
+  const fp = $('btnFlowPlay'); if (fp) { fp.textContent = FLOW.running ? 'PAUSE' : 'PLAY'; fp.setAttribute('aria-pressed', FLOW.running ? 'true' : 'false'); }
+  document.querySelectorAll('[data-act="flow:mu"]').forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.getAttribute('data-mu') - FLOW.mu) < 0.001 ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="flow:mode"]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-mode') === FLOW.mode ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="web:chip"]').forEach(b => b.setAttribute('aria-pressed', (+b.getAttribute('data-chip')) === WEB.chip ? 'true' : 'false'));
+  const br = $('btnWebRemove'); if (br) br.textContent = WEB.broken ? 'REMOVE · 새 시도' : 'REMOVE';
+  if (ACT === 'maze') $('roMaze').innerHTML = roMaze();
+  else if (ACT === 'flow') $('roFlow').innerHTML = roFlow();
+  else if (ACT === 'tree') $('roTree').innerHTML = roTree();
+  else $('roWeb').innerHTML = roWeb();
+  dirty = true;
+}
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 애니메이션 ═══════════ */
+function animate(dt) {
+  if (ACT === 'maze') {
+    MAZE.flowPhase += dt;
+    if (MAZE.running) {
+      for (let i = 0; i < MAZE_FRAME_STEPS && !MAZE.converged; i++) mazeStepOnce();
+      const sig = MAZE.step + ':' + MAZE.aliveCnt + ':' + (MAZE.converged ? 1 : 0);
+      if (sig !== MAZE.uiSig) { MAZE.uiSig = sig; refresh(); }
+    }
+    if (!REDUCED) dirty = true;
+  } else if (ACT === 'flow') {
+    if (FLOW.running) {
+      flowAdvance(FLOW_FRAME_STEPS);
+      FLOW.uiTick = (FLOW.uiTick || 0) + 1;
+      if (FLOW.uiTick % 10 === 1) AUDIO.tuneD(FLOW.meanD);
+      if (FLOW.converged || FLOW.uiTick % 5 === 0) refresh();
+      dirty = true;
+    }
+  } else if (ACT === 'tree') {
+    for (let e = 0; e < GE; e++) if (TREE.pulse[e] > 0) { TREE.pulse[e] = Math.max(0, TREE.pulse[e] - dt * 2.8); dirty = true; }
+  } else if (ACT === 'web') {
+    if (WEB.flash > 0) { WEB.flash = Math.max(0, WEB.flash - dt * 2.2); dirty = true; }
+  }
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'maze:play') {
+    if (MAZE.running) { MAZE.running = false; }
+    else if (MAZE.converged) { mazeReset(true); }
+    else { MAZE.running = true; }
+    refresh();
+  } else if (a === 'maze:step') {
+    MAZE.running = false;
+    if (MAZE.converged) mazeReset(false);
+    for (let i = 0; i < MAZE_STEP_BTN && !MAZE.converged; i++) mazeStepOnce();
+    refresh();
+  } else if (a === 'maze:reset') { MAZE.picking = 0; mazeReset(false); refresh(); }
+  else if (a === 'maze:pick') {
+    MAZE.picking = MAZE.picking ? 0 : 1;
+    refresh();
+  } else if (a === 'flow:mu') { FLOW.uiTick = 0; flowSetMu(+btn.getAttribute('data-mu'), false); AUDIO.tuneD(FLOW.meanD); refresh(); }
+  else if (a === 'flow:mode') { FLOW.uiTick = 0; flowSetMode(btn.getAttribute('data-mode'), false); refresh(); }
+  else if (a === 'flow:play') {
+    if (FLOW.running) FLOW.running = false;
+    else { if (FLOW.converged) { FLOW.D.fill(1); FLOW.step = 0; FLOW.converged = false; FLOW.meanD = 1; FLOW.flowPhase = 0; } FLOW.running = true; FLOW.uiTick = 0; }
+    refresh();
+  } else if (a === 'flow:step') { FLOW.running = false; flowAdvance(FLOW_STEP_BTN); refresh(); }
+  else if (a === 'flow:reset') { flowRestart(true); refresh(); }
+  else if (a === 'tree:mst') { treeSet('mst'); AUDIO.treeTone(treeMetrics().cnt); refresh(); }
+  else if (a === 'tree:f9') { treeSet('f9'); AUDIO.treeTone(treeMetrics().cnt); refresh(); }
+  else if (a === 'tree:f10') { treeSet('f10'); AUDIO.treeTone(treeMetrics().cnt); refresh(); }
+  else if (a === 'tree:all') { treeSet('all'); AUDIO.treeTone(treeMetrics().cnt); refresh(); }
+  else if (a === 'tree:reset') { treeSet('reset'); AUDIO.treeTone(treeMetrics().cnt); refresh(); }
+  else if (a === 'web:chip') { webSetChip(+btn.getAttribute('data-chip')); refresh(); }
+  else if (a === 'web:remove') { webRemove(false); refresh(); }
+  else if (a === 'web:run') { webRun100(); AUDIO.lowBell(); refresh(); }
+  else if (a === 'web:reset') { webResetAll(); refresh(); }
+});
+$('rgMu').addEventListener('input', ev => {
+  const v = flowSnapPreset(+ev.target.value);
+  if (Math.abs(v - +ev.target.value) > 1e-9) ev.target.value = String(v);
+  FLOW.uiTick = 0; flowSetMu(v, false);
+  AUDIO.tuneD(FLOW.meanD);
+  refresh();
+});
+$('rgMu').addEventListener('keydown', ev => {
+  /* 화살표는 프리셋 눈금을 한 칸씩(±1 눈금), Home/End는 양 끝 */
+  const k = ev.key;
+  if (k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowLeft' && k !== 'ArrowDown' && k !== 'Home' && k !== 'End') return;
+  ev.preventDefault();
+  const n = FLOW_PRESETS.length; let next;
+  if (k === 'Home') next = 0; else if (k === 'End') next = n - 1;
+  else {
+    const dir = (k === 'ArrowRight' || k === 'ArrowUp') ? 1 : -1;
+    const i = FLOW_PRESETS.findIndex(p => Math.abs(p - FLOW.mu) < 0.001);
+    if (i >= 0) next = clamp(i + dir, 0, n - 1);
+    else {
+      let cand = -1;
+      for (let j = 0; j < n; j++) {
+        if (dir > 0 ? FLOW_PRESETS[j] > FLOW.mu + 1e-9 : FLOW_PRESETS[j] < FLOW.mu - 1e-9) {
+          if (cand < 0 || Math.abs(FLOW_PRESETS[j] - FLOW.mu) < Math.abs(FLOW_PRESETS[cand] - FLOW.mu)) cand = j;
+        }
+      }
+      next = cand < 0 ? (dir > 0 ? n - 1 : 0) : cand;
+    }
+  }
+  FLOW.uiTick = 0; flowSetMu(FLOW_PRESETS[next], false); AUDIO.tuneD(FLOW.meanD); refresh();
+});
+$('tabs').addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+
+/* ═══════════ 크기 · 포인터 · 루프 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.52, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+cv.addEventListener('pointerdown', ev => {
+  const p = evToPlate(ev); let ok = false;
+  if (ACT === 'maze') {
+    if (MAZE.picking) {
+      const i = mazeAtPlate(p);
+      if (i >= 0) {
+        if (MAZE.picking === 1) { if (i !== MAZE.t) { MAZE.s = i; MAZE.picking = 2; ok = true; } }
+        else if (MAZE.picking === 2) { if (i !== MAZE.s) { MAZE.t = i; MAZE.picking = 0; mazeSetPair(MAZE.s, MAZE.t); MAZE.running = true; MAZE.uiSig = ''; ok = true; } }
+      }
+    }
+  } else if (ACT === 'tree') {
+    const e = treeEdgeAtPlate(p);
+    if (e >= 0) { treeToggle(e); AUDIO.treeTone(treeMetrics().cnt); ok = true; }
+  }
+  if (ok) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+$('btnSound').addEventListener('click', () => { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsAcc = 0, fpsN = 0, fpsLast = 0;
+function frame(t) {
+  const dt = Math.min(0.06, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+
+/* ═══════════ 검증용 API (window.__G67) ═══════════ */
+function shortestEdgesOf(s, t) {
+  const sp = shortestPaths(NC, EDGE, ELEN, new Uint8Array(NE).fill(1), s);
+  const p = pathTo(NC, sp, s, t);
+  return { dist: sp.dist[t], edges: p ? p.edges.slice().sort((a, b) => a - b) : null };
+}
+function mazeSim(s, t, maxSteps) {
+  /* 판 위 상태와 상관없는 사본 시뮬레이션 — 검증용. lim걸음까지 그대로 굴린다(수렴 = 그 뒤로도 집합이 더 변하지 않음) */
+  const D = new Float64Array(NE).fill(1), Q = new Float64Array(NE), alive = new Uint8Array(NE).fill(1);
+  let lastChange = 0, step = 0; const lim = maxSteps || 4000;
+  for (step = 1; step <= lim; step++) {
+    solvePairFlow(D, s, t, Q); teroAdvance(D, Q);
+    let changed = false;
+    for (let e = 0; e < NE; e++) { const on = D[e] >= DTHR ? 1 : 0; if (on !== alive[e]) { alive[e] = on; changed = true; } }
+    if (changed) lastChange = step;
+  }
+  const idx = []; let TL = 0;
+  for (let e = 0; e < NE; e++) if (alive[e]) { idx.push(e); TL += ELEN[e]; }
+  return { alive: idx, cnt: idx.length, TL: TL, lastChange: lastChange, step: step };
+}
+function mazeChk() {
+  const out = {};
+  const sp07 = shortestEdgesOf(0, 7); const d = mazeSim(0, 7, 4000);
+  out.default = { alive: d.alive, cnt: d.cnt, TL: +d.TL.toFixed(3), lastChange: d.lastChange, shortest: +sp07.dist.toFixed(3), shortestEdges: sp07.edges, ok: d.alive.join() === sp07.edges.join() };
+  out.pairs = {};
+  for (const pr of [[0, 1], [1, 5], [3, 8], [6, 10], [4, 9]]) {
+    const r = mazeSim(pr[0], pr[1], 4000), se = shortestEdgesOf(pr[0], pr[1]);
+    out.pairs[pr[0] + '→' + pr[1]] = { cnt: r.cnt, TL: +r.TL.toFixed(3), lastChange: r.lastChange, ok: r.alive.join() === se.edges.join() };
+  }
+  let ok = 0; const slow = [];
+  for (let s = 0; s < NC; s++) for (let t = s + 1; t < NC; t++) {
+    const r = mazeSim(s, t, 4000), se = shortestEdgesOf(s, t);
+    if (r.alive.join() === se.edges.join()) ok++; else slow.push(s + '→' + t);
+  }
+  out.all78 = { convergedIn4000: ok, slow: slow };
+  const r210 = mazeSim(2, 10, 60000), se210 = shortestEdgesOf(2, 10);
+  out.slow210 = { cnt: r210.cnt, TL: +r210.TL.toFixed(3), lastChange: r210.lastChange, alive: r210.alive, ok: r210.alive.join() === se210.edges.join() };
+  return out;
+}
+function flowSimAll(mu, steps) {
+  const D = new Float64Array(NE).fill(1), F = new Float64Array(NE);
+  for (let k = 0; k < steps; k++) { fAllPairs(D, mu, F); for (let e = 0; e < NE; e++) D[e] = (D[e] + DT * F[e]) / (1 + DT); }
+  return D;
+}
+function flowSimOne(mu, s, t, steps) {
+  const D = new Float64Array(NE).fill(1), Q = new Float64Array(NE);
+  for (let k = 0; k < steps; k++) {
+    solvePairFlow(D, s, t, Q);
+    for (let e = 0; e < NE; e++) { const q = Math.abs(Q[e]), f = mu === 1 ? q : mu === 2 ? q * q : Math.pow(q, mu); D[e] = (D[e] + DT * f) / (1 + DT); }
+  }
+  return D;
+}
+function aliveOfD(D) { const a = new Uint8Array(NE); for (let e = 0; e < NE; e++) a[e] = D[e] >= DTHR ? 1 : 0; return a; }
+function flowChk() {
+  const table = {};
+  for (const mu of FLOW_PRESETS) {
+    const m = metricsOf(NC, EDGE, ELEN, aliveOfD(flowSimAll(mu, 4000)));
+    table[String(mu)] = { edges: m.cnt, TL: +m.TL.toFixed(3), tlm: +(m.TL / MST_L).toFixed(3), MD: +m.MD.toFixed(3), mdm: +(m.MD / MST_MD).toFixed(3), bridges: m.nBridge, FT: +m.FT.toFixed(3), alive: eList(aliveOfD(flowSimAll(mu, 0))) };
+  }
+  for (const k in table) table[k].alive = eList(aliveOfD(flowSimAll(+k, 4000)));
+  const one = {};
+  for (const mu of [0.5, 0.8, 1.0]) { const D = flowSimOne(mu, 0, 7, 4000), m = metricsOf(NC, EDGE, ELEN, aliveOfD(D)); one[String(mu)] = { edges: m.cnt, TL: +m.TL.toFixed(3), bridges: m.nBridge }; }
+  const mst = metricsOf(NC, EDGE, ELEN, maskFromList(NET_MST)), del = metricsOf(NC, EDGE, ELEN, maskFromList(NET_DEL));
+  return {
+    table: table, one: one,
+    mst: { edges: mst.cnt, TL: +mst.TL.toFixed(3), tlm: +(mst.TL / MST_L).toFixed(3), MD: +mst.MD.toFixed(3), mdm: +(mst.MD / MST_MD).toFixed(3), bridges: mst.nBridge, FT: +mst.FT.toFixed(3) },
+    del: { edges: del.cnt, TL: +del.TL.toFixed(3), tlm: +(del.TL / MST_L).toFixed(3), MD: +del.MD.toFixed(3), mdm: +(del.MD / MST_MD).toFixed(3), bridges: del.nBridge, FT: +del.FT.toFixed(3) }
+  };
+}
+function gridKirchhoff() {
+  /* 3×3 격자의 신장 나무 수 = 환원 라플라시안(8×8) 행렬식 */
+  const a = new Float64Array(64);
+  for (let e = 0; e < GE; e++) { const u = GEDGE[e][0], v = GEDGE[e][1]; if (u < 8) a[u * 8 + u] += 1; if (v < 8) a[v * 8 + v] += 1; if (u < 8 && v < 8) { a[u * 8 + v] -= 1; a[v * 8 + u] -= 1; } }
+  let det = 1;
+  for (let c = 0; c < 8; c++) {
+    let piv = c; for (let r = c + 1; r < 8; r++) if (Math.abs(a[r * 8 + c]) > Math.abs(a[piv * 8 + c])) piv = r;
+    if (piv !== c) { for (let j = 0; j < 8; j++) { const t = a[c * 8 + j]; a[c * 8 + j] = a[piv * 8 + j]; a[piv * 8 + j] = t; } det = -det; }
+    det *= a[c * 8 + c];
+    for (let r = c + 1; r < 8; r++) { const f = a[r * 8 + c] / a[c * 8 + c]; for (let j = c; j < 8; j++) a[r * 8 + j] -= f * a[c * 8 + j]; }
+  }
+  return Math.round(Math.abs(det));
+}
+function treeChk() {
+  const out = {
+    connected: GRID_ALL.connected, trees: GRID_ALL.trees, byTL: GRID_ALL.byTL, kirchhoff: gridKirchhoff(),
+    pareto: GRID_ALL.pareto.map(p => ({ tl: p.tl, ft: +p.ft.toFixed(4), md: +p.md.toFixed(4), count: p.count }))
+  };
+  const ex = {};
+  for (const it of [['mst', gmask(G_MST)], ['f9', gmask(G_F9)], ['f10', gmask(G_F10)], ['all', (1 << GE) - 1]]) {
+    const m = metricsOf(GN, GEDGE, GLEN, galive(it[1]));
+    ex[it[0]] = { cnt: m.cnt, FT: +m.FT.toFixed(4), MD: +m.MD.toFixed(4), bridges: m.nBridge, comps: m.comps };
+  }
+  out.examples = ex;
+  const md9 = {}, md10 = {};
+  for (let mask = 0; mask < 4096; mask++) {
+    const al = galive(mask); if (compsOf(GN, GEDGE, al).count !== 1) continue;
+    let cnt = 0; for (let e = 0; e < GE; e++) cnt += al[e];
+    if (cnt !== 9 && cnt !== 10) continue;
+    const br = bridgesOf(GN, GEDGE, al).length;
+    const md = +metricsOf(GN, GEDGE, GLEN, al).MD.toFixed(4);
+    if (cnt === 9 && br === 1) md9[md] = (md9[md] || 0) + 1;
+    if (cnt === 10 && br === 0) md10[md] = (md10[md] || 0) + 1;
+  }
+  out.tl9 = md9; out.tl10 = md10;
+  return out;
+}
+function webChk() {
+  const out = {
+    stats: WEB_STATS.map(s => +s.mean.toFixed(4)), sds: WEB_STATS.map(s => +s.sd.toFixed(4)),
+    ref: WEB_NETS.map(n => n.ref), diff: WEB_NETS.map((n, i) => +(WEB_STATS[i].mean - n.ref).toFixed(3)),
+    within: WEB_NETS.every((n, i) => Math.abs(WEB_STATS[i].mean - n.ref) <= Math.max(0.05, 0.01 * n.ref))
+  };
+  const idx = webIdxOf(maskFromList(NET_MU15));
+  const a = webCountFromIdx(idx, 4242), b = webCountFromIdx(idx, 4242), c = webCountFromIdx(idx, 4243);
+  out.repro = { a: a, b: b, c: c, same: a === b, diff: a !== c };
+  out.ft = {}; for (const n of WEB_NETS) out.ft[n.id] = +metricsOf(NC, EDGE, ELEN, maskFromList(n.alive)).FT.toFixed(3);
+  const mstIdx = webIdxOf(maskFromList(NET_MST)); let all1 = true;
+  for (let i = 0; i < 200; i++) if (webCountFromIdx(mstIdx, 1000 + i) !== 1) all1 = false;
+  out.mstAllOne = all1;
+  return out;
+}
+
+window.__G67 = {
+  setAct: setAct,
+  getState: function () {
+    const mm = mazeMetrics(), sp = MAZE.shortest, fm = flowMetrics(), tm = treeMetrics(), ls = webLiveStats();
+    const ma = []; for (let e = 0; e < NE; e++) if (MAZE.alive[e]) ma.push(e);
+    return {
+      act: ACT,
+      maze: { s: MAZE.s, t: MAZE.t, aliveCnt: MAZE.aliveCnt, alive: ma, TL: +mm.TL.toFixed(3), nBridge: mm.nBridge, step: MAZE.step, lastChange: MAZE.lastChange, running: MAZE.running, converged: MAZE.converged, picking: MAZE.picking, shortest: sp ? { dist: +sp.dist.toFixed(4), nodes: sp.nodes.slice(), edges: sp.edges.slice(), ways: sp.ways } : null, D: Array.prototype.map.call(MAZE.D, v => +v.toFixed(3)) },
+      flow: { mu: FLOW.mu, mode: FLOW.mode, step: FLOW.step, converged: FLOW.converged, running: FLOW.running, edges: fm.cnt, TL: +fm.TL.toFixed(3), tlm: +(fm.TL / MST_L).toFixed(3), MD: +fm.MD.toFixed(3), mdm: +(fm.MD / MST_MD).toFixed(3), bridges: fm.nBridge, FT: +fm.FT.toFixed(3), comps: fm.comps, alive: eList(flowAlive()), meanD: +FLOW.meanD.toFixed(3) },
+      tree: { mask: TREE.mask, cnt: tm.cnt, FT: +tm.FT.toFixed(4), MD: +tm.MD.toFixed(4), nBridge: tm.nBridge, comps: tm.comps, connected: tm.comps === 1, frontier: !!treeFrontierPoint(TREE.mask) },
+      web: { chip: WEB.chip, net: WEB_NETS[WEB.chip].id, trial: WEB.trial, seed: WEB.seed, removed: WEB.removed, broken: WEB.broken, comps: WEB.comps, lastCount: WEB.lastCount, live: ls },
+      sound: AUDIO.describe(), frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      dom: { outMu: $('outMu').textContent, rgMu: $('rgMu').value, btnMazePlay: $('btnMazePlay').textContent, btnWebRemove: $('btnWebRemove').textContent }
+    };
+  },
+  chk: { maze: mazeChk, flow: flowChk, tree: treeChk, web: webChk },
+  util: {
+    makeRng: makeRng, shortestPaths: shortestPaths, pathTo: pathTo, metricsOf: metricsOf, compsOf: compsOf, bridgesOf: bridgesOf,
+    ELEN: ELEN, EDGE: EDGE, CITY: CITY, GEDGE: GEDGE, GRID_ALL: GRID_ALL, WEB_STATS: WEB_STATS, WEB_NETS: WEB_NETS,
+    webCountFromIdx: webCountFromIdx, mazeSim: mazeSim, flowSimAll: flowSimAll, flowSimOne: flowSimOne, aliveOfD: aliveOfD
+  },
+  set: {
+    mazePair: function (s, t, runNow) { MAZE.picking = 0; mazeSetPair(s, t, runNow !== false); MAZE.uiSig = ''; refresh(); },
+    flowMu: function (mu) { FLOW.uiTick = 0; flowSetMu(mu, true); refresh(); },
+    flowMode: function (mode) { FLOW.uiTick = 0; flowSetMode(mode, true); refresh(); },
+    treeMask: function (mask) { TREE.mask = mask & 4095; refresh(); },
+    webChip: function (i) { webSetChip(i); refresh(); }
+  }
+};
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  /* 기본 상태 — MAZE: 0→7을 4,000걸음 안에 수렴까지 / FLOW: μ 1.5를 4,000걸음 / TREE: FRONTIER 9 / WEB: μ 1.5 */
+  mazeComputeShortest(); mazeReset(false); mazeRunSync(MAZE_BUDGET); MAZE.uiSig = '';
+  flowRestart(true);
+  webSetChip(2);
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+
+})();
+</script>
+</body>
+</html>
