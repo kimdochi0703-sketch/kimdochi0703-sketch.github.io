@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>69 · 문턱의 거울 — 대우, 교차, 프랙탈, 원반 · The Mirror of the Threshold: Dual, Crossing, Fractal, Disk — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 69 · 문턱의 거울 — 대우, 교차, 프랙탈, 원반 (The Mirror of the Threshold: Dual, Crossing, Fractal, Disk) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · DUAL(대우): 사각 격자 bond percolation에서 왼–오른 열린 가로지름 H(R)과 위–아래 닫힌 대우 가로지름 V*(R^h)은 정확히 하나만 일어난다 — 4,000설정에서 둘 다 0 · 둘 다 아님 0. (n+1)×n 직사각형 p=1/2 가로지름 빈도 n=8·16·32 → 0.5002·0.5032·0.5095 (정확히 1/2). ACT II · CROSS(교차): 여섯 크기 L=16…512의 R_L(p) 곡선이 p_c = 0.592746, R = 1/2 한 점에서 만난다 — 내 측정 p_c = 0.59265 ± 0.00012, ν = 1.3278(정확 4/3). 문턱 다섯: 사각 bond 1/2 · 삼각 site 1/2 · 삼각 bond 2 sin(π/18) = 0.347296 · 사각 site 0.592746 · 벌집 bond 0.652704. Cardy r=0.5·1·2 → 0.1756·0.5000·0.8244 vs 측정 0.1690·0.5040·0.8428. ACT III · FRACTAL(프랙탈): 임계의 가장 큰 덩어리 ⟨s_max⟩ ~ L^D_f, D_f = 1.8749(L 스케일)·1.886(R_g 빈 평균) vs 91/48 = 1.8958, τ_eff = 1.9719 vs 187/91 = 2.0549, β_eff = 0.1620 vs 5/36, γ_eff = 2.1734 vs 43/18. ACT IV · DISK(원반): 격자 없이 원반만 던져도 같은 문턱 — η_c = 1.1310 ± 0.0089 vs 1.12808737, φ_c = 0.6773 vs 0.67634831, W_c = 0.6884 ± 0.0035 vs 0.690473725. Canvas 2D 전용, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/mirror-of-the-threshold/">
+<meta property="og:title" content="69 · 문턱의 거울 — 대우, 교차, 프랙탈, 원반 · The Mirror of the Threshold: Dual, Crossing, Fractal, Disk — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="문턱은 두 쪽이 서로의 거울이 될 때 정해진다. DUAL: H(R) 과 V*(R^h), 4,000설정에서 둘 다 0 · 둘 다 아님 0. CROSS: 여섯 곡선이 (0.592746, 1/2) 한 점에서 만난다, ν = 1.3278. FRACTAL: D_f = 1.8749 · 1.886 vs 91/48. DISK: η_c = 1.1310 ± 0.0089 · W_c = 0.6884 vs 0.690473725.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/mirror-of-the-threshold/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/mirror-of-the-threshold/#page","url":"https://studio-ezy.com/imaginarium/mirror-of-the-threshold/","name":"69 · 문턱의 거울 — 대우, 교차, 프랙탈, 원반 · The Mirror of the Threshold: Dual, Crossing, Fractal, Disk — Imaginarium — Lee Ji Hwan","description":"Imaginarium 69 · The Mirror of the Threshold: Dual, Crossing, Fractal, Disk — an interactive work by Lee Ji Hwan. ACT I · DUAL: square-lattice bond percolation, the open left-right crossing H(R) and the closed top-bottom dual crossing V*(R^h) occur exactly one at a time (4,000 settings: both 0, neither 0); (n+1)xn rectangle at p=1/2 crosses with frequency 0.5002, 0.5032, 0.5095 for n=8,16,32. ACT II · CROSS: R_L(p) for L=16..512 meets at p_c = 0.592746, R = 1/2; measured p_c = 0.59265 +/- 0.00012, nu = 1.3278 (exact 4/3); threshold band: square bond 1/2, triangular site 1/2, triangular bond 2 sin(pi/18) = 0.347296, square site 0.592746, honeycomb bond 0.652704; Cardy r=0.5,1,2 -> 0.1756, 0.5000, 0.8244 vs measured 0.1690, 0.5040, 0.8428. ACT III · FRACTAL: largest cluster at p_c grows as L^D_f, D_f = 1.8749 (L fit), 1.886 (R_g log-bin) vs 91/48 = 1.8958; tau_eff = 1.9719 vs 187/91 = 2.0549; beta_eff = 0.1620 vs 5/36; gamma_eff = 2.1734 vs 43/18. ACT IV · DISK: overlapping unit disks without a lattice, eta_c = 1.1310 +/- 0.0089 vs 1.12808737, phi_c = 0.6773 vs 0.67634831, W_c = 0.6884 +/- 0.0035 vs 0.690473725. Canvas 2D only, no external requests, Web Audio synthesis (off by default).","inLanguage":["ko","en"],"isPartOf":{"@id":"https://studio-ezy.com/imaginarium/#page"},"about":{"@id":"https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 69 — 문턱의 거울 — 대우, 교차, 프랙탈, 원반
+   THE MIRROR OF THE THRESHOLD: DUAL, CROSS, FRACTAL, DISK
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="dual"] .blk[data-act="dual"],
+body[data-act="cross"] .blk[data-act="cross"],
+body[data-act="fractal"] .blk[data-act="fractal"],
+body[data-act="disk"] .blk[data-act="disk"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile7{ grid-template-columns:repeat(7, minmax(0,1fr)); }
+.seg.tile7 .tbtn{ font-size:8.2px; letter-spacing:.01em; padding:0 1px; }
+.seg.tile7 .tbtn span{ font-size:6.8px; }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+</style>
+<body data-act="dual">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">69</span></div>
+    <div class="sub">문턱의 거울 — 대우, 교차, 프랙탈, 원반 · THE MIRROR OF THE THRESHOLD: DUAL, CROSS, FRACTAL, DISK</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 69 — 문턱의 거울 · 대우, 교차, 프랙탈, 원반 · The Mirror of the Threshold — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · DUAL ══════════ -->
+    <div class="blk" data-act="dual">
+      <div class="kicker">ACT I · DUAL — 대우</div>
+      <h2 class="t">문턱은 두 쪽이 서로를 볼 때 정해진다<small>사각 격자 bond · H(R) 과 V*(R^h) 은 정확히 하나만</small></h2>
+      <p class="lede">왼쪽 판은 한 변 48의 사각 격자, 변마다 확률 <span class="mono">p</span> 로 열린다(bond). 왼쪽 변에서 오른쪽 변까지 <b>열린 변만으로</b> 가로지를 수 있으면 <span class="mono">H(R)</span> 이다. 오른쪽 판은 반 칸 어긋난 <b>대우 격자</b> <span class="mono">R^h</span> 로, 원본에서 <b>닫힌 변</b>이 대우에서는 열린 변이 된다. 위에서 아래까지 그 길이 있으면 <span class="mono">V*(R^h)</span> 다. 정사각 격자의 대우는 90도 돌린 자기 자신이므로, 어느 설정에서든 <b>둘이 함께 일어날 수 없고, 둘 다 없을 수도 없다</b>. <b>RESAMPLE</b> 로 새 설정을 뽑고, <b>VERIFY ×1000</b> 으로 그 사실을 셈으로 쌓는다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgP1">p — 열림 확률<b>0.00 – 1.00</b></label>
+          <input id="rgP1" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="p 열림 확률 (0–1)">
+          <output id="outP1" for="rgP1">0.50</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="dual:resample">RESAMPLE</button>
+          <button class="tbtn" type="button" data-act="dual:verify">VERIFY ×1000</button>
+          <button class="tbtn" type="button" data-act="dual:verifyReset">RESET COUNT</button>
+        </div>
+      </div>
+      <div class="ro" id="roDual" aria-live="off"></div>
+      <p class="cap">EXACTLY ONE. ALWAYS.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>대우 보조정리</b> — 어떤 설정에 대해서도 <span class="mono">H(R)</span> 과 <span class="mono">V*(R^h)</span> 가운데 정확히 하나가 일어난다. 열린 길이 없으면 왼쪽 경계에서 닿는 열린 덩어리의 바깥 울타리가 닫힌 변으로 위에서 아래까지 이어진다.</p>
+        <p><b>4,000설정 (R = 32×32, p ~ U(0.05, 0.95))</b> — H만 <span class="mono">2,032</span> · V*만 <span class="mono">1,968</span> · 둘 다 <span class="mono">0</span> · 둘 다 아님 <span class="mono">0</span>.</p>
+        <p><b>따름정리 — (n+1)×n 직사각형, p = 1/2</b> — 대우가 90도 돌린 자기 자신이므로 가로지름 확률은 모든 n 에서 정확히 <span class="mono">1/2</span> 이다. 4,000번(또는 2,000번) 뽑아 세었다: n=8 <span class="mono">0.50025 ± 0.0079</span> · n=16 <span class="mono">0.50325 ± 0.0079</span> · n=32 <span class="mono">0.5095 ± 0.0112</span>.</p>
+        <p><b>1/2 이 문턱인 까닭</b> — 자기쌍대는 출발점일 뿐이다. 해리스(1960)의 <span class="mono">θ(1/2) = 0</span> 과 케스텐(1980)의 <span class="mono">p &gt; 1/2 ⇒ θ(p) &gt; 0</span> 이 맞아떨어져 <span class="mono">p_c = 1/2</span> 이 됐다.</p>
+        <p><b>조작</b> — p 슬라이더는 열림 확률(0.01 눈금). 슬라이더를 움직이면 같은 시드로 판을 다시 뽑는다. RESAMPLE은 다음 시드로 새 설정을 뽑는다(판을 눌러도 같다). VERIFY ×1000 은 R=32×32, p ~ U(0.05, 0.95) 설정 1,000개를 더 만들어 <span class="mono">H만 · V*만 · 둘 다 · 둘 다 아님</span> 을 누적한다. RESET COUNT는 누적을 0으로 되돌린다.</p>
+        <p><b>소리</b> — 열린 길 <span class="mono">H(R)</span> 이 그어지면 220 Hz, 닫힌 대우 길 <span class="mono">V*(R^h)</span> 이 그어지면 같은 음의 낮은 옥타브 110 Hz. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · CROSS ══════════ -->
+    <div class="blk" data-act="cross">
+      <div class="kicker">ACT II · CROSS — 교차</div>
+      <h2 class="t">크기가 달라도 곡선들은 한 점에서 만난다<small>R_L(p) L=16·32·64·128·256·512 · p_c 0.592746 · R = 1/2</small></h2>
+      <p class="lede">한 변 <span class="mono">L</span> 의 판에서 위아래를 꿰뚫을 확률 <span class="mono">R_L(p)</span> 를 여섯 크기로 잰다. 작은 판에서는 문턱이 <span class="mono">p</span> 축 위로 번지고, <span class="mono">L</span> 이 커질수록 곡선은 가파르게 서며 <span class="mono">p_c = 0.592746…</span>, <span class="mono">R = 1/2</span> 한 점으로 모인다. 여섯 곡선이 만나는 자리가 곧 문턱이다. 아래 띠에는 다섯 문턱이 놓여 있다. <b>위로 선 눈금</b>은 사각 bond · 삼각 bond · 사각 site, <b>아래로 선 눈금</b>은 삼각 site · 벌집 bond다. 눈금을 대면 이름과 내 측정값이 나온다. <b>CARDY</b> 는 사각형의 비 <span class="mono">r</span> 만으로 교차 확률을 주는 카디 공식과 내 측정 세 점을 겹쳐 보여 준다.</p>
+      <div class="ctl">
+        <div class="seg tile7" role="group" aria-label="곡선 크기 L">
+          <button class="tbtn" type="button" data-act="cross:L" data-L="all" aria-pressed="true">ALL<span>여섯</span></button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="16" aria-pressed="false">16</button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="32" aria-pressed="false">32</button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="64" aria-pressed="false">64</button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="128" aria-pressed="false">128</button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="256" aria-pressed="false">256</button>
+          <button class="tbtn" type="button" data-act="cross:L" data-L="512" aria-pressed="false">512</button>
+        </div>
+        <div class="srow">
+          <label for="rgP2">p — 위치 표시<b>0.450 – 0.750</b></label>
+          <input id="rgP2" type="range" min="0.45" max="0.75" step="0.001" value="0.593" aria-label="p 위치 (0.45–0.75)">
+          <output id="outP2" for="rgP2">0.593</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="cross:cardy" id="btnCardy" aria-pressed="false">CARDY</button>
+        </div>
+      </div>
+      <div class="ro" id="roCross" aria-live="off"></div>
+      <p class="cap">DIFFERENT SIZES, ONE POINT.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>문턱 — 이 데이터</b> — 문턱 평균의 가중 평균(L ≥ 64, 9개 크기) <span class="mono">0.59265 ± 0.00012</span> vs 문헌 전사행렬 값 <span class="mono">0.59274605079210</span>(Jacobsen 2015). <span class="mono">p_half</span>(R=1/2 지점)를 <span class="mono">L^{−3/4}</span> 에 맞춘 절편 <span class="mono">0.59276</span>.</p>
+        <p><b>폭과 ν</b> — 문턱 분포의 폭 <span class="mono">W(L) ~ L^{−1/ν}</span>: L ≥ 16 → 1.3914 · L ≥ 32 → 1.3617 · L ≥ 64 → <span class="mono">1.3278</span> (정확 4/3 = 1.3333).</p>
+        <p><b>Cardy 공식</b> — 가로:세로가 r:1 인 사각형의 위–아래 교차 확률. r=0.5 <span class="mono">0.1756</span> vs 측정 <span class="mono">0.1690 ± 0.0053</span> · r=1 <span class="mono">0.5000</span> vs <span class="mono">0.5040 ± 0.0071</span> · r=2 <span class="mono">0.8244</span> vs <span class="mono">0.8428 ± 0.0051</span> (H=96, 5,000장). r=1의 1/2은 정확하고, Π(0.5) + Π(2) = 1 도 정확하다.</p>
+        <p><b>문턱 다섯 — 정확값과 내 측정 (L ≥ 64 가중 평균 · L^{−3/4} 외삽)</b><br>사각 bond: <span class="mono">1/2</span> · 0.49991 ± 0.00018 · 0.50003 ± 0.00040<br>삼각 site: <span class="mono">1/2</span> · 0.50025 ± 0.00023 · 0.50024 ± 0.00053<br>삼각 bond: <span class="mono">2 sin(π/18) = 0.347296</span> · 0.34708 ± 0.00015 · 0.34725 ± 0.00035<br>사각 site: <span class="mono">0.59274605079210</span> · 0.59265 ± 0.00012 · 0.59276<br>벌집 bond: <span class="mono">1 − 2 sin(π/18) = 0.652704</span> · 0.66004 ± 0.00019 · 0.65238 ± 0.00043</p>
+        <p><b>정확하다고 쓸 수 있는 것</b> — 사각 bond 1/2(케스텐 1980), 삼각 site 1/2, 삼각·벌집 bond 의 <span class="mono">2 sin(π/18)</span> 과 그 여각(위어만 1981), Cardy r=1 의 1/2. 사각 site 의 0.59274605… 는 전사행렬 수치값이고 닫힌 식은 모른다. 측정값의 외삽은 유한 크기 보정을 맞춘 것이다. 벌집 bond 는 L=512 에서도 0.65535 로 0.0026 어긋난다 — 외삽이 있어야 0.652704 에 닿는다.</p>
+        <p><b>조작</b> — L 칩은 곡선 하나만 강조한다(ALL 은 여섯). p 슬라이더(0.001 눈금)는 곡선 위에 세로 표시와 점을 놓는다. 그림을 누르면 그 자리의 p 로 옮겨 간다. 띠의 눈금 위에 마우스를 대거나 눌러(터치) 이름과 내 측정값을 부른다. CARDY 토글은 안쪽 왼편에 카디 곡선과 측정 세 점을 그린다.</p>
+        <p><b>소리</b> — p 가 p_c 를 지날 때 두 음(220 Hz 와 329.6 Hz)이 하나로 합쳐진다. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · FRACTAL ══════════ -->
+    <div class="blk" data-act="fractal">
+      <div class="kicker">ACT III · FRACTAL — 프랙탈</div>
+      <h2 class="t">임계에서 판은 프랙탈이다<small>p_c 의 128×128 · 가장 큰 덩어리 · n_s(s) ~ s^{−τ}</small></h2>
+      <p class="lede">문턱 <span class="mono">p_c = 0.59274605…</span> 에서 판을 뽑으면, 가장 큰 덩어리는 판을 다 채우지도 못하고 흩어지지도 않은 <b>프랙탈</b>이다. <span class="mono">⟨s_max⟩ ~ L^{D_f}</span>, 정확값 <span class="mono">D_f = 91/48 = 1.8958</span>. 나는 크기 스케일에서 <span class="mono">1.8749</span>, 회전 반지름 로그 빈 평균에서 <span class="mono">1.886</span> 을 얻었다. 아래는 <span class="mono">L=1024</span> 의 덩어리 수 분포 <span class="mono">n_s(s)</span> 13점과 정확한 기울기 <span class="mono">τ = 187/91 = 2.0549</span> 의 직선이다. 위쪽 빈의 점들이 직선 <b>아래</b>로 떨어지는 것이 유한 크기 절단이고, 그래서 내 유효 기울기는 <span class="mono">1.9719</span> 로 낮게 나온다. <b>SAMPLE</b> 은 <span class="mono">p_c</span> 에서 새 판을 뽑는다.</p>
+      <div class="ctl">
+        <div class="seg tile4" role="group" aria-label="판독 크기 L">
+          <button class="tbtn" type="button" data-act="frac:L" data-L="128" aria-pressed="false">128</button>
+          <button class="tbtn" type="button" data-act="frac:L" data-L="256" aria-pressed="false">256</button>
+          <button class="tbtn" type="button" data-act="frac:L" data-L="512" aria-pressed="false">512</button>
+          <button class="tbtn" type="button" data-act="frac:L" data-L="1024" aria-pressed="true">1024</button>
+        </div>
+        <div class="srow">
+          <label for="rgP3">p — θ(p) 위치<b>0.550 – 0.740</b></label>
+          <input id="rgP3" type="range" min="0.55" max="0.74" step="0.001" value="0.593" aria-label="p θ(p) 위치 (0.55–0.74)">
+          <output id="outP3" for="rgP3">0.593</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="frac:sample">SAMPLE</button>
+        </div>
+      </div>
+      <div class="ro" id="roFrac" aria-live="off"></div>
+      <p class="cap">AT THE THRESHOLD, IT IS A FRACTAL.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>지수 표 — 정확값(2차원 보편성 부류)과 내 측정</b><br>D_f <span class="mono">91/48 = 1.8958</span> — L 스케일 <span class="mono">1.8749</span> (L ≥ 96) · R_g 빈 평균 <span class="mono">1.886</span><br>τ <span class="mono">187/91 = 2.0549</span> — L=1024, 창 [8, 1024] <span class="mono">1.9719</span><br>β <span class="mono">5/36 = 0.1389</span> — L=1024, 창 [0.61, 0.68] <span class="mono">0.1620</span><br>γ <span class="mono">43/18 = 2.3889</span> — L=1024, 창 [0.48, 0.56] <span class="mono">2.1734</span><br>ν <span class="mono">4/3 = 1.3333</span> — <span class="mono">1.3278</span></p>
+        <p><b>⟨s_max(p_c)⟩</b> — L=32 321.12 · 48 675.03 · 64 1,167.77 · 96 2,534.18 · 128 4,334.93 · 192 9,230.74 · 256 15,808.68 · 512 57,995.45 · 1024 214,646.40. <span class="mono">⟨s_max⟩ / L^{91/48}</span> 는 0.450 → 0.421 로 매우 천천히 내려간다.</p>
+        <p><b>L 에 따른 유효 지수</b><br>L=128: β 0.2595 · γ 1.5848 · τ 1.8001 · ⟨s_max⟩ 4,334.93<br>L=256: β 0.2035 · γ 1.9058 · τ 1.8793 · ⟨s_max⟩ 15,808.68<br>L=512: β 0.1736 · γ 2.0643 · τ 1.9351 · ⟨s_max⟩ 57,995.45<br>L=1024: β 0.1620 · γ 2.1734 · τ 1.9719 · ⟨s_max⟩ 214,646.40<br>β·γ·τ 의 유효값은 L 과 함께 정확값으로 다가가고, 정확값과의 차이는 “유한한 판이 아직 임계에 닿지 못했다”이다.</p>
+        <p><b>θ(p) 슬라이더</b> — L=1024 의 <span class="mono">θ(p) = ⟨s_max⟩/N</span> 표: p 0.55 0.0026 · 0.58 0.0268 · 0.59 0.1508 · 0.60 0.4291 · 0.61 0.5076 · 0.62 0.5489 · 0.64 0.5979 · 0.66 0.6329 · 0.70 0.6878 · 0.74 0.7343. 0.59에서 0.60 사이 0.01 에서 0.15 → 0.43 으로 뛴다.</p>
+        <p><b>n_s(s) 13점</b> — L=1024, 8장, 비율 2 로그 빈. s = 1 → 4096, log₁₀ n_s = −1.635 → −8.773. s=1 의 칸당 개수는 <span class="mono">p(1−p)⁴ = 1.63e−2</span> 와 맞는다(밀도 × Δs 0.707 = 1.64e−2). 정확 기울기 τ 직선은 s=4 점에서 s=1000까지 긋는다.</p>
+        <p><b>조작</b> — L 칩은 판독값만 그 크기의 측정값으로 바꾼다(그림의 판은 늘 128×128). SAMPLE 은 다음 시드로 p_c 의 새 판을 뽑아 가장 큰 덩어리를 상아로 칠한다(판을 눌러도 같다). θ 슬라이더는 위 띠의 θ(p) 곡선 위에 표시를 옮긴다.</p>
+        <p><b>소리</b> — SAMPLE 마다 <span class="mono">s_max</span> 에 따라 <span class="mono">110 · 2^{log₂(s_max)/8}</span> Hz 의 단음. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · DISK ══════════ -->
+    <div class="blk" data-act="disk">
+      <div class="kicker">ACT IV · DISK — 원반</div>
+      <h2 class="t">격자를 지워도 문턱은 남는다<small>S = 48 주기 상자 · η = ρπr² · 감쌈 W(S, η)</small></h2>
+      <p class="lede">격자를 버리고 평면에 밀도 <span class="mono">ρ</span> 의 포아송 점을 뿌려 반지름 1인 <b>원반</b>을 그리고 겹치면(중심 거리 2 이하) 잇는다. 조절 변수는 <span class="mono">η = ρπr²</span>, 원반이 덮는 면적 분율은 <span class="mono">φ = 1 − e^{−η}</span> 다. 상자를 한 바퀴 감는 덩어리가 생기면 <b>WRAPPED</b> 이고, 그 확률 <span class="mono">W(S, η)</span> 는 크기마다 다른 곡선을 그리다가 <span class="mono">η_c</span> 부근에서 만난다. 내 측정 <span class="mono">η_c = 1.1310 ± 0.0089</span> vs 문헌 <span class="mono">1.12808737</span>, <span class="mono">φ_c = 0.6773</span> vs <span class="mono">0.67634831</span>. 문헌 임계에서의 감쌈 확률 <span class="mono">W_c = 0.6884 ± 0.0035</span> 는 격자 사각 site 의 보편값 <span class="mono">0.690473725</span> 과 0.006 안에서 맞는다. <b>WRAP ×200</b> 은 지금 η 에서 200장을 더 뽑아 감쌈 빈도를 쌓는다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgP4">η — 채움 인자<b>0.800 – 1.400</b></label>
+          <input id="rgP4" type="range" min="0.8" max="1.4" step="0.002" value="1.128" aria-label="η 채움 인자 (0.8–1.4)">
+          <output id="outP4" for="rgP4">1.128</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="disk:resample">RESAMPLE</button>
+          <button class="tbtn" type="button" data-act="disk:wrap">WRAP ×200</button>
+          <button class="tbtn" type="button" data-act="disk:wrapReset">RESET COUNT</button>
+        </div>
+      </div>
+      <div class="ro" id="roDisk" aria-live="off"></div>
+      <p class="cap">NO LATTICE, SAME THRESHOLD.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>감쌈 확률 W(S, η) — 계산 4의 표</b> (η 1.00 → 1.28, S 16·24·32·48)<br>1.00: 0.4411 · 0.3552 · 0.2777 · 0.1740<br>1.04: 0.5184 · 0.4610 · 0.4193 · 0.3253<br>1.08: 0.5913 · 0.5712 · 0.5467 · 0.4760<br>1.10: 0.6441 · 0.6284 · 0.6060 · 0.5947<br>1.12: 0.6779 · 0.6672 · 0.6587 · 0.6640<br>1.14: 0.7129 · 0.7154 · 0.7097 · 0.7420<br>1.16: 0.7338 · 0.7526 · 0.7840 · 0.7993<br>1.20: 0.8004 · 0.8392 · 0.8580 · 0.9053<br>1.24: 0.8521 · 0.8918 · 0.9137 · 0.9613<br>1.28: 0.8906 · 0.9264 · 0.9543 · 0.9833<br>η_c 아래에서는 S 가 커질수록 W 가 작아지고(1.00: 0.441→0.174), 위에서는 커진다(1.20: 0.800→0.905).</p>
+        <p><b>교차점</b> — S 16·24: η* 1.1362 (W 0.7062) · 24·32: 1.1431 (0.7211) · 32·48: 1.1136 (0.6418). 평균 <span class="mono">η_c = 1.1310 ± 0.0089</span>. 세 번째는 표본 1,500장의 잡음으로 0.02쯤 아래로 튄 것이다.</p>
+        <p><b>문헌</b> — 메르텐스–무어 2012: <span class="mono">η_c = 1.12808737(6)</span>, <span class="mono">φ_c = 1 − e^{−η_c} = 0.67634831(2)</span>, 경계 1.127 ≤ η_c ≤ 1.12875. 문헌 η_c 에서 각 크기의 감쌈 확률을 보간하면 S=16 0.6920 · 24 0.6867 · 32 0.6793 · 48 0.6955 → 평균 <span class="mono">W_c = 0.6884 ± 0.0035</span>. 격자 사각 site 주기 상자의 보편 감쌈 값(핀슨) <span class="mono">0.690473725</span>.</p>
+        <p><b>조작</b> — η 슬라이더(0.002 눈금)는 새 판을 뽑는다. RESAMPLE 은 다음 시드로 새 배치(판을 눌러도 같다). WRAP ×200 은 현재 η 에서 200장을 뽑아 감쌈 빈도를 쌓는다(η 를 옮기면 누적이 0으로 돌아간다). 소리가 켜져 있으면 감쌀 때마다 음이 한 칸씩 올라 한 옥타브를 이루면 종소리가 난다.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="dual" aria-selected="true"><b>I</b><span class="tn">DUAL</span><span class="tk">대우</span></button>
+  <button class="tab" type="button" role="tab" data-act="cross" aria-selected="false"><b>II</b><span class="tn">CROSS</span><span class="tk">교차</span></button>
+  <button class="tab" type="button" role="tab" data-act="fractal" aria-selected="false"><b>III</b><span class="tn">FRACTAL</span><span class="tk">프랙탈</span></button>
+  <button class="tab" type="button" role="tab" data-act="disk" aria-selected="false"><b>IV</b><span class="tn">DISK</span><span class="tk">원반</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ═══════════ EMBEDDED DATA — STUDY 23 실측 (2026-12-31) ═══════════ */
+const DATA = {"cardy":[[0.25,0.0216],[0.2679,0.0286],[0.2872,0.0372],[0.3078,0.0475],[0.3299,0.0596],[0.3536,0.0738],[0.3789,0.09],[0.4061,0.1082],[0.4353,0.1286],[0.4665,0.1511],[0.5,0.1756],[0.5359,0.2021],[0.5743,0.2303],[0.6156,0.2603],[0.6598,0.2917],[0.7071,0.3244],[0.7579,0.3581],[0.8123,0.3928],[0.8706,0.4282],[0.933,0.464],[1.0,0.5],[1.0718,0.536],[1.1487,0.5718],[1.2311,0.6072],[1.3195,0.6419],[1.4142,0.6756],[1.5157,0.7083],[1.6245,0.7397],[1.7411,0.7697],[1.8661,0.7979],[2.0,0.8244],[2.1435,0.8489],[2.2974,0.8714],[2.4623,0.8918],[2.639,0.91],[2.8284,0.9262],[3.0314,0.9404],[3.249,0.9525],[3.4822,0.9628],[3.7321,0.9714],[4.0,0.9784]],"cardyMeas":[[0.5,0.169,0.0053,0.1756],[1.0,0.504,0.0071,0.5],[2.0,0.8428,0.0051,0.8244]],"curves":{"16":[[113.3,400.0],[128.0,394.2],[142.7,384.0],[157.3,374.7],[172.0,360.3],[186.7,347.8],[201.3,328.1],[216.0,311.6],[230.7,285.4],[245.3,255.6],[260.0,236.3],[274.7,207.8],[289.3,189.5],[304.0,164.2],[318.7,148.5],[333.3,131.3],[348.0,120.9],[362.7,109.1],[377.3,99.0],[392.0,94.0],[406.7,88.4]],"32":[[113.3,417.7],[128.0,415.6],[142.7,411.2],[157.3,405.7],[172.0,395.7],[186.7,378.8],[201.3,358.8],[216.0,331.6],[230.7,296.6],[245.3,254.7],[260.0,219.1],[274.7,181.6],[289.3,149.6],[304.0,122.3],[318.7,107.1],[333.3,96.4],[348.0,89.3],[362.7,84.6],[377.3,82.5],[392.0,81.2],[406.7,80.4]],"64":[[113.3,419.9],[128.0,419.8],[142.7,419.7],[157.3,418.5],[172.0,415.8],[186.7,410.4],[201.3,397.8],[216.0,369.7],[230.7,322.9],[245.3,265.5],[260.0,204.1],[274.7,151.5],[289.3,116.5],[304.0,95.1],[318.7,85.0],[333.3,81.1],[348.0,80.1],[362.7,80.0],[377.3,80.0],[392.0,80.0],[406.7,80.0]],"128":[[113.3,420.0],[128.0,420.0],[142.7,420.0],[157.3,420.0],[172.0,420.0],[186.7,419.3],[201.3,416.1],[216.0,405.3],[230.7,360.4],[245.3,275.8],[260.0,177.0],[274.7,112.4],[289.3,86.6],[304.0,81.4],[318.7,80.0],[333.3,80.0],[348.0,80.0],[362.7,80.0],[377.3,80.0],[392.0,80.0],[406.7,80.0]],"256":[[113.3,420.0],[128.0,420.0],[142.7,420.0],[157.3,420.0],[172.0,420.0],[186.7,420.0],[201.3,420.0],[216.0,418.9],[230.7,397.9],[245.3,297.6],[260.0,139.5],[274.7,85.1],[289.3,80.0],[304.0,80.0],[318.7,80.0],[333.3,80.0],[348.0,80.0],[362.7,80.0],[377.3,80.0],[392.0,80.0],[406.7,80.0]],"512":[[113.3,420.0],[128.0,420.0],[142.7,420.0],[157.3,420.0],[172.0,420.0],[186.7,420.0],[201.3,420.0],[216.0,420.0],[230.7,418.3],[245.3,331.6],[260.0,90.2],[274.7,80.0],[289.3,80.0],[304.0,80.0],[318.7,80.0],[333.3,80.0],[348.0,80.0],[362.7,80.0],[377.3,80.0],[392.0,80.0],[406.7,80.0]]},"xpc":249.361,"yhalf":250.0,"ns":{"s":[1,2,4,8,16,32,64,128,256,512,1024,2048,4096],"log10ns":[-1.635,-2.64,-2.858,-3.422,-4.023,-4.584,-5.169,-5.786,-6.367,-6.959,-7.596,-8.116,-8.773]},"theta":{"p":[0.55,0.58,0.59,0.6,0.61,0.62,0.64,0.66,0.7,0.74],"theta":[0.0026,0.0268,0.1508,0.4291,0.5076,0.5489,0.5979,0.6329,0.6878,0.7343]},"diskCurves":{"16":[[84.0,609.7],[106.0,599.6],[128.0,590.4],[150.0,580.1],[172.0,572.2],[194.0,559.0],[216.0,550.5],[238.0,541.8],[260.0,536.6],[282.0,526.4],[304.0,519.9],[326.0,516.2],[348.0,507.0],[370.0,503.1],[392.0,497.3]],"24":[[84.0,631.2],[106.0,617.4],[128.0,604.8],[150.0,590.6],[172.0,577.2],[194.0,562.9],[216.0,553.2],[238.0,541.1],[260.0,531.9],[282.0,522.2],[304.0,510.2],[326.0,503.4],[348.0,497.0],[370.0,492.2],[392.0,488.4]],"32":[[84.0,650.6],[106.0,636.3],[128.0,615.2],[150.0,603.6],[172.0,583.3],[194.0,568.5],[216.0,555.3],[238.0,542.6],[260.0,524.0],[282.0,515.8],[304.0,505.5],[326.0,498.0],[348.0,491.6],[370.0,486.1],[392.0,481.4]],"48":[[84.0,676.5],[106.0,662.0],[128.0,638.7],[150.0,617.0],[172.0,601.0],[194.0,571.3],[216.0,554.0],[238.0,534.5],[260.0,520.2],[282.0,504.8],[304.0,493.7],[326.0,486.5],[348.0,479.7],[370.0,478.2],[392.0,474.2]]},"xetac":224.896,"ywc":547.903,"act3":{"dfL":1.8749,"dfRg":1.886,"dfRgFit":1.7718,"tau":{"128":1.8001,"256":1.8793,"512":1.9351,"1024":1.9719},"beta":{"128":0.2595,"256":0.2035,"512":0.1736,"1024":0.162},"gamma":{"128":1.5848,"256":1.9058,"512":2.0643,"1024":2.1734},"smax":{"128":4334.93,"256":15808.68,"512":57995.45,"1024":214646.4}},"duality":{"8":[0.50025,0.0079057],"16":[0.50325,0.0079057],"32":[0.5095,0.0111803]}};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 69 — 문턱의 거울 — 대우, 교차, 프랙탈, 원반
+   THE MIRROR OF THE THRESHOLD: DUAL, CROSSING, FRACTAL, DISK
+   ACT I  · DUAL    — 사각 bond · H(R) 과 V*(R^h) 은 정확히 하나만 · 1/2 은 거울에서
+   ACT II · CROSS   — R_L(p) L 16→512 · 한 점 (0.592746, 1/2) · 문턱 다섯 · Cardy
+   ACT III· FRACTAL — p_c 의 가장 큰 덩어리 · D_f 91/48 · n_s ~ s^{−187/91}
+   ACT IV · DISK    — 격자 없는 원반 · η 1.12808737 · φ 0.67634831 · W_c 0.690473725
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', IVORY = '#F3ECDD', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const IVY_A = a => 'rgba(243,236,221,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const sup = n => String(n).split('').map(c => ({ '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻', '+': '' })[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function rect(g, x, y, w, h, st, lw) { g.strokeStyle = st; g.lineWidth = lw || 1; g.strokeRect(x + 0.5, y + 0.5, w, h); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txt(g, right, 494, 31, '500 8.2px ' + MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+function poly(g, pts, st, w, close) {
+  if (!pts || pts.length < 2) return;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  if (close) g.closePath();
+  g.strokeStyle = st; g.lineWidth = w || 1; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+}
+
+/* 오프스크린 이미지 */
+function mkImg(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h || w;
+  const g = c.getContext('2d');
+  return { c: c, g: g, img: g.createImageData(w, h || w) };
+}
+function blit(g, im, x, y, w, h) {
+  const was = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(im.c, x, y, w, h);
+  g.imageSmoothingEnabled = was;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACT I · DUAL — 대우 (사각 격자 bond, H(R) ⊕ V*(R^h) = 1)
+   ═══════════════════════════════════════════════════════════════════ */
+const DU_L = 48;
+const DU_NH = (DU_L + 1) * DU_L;          /* 가로 변: h(y,x) = y*L + x, y = 0..L, x = 0..L−1 */
+const DU_NV = DU_L * (DU_L + 1);          /* 세로 변: v(y,x) = y*(L+1) + x, y = 0..L−1, x = 0..L */
+const DU_E = DU_NH + DU_NV;               /* 4,704 변 */
+const DU_SEED = 69001;
+
+const DU = {
+  p: 0.5, resamples: 0, bonds: new Uint8Array(DU_E), open: 0,
+  hCross: false, vCross: false, hPath: null, vPath: null,
+  verif: { n: 0, onlyH: 0, onlyV: 0, both: 0, neither: 0 },
+  vrng: null, vbonds: null
+};
+
+/* 정점 (0..W)×(0..H) 의 직사각형 R — 왼–오른 열린 가로지름 H(R) (calc3.crossing_HR 와 같은 규약) */
+function crossingHR(bonds, W, H, wantPath) {
+  const VW = W + 1, nv = VW * (H + 1);
+  const parent = new Int32Array(nv), rank = new Uint8Array(nv);
+  for (let i = 0; i < nv; i++) parent[i] = i;
+  function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+  function union(a, b) {
+    const ra = find(a), rb = find(b); if (ra === rb) return;
+    if (rank[ra] < rank[rb]) parent[ra] = rb;
+    else { parent[rb] = ra; if (rank[ra] === rank[rb]) rank[ra]++; }
+  }
+  const nh = (H + 1) * W;
+  for (let y = 0; y <= H; y++) for (let x = 0; x < W; x++) if (bonds[y * W + x]) union(y * VW + x, y * VW + x + 1);
+  for (let y = 0; y < H; y++) for (let x = 0; x <= W; x++) if (bonds[nh + y * VW + x]) union(y * VW + x, (y + 1) * VW + x);
+  let start = -1, goal = -1;
+  for (let y = 0; y <= H && start < 0; y++) {
+    const ra = find(y * VW);
+    for (let y2 = 0; y2 <= H; y2++) if (find(y2 * VW + W) === ra) { start = y * VW; goal = y2 * VW + W; break; }
+  }
+  if (start < 0) return { cross: false, path: null };
+  if (!wantPath) return { cross: true, path: null };
+  const prev = new Int32Array(nv).fill(-1); prev[start] = start;
+  const q = new Int32Array(nv); let qh = 0, qt = 0; q[qt++] = start;
+  while (qh < qt) {
+    const cur = q[qh++]; if (cur === goal) break;
+    const y = (cur / VW) | 0, x = cur - y * VW;
+    if (x < W && bonds[y * W + x]) { const n = cur + 1; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    if (x > 0 && bonds[y * W + x - 1]) { const n = cur - 1; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    if (y < H && bonds[nh + y * VW + x]) { const n = cur + VW; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    if (y > 0 && bonds[nh + (y - 1) * VW + x]) { const n = cur - VW; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+  }
+  if (prev[goal] < 0) return { cross: true, path: null };
+  const path = [];
+  for (let k = goal; ; k = prev[k]) { const y = (k / VW) | 0, x = k - y * VW; path.push([x, y]); if (k === start) break; }
+  path.reverse();
+  return { cross: true, path: path };
+}
+
+/* 대우 직사각형 R^h — 위–아래 닫힌 세로지름 V*(R^h) (calc3.crossing_Vstar 와 같은 규약)
+   대우 정점 D[i,j]: x = i+0.5 (i=0..W−1), y = j−0.5 (j=0..H+1) → W × (H+2) 정점 */
+function crossingVstar(bonds, W, H, wantPath) {
+  const nD = W * (H + 2);
+  const parent = new Int32Array(nD), rank = new Uint8Array(nD);
+  for (let i = 0; i < nD; i++) parent[i] = i;
+  function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+  function union(a, b) {
+    const ra = find(a), rb = find(b); if (ra === rb) return;
+    if (rank[ra] < rank[rb]) parent[ra] = rb;
+    else { parent[rb] = ra; if (rank[ra] === rank[rb]) rank[ra]++; }
+  }
+  const nh = (H + 1) * W;
+  const Did = (i, j) => j * W + i;
+  for (let j = 0; j <= H; j++) for (let i = 0; i < W; i++) if (!bonds[j * W + i]) union(Did(i, j), Did(i, j + 1));
+  for (let j = 1; j <= H; j++) for (let i = 0; i < W - 1; i++) if (!bonds[nh + (j - 1) * (W + 1) + (i + 1)]) union(Did(i, j), Did(i + 1, j));
+  let start = -1, goal = -1;
+  for (let i = 0; i < W && start < 0; i++) {
+    const ra = find(Did(i, 0));
+    for (let i2 = 0; i2 < W; i2++) if (find(Did(i2, H + 1)) === ra) { start = Did(i, 0); goal = Did(i2, H + 1); break; }
+  }
+  if (start < 0) return { cross: false, path: null };
+  if (!wantPath) return { cross: true, path: null };
+  const prev = new Int32Array(nD).fill(-1); prev[start] = start;
+  const q = new Int32Array(nD); let qh = 0, qt = 0; q[qt++] = start;
+  while (qh < qt) {
+    const cur = q[qh++]; if (cur === goal) break;
+    const j = (cur / W) | 0, i = cur - j * W;
+    if (j > 0 && !bonds[(j - 1) * W + i]) { const n = cur - W; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    if (j < H + 1 && !bonds[j * W + i]) { const n = cur + W; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    if (j >= 1 && j <= H) {
+      if (i > 0 && !bonds[nh + (j - 1) * (W + 1) + i]) { const n = cur - 1; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+      if (i < W - 1 && !bonds[nh + (j - 1) * (W + 1) + (i + 1)]) { const n = cur + 1; if (prev[n] < 0) { prev[n] = cur; q[qt++] = n; } }
+    }
+  }
+  if (prev[goal] < 0) return { cross: true, path: null };
+  const path = [];
+  for (let k = goal; ; k = prev[k]) { const j = (k / W) | 0, i = k - j * W; path.push([i, j]); if (k === start) break; }
+  path.reverse();
+  return { cross: true, path: path };
+}
+
+function duSample() {
+  const rng = makeRng(DU_SEED + DU.resamples);
+  const b = DU.bonds;
+  let oc = 0;
+  for (let k = 0; k < DU_E; k++) { const on = rng() < DU.p ? 1 : 0; b[k] = on; oc += on; }
+  DU.open = oc;
+  const hr = crossingHR(b, DU_L, DU_L, true);
+  const vr = crossingVstar(b, DU_L, DU_L, true);
+  DU.hCross = hr.cross; DU.vCross = vr.cross;
+  DU.hPath = hr.path; DU.vPath = vr.path;
+  if (AUDIO.isOn()) AUDIO.dualTone(DU.hCross);
+}
+
+function duResample() { DU.resamples++; duSample(); }
+
+/* VERIFY ×N — R = 32×32, p ~ U(0.05, 0.95) 설정을 더 만든다 */
+function duVerify(count) {
+  if (!DU.vrng) { DU.vrng = makeRng(69259); DU.vbonds = new Uint8Array(33 * 32 + 32 * 33); }
+  const W = 32, H = 32, E = 33 * 32 + 32 * 33, b = DU.vbonds, rng = DU.vrng;
+  for (let t = 0; t < count; t++) {
+    const p = 0.05 + 0.90 * rng();
+    for (let k = 0; k < E; k++) b[k] = rng() < p ? 1 : 0;
+    const h = crossingHR(b, W, H, false).cross;
+    const v = crossingVstar(b, W, H, false).cross;
+    if (h && v) DU.verif.both++;
+    else if (!h && !v) DU.verif.neither++;
+    else if (h) DU.verif.onlyH++;
+    else DU.verif.onlyV++;
+    DU.verif.n++;
+  }
+}
+function duVerifyReset() { DU.verif = { n: 0, onlyH: 0, onlyV: 0, both: 0, neither: 0 }; }
+
+/* 독립 검증 — 문헌·노트와 같은 설정 수(4,000 + 직사각형)를 브라우저에서 다시 센다 */
+function chkDualDuality() {
+  const out = { n: 4000, both: 0, neither: 0, onlyH: 0, onlyV: 0, rect: {} };
+  const rng = makeRng(26006);
+  const W = 32, H = 32, E = 33 * 32 + 32 * 33, b = new Uint8Array(E);
+  for (let t = 0; t < 4000; t++) {
+    const p = 0.05 + 0.90 * rng();
+    for (let k = 0; k < E; k++) b[k] = rng() < p ? 1 : 0;
+    const h = crossingHR(b, W, H, false).cross, v = crossingVstar(b, W, H, false).cross;
+    if (h && v) out.both++; else if (!h && !v) out.neither++; else if (h) out.onlyH++; else out.onlyV++;
+  }
+  const ns = [8, 16, 32];
+  for (let a = 0; a < 3; a++) {
+    const n = ns[a], Wp = n + 1, Hp = n, E2 = (Hp + 1) * Wp + Hp * (Wp + 1), bb = new Uint8Array(E2);
+    const N = n <= 16 ? 4000 : 2000; let cnt = 0;
+    for (let t = 0; t < N; t++) {
+      for (let k = 0; k < E2; k++) bb[k] = rng() < 0.5 ? 1 : 0;
+      if (crossingHR(bb, Wp, Hp, false).cross) cnt++;
+    }
+    out.rect[n] = { frac: cnt / N, se: Math.sqrt(0.25 / N), n: N };
+  }
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACT II · CROSS — 교차 (R_L(p) 여섯 곡선, 문턱 다섯, Cardy)
+   ═══════════════════════════════════════════════════════════════════ */
+const CR = { sel: 'all', p: 0.593, cardy: false, hover: null, lastP: 0.593 };
+const CR_LS = [16, 32, 64, 128, 256, 512];
+const PC_SITE = 0.59274605079210;
+
+/* 문턱 다섯 — dir +1 = 위로 선 눈금, −1 = 아래로 선 눈금 */
+const CR_TICKS = [
+  { key: 'sqb', v: 0.5, dir: 1, label: '1/2', name: '사각 bond', exact: '1/2 = 0.5 (케스텐 1980)',
+    meas: '0.49991 ± 0.00018', note: 'L≥64 가중 평균 · L^{−3/4} 외삽 0.50003 ± 0.00040' },
+  { key: 'tri', v: 0.5, dir: -1, label: '1/2', name: '삼각 site', exact: '1/2 = 0.5',
+    meas: '0.50025 ± 0.00023', note: 'L≥64 가중 평균 · 외삽 0.50024 ± 0.00053' },
+  { key: 'trib', v: 0.347296, dir: 1, label: '0.347296', name: '삼각 bond', exact: '2 sin(π/18) = 0.347296 (위어만 1981)',
+    meas: '0.34708 ± 0.00015', note: 'L≥64 가중 평균 · 외삽 0.34725 ± 0.00035' },
+  { key: 'sqs', v: PC_SITE, dir: 1, label: '0.592746', name: '사각 site', exact: '0.59274605079210 (Jacobsen 2015 · 전사행렬)',
+    meas: '0.59265 ± 0.00012', note: 'L≥64 가중 평균 · p_half 맞춤 0.59276' },
+  { key: 'hexb', v: 0.652704, dir: -1, label: '0.652704', name: '벌집 bond', exact: '1 − 2 sin(π/18) = 0.652704 (위어만 1981)',
+    meas: '0.66004 ± 0.00019', note: 'L≥64 가중 평균 · 외삽 0.65238 ± 0.00043' }
+];
+
+/* 패널 좌표 (520×760 무대) */
+const CR_X0 = 40, CR_X1 = 480, CR_YT = 80, CR_YB = 420;
+const crX = p => CR_X0 + (CR_X1 - CR_X0) * (p - 0.45) / 0.30;
+const crBX = v => CR_X0 + (CR_X1 - CR_X0) * v;   /* 문턱 띠 — 0 → 1 */
+const crY = R => CR_YB - (CR_YB - CR_YT) * R;
+
+/* R_L(p) — 곡선 값은 0.50 … 0.70 (0.01 간격 21점) */
+function crossR(L, p) {
+  const c = DATA.curves[String(L)];
+  const t = (p - 0.50) / 0.01;
+  if (t <= 0) return (CR_YB - c[0][1]) / (CR_YB - CR_YT);
+  if (t >= 20) return (CR_YB - c[20][1]) / (CR_YB - CR_YT);
+  const i = Math.floor(t), f = t - i;
+  const y = c[i][1] + (c[i + 1][1] - c[i][1]) * f;
+  return (CR_YB - y) / (CR_YB - CR_YT);
+}
+function crossCurveVisible(L) { return CR.sel === 'all' || CR.sel === L; }
+/* 곡선이 R = 0.5 를 지나는 p (0.01 격자 사이 선형 보간) */
+function crossPAtHalf(L) {
+  const c = DATA.curves[String(L)];
+  for (let i = 0; i < c.length - 1; i++) {
+    const y0 = (CR_YB - c[i][1]) / (CR_YB - CR_YT), y1 = (CR_YB - c[i + 1][1]) / (CR_YB - CR_YT);
+    if ((y0 - 0.5) === 0) return 0.50 + i * 0.01;
+    if ((y0 - 0.5) * (y1 - 0.5) < 0) return 0.50 + (i + (0.5 - y0) / (y1 - y0)) * 0.01;
+  }
+  return null;
+}
+function crossTickAt(px, py) {
+  /* 띠 위(y 496 중심)에서 가장 가까운 눈금 — 위아래로 나뉜 0.5 두 눈금은 어느 쪽인지로 가른다 */
+  let best = -1, bd = 1e9;
+  for (let i = 0; i < CR_TICKS.length; i++) {
+    const t = CR_TICKS[i], x = crBX(t.v);
+    const up = py < 500;
+    let d = Math.abs(px - x) + ((t.dir === 1) === up ? 0 : 9);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return bd <= 34 ? best : -1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACT III · FRACTAL — 프랙탈 (p_c 의 128×128 · 가장 큰 덩어리 · n_s(s))
+   ═══════════════════════════════════════════════════════════════════ */
+const FR_L = 128, FR_N = FR_L * FR_L;
+const FR_SEED = 69501;
+const FR = { L: 1024, p: PC_SITE, pTheta: 0.593, samples: 0, smax: 0, nopen: 0, second: 0, board: new Uint8Array(FR_N) };
+
+/* site percolation 한 장 — 4-이웃, 가장 큰 덩어리를 2, 나머지 열린 칸을 1, 닫힌 칸을 0 으로 */
+function fracSample() {
+  const rng = makeRng(FR_SEED + FR.samples);
+  const N = FR_N, L = FR_L;
+  const occ = new Uint8Array(N);
+  let nopen = 0;
+  for (let i = 0; i < N; i++) if (rng() < FR.p) { occ[i] = 1; nopen++; }
+  const parent = new Int32Array(N), sz = new Int32Array(N);
+  for (let i = 0; i < N; i++) { parent[i] = i; sz[i] = occ[i]; }
+  function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+  function union(a, b) {
+    const ra = find(a), rb = find(b); if (ra === rb) return;
+    if (sz[ra] < sz[rb]) { parent[ra] = rb; sz[rb] += sz[ra]; } else { parent[rb] = ra; sz[ra] += sz[rb]; }
+  }
+  for (let i = 0; i < N; i++) {
+    if (!occ[i]) continue;
+    const j = i % L;
+    if (j > 0 && occ[i - 1]) union(i, i - 1);
+    if (i >= L && occ[i - L]) union(i, i - L);
+    if (j < L - 1 && occ[i + 1]) union(i, i + 1);
+    if (i < N - L && occ[i + L]) union(i, i + L);
+  }
+  let best = -1, bestR = -1, sec = 0;
+  for (let i = 0; i < N; i++) {
+    if (!occ[i]) continue;
+    const r = find(i);
+    if (r === i) {
+      if (sz[i] > best) { sec = best; best = sz[i]; bestR = i; }
+      else if (sz[i] > sec) sec = sz[i];
+    }
+  }
+  const b = FR.board;
+  for (let i = 0; i < N; i++) b[i] = occ[i] ? (find(i) === bestR ? 2 : 1) : 0;
+  FR.nopen = nopen; FR.smax = best < 0 ? 0 : best; FR.second = sec;
+  FR.samples++;
+  if (AUDIO.isOn()) AUDIO.fracSample(FR.smax);
+}
+
+/* θ(p) — L=1024 표의 선형 보간 */
+function thetaAt(p) {
+  const xs = DATA.theta.p, ys = DATA.theta.theta;
+  if (p <= xs[0]) return ys[0];
+  if (p >= xs[xs.length - 1]) return ys[ys.length - 1];
+  for (let i = 0; i < xs.length - 1; i++) {
+    if (p <= xs[i + 1]) { const f = (p - xs[i]) / (xs[i + 1] - xs[i]); return lerp(ys[i], ys[i + 1], f); }
+  }
+  return ys[ys.length - 1];
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACT IV · DISK — 원반 (격자 없는 연속체 percolation · 주기 상자 · 감쌈)
+   ═══════════════════════════════════════════════════════════════════ */
+const DK_SEED = 69702, DK_WSEED = 69811;
+const DK = {
+  S: 48, eta: 1.128, resamples: 0, trials: 0, wrapCount: 0,
+  n: 0, largest: 0, wrapped: false, xs: null, ys: null, wflag: null
+};
+
+/* 포아송 점 + 반지름 1 원반(중심 거리 ≤ 2 이면 겹침) — 주기 경계, 위상(winding) 추적 Union–Find.
+   반환: { n, xs, ys, wflag, largest, anyWrapped } */
+function diskTrial(S, eta, rng, keep) {
+  const rho = eta / Math.PI, lam = rho * S * S;
+  /* 포아송 수 — 지수합: N = max{ n : Σ E_i ≤ lam } */
+  let sum = 0, n = 0;
+  for (; ;) {
+    let u = rng(); if (u <= 0) u = 1e-12;
+    sum -= Math.log(u);
+    if (sum > lam) break;
+    n++;
+  }
+  if (n < 1) n = 1;
+  const xs = new Float64Array(n), ys = new Float64Array(n);
+  for (let i = 0; i < n; i++) { xs[i] = rng() * S; ys[i] = rng() * S; }
+
+  const parent = new Int32Array(n), sz = new Int32Array(n);
+  const px = new Float64Array(n), py = new Float64Array(n);   /* i → parent 변위 (pos_parent − pos_i) */
+  const wr = new Uint8Array(n);                               /* 뿌리의 감쌈 깃발 */
+  for (let i = 0; i < n; i++) { parent[i] = i; sz[i] = 1; }
+
+  function find(i) {
+    const p0 = parent[i];
+    if (p0 === i) return i;
+    const r = find(p0);
+    px[i] += px[p0]; py[i] += py[p0];
+    parent[i] = r;
+    return r;
+  }
+  function union(i, j, dx, dy) {
+    /* dx,dy = i → j 변위 (가까운 상) */
+    const ri = find(i), rj = find(j);
+    const uix = px[i], uiy = py[i], ujx = px[j], ujy = py[j];   /* i→ri, j→rj (pos_root − pos_node) */
+    if (ri === rj) {
+      const lx = dx + ujx - uix, ly = dy + ujy - uiy;           /* 닫힌 고리의 변위 — S 의 정수배 */
+      if (Math.abs(lx) > S * 0.5 || Math.abs(ly) > S * 0.5) wr[ri] = 1;
+      return;
+    }
+    const ox = ujx - uix + dx, oy = ujy - uiy + dy;             /* ri → rj */
+    if (sz[ri] <= sz[rj]) { parent[ri] = rj; px[ri] = ox; py[ri] = oy; sz[rj] += sz[ri]; wr[rj] = wr[rj] | wr[ri]; }
+    else { parent[rj] = ri; px[rj] = -ox; py[rj] = -oy; sz[ri] += sz[rj]; wr[ri] = wr[ri] | wr[rj]; }
+  }
+
+  /* 격자 해시 — 칸 크기 2 */
+  const CS = 2.0, nx = Math.ceil(S / CS);
+  const head = new Int32Array(nx * nx).fill(-1), nxt = new Int32Array(n);
+  const HALF = S * 0.5, R2 = 4.0;
+  for (let i = 0; i < n; i++) {
+    const cxi = Math.min(nx - 1, (xs[i] / CS) | 0), cyi = Math.min(nx - 1, (ys[i] / CS) | 0);
+    for (let oy = -1; oy <= 1; oy++) {
+      const gy = (cyi + oy + nx) % nx;
+      for (let ox = -1; ox <= 1; ox++) {
+        const gx = (cxi + ox + nx) % nx;
+        let j = head[gy * nx + gx];
+        while (j >= 0) {
+          let dx = xs[j] - xs[i], dy = ys[j] - ys[i];
+          if (dx > HALF) dx -= S; else if (dx < -HALF) dx += S;
+          if (dy > HALF) dy -= S; else if (dy < -HALF) dy += S;
+          if (dx * dx + dy * dy <= R2) union(i, j, dx, dy);
+          j = nxt[j];
+        }
+      }
+    }
+    nxt[i] = head[cyi * nx + cxi]; head[cyi * nx + cxi] = i;
+  }
+
+  const wflag = keep ? new Uint8Array(n) : null;
+  const cnt = new Int32Array(n);
+  let largest = 0, anyWrapped = false;
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    cnt[r]++;
+    if (wr[r]) anyWrapped = true;
+  }
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    if (cnt[r] > largest) largest = cnt[r];
+    if (keep && wr[r]) wflag[i] = 1;
+  }
+  return { n: n, xs: xs, ys: ys, wflag: wflag, largest: largest, anyWrapped: anyWrapped };
+}
+
+function diskResample() {
+  DK.resamples++;
+  const rng = makeRng(DK_SEED + DK.resamples);
+  const r = diskTrial(DK.S, DK.eta, rng, true);
+  DK.n = r.n; DK.largest = r.largest; DK.wrapped = r.anyWrapped;
+  DK.xs = r.xs; DK.ys = r.ys; DK.wflag = r.wflag;
+  if (AUDIO.isOn()) AUDIO.diskWrap(DK.wrapped ? 1 : 0);
+}
+
+/* WRAP ×200 — 현재 η 에서 200장을 더 뽑아 감쌈 빈도를 쌓는다 */
+function diskWrap200() {
+  if (!DK.trng) DK.trng = makeRng(DK_WSEED);
+  for (let t = 0; t < 200; t++) {
+    const r = diskTrial(DK.S, DK.eta, DK.trng, false);
+    if (r.anyWrapped) DK.wrapCount++;
+    DK.trials++;
+  }
+}
+function diskWrapReset() { DK.trials = 0; DK.wrapCount = 0; }
+function diskCurveW(S, eta) {
+  const c = DATA.diskCurves[String(S)];
+  if (!c) return null;
+  /* c[i] = [x(η), y(W)] — η_i = 1.00 + i*0.02 (10점), W = (720 − y)/250 */
+  const t = (eta - 1.00) / 0.02;
+  if (t <= 0) return (720 - c[0][1]) / 250;
+  if (t >= c.length - 1) return (720 - c[c.length - 1][1]) / 250;
+  const i = Math.floor(t), f = t - i;
+  const y = c[i][1] + (c[i + 1][1] - c[i][1]) * f;
+  return (720 - y) / 250;
+}
+function diskPhi(eta) { return 1 - Math.exp(-eta); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   그리기 — 네 막 (무대 520 × 760)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ACT I · DUAL ── */
+const DU_BX = 20, DU_BY = 90, DU_CS = 5;
+const DU_DX = 270, DU_DY = 90;
+const duDX = i => DU_DX + (i + 0.5) * DU_CS;
+const duDY = j => DU_DY + (j - 0.5) * DU_CS;
+
+function drawDual(g) {
+  chrome(g, 'I', 'DUAL', 'L 48 bond · p ' + DU.p.toFixed(2) + ' · 열린 변 ' + fmtInt(DU.open) + ' / 4,704', 'EXACTLY ONE. ALWAYS.');
+  const L = DU_L, b = DU.bonds;
+
+  txt(g, 'R — 원본 · 열린 변이 길', DU_BX, 78, '500 7.8px ' + MONO, INK_A(.56), 'left', '0.4px');
+  txt(g, 'R^h — 대우 · 닫힌 변이 길', 510, 78, '500 7.8px ' + MONO, INK_A(.56), 'right', '0.4px');
+
+  /* 원본 격자 — 닫힌 변 먼저, 열린 변 다음 */
+  for (let y = 0; y <= L; y++) for (let x = 0; x < L; x++) {
+    const x0 = DU_BX + x * DU_CS, y0 = DU_BY + y * DU_CS;
+    if (b[y * L + x]) line(g, x0, y0, x0 + DU_CS, y0, INK_A(.84), 1.15);
+    else line(g, x0, y0, x0 + DU_CS, y0, 'rgba(126,92,54,.46)', 0.8);
+  }
+  for (let y = 0; y < L; y++) for (let x = 0; x <= L; x++) {
+    const x0 = DU_BX + x * DU_CS, y0 = DU_BY + y * DU_CS;
+    if (b[DU_NH + y * (L + 1) + x]) line(g, x0, y0, x0, y0 + DU_CS, INK_A(.84), 1.15);
+    else line(g, x0, y0, x0, y0 + DU_CS, 'rgba(126,92,54,.46)', 0.8);
+  }
+  rect(g, DU_BX - 1.5, DU_BY - 1.5, 243, 243, INK_A(.12), 1);
+
+  /* 대우 격자 — 반 칸 어긋남. 대우에서 열린 변 = 원본에서 닫힌 변 */
+  for (let j = 0; j <= L; j++) for (let i = 0; i < L; i++) {
+    const x0 = duDX(i), y0 = duDY(j);
+    if (!b[j * L + i]) line(g, x0, y0, x0, y0 + DU_CS, BRZ_A(.58), 1.0);
+    else line(g, x0, y0, x0, y0 + DU_CS, INK_A(.09), 0.6);
+  }
+  for (let j = 1; j <= L; j++) for (let i = 0; i < L - 1; i++) {
+    const x0 = duDX(i), y0 = duDY(j);
+    if (!b[DU_NH + (j - 1) * (L + 1) + (i + 1)]) line(g, x0, y0, x0 + DU_CS, y0, BRZ_A(.58), 1.0);
+    else line(g, x0, y0, x0 + DU_CS, y0, INK_A(.09), 0.6);
+  }
+  rect(g, 269.5, 86, 242, 248, INK_A(.12), 1);
+
+  /* 강조 길 */
+  const HI = '#F0C792';
+  if (DU.hPath && DU.hPath.length > 1) {
+    const pts = DU.hPath.map(p => [DU_BX + p[0] * DU_CS, DU_BY + p[1] * DU_CS]);
+    g.save(); g.shadowColor = 'rgba(240,199,146,.55)'; g.shadowBlur = 5;
+    poly(g, pts, HI, 2.3); g.restore();
+    dot(g, pts[0][0], pts[0][1], 2.4, IVORY); dot(g, pts[pts.length - 1][0], pts[pts.length - 1][1], 2.4, IVORY);
+  }
+  if (DU.vPath && DU.vPath.length > 1) {
+    const pts = DU.vPath.map(p => [duDX(p[0]), duDY(p[1])]);
+    g.save(); g.shadowColor = 'rgba(240,199,146,.55)'; g.shadowBlur = 5;
+    poly(g, pts, HI, 2.3); g.restore();
+    dot(g, pts[0][0], pts[0][1], 2.4, IVORY); dot(g, pts[pts.length - 1][0], pts[pts.length - 1][1], 2.4, IVORY);
+  }
+
+  /* 판독 — 두 사건 */
+  txt(g, 'H(R) — 왼–오른 열린 가로지름', DU_BX, 350, '500 7.5px ' + MONO, INK_A(.44), 'left', '0.3px');
+  txt(g, DU.hCross ? 'YES' : 'NO', DU_BX, 374, '400 21px ' + SERIF, DU.hCross ? IVORY : INK_A(.32), 'left', '0.05em');
+  if (DU.hCross && DU.hPath) txt(g, (DU.hPath.length - 1) + ' 변', DU_BX + 50, 373, '500 8.2px ' + MONO, BRZ_A(.9), 'left', '0.2px');
+
+  txt(g, 'V*(R^h) — 위–아래 닫힌 대우 가로지름', 510, 350, '500 7.5px ' + MONO, INK_A(.44), 'right', '0.3px');
+  txt(g, DU.vCross ? 'YES' : 'NO', 510, 374, '400 21px ' + SERIF, DU.vCross ? BRONZE : INK_A(.32), 'right', '0.05em');
+  if (DU.vCross && DU.vPath) txt(g, (DU.vPath.length - 1) + ' 변', 510 - 56, 373, '500 8.2px ' + MONO, BRZ_A(.9), 'right', '0.2px');
+  txt(g, DU.hCross !== DU.vCross ? 'XOR ✓ — 정확히 하나' : 'XOR ✗', 260, 374, '500 7.8px ' + MONO, DU.hCross !== DU.vCross ? INK_A(.55) : BRZ_A(.9), 'center', '0.6px');
+
+  line(g, 26, 392, 494, 392, INK_A(.10), 1);
+
+  /* VERIFY 누적 — 네 칸 */
+  txt(g, 'VERIFY — 설정마다 H(R) ⊕ V*(R^h) = 1 · 설정 ' + fmtInt(DU.verif.n) + ' · R = 32×32 · p ~ U(0.05, 0.95)', 26, 412, '500 7.8px ' + MONO, INK_A(.5), 'left', '0.3px');
+  const cols = [
+    { lab: 'H ONLY', v: DU.verif.onlyH, ref: '2,032', col: IVORY, a: .92 },
+    { lab: 'V* ONLY', v: DU.verif.onlyV, ref: '1,968', col: BRONZE, a: .92 },
+    { lab: 'BOTH', v: DU.verif.both, ref: '0', col: DU.verif.both === 0 ? INK_A(.5) : BRONZE, a: 1 },
+    { lab: 'NEITHER', v: DU.verif.neither, ref: '0', col: DU.verif.neither === 0 ? INK_A(.5) : BRONZE, a: 1 }
+  ];
+  for (let i = 0; i < 4; i++) {
+    const cx = 86 + i * 116;
+    txt(g, cols[i].lab, cx, 436, '500 7.4px ' + MONO, INK_A(.45), 'center', '0.8px');
+    txt(g, fmtInt(cols[i].v), cx, 466, '400 23px ' + SERIF, cols[i].col, 'center', '0.02em');
+    txt(g, '정지 4,000설정 → ' + cols[i].ref, cx, 483, '500 6.6px ' + MONO, INK_A(.36), 'center', '0.1px');
+  }
+  line(g, 26, 496, 494, 496, INK_A(.08), 1);
+  txt(g, 'R = 32×32, p ~ U(0.05, 0.95), 4,000설정 — H만 2,032 · V*만 1,968 · 둘 다 0 · 둘 다 아님 0', 26, 510, '500 7.2px ' + MONO, INK_A(.40), 'left', '0.2px');
+
+  /* 따름정리 — (n+1)×n, p = 1/2 */
+  txt(g, '따름정리 — (n+1)×n 직사각형, p = 1/2 → 가로지름은 정확히 1/2', 26, 540, '500 7.8px ' + MONO, INK_A(.5), 'left', '0.3px');
+  const bx = v => 260 + (v - 0.5) / 0.03 * 220;
+  dash(g, 260, 552, 260, 628, SLT_A(.85), 1, [3, 3]);
+  const rows = [['8', 560], ['16', 584], ['32', 608]];
+  for (let a = 0; a < 3; a++) {
+    const n = rows[a][0], y = rows[a][1], d = DATA.duality[n], v = d[0], se = d[1];
+    line(g, 60, y, 470, y, INK_A(.05), 1);
+    txt(g, 'n=' + n, 40, y + 3, '500 8px ' + MONO, INK_A(.56), 'left', '0.3px');
+    const x = bx(v), x0 = bx(v - se), x1 = bx(v + se);
+    line(g, x0, y, x1, y, BRZ_A(.75), 1.2);
+    line(g, x0, y - 4, x0, y + 4, BRZ_A(.75), 1.1); line(g, x1, y - 4, x1, y + 4, BRZ_A(.75), 1.1);
+    dot(g, x, y, 3.2, IVORY);
+    txt(g, v.toFixed(4) + ' ± ' + se.toFixed(4), 468, y - 6, '500 7.4px ' + MONO, INK_A(.62), 'right', '0.1px');
+  }
+  line(g, 40, 628, 480, 628, INK_A(.16), 1);
+  for (let a = 0; a < 3; a++) { const v = [0.47, 0.50, 0.53][a], x = bx(v); line(g, x, 628, x, 633, INK_A(.3), 1); txt(g, v.toFixed(2), x, 646, '500 7px ' + MONO, INK_A(.42), 'center'); }
+  txt(g, '정확히 1/2 — 내 측정은 표본 잡음(±0.008 ~ ±0.011) 안에서 0.5000 에 있다', 260, 668, '500 7.2px ' + MONO, INK_A(.38), 'center', '0.2px');
+}
+
+/* ── ACT II · CROSS ── */
+const CR_COL = { 16: '#5E4429', 32: '#7E5C38', 64: '#A57C50', 128: '#C69D6B', 256: '#E2D2B6', 512: '#F3ECDD' };
+const CR_W = { 16: 1.0, 32: 1.15, 64: 1.35, 128: 1.55, 256: 1.8, 512: 2.3 };
+
+function drawCross(g) {
+  chrome(g, 'II', 'CROSS', 'R_L(p) · L 16 → 512 · p_c 0.592746 · R = 1/2', 'DIFFERENT SIZES, ONE POINT.');
+  const X = crX, Y = crY;
+
+  txt(g, 'R_L(p) — 위아래를 꿰뚫을 확률 (열린 경계)', 40, 62, '500 7.8px ' + MONO, INK_A(.46), 'left', '0.4px');
+
+  /* 축 */
+  line(g, 40, 420, 480, 420, INK_A(.20), 1);
+  line(g, 40, 80, 40, 420, INK_A(.14), 1);
+  for (let p = 0.45; p <= 0.7501; p += 0.05) {
+    const x = X(p), major = Math.abs(p * 10 - Math.round(p * 10)) < 1e-6;
+    line(g, x, 420, x, major ? 427 : 424, INK_A(major ? .38 : .2), 1);
+    if (major) txt(g, p.toFixed(2), x, 441, '500 7.2px ' + MONO, INK_A(.46), 'center');
+  }
+  txt(g, 'p', 480, 441, '400 italic 9px ' + SERIF, INK_A(.5), 'right');
+  for (let k = 0; k <= 4; k++) {
+    const R = k / 4, y = Y(R);
+    line(g, 40, y, 46, y, INK_A(.3), 1);
+    if (k % 2 === 0) txt(g, R.toFixed(1), 35, y + 2.6, '500 7px ' + MONO, INK_A(.44), 'right');
+  }
+
+  /* p_c 십자가 */
+  dash(g, DATA.xpc, 80, DATA.xpc, 420, SLT_A(.9), 0.9, [3.5, 3.5]);
+  dash(g, 40, DATA.yhalf, 480, DATA.yhalf, SLT_A(.9), 0.9, [3.5, 3.5]);
+  txt(g, 'p_c 0.592746', DATA.xpc + 4, 92, '500 7.4px ' + MONO, INK_A(.58), 'left', '0.3px');
+  txt(g, 'R = 1/2', 478, 244, '500 7.4px ' + MONO, INK_A(.58), 'right', '0.3px');
+
+  /* 여섯 곡선 */
+  for (let a = 0; a < CR_LS.length; a++) {
+    const L = CR_LS[a], c = DATA.curves[String(L)], vis = crossCurveVisible(L);
+    const al = (vis ? 1 : 0.12) * (CR.sel === L ? 1 : (CR.sel === 'all' ? (0.62 + a * 0.07) : 1));
+    g.save(); g.globalAlpha = Math.min(1, al);
+    g.beginPath(); g.moveTo(c[0][0], c[0][1]);
+    for (let i = 1; i < c.length; i++) g.lineTo(c[i][0], c[i][1]);
+    g.strokeStyle = CR_COL[L]; g.lineWidth = CR.sel === L ? CR_W[L] + 0.9 : CR_W[L]; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+    g.restore();
+  }
+
+  /* 교차점 — 숨 쉬는 고리 */
+  const pr = REDUCED ? 4.2 : 4.2 + 2.8 * (CR.pulse || 0);
+  ring(g, DATA.xpc, DATA.yhalf, pr, INK_A(REDUCED ? 0.9 : 0.9 - 0.55 * (CR.pulse || 0)), 1.1);
+  ring(g, DATA.xpc, DATA.yhalf, 4.2, IVORY, 1.2);
+  dot(g, DATA.xpc, DATA.yhalf, 1.5, IVORY);
+
+  /* p 표시 */
+  const xm = X(CR.p);
+  line(g, xm, 80, xm, 420, INK_A(.26), 0.8);
+  if (CR.p >= 0.50 - 1e-9 && CR.p <= 0.70 + 1e-9) for (let a = 0; a < CR_LS.length; a++) {
+    const L = CR_LS[a]; if (!crossCurveVisible(L)) continue;
+    dot(g, xm, Y(crossR(L, CR.p)), 2.5, CR_COL[L]);
+  }
+  if (Math.abs(CR.p - PC_SITE) > 0.004) txt(g, 'p ' + CR.p.toFixed(3), xm + (xm > 420 ? -4 : 4), 414, '500 7px ' + MONO, INK_A(.55), xm > 420 ? 'right' : 'left', '0.2px');
+
+  /* 범례 — 오른쪽 아래 */
+  for (let a = 0; a < CR_LS.length; a++) {
+    const L = CR_LS[a], yy = 356 + a * 11.5;
+    line(g, 428, yy - 2.5, 444, yy - 2.5, CR_COL[L], CR_W[L] + 0.4);
+    txt(g, 'L ' + L, 448, yy, '500 7.2px ' + MONO, crossCurveVisible(L) ? INK_A(.62) : INK_A(.24), 'left', '0.2px');
+  }
+
+  /* CARDY 인셋 */
+  if (CR.cardy) {
+    g.fillStyle = 'rgba(10,9,8,.78)'; g.fillRect(48, 84, 164, 146);
+    rect(g, 48, 84, 164, 146, INK_A(.16), 1);
+    txt(g, 'Cardy — Π(r)', 56, 99, '500 7.4px ' + MONO, INK_A(.7), 'left', '0.5px');
+    txt(g, '선 = 공식 · 점 = 내 측정', 56, 110, '500 6.4px ' + MONO, INK_A(.42), 'left', '0.1px');
+    const ix = r => 60 + Math.log(r / 0.25) / Math.log(16) * 122;
+    const iy = v => 212 - v * 96;
+    line(g, 60, iy(0), 60, iy(1), INK_A(.14), 1);
+    line(g, 60, iy(0), 190, iy(0), INK_A(.14), 1);
+    dash(g, 60, iy(0.5), 190, iy(0.5), SLT_A(.8), 0.8, [2.5, 3]);
+    g.beginPath();
+    for (let i = 0; i < DATA.cardy.length; i++) { const q = DATA.cardy[i]; if (i === 0) g.moveTo(ix(q[0]), iy(q[1])); else g.lineTo(ix(q[0]), iy(q[1])); }
+    g.strokeStyle = BRZ_A(.95); g.lineWidth = 1.4; g.stroke();
+    for (let i = 0; i < DATA.cardyMeas.length; i++) {
+      const m = DATA.cardyMeas[i];
+      const x = ix(m[0]), y = iy(m[1]);
+      line(g, x, iy(m[3] - m[2]) , x, iy(m[3] + m[2]), INK_A(.3), 0.8);
+      dot(g, x, y, 2.8, IVORY);
+      ring(g, x, y, 4.3, BRZ_A(.6), 0.8);
+      txt(g, m[1] === 0.5040 ? '0.5040' : m[1].toFixed(4), x, y - 7, '500 6.2px ' + MONO, INK_A(.72), 'center', '0.1px');
+    }
+    txt(g, '0.5', ix(0.5), 222, '500 6.2px ' + MONO, INK_A(.44), 'center');
+    txt(g, '1', ix(1), 222, '500 6.2px ' + MONO, INK_A(.44), 'center');
+    txt(g, '2', ix(2), 222, '500 6.2px ' + MONO, INK_A(.44), 'center');
+    txt(g, 'r', 192, 222, '400 italic 7px ' + SERIF, INK_A(.44), 'right');
+  }
+
+  /* 문턱 띠 */
+  txt(g, '문턱 다섯 — 0 → 1 · 눈금을 대면 이름과 내 측정값', 40, 462, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.2px');
+  line(g, 40, 500, 480, 500, INK_A(.34), 1.1);
+  line(g, 40, 496, 40, 504, INK_A(.34), 1); line(g, 480, 496, 480, 504, INK_A(.34), 1);
+  txt(g, '0', 40, 518, '500 6.6px ' + MONO, INK_A(.36), 'center');
+  txt(g, '1', 480, 518, '500 6.6px ' + MONO, INK_A(.36), 'center');
+  for (let i = 0; i < CR_TICKS.length; i++) {
+    const t = CR_TICKS[i], x = crBX(t.v), hv = CR.hover === i;
+    const len = hv ? 26 : 17;
+    const col = hv ? IVORY : (t.dir === 1 ? INK_A(.62) : BRZ_A(.85));
+    if (t.dir === 1) {
+      line(g, x, 500, x, 500 - len, col, hv ? 1.8 : 1.2);
+      txt(g, t.label, x, 500 - len - 5, '500 ' + (hv ? 7.4 : 6.8) + 'px ' + MONO, hv ? IVORY : INK_A(.56), 'center', '0.1px');
+    } else {
+      line(g, x, 500, x, 500 + len, col, hv ? 1.8 : 1.2);
+      txt(g, t.label, x, 500 + len + 11, '500 ' + (hv ? 7.4 : 6.8) + 'px ' + MONO, hv ? IVORY : BRZ_A(.8), 'center', '0.1px');
+    }
+  }
+  if (CR.hover !== null && CR_TICKS[CR.hover]) {
+    const t = CR_TICKS[CR.hover];
+    txt(g, t.name + ' — 정확값 ' + t.exact, 260, 578, '500 8.6px ' + MONO, IVORY, 'center', '0.2px');
+    txt(g, '내 측정 ' + t.meas + ' · ' + t.note, 260, 596, '500 7.4px ' + MONO, BRZ_A(.95), 'center', '0.1px');
+  } else {
+    txt(g, '눈금을 대면 이름과 내 측정값이 나온다 · 위로 선 눈금 = 사각 bond · 삼각 bond · 사각 site', 260, 584, '500 7.4px ' + MONO, INK_A(.36), 'center', '0.2px');
+    txt(g, '아래로 선 눈금 = 삼각 site · 벌집 bond (0.5 에 둘이 겹쳐 위아래로 나뉜다)', 260, 598, '500 7.4px ' + MONO, INK_A(.30), 'center', '0.2px');
+  }
+}
+
+/* ── ACT III · FRACTAL ── */
+const FR_PAL = [[22, 18, 15], [165, 124, 80], [243, 236, 221]];
+function paintFractal(im) {
+  const d = im.img.data, b = FR.board;
+  for (let k = 0; k < FR_N; k++) {
+    const p = FR_PAL[b[k]], o = k * 4;
+    d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255;
+  }
+  im.g.putImageData(im.img, 0, 0);
+}
+
+function drawFractal(g) {
+  chrome(g, 'III', 'FRACTAL', 'p 0.59274605 · 128×128 · s_max ' + fmtInt(FR.smax), 'AT THE THRESHOLD, IT IS A FRACTAL.');
+  const L = FR_L, N = FR_N;
+  const DF = 91 / 48;
+  const ratio = FR.smax / Math.pow(L, DF);
+
+  txt(g, 's_max — 이 표본 (128×128, p_c)', 40, 60, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.4px');
+  txt(g, fmtInt(FR.smax), 40, 82, '400 21px ' + SERIF, IVORY, 'left', '0.02em');
+  txt(g, 's_max / L^{91/48} = ' + ratio.toFixed(3) + ' · 열린 칸 ' + fmtInt(FR.nopen) + ' / 16,384', 424, 80, '500 7.6px ' + MONO, INK_A(.5), 'right', '0.2px');
+
+  /* 판 */
+  paintFractal(IMG.frac);
+  blit(g, IMG.frac, 40, 88, 384, 384);
+  rect(g, 39.5, 87.5, 385, 385, INK_A(.14), 1);
+
+  /* θ(p) 띠 — L=1024 */
+  txt(g, 'θ(p) = ⟨s_max⟩ / N — L=1024', 40, 486, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.3px');
+  const tx = p => 40 + 384 * (p - 0.55) / 0.19;
+  const ty = th => 512 - 24 * th;
+  line(g, 40, 512, 424, 512, INK_A(.14), 1);
+  g.beginPath();
+  for (let i = 0; i < DATA.theta.p.length; i++) { const x = tx(DATA.theta.p[i]), y = ty(DATA.theta.theta[i]); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.strokeStyle = BRZ_A(.85); g.lineWidth = 1.25; g.stroke();
+  dash(g, tx(PC_SITE), 489, tx(PC_SITE), 516, SLT_A(.9), 0.9, [2.5, 3]);
+  const th = thetaAt(FR.pTheta);
+  const px = tx(FR.pTheta), py = ty(th);
+  line(g, px, 489, px, 516, INK_A(.4), 0.8);
+  dot(g, px, py, 2.8, IVORY);
+  txt(g, 'p ' + FR.pTheta.toFixed(3) + ' · θ ' + th.toFixed(4), 424, 486, '500 7px ' + MONO, INK_A(.62), 'right', '0.1px');
+  txt(g, '0.55', 40, 524, '500 6.2px ' + MONO, INK_A(.32), 'left');
+  txt(g, '0.74', 424, 524, '500 6.2px ' + MONO, INK_A(.32), 'right');
+
+  /* n_s(s) 패널 — 로그–로그, 13점 */
+  txt(g, 'n_s(s) — 덩어리 수 밀도 · 로그–로그 · L=1024 · 13점 (비율 2 로그 빈)', 40, 540, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.2px');
+  const nx = s => 40 + 440 * Math.log10(s) / 4.0;
+  const ny = l10 => 696 - 145 * (l10 + 10) / 9;
+  line(g, 40, 696, 480, 696, INK_A(.18), 1);
+  for (let k = 2; k <= 8; k += 2) {
+    const y = ny(-k);
+    line(g, 40, y, 480, y, INK_A(.045), 1);
+    txt(g, '10' + sup(-k), 36, y + 2.4, '500 6.2px ' + MONO, INK_A(.34), 'right');
+  }
+  for (let a = 0; a < 4; a++) {
+    const s = [1, 10, 100, 1000][a], x = nx(s);
+    line(g, x, 696, x, 701, INK_A(.3), 1);
+    txt(g, String(s), x, 712, '500 7px ' + MONO, INK_A(.44), 'center');
+  }
+  txt(g, 's', 480, 712, '400 italic 8px ' + SERIF, INK_A(.44), 'right');
+  /* 정확 기울기 τ = 187/91 — s=4 → s=1000 */
+  const TAU = 187 / 91;
+  const l4 = DATA.ns.log10ns[2];
+  const sx0 = 4, sy0 = l4, sx1 = 1000, sy1 = l4 - TAU * (3 - Math.log10(4));
+  line(g, nx(sx0), ny(sy0), nx(sx1), ny(sy1), BRZ_A(.75), 1.25);
+  txt(g, 'τ = 187/91 = 2.0549', nx(sx1) + 4, ny(sy1) + 10, '500 7px ' + MONO, BRZ_A(.78), 'right', '0.1px');
+  /* 13점 */
+  g.beginPath();
+  for (let i = 0; i < DATA.ns.s.length; i++) { const x = nx(DATA.ns.s[i]), y = ny(DATA.ns.log10ns[i]); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.strokeStyle = INK_A(.26); g.lineWidth = 0.9; g.stroke();
+  for (let i = 0; i < DATA.ns.s.length; i++) dot(g, nx(DATA.ns.s[i]), ny(DATA.ns.log10ns[i]), 3.0, IVORY);
+  txt(g, 's = 1 … 4096 · log₁₀ n_s = −1.635 … −8.773', 44, 688, '500 6.6px ' + MONO, INK_A(.32), 'left', '0.1px');
+}
+
+/* ── ACT IV · DISK ── */
+function drawDisk(g) {
+  chrome(g, 'IV', 'DISK', 'S 48 주기 상자 · η ' + DK.eta.toFixed(3) + ' · n ' + fmtInt(DK.n), 'NO LATTICE, SAME THRESHOLD.');
+  const S = DK.S, BX = 40, BY = 70, BS = 380, sc = BS / S, r = sc;
+  g.save(); g.beginPath(); g.rect(BX, BY, BS, BS); g.clip();
+  const xs = DK.xs, ys = DK.ys, wf = DK.wflag, n = DK.n;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < n; i++) {
+      const w = wf && wf[i];
+      if ((pass === 0) === !!w) continue;
+      const cx = BX + xs[i] * sc, cy = BY + ys[i] * sc;
+      for (let ix = -1; ix <= 1; ix++) {
+        const px = cx + ix * BS;
+        if (px + r < BX || px - r > BX + BS) continue;
+        for (let iy = -1; iy <= 1; iy++) {
+          const py = cy + iy * BS;
+          if (py + r < BY || py - r > BY + BS) continue;
+          g.beginPath(); g.arc(px, py, r, 0, TAU);
+          if (pass === 1) {
+            g.fillStyle = IVY_A(.075); g.fill();
+            g.strokeStyle = INK_A(.82); g.lineWidth = 1.0; g.stroke();
+          } else {
+            g.strokeStyle = BRZ_A(.30); g.lineWidth = 0.75; g.stroke();
+          }
+        }
+      }
+    }
+  }
+  g.restore();
+  rect(g, BX - 0.5, BY - 0.5, BS + 1, BS + 1, INK_A(.18), 1);
+
+  txt(g, 'WRAPPED ' + (DK.wrapped ? 'YES' : 'NO') + ' · 가장 큰 덩어리 ' + fmtInt(DK.largest) + ' · 점 ' + fmtInt(DK.n), 40, 466, '500 7.8px ' + MONO, DK.wrapped ? IVORY : INK_A(.45), 'left', '0.4px');
+  txt(g, 'φ = 1 − e^{−η} = ' + diskPhi(DK.eta).toFixed(4), 420, 466, '500 7.8px ' + MONO, INK_A(.5), 'right', '0.3px');
+
+  /* W(S, η) 패널 */
+  const ex = e => 40 + 440 * (e - 0.96) / 0.40;
+  const wy = W => 720 - 250 * W;
+  line(g, 40, 720, 480, 720, INK_A(.18), 1);
+  line(g, 40, 470, 40, 720, INK_A(.14), 1);
+  for (let k = 0; k <= 4; k++) {
+    const W = k / 4, y = wy(W);
+    line(g, 40, y, 46, y, INK_A(.28), 1);
+    if (k % 2 === 0) txt(g, W.toFixed(1), 36, y + 2.4, '500 6.6px ' + MONO, INK_A(.4), 'right');
+  }
+  for (let k = 0; k < 4; k++) {
+    const e = 1.00 + k * 0.1, x = ex(e);
+    line(g, x, 720, x, 715, INK_A(.28), 1);
+    txt(g, e.toFixed(2), x, 712, '500 6.4px ' + MONO, INK_A(.42), 'center');
+  }
+  txt(g, 'η', 480, 712, '400 italic 8px ' + SERIF, INK_A(.44), 'right');
+
+  txt(g, 'W(S, η) — 상자를 감쌀 확률', 44, 484, '500 7.6px ' + MONO, INK_A(.44), 'left', '0.3px');
+  const sw = [[16, INK_A(.34)], [24, SIL_A(.5)], [32, BRZ_A(.85)], [48, IVY_A(.95)]];
+  for (let a = 0; a < 4; a++) {
+    const sx = 186 + a * 31;
+    line(g, sx, 481, sx + 9, 481, sw[a][1], a === 3 ? 1.8 : (a === 2 ? 1.3 : 0.9));
+    txt(g, String(sw[a][0]), sx + 12, 484, '500 6.6px ' + MONO, a === 3 ? INK_A(.8) : (a === 2 ? BRZ_A(.9) : INK_A(.38)), 'left');
+  }
+
+  const keys = [16, 24, 32, 48], cols = [INK_A(.24), SIL_A(.4), BRZ_A(.8), IVY_A(.95)], ws = [0.9, 1.0, 1.3, 1.8];
+  for (let a = 0; a < 4; a++) {
+    const c = DATA.diskCurves[String(keys[a])];
+    g.beginPath(); g.moveTo(c[0][0], c[0][1]);
+    for (let i = 1; i < c.length; i++) g.lineTo(c[i][0], c[i][1]);
+    g.strokeStyle = cols[a]; g.lineWidth = ws[a]; g.lineJoin = 'round'; g.stroke();
+  }
+  dash(g, DATA.xetac, 470, DATA.xetac, 720, SLT_A(.9), 0.9, [3.5, 3.5]);
+  dash(g, 40, DATA.ywc, 480, DATA.ywc, SLT_A(.9), 0.9, [3.5, 3.5]);
+  txt(g, 'η_c 1.12808737', DATA.xetac + 4, 497, '500 7px ' + MONO, INK_A(.55), 'left', '0.2px');
+  txt(g, 'W_c 0.690474', 478, DATA.ywc - 5, '500 7px ' + MONO, INK_A(.55), 'right', '0.2px');
+  ring(g, DATA.xetac, DATA.ywc, 4.4, BRZ_A(.95), 1.2);
+  dot(g, DATA.xetac, DATA.ywc, 1.4, IVORY);
+
+  if (DK.eta >= 0.96 && DK.eta <= 1.36) {
+    const xm = ex(DK.eta);
+    line(g, xm, 470, xm, 720, INK_A(.30), 0.8);
+    for (let a = 0; a < 4; a++) {
+      const w = diskCurveW(keys[a], DK.eta);
+      if (w !== null) dot(g, xm, wy(w), 2.6, cols[a]);
+    }
+    txt(g, 'η ' + DK.eta.toFixed(3), xm + (xm > 430 ? -4 : 4), 714, '500 7px ' + MONO, INK_A(.58), xm > 430 ? 'right' : 'left', '0.2px');
+  }
+}
+
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════ */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null;
+  let wrapStep = 0, lastTone = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, glideTo, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  /* DUAL — 열린 길 H(R) 이면 220 Hz, 닫힌 대우 길 V* 이면 같은 음의 낮은 옥타브 110 Hz */
+  function dualTone(isH) {
+    const now = (window.performance && performance.now ? performance.now() : Date.now());
+    if (now - lastTone < 90) return; lastTone = now;
+    if (isH) { tone(220, 0.16, 0.055, 'sine'); tone(440, 0.09, 0.014, 'sine'); }
+    else { tone(110, 0.26, 0.07, 'sine'); tone(220, 0.14, 0.016, 'sine'); }
+  }
+  /* CROSS — p 가 p_c 를 지날 때 두 음(220, 329.63)이 하나(261.63)로 합쳐진다 */
+  function crossMerge() {
+    tone(220, 0.42, 0.05, 'sine', 261.63);
+    tone(329.63, 0.42, 0.05, 'sine', 261.63);
+    tone(261.63, 0.30, 0.02, 'sine', null, 0.42);
+  }
+  /* FRACTAL — SAMPLE 마다 110 · 2^{log2(s_max)/8} Hz */
+  function fracSample(smax) {
+    const e = clamp(Math.log2(Math.max(1, smax)) / 8, 0, 4);
+    tone(110 * Math.pow(2, e), 0.14, 0.05, 'sine');
+  }
+  /* DISK — 감쌀 때마다 한 음씩 올라 한 옥타브를 이루면 종소리 */
+  const SCALE = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+  function diskWrap(isWrapped) {
+    if (!isWrapped) { tone(174.61, 0.12, 0.03, 'sine'); return; }
+    const f = SCALE[wrapStep % 8];
+    wrapStep++;
+    tone(f, 0.22, 0.05, 'sine'); tone(f * 2, 0.12, 0.014, 'sine');
+    if (wrapStep % 8 === 0) {
+      tone(523.25, 1.1, 0.1, 'sine', null, 0.18); tone(523.25 * 1.5, 0.8, 0.04, 'sine', null, 0.18);
+      tone(261.63, 1.3, 0.05, 'sine', null, 0.18);
+    }
+  }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, dualTone: dualTone, crossMerge: crossMerge,
+    fracSample: fracSample, diskWrap: diskWrap, tone: tone,
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['dual', 'cross', 'fractal', 'disk'];
+let ACT = 'dual';
+const IMG = { frac: mkImg(FR_L) };
+
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+
+function roDual() {
+  const v = DU.verif;
+  let s = '';
+  s += row('H(R) — 왼–오른 열린 가로지름', DU.hCross ? 'YES' : 'NO', DU.hCross ? 'hi' : '');
+  s += row('V*(R^h) — 위–아래 닫힌 대우 가로지름', DU.vCross ? 'YES' : 'NO', DU.vCross ? 'hi' : '');
+  s += row('XOR — 정확히 하나', DU.hCross !== DU.vCross ? '✓' : '✗');
+  s += row('p · 열린 변', DU.p.toFixed(2) + ' · ' + fmtInt(DU.open) + ' / 4,704');
+  s += row('VERIFY — 설정 수', fmtInt(v.n));
+  s += row('H만 · V*만', fmtInt(v.onlyH) + ' · ' + fmtInt(v.onlyV));
+  s += row('둘 다 · 둘 다 아님', fmtInt(v.both) + ' · ' + fmtInt(v.neither), (v.n > 0 && v.both === 0 && v.neither === 0) ? 'hi' : '');
+  s += row('RESAMPLE 횟수', String(DU.resamples));
+  s += rowStack('정지 — 4,000설정 (R 32×32, p~U)', 'H만 2,032 · V*만 1,968 · 둘 다 0 · 둘 다 아님 0', 'lo');
+  s += rowStack('따름정리 — (n+1)×n, p = 1/2 빈도', 'n=8 0.50025 ± 0.0079 · n=16 0.50325 ± 0.0079 · n=32 0.5095 ± 0.0112', 'lo');
+  return s;
+}
+
+function roCross() {
+  let s = '';
+  s += row('L 선택', CR.sel === 'all' ? 'ALL — 여섯 곡선' : 'L ' + CR.sel + ' 만');
+  s += row('p · 표시 위치', CR.p.toFixed(3));
+  const inR = CR.p >= 0.50 - 1e-9 && CR.p <= 0.70 + 1e-9;
+  if (CR.sel === 'all') {
+    const vals = CR_LS.map(L => L + ' ' + (inR ? crossR(L, CR.p).toFixed(4) : '—'));
+    s += rowStack('R_L(p) — L 16 · 32 · 64 · 128 · 256 · 512', vals.join(' · '), 'hi');
+  } else {
+    s += row('R_' + CR.sel + '(p)', inR ? crossR(+CR.sel, CR.p).toFixed(4) : '—', 'hi');
+  }
+  s += row('참조 — p_c (L≥64 가중 평균)', '0.59265 ± 0.00012', 'hi');
+  s += row('p_half · L^{−3/4} 맞춤', '0.59276');
+  s += row('ν — 폭 스케일링 (L≥64)', '1.3278<em>정확 4/3 = 1.3333</em>');
+  s += rowStack('Cardy — r 0.5 · 1 · 2 (공식 → 측정)', '0.1756 → 0.1690 · 0.5000 → 0.5040 · 0.8244 → 0.8428', 'lo');
+  s += row('CARDY 인셋', CR.cardy ? 'ON' : 'OFF');
+  if (CR.hover !== null && CR_TICKS[CR.hover]) {
+    const t = CR_TICKS[CR.hover];
+    s += row('눈금 — ' + t.name, t.v.toFixed(6) + ' (' + t.dir + (t.dir === 1 ? ' ↑' : ' ↓') + ')', 'hi');
+    s += row('정확값', t.exact);
+    s += row('내 측정', t.meas);
+    s += rowStack('비고', t.note, 'lo');
+  } else {
+    s += rowStack('문턱 다섯 — 정확값', '사각 bond 0.5 · 삼각 site 0.5 · 삼각 bond 0.347296 · 사각 site 0.592746 · 벌집 bond 0.652704', 'lo');
+  }
+  return s;
+}
+
+function roFrac() {
+  const L = String(FR.L), a = DATA.act3;
+  let s = '';
+  s += row('L — 판독 크기 (그림은 128×128)', L);
+  s += row('p — 판이 뽑힌 자리', '0.59274605');
+  s += row('θ(p) — 위치 ' + FR.pTheta.toFixed(3), thetaAt(FR.pTheta).toFixed(4), 'hi');
+  s += row('이 표본 — s_max', fmtInt(FR.smax), 'hi');
+  s += row('s_max / N · / L^{91/48}', (FR.smax / FR_N).toFixed(4) + ' · ' + (FR.smax / Math.pow(FR_L, 91 / 48)).toFixed(3));
+  s += row('SAMPLE 횟수', String(FR.samples));
+  s += row('⟨s_max(p_c)⟩ — L ' + L, fmtInt(a.smax[L]), 'hi');
+  s += row('D_f — L 스케일 · R_g 빈 평균', a.dfL.toFixed(4) + ' · ' + a.dfRg.toFixed(3) + '<em>정확 91/48 = 1.8958</em>', 'hi');
+  s += row('τ_eff — L ' + L, a.tau[L].toFixed(4) + '<em>정확 187/91 = 2.0549</em>', 'hi');
+  s += row('β_eff — L ' + L + ' [0.61,0.68]', a.beta[L].toFixed(4) + '<em>정확 5/36 = 0.1389</em>');
+  s += row('γ_eff — L ' + L + ' [0.48,0.56]', a.gamma[L].toFixed(4) + '<em>정확 43/18 = 2.3889</em>');
+  s += row('ν', '1.3278<em>정확 4/3 = 1.3333</em>');
+  return s;
+}
+
+function roDisk() {
+  const cw48 = diskCurveW(48, DK.eta), cw32 = diskCurveW(32, DK.eta);
+  let s = '';
+  s += row('η · φ = 1 − e^{−η}', DK.eta.toFixed(3) + ' · ' + diskPhi(DK.eta).toFixed(4), 'hi');
+  s += row('WRAPPED — 이 판', DK.wrapped ? 'YES' : 'NO', DK.wrapped ? 'hi' : '');
+  s += row('점 · 가장 큰 덩어리', fmtInt(DK.n) + ' · ' + fmtInt(DK.largest));
+  s += row('참조 곡선 — W(48) · W(32)', (cw48 === null || DK.eta < 0.96 || DK.eta > 1.36 ? '—' : cw48.toFixed(4) + ' · ' + cw32.toFixed(4)));
+  s += row('WRAP ×200 — 시도', fmtInt(DK.trials));
+  s += row('감쌈 빈도', DK.trials ? (DK.wrapCount / DK.trials).toFixed(4) + ' (' + fmtInt(DK.wrapCount) + '/' + fmtInt(DK.trials) + ')' : '—', DK.trials ? 'hi' : '');
+  s += row('η_c — 내 측정', '1.1310 ± 0.0089<em>문헌 1.12808737</em>', 'hi');
+  s += row('φ_c', '0.6773<em>문헌 0.67634831</em>');
+  s += row('W_c', '0.6884 ± 0.0035<em>보편값 0.690473725</em>', 'hi');
+  s += row('RESAMPLE 횟수', String(DK.resamples));
+  return s;
+}
+
+function refreshReadout() {
+  if (ACT === 'dual') { const el = $('roDual'); if (el) el.innerHTML = roDual(); }
+  else if (ACT === 'cross') { const el = $('roCross'); if (el) el.innerHTML = roCross(); }
+  else if (ACT === 'fractal') { const el = $('roFrac'); if (el) el.innerHTML = roFrac(); }
+  else { const el = $('roDisk'); if (el) el.innerHTML = roDisk(); }
+}
+
+function refresh() {
+  const o1 = $('outP1'), r1 = $('rgP1'); if (o1) o1.textContent = DU.p.toFixed(2); if (r1) r1.value = String(DU.p);
+  const o2 = $('outP2'), r2 = $('rgP2'); if (o2) o2.textContent = CR.p.toFixed(3); if (r2) r2.value = String(CR.p);
+  const o3 = $('outP3'), r3 = $('rgP3'); if (o3) o3.textContent = FR.pTheta.toFixed(3); if (r3) r3.value = String(FR.pTheta);
+  const o4 = $('outP4'), r4 = $('rgP4'); if (o4) o4.textContent = DK.eta.toFixed(3); if (r4) r4.value = String(DK.eta);
+  const bc = $('btnCardy'); if (bc) bc.setAttribute('aria-pressed', CR.cardy ? 'true' : 'false');
+  document.querySelectorAll('[data-act="cross:L"]').forEach(b => b.setAttribute('aria-pressed', (b.getAttribute('data-L') === String(CR.sel)) ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="frac:L"]').forEach(b => b.setAttribute('aria-pressed', (+b.getAttribute('data-L')) === FR.L ? 'true' : 'false'));
+  refreshReadout();
+  dirty = true;
+}
+
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 애니메이션 — CROSS 교차점의 숨 쉬는 고리만 ═══════════ */
+function animate(dt) {
+  if (ACT === 'cross' && !REDUCED) {
+    CR.pulse = ((CR.pulse || 0) + dt * 0.85) % 1;
+    dirty = true;
+  }
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'dual:resample') { duResample(); refresh(); }
+  else if (a === 'dual:verify') { duVerify(1000); refresh(); }
+  else if (a === 'dual:verifyReset') { duVerifyReset(); refresh(); }
+  else if (a === 'cross:L') { const v = btn.getAttribute('data-L'); CR.sel = v === 'all' ? 'all' : +v; refresh(); }
+  else if (a === 'cross:cardy') { CR.cardy = !CR.cardy; refresh(); }
+  else if (a === 'frac:L') { FR.L = +btn.getAttribute('data-L'); refresh(); }
+  else if (a === 'frac:sample') { fracSample(); refresh(); }
+  else if (a === 'disk:resample') { diskResample(); refresh(); }
+  else if (a === 'disk:wrap') { diskWrap200(); refresh(); }
+  else if (a === 'disk:wrapReset') { diskWrapReset(); refresh(); }
+});
+$('rgP1').addEventListener('input', ev => { DU.p = clamp(+ev.target.value, 0, 1); duSample(); refresh(); });
+$('rgP2').addEventListener('input', ev => {
+  const prev = CR.p; CR.p = clamp(+ev.target.value, 0.45, 0.75);
+  if ((prev - PC_SITE) * (CR.p - PC_SITE) < 0 && AUDIO.isOn()) AUDIO.crossMerge();
+  refresh();
+});
+$('rgP3').addEventListener('input', ev => { FR.pTheta = clamp(+ev.target.value, 0.55, 0.74); refresh(); });
+$('rgP4').addEventListener('input', ev => {
+  const v = clamp(+ev.target.value, 0.8, 1.4);
+  if (v !== DK.eta) { DK.eta = v; diskWrapReset(); diskResample(); }
+  refresh();
+});
+$('tabs').addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+
+/* ═══════════ 크기 · 포인터 · 루프 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.52, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+cv.addEventListener('pointerdown', ev => {
+  const p = evToPlate(ev); let ok = false;
+  if (ACT === 'dual') {
+    if ((p.x >= 15 && p.x <= 265 && p.y >= 84 && p.y <= 336) || (p.x >= 266 && p.x <= 514 && p.y >= 82 && p.y <= 338)) { duResample(); ok = true; }
+  } else if (ACT === 'cross') {
+    if (p.y >= 452 && p.y <= 548) {
+      const h = crossTickAt(p.x, p.y); CR.hover = h >= 0 ? h : null; ok = true;
+    } else if (p.y >= 72 && p.y <= 444 && p.x >= 40 && p.x <= 480) {
+      const prev = CR.p;
+      CR.p = clamp(Math.round((0.45 + (p.x - 40) / 440 * 0.30) * 1000) / 1000, 0.45, 0.75);
+      if ((prev - PC_SITE) * (CR.p - PC_SITE) < 0 && AUDIO.isOn()) AUDIO.crossMerge();
+      ok = true;
+    }
+  } else if (ACT === 'fractal') {
+    if (p.x >= 36 && p.x <= 428 && p.y >= 84 && p.y <= 476) { fracSample(); ok = true; }
+  } else if (ACT === 'disk') {
+    if (p.x >= 36 && p.x <= 424 && p.y >= 66 && p.y <= 454) { diskResample(); ok = true; }
+  }
+  if (ok) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+cv.addEventListener('pointermove', ev => {
+  if (ACT !== 'cross' || ev.pointerType === 'touch') return;
+  const p = evToPlate(ev);
+  let h = null;
+  if (p.y >= 452 && p.y <= 548) h = crossTickAt(p.x, p.y);
+  if (h < 0) h = null;
+  if (h !== CR.hover) { CR.hover = h; dirty = true; refreshReadout(); }
+});
+cv.addEventListener('pointerleave', ev => {
+  if (ev.pointerType === 'touch') return;   /* 터치 탭 뒤 pointerleave 가 와도 방금 고른 눈금을 지우지 않는다 */
+  if (ACT === 'cross' && CR.hover !== null) { CR.hover = null; dirty = true; refreshReadout(); }
+});
+$('btnSound').addEventListener('click', () => { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0;
+function frame(t) {
+  const dt = Math.min(0.06, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+function draw() {
+  const g = ctx;
+  if (ACT === 'dual') drawDual(g);
+  else if (ACT === 'cross') drawCross(g);
+  else if (ACT === 'fractal') drawFractal(g);
+  else drawDisk(g);
+}
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  duSample();
+  fracSample();
+  IMG.frac = mkImg(FR_L);
+  diskResample();
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+
+/* ═══════════ 검증용 API (window.__G69) ═══════════ */
+function chkCross() {
+  const out = { xpc: DATA.xpc, yhalf: DATA.yhalf, curves: {} };
+  const ps = [0.50, 0.55, 0.58, 0.5927, 0.60, 0.65, 0.70];
+  for (let a = 0; a < CR_LS.length; a++) {
+    const L = CR_LS[a], o = {};
+    for (let j = 0; j < ps.length; j++) o[String(ps[j])] = +crossR(L, ps[j]).toFixed(4);
+    out.curves[L] = o;
+  }
+  out.ticks = CR_TICKS.map(t => ({ key: t.key, v: t.v, dir: t.dir, name: t.name, meas: t.meas }));
+  out.cardyMeas = DATA.cardyMeas;
+  const pcs = CR_LS.map(L => +crossPAtHalf(L).toFixed(4));
+  out.pcross = pcs;
+  out.pcrossMean = +(pcs.reduce((a, b) => a + b, 0) / pcs.length).toFixed(4);
+  out.crossing = CR_LS.map(L => { const c = DATA.curves[String(L)]; return [L, c[9][0], c[9][1]]; });
+  return out;
+}
+
+function chkFrac() {
+  const a = DATA.act3, out = { dfL: a.dfL, dfRg: a.dfRg, byL: {} };
+  const ls = [128, 256, 512, 1024];
+  for (let i = 0; i < ls.length; i++) {
+    const L = String(ls[i]);
+    out.byL[L] = { tau: a.tau[L], beta: a.beta[L], gamma: a.gamma[L], smaxMean: a.smax[L] };
+  }
+  /* 이 표본 — FR.board 의 2 개수 = FR.smax */
+  let c2 = 0, c1 = 0;
+  for (let k = 0; k < FR_N; k++) { if (FR.board[k] === 2) c2++; else if (FR.board[k] === 1) c1++; }
+  out.sample = { smax: FR.smax, board2: c2, board1: c1, nopen: FR.nopen, samples: FR.samples, thetaAt593: +thetaAt(0.593).toFixed(4) };
+  return out;
+}
+
+function chkDisk() {
+  const out = { curve48: {}, curve32: {}, etaLim: [0.96, 1.36] };
+  const es = [1.00, 1.06, 1.10, 1.12, 1.128, 1.16, 1.20, 1.28];
+  for (let i = 0; i < es.length; i++) {
+    out.curve48[String(es[i])] = +diskCurveW(48, es[i]).toFixed(4);
+    out.curve32[String(es[i])] = +diskCurveW(32, es[i]).toFixed(4);
+  }
+  /* 독립 — η=1.128 에서 200장, 다른 시드 */
+  const rng = makeRng(69899); let cnt = 0;
+  for (let t = 0; t < 200; t++) { if (diskTrial(48, 1.128, rng, false).anyWrapped) cnt++; }
+  out.wrap200 = { eta: 1.128, count: cnt, n: 200, freq: cnt / 200 };
+  /* 인접한 두 곡선의 교차점 — η 격자 1.00…1.28 (0.02 간격) 사이 선형 보간 */
+  const pairs = [[16, 24], [24, 32], [32, 48]];
+  const cross = [];
+  for (let a = 0; a < pairs.length; a++) {
+    const A = diskCurveW(pairs[a][0], 1.0), B = diskCurveW(pairs[a][1], 1.0);
+    for (let i = 0; i < 14; i++) {
+      const e0 = 1.00 + i * 0.02, e1 = e0 + 0.02;
+      const d0 = diskCurveW(pairs[a][0], e0) - diskCurveW(pairs[a][1], e0);
+      const d1 = diskCurveW(pairs[a][0], e1) - diskCurveW(pairs[a][1], e1);
+      if (d0 === 0 || d0 * d1 < 0) { cross.push(+(e0 + 0.02 * Math.abs(d0) / (Math.abs(d0) + Math.abs(d1))).toFixed(4)); break; }
+    }
+  }
+  out.crossings = cross;
+  out.crossMean = cross.length ? +(cross.reduce((a, b) => a + b, 0) / cross.length).toFixed(4) : null;
+  return out;
+}
+
+window.__G69 = {
+  setAct: setAct,
+  getState: function () {
+    const csm = FR.seed, a3 = DATA.act3, Ls = String(FR.L);
+    return {
+      act: ACT,
+      dual: { p: DU.p, hCross: DU.hCross, vCross: DU.vCross, open: DU.open, total: DU_E, hLen: DU.hPath ? DU.hPath.length : 0, vLen: DU.vPath ? DU.vPath.length : 0, resamples: DU.resamples, verif: { n: DU.verif.n, onlyH: DU.verif.onlyH, onlyV: DU.verif.onlyV, both: DU.verif.both, neither: DU.verif.neither } },
+      cross: { sel: CR.sel, p: CR.p, cardy: CR.cardy, hover: CR.hover, Rall: CR_LS.map(L => +crossR(L, CR.p).toFixed(4)), xpc: DATA.xpc, yhalf: DATA.yhalf },
+      frac: { L: FR.L, p: FR.p, pTheta: FR.pTheta, theta: +thetaAt(FR.pTheta).toFixed(4), samples: FR.samples, smax: FR.smax, nopen: FR.nopen, smaxMean: a3.smax[Ls], tau: a3.tau[Ls], beta: a3.beta[Ls], gamma: a3.gamma[Ls], dfL: a3.dfL, dfRg: a3.dfRg },
+      disk: { eta: DK.eta, S: DK.S, n: DK.n, largest: DK.largest, wrapped: DK.wrapped, resamples: DK.resamples, trials: DK.trials, wrapCount: DK.wrapCount, wrapFreq: DK.trials ? +(DK.wrapCount / DK.trials).toFixed(4) : null, phi: +diskPhi(DK.eta).toFixed(4), curve48: diskCurveW(48, DK.eta) === null ? null : +diskCurveW(48, DK.eta).toFixed(4) },
+      sound: AUDIO.describe(), frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      dom: { outP1: $('outP1').textContent, rgP1: $('rgP1').value, outP2: $('outP2').textContent, rgP2: $('rgP2').value, outP3: $('outP3').textContent, rgP3: $('rgP3').value, outP4: $('outP4').textContent, rgP4: $('rgP4').value, cardy: $('btnCardy').getAttribute('aria-pressed'), roDual: $('roDual').innerHTML.length, roCross: $('roCross').innerHTML.length, roFrac: $('roFrac').innerHTML.length, roDisk: $('roDisk').innerHTML.length }
+    };
+  },
+  chk: { dual: chkDualDuality, cross: chkCross, frac: chkFrac, disk: chkDisk },
+  util: {
+    makeRng: makeRng, crossingHR: crossingHR, crossingVstar: crossingVstar, diskTrial: diskTrial,
+    crossR: crossR, thetaAt: thetaAt, diskCurveW: diskCurveW, crossTickAt: crossTickAt, DATA: DATA, CR_TICKS: CR_TICKS
+  },
+  set: {
+    dualP: function (v) { DU.p = clamp(+v, 0, 1); duSample(); refresh(); },
+    dualResample: function () { duResample(); refresh(); },
+    dualVerify: function (n) { duVerify(n || 1000); refresh(); },
+    dualVerifyReset: function () { duVerifyReset(); refresh(); },
+    crossSel: function (v) { CR.sel = (v === 'all' ? 'all' : +v); refresh(); },
+    crossP: function (v) { CR.p = clamp(+v, 0.45, 0.75); refresh(); },
+    crossCardy: function (b) { CR.cardy = !!b; refresh(); },
+    crossHover: function (i) { CR.hover = (i === null || i < 0) ? null : i; refresh(); },
+    fracL: function (L) { FR.L = +L; refresh(); },
+    fracTheta: function (v) { FR.pTheta = clamp(+v, 0.55, 0.74); refresh(); },
+    fracSample: function () { fracSample(); refresh(); },
+    diskEta: function (v) { const nv = clamp(+v, 0.8, 1.4); if (nv !== DK.eta) { DK.eta = nv; diskWrapReset(); diskResample(); } refresh(); },
+    diskResample: function () { diskResample(); refresh(); },
+    diskWrap: function () { diskWrap200(); refresh(); },
+    diskWrapReset: function () { diskWrapReset(); refresh(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
