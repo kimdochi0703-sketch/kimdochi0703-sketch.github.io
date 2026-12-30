@@ -1,0 +1,3428 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>56 · 서로를 겨룰 때, 협력은 어디서 오는가 · 반복 죄수의 딜레마 · 복제자 삼각형 · 공유지 · When We Reckon With Each Other, Where Does Cooperation Come From? — Imaginarium — Lee Ji Hwan (이지환)</title>
+<meta name="description" content="Imaginarium 56 · 서로를 겨룰 때, 협력은 어디서 오는가 (When We Reckon With Each Other, Where Does Cooperation Come From?) — 이지환(Lee Ji Hwan)의 인터랙티브 실험. ACT I · DILEMMA(겨룸): 반복 죄수의 딜레마 T = 5 · R = 3 · P = 1 · S = 0, TFT · GTFT · PAVLOV · TFTT · CONTRITE · ALLC · ALLD · RANDOM · JOSS, 200수, 소음 0–5%, 14전략 라운드로빈 200수 × 5회 — 소음 0% TFT 524.29 · GTFT 517.14 · TFTT 516.00 · CONTRITE 507.14 · GRIM 499.33 · ALTERNATOR 496.89 · PAVLOV 492.07 · ALLD-LATE 490.00 · ALLC 488.44 · RANDOM 481.44 · HALF-THEN-D 480.09 · ALLD 477.14 · JOSS 439.29 · STFT 425.80; 소음 1% ALTERNATOR 495.56 · PAVLOV 486.47 · GRIM 484.66 · ALLD 480.46 · GTFT 479.29 · TFTT 479.26 · TFT 464.99(9위); 소음 5% ALTERNATOR 490.3 · GRIM 490.2 · ALLD 490.1 · TFT 461.7(9위); 짝 대결 TFT–TFT 600:600 → 570:575 → 516:511 · TFT–ALLD 199:204 · PAVLOV–ALLC 600:600 → 698:443 → 778:293 · PAVLOV–ALLD 100:600; 할인 문턱 δ ≥ 2/3 (TFT) · 1/2 (GRIM); 생태계 400세대. ACT II · TRIANGLE(세 갈래): 복제자 동역학 ẋᵢ = xᵢ(fᵢ − f̄) + μ(⅓ − xᵢ), 가위바위보 행렬 A = [[0, −b, a], [a, 0, −b], [−b, a, 0]], det A = a³ − b³, x₁x₂x₃ 보존, a = b = 1: 주기 11.398 · 선형 주기 10.883 · x₁ 0.1773–0.5193; a = 2, b = 1 (det +7): 30.48; a = 1, b = 2 (det −7): 극솟값 6.61 · 10.19 · 15.18 · 23.05 · 36.70 · 간격 3.58 → 4.99 → 7.87 → 13.65; 호프 분기 μ_c = 1/6, μ = 0.16 → 0.243–0.433 (주기 7.36), μ = 0.17 → 0.310–0.358 (7.26), μ ≥ 0.20 → 0.3333. ACT III · COMMONS(공유지): 64 × 64 공간 죄수의 딜레마(8 이웃 + 자신, R = 1, T = b, S = P = 0), b 1.00–2.20 → f_C 0.9897 · 0.8814 · 0.8690 · 0.8833 · 0.4096 · 0.3167 · 0 · 0 (100 × 100 기준), b = 1.9에서 2 × 2 씨앗 → 1.0000; 목초지 a = 100, c = 20, n = 10 → x* 7.2727, X_N 72.727, Π_N 528.93, X_S 40, Π_S 1,600, X_FA 80, 비 1.8182 · 0.3306; 오츠키 b/c > k, 다섯 규칙 r > c/b · w > c/b · q > c/b · b/c > k · b/c > 1 + n/m, 유한 무리 N·ρ_A, x* = 1/17, N_min = 3.071, 최소 n 11 · 7 · 4. Canvas 2D, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/mutual-reckoning/">
+<meta property="og:title" content="56 · 서로를 겨룰 때, 협력은 어디서 오는가 · 반복 죄수의 딜레마 · 복제자 삼각형 · 공유지 · When We Reckon With Each Other, Where Does Cooperation Come From? — Imaginarium — Lee Ji Hwan (이지환)">
+<meta property="og:description" content="세 개의 막 — 겨룸(반복 죄수의 딜레마, 14전략 토너먼트, 소음과 용서), 세 갈래(가위바위보 복제자 삼각형의 세 운명과 호프 분기), 공유지(공간 게임, 목초지의 산수, 다섯 규칙과 1/3 법칙). 서로의 선택을 계산하는 이들에게 협력은 어디서 오는가.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lee Ji Hwan — 이지환">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/mutual-reckoning/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="56 · 서로를 겨룰 때, 협력은 어디서 오는가 · Where We Reckon With Each Other, Where Does Cooperation Come From? — Imaginarium — Lee Ji Hwan (이지환)">
+<meta name="twitter:description" content="세 개의 막 — DILEMMA(겨룸) · TRIANGLE(세 갈래) · COMMONS(공유지). 서로의 선택을 계산하는 이들에게 협력은 어디서 오는가.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/mutual-reckoning/#page", "url": "https://studio-ezy.com/imaginarium/mutual-reckoning/", "name": "56 · 서로를 겨룰 때, 협력은 어디서 오는가 · When We Reckon With Each Other, Where Does Cooperation Come From? — Imaginarium — Lee Ji Hwan (이지환)", "description": "Imaginarium 56 · When We Reckon With Each Other, Where Does Cooperation Come From? — an interactive work by Lee Ji Hwan. Three acts: DILEMMA (repeated prisoner's dilemma T=5, R=3, P=1, S=0; last 40 moves; 14-strategy round robin 200 rounds × 5 repeats at noise 0–5%; TFT 524.29 noiseless → 464.99 at 1% noise, rank 9; pairwise TFT–TFT 600:600 → 570:575 → 516:511, TFT–ALLD 199:204, PAVLOV–ALLC 698:443, PAVLOV–ALLD 100:600; ecological evolution over 400 generations), TRIANGLE (replicator dynamics on the rock–paper–scissors simplex, A = [[0,−b,a],[a,0,−b],[−b,a,0]], det A = a³ − b³, conserved x₁x₂x₃ = 0.03, period 11.398, linear period 10.883, a=2,b=1 converges in 30.48, a=1,b=2 heteroclinic minima 6.61, 10.19, 15.18, 23.05, 36.70, Hopf bifurcation μ_c = 1/6, μ=0.16 cycle 0.243–0.433, μ=0.17 0.310–0.358, μ≥0.20 fixed 0.3333), COMMONS (64×64 spatial prisoner's dilemma, 8 neighbours + self, R=1, T=b, S=P=0, f_C 0.9897 · 0.8814 · 0.8690 · 0.8833 · 0.4096 · 0.3167 · 0 · 0, 2×2 seed → 1.0000; pasture a=100, c=20, n=10, x*=7.2727, X_N=72.727, Π_N=528.93, X_S=40, Π_S=1600, X_FA=80, ratios 1.8182 and 0.3306; five rules r>c/b, w>c/b, q>c/b, b/c>k, b/c>1+n/m; finite population N·ρ_A, x*=1/17, N_min=3.071, minimal n 11, 7, 4).", "inLanguage": ["ko", "en"], "mainEntity": {"@id": "https://studio-ezy.com/#artist"}, "isPartOf": {"@id": "https://studio-ezy.com/#website"}, "about": {"@id": "https://studio-ezy.com/imaginarium/#page"}}</script>
+<style>
+
+/*
+   IMAGINARIUM · 56 — 서로를 겨룰 때, 협력은 어디서 오는가 · 반복 죄수의 딜레마 · 복제자 삼각형 · 공유지 / WHEN WE RECKON WITH EACH OTHER, WHERE DOES COOPERATION COME FROM?
+   (UI 셸은 34~52번의 다크 룸 토큰을 그대로 이어받았다.)
+   studio-ezy.com 다크 룸 미술관의 결. 배경 #0A0908, 상아 #ECE7DB · 청동 #C69D6B ·
+   은회 #B4AEA4 · 슬레이트 #6A686E. 둥근 캡슐도, 유리 상자도, 네온 그림자도 없다.
+   세 막 — DILEMMA(반복 죄수의 딜레마 · 14전략 토너먼트 · 소음과 용서),
+   TRIANGLE(가위바위보 복제자 삼각형 · 세 운명 · 호프 분기 μ_c = 1/6),
+   COMMONS(64×64 공간 죄수 게임 · 목초지의 산수 · 다섯 규칙과 1/3 법칙).
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0. 소리는 Web Audio 자체 합성(기본 꺼짐).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink-1:rgba(var(--ink),.96);
+  --ink-2:rgba(var(--ink),.70);
+  --ink-3:rgba(var(--ink),.56);
+  --ink-4:rgba(var(--ink),.42);
+  --hair:rgba(var(--ink),.14);
+  --hair-soft:rgba(var(--ink),.08);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr-serif:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background-color:#0A0908;
+  color:rgb(var(--ink));
+  overflow:hidden; overscroll-behavior:none;
+  font-family:var(--sans); font-size:16px; line-height:1.72; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background-image:radial-gradient(92% 74% at 50% 44%, #131211 0%, #0C0B09 54%, #0A0908 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.92); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.5); outline-offset:4px; }
+
+#stage{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; touch-action:none; cursor:crosshair;
+  background:transparent;
+}
+
+/* ───────── top: wall label header ───────── */
+.hud-top{
+  position:fixed; z-index:12; isolation:isolate;
+  top:var(--sat); left:0; right:0;
+  padding:2px 14px 0;
+  display:flex; flex-direction:column; gap:0;
+  pointer-events:none;
+}
+.hud-top::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; top:0; height:200px;
+  background:linear-gradient(180deg, rgba(10,9,8,.95) 0%, rgba(10,9,8,.76) 48%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.hud-top > *{ pointer-events:auto; }
+
+.titlebar{ display:flex; align-items:center; gap:10px; min-height:48px; }
+.brand{
+  flex:1 1 auto; min-width:0; height:48px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px;
+}
+.brand .word{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(12.5px, 3.4vw, 19px); line-height:1; letter-spacing:.17em;
+  color:rgba(var(--ink),.95); white-space:nowrap;
+}
+.brand .sub{
+  font:500 8px/1 var(--mono); letter-spacing:.17em;
+  color:var(--ink-4); white-space:nowrap;
+}
+.brandmeta{ display:flex; align-items:baseline; gap:12px; min-width:0; }
+.back{
+  font:500 8px/1 var(--mono); letter-spacing:.13em;
+  color:var(--ink-3); text-decoration:none; white-space:nowrap;
+  padding:8px 0; margin:-8px 0;
+  transition:color .3s var(--ease);
+}
+.back:hover, .back:focus-visible{ color:rgba(var(--ink),.94); }
+
+.acts{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+.gbtn{
+  position:relative; height:44px; min-width:44px; padding:0 4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font:500 12px/1 var(--sans); letter-spacing:.03em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), opacity .2s var(--ease);
+}
+.gbtn.ico{ padding:0; }
+.gbtn svg{ width:17px; height:17px; display:block; }
+.gbtn:hover{ color:rgba(var(--ink),.9); }
+.gbtn:active{ opacity:.55; }
+.gbtn.is-on{ color:rgba(var(--ink),.96); }
+.gbtn::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:5px; height:1px;
+  background:rgba(var(--ink),.92); opacity:0; transition:opacity .3s var(--ease);
+}
+.gbtn.ico::after{ left:13px; right:13px; }
+.gbtn.is-on::after{ opacity:1; }
+#btnSound{ min-width:44px; padding:0 5px; font:500 10px/1 var(--mono); letter-spacing:.08em; }
+#btnSound::after{ left:7px; right:7px; }
+
+.midbars{ width:100%; max-width:680px; margin:0 auto; display:flex; flex-direction:column; min-width:0; }
+
+/* three modes — serif wall labels on one hairline */
+.shapebar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--hair-soft);
+  border-bottom:1px solid var(--hair);
+  border-radius:0; background:transparent; min-width:0;
+}
+.shape{
+  position:relative; min-width:0; height:52px; padding:5px 2px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:transparent; border:0; border-radius:0;
+  color:var(--ink-3); cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease);
+}
+.shape + .shape{ border-left:1px solid var(--hair-soft); }
+.shape .sn{
+  font-family:var(--serif); font-weight:400; font-size:clamp(10px, 2.9vw, 13px); line-height:1;
+  letter-spacing:.08em; white-space:nowrap;
+}
+.shape .sm{
+  font:500 8px/1 var(--mono); letter-spacing:.04em; white-space:nowrap;
+  color:var(--ink-4); transition:color .3s var(--ease);
+}
+.shape:hover{ color:var(--ink-2); }
+.shape.is-on{ color:rgba(var(--ink),.97); }
+.shape.is-on .sm{ color:var(--ink-3); }
+.shape.is-on::after{
+  content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:1px;
+  background:rgba(var(--ink),.95);
+}
+
+/* ───────── bottom: wall label caption & live instrument ───────── */
+.dock{
+  position:fixed; z-index:12; isolation:isolate;
+  left:0; right:0; bottom:0;
+  padding:0 14px calc(4px + var(--sab));
+  pointer-events:none;
+}
+.dock::before{
+  content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:268px;
+  background:linear-gradient(0deg, rgba(10,9,8,.97) 0%, rgba(10,9,8,.86) 44%, rgba(10,9,8,0) 100%);
+  pointer-events:none;
+}
+.dockcol{ width:100%; max-width:680px; margin:0 auto; min-width:0; }
+.dock > *{ pointer-events:auto; }
+
+.listen-cue{
+  display:flex; align-items:center; gap:8px; width:100%; height:30px; margin:0 0 8px; padding:0;
+  border:0; border-bottom:1px solid var(--hair-soft); border-radius:0; background:transparent;
+  font:500 9px/1 var(--mono); letter-spacing:.16em; color:rgba(var(--ink),.82);
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+.listen-cue .dot{ display:block; width:5px; height:5px; background:var(--bronze); flex:0 0 auto; }
+.listen-cue .kr{
+  margin-left:auto; font:400 11px/1 var(--sans); letter-spacing:.01em; color:var(--ink-3);
+}
+.listen-cue:active{ opacity:.55; }
+.listen-cue.is-off{ display:none; }
+
+.note{
+  margin:0; padding:0 0 10px;
+  border-bottom:1px solid var(--hair-soft);
+  transition:opacity .3s var(--ease);
+}
+.note p{ margin:0; }
+.note .n1{
+  font-family:var(--kr-serif); font-weight:400;
+  font-size:13.5px; line-height:1.55; letter-spacing:.005em;
+  color:rgba(var(--ink),.93);
+}
+.note .n2{
+  margin-top:3px; font-size:12.5px; line-height:1.65; font-weight:400;
+  color:var(--ink-2); letter-spacing:-.005em;
+  word-break:keep-all;
+}
+
+.dockcard{ padding:0; border-radius:0; background:transparent; }
+
+.hudline{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding:9px 0 0; min-height:22px;
+  font:500 9px/1.5 var(--mono); letter-spacing:.07em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.hudline .inter{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hudline .inter b{
+  color:rgba(var(--ink),.97); font-weight:500; font-size:10px;
+  padding:0 1px; font-variant-numeric:tabular-nums;
+}
+.hudline .hint{ color:var(--ink-4); text-align:right; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+
+.srow{ display:flex; align-items:center; gap:9px; min-height:44px; }
+.srow .slab{
+  flex:0 0 auto; font:500 8.5px/1 var(--mono); letter-spacing:.12em;
+  color:var(--ink-3); white-space:nowrap;
+}
+.srow .val{
+  flex:0 0 56px; width:56px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; white-space:nowrap;
+}
+
+/* range inputs — hairline track and a thin ivory marker, no knobs, no glow */
+.rng{
+  -webkit-appearance:none; appearance:none;
+  flex:1 1 auto; min-width:0; width:100%;
+  height:44px; margin:0; padding:0; background:transparent; border-radius:0;
+  --p:50%; --c1:#C69D6B; --c2:#ECE7DB; --trk:rgba(var(--ink),.20);
+  cursor:pointer;
+}
+.rng:focus{ outline:none; }
+.rng::-webkit-slider-runnable-track{
+  height:1px; border-radius:0;
+  background:linear-gradient(90deg, var(--c1) 0%, var(--c2) var(--p), var(--trk) var(--p), var(--trk) 100%);
+}
+.rng::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-10.5px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+.rng.cool{ --c1:#B4AEA4; --c2:#ECE7DB; }
+.rng:focus-visible::-webkit-slider-thumb{
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 9px, #C69D6B 9px, #C69D6B 13px, rgba(var(--ink),0) 13px, rgba(var(--ink),0) 100%);
+}
+.rng::-moz-range-track{ height:1px; border-radius:0; background:var(--trk); }
+.rng::-moz-range-progress{ height:1px; border-radius:0; background:linear-gradient(90deg, var(--c1), var(--c2)); }
+.rng::-moz-range-thumb{
+  width:22px; height:22px; border:0; border-radius:0;
+  background:linear-gradient(90deg, rgba(var(--ink),0) 0, rgba(var(--ink),0) 10px, rgba(var(--ink),.98) 10px, rgba(var(--ink),.98) 12px, rgba(var(--ink),0) 12px, rgba(var(--ink),0) 100%);
+}
+
+/* ───────── precision drawer — a quiet panel, one hairline, no radius ───────── */
+.scrim{
+  position:fixed; inset:0; z-index:30;
+  background:rgba(6,5,4,.60);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.scrim.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; z-index:40; left:0; right:0; bottom:0;
+  max-height:82dvh; display:flex; flex-direction:column;
+  border-radius:0; border-top:1px solid var(--hair);
+  background:rgba(17,16,14,.97);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transform:translateY(104%);
+  transition:transform .38s var(--ease);
+  will-change:transform;
+}
+.drawer.is-open{ transform:translateY(0); }
+.dhead{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 8px 4px 18px; flex:0 0 auto;
+}
+.dhead h2{
+  margin:0; font-family:var(--kr-serif); font-size:17px; font-weight:400;
+  letter-spacing:.02em; line-height:1.4; color:rgba(var(--ink),.95);
+}
+.dbody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:0 18px calc(22px + var(--sab));
+  overscroll-behavior:contain;
+}
+.dsec{ padding:14px 0 12px; border-top:1px solid var(--hair-soft); }
+.dsec:first-child{ border-top:0; padding-top:2px; }
+.dsec h3{
+  margin:0 0 2px; display:flex; align-items:baseline; gap:8px;
+  font-family:var(--kr-serif); font-size:13.5px; font-weight:400;
+  letter-spacing:.02em; color:rgba(var(--ink),.86);
+}
+.dsec h3 .unit{ font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink-4); }
+.dsec h3 .sub{ font:500 10px/1 var(--sans); letter-spacing:.02em; color:var(--ink-4); margin-left:auto; }
+.crow{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.crow .clab{
+  flex:0 0 58px; width:58px; font:500 9.5px/1 var(--mono); letter-spacing:.08em; color:var(--ink-3);
+  white-space:nowrap;
+}
+.crow .cval{
+  flex:0 0 52px; width:52px; text-align:right;
+  font:500 11px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* segmented choices — quiet underlined steps in one hairline box */
+.seg3, .seg4{
+  display:grid; border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg3 button, .seg4 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg3 button + button, .seg4 button + button{ border-left:1px solid var(--hair-soft); }
+.seg3 button span, .seg4 button span{ display:block; margin-top:4px; font:400 9px/1 var(--sans); color:var(--ink-4); letter-spacing:.02em; }
+.seg3 button:hover, .seg4 button:hover{ color:var(--ink-2); }
+.seg3 button.is-on, .seg4 button.is-on{ color:rgba(var(--ink),.97); }
+.seg3 button.is-on span, .seg4 button.is-on span{ color:var(--ink-3); }
+.seg3 button.is-on::after, .seg4 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+.seg4 button{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; }
+
+.tbtn{
+  margin-top:6px; height:44px; padding:0 16px;
+  border-radius:0; border:1px solid var(--hair); background:transparent;
+  color:var(--ink-2); font:500 12px/1 var(--sans); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.tbtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.34); }
+.tbtn:active{ opacity:.55; }
+.tbtn.is-on{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.42); }
+.btnrow{ display:flex; gap:8px; margin-top:6px; }
+.btnrow .tbtn{ flex:1 1 0; margin-top:0; padding:0 8px; }
+.dnote{
+  margin:8px 0 0; font-size:12px; line-height:1.75; color:var(--ink-3); letter-spacing:-.003em;
+  word-break:keep-all;
+}
+.dnote b{ color:rgba(var(--ink),.82); font-weight:500; }
+
+/* wide screens */
+@media (min-width: 820px){
+  .hud-top{ padding:4px 28px 0; }
+  .hud-top::before{ height:222px; }
+  .titlebar{ min-height:56px; }
+  .brand{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:16px; height:56px; }
+  .brand .word{ font-size:19px; letter-spacing:.2em; }
+  .brandmeta{ gap:16px; }
+  .back{ font-size:9px; letter-spacing:.14em; }
+  .brand .sub{ font-size:9px; letter-spacing:.2em; padding-left:16px; border-left:1px solid var(--hair); }
+  .acts{ gap:6px; }
+  .gbtn{ padding:0 8px; }
+  .midbars{ max-width:760px; }
+  .shape{ height:56px; padding:6px 4px 5px; gap:5px; }
+  .shape .sn{ font-size:13.5px; letter-spacing:.1em; }
+  .shape .sm{ font-size:8.5px; letter-spacing:.07em; }
+  .dock{ padding:0 28px calc(8px + var(--sab)); }
+  .dock::before{ height:296px; }
+  .dockcol{ max-width:760px; }
+  .note{ padding:0 0 12px; }
+  .note .n1{ font-size:15px; }
+  .note .n2{ font-size:13.5px; margin-top:4px; }
+  .hudline{ font-size:10px; letter-spacing:.12em; padding-top:11px; }
+  .hudline .inter b{ font-size:11px; }
+  .srow .slab{ font-size:9.5px; }
+  .srow .val{ font-size:11.5px; flex-basis:60px; width:60px; }
+  .drawer{
+    left:auto; right:0; top:0; bottom:0; width:392px; max-height:none;
+    border-top:0; border-left:1px solid var(--hair);
+    transform:translateX(101%);
+  }
+  .drawer.is-open{ transform:translateX(0); }
+  .dhead{ padding:22px 12px 8px 26px; }
+  .dhead h2{ font-size:19px; }
+  .dbody{ padding:0 26px calc(26px + var(--sab)); }
+  .dsec{ padding:16px 0 14px; }
+  .scrim{ background:rgba(6,5,4,.46); }
+}
+
+@media (max-width: 430px){
+  .brand .word{ font-size:12px; letter-spacing:.1em; }
+  .brand .sub{ font-size:6.8px; letter-spacing:.005em; }
+  .acts{ gap:0; }
+  .brandmeta{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .back{ font-size:7.5px; letter-spacing:.04em; padding:0; margin:0; }
+  .shape .sm{ font-size:7.2px; letter-spacing:0; }
+}
+
+@media (max-width: 374px){
+  .brand .word{ font-size:11px; letter-spacing:.1em; }
+  .brand .sub{ font-size:7px; letter-spacing:.08em; }
+  .acts{ gap:0; }
+  .shape .sn{ font-size:9.5px; letter-spacing:.03em; }
+  .shape .sm{ font-size:7.5px; letter-spacing:.01em; }
+  .srow .slab{ font-size:8px; letter-spacing:.08em; }
+  .srow .val{ flex-basis:48px; width:48px; font-size:10px; }
+  .hudline{ font-size:8px; letter-spacing:.04em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gbtn, .shape, .note, .drawer, .scrim, .gbtn::after, .shape.is-on::after, .seg3 button, .seg4 button, .tbtn{ transition:none; }
+}
+
+/* short landscape phones — keep the stage as large as possible */
+@media (max-height: 520px) and (orientation: landscape){
+  .note{ display:none !important; }
+  .listen-cue{ margin-bottom:2px; }
+  .dock::before{ height: 170px; }
+  .hud-top::before{ height: 140px; }
+}
+
+/* act buttons (same quiet hairline box as 49–53) */
+.actrow{ display:flex; gap:6px; margin:0 0 3px; flex-wrap:wrap; }
+.abtn{
+  position:relative; flex:1 1 auto; min-width:62px; height:38px; padding:0 3px;
+  border:1px solid var(--hair); border-radius:0; background:transparent;
+  color:var(--ink-2); font:500 10px/1 var(--mono); letter-spacing:.06em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; touch-action:manipulation;
+  transition:color .25s var(--ease), border-color .25s var(--ease), opacity .2s var(--ease);
+}
+.abtn:hover{ color:rgba(var(--ink),.96); border-color:rgba(var(--ink),.36); }
+.abtn:active{ opacity:.55; }
+.abtn.is-on{ color:rgba(var(--ink),.97); border-color:rgba(var(--ink),.52); }
+.abtn:disabled{ opacity:.32; cursor:default; }
+@media (min-width:820px){
+  .actrow .abtn{ font-size:10px; height:40px; }
+  .dockcol{ max-width:1060px; }
+  .dockcol .note{ max-width:940px; }
+}
+@media (max-width:430px){
+  .actrow{ gap:4px; }
+  .abtn{ font-size:8.2px; letter-spacing:.01em; height:36px; min-width:40px; padding:0 2px; }
+}
+@media (max-width:374px){
+  .abtn{ font-size:7.6px; }
+}
+
+/* main slider value may hold "450 nm" · "2.5 m" · "12 rev/s" */
+.srow .val{ flex:0 0 auto; min-width:44px; width:auto; max-width:42%; overflow:hidden; text-overflow:ellipsis; }
+
+/* drawer rows with a real range input */
+.crow .rng{ height:40px; }
+.crow .clab{ flex:0 0 66px; width:66px; }
+.crow .cval{ flex:0 0 56px; width:56px; }
+@media (max-width:374px){ .crow .clab{ flex-basis:58px; width:58px; } .crow .cval{ flex-basis:48px; width:48px; } }
+
+/* eight-way segmented control (GATES N) */
+.seg8{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg8 button{
+  position:relative; height:40px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 11.5px/1 var(--mono); letter-spacing:.04em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg8 button:nth-child(n+5){ border-top:1px solid var(--hair-soft); }
+.seg8 button:not(:nth-child(4n+1)){ border-left:1px solid var(--hair-soft); }
+.seg8 button:hover{ color:var(--ink-2); }
+.seg8 button.is-on{ color:rgba(var(--ink),.97); }
+.seg8 button.is-on::after{
+  content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px;
+  background:rgba(var(--ink),.92);
+}
+@media (prefers-reduced-motion: reduce){ .seg8 button{ transition:none; } }
+
+/* jump grid — eight bifurcation landings (FORK) */
+.seg2{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg2 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 2px;
+  color:var(--ink-3); font:400 12.5px/1 var(--serif); letter-spacing:.05em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg2 button + button{ border-left:1px solid var(--hair-soft); }
+.seg2 button:nth-child(n+3){ border-top:1px solid var(--hair-soft); }
+.seg2 button:hover{ color:var(--ink-2); }
+.seg2 button.is-on{ color:rgba(var(--ink),.97); }
+.seg2 button.is-on::after{ content:""; position:absolute; left:18%; right:18%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+
+/* the residue choices — five fractions on one hairline */
+.seg5{
+  display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg5 button{
+  position:relative; height:44px; background:transparent; border:0; border-radius:0; padding:0 1px;
+  color:var(--ink-3); font:400 11px/1 var(--mono); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg5 button + button{ border-left:1px solid var(--hair-soft); }
+.seg5 button:hover{ color:var(--ink-2); }
+.seg5 button.is-on{ color:rgba(var(--ink),.97); }
+.seg5 button.is-on::after{ content:""; position:absolute; left:12%; right:12%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+@media (max-width:430px){ .seg5 button{ font-size:9.5px; letter-spacing:0; } }
+
+/* the jump buttons name a number — monospace, tight */
+.seg8 button.jn{ font-family:var(--mono); font-size:9.6px; letter-spacing:0; }
+@media (max-width:430px){ .seg8 button.jn{ font-size:8.2px; } }
+
+/* 55 · the long subtitle must not slide under the header buttons on a phone */
+.brand{ min-width:0; }
+.brandmeta{ min-width:0; max-width:100%; overflow:hidden; }
+.brand .sub{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width: 430px){
+  .brandmeta{ width:100%; max-width:100%; }
+  .brand .sub{ width:100%; max-width:100%; display:block; }
+  .brandmeta .back{ margin-top:2px; }
+}
+
+/* ── 56 · When We Reckon With Each Other, Where Does Cooperation Come From? — additions on top of the 34–55 shell ── */
+#modeTabs .shape .sn{ letter-spacing:.04em; }
+.hud-top::before{ height:138px; }
+@media (min-width:820px){ .hud-top::before{ height:150px; } }
+
+/* 56: three acts DILEMMA · TRIANGLE · COMMONS — scoped buttons and drawer sections */
+body[data-mode="dilemma"] .abtn[data-for="triangle"], body[data-mode="dilemma"] .abtn[data-for="commons"],
+body[data-mode="triangle"] .abtn[data-for="dilemma"], body[data-mode="triangle"] .abtn[data-for="commons"],
+body[data-mode="commons"] .abtn[data-for="dilemma"], body[data-mode="commons"] .abtn[data-for="triangle"]{ display:none; }
+
+body[data-mode="dilemma"] .dsec[data-for="triangle"], body[data-mode="dilemma"] .dsec[data-for="commons"],
+body[data-mode="triangle"] .dsec[data-for="dilemma"], body[data-mode="triangle"] .dsec[data-for="commons"],
+body[data-mode="commons"] .dsec[data-for="dilemma"], body[data-mode="commons"] .dsec[data-for="triangle"]{ display:none; }
+
+/* DILEMMA: MATCH / TOURNAMENT / ECOLOGY — play controls belong to MATCH only */
+body[data-mode="dilemma"][data-sub="tournament"] .abtn[data-subfor="match"],
+body[data-mode="dilemma"][data-sub="ecology"] .abtn[data-subfor="match"]{ display:none; }
+
+/* COMMONS: FIELD / COMMONS / RULES sub-tabs */
+body[data-mode="commons"][data-sub="field"] .abtn[data-subfor="herd"], body[data-mode="commons"][data-sub="field"] .abtn[data-subfor="rules"],
+body[data-mode="commons"][data-sub="herd"] .abtn[data-subfor="field"], body[data-mode="commons"][data-sub="herd"] .abtn[data-subfor="rules"],
+body[data-mode="commons"][data-sub="rules"] .abtn[data-subfor="field"], body[data-mode="commons"][data-sub="rules"] .abtn[data-subfor="herd"]{ display:none; }
+
+body[data-mode="commons"][data-sub="field"] .dsec[data-co="herd"], body[data-mode="commons"][data-sub="field"] .dsec[data-co="rules"],
+body[data-mode="commons"][data-sub="herd"] .dsec[data-co="field"], body[data-mode="commons"][data-sub="herd"] .dsec[data-co="rules"],
+body[data-mode="commons"][data-sub="rules"] .dsec[data-co="field"], body[data-mode="commons"][data-sub="rules"] .dsec[data-co="herd"]{ display:none; }
+
+/* ROBIN: multi-row segmented lists (7 my rules · 9 opponents) */
+.seg3.wrap{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg3.wrap button{ height:40px; font-size:11px; letter-spacing:.04em; }
+.seg3.wrap button:nth-child(n+4){ border-top:1px solid var(--hair-soft); }
+.seg3.wrap button:not(:nth-child(3n+1)){ border-left:1px solid var(--hair-soft); }
+.seg3.wrap button + button{ border-left:1px solid var(--hair-soft); }
+
+/* six-way (k = 2,3,4,6,8,12) */
+.seg6{
+  display:grid; grid-template-columns:repeat(6, minmax(0,1fr));
+  border:1px solid var(--hair); border-radius:0; margin-top:6px; background:transparent;
+}
+.seg6 button{
+  position:relative; height:40px; background:transparent; border:0; border-radius:0; padding:0 1px;
+  color:var(--ink-3); font:400 11px/1 var(--mono); letter-spacing:.02em;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  transition:color .3s var(--ease);
+}
+.seg6 button + button{ border-left:1px solid var(--hair-soft); }
+.seg6 button:hover{ color:var(--ink-2); }
+.seg6 button.is-on{ color:rgba(var(--ink),.97); }
+.seg6 button.is-on::after{ content:""; position:absolute; left:16%; right:16%; bottom:6px; height:1px; background:rgba(var(--ink),.92); }
+@media (max-width:430px){ .seg6 button{ font-size:9.5px; } }
+
+.seg2.wrap{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.dsec h3 .sub{ white-space:nowrap; }
+.dnote + .dnote{ margin-top:4px; }
+.drowgap{ height:4px; }
+
+/* narrow screens — the three act tabs share the hairline evenly */
+@media (max-width: 520px){
+  #modeTabs{ grid-template-columns:1fr 1fr 1fr; }
+  #modeTabs .shape .sn{ font-size:9.0px; letter-spacing:0; }
+  #modeTabs .shape .sm{ font-size:7px; letter-spacing:0; }
+}
+@media (max-width: 374px){
+  #modeTabs .shape .sn{ font-size:8.2px; }
+  #modeTabs .shape .sm{ font-size:6.4px; }
+}
+
+/* 56: title subtitle long — same truncation guard as 55 */
+.brand{ min-width:0; }
+.brandmeta{ min-width:0; max-width:100%; overflow:hidden; }
+.brand .sub{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width: 430px){
+  .brandmeta{ width:100%; max-width:100%; }
+  .brand .sub{ width:100%; max-width:100%; display:block; }
+  .brandmeta .back{ margin-top:2px; }
+}
+
+/* sub-tab hiding — the button that names the current sub-view gives way */
+body[data-sub="match"] .abtn[data-hide="match"], body[data-sub="tournament"] .abtn[data-hide="tournament"], body[data-sub="ecology"] .abtn[data-hide="ecology"],
+body[data-sub="field"] .abtn[data-hide="field"], body[data-sub="herd"] .abtn[data-hide="herd"], body[data-sub="rules"] .abtn[data-hide="rules"]{ display:none; }
+
+.dsec h3{ flex-wrap:wrap; row-gap:3px; }
+
+</style>
+</head>
+<body data-mode="dilemma" data-sub="match">
+<canvas id="stage" aria-label="IMAGINARIUM 56 — 서로를 겨룰 때, 협력은 어디서 오는가 · When We Reckon With Each Other, Where Does Cooperation Come From? 캔버스"></canvas>
+
+<header class="hud-top">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="word">IMAGINARIUM</span>
+      <span class="brandmeta">
+        <span class="sub">56 · 서로를 겨룰 때, 협력은 어디서 오는가 · WHEN WE RECKON WITH EACH OTHER, WHERE DOES COOPERATION COME FROM?</span>
+        <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+      </span>
+    </div>
+    <div class="acts">
+      <button id="btnNote" class="gbtn is-on" type="button" aria-pressed="true" title="해설 켜기/끄기">해설</button>
+      <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+      <button id="btnDrawer" class="gbtn ico" type="button" aria-expanded="false" aria-controls="drawer" aria-label="정밀 제어" title="정밀 제어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h10.5M19 17h1"/>
+          <circle cx="15.2" cy="7" r="2.1"/><circle cx="9.8" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/>
+        </svg>
+      </button>
+      <button id="btnReset" class="gbtn ico" type="button" aria-label="초기화" title="초기화">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.6 4.8v4h4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="midbars">
+    <div class="shapebar" id="modeTabs" role="tablist" aria-label="실험의 세 막">
+      <button class="shape is-on" type="button" role="tab" data-mode="dilemma" aria-selected="true"><span class="sn">ACT I · DILEMMA</span><span class="sm">겨룸 — 반복 · 소음 · 14전략</span></button>
+      <button class="shape" type="button" role="tab" data-mode="triangle" aria-selected="false"><span class="sn">ACT II · TRIANGLE</span><span class="sm">세 갈래 — 복제자 · μ_c</span></button>
+      <button class="shape" type="button" role="tab" data-mode="commons" aria-selected="false"><span class="sn">ACT III · COMMONS</span><span class="sm">공유지 — 격자 · 목초지 · 규칙</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dock">
+  <div class="dockcol" id="dockCol">
+    <button id="listenCue" class="listen-cue" type="button"><span class="dot"></span>TAP TO LISTEN <span class="kr">소리를 켜기</span></button>
+    <div class="note" id="note" aria-live="off">
+      <p class="n1" id="noteMain"></p>
+      <p class="n2" id="noteSub"></p>
+    </div>
+    <div class="dockcard">
+      <div class="hudline">
+        <span class="inter" id="hudInter"></span>
+        <span class="hint" id="hudHint"></span>
+      </div>
+      <div class="actrow" id="actRow">
+        <!-- ACT I · DILEMMA -->
+        <button class="abtn" data-act="di:play" data-for="dilemma" data-subfor="match" type="button" aria-pressed="false">PLAY</button>
+        <button class="abtn" data-act="di:reset" data-for="dilemma" data-subfor="match" type="button">RESET</button>
+        <button class="abtn" data-act="di:sub:match" data-for="dilemma" data-hide="match" type="button">MATCH</button>
+        <button class="abtn" data-act="di:sub:tournament" data-for="dilemma" data-hide="tournament" type="button">TOURNAMENT</button>
+        <button class="abtn" data-act="di:sub:ecology" data-for="dilemma" data-hide="ecology" type="button">ECOLOGY</button>
+        <!-- ACT II · TRIANGLE -->
+        <button class="abtn" data-act="tri:steps:1" data-for="triangle" type="button">×1</button>
+        <button class="abtn" data-act="tri:steps:10" data-for="triangle" type="button">×10</button>
+        <button class="abtn" data-act="tri:steps:100" data-for="triangle" type="button">×100</button>
+        <button class="abtn" data-act="tri:auto" data-for="triangle" type="button" aria-pressed="true">AUTO</button>
+        <button class="abtn" data-act="tri:field" data-for="triangle" type="button" aria-pressed="true">FIELD</button>
+        <button class="abtn" data-act="tri:orbit" data-for="triangle" type="button" aria-pressed="true">ORBIT</button>
+        <button class="abtn" data-act="tri:trail" data-for="triangle" type="button" aria-pressed="true">TRAIL</button>
+        <button class="abtn" data-act="tri:reset" data-for="triangle" type="button">RESET</button>
+        <!-- ACT III · COMMONS -->
+        <button class="abtn" data-act="co:sub:field" data-for="commons" data-hide="field" type="button">FIELD</button>
+        <button class="abtn" data-act="co:sub:herd" data-for="commons" data-hide="herd" type="button">COMMONS</button>
+        <button class="abtn" data-act="co:sub:rules" data-for="commons" data-hide="rules" type="button">RULES</button>
+        <button class="abtn" data-act="co:field:run" data-for="commons" data-subfor="field" type="button" aria-pressed="true">PAUSE</button>
+        <button class="abtn" data-act="co:field:mode" data-for="commons" data-subfor="field" type="button">SYNC</button>
+        <button class="abtn" data-act="co:field:speed" data-for="commons" data-subfor="field" type="button">SPEED 1×</button>
+        <button class="abtn" data-act="co:field:reset" data-for="commons" data-subfor="field" type="button">RESET</button>
+        <button class="abtn" data-act="co:herd:plus" data-for="commons" data-subfor="herd" type="button">+1 ANIMAL</button>
+        <button class="abtn" data-act="co:herd:nash" data-for="commons" data-subfor="herd" type="button">NASH</button>
+        <button class="abtn" data-act="co:herd:opt" data-for="commons" data-subfor="herd" type="button">OPTIMUM</button>
+        <button class="abtn" data-act="co:herd:reset" data-for="commons" data-subfor="herd" type="button">RESET</button>
+      </div>
+      <div class="srow" id="srow">
+        <label class="slab" id="mainSlab" for="mainRange">NOISE · 소음</label>
+        <input id="mainRange" class="rng" type="range" min="0" max="5" step="0.1" value="0" aria-label="주 슬라이더">
+        <output id="mainVal" class="val" for="mainRange">0.0%</output>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" aria-label="정밀 제어" aria-hidden="true" inert>
+  <div class="dhead">
+    <h2>정밀 제어</h2>
+    <button id="btnCloseDrawer" class="gbtn ico" type="button" aria-label="정밀 제어 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dbody">
+
+    <!-- ══════════ ACT I · DILEMMA ══════════ -->
+    <section class="dsec" data-for="dilemma">
+      <h3>겨룸의 판 · 죄수의 딜레마 <span class="unit">ACT I · DILEMMA</span><span class="sub">액셀로드 1980</span></h3>
+      <p class="dnote">한 판의 보수는 <b>T = 5 · R = 3 · P = 1 · S = 0</b> — 상대가 무엇을 고르든 배신이 협력보다 좋다(5 &gt; 3, 1 &gt; 0). 그러나 같은 두 사람이 되풀이해 만나면 오늘의 배신이 내일의 보복을 부른다. 위 판에 <b>마지막 40수</b>가 두 줄의 네모로 놓인다 — 협력 = 상아, 배신 = 슬레이트. <b>MY RULE</b>과 <b>OPPONENT</b>를 고르고 <b>PLAY</b>를 누르면 200수가 차례로 놓이며 점수가 오른다. <b>NOISE</b>는 손이 미끄러져 협력과 배신이 뒤바뀌는 확률이다.</p>
+      <p class="dnote"><b>MY RULE</b></p>
+      <div class="seg3 wrap" role="group" aria-label="MY RULE">
+        <button data-act="di:my:TFT" type="button">TFT</button>
+        <button data-act="di:my:GTFT" type="button">GTFT</button>
+        <button data-act="di:my:PAVLOV" type="button">PAVLOV</button>
+        <button data-act="di:my:TFTT" type="button">TFTT</button>
+        <button data-act="di:my:CONTRITE" type="button">CONTRITE</button>
+        <button data-act="di:my:ALLC" type="button">ALLC</button>
+        <button data-act="di:my:ALLD" type="button">ALLD</button>
+      </div>
+      <p class="dnote"><b>OPPONENT</b></p>
+      <div class="seg3 wrap" role="group" aria-label="OPPONENT">
+        <button data-act="di:opp:TFT" type="button">TFT</button>
+        <button data-act="di:opp:GTFT" type="button">GTFT</button>
+        <button data-act="di:opp:PAVLOV" type="button">PAVLOV</button>
+        <button data-act="di:opp:TFTT" type="button">TFTT</button>
+        <button data-act="di:opp:CONTRITE" type="button">CONTRITE</button>
+        <button data-act="di:opp:ALLC" type="button">ALLC</button>
+        <button data-act="di:opp:ALLD" type="button">ALLD</button>
+        <button data-act="di:opp:RANDOM" type="button">RANDOM</button>
+        <button data-act="di:opp:JOSS" type="button">JOSS</button>
+      </div>
+      <div class="crow"><span class="clab">ROUNDS</span><input id="dRounds" class="rng" type="range" min="50" max="200" step="1" value="200" aria-label="ROUNDS (50–200)"><output class="cval" id="dRoundsV">200</output></div>
+      <div class="crow"><span class="clab">NOISE %</span><input id="dNoise" class="rng cool" type="range" min="0" max="5" step="0.1" value="0" aria-label="NOISE (0–5%)"><output class="cval" id="dNoiseV">0.0%</output></div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="di:play" type="button">PLAY — 한 판 겨루기</button>
+        <button class="tbtn" data-act="di:reset" type="button">RESET</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="di:sub:tournament" type="button">TOURNAMENT — 14전략 순위</button>
+        <button class="tbtn" data-act="di:sub:ecology" type="button">ECOLOGY — 생태계 진화</button>
+      </div>
+      <p class="dnote"><b>전략</b> — <b>TFT</b> 팃포탯: 먼저 협력하고, 상대의 직전 수를 그대로 돌려준다. <b>GTFT</b>: 상대가 배신했을 때 셋에 한 번은 용서한다(확률 1/3). <b>PAVLOV</b>: 이기면 유지하고, 지면 바꾼다. <b>TFTT</b>: 두 번 배신해야 보복한다. <b>CONTRITE</b>: 둘 다 배신했으면 먼저 협력한다. <b>ALLC</b> 항상 협력 · <b>ALLD</b> 항상 배신 · <b>RANDOM</b> 난수 · <b>JOSS</b> 가끔(10%) 배신하는 팃포탯 · <b>GRIM</b> 한 번의 배신에 영원히 보복 · <b>STFT</b> 먼저 배신하는 팃포탯 · <b>ALTERNATOR</b> 협력·배신 교대 · <b>HALF-THEN-D</b> 앞 100수만 협력 · <b>ALLD-LATE</b> 마지막 한 수만 협력.</p>
+    </section>
+
+    <section class="dsec" data-for="dilemma">
+      <h3>기준값 — 토너먼트 · 생태계 <span class="unit">200수 × 5회</span><span class="sub">검증표</span></h3>
+      <p class="dnote"><b>소음 0%</b> — TFT 524.29 · GTFT 517.14 · TFTT 516.00 · CONTRITE 507.14 · GRIM 499.33 · ALTERNATOR 496.89 · PAVLOV 492.07 · ALLD-LATE 490.00 · ALLC 488.44 · RANDOM 481.44 · HALF-THEN-D 480.09 · ALLD 477.14 · JOSS 439.29 · STFT 425.80 (최대 600 = 200수 × R 3).</p>
+      <p class="dnote"><b>소음 1%</b> — ALTERNATOR 495.56 · PAVLOV 486.47 · GRIM 484.66 · ALLD 480.46 · GTFT 479.29 · TFTT 479.26 · RANDOM 478.31 · CONTRITE 471.44 · <b>TFT 464.99 (9위)</b> · HALF-THEN-D 461.63. <b>소음 5%</b> — ALTERNATOR 490.3 · GRIM 490.2 · ALLD 490.1 · RANDOM 479.9 · PAVLOV 475.7 · GTFT 466.9 · TFTT 465.8 · CONTRITE 464.3 · <b>TFT 461.7 (9위)</b>.</p>
+      <p class="dnote"><b>짝 대결 (200수)</b> — TFT–TFT 600:600 → 소음 1% 570:575 → 5% 516:511 · TFT–ALLD 199:204 → 208:213 → 224:269 · TFT–ALLC 600:600 → 597:597 → 605:565 · TFT–PAVLOV 600:600 → 470:470 → 430:445 · PAVLOV–ALLC 600:600 → 698:443 → 778:293 · PAVLOV–ALLD 100:600 → 111:596 → 134:589.</p>
+      <p class="dnote"><b>생태계 400세대</b> — 소음 0%: ALLD-LATE .1845 · TFT .1744 · GRIM .1515 · GTFT .1266 · CONTRITE .1133 · TFTT .1064 · PAVLOV .0910 · ALLC .0524. 소음 1%: <b>GTFT .8352</b> · CONTRITE .0883 · TFT .0438 · TFTT .0190 · ALTERNATOR .0065. <b>할인 문턱</b> — 팃포탯 상대 δ ≥ (T−R)/(R−S) = 2/3 · 방아쇠 상대 δ ≥ (T−R)/(T−P) = 1/2 · δ 0.4에서 한 번 어기면 +0.800, 0.9에서 −0.700.</p>
+    </section>
+
+    <!-- ══════════ ACT II · TRIANGLE ══════════ -->
+    <section class="dsec" data-for="triangle">
+      <h3>세 갈래의 판 · 복제자 동역학 <span class="unit">ACT II · TRIANGLE</span><span class="sub">호프바우어 · 지그문트</span></h3>
+      <p class="dnote">세 전략 <b>x₁ · x₂ · x₃</b>(합 1)가 정삼각형 위에 산다. 보수 행렬 <b>A = [[0, −b, a], [a, 0, −b], [−b, a, 0]]</b> — 이기는 쪽이 <b>a</b>, 지는 쪽이 <b>−b</b>. 복제자 방정식 <b>ẋᵢ = xᵢ(fᵢ − f̄) + μ(⅓ − xᵢ)</b>. 삼각형 안을 끌어 <b>x(0)</b>를 정하고, 화살 장은 지금의 복제자 장, 고리는 <b>x₁x₂x₃ = c</b> 보존 궤도다. <b>det A = a³ − b³</b>의 부호가 운명을 가른다 — a &gt; b면 가운데로 말려들고(STABLE), a = b면 닫힌 고리를 돌고(CLOSED ORBITS), a &lt; b면 밖으로 풀려 꼭짓점을 향한다(HETEROCLINIC). 돌연변이 μ가 1/6을 넘으면 호프 분기를 지나 리미트 사이클이 고정점으로 잦아든다.</p>
+      <div class="crow"><span class="clab">REWARD a</span><input id="tA" class="rng" type="range" min="0.5" max="3" step="0.01" value="1" aria-label="REWARD a (0.5–3.0)"><output class="cval" id="tAV">1.00</output></div>
+      <div class="crow"><span class="clab">PENALTY b</span><input id="tB" class="rng" type="range" min="0.5" max="3" step="0.01" value="1" aria-label="PENALTY b (0.5–3.0)"><output class="cval" id="tBV">1.00</output></div>
+      <div class="crow"><span class="clab">MUTATION μ</span><input id="tMu" class="rng cool" type="range" min="0" max="0.3" step="0.001" value="0" aria-label="MUTATION μ (0–0.30)"><output class="cval" id="tMuV">0.000</output></div>
+      <div class="seg5" role="group" aria-label="프리셋">
+        <button data-act="tri:preset:zero" type="button">ZERO</button>
+        <button data-act="tri:preset:ess" type="button">ESS</button>
+        <button data-act="tri:preset:anti" type="button">ANTI</button>
+        <button data-act="tri:preset:hopf" type="button">HOPF</button>
+        <button data-act="tri:preset:reset" type="button">RESET</button>
+      </div>
+      <div class="seg3" role="group" aria-label="STEPS">
+        <button data-act="tri:steps:1" type="button">×1</button>
+        <button data-act="tri:steps:10" type="button">×10</button>
+        <button data-act="tri:steps:100" type="button">×100</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="tri:auto" type="button">AUTO</button>
+        <button class="tbtn" data-act="tri:field" type="button">FIELD</button>
+        <button class="tbtn" data-act="tri:orbit" type="button">ORBIT</button>
+        <button class="tbtn" data-act="tri:trail" type="button">TRAIL</button>
+      </div>
+      <p class="dnote">한 걸음은 RK4 <b>dt = 0.0025</b>. AUTO는 프레임마다 8걸음(초당 약 1.2 시간 단위). <b>ZERO-SUM (1, 1)</b> · <b>ESS (2, 1)</b> · <b>ANTI (1, 2)</b> · <b>HOPF (a 1, b 2, μ 0.167)</b> · <b>RESET</b>.</p>
+    </section>
+
+    <section class="dsec" data-for="triangle">
+      <h3>기준값 — 세 운명 · 호프 분기 <span class="unit">det = a³ − b³</span><span class="sub">검증표</span></h3>
+      <p class="dnote"><b>a = b = 1 (det 0)</b> — (0.5, 0.3, 0.2)에서 x₁x₂x₃ = 0.03 보존, x₁ 범위 0.1773–0.5193, 주기 11.398, 가운데 선형 주기 2π√3 = 10.883(고유값 ±0.57735i). <b>보존 고리</b> — c 0.004 · a 0.068045 · 주기 16.794 · x₁ 0.0165–0.8639 / c 0.010 · a 0.113781 · 14.252 · 0.0437–0.7724 / c 0.020 · a 0.175564 · 12.421 · 0.0984–0.6489 / c 0.030 · a 0.240358 · 11.398 · 0.1773–0.5193 / c 0.036 · a 0.300000 · 10.950 · 0.2708–0.4000.</p>
+      <p class="dnote"><b>a = 2, b = 1 (det +7)</b> — (0.5, 0.3, 0.2)에서 10⁻³ 안으로 <b>30.48</b>에 수렴, 고유값 −1/6 ± 0.866i · −1/3. <b>a = 1, b = 2 (det −7)</b> — 극솟값 시각 <b>6.61 · 10.19 · 15.18 · 23.05 · 36.70</b>, 간격 3.58 → 4.99 → 7.87 → 13.65, 고유값 +1/6 ± 0.866i · +1/3.</p>
+      <p class="dnote"><b>호프 분기</b> — μ_c = (b − a)/6 = <b>1/6 = 0.1667</b>(복소 고유값 실수부 1/6 − μ). μ 0.16 → 리미트 사이클 0.243–0.433 · 주기 7.36 / μ 0.17 → 0.310–0.358 · 7.26 / μ 0.18 → 0.3315–0.3351 / μ ≥ 0.20 → 0.3333 고정.</p>
+    </section>
+
+    <!-- ══════════ ACT III · COMMONS ══════════ -->
+    <section class="dsec" data-for="commons" data-co="field">
+      <h3>격자 위의 죄수 · 공간 게임 <span class="unit">COMMONS · FIELD</span><span class="sub">노박 · 메이 1992</span></h3>
+      <p class="dnote"><b>64 × 64</b> 격자, 8 이웃 + 자기 자신(무어 이웃, 둥근 판). 보수는 <b>R = 1, T = b, S = P = 0</b> — 협력자는 자기 둘레의 협력자 수만큼(1점씩), 배신자는 둘레의 협력자 수 × b를 받는다. 한 세대에 모든 칸이 자기 아홉 칸 안에서 가장 높은 점수를 낸 칸의 전략을 베낀다(동기 갱신, 엄밀히 더 높을 때만). <b>TEMPTATION b</b>를 올리면 협력의 무늬가 무너진다 — b = 1.9에서 <b>2 × 2 씨앗</b> 하나가 판 전체를 덮지만 <b>1 × 1 씨앗</b>은 사라진다. 손가락으로 칸을 칠해 협력자를 심을 수 있다. ASYNC는 무작위로 한 칸씩 골라 그 칸만 베끼게 한다.</p>
+      <div class="crow"><span class="clab">TEMPT b</span><input id="cB" class="rng" type="range" min="1" max="2.2" step="0.01" value="1.9" aria-label="TEMPTATION b (1.00–2.20)"><output class="cval" id="cBV">1.90</output></div>
+      <div class="seg3" role="group" aria-label="SYNC / ASYNC">
+        <button data-act="co:field:sync" type="button">SYNC</button>
+        <button data-act="co:field:async" type="button">ASYNC</button>
+        <button data-act="co:field:run" type="button">RUN / PAUSE</button>
+      </div>
+      <div class="seg3" role="group" aria-label="SPEED">
+        <button data-act="co:field:setSpeed:0" type="button">1×</button>
+        <button data-act="co:field:setSpeed:1" type="button">4×</button>
+        <button data-act="co:field:setSpeed:2" type="button">16×</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="co:field:reset" type="button">RESET — 무작위 50%</button>
+        <button class="tbtn" data-act="co:field:seed:0" type="button">SEED 1×1</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="co:field:seed:1" type="button">SEED 2×2</button>
+        <button class="tbtn" data-act="co:field:seed:2" type="button">SEED 3×3</button>
+      </div>
+      <p class="dnote"><b>기준값 (100 × 100 연구, 무작위 50% 출발, 300세대 뒤 절반 평균)</b> — b 1.10 → 0.9897 · 1.30 → 0.8814 · 1.50 → 0.8690 · 1.70 → 0.8833 · 1.80 → 0.4096 · 1.90 → 0.3167(최소 0.2759 · 최대 0.3619; 500세대 두 시드 0.3177 · 0.3163) · 2.00 → 0.0000. 64 × 64 판에서는 b 1.10 → 0.9858 · 1.30 → 0.8840 · 1.50 → 0.8599 · 1.70 → 0.8903 · 1.80 → 0.4032 · 1.90 → 0.3146 · 2.00 → 0.0000. b = 1.9에서 1 × 1 씨앗 → 0, <b>2 × 2 씨앗 → 1.0000 (50세대)</b>, 3 × 3 씨앗 → 0.9690. ASYNC b 1.9 → 0.0000, b 1.5 → 0.6709.</p>
+    </section>
+
+    <section class="dsec" data-for="commons" data-co="herd">
+      <h3>목초지 · 공유지의 산수 <span class="unit">COMMONS · HERD</span><span class="sub">하딘 1968</span></h3>
+      <p class="dnote"><b>n</b>명의 목동이 각자 소 <b>xᵢ</b>마리를 목초지에 놓는다. 총 <b>X = Σxᵢ</b>, 한 마리 이익은 <b>πᵢ = xᵢ(a − bX) − c xᵢ</b> (a = 100 · b = 1 · c = 20). 대칭 내시 <b>x* = (a − c)/(b(n + 1))</b>, 사회적 최적 <b>X_S = (a − c)/(2b)</b>, 자유 방목 <b>X_FA = (a − c)/b</b>에서 이익은 0. <b>OPTIMUM</b>에서 목동 한 명이 자기만 늘린다면 — <b>+1 ANIMAL</b>로 한 마리씩, 또는 드로어의 <b>MY HERD x₁</b> 슬라이더로. 내시에서 한 마리를 더 놓으면 나만 1을 잃는다(−1.000).</p>
+      <div class="crow"><span class="clab">HERDERS n</span><input id="cN" class="rng" type="range" min="2" max="20" step="1" value="10" aria-label="n 목동 수 (2–20)"><output class="cval" id="cNV">10</output></div>
+      <div class="crow"><span class="clab">MY HERD x₁</span><input id="cX1" class="rng cool" type="range" min="0" max="30" step="1" value="7" aria-label="내 소 x₁ (0–30)"><output class="cval" id="cX1V">7</output></div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="co:herd:plus" type="button">+1 ANIMAL</button>
+        <button class="tbtn" data-act="co:herd:nash" type="button">NASH</button>
+      </div>
+      <div class="btnrow">
+        <button class="tbtn" data-act="co:herd:opt" type="button">OPTIMUM</button>
+        <button class="tbtn" data-act="co:herd:reset" type="button">RESET</button>
+      </div>
+      <p class="dnote"><b>기준값 (n = 10)</b> — x* 7.2727 · X_N 72.727 · Π_N 528.93(한 명 52.89) · X_S 40 · x_S 4 · Π_S 1,600.00(한 명 160.00) · X_FA 80(이익 0) · 비 X_N/X_S = 2n/(n+1) = 1.8182 · Π_N/Π_S = 0.3306. 최적에서 한 명이 x = 22로 늘리면 484 (협력 160). 내시에서 한 마리 더 → 51.893 (−1.000), 두 마리 더 → 48.893 (−4.000).</p>
+    </section>
+
+    <section class="dsec" data-for="commons" data-co="rules">
+      <h3>다섯 규칙 · 그리고 1/3 법칙 <span class="unit">COMMONS · RULES</span><span class="sub">노박 2006</span></h3>
+      <p class="dnote">협력은 다섯 개의 문으로 들어온다 — <b>친족</b> r &gt; c/b (해밀턴) · <b>직접 상호성</b> w &gt; c/b (트리버스) · <b>간접 상호성</b> q &gt; c/b (노박–지그문트) · <b>네트워크</b> b/c &gt; k (오츠키) · <b>집단 선택</b> b/c &gt; 1 + n/m (노박 2006). 모두 "이득이 비용을 상대의 수만큼 넘는가" 하나의 부등식이다. 아래 <b>유한 무리</b>는 N명 중 TFT 한 명이 AllD 무리에 섞여 들었을 때의 정착 확률 ρ_A를 정확한 출생–사망 과정으로 계산한다: ρ_A = 1 / Σγ_k, γ_j = γ_{j−1}·f_B(j)/f_A(j). 1/3 법칙 — <b>x* &lt; 1/3 ↔ a + 2b &gt; c + 2d</b>면 협력자가 유리하다.</p>
+      <div class="crow"><span class="clab">b/c</span><input id="cBC" class="rng" type="range" min="1" max="8" step="0.1" value="3" aria-label="b/c (1–8)"><output class="cval" id="cBCV">3.0</output></div>
+      <p class="dnote"><b>다섯 메커니즘</b> — 켜고 끄기</p>
+      <div class="seg5" role="group" aria-label="다섯 메커니즘">
+        <button data-act="co:rule:kin" type="button">KIN</button>
+        <button data-act="co:rule:dir" type="button">DIRECT</button>
+        <button data-act="co:rule:ind" type="button">INDIRECT</button>
+        <button data-act="co:rule:net" type="button">NETWORK</button>
+        <button data-act="co:rule:grp" type="button">GROUP</button>
+      </div>
+      <div class="crow"><span class="clab">r 친족</span><input id="cR" class="rng cool" type="range" min="0" max="1" step="0.01" value="0.4" aria-label="친족 r (0–1)"><output class="cval" id="cRV">0.40</output></div>
+      <div class="crow"><span class="clab">w 만남</span><input id="cW" class="rng cool" type="range" min="0" max="1" step="0.01" value="0.25" aria-label="직접 상호성 w (0–1)"><output class="cval" id="cWV">0.25</output></div>
+      <div class="crow"><span class="clab">q 평판</span><input id="cQ" class="rng cool" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="간접 상호성 q (0–1)"><output class="cval" id="cQV">0.50</output></div>
+      <p class="dnote"><b>이웃 수 k</b> (네트워크)</p>
+      <div class="seg6" role="group" aria-label="이웃 수 k">
+        <button data-act="co:k:0" type="button">2</button>
+        <button data-act="co:k:1" type="button">3</button>
+        <button data-act="co:k:2" type="button">4</button>
+        <button data-act="co:k:3" type="button">6</button>
+        <button data-act="co:k:4" type="button">8</button>
+        <button data-act="co:k:5" type="button">12</button>
+      </div>
+      <div class="crow"><span class="clab">집단 n</span><input id="cGN" class="rng cool" type="range" min="2" max="50" step="1" value="10" aria-label="집단 크기 n (2–50)"><output class="cval" id="cGNV">10</output></div>
+      <div class="crow"><span class="clab">집단 m</span><input id="cGM" class="rng cool" type="range" min="1" max="20" step="1" value="5" aria-label="집단 수 m (1–20)"><output class="cval" id="cGMV">5</output></div>
+      <p class="dnote"><b>유한 무리 — TFT vs AllD</b> (R 3 · T 5 · P 1 · S 0 · w = 0.01)</p>
+      <div class="crow"><span class="clab">무리 N</span><input id="cPopN" class="rng" type="range" min="3" max="200" step="1" value="40" aria-label="무리 크기 N (3–200)"><output class="cval" id="cPopNV">40</output></div>
+      <div class="crow"><span class="clab">반복 n</span><input id="cPopn" class="rng cool" type="range" min="2" max="20" step="1" value="10" aria-label="반복 횟수 n (2–20)"><output class="cval" id="cPopnV">10</output></div>
+      <p class="dnote"><b>기준값</b> — n 10: a 30 · b 9 · c 14 · d 10 · x* = 1/17 = 0.05882 · N_min = 3.071; N·ρ_A — 3 → 0.9938 · 4 → 1.0349 · 6 → 1.1621 · 10 → 1.4927 · 20 → 2.2654 · 40 → 3.2071 · 80 → 4.0263 · 120 → 4.2846 · 160 → 4.2975 · 200 → 4.1841. n 4: a 12 · b 3 · c 8 · d 4 · x* 0.2 · N_min 9.5; 15 → 1.0126 · 20 → 1.0472 · 30 → 1.0529 · 50 → 0.8845 · 80 → 0.5528 · 120 → 0.2545 · 200 → 0.0443. N·ρ_A &gt; 1이 되는 최소 n: N 3 → 11 · N 4 → 7 · N 10 · 50 → 4. b/c = 3이면 k = 2 통과 · k = 3 탈락.</p>
+    </section>
+
+    <section class="dsec" data-for="dilemma triangle commons">
+      <h3>초기화 <span class="unit">RESET</span><span class="sub">SCENE · ALL</span></h3>
+      <div class="btnrow">
+        <button id="btnResetScene" class="tbtn" type="button">장면 초기화</button>
+        <button id="btnResetAll" class="tbtn" type="button">전체 초기화</button>
+      </div>
+      <p class="dnote">장면 초기화는 지금 막의 값(DILEMMA: TFT vs ALLD · 200수 · 소음 0% · MATCH / TRIANGLE: a 1.00 · b 1.00 · μ 0 · x(0) (0.5, 0.3, 0.2) / COMMONS: b 1.90 · n 10 · b/c 3.0 · N 40 · n 10)을 처음 자리로 되돌린다. 전체 초기화는 해설·사운드까지 되돌리고 ACT I · DILEMMA로 돌아간다.</p>
+    </section>
+
+    <p class="dnote" id="commonNote"></p>
+  </div>
+</aside>
+<script>
+(() => {
+'use strict';
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 56 — 서로를 겨룰 때, 협력은 어디서 오는가
+   WHEN WE RECKON WITH EACH OTHER, WHERE DOES COOPERATION COME FROM?
+   ACT I · DILEMMA   — 반복 죄수의 딜레마, 마지막 40수, 소음, 14전략 토너먼트, 생태계 진화
+   ACT II · TRIANGLE — 가위바위보 복제자 삼각형, 세 운명, 보존 고리, 호프 분기 μ_c = 1/6
+   ACT III · COMMONS — 64×64 공간 죄수 게임, 목초지의 산수, 다섯 규칙과 1/3 법칙
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI, D2R = PI / 180;
+const PL_W = 520, PL_H = 760;
+const CLR = {
+  bg: '#0A0908', ink: [236, 231, 219], bronze: [198, 157, 107], silver: [180, 174, 164], slate: [106, 104, 110]
+};
+const INK = 'rgba(236,231,219,.96)', INK1 = 'rgba(236,231,219,.90)', INK2 = 'rgba(236,231,219,.70)',
+  INK3 = 'rgba(236,231,219,.56)', INK4 = 'rgba(236,231,219,.40)', HAIR = 'rgba(236,231,219,.14)',
+  HAIR2 = 'rgba(236,231,219,.08)', AMBER = '#C69D6B', BRONZE = 'rgba(198,157,107,.94)',
+  SILVER = 'rgba(180,174,164,.80)', SAGE = 'rgba(150,170,150,.9)', SLATE = 'rgba(106,104,110,.95)';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const MODES = ['dilemma', 'triangle', 'commons'];
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════════════════════════ */
+const S = {
+  mode: 'dilemma', note: true, w: 1, h: 1, dpr: 1, T: 0, dt: 0,
+  ui: { top: 92, bot: 260, stageH: 300 }, msg: '', msgT: 0, ready: false, tapN: 0, lastInteract: 0
+};
+const L = { valid: false, wide: false, main: null, p1: null, p2: null, plate: null };
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PCG64 — numpy default_rng와 같은 난수 스트림 (소음 · 생태계 · 격자 출발점)
+   상태는 16비트 낱말 8개(128비트)로 잇는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PCG_MUL = [0xf645, 0x9fcc, 0xdf64, 0x4385, 0x5da4, 0x1fc6, 0xed05, 0x2360];
+const PCG_SEEDS = {
+  0: [[0x61e3, 0xa695, 0x5eb7, 0x958, 0x452d, 0x5996, 0xb534, 0x1aa1], [0x73a9, 0x4478, 0x33bc, 0x5881, 0x1a82, 0x3af7, 0xdadb, 0x418d]],
+  1: [[0xbc7e, 0x320f, 0x7d6f, 0x2a6e, 0x756c, 0xfedb, 0x484b, 0x9c5b], [0x937b, 0x5740, 0x57b9, 0xa198, 0xf895, 0x2645, 0xf2da, 0x922a]],
+  11: [[0x96e, 0x8690, 0xfcf8, 0xa9bb, 0xd4f8, 0x170a, 0xd0fb, 0x6b00], [0x734b, 0x8186, 0x1692, 0xb000, 0x71c3, 0xffe0, 0xac07, 0x5f8]]
+};
+function rotr64(hi, lo, r) {
+  r &= 63;
+  if (r === 0) return [hi >>> 0, lo >>> 0];
+  if (r < 32) return [((hi >>> r) | (lo << (32 - r))) >>> 0, ((lo >>> r) | (hi << (32 - r))) >>> 0];
+  r -= 32;
+  if (r === 0) return [lo >>> 0, hi >>> 0];
+  return [((lo >>> r) | (hi << (32 - r))) >>> 0, ((hi >>> r) | (lo << (32 - r))) >>> 0];
+}
+function makePCG(seed) {
+  const sd = PCG_SEEDS[seed] || PCG_SEEDS[0];
+  const w = sd[0].slice(), c = sd[1].slice();
+  const tmp = new Array(8);
+  return function next() {
+    let carry = 0;
+    for (let k = 0; k < 8; k++) {
+      let acc = carry;
+      for (let j = 0; j <= k; j++) acc += w[j] * PCG_MUL[k - j];
+      tmp[k] = acc & 0xFFFF;
+      carry = Math.floor(acc / 65536);
+    }
+    carry = 0;
+    for (let k = 0; k < 8; k++) {
+      const s = tmp[k] + c[k] + carry;
+      w[k] = s & 0xFFFF; carry = s >>> 16;
+    }
+    const hHi = ((w[7] << 16) | w[6]) >>> 0, hLo = ((w[5] << 16) | w[4]) >>> 0;
+    const lHi = ((w[3] << 16) | w[2]) >>> 0, lLo = ((w[1] << 16) | w[0]) >>> 0;
+    const xh = (hHi ^ lHi) >>> 0, xl = (hLo ^ lLo) >>> 0;
+    const rot = (w[7] >>> 10) & 63;
+    const r = rotr64(xh, xl, rot);
+    return r[0] * 2.3283064365386963e-10 + (r[1] >>> 11) * 1.1102230246251565e-16;
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · DILEMMA — 반복 죄수의 딜레마
+   T = 5 · R = 3 · P = 1 · S = 0 (액셀로드)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PAY = { T: 5, R: 3, P: 1, S: 0 };
+const T_ORDER = ['TFT', 'ALLC', 'ALLD', 'TFTT', 'GRIM', 'PAVLOV', 'GTFT', 'STFT', 'JOSS', 'CONTRITE', 'ALTERNATOR', 'RANDOM', 'HALF-THEN-D', 'ALLD-LATE'];
+const MY_LIST = ['TFT', 'GTFT', 'PAVLOV', 'TFTT', 'CONTRITE', 'ALLC', 'ALLD'];
+const OP_LIST = ['TFT', 'GTFT', 'PAVLOV', 'TFTT', 'CONTRITE', 'ALLC', 'ALLD', 'RANDOM', 'JOSS'];
+const STRAT_NOTE = {
+  'TFT': '먼저 협력, 뒤로는 직전 수를 그대로', 'GTFT': '배신에 셋에 한 번 용서', 'PAVLOV': '이기면 유지, 지면 바꾼다',
+  'TFTT': '두 번 배신해야 보복', 'CONTRITE': '둘 다 배신하면 먼저 협력', 'ALLC': '항상 협력', 'ALLD': '항상 배신',
+  'RANDOM': '난수', 'JOSS': '10% 확률로 배신하는 팃포탯', 'GRIM': '한 번의 배신에 영원히 보복', 'STFT': '먼저 배신하는 팃포탯',
+  'ALTERNATOR': '협력·배신 교대', 'HALF-THEN-D': '앞 100수만 협력', 'ALLD-LATE': '마지막 한 수만 협력'
+};
+function makeStrat(id) {
+  const obj = {
+    id: id, k: 0,
+    move: function (opp, own, t) {
+      switch (id) {
+        case 'TFT': return t === 0 ? 1 : opp[t - 1];
+        case 'ALLC': return 1;
+        case 'ALLD': return 0;
+        case 'TFTT':
+          if (t === 0) return 1;
+          if (t === 1) return opp[0] === 1 ? 1 : 0;
+          return (opp[t - 1] === 0 && opp[t - 2] === 0) ? 0 : 1;
+        case 'GRIM': return opp.indexOf(0) >= 0 ? 0 : 1;
+        case 'PAVLOV': {
+          if (t === 0) return 1;
+          const a = own[t - 1], b = opp[t - 1];
+          const pay = (a === 1 && b === 1) ? PAY.R : (a === 1 ? PAY.S : (b === 1 ? PAY.T : PAY.P));
+          return pay >= PAY.R ? a : 1 - a;
+        }
+        case 'GTFT':
+          if (t === 0) return 1;
+          if (opp[t - 1] === 1) return 1;
+          return (t % 3 === 0) ? 1 : 0;
+        case 'STFT': return t === 0 ? 0 : opp[t - 1];
+        case 'JOSS': {
+          const base = t === 0 ? 1 : opp[t - 1];
+          if (base === 1 && ((t * 7) % 10) === 0) return 0;
+          return base;
+        }
+        case 'CONTRITE':
+          if (t === 0) return 1;
+          if (own[t - 1] === 0 && opp[t - 1] === 0) return 1;
+          return opp[t - 1];
+        case 'ALTERNATOR': return t % 2 === 0 ? 1 : 0;
+        case 'RANDOM': {
+          obj.k++;
+          return (((Math.imul(obj.k, 2654435761) >>> 16) & 1) === 0) ? 1 : 0;
+        }
+        case 'HALF-THEN-D': return t < 100 ? 1 : 0;
+        case 'ALLD-LATE': return t < 199 ? 1 : 0;
+      }
+      return 1;
+    }
+  };
+  return obj;
+}
+/* 한 판의 점수만 — 토너먼트 · 생태계용 */
+function pdScore(s1, s2, rounds, noise, rng) {
+  const h1 = new Array(rounds), h2 = new Array(rounds);
+  let sc1 = 0, sc2 = 0;
+  for (let t = 0; t < rounds; t++) {
+    let a = s1.move(h2, h1, t);
+    let b = s2.move(h1, h2, t);
+    if (noise > 0) {
+      if (rng() < noise) a = 1 - a;
+      if (rng() < noise) b = 1 - b;
+    }
+    if (a === 1 && b === 1) { sc1 += PAY.R; sc2 += PAY.R; }
+    else if (a === 0 && b === 1) { sc1 += PAY.T; sc2 += PAY.S; }
+    else if (a === 1 && b === 0) { sc1 += PAY.S; sc2 += PAY.T; }
+    else { sc1 += PAY.P; sc2 += PAY.P; }
+    h1[t] = a; h2[t] = b;
+  }
+  return [sc1, sc2];
+}
+/* 14전략 라운드로빈 — 200수 × 5회, 점수 평균 (최대 600) */
+function pdTournament(noise) {
+  const strats = T_ORDER.map(makeStrat);
+  const rng = makePCG(0);
+  const n = T_ORDER.length, reps = 5, rounds = 200;
+  const tot = new Float64Array(n);
+  for (let rep = 0; rep < reps; rep++) {
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        tot[i] += pdScore(strats[i], strats[j], rounds, noise, rng)[0];
+      }
+    }
+  }
+  const avg = new Array(n);
+  for (let i = 0; i < n; i++) avg[i] = tot[i] / (reps * n);
+  const order = Array.from({ length: n }, (_, i) => i).sort((x, y) => (avg[y] - avg[x]) || (x - y));
+  return { noise: noise, avg: avg, order: order };
+}
+/* 짝 대결 하나 — 새 전략 · 새 난수(seed 1) */
+function pdPair(id1, id2, noise, rounds, seed) {
+  const s1 = makeStrat(id1), s2 = makeStrat(id2);
+  const rng = makePCG(seed == null ? 1 : seed);
+  return pdScore(s1, s2, rounds == null ? 200 : rounds, noise || 0, rng);
+}
+/* 생태계 — 14전략 보수 행렬(3판 평균, rng 11) → x′ᵢ ∝ xᵢ (Mx)ᵢ 400세대 */
+function pdEcology(noise) {
+  const n = T_ORDER.length;
+  const rng2 = makePCG(11);
+  const M = [];
+  for (let i = 0; i < n; i++) {
+    M.push(new Float64Array(n));
+    for (let j = 0; j < n; j++) {
+      const s1 = T_ORDER.map(makeStrat), s2 = T_ORDER.map(makeStrat);
+      let acc = 0;
+      for (let r = 0; r < 3; r++) acc += pdScore(s1[i], s2[j], 200, noise, rng2)[0];
+      M[i][j] = acc / 3;
+    }
+  }
+  let x = new Float64Array(n); x.fill(1 / n);
+  const hist = [x.slice()];
+  const fit = new Float64Array(n), y = new Float64Array(n);
+  for (let g = 0; g < 400; g++) {
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let j = 0; j < n; j++) s += M[i][j] * x[j];
+      fit[i] = s;
+    }
+    let tot = 0;
+    for (let i = 0; i < n; i++) { y[i] = x[i] * fit[i]; tot += y[i]; }
+    for (let i = 0; i < n; i++) y[i] = tot > 0 ? y[i] / tot : 1 / n;
+    x = y.slice();
+    hist.push(x.slice());
+  }
+  const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => hist[400][b] - hist[400][a]);
+  return { noise: noise, hist: hist, final: hist[400], order: order };
+}
+
+const DI = {
+  sub: 'match', my: 'TFT', opp: 'ALLD', rounds: 200, noise: 0,
+  t: 0, hm: [], ho: [], sm: 0, so: 0, cc: 0, cd: 0, dc: 0, dd: 0,
+  s1: null, s2: null, rng: null, playing: false, acc: 0, rate: 64,
+  tourKey: null, tour: null, ecoKey: null, eco: null, tourTimer: 0, ecoTimer: 0,
+  tourMs: 0, ecoMs: 0
+};
+function diSetup() {
+  DI.s1 = makeStrat(DI.my); DI.s2 = makeStrat(DI.opp);
+  DI.rng = makePCG(1);
+}
+function diClear() {
+  DI.t = 0; DI.hm = []; DI.ho = []; DI.sm = 0; DI.so = 0; DI.cc = 0; DI.cd = 0; DI.dc = 0; DI.dd = 0;
+  DI.playing = false; DI.acc = 0;
+  diSetup();
+}
+function diStep() {
+  if (DI.t >= DI.rounds) return null;
+  const t = DI.t;
+  let a = DI.s1.move(DI.ho, DI.hm, t);
+  let b = DI.s2.move(DI.hm, DI.ho, t);
+  if (DI.noise > 0) {
+    if (DI.rng() < DI.noise) a = 1 - a;
+    if (DI.rng() < DI.noise) b = 1 - b;
+  }
+  if (a === 1 && b === 1) { DI.sm += 3; DI.so += 3; DI.cc++; }
+  else if (a === 0 && b === 1) { DI.sm += 5; DI.so += 0; DI.dc++; }
+  else if (a === 1 && b === 0) { DI.sm += 0; DI.so += 5; DI.cd++; }
+  else { DI.sm += 1; DI.so += 1; DI.dd++; }
+  DI.hm.push(a); DI.ho.push(b); DI.t++;
+  return [a, b];
+}
+function diRunTo(n) { while (DI.t < n && DI.t < DI.rounds) diStep(); }
+function diRestart(complete) {
+  diClear();
+  if (complete) diRunTo(DI.rounds);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · TRIANGLE — 가위바위보 복제자 동역학
+   A = [[0, −b, a], [a, 0, −b], [−b, a, 0]] · ẋᵢ = xᵢ(fᵢ − f̄) + μ(⅓ − xᵢ)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TRI_DT = 0.0025;
+const TRI_RINGS = [
+  { c: 0.004, a: 0.068045, per: 16.794, lo: 0.0165, hi: 0.8639 },
+  { c: 0.010, a: 0.113781, per: 14.252, lo: 0.0437, hi: 0.7724 },
+  { c: 0.020, a: 0.175564, per: 12.421, lo: 0.0984, hi: 0.6489 },
+  { c: 0.030, a: 0.240358, per: 11.398, lo: 0.1773, hi: 0.5193 },
+  { c: 0.036, a: 0.300000, per: 10.950, lo: 0.2708, hi: 0.4000 }
+];
+const TRI = {
+  a: 1.00, b: 1.00, mu: 0.0,
+  x: [0.5, 0.3, 0.2], x0: [0.5, 0.3, 0.2],
+  auto: true, steps: 0, t: 0,
+  field: true, orbit: true, trail: true,
+  tr: [], xlog: [], logT: 0,
+  crossT: { up: null, dn: null }, crossGaps: [],
+  fieldLayer: null, fieldKey: '', orbitLayer: null, orbitKey: '',
+  drag: false, dirty: true, resetAt: 0
+};
+function triMat(a, b) { return [0, -b, a, a, 0, -b, -b, a, 0]; }
+function triV(x, a, b, mu) {
+  const A = triMat(a, b);
+  const f0 = A[0] * x[0] + A[1] * x[1] + A[2] * x[2];
+  const f1 = A[3] * x[0] + A[4] * x[1] + A[5] * x[2];
+  const f2 = A[6] * x[0] + A[7] * x[1] + A[8] * x[2];
+  const fb = x[0] * f0 + x[1] * f1 + x[2] * f2;
+  return [x[0] * (f0 - fb) + mu * (1 / 3 - x[0]), x[1] * (f1 - fb) + mu * (1 / 3 - x[1]), x[2] * (f2 - fb) + mu * (1 / 3 - x[2])];
+}
+function triRK4(x, a, b, mu, dt) {
+  const A = triMat(a, b);
+  const f = function (v) {
+    const g0 = A[0] * v[0] + A[1] * v[1] + A[2] * v[2];
+    const g1 = A[3] * v[0] + A[4] * v[1] + A[5] * v[2];
+    const g2 = A[6] * v[0] + A[7] * v[1] + A[8] * v[2];
+    const fb = v[0] * g0 + v[1] * g1 + v[2] * g2;
+    return [v[0] * (g0 - fb) + mu * (1 / 3 - v[0]), v[1] * (g1 - fb) + mu * (1 / 3 - v[1]), v[2] * (g2 - fb) + mu * (1 / 3 - v[2])];
+  };
+  const k1 = f(x);
+  const k2 = f([x[0] + dt / 2 * k1[0], x[1] + dt / 2 * k1[1], x[2] + dt / 2 * k1[2]]);
+  const k3 = f([x[0] + dt / 2 * k2[0], x[1] + dt / 2 * k2[1], x[2] + dt / 2 * k2[2]]);
+  const k4 = f([x[0] + dt * k3[0], x[1] + dt * k3[1], x[2] + dt * k3[2]]);
+  let y0 = x[0] + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+  let y1 = x[1] + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+  let y2 = x[2] + dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
+  if (y0 < 0) y0 = 0; if (y1 < 0) y1 = 0; if (y2 < 0) y2 = 0;
+  const s = y0 + y1 + y2;
+  if (s <= 0) return [1 / 3, 1 / 3, 1 / 3];
+  return [y0 / s, y1 / s, y2 / s];
+}
+function triDet(a, b) { return a * a * a - b * b * b; }
+function triMuC(a, b) { return b > a ? (b - a) / 6 : null; }
+function triRegime(a, b, mu) {
+  if (Math.abs(a - b) < 1e-9) return mu > 1e-12 ? 'FIXED' : 'CLOSED ORBITS';
+  if (a > b) return 'STABLE';
+  if (mu <= 1e-12) return 'HETEROCLINIC';
+  return mu < (b - a) / 6 - 1e-9 ? 'LIMIT CYCLE' : 'FIXED';
+}
+function triPeriodic(reg) { return reg === 'CLOSED ORBITS' || reg === 'LIMIT CYCLE'; }
+function triNorm(x) { const s = x[0] + x[1] + x[2]; return s > 0 ? [x[0] / s, x[1] / s, x[2] / s] : [1 / 3, 1 / 3, 1 / 3]; }
+function triResetTrail() {
+  TRI.x = TRI.x0.slice();
+  TRI.t = 0; TRI.steps = 0; TRI.tr = [TRI.x[0], TRI.x[1], TRI.x[2]];
+  TRI.xlog = [0, TRI.x[0]]; TRI.logT = 0;
+  TRI.crossT = { up: null, dn: null }; TRI.crossGaps = [];
+}
+function triCross(prevX1, curX1) {
+  const s0 = prevX1 - 1 / 3, s1 = curX1 - 1 / 3;
+  if ((s0 < 0) === (s1 < 0)) return;
+  const frac = Math.abs(s0) / (Math.abs(s0) + Math.abs(s1));
+  const tc = TRI.t - TRI_DT + frac * TRI_DT;
+  const key = s1 > 0 ? 'up' : 'dn';
+  const prev = TRI.crossT[key];
+  if (prev != null) {
+    const gap = tc - prev;
+    if (gap > 0.5 && gap < 80) { TRI.crossGaps.push(gap); if (TRI.crossGaps.length > 4) TRI.crossGaps.shift(); }
+  }
+  TRI.crossT[key] = tc;
+}
+function triStepOnce() {
+  const pv = TRI.x[0];
+  TRI.x = triRK4(TRI.x, TRI.a, TRI.b, TRI.mu, TRI_DT);
+  TRI.t += TRI_DT; TRI.steps++;
+  triCross(pv, TRI.x[0]);
+  TRI.tr.push(TRI.x[0], TRI.x[1], TRI.x[2]);
+  if (TRI.tr.length > 36000) TRI.tr.splice(0, 6000);
+  if (TRI.t - TRI.logT >= 0.05 || TRI.logT === 0) {
+    TRI.logT = TRI.t; TRI.xlog.push(TRI.t, TRI.x[0]);
+    if (TRI.xlog.length > 2400) TRI.xlog.splice(0, 400);
+  }
+}
+function triPeriod() {
+  const reg = triRegime(TRI.a, TRI.b, TRI.mu);
+  if (!triPeriodic(reg) || !TRI.crossGaps.length) return null;
+  const g = TRI.crossGaps.slice(-3);
+  return g.reduce((s, v) => s + v, 0) / g.length;
+}
+function triDerived() {
+  const reg = triRegime(TRI.a, TRI.b, TRI.mu);
+  const det = triDet(TRI.a, TRI.b);
+  const v = triV(TRI.x, TRI.a, TRI.b, TRI.mu);
+  return {
+    reg: reg, det: det, speed: Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]),
+    prod: TRI.x[0] * TRI.x[1] * TRI.x[2], period: triPeriod(), muC: triMuC(TRI.a, TRI.b)
+  };
+}
+
+/* 검증용 — x0에서 t = 0…T2 적분하며 [T1, T2] 구간의 x₁ 범위와 같은 방향 교차 간격을 잰다 */
+function triProbe(a, b, mu, x0, T1, T2) {
+  let x = triNorm(x0 || [0.5, 0.3, 0.2]);
+  const n1 = Math.round(T1 / TRI_DT), n2 = Math.round(T2 / TRI_DT);
+  let lo = 1, hi = 0, prev = x[0], upPrev = null, dnPrev = null, gaps = [];
+  for (let i = 1; i <= n2; i++) {
+    x = triRK4(x, a, b, mu, TRI_DT);
+    const t = i * TRI_DT;
+    if (i >= n1) {
+      if (x[0] < lo) lo = x[0]; if (x[0] > hi) hi = x[0];
+      const s0 = prev - 1 / 3, s1 = x[0] - 1 / 3;
+      if ((s0 < 0) !== (s1 < 0)) {
+        const tc = t - TRI_DT + Math.abs(s0) / (Math.abs(s0) + Math.abs(s1)) * TRI_DT;
+        if (s1 > 0) { if (upPrev != null) gaps.push(tc - upPrev); upPrev = tc; }
+        else { if (dnPrev != null) gaps.push(tc - dnPrev); dnPrev = tc; }
+      }
+    }
+    prev = x[0];
+  }
+  const g = gaps.length ? gaps.reduce((s, v) => s + v, 0) / gaps.length : null;
+  return { lo: lo, hi: hi, gap: g, xEnd: x.slice(), n: n2 };
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · COMMONS — FIELD(64×64) · HERD(목초지) · RULES(다섯 규칙 · 1/3 법칙)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const FL_L = 64, FL_N = FL_L * FL_L;
+const FL = {
+  sub: 'field', b: 1.90, sync: true, running: true, speed: 0, gen: 0,
+  grid: new Uint8Array(FL_N), next: new Uint8Array(FL_N), score: new Float32Array(FL_N),
+  fC: 0.5, hist: [], mean100: 0, min100: 0, max100: 0,
+  acc: 0, updAcc: 0, rng: null, seedIdx: 0,
+  layer: null, layerCtx: null, img: null
+};
+function flRng() { return makePCG(11); }
+function flRandomInit() {
+  const r = flRng();
+  for (let i = 0; i < FL_N; i++) FL.grid[i] = r() < 0.5 ? 1 : 0;
+  FL.gen = 0; FL.hist = []; FL.acc = 0; FL.updAcc = 0; FL.rng = flRng();
+  flCount(); flPushHist();
+}
+function flSeedBlock(k) {
+  FL.grid.fill(0);
+  const c = FL_L >> 1, s = Math.floor(k / 2);
+  for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) {
+    const y = (c - s + dy + FL_L) % FL_L, x = (c - s + dx + FL_L) % FL_L;
+    FL.grid[y * FL_L + x] = 1;
+  }
+  FL.gen = 0; FL.hist = []; FL.acc = 0; FL.updAcc = 0; FL.rng = flRng();
+  flCount(); flPushHist();
+}
+function flCount() {
+  let c = 0;
+  for (let i = 0; i < FL_N; i++) c += FL.grid[i];
+  FL.fC = c / FL_N;
+}
+function flPushHist() {
+  FL.hist.push(FL.fC);
+  if (FL.hist.length > 400) FL.hist.shift();
+  const h = FL.hist, n = h.length, from = Math.max(0, n - 100);
+  let s = 0, mn = 1, mx = 0;
+  for (let i = from; i < n; i++) { const v = h[i]; s += v; if (v < mn) mn = v; if (v > mx) mx = v; }
+  const c = n - from;
+  FL.mean100 = c ? s / c : FL.fC; FL.min100 = c ? mn : FL.fC; FL.max100 = c ? mx : FL.fC;
+}
+/* 한 세대 — 동기 갱신 (Moore 8 + self, 자기 점수가 최고면 유지, 엄밀히 더 높은 첫 이웃의 전략을 베낀다) */
+function flStepSync() {
+  const L = FL_L, b = FL.b, g = FL.grid, sc = FL.score, nx = FL.next;
+  for (let y = 0; y < L; y++) {
+    const yu = ((y - 1 + L) % L) * L, yd = ((y + 1) % L) * L, y0 = y * L;
+    for (let x = 0; x < L; x++) {
+      const xl = (x - 1 + L) % L, xr = (x + 1) % L;
+      const nb = g[yu + xl] + g[yu + x] + g[yu + xr] + g[y0 + xl] + g[y0 + x] + g[y0 + xr] + g[yd + xl] + g[yd + x] + g[yd + xr];
+      sc[y0 + x] = g[y0 + x] ? nb : nb * b;
+    }
+  }
+  for (let y = 0; y < L; y++) {
+    const yu = ((y - 1 + L) % L) * L, yd = ((y + 1) % L) * L, y0 = y * L;
+    for (let x = 0; x < L; x++) {
+      const xl = (x - 1 + L) % L, xr = (x + 1) % L;
+      const i0 = y0 + x;
+      let best = sc[i0], src = g[i0];
+      let v = sc[yu + xl]; if (v > best) { best = v; src = g[yu + xl]; }
+      v = sc[yu + x]; if (v > best) { best = v; src = g[yu + x]; }
+      v = sc[yu + xr]; if (v > best) { best = v; src = g[yu + xr]; }
+      v = sc[y0 + xl]; if (v > best) { best = v; src = g[y0 + xl]; }
+      v = sc[y0 + xr]; if (v > best) { best = v; src = g[y0 + xr]; }
+      v = sc[yd + xl]; if (v > best) { best = v; src = g[yd + xl]; }
+      v = sc[yd + x]; if (v > best) { best = v; src = g[yd + x]; }
+      v = sc[yd + xr]; if (v > best) { best = v; src = g[yd + xr]; }
+      nx[i0] = src;
+    }
+  }
+  FL.grid = nx; FL.next = g;
+  FL.gen++; flCount(); flPushHist();
+}
+/* 비동기 — 한 칸을 무작위로 골라 그 칸만 이웃의 최고 점수를 베낀다 */
+function flAsyncStepSteps(n) {
+  const L = FL_L, b = FL.b, g = FL.grid, r = FL.rng;
+  for (let k = 0; k < n; k++) {
+    const cy = Math.floor(r() * L), cx = Math.floor(r() * L);
+    let best = -1, src = g[cy * L + cx];
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const y = (cy + dy + L) % L, x = (cx + dx + L) % L;
+        let cnt = 0;
+        for (let ey = -1; ey <= 1; ey++) {
+          const yy = ((y + ey + L) % L) * L;
+          for (let ex = -1; ex <= 1; ex++) cnt += g[yy + ((x + ex + L) % L)];
+        }
+        const s = g[y * L + x] ? cnt : cnt * b;
+        if (s > best) { best = s; src = g[y * L + x]; }
+      }
+    }
+    g[cy * L + cx] = src;
+  }
+  FL.updAcc += n;
+  while (FL.updAcc >= FL_N) { FL.updAcc -= FL_N; FL.gen++; }
+  flCount(); FL.acc += 1;
+  if (FL.acc >= 1) { FL.acc = 0; flPushHist(); }
+}
+function flBuildLayer() {
+  const c = document.createElement('canvas'); c.width = FL_L; c.height = FL_L;
+  FL.layer = c; FL.layerCtx = c.getContext('2d'); FL.img = FL.layerCtx.createImageData(FL_L, FL_L);
+}
+function flPaintLayer() {
+  if (!FL.layer) flBuildLayer();
+  const d = FL.img.data, g = FL.grid;
+  for (let i = 0; i < FL_N; i++) {
+    const k = i * 4;
+    if (g[i]) { d[k] = 236; d[k + 1] = 231; d[k + 2] = 219; d[k + 3] = 255; }
+    else { d[k] = 40; d[k + 1] = 39; d[k + 2] = 38; d[k + 3] = 255; }
+  }
+  FL.layerCtx.putImageData(FL.img, 0, 0);
+}
+function flSetCell(gx, gy, val) {
+  if (gx < 0 || gy < 0 || gx >= FL_L || gy >= FL_L) return;
+  FL.grid[gy * FL_L + gx] = val ? 1 : 0;
+  flCount();
+}
+
+/* 목초지 — n명, a = 100, b = 1, c = 20 */
+const HD = { n: 10, a: 100, b: 1, c: 20, base: 'nash', extra: 0, x1: null };
+function herdVals(n) {
+  const a = HD.a, b = HD.b, c = HD.c;
+  const xStar = (a - c) / (b * (n + 1));
+  const XN = n * xStar;
+  const XS = (a - c) / (2 * b), xS = XS / n;
+  const XFA = (a - c) / b;
+  const PN = XN * (a - b * XN) - c * XN;
+  const PS = XS * (a - b * XS) - c * XS;
+  return { n: n, xStar: xStar, XN: XN, XS: XS, xS: xS, XFA: XFA, PN: PN, PS: PS, perN: PN / n, perS: PS / n, ratioX: XN / XS, ratioP: PN / PS };
+}
+function herdState() {
+  const V = herdVals(HD.n);
+  const xo = HD.base === 'opt' ? V.xS : V.xStar;
+  const x1 = HD.base === 'opt' ? V.xS + HD.extra : V.xStar + HD.extra;
+  const X = (HD.n - 1) * xo + x1;
+  const pi1 = x1 * (HD.a - HD.b * X) - HD.c * x1;
+  const tot = X * (HD.a - HD.b * X) - HD.c * X;
+  return { V: V, xo: xo, x1: x1, X: X, pi1: pi1, tot: tot };
+}
+
+/* 규칙 — 다섯 임계식 + 유한 무리 */
+const RU_K = [2, 3, 4, 6, 8, 12];
+const RU = {
+  bc: 3.0, on: { kin: true, dir: true, ind: true, net: true, grp: true },
+  r: 0.40, w: 0.25, q: 0.50, k: 3, gn: 10, gm: 5,
+  N: 40, n: 10, wf: 0.01,
+  curve: null, curveKey: '', curveN: 0
+};
+function ruleChecks() {
+  const c_over_b = 1 / RU.bc;
+  return {
+    kin: { thr: c_over_b, val: RU.r, pass: RU.r > c_over_b, expr: 'r > c/b', label: '친족' },
+    dir: { thr: c_over_b, val: RU.w, pass: RU.w > c_over_b, expr: 'w > c/b', label: '직접 상호성' },
+    ind: { thr: c_over_b, val: RU.q, pass: RU.q > c_over_b, expr: 'q > c/b', label: '간접 상호성' },
+    net: { thr: RU.k, val: RU.bc, pass: RU.bc > RU.k, expr: 'b/c > k', label: '네트워크' },
+    grp: { thr: 1 + RU.gn / RU.gm, val: RU.bc, pass: RU.bc > 1 + RU.gn / RU.gm, expr: 'b/c > 1 + n/m', label: '집단 선택' }
+  };
+}
+function finMat(n) { return { a: 3 * n, b: (n - 1), c: 5 + (n - 1), d: n }; }
+function finRho(N, a, b, c, d, w) {
+  let gamma = 1, sum = 1;
+  for (let j = 1; j < N; j++) {
+    const fA = 1 - w + w * ((j - 1) * a + (N - j) * b);
+    const fB = 1 - w + w * (j * c + (N - j - 1) * d);
+    gamma *= fB / fA;
+    sum += gamma;
+  }
+  return 1 / sum;
+}
+function finDerived() {
+  const m = finMat(RU.n);
+  const den = (m.a - m.b - m.c + m.d);
+  const xStar = den !== 0 ? (m.d - m.b) / den : 0;
+  const Nmin = (2 * m.a + m.b + m.c - 4 * m.d) / (m.a + 2 * m.b - m.c - 2 * m.d);
+  const rho = finRho(RU.N, m.a, m.b, m.c, m.d, RU.wf);
+  const val = RU.N * rho;
+  return { m: m, xStar: xStar, Nmin: Nmin, rho: rho, Nrho: val, law: (m.a + 2 * m.b) > (m.c + 2 * m.d), lhs: m.a + 2 * m.b, rhs: m.c + 2 * m.d };
+}
+function finCurve() {
+  const key = RU.n + '|' + RU.wf;
+  if (RU.curveKey === key && RU.curve) return RU.curve;
+  const m = finMat(RU.n);
+  const out = new Float64Array(201);
+  for (let N = 3; N <= 200; N++) out[N] = N * finRho(N, m.a, m.b, m.c, m.d, RU.wf);
+  RU.curve = out; RU.curveKey = key; RU.curveN = RU.n;
+  return out;
+}
+function finMinN(N) {
+  const w = 0.001;
+  for (let n = 2; n <= 40; n++) {
+    const m = finMat(n);
+    if (N * finRho(N, m.a, m.b, m.c, m.d, w) > 1) return n;
+  }
+  return null;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIMPLE HELPERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '' };
+function sups(n) { return String(n).split('').map(c => SUP[c] || c).join(''); }
+function sgn(v, d) { const s = Math.abs(v).toFixed(d == null ? 6 : d); return (v < 0 ? '−' : '+') + s; }
+function sci(v, sig) {
+  if (v === 0) return '0.0';
+  sig = sig == null ? 2 : sig;
+  const a = Math.abs(v);
+  if (a >= 1e-3 && a < 1e4) return v.toFixed(a >= 1 ? 2 : 3);
+  const e = Math.floor(Math.log10(a));
+  const m = v / Math.pow(10, e);
+  return m.toFixed(sig - 1) + '×10' + sups(e);
+}
+function fmtInt(v) { return Math.round(v).toLocaleString('en-US'); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LAYOUT — 520 × 760 plate in every act; two panels beside (wide) or below (narrow)
+   ═══════════════════════════════════════════════════════════════════════════ */
+function panelKinds() {
+  if (S.mode === 'dilemma') return ['dipanel', 'ditable'];
+  if (S.mode === 'triangle') return ['tripPanel', 'triTable'];
+  if (FL.sub === 'field') return ['flpanel', 'fltable'];
+  if (FL.sub === 'herd') return ['hdpanel', 'hdtable'];
+  return ['rupanel', 'rutable'];
+}
+function aspectRect(m, asp, capH, padX, padY) {
+  const availW = Math.max(40, m.w - padX * 2), availH = Math.max(40, m.h - capH - padY);
+  let w = Math.min(availW, availH * asp), h = w / asp;
+  const x = m.x + (m.w - w) / 2, y = m.y + padY + Math.max(0, (availH - h) / 2);
+  return { x: x, y: y, w: w, h: h, capY: y + h + 16 };
+}
+function computeSubRects() { L.plate = aspectRect(L.main, PL_W / PL_H, 24, L.wide ? 16 : 8, L.wide ? 8 : 2); }
+function planLayouts() {
+  const st = { x: 0, y: S.ui.top, w: S.w, h: Math.max(1, S.ui.bot - S.ui.top) };
+  const wide = S.w >= 820 && st.w / Math.max(1, st.h) > 1.25;
+  const kinds = panelKinds();
+  L.wide = wide; L.valid = false;
+  if (wide) {
+    const m = 28, gap = 26;
+    const availH = Math.max(90, st.h - 10);
+    const pw = clamp(st.w * 0.33, 330, 500);
+    const fw = clamp(availH * (PL_W / PL_H) + 54, 380, 660);
+    const totalW = fw + gap + pw;
+    const x0 = st.x + Math.max(m, (st.w - totalW) / 2);
+    const y0 = st.y + 8;
+    L.main = { x: x0, y: y0, w: fw, h: availH - 4 };
+    const px0 = x0 + fw + gap;
+    const ph = (availH - gap) / 2;
+    L.p1 = { x: px0, y: y0, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: px0, y: y0 + ph + gap, w: pw, h: ph, kind: kinds[1] };
+  } else {
+    const m = S.w < 380 ? 8 : 12, gap = 8;
+    const areaW = Math.min(st.w - 2 * m, 560);
+    const areaX = st.x + (st.w - areaW) / 2;
+    let mh = Math.min(st.h * 0.70, (areaW - 12) * (PL_H / PL_W) + 30);
+    mh = Math.max(130, Math.min(mh, st.h - 110));
+    L.main = { x: areaX, y: st.y + 2, w: areaW, h: mh };
+    const py = st.y + 2 + mh + gap;
+    const ph = Math.max(48, st.h - mh - gap - 4);
+    const pw = (areaW - gap) / 2;
+    L.p1 = { x: areaX, y: py, w: pw, h: ph, kind: kinds[0] };
+    L.p2 = { x: areaX + pw + gap, y: py, w: pw, h: ph, kind: kinds[1] };
+  }
+  L.valid = true;
+  computeSubRects();
+}
+
+/* ── canvas & text helpers ── */
+function tmono(g, s, x, y, size, col, align, spacing) {
+  g.font = '500 ' + size + 'px ' + MONO; g.fillStyle = col || INK3;
+  g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  if (spacing) { try { g.letterSpacing = spacing + 'px'; } catch (e) {} }
+  g.fillText(s, x, y);
+  if (spacing) { try { g.letterSpacing = '0px'; } catch (e) {} }
+}
+function tserif(g, s, x, y, size, col, align, italic) {
+  g.font = (italic ? 'italic ' : '') + '400 ' + size + 'px ' + SERIF; g.fillStyle = col || INK1;
+  g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y);
+}
+function tkrs(g, s, x, y, size, col, align) {
+  g.font = '400 ' + size + 'px ' + KRSERIF; g.fillStyle = col || INK1;
+  g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y);
+}
+function hline(g, x0, y0, x1, y1, col, w) {
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+  g.lineWidth = w || 1; g.strokeStyle = col || HAIR; g.setLineDash([]); g.lineCap = 'butt'; g.stroke();
+}
+function vline(g, x0, y0, y1, col, w) { hline(g, x0, y0, x0, y1, col, w); }
+function dot(g, x, y, r, col) { g.beginPath(); g.arc(x, y, Math.max(0.2, r), 0, TAU); g.fillStyle = col; g.fill(); }
+function ring(g, x, y, r, col, w) { g.beginPath(); g.arc(x, y, Math.max(0.2, r), 0, TAU); g.lineWidth = w || 1; g.strokeStyle = col; g.stroke(); }
+function panelHead(g, r, title, right) {
+  hline(g, r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, HAIR, 1);
+  tmono(g, title, r.x + 1, r.y + 13, 8.6, INK3, 'left');
+  if (right) tmono(g, right, r.x + r.w - 1, r.y + 13, 8.6, INK1, 'right');
+  return { x: r.x + 2, y: r.y + 22, w: r.w - 4, h: r.h - 26 };
+}
+function kvRow(g, x, y, w, k, v, opt) {
+  opt = opt || {};
+  const fs = opt.fs || 8.6, fv = opt.fv || 10.0;
+  tmono(g, k, x, y, fs, opt.kcol || INK3, 'left');
+  tmono(g, v, x + w, y, fv, opt.vcol || INK1, 'right');
+}
+function drawMsg(g) {
+  if (S.msgT <= 0) return;
+  const a = clamp01(S.msgT / 0.4);
+  g.globalAlpha = a;
+  const pr = L.plate;
+  const my = pr ? pr.y + (26 / PL_H) * pr.h : (L.main ? L.main.y + 10 : 80);
+  const fs = S.w < 560 ? 8.0 : 9.6;
+  tmono(g, S.msg, S.w / 2, my, fs, AMBER, 'center', S.w < 560 ? 0.6 : 1.2);
+  g.globalAlpha = 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT I · DILEMMA — plates (MATCH · TOURNAMENT · ECOLOGY)
+   ═══════════════════════════════════════════════════════════════════════════ */
+function diCum() {
+  const n = DI.t, cm = new Float32Array(n + 1), co = new Float32Array(n + 1);
+  let sm = 0, so = 0;
+  for (let i = 0; i < n; i++) {
+    const a = DI.hm[i], b = DI.ho[i];
+    if (a === 1 && b === 1) { sm += 3; so += 3; }
+    else if (a === 0 && b === 1) { sm += 5; }
+    else if (a === 1 && b === 0) { so += 5; }
+    else { sm += 1; so += 1; }
+    cm[i + 1] = sm; co[i + 1] = so;
+  }
+  return { cm: cm, co: co };
+}
+function renderDilemma(g, pr) {
+  const F = 1, fs = n => n;
+  if (DI.sub === 'tournament') { renderDiTour(g, pr, F, fs); return; }
+  if (DI.sub === 'ecology') { renderDiEco(g, pr, F, fs); return; }
+  tmono(g, 'ACT I · DILEMMA — 겨룸의 판', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, 'T 5 · R 3 · P 1 · S 0', 494, 18, fs(8.4), INK3, 'right', 0.1 * F);
+  /* ── last 40 moves: two rows of small squares ── */
+  const X0 = 26, CW = 458, NCELL = 40, cellW = CW / NCELL, gap = 1.3 * F;
+  const drawRow = (hist, y, colC, colD) => {
+    for (let i = 0; i < NCELL; i++) {
+      const r = DI.t - NCELL + i;
+      const x = X0 + i * cellW;
+      if (r < 0) {
+        g.strokeStyle = HAIR2; g.lineWidth = Math.max(0.5, 0.7 * F);
+        g.strokeRect(x + gap / 2, y, cellW - gap, 19 * F);
+      } else {
+        g.fillStyle = hist[r] ? colC : colD;
+        g.fillRect(x + gap / 2, y, cellW - gap, 19 * F);
+      }
+    }
+  };
+  const myName = DI.my, oppName = DI.opp;
+  tmono(g, '나 · ' + myName, 26, 49, fs(8.4), INK2, 'left', 0.4 * F);
+  tmono(g, DI.t ? ('ROUND ' + Math.max(1, DI.t - NCELL + 1) + '–' + DI.t + ' / ' + DI.rounds) : ('0 / ' + DI.rounds), 494, 49, fs(8.0), INK4, 'right', 0.2 * F);
+  drawRow(DI.hm, 55 * F, 'rgba(236,231,219,.94)', '#6A686E');
+  tmono(g, '상대 · ' + oppName, 26, 90, fs(8.4), INK2, 'left', 0.4 * F);
+  tmono(g, '협력 = 상아 · 배신 = 슬레이트', 494, 90, fs(7.6), INK4, 'right', 0.1 * F);
+  drawRow(DI.ho, 96 * F, 'rgba(236,231,219,.94)', '#6A686E');
+  /* highlight the latest cell */
+  if (DI.t > 0) {
+    const ci = (DI.t - 1) % NCELL;
+    const x = X0 + ci * cellW;
+    g.strokeStyle = BRONZE; g.lineWidth = Math.max(0.8, 1.2 * F);
+    g.strokeRect(x + gap / 2 - 1, 55 * F - 1, cellW - gap + 2, 19 * F + 2);
+    g.strokeRect(x + gap / 2 - 1, 96 * F - 1, cellW - gap + 2, 19 * F + 2);
+  }
+  /* ── score bars ── */
+  const maxScore = DI.rounds * 5;
+  const bar = (y, label, val, col) => {
+    tmono(g, label, 26, y + 8 * F, fs(8.4), INK3, 'left', 0.4 * F);
+    const bx = 132, bw = 300;
+    hline(g, bx, y + 4 * F, bx + bw, y + 4 * F, HAIR2, 1);
+    g.fillStyle = col; g.fillRect(bx, y, Math.max(0, bw * clamp01(val / maxScore)), 8 * F);
+    tmono(g, String(val), 494, y + 8 * F, fs(10), INK1, 'right', 0);
+  };
+  bar(126 * F, '나', DI.sm, 'rgba(236,231,219,.92)');
+  bar(144 * F, '상대', DI.so, 'rgba(198,157,107,.92)');
+  tmono(g, '0', 132, 160 * F, fs(7.2), INK4, 'left', 0);
+  tmono(g, '최대 ' + maxScore + ' (200수 × R 3)', 432, 160 * F, fs(7.2), INK4, 'right', 0.1 * F);
+  /* ── scoreboard ── */
+  tserif(g, String(DI.sm), 26, 205 * F, fs(42), INK, 'left');
+  tserif(g, String(DI.so), 494, 205 * F, fs(42), BRONZE, 'right');
+  tserif(g, ':', 260, 203 * F, fs(24), INK4, 'center');
+  const diff = DI.sm - DI.so;
+  const coop = DI.t ? (DI.hm.reduce((s, v) => s + v, 0) + DI.ho.reduce((s, v) => s + v, 0)) / (2 * DI.t) : 0;
+  let streak = 0;
+  if (DI.t > 0) {
+    const la = DI.hm[DI.t - 1], lb = DI.ho[DI.t - 1];
+    for (let i = DI.t - 1; i >= 0; i--) { if (DI.hm[i] === la && DI.ho[i] === lb) streak++; else break; }
+  }
+  tmono(g, 'Δ ' + (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff), 260, 228 * F, fs(9.4), diff >= 0 ? INK1 : BRONZE, 'center', 0.3 * F);
+  tmono(g, 'COOP ' + (coop * 100).toFixed(1) + '%', 26, 228 * F, fs(8.6), INK3, 'left', 0.3 * F);
+  tmono(g, 'STREAK ×' + streak, 494, 228 * F, fs(8.6), INK3, 'right', 0.3 * F);
+  /* ── cumulative score graph ── */
+  const G = { x: 26, y: 250, w: 458, h: 132 };
+  const yMax = maxScore;
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  [0.5, 1].forEach(f => {
+    const y = G.y + G.h - f * G.h;
+    hline(g, G.x, y, G.x + G.w, y, HAIR2, 1);
+    tmono(g, String(Math.round(yMax * f)), G.x - 4 * F, y + 3 * F, fs(7.0), INK4, 'right', 0);
+  });
+  tmono(g, 'CUMULATIVE', G.x, G.y - 6 * F, fs(7.8), INK2, 'left', 0.6 * F);
+  tmono(g, '최대 ' + maxScore, G.x + G.w, G.y - 6 * F, fs(7.2), INK4, 'right', 0.2 * F);
+  if (DI.t > 0) {
+    const C = diCum();
+    const px = i => G.x + (i / DI.rounds) * G.w;
+    const py = v => G.y + G.h - (v / yMax) * G.h;
+    const line = (arr, col, lw) => {
+      g.beginPath();
+      for (let i = 1; i <= DI.t; i++) { if (i === 1) g.moveTo(px(0), py(0)); g.lineTo(px(i), py(arr[i])); }
+      g.strokeStyle = col; g.lineWidth = lw; g.setLineDash([]); g.stroke();
+    };
+    line(C.co, 'rgba(198,157,107,.92)', Math.max(1.1, 1.4 * F));
+    line(C.cm, 'rgba(236,231,219,.94)', Math.max(1.1, 1.4 * F));
+    dot(g, px(DI.t), py(C.cm[DI.t]), 2.6 * F, 'rgba(243,238,229,1)');
+    dot(g, px(DI.t), py(C.co[DI.t]), 2.6 * F, 'rgba(198,157,107,1)');
+    tmono(g, '나', px(DI.t) - 6 * F, py(C.cm[DI.t]) - 5 * F, fs(7.2), INK2, 'right', 0.1 * F);
+    tmono(g, '상대', px(DI.t) - 6 * F, py(C.co[DI.t]) + 11 * F, fs(7.2), BRONZE, 'right', 0.1 * F);
+  }
+  [0, DI.rounds / 2, DI.rounds].forEach((v, i) => {
+    const x = G.x + (v / DI.rounds) * G.w;
+    tmono(g, String(v), x, G.y + G.h + 12 * F, fs(7.0), INK4, i === 0 ? 'left' : i === 1 ? 'center' : 'right', 0);
+  });
+  /* ── payoff matrix 2 × 2 ── */
+  const MX = 26, MY = 392;
+  tmono(g, 'PAYOFF — 나 · 상대', MX, MY, fs(7.8), INK2, 'left', 0.5 * F);
+  const cw = 104 * F, chh = 22 * F;
+  tmono(g, '상대 C', MX + 96 * F + cw / 2, MY + 16 * F, fs(7.2), INK4, 'center', 0.2 * F);
+  tmono(g, '상대 D', MX + 96 * F + cw * 1.5 + 4 * F, MY + 16 * F, fs(7.2), INK4, 'center', 0.2 * F);
+  const lastPair = DI.t ? [DI.hm[DI.t - 1], DI.ho[DI.t - 1]] : null;
+  const cells = [[3, 3, 1, 1], [0, 5, 1, 0], [5, 0, 0, 1], [1, 1, 0, 0]];
+  for (let r = 0; r < 2; r++) {
+    tmono(g, r === 0 ? '나 C' : '나 D', MX, MY + 38 * F + r * (chh + 4 * F), fs(7.2), INK4, 'left', 0.2 * F);
+    for (let c2 = 0; c2 < 2; c2++) {
+      const k = cells[r * 2 + c2];
+      const x = MX + 96 * F + c2 * (cw + 4 * F), y = MY + 24 * F + r * (chh + 4 * F);
+      const hot = lastPair && lastPair[0] === k[2] && lastPair[1] === k[3];
+      g.strokeStyle = hot ? BRONZE : HAIR2; g.lineWidth = hot ? Math.max(0.9, 1.1 * F) : 1;
+      g.strokeRect(x, y, cw, chh);
+      tmono(g, k[0] + ' · ' + k[1], x + cw / 2, y + chh * 0.68, fs(8.2), hot ? INK : INK2, 'center', 0.1 * F);
+    }
+  }
+  /* ── outcome ribbon ── */
+  const RY = 494;
+  tmono(g, 'OUTCOMES ' + DI.rounds + '수 — CC ' + DI.cc + ' · CD ' + DI.cd + ' · DC ' + DI.dc + ' · DD ' + DI.dd, 26, RY, fs(7.8), INK2, 'left', 0.3 * F);
+  const bw = 458 / DI.rounds;
+  for (let i = 0; i < DI.rounds; i++) {
+    const x = 26 + i * bw;
+    if (i < DI.t) {
+      const a = DI.hm[i], b = DI.ho[i];
+      g.fillStyle = a === 1 && b === 1 ? 'rgba(236,231,219,.92)' : a === 0 && b === 0 ? '#5A585E' : a === 0 && b === 1 ? 'rgba(198,157,107,.86)' : 'rgba(150,150,152,.72)';
+    } else g.fillStyle = 'rgba(236,231,219,.07)';
+    g.fillRect(x, RY + 6 * F, Math.max(0.5, bw - 0.4), 9 * F);
+  }
+  /* ── formula lines ── */
+  tmono(g, 'T 5 · R 3 · P 1 · S 0 — D가 C를 엄밀히 지배한다: 5 > 3, 1 > 0. 2R 6 > T + S 5.', 26, 532, fs(8.2), INK3, 'left', 0.05 * F);
+  tkrs(g, '한 번만 겨루면 배신이 이긴다. 그러나 되풀이되는 판에서 팃포탯은 먼저 배신하지 않고,', 26, 558 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '배신하면 똑같이 돌려주고, 상대가 다시 협력하면 용서한다.', 26, 574 * F, fs(9.4), INK2, 'left');
+  /* dynamic bottom */
+  const msg = DI.playing ? ('ROUND ' + DI.t + ' / ' + DI.rounds + ' — PLAYING') : (DI.t >= DI.rounds ? (myName + ' ⇄ ' + oppName + ' · ' + DI.sm + ' : ' + DI.so) : 'READY — PRESS PLAY');
+  tmono(g, msg, 26, 706 * F, fs(9.2), BRONZE, 'left', 0.5 * F);
+  tmono(g, DI.noise > 0 ? ('NOISE ' + (DI.noise * 100).toFixed(1) + '%') : 'NOISELESS', 494, 706 * F, fs(8.2), INK4, 'right', 0.3 * F);
+}
+function renderDiTour(g, pr, F, fs) {
+  const tour = DI.tour;
+  tmono(g, 'ACT I · DILEMMA — 토너먼트', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, '14 전략 · 200수 × 5회 · 최대 600', 494, 18, fs(8.0), INK3, 'right', 0.1 * F);
+  if (!tour) {
+    tmono(g, 'CALCULATING…', 260, 380 * F, fs(10), INK3, 'center', 1.0 * F);
+    return;
+  }
+  const tftIdx = T_ORDER.indexOf('TFT');
+  const tftRank = tour.order.indexOf(tftIdx) + 1;
+  tmono(g, 'NOISE ' + (tour.noise * 100).toFixed(1) + '%', 26, 38, fs(8.6), BRONZE, 'left', 0.4 * F);
+  tmono(g, 'TFT ' + tftRank + '위 · ' + tour.avg[tftIdx].toFixed(2), 494, 38, fs(8.6), INK1, 'right', 0.2 * F);
+  hline(g, 26, 46, 494, 46, HAIR2, 1);
+  const y0 = 56, rh = 37;
+  tour.order.forEach((idx, r) => {
+    const nm = T_ORDER[idx], avg = tour.avg[idx];
+    const y = y0 + r * rh;
+    const top3 = r < 3;
+    tmono(g, String(r + 1).padStart(2, '0'), 26, y + 14 * F, fs(7.8), r === 0 ? BRONZE : INK4, 'left', 0.2 * F);
+    const isT = nm === 'TFT';
+    tmono(g, nm, 48, y + 14 * F, fs(9.0), isT ? AMBER : top3 ? INK : INK2, 'left', 0.2 * F);
+    let tag = '';
+    if (nm === DI.my) tag = 'MY';
+    if (nm === DI.opp) tag += (tag ? '·' : '') + 'OPP';
+    if (tag) tmono(g, tag, 142, y + 14 * F, fs(6.8), nm === DI.my ? BRONZE : INK3, 'left', 0.2 * F);
+    const bw = 240 * clamp01((avg - 400) / 140);
+    g.fillStyle = r === 0 ? 'rgba(198,157,107,.92)' : (isT ? 'rgba(198,157,107,.55)' : 'rgba(236,231,219,.70)');
+    g.fillRect(180, y + 5 * F, Math.max(1.5, bw), 9 * F);
+    tmono(g, avg.toFixed(2), 494, y + 14 * F, fs(9.2), top3 ? INK1 : INK2, 'right', 0);
+    if (r < 13) hline(g, 180, y + rh - 2 * F, 494, y + rh - 2 * F, HAIR2, 1);
+  });
+  const RY = 596;
+  hline(g, 26, RY - 14, 494, RY - 14, HAIR2, 1);
+  tmono(g, 'NOISE 0%  TFT 524.29 · GTFT 517.14 · TFTT 516.00 · CONTRITE 507.14 · GRIM 499.33', 26, RY, fs(7.6), INK3, 'left', 0.05 * F);
+  tmono(g, 'NOISE 1%  ALTERNATOR 495.56 · PAVLOV 486.47 · GRIM 484.66 · TFT 464.99 (9위)', 26, RY + 14 * F, fs(7.6), INK3, 'left', 0.05 * F);
+  tmono(g, 'NOISE 5%  ALTERNATOR 490.3 · GRIM 490.2 · ALLD 490.1 · TFT 461.7 (9위)', 26, RY + 28 * F, fs(7.6), INK3, 'left', 0.05 * F);
+  tkrs(g, '소음이 없으면 먼저 배신하지 않는 전략이 상위 여덟을 채운다. 1%의 소음만 들어와도', 26, RY + 56 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '순위가 뒤집힌다 — 팃포탯은 9위로 내려앉고, 관대한 팃포탯(GTFT)과 번갈아 내는 전략이 올라온다.', 26, RY + 72 * F, fs(9.4), INK2, 'left');
+  tmono(g, 'FIRST, DO NOT DEFECT — 소음 0%의 답 · 소음 앞에서는 FORGIVE', 26, RY + 100 * F, fs(8.4), BRONZE, 'left', 0.3 * F);
+}
+function renderDiEco(g, pr, F, fs) {
+  const eco = DI.eco;
+  tmono(g, 'ACT I · DILEMMA — 생태계', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, '14 전략 · 400세대 · x′ᵢ ∝ xᵢ (Mx)ᵢ', 494, 18, fs(8.0), INK3, 'right', 0.1 * F);
+  if (!eco) { tmono(g, 'CALCULATING…', 260, 380 * F, fs(10), INK3, 'center', 1.0 * F); return; }
+  tmono(g, 'NOISE ' + (eco.noise * 100).toFixed(1) + '%', 26, 38, fs(8.6), BRONZE, 'left', 0.4 * F);
+  tmono(g, eco.order.slice(0, 3).map(i => T_ORDER[i] + ' ' + eco.final[i].toFixed(3)).join(' · '), 494, 38, fs(8.0), INK1, 'right', 0.1 * F);
+  const G = { x: 52, y: 58, w: 420, h: 300 };
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+    const y = G.y + G.h - f * G.h;
+    hline(g, G.x, y, G.x + G.w, y, HAIR2, 1);
+    tmono(g, f === 0 ? '0' : f.toFixed(2), G.x - 5 * F, y + 3 * F, fs(7.0), INK4, 'right', 0);
+  });
+  [0, 100, 200, 300, 400].forEach(v => {
+    const x = G.x + (v / 400) * G.w;
+    tmono(g, String(v), x, G.y + G.h + 13 * F, fs(7.0), INK4, v === 0 ? 'left' : v === 400 ? 'right' : 'center', 0);
+  });
+  tmono(g, 'SHARE', G.x - 5 * F, G.y - 8 * F, fs(7.4), INK2, 'right', 0.4 * F);
+  tmono(g, '세대 →', G.x + G.w, G.y - 8 * F, fs(7.4), INK4, 'right', 0.3 * F);
+  const palette = ['rgba(243,238,229,.96)', 'rgba(198,157,107,.96)', 'rgba(180,174,164,.92)', 'rgba(150,170,150,.92)', 'rgba(210,170,120,.80)', 'rgba(236,231,219,.50)'];
+  const rankOf = new Array(14);
+  eco.order.forEach((idx, r) => { rankOf[idx] = r; });
+  /* draw the faint ones first, the top five last */
+  for (let pass = 0; pass < 2; pass++) {
+    for (let idx = 0; idx < 14; idx++) {
+      const r = rankOf[idx];
+      const top = r < 5;
+      if ((pass === 0) === top) continue;
+      const col = top ? palette[r] : 'rgba(236,231,219,.16)';
+      const lw = top ? Math.max(1.2, (r === 0 ? 1.9 : 1.5) * F) : Math.max(0.6, 0.8 * F);
+      g.beginPath();
+      for (let gg2 = 0; gg2 <= 400; gg2++) {
+        const x = G.x + (gg2 / 400) * G.w, v = eco.hist[gg2][idx];
+        const y = G.y + G.h - clamp01(v) * G.h;
+        if (gg2 === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.strokeStyle = col; g.lineWidth = lw; g.setLineDash([]); g.stroke();
+    }
+  }
+  /* legend: top 8 final shares */
+  const LY = 388, lh = 17;
+  tmono(g, 'FINAL — 400세대', 26, LY, fs(7.6), INK3, 'left', 0.4 * F);
+  for (let r = 0; r < 8; r++) {
+    const idx = eco.order[r];
+    const col = r < 5 ? palette[r] : 'rgba(236,231,219,.40)';
+    const cx = r < 4 ? 26 : 264, cy = LY + 16 * F + (r % 4) * lh * F;
+    g.fillStyle = col; g.fillRect(cx, cy - 7 * F, 10 * F, 2.4 * F);
+    tmono(g, T_ORDER[idx], cx + 16 * F, cy, fs(8.0), r < 5 ? INK1 : INK3, 'left', 0.2 * F);
+    tmono(g, eco.final[idx].toFixed(4), cx + 200 * F, cy, fs(8.4), r < 5 ? INK1 : INK3, 'right', 0);
+  }
+  tkrs(g, '소음이 없으면 팃포탯과 그 사촌들(GRIM · GTFT · CONTRITE · TFTT · PAVLOV)이 공존하고,', 26, 580 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '끝수만 배신하는 ALLD-LATE가 1위를 차지한다. 1%의 소음이 들어오면 관대한 팃포탯(GTFT)이', 26, 596 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '400세대 만에 0.835까지 오르고 TFT는 0.044로 줄어든다 — 팃포탯은 목표가 아니라 경첩이다.', 26, 612 * F, fs(9.4), INK2, 'left');
+  tmono(g, 'TFT IS THE PIVOT, NOT THE AIM.', 26, 644 * F, fs(9.0), BRONZE, 'left', 0.5 * F);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT II · TRIANGLE — plate
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TRI_V1 = [260, 100], TRI_V2 = [44, 474], TRI_V3 = [476, 474];
+function triPt(x) {
+  return [x[0] * TRI_V1[0] + x[1] * TRI_V2[0] + x[2] * TRI_V3[0], x[0] * TRI_V1[1] + x[1] * TRI_V2[1] + x[2] * TRI_V3[1]];
+}
+function triFromXY(sx, sy) {
+  /* 역중심좌표 — 삼각형 안이면 x(0), 밖이면 가장 가까운 변 위 */
+  const x1 = (TRI_V3[1] - TRI_V2[1]) * 0, det = (TRI_V2[1] - TRI_V3[1]) * (TRI_V1[0] - TRI_V3[0]) + (TRI_V3[0] - TRI_V2[0]) * (TRI_V1[1] - TRI_V3[1]);
+  const a = ((TRI_V2[1] - TRI_V3[1]) * (sx - TRI_V3[0]) + (TRI_V3[0] - TRI_V2[0]) * (sy - TRI_V3[1])) / det;
+  const b = ((TRI_V3[1] - TRI_V1[1]) * (sx - TRI_V3[0]) + (TRI_V1[0] - TRI_V3[0]) * (sy - TRI_V3[1])) / det;
+  let c = 1 - a - b;
+  let w = [a, b, c];
+  if (w[0] < 0.01 || w[1] < 0.01 || w[2] < 0.01) {
+    w = [Math.max(0.01, w[0]), Math.max(0.01, w[1]), Math.max(0.01, w[2])];
+    const s = w[0] + w[1] + w[2];
+    w = [w[0] / s, w[1] / s, w[2] / s];
+  }
+  return w;
+}
+function buildTriField() {
+  const key = TRI.a.toFixed(3) + '|' + TRI.b.toFixed(3) + '|' + TRI.mu.toFixed(3);
+  if (TRI.fieldKey === key && TRI.fieldLayer) return;
+  TRI.fieldKey = key;
+  const sc = 2, W = Math.round(PL_W * sc), H = Math.round(PL_H * sc);
+  if (!TRI.fieldLayer) { TRI.fieldLayer = document.createElement('canvas'); TRI.fieldLayer.width = W; TRI.fieldLayer.height = H; }
+  const g = TRI.fieldLayer.getContext('2d');
+  g.setTransform(sc, 0, 0, sc, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  const N = 30, pts = [];
+  let smax = 0;
+  for (let i = 1; i < N; i++) for (let j = 1; j < N - i; j++) {
+    const k = N - i - j;
+    if (k < 1) continue;
+    const x = [i / N, j / N, k / N];
+    const v = triV(x, TRI.a, TRI.b, TRI.mu);
+    const wx = v[0] * TRI_V1[0] + v[1] * TRI_V2[0] + v[2] * TRI_V3[0];
+    const wy = v[0] * TRI_V1[1] + v[1] * TRI_V2[1] + v[2] * TRI_V3[1];
+    const s = Math.hypot(wx, wy);
+    if (s > smax) smax = s;
+    pts.push([i / N, j / N, k / N, wx, wy, s]);
+  }
+  if (smax <= 0) smax = 1;
+  pts.forEach(p => {
+    const q = triPt(p);
+    const nx = p[3] / smax, ny = p[4] / smax, sp = p[5] / smax;
+    const len = 2.5 + 10.5 * Math.pow(sp, 0.7);
+    const a = 0.07 + 0.30 * Math.pow(sp, 0.6);
+    g.strokeStyle = 'rgba(236,231,219,' + a.toFixed(3) + ')';
+    g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(q[0] - nx * len * 0.5, q[1] - ny * len * 0.5); g.lineTo(q[0] + nx * len * 0.5, q[1] + ny * len * 0.5); g.stroke();
+    g.beginPath(); g.arc(q[0], q[1], 0.8, 0, TAU); g.fillStyle = 'rgba(236,231,219,' + (a * 0.9).toFixed(3) + ')'; g.fill();
+  });
+}
+function buildTriOrbit() {
+  const on = Math.abs(TRI.a - TRI.b) < 1e-9 && TRI.mu === 0;
+  if (!on) { TRI.orbitLayer = null; TRI.orbitKey = ''; return; }
+  if (TRI.orbitLayer && TRI.orbitKey === '1') return;
+  TRI.orbitKey = '1';
+  const sc = 2, W = Math.round(PL_W * sc), H = Math.round(PL_H * sc);
+  if (!TRI.orbitLayer) { TRI.orbitLayer = document.createElement('canvas'); TRI.orbitLayer.width = W; TRI.orbitLayer.height = H; }
+  const g = TRI.orbitLayer.getContext('2d');
+  g.setTransform(sc, 0, 0, sc, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  const a0 = 1; /* a = b = 1일 때만 그린다 */
+  TRI_RINGS.forEach((rg, ri) => {
+    let x = [rg.a, rg.a, 1 - 2 * rg.a];
+    const steps = Math.round(rg.per * 1.01 / 0.005);
+    g.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const p = triPt(x);
+      if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+      x = triRK4(x, a0, a0, 0, 0.005);
+    }
+    g.strokeStyle = ri % 2 ? 'rgba(198,157,107,.42)' : 'rgba(236,231,219,.34)';
+    g.lineWidth = 1.0; g.setLineDash([]); g.stroke();
+  });
+}
+function renderTriangle(g, pr) {
+  const F = 1, fs = n => n;
+  tmono(g, 'ACT II · TRIANGLE — 세 갈래의 판', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, 'ẋᵢ = xᵢ(fᵢ − f̄) + μ(⅓ − xᵢ)', 494, 18, fs(8.2), INK3, 'right', 0.1 * F);
+  /* simplex edges */
+  const V = [TRI_V1, TRI_V2, TRI_V3];
+  g.beginPath(); g.moveTo(V[0][0], V[0][1]); g.lineTo(V[1][0], V[1][1]); g.lineTo(V[2][0], V[2][1]); g.closePath();
+  g.strokeStyle = 'rgba(236,231,219,.16)'; g.lineWidth = Math.max(0.8, 1.0 * F); g.setLineDash([]); g.stroke();
+  /* vector field (cached layer) */
+  if (TRI.field) {
+    buildTriField();
+    g.drawImage(TRI.fieldLayer, 0, 0, PL_W, PL_H);
+  }
+  /* conserved orbits (a = b · μ = 0) */
+  if (TRI.orbit) {
+    buildTriOrbit();
+    if (TRI.orbitLayer) g.drawImage(TRI.orbitLayer, 0, 0, PL_W, PL_H);
+  }
+  /* vertex labels */
+  tmono(g, 'x₁', V[0][0], V[0][1] - 8 * F, fs(9.0), INK2, 'center', 0.3 * F);
+  tmono(g, 'x₂', V[1][0] + 4 * F, V[1][1] + 16 * F, fs(9.0), INK2, 'left', 0.3 * F);
+  tmono(g, 'x₃', V[2][0] - 4 * F, V[2][1] + 16 * F, fs(9.0), INK2, 'right', 0.3 * F);
+  /* centre fixed point */
+  const cp = triPt([1 / 3, 1 / 3, 1 / 3]);
+  ring(g, cp[0], cp[1], 2.2 * F, 'rgba(236,231,219,.34)', 1);
+  /* trail */
+  const tr = TRI.tr, np = tr.length / 3;
+  if (TRI.trail && np > 1) {
+    const shown = Math.min(np, 3000), start = np - shown;
+    const chunk = 30;
+    for (let i = start; i < np - 1; i += chunk) {
+      const end = Math.min(np, i + chunk);
+      const age = (i - start) / Math.max(1, shown);
+      const a = 0.10 + 0.84 * Math.pow(age, 1.4);
+      g.beginPath();
+      let p0 = triPt([tr[i * 3], tr[i * 3 + 1], tr[i * 3 + 2]]);
+      g.moveTo(p0[0], p0[1]);
+      for (let j = i + 1; j < end; j++) {
+        const p = triPt([tr[j * 3], tr[j * 3 + 1], tr[j * 3 + 2]]);
+        g.lineTo(p[0], p[1]);
+      }
+      g.strokeStyle = 'rgba(243,238,229,' + a.toFixed(3) + ')';
+      g.lineWidth = Math.max(0.8, (0.9 + 0.5 * age) * F);
+      g.setLineDash([]); g.lineJoin = 'round'; g.stroke();
+    }
+  }
+  /* x0 marker and the moving point */
+  const p0 = triPt(TRI.x0), px = triPt(TRI.x);
+  ring(g, p0[0], p0[1], 3.4 * F, 'rgba(236,231,219,.68)', Math.max(0.9, 1.1 * F));
+  dot(g, px[0], px[1], 3.2 * F, 'rgba(198,157,107,1)');
+  ring(g, px[0], px[1], 5.6 * F, 'rgba(198,157,107,.36)', 1);
+  /* x₁(t) graph */
+  const G = { x: 44, y: 510, w: 432, h: 80 };
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  const y1line = G.y + G.h - (1 / 3) * G.h;
+  g.setLineDash([3 * F, 3 * F]); hline(g, G.x, y1line, G.x + G.w, y1line, 'rgba(198,157,107,.34)', 1); g.setLineDash([]);
+  tmono(g, '⅓', G.x - 4 * F, y1line + 3 * F, fs(7.0), INK4, 'right', 0);
+  tmono(g, '1', G.x - 4 * F, G.y + 4 * F, fs(7.0), INK4, 'right', 0);
+  tmono(g, 'x₁(t)', G.x, G.y - 6 * F, fs(7.8), INK2, 'left', 0.5 * F);
+  const WIN = 40;
+  const tEnd = Math.max(TRI.t, 1), tStart = Math.max(0, tEnd - WIN);
+  tmono(g, 't ' + tStart.toFixed(1) + ' → ' + tEnd.toFixed(1), G.x + G.w, G.y - 6 * F, fs(7.2), INK4, 'right', 0.2 * F);
+  const lg = TRI.xlog;
+  if (lg.length > 3) {
+    g.beginPath(); let started = false;
+    for (let i = 0; i < lg.length; i += 2) {
+      const t = lg[i], v = lg[i + 1];
+      if (t < tStart) continue;
+      const x = G.x + ((t - tStart) / WIN) * G.w, y = G.y + G.h - clamp01(v) * G.h;
+      if (!started) { g.moveTo(x, y); started = true; } else g.lineTo(x, y);
+    }
+    g.strokeStyle = 'rgba(236,231,219,.88)'; g.lineWidth = Math.max(1.0, 1.3 * F); g.setLineDash([]); g.stroke();
+  }
+  /* readouts */
+  const D = triDerived();
+  tmono(g, 'x₁ ' + TRI.x[0].toFixed(4) + ' · x₂ ' + TRI.x[1].toFixed(4) + ' · x₃ ' + TRI.x[2].toFixed(4), 26, 612, fs(8.8), INK1, 'left', 0.2 * F);
+  tmono(g, '‖v‖ ' + D.speed.toFixed(4), 494, 612, fs(8.4), INK3, 'right', 0.2 * F);
+  tmono(g, 'x₁x₂x₃ ' + D.prod.toFixed(5), 26, 630, fs(8.6), INK2, 'left', 0.2 * F);
+  tmono(g, 'det A = a³ − b³ = ' + sgn(D.det, 0), 494, 630, fs(8.6), INK2, 'right', 0.2 * F);
+  const regCol = D.reg === 'CLOSED ORBITS' ? INK : D.reg === 'LIMIT CYCLE' ? BRONZE : D.reg === 'STABLE' ? INK1 : D.reg === 'HETEROCLINIC' ? SILVER : INK2;
+  tserif(g, D.reg, 26, 656, fs(17), regCol, 'left');
+  tmono(g, 'period ' + (D.period ? D.period.toFixed(2) : '—'), 494, 654, fs(9.2), D.period ? BRONZE : INK4, 'right', 0.2 * F);
+  const reLam = (TRI.b - TRI.a) / 6 - TRI.mu;
+  tmono(g, 'μ_c = (b − a)/6 = ' + (D.muC == null ? '—' : D.muC.toFixed(4)) + ' (a 1, b 2 → 0.1667) · Re λ = (b−a)/6 − μ = ' + sgn(reLam, 4), 26, 672, fs(7.9), INK3, 'left', 0.05 * F);
+  tmono(g, 'a ' + TRI.a.toFixed(2) + ' · b ' + TRI.b.toFixed(2) + ' · μ ' + TRI.mu.toFixed(3) + ' · steps ' + TRI.steps + ' · t ' + TRI.t.toFixed(2), 26, 688, fs(7.9), INK4, 'left', 0.05 * F);
+  tkrs(g, 'a > b면 가운데로 말려들고, a = b면 x₁x₂x₃가 한 바퀴 내내 그대로이며,', 26, 712 * F, fs(9.4), INK2, 'left');
+  tkrs(g, 'a < b면 순환이 커져 꼭짓점을 향한다. 같은 규칙, 세 운명.', 26, 728 * F, fs(9.4), INK2, 'left');
+  tmono(g, TRI.auto ? 'AUTO · 8 STEPS / FRAME' : (TRI.steps ? TRI.steps + ' STEPS' : 'STEPS →'), 494, 712 * F, fs(7.8), INK4, 'right', 0.2 * F);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACT III · COMMONS — plates (FIELD · HERD · RULES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const FL_G = { x: 36, y: 34, w: 448, h: 448 };
+function renderCommons(g, pr) {
+  const F = 1, fs = n => n;
+  if (FL.sub === 'herd') { renderHerd(g, pr, F, fs); return; }
+  if (FL.sub === 'rules') { renderRules(g, pr, F, fs); return; }
+  tmono(g, 'ACT III · COMMONS — 격자 위의 죄수', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, '64 × 64 · 8 이웃 + 자신 · R 1 · T b · S P 0', 494, 18, fs(8.0), INK3, 'right', 0.05 * F);
+  flPaintLayer();
+  g.imageSmoothingEnabled = false;
+  g.drawImage(FL.layer, FL_G.x, FL_G.y, FL_G.w, FL_G.h);
+  g.imageSmoothingEnabled = true;
+  g.strokeStyle = HAIR; g.lineWidth = 1; g.setLineDash([]);
+  g.strokeRect(FL_G.x + 0.5, FL_G.y + 0.5, FL_G.w - 1, FL_G.h - 1);
+  /* cursor cell? (pointer is painted directly) */
+  const spText = ['1×', '4×', '16×'][FL.speed];
+  tserif(g, 'f_C ' + FL.fC.toFixed(4), 36, 514, fs(20), INK, 'left');
+  tmono(g, 'gen ' + FL.gen, 484, 510, fs(9.4), BRONZE, 'right', 0.2 * F);
+  tmono(g, 'b ' + FL.b.toFixed(2) + ' · ' + (FL.sync ? 'SYNC' : 'ASYNC') + ' · SPEED ' + spText + (FL.running ? '' : ' · PAUSED'), 36, 530, fs(8.2), INK3, 'left', 0.1 * F);
+  tmono(g, '최근 100세대 평균 ' + FL.mean100.toFixed(4) + ' · 최소 ' + FL.min100.toFixed(4) + ' · 최대 ' + FL.max100.toFixed(4), 484, 530, fs(7.8), INK3, 'right', 0.05 * F);
+  /* f_C history sparkline */
+  const G = { x: 36, y: 548, w: 448, h: 112 };
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  [0, 0.5, 1].forEach(f => {
+    const y = G.y + G.h - f * G.h;
+    hline(g, G.x, y, G.x + G.w, y, HAIR2, 1);
+    tmono(g, f === 0 ? '0' : f === 0.5 ? '.5' : '1', G.x - 4 * F, y + 3 * F, fs(7.0), INK4, 'right', 0);
+  });
+  const h = FL.hist, hn = h.length, show = Math.min(hn, 200), from = hn - show;
+  tmono(g, 'f_C — 최근 ' + show + '세대', G.x, G.y - 6 * F, fs(7.8), INK2, 'left', 0.4 * F);
+  if (show > 1) {
+    g.beginPath();
+    for (let i = 0; i < show; i++) {
+      const x = G.x + (i / (show - 1)) * G.w, y = G.y + G.h - clamp01(h[from + i]) * G.h;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.strokeStyle = 'rgba(198,157,107,.94)'; g.lineWidth = Math.max(1.1, 1.4 * F); g.setLineDash([]); g.stroke();
+    const lx = G.x + G.w, ly = G.y + G.h - clamp01(h[hn - 1]) * G.h;
+    dot(g, lx, ly, 2.6 * F, 'rgba(243,238,229,1)');
+  }
+  tkrs(g, 'b = 1.1이면 협력이 판을 덮고, b = 1.9이면 협력자가 무늬로 살아남는다.', 26, 690 * F, fs(9.4), INK2, 'left');
+  tkrs(g, 'b = 2.00에서 협력은 완전히 사라진다 — 이웃이 있어도 이득이 너무 크면 버틸 수 없다.', 26, 706 * F, fs(9.4), INK2, 'left');
+  tmono(g, FL.fC > 0.95 ? 'COOPERATION TAKES THE FIELD' : FL.fC < 0.01 ? 'COOPERATORS VANISHED' : (FL.fC > 0.2 ? 'COOPERATION PERSISTS — IN PATTERNS' : 'THE PATTERN IS THINNING'), 26, 730 * F, fs(9.0), BRONZE, 'left', 0.4 * F);
+  tmono(g, FL.sync ? 'SYNC' : 'ASYNC', 494, 730 * F, fs(8.0), INK4, 'right', 0.3 * F);
+}
+/* 목초지 점 배치 — 한 번만 만든다 */
+let hdDots = null;
+function buildHerdDots() {
+  if (hdDots) return;
+  hdDots = [];
+  let s = 987654321 >>> 0;
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 230; i++) {
+    /* pasture rect: 46..474 × 44..232 */
+    hdDots.push([46 + rnd() * 428, 46 + rnd() * 186]);
+  }
+}
+function renderHerd(g, pr, F, fs) {
+  const H = herdState(), V = H.V, n = HD.n, a = HD.a, b = HD.b, c = HD.c;
+  tmono(g, 'ACT III · COMMONS — 목초지', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, 'n ' + n + ' · a 100 · b 1 · c 20', 494, 18, fs(8.0), INK3, 'right', 0.1 * F);
+  /* pasture */
+  const P = { x: 36, y: 34, w: 448, h: 208 };
+  g.fillStyle = 'rgba(110,128,106,.13)'; g.fillRect(P.x, P.y, P.w, P.h);
+  /* grass blades (static, deterministic) */
+  let s = 1234567 >>> 0;
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 260; i++) {
+    const gx = P.x + 4 + rnd() * (P.w - 8), gy = P.y + 4 + rnd() * (P.h - 10), gl = 3 + rnd() * 4;
+    g.strokeStyle = 'rgba(150,170,150,.14)'; g.lineWidth = Math.max(0.5, 0.6 * F);
+    g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + (rnd() - 0.5) * 2, gy - gl); g.stroke();
+  }
+  const pressure = clamp01(H.X / V.XFA);
+  if (pressure > 0.5) {
+    g.fillStyle = 'rgba(198,157,107,' + (0.20 * clamp01((pressure - 0.5) / 0.5)).toFixed(3) + ')';
+    g.fillRect(P.x, P.y, P.w, P.h);
+  }
+  g.strokeStyle = HAIR; g.lineWidth = 1; g.setLineDash([]); g.strokeRect(P.x + 0.5, P.y + 0.5, P.w - 1, P.h - 1);
+  buildHerdDots();
+  const total = Math.min(230, Math.round(H.X));
+  const mine = Math.min(total, Math.round(H.x1));
+  for (let i = 0; i < total; i++) {
+    const d = hdDots[i];
+    const isMine = i >= total - mine;
+    dot(g, d[0], d[1], (isMine ? 3.0 : 2.4) * F, isMine ? 'rgba(198,157,107,.95)' : 'rgba(236,231,219,.80)');
+  }
+  tmono(g, '목초지 — 소 ' + Math.round(H.X) + '마리 (내 소 ' + Math.round(H.x1) + ' 마리, 청동)', P.x + 8 * F, P.y + 14 * F, fs(7.8), INK3, 'left', 0.2 * F);
+  tmono(g, 'X_FA ' + V.XFA.toFixed(0) + '에서 이익 0', P.x + P.w - 8 * F, P.y + 14 * F, fs(7.8), INK4, 'right', 0.1 * F);
+  /* grazing pressure axis */
+  const AX = { x: 36, y: 262, w: 448 };
+  const maxX = V.XFA * 1.08;
+  const ax = v => AX.x + (v / maxX) * AX.w;
+  hline(g, AX.x, AX.y, AX.x + AX.w, AX.y, HAIR, 1);
+  [[V.XS, 'X_S', 'center'], [V.XN, 'X_N', 'right'], [V.XFA, 'X_FA', 'right']].forEach(mk => {
+    vline(g, ax(mk[0]), AX.y - 4 * F, AX.y + 4 * F, 'rgba(236,231,219,.5)', 1);
+    tmono(g, mk[1] + ' ' + mk[0].toFixed(1), ax(mk[0]) + (mk[2] === 'right' ? -3 : 0), AX.y + 15 * F, fs(7.0), INK4, mk[2], 0);
+  });
+  vline(g, ax(H.X), AX.y - 8 * F, AX.y + 8 * F, BRONZE, Math.max(1.1, 1.4 * F));
+  tmono(g, 'X ' + H.X.toFixed(1), ax(H.X), AX.y - 11 * F, fs(7.8), BRONZE, 'center', 0.1 * F);
+  /* profit curve Π(X) */
+  const G = { x: 60, y: 296, w: 424, h: 148 };
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  const px = X => G.x + (X / maxX) * G.w;
+  const py = pi => G.y + G.h - clamp01(pi / (V.PS * 1.08)) * G.h;
+  g.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const X = (i / 120) * maxX, pi = X * (a - b * X) - c * X;
+    if (i === 0) g.moveTo(px(X), py(Math.max(0, pi))); else g.lineTo(px(X), py(Math.max(0, pi)));
+  }
+  g.strokeStyle = 'rgba(236,231,219,.72)'; g.lineWidth = Math.max(1.1, 1.4 * F); g.setLineDash([]); g.stroke();
+  dot(g, px(V.XS), py(V.PS), 3.0 * F, 'rgba(243,238,229,1)');
+  tmono(g, 'X_S ' + V.XS.toFixed(0) + ' · Π_S ' + fmtInt(V.PS), px(V.XS) + 6 * F, py(V.PS) + 4 * F, fs(7.8), INK1, 'left', 0.1 * F);
+  ring(g, px(V.XN), py(V.PN), 3.0 * F, BRONZE, Math.max(1.0, 1.2 * F));
+  tmono(g, 'X_N ' + V.XN.toFixed(1) + ' · Π_N ' + V.PN.toFixed(0), px(V.XN) - 6 * F, py(V.PN) + 14 * F, fs(7.8), BRONZE, 'right', 0.1 * F);
+  const curY = py(Math.max(0, H.tot));
+  vline(g, px(H.X), G.y, G.y + G.h, 'rgba(198,157,107,.40)', 1);
+  dot(g, px(H.X), curY, 3.2 * F, 'rgba(198,157,107,1)');
+  tmono(g, 'Π(X) = X(a − bX) − cX', G.x, G.y - 6 * F, fs(7.8), INK2, 'left', 0.3 * F);
+  tmono(g, 'X 0 → ' + maxX.toFixed(0) + ' · Π 0 → ' + fmtInt(V.PS * 1.08), G.x + G.w, G.y - 6 * F, fs(7.2), INK4, 'right', 0.1 * F);
+  tmono(g, '0', G.x - 4 * F, G.y + G.h + 3 * F, fs(7.0), INK4, 'right', 0);
+  tmono(g, fmtInt(V.PS), G.x - 4 * F, G.y + 8 * F, fs(7.0), INK4, 'right', 0);
+  /* herd bars */
+  const BY = 468, BH = 46;
+  const maxHerd = Math.max(H.x1, H.xo, V.xStar) * 1.12;
+  const bw = 448 / n;
+  for (let i = 0; i < n; i++) {
+    const v = i === 0 ? H.x1 : H.xo;
+    const x = 36 + i * bw;
+    g.fillStyle = i === 0 ? 'rgba(198,157,107,.92)' : 'rgba(236,231,219,.42)';
+    g.fillRect(x + 1, BY + BH - (v / maxHerd) * BH, Math.max(1.5, bw - 3), (v / maxHerd) * BH);
+  }
+  hline(g, 36, BY + BH, 484, BY + BH, HAIR, 1);
+  const yN = BY + BH - (V.xStar / maxHerd) * BH, yS = BY + BH - (V.xS / maxHerd) * BH;
+  g.setLineDash([3 * F, 3 * F]); hline(g, 36, yN, 484, yN, 'rgba(198,157,107,.5)', 1); g.setLineDash([]);
+  tmono(g, 'x* ' + V.xStar.toFixed(2), 484, yN - 4 * F, fs(7.2), BRONZE, 'right', 0.1 * F);
+  tmono(g, 'x_S ' + V.xS.toFixed(2), 484, yS + 10 * F, fs(7.2), INK4, 'right', 0.1 * F);
+  tmono(g, 'HERDS xᵢ · 나(청동)와 ' + (n - 1) + '명', 36, BY - 6 * F, fs(7.8), INK2, 'left', 0.3 * F);
+  /* readouts */
+  const LX = 26, RX = 270, RW = 224;
+  kvRow(g, LX, 548, RW, 'x* (대칭 내시)', V.xStar.toFixed(4), { fs: fs(8.0), fv: fs(9.4) });
+  kvRow(g, LX, 564, RW, 'X_N · Π_N', V.XN.toFixed(3) + ' · ' + V.PN.toFixed(2), { fs: fs(8.0), fv: fs(9.0) });
+  kvRow(g, LX, 580, RW, '한 명', V.perN.toFixed(2), { fs: fs(8.0), fv: fs(9.4) });
+  kvRow(g, LX, 596, RW, 'X_N / X_S', V.ratioX.toFixed(4) + ' = 2n/(n+1)', { fs: fs(8.0), fv: fs(9.0) });
+  kvRow(g, RX, 548, RW, 'X_S · x_S', V.XS.toFixed(1) + ' · ' + V.xS.toFixed(2), { fs: fs(8.0), fv: fs(9.0) });
+  kvRow(g, RX, 564, RW, 'Π_S', V.PS.toFixed(2) + ' (한 명 ' + V.perS.toFixed(2) + ')', { fs: fs(8.0), fv: fs(9.0) });
+  kvRow(g, RX, 580, RW, 'X_FA · Π 0', V.XFA.toFixed(0), { fs: fs(8.0), fv: fs(9.4) });
+  kvRow(g, RX, 596, RW, 'Π_N / Π_S', V.ratioP.toFixed(4), { fs: fs(8.0), fv: fs(9.4) });
+  tmono(g, '지금 — x₁ ' + H.x1.toFixed(2) + ' · X ' + H.X.toFixed(2) + ' · π₁ ' + H.pi1.toFixed(3) + ' · Π ' + H.tot.toFixed(2), 26, 620, fs(8.8), H.pi1 < V.perN - 1e-9 || (HD.base === 'opt' && HD.extra > 0) ? BRONZE : INK1, 'left', 0.1 * F);
+  const line2 = HD.base === 'opt'
+    ? '최적에서 한 명이 x = 22로 늘리면 484 (협력 160) · 지금 ' + H.pi1.toFixed(1)
+    : '내시에서 +1 → 51.893 (−1.000) · +2 → 48.893 (−4.000)';
+  tmono(g, line2, 26, 638, fs(7.9), INK3, 'left', 0.05 * F);
+  tkrs(g, '하딘의 산수 — 공유지의 자유는 모두를 망친다. 각자에게 최선인 x*를 모두가 고르면', 26, 664 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '총이익은 사회적 최적의 0.33배가 되고, 내시에서 한 마리를 더 놓는 순간 나만 1을 잃는다.', 26, 680 * F, fs(9.4), INK2, 'left');
+  tmono(g, HD.base === 'opt' ? 'OPTIMUM · 1인 160.00' : 'NASH · 1인 ' + V.perN.toFixed(2), 26, 712 * F, fs(9.0), BRONZE, 'left', 0.4 * F);
+  tmono(g, 'X_N / X_S ' + V.ratioX.toFixed(2) + ' · Π_N / Π_S ' + V.ratioP.toFixed(2), 494, 712 * F, fs(8.0), INK4, 'right', 0.2 * F);
+}
+function renderRules(g, pr, F, fs) {
+  const RC = ruleChecks(), keys = ['kin', 'dir', 'ind', 'net', 'grp'];
+  const names = { kin: '01 · 친족 KIN', dir: '02 · 직접 DIRECT', ind: '03 · 간접 INDIRECT', net: '04 · 네트워크 NETWORK', grp: '05 · 집단 GROUP' };
+  const vars = { kin: 'r', dir: 'w', ind: 'q', net: 'b/c', grp: 'b/c' };
+  tmono(g, 'ACT III · COMMONS — 규칙의 판', 26, 18, fs(9.0), INK2, 'left', 0.6 * F);
+  tmono(g, 'b/c = ' + RU.bc.toFixed(2) + ' · c = 1', 494, 18, fs(8.2), INK3, 'right', 0.1 * F);
+  hline(g, 26, 28, 494, 28, HAIR2, 1);
+  keys.forEach((k, i) => {
+    const R = RC[k], y = 44 + i * 40;
+    const on = RU.on[k];
+    tmono(g, names[k], 26, y + 8 * F, fs(8.2), on ? INK2 : INK4, 'left', 0.3 * F);
+    const valTxt = R.expr + '  ' + R.val.toFixed(3) + (R.pass ? ' > ' : ' ≤ ') + (k === 'grp' ? R.thr.toFixed(2) : R.thr.toFixed(3));
+    tmono(g, valTxt, 26, y + 22 * F, fs(8.2), on ? INK1 : INK4, 'left', 0.05 * F);
+    /* gauge */
+    const gx0 = 212, gw = 194;
+    let lo = 0, hi = 1;
+    if (k === 'net' || k === 'grp') { lo = 1; hi = 8; }
+    const gx = v => gx0 + clamp01((v - lo) / (hi - lo)) * gw;
+    hline(g, gx0, y + 14 * F, gx0 + gw, y + 14 * F, on ? 'rgba(236,231,219,.20)' : HAIR2, 1);
+    const thrX = gx(Math.min(hi, Math.max(lo, R.thr))), valX = gx(Math.min(hi, Math.max(lo, R.val)));
+    vline(g, thrX, y + 8 * F, y + 20 * F, 'rgba(180,174,164,.8)', Math.max(1, 1.1 * F));
+    tmono(g, k === 'net' ? 'k' : k === 'grp' ? '1+n/m' : 'c/b', thrX, y + 31 * F, fs(6.6), INK4, 'center', 0);
+    dot(g, valX, y + 14 * F, 2.8 * F, on ? (R.pass ? 'rgba(243,238,229,.96)' : 'rgba(106,104,110,.95)') : 'rgba(106,104,110,.5)');
+    tmono(g, on ? (R.pass ? 'PASS' : 'FAIL') : 'OFF', 494, y + 18 * F, fs(9.0), !on ? INK4 : R.pass ? 'rgba(236,231,219,.96)' : SLATE, 'right', 0.4 * F);
+    if (i < 4) hline(g, 26, y + 37 * F, 494, y + 37 * F, HAIR2, 1);
+  });
+  /* finite population chart */
+  const Fn = finDerived(), cv = finCurve();
+  const G = { x: 56, y: 296, w: 428, h: 168 };
+  tmono(g, '유한 무리 — TFT vs AllD · N·ρ_A(N) · w 0.01 · n ' + RU.n, 26, G.y - 10 * F, fs(8.0), INK2, 'left', 0.3 * F);
+  tmono(g, 'N ' + RU.N + ' → ' + Fn.Nrho.toFixed(4), 494, G.y - 10 * F, fs(8.2), BRONZE, 'right', 0.2 * F);
+  hline(g, G.x, G.y, G.x + G.w, G.y, HAIR2); hline(g, G.x, G.y + G.h, G.x + G.w, G.y + G.h, HAIR);
+  vline(g, G.x, G.y, G.y + G.h, HAIR2); vline(g, G.x + G.w, G.y, G.y + G.h, HAIR);
+  const yMax2 = 4.8;
+  const px2 = N => G.x + ((N - 3) / 197) * G.w;
+  const py2 = v => G.y + G.h - clamp01(v / yMax2) * G.h;
+  [0, 1, 2, 3, 4].forEach(v => {
+    const y = py2(v);
+    hline(g, G.x, y, G.x + G.w, y, v === 1 ? 'rgba(198,157,107,.42)' : HAIR2, 1);
+    if (v > 0) tmono(g, String(v), G.x - 4 * F, y + 3 * F, fs(7.0), INK4, 'right', 0);
+  });
+  tmono(g, 'N·ρ_A = 1', G.x + 4 * F, py2(1) - 4 * F, fs(7.0), BRONZE, 'left', 0.2 * F);
+  [3, 50, 100, 150, 200].forEach(v => {
+    tmono(g, String(v), px2(v), G.y + G.h + 12 * F, fs(7.0), INK4, v === 3 ? 'left' : v === 200 ? 'right' : 'center', 0);
+  });
+  /* curve in two colours: below 1 slate, above 1 ivory */
+  let seg = [], prevAbove = null;
+  const flushSeg = (col) => {
+    if (seg.length < 4) return;
+    g.beginPath();
+    for (let i = 0; i < seg.length; i += 2) { const x = px2(seg[i]), y = py2(seg[i + 1]); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+    g.strokeStyle = col; g.lineWidth = Math.max(1.0, 1.3 * F); g.setLineDash([]); g.stroke();
+  };
+  for (let N = 3; N <= 200; N++) {
+    const v = cv[N], above = v >= 1;
+    if (prevAbove !== null && above !== prevAbove) {
+      seg.push(N, v);
+      flushSeg(prevAbove ? 'rgba(236,231,219,.90)' : 'rgba(106,104,110,.85)');
+      seg = [N, v];
+    } else seg.push(N, v);
+    prevAbove = above;
+  }
+  flushSeg(prevAbove ? 'rgba(236,231,219,.90)' : 'rgba(106,104,110,.85)');
+  vline(g, px2(RU.N), G.y, G.y + G.h, 'rgba(198,157,107,.42)', 1);
+  dot(g, px2(RU.N), py2(Fn.Nrho), 3.0 * F, 'rgba(198,157,107,1)');
+  /* readouts */
+  tmono(g, 'a ' + Fn.m.a + ' · b ' + Fn.m.b + ' · c ' + Fn.m.c + ' · d ' + Fn.m.d + ' (n = ' + RU.n + ')', 26, 492, fs(8.4), INK2, 'left', 0.1 * F);
+  tmono(g, 'x* = (d−b)/(a−b−c+d) = ' + Fn.xStar.toFixed(5), 494, 492, fs(8.2), INK1, 'right', 0.1 * F);
+  tserif(g, 'N·ρ_A = ' + Fn.Nrho.toFixed(4), 26, 520, fs(18), INK, 'left');
+  tmono(g, 'N_min = ' + Fn.Nmin.toFixed(3), 494, 518, fs(9.4), BRONZE, 'right', 0.2 * F);
+  const minN = finMinN(RU.N);
+  tmono(g, 'ρ_A ' + Fn.rho.toFixed(6) + ' · N ' + RU.N + ' · 최소 n ' + (minN == null ? '—' : minN), 26, 538, fs(8.0), INK3, 'left', 0.05 * F);
+  tmono(g, '1/3 법칙: x* < 1/3 ' + (Fn.xStar < 1 / 3 ? '✓' : '✗') + ' · a+2b ' + Fn.lhs + ' ' + (Fn.law ? '>' : '≤') + ' c+2d ' + Fn.rhs, 494, 538, fs(8.0), Fn.law && Fn.xStar < 1 / 3 ? INK1 : INK3, 'right', 0.05 * F);
+  tkrs(g, '다섯 규칙은 모두 하나의 부등식이다 — 이득이 비용을 상대의 수만큼 넘는가.', 26, 566 * F, fs(9.4), INK2, 'left');
+  tkrs(g, '그리고 1/3 법칙 — x*가 1/3보다 작을 때, 즉 a + 2b > c + 2d일 때 협력자가 번진다.', 26, 582 * F, fs(9.4), INK2, 'left');
+  tmono(g, 'FIVE DOORS, ONE INEQUALITY.', 26, 614 * F, fs(9.0), BRONZE, 'left', 0.5 * F);
+  tmono(g, 'b/c ' + RU.bc.toFixed(2) + ' · w 0.01 · N ' + RU.N + ' · n ' + RU.n, 494, 614 * F, fs(7.8), INK4, 'right', 0.2 * F);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLATE DISPATCH
+   ═══════════════════════════════════════════════════════════════════════════ */
+function drawPlate(c2) {
+  const pr = L.plate; if (!pr) return;
+  c2.save();
+  c2.beginPath(); c2.rect(pr.x, pr.y, pr.w, pr.h); c2.clip();
+  c2.translate(pr.x, pr.y); c2.scale(pr.w / PL_W, pr.h / PL_H);
+  if (S.mode === 'dilemma') renderDilemma(c2, pr);
+  else if (S.mode === 'triangle') renderTriangle(c2, pr);
+  else renderCommons(c2, pr);
+  c2.restore();
+  c2.strokeStyle = 'rgba(236,231,219,.13)'; c2.lineWidth = 1; c2.setLineDash([]);
+  c2.strokeRect(Math.round(pr.x) + 0.5, Math.round(pr.y) + 0.5, Math.round(pr.w) - 1, Math.round(pr.h) - 1);
+  const small = pr.w < 250;
+  let cap = 'FIRST, DO NOT DEFECT.';
+  if (S.mode === 'triangle') cap = 'THE SAME RULE, THREE FATES.';
+  else if (S.mode === 'commons') cap = 'A PASTURE IS A RULE.';
+  tmono(c2, cap, pr.x + pr.w / 2, pr.capY, (small ? 7.0 : 8.6) * (S.mode === 'commons' ? 0.94 : 1), INK3, 'center', small ? 0.4 : 1.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PANELS — live readouts & reference tables beside (wide) or under (narrow) the plate
+   ═══════════════════════════════════════════════════════════════════════════ */
+function paintPanel(c2, p) {
+  if (!p) return;
+  switch (p.kind) {
+    case 'dipanel': panelDi(c2, p); break;
+    case 'ditable': panelDiTable(c2, p); break;
+    case 'tripPanel': panelTri(c2, p); break;
+    case 'triTable': panelTriTable(c2, p); break;
+    case 'flpanel': panelFl(c2, p); break;
+    case 'fltable': panelFlTable(c2, p); break;
+    case 'hdpanel': panelHd(c2, p); break;
+    case 'hdtable': panelHdTable(c2, p); break;
+    case 'rupanel': panelRu(c2, p); break;
+    case 'rutable': panelRuTable(c2, p); break;
+  }
+}
+function rowRunner(c2, p, inn, fs, fv, rh, startGap) {
+  let y = inn.y + (startGap == null ? 10 : startGap);
+  return {
+    get y() { return y; },
+    row(k, v, opt) {
+      if (p.y + p.h - y < 8) return false;
+      kvRow(c2, inn.x, y, inn.w, k, v, opt || { fs: fs, fv: fv });
+      y += rh; return true;
+    },
+    big(s, size) {
+      c2.font = '400 ' + size + 'px ' + SERIF; c2.fillStyle = 'rgba(236,231,219,.96)';
+      c2.textAlign = 'left'; c2.textBaseline = 'alphabetic';
+      c2.fillText(s, inn.x, y + size * 0.72);
+      y += size * 1.42;
+    },
+    foot(s, size, col) {
+      if (p.y + p.h - y < 8) return;
+      tmono(c2, s, inn.x, p.y + p.h - 6, size, col || INK4, 'left', 0.2);
+    },
+    line(s, col, size) {
+      if (p.y + p.h - y < 9) return false;
+      tmono(c2, s, inn.x, y, size || fs, col || INK3, 'left', 0.05);
+      y += rh; return true;
+    }
+  };
+}
+
+/* ── ACT I · DILEMMA panels ── */
+function panelDi(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? 'DILEMMA · 겨룸' : 'DILEMMA · 겨룸의 판', sm ? DI.my + ' vs ' + DI.opp : DI.my + ' · ' + DI.opp + ' · ' + DI.rounds + '수');
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  const R = rowRunner(c2, p, inn, fs, fv, rh, sm ? 8 : 10);
+  R.big(DI.sm + ' : ' + DI.so, sm ? 13 : 19);
+  R.row('나 · ' + DI.my, String(DI.sm), { fs: fs, fv: fv, vcol: INK1 });
+  R.row('상대 · ' + DI.opp, String(DI.so), { fs: fs, fv: fv, vcol: BRONZE });
+  const coop = DI.t ? (DI.hm.reduce((s, v) => s + v, 0) + DI.ho.reduce((s, v) => s + v, 0)) / (2 * DI.t) : 0;
+  R.row(sm ? 'COOP' : '협력률', (coop * 100).toFixed(1) + '%');
+  R.row(sm ? 'CC·CD·DC·DD' : 'CC · CD · DC · DD', DI.cc + ' · ' + DI.cd + ' · ' + DI.dc + ' · ' + DI.dd);
+  if (!sm) {
+    let streak = 0;
+    if (DI.t > 0) { const la = DI.hm[DI.t - 1], lb = DI.ho[DI.t - 1]; for (let i = DI.t - 1; i >= 0; i--) { if (DI.hm[i] === la && DI.ho[i] === lb) streak++; else break; } }
+    R.row('연속 · 평균', '×' + streak + ' · ' + (DI.sm / Math.max(1, DI.t)).toFixed(3) + ' / ' + (DI.so / Math.max(1, DI.t)).toFixed(3));
+    R.row('rounds · noise', DI.rounds + ' · ' + (DI.noise * 100).toFixed(1) + '%');
+    if (DI.tour) {
+      const ti = T_ORDER.indexOf(DI.my);
+      if (ti >= 0) R.row('토너먼트 순위 · ' + DI.my, (DI.tour.order.indexOf(ti) + 1) + '위 · ' + DI.tour.avg[ti].toFixed(2), { fs: fs, fv: fv, vcol: BRONZE });
+    }
+  }
+  R.foot(sm ? 'FIRST, DO NOT DEFECT' : 'FIRST, DO NOT DEFECT — 먼저 배신하지 않고, 보복하고, 한 번만 용서한다', sm ? 5.4 : 6.8);
+}
+function panelDiTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? '기준값 · 토너먼트' : '기준값 — 토너먼트 · 짝 대결 · 생태계', sm ? '' : '최대 600');
+  const fs = sm ? 5.9 : 7.6, rh = sm ? 12.0 : 13.6;
+  const R = rowRunner(c2, p, inn, fs, fs, rh, sm ? 8 : 10);
+  R.line('소음 0%  TFT 524.29 · GTFT 517.14 · TFTT 516.00', INK1);
+  R.line('  CONTRITE 507.14 · GRIM 499.33 · PAVLOV 492.07', INK1);
+  R.line('  ALLD-LATE 490.00 · ALLC 488.44 · RANDOM 481.44', INK3);
+  R.line('  HALF-THEN-D 480.09 · ALLD 477.14 · JOSS 439.29', INK3);
+  R.line('  STFT 425.80', INK3);
+  R.line('소음 1%  ALTERNATOR 495.56 · PAVLOV 486.47', INK1);
+  R.line('  GRIM 484.66 · ALLD 480.46 · GTFT 479.29', INK3);
+  R.line('  TFT 464.99 (9위) · HALF-THEN-D 461.63', INK1);
+  R.line('소음 5%  ALTERNATOR 490.3 · GRIM 490.2 · TFT 461.7 (9위)', INK1);
+  R.line('TFT–TFT 600:600 → 570:575 → 516:511', INK3);
+  R.line('TFT–ALLD 199:204 → 208:213 → 224:269', INK3);
+  R.line('PAVLOV–ALLC 600:600 → 698:443 → 778:293', INK3);
+  R.line('PAVLOV–ALLD 100:600 → 111:596 → 134:589', INK3);
+  R.line('생태계 0%  ALLD-LATE .1845 · TFT .1744 · GRIM .1515', INK1);
+  R.line('생태계 1%  GTFT .8352 · CONTRITE .0883 · TFT .0438', INK1);
+  R.line('할인 문턱 δ ≥ 2/3 (TFT) · 1/2 (GRIM)', INK4);
+}
+
+/* ── ACT II · TRIANGLE panels ── */
+function panelTri(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? 'TRIANGLE · 세 갈래' : 'TRIANGLE · 세 갈래의 판', sm ? '' : ('a ' + TRI.a.toFixed(2) + ' · b ' + TRI.b.toFixed(2) + ' · μ ' + TRI.mu.toFixed(3)));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  const R = rowRunner(c2, p, inn, fs, fv, rh, sm ? 8 : 10);
+  const D = triDerived();
+  R.big(D.reg, sm ? 11.5 : 17);
+  R.row('x₁ · x₂ · x₃', TRI.x[0].toFixed(3) + ' · ' + TRI.x[1].toFixed(3) + ' · ' + TRI.x[2].toFixed(3), { fs: fs, fv: fv });
+  R.row('x₁x₂x₃', D.prod.toFixed(5), { fs: fs, fv: fv, vcol: BRONZE });
+  R.row('det A = a³ − b³', sgn(D.det, 0), { fs: fs, fv: fv });
+  R.row('‖v‖', D.speed.toFixed(4));
+  R.row('period', D.period ? D.period.toFixed(3) : '—', { fs: fs, fv: fv, vcol: D.period ? BRONZE : INK2 });
+  if (!sm) R.row('μ_c = (b−a)/6', D.muC == null ? '—' : D.muC.toFixed(4));
+  R.row('steps · t', TRI.steps + ' · ' + TRI.t.toFixed(2));
+  R.foot(sm ? 'THE SAME RULE, THREE FATES' : 'THE SAME RULE, THREE FATES — det의 부호가 운명을 가른다', sm ? 5.4 : 6.8);
+}
+function panelTriTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? '기준값 · 세 운명' : '기준값 — 세 운명 · 보존 고리 · 호프', sm ? '' : 'μ_c = 1/6');
+  const fs = sm ? 5.9 : 7.6, rh = sm ? 12.0 : 13.6;
+  const R = rowRunner(c2, p, inn, fs, fs, rh, sm ? 8 : 10);
+  R.line('a=b=1  det 0 · x₁x₂x₃ .03 · x₁ .1773–.5193', INK1);
+  R.line('       T 11.398 · 선형 T 10.883 (2π√3)', INK1);
+  R.line('고리 c .004 → 16.794 · .010 → 14.252', INK3);
+  R.line('     .020 → 12.421 · .030 → 11.398 · .036 → 10.950', INK3);
+  R.line('a=2,b=1  det +7 · 30.48 → 1e−3 · eig −1/6±.866i', INK1);
+  R.line('a=1,b=2  det −7 · minima 6.61 10.19 15.18', INK1);
+  R.line('         23.05 36.70 · gaps 3.58→4.99→7.87→13.65', INK1);
+  R.line('μ_c = 1/6 · μ .16: .243–.433 · T 7.36', INK3);
+  R.line('μ .17: .310–.358 · T 7.26 · μ ≥ .20: .3333', INK3);
+  R.line('μ .18: .3315–.3351 · 고유값 1/6 − μ ± .866i', INK4);
+  R.line('ZERO (1,1) · ESS (2,1) · ANTI (1,2) · HOPF', INK4);
+}
+
+/* ── ACT III · COMMONS panels ── */
+function panelFl(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? 'FIELD · 격자' : 'FIELD · 공간 죄수의 딜레마', 'b ' + FL.b.toFixed(2) + ' · ' + (FL.sync ? 'SYNC' : 'ASYNC'));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  const R = rowRunner(c2, p, inn, fs, fv, rh, sm ? 8 : 10);
+  R.big('f_C ' + FL.fC.toFixed(4), sm ? 13 : 19);
+  R.row('gen', String(FL.gen));
+  R.row(sm ? '100 mean' : '최근 100세대 평균', FL.mean100.toFixed(4), { fs: fs, fv: fv, vcol: BRONZE });
+  R.row('최소 · 최대', FL.min100.toFixed(4) + ' · ' + FL.max100.toFixed(4));
+  if (!sm) {
+    R.row('격자', '64 × 64 · 8 이웃 + 자신');
+    R.row('보수', 'R 1 · T b · S P 0');
+    R.row('speed', ['1×', '4×', '16×'][FL.speed] + (FL.running ? '' : ' · PAUSED'));
+  }
+  R.foot(sm ? 'R 1 · T b · S P 0' : '동기 갱신 — 자기 아홉 칸에서 가장 높은 점수의 전략을 베낀다', sm ? 5.4 : 6.8);
+}
+function panelFlTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? '기준값 · f_C' : '기준값 — f_C · 씨앗 · ASYNC', sm ? '' : '100 × 100');
+  const fs = sm ? 5.9 : 7.6, rh = sm ? 12.0 : 13.6;
+  const R = rowRunner(c2, p, inn, fs, fs, rh, sm ? 8 : 10);
+  R.line('b 1.10 → .9897 · 1.30 → .8814 · 1.50 → .8690', INK1);
+  R.line('  1.70 → .8833 · 1.80 → .4096 · 1.90 → .3167', INK1);
+  R.line('  2.00 → .0000 · 2.10 → .0000 (100×100)', INK3);
+  R.line('64×64: 1.1 .9858 · 1.3 .8840 · 1.5 .8599', INK3);
+  R.line('       1.7 .8903 · 1.8 .4032 · 1.9 .3146 · 2.0 0', INK3);
+  R.line('b=1.9 씨앗: 1×1 → 0 · 2×2 → 1.0000 · 3×3 → .9690', INK1);
+  R.line('ASYNC 1.9 → 0 · 1.5 → .6709', INK4);
+  R.line('b=1.9 최소 .2759 · 최대 .3619 (100×100)', INK4);
+}
+function panelHd(c2, p) {
+  const sm = p.w < 290;
+  const H = herdState(), V = H.V;
+  const inn = panelHead(c2, p, sm ? 'COMMONS · 목초지' : 'COMMONS · 목초지의 산수', 'n ' + HD.n + ' · ' + HD.base.toUpperCase());
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  const R = rowRunner(c2, p, inn, fs, fv, rh, sm ? 8 : 10);
+  R.big('Π_N ' + V.PN.toFixed(2), sm ? 13 : 19);
+  R.row(sm ? 'x*' : 'x* (대칭 내시)', V.xStar.toFixed(4), { fs: fs, fv: fv });
+  R.row('X_N · 한 명', V.XN.toFixed(3) + ' · ' + V.perN.toFixed(2));
+  R.row('X_S · Π_S', V.XS.toFixed(1) + ' · ' + V.PS.toFixed(2), { fs: fs, fv: fv });
+  R.row('한 명 (최적)', V.perS.toFixed(2), { fs: fs, fv: fv, vcol: BRONZE });
+  R.row('X_FA', V.XFA.toFixed(0));
+  if (!sm) {
+    R.row('X_N/X_S · Π_N/Π_S', V.ratioX.toFixed(4) + ' · ' + V.ratioP.toFixed(4));
+    R.row('지금 x₁ · X · π₁', H.x1.toFixed(1) + ' · ' + H.X.toFixed(1) + ' · ' + H.pi1.toFixed(3), { fs: fs, fv: fv, vcol: BRONZE });
+  }
+  R.foot(sm ? 'A PASTURE IS A RULE' : 'πᵢ = xᵢ(a − bX) − c xᵢ · a 100 · b 1 · c 20', sm ? 5.4 : 6.8);
+}
+function panelHdTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? '기준값 · 목초지' : '기준값 — 목초지 · 이탈', sm ? '' : 'n = 10');
+  const fs = sm ? 5.9 : 7.6, rh = sm ? 12.0 : 13.6;
+  const R = rowRunner(c2, p, inn, fs, fs, rh, sm ? 8 : 10);
+  R.line('n=10: x* 7.2727 · X_N 72.727 · Π_N 528.93', INK1);
+  R.line('  한 명 52.89 · X_S 40 · Π_S 1,600.00 (160.00)', INK1);
+  R.line('  X_FA 80 · X_N/X_S 1.8182 · Π_N/Π_S .3306', INK1);
+  R.line('최적에서 한 명 x = 22 → 484 (협력 160)', INK3);
+  R.line('내시 +1 → 51.893 (−1.000)', INK3);
+  R.line('     +2 → 48.893 (−4.000)', INK3);
+  R.line('x* = (a−c)/(b(n+1)) · X_S = (a−c)/2b', INK4);
+  R.line('X_FA = (a−c)/b · X_N/X_S = 2n/(n+1)', INK4);
+}
+function panelRu(c2, p) {
+  const sm = p.w < 290;
+  const D = finDerived(), RC = ruleChecks();
+  const passed = ['kin', 'dir', 'ind', 'net', 'grp'].filter(k => RU.on[k] && RC[k].pass).length;
+  const inn = panelHead(c2, p, sm ? 'RULES · 규칙' : 'RULES · 다섯 규칙 · 1/3 법칙', 'b/c ' + RU.bc.toFixed(1));
+  const fs = sm ? 6.6 : 8.2, fv = sm ? 7.8 : 9.4, rh = sm ? 12.0 : 14.2;
+  const R = rowRunner(c2, p, inn, fs, fv, rh, sm ? 8 : 10);
+  R.big('N·ρ_A ' + D.Nrho.toFixed(4), sm ? 13 : 18);
+  R.row('통과한 규칙', passed + ' / 5', { fs: fs, fv: fv, vcol: passed > 0 ? BRONZE : INK2 });
+  R.row('x* · N_min', D.xStar.toFixed(5) + ' · ' + D.Nmin.toFixed(3), { fs: fs, fv: fv });
+  R.row('ρ_A · N', D.rho.toFixed(6) + ' · ' + RU.N);
+  const minN = finMinN(RU.N);
+  R.row('최소 n', minN == null ? '—' : String(minN));
+  if (!sm) R.row('1/3 법칙 x* < 1/3', D.law && D.xStar < 1 / 3 ? '✓ (' + D.lhs + ' > ' + D.rhs + ')' : '✗');
+  R.foot(sm ? 'A PASTURE IS A RULE' : 'r > c/b · w > c/b · q > c/b · b/c > k · b/c > 1 + n/m', sm ? 5.4 : 6.8);
+}
+function panelRuTable(c2, p) {
+  const sm = p.w < 290;
+  const inn = panelHead(c2, p, sm ? '기준값 · 무리' : '기준값 — 다섯 규칙 · 유한 무리', sm ? '' : 'w 0.01');
+  const fs = sm ? 5.9 : 7.6, rh = sm ? 12.0 : 13.6;
+  const R = rowRunner(c2, p, inn, fs, fs, rh, sm ? 8 : 10);
+  R.line('r > c/b · w > c/b · q > c/b', INK1);
+  R.line('b/c > k (오츠키) · b/c > 1 + n/m (집단)', INK1);
+  R.line('n=10: a 30 · b 9 · c 14 · d 10 · x* 1/17 .05882', INK1);
+  R.line('N_min 3.071 · 최소 n N3→11 · N4→7 · N10·50→4', INK3);
+  R.line('N·ρ_A: 3 .9938 · 4 1.0349 · 6 1.1621 · 10 1.4927', INK3);
+  R.line('  20 2.2654 · 40 3.2071 · 80 4.0263 · 120 4.2846', INK3);
+  R.line('  160 4.2975 · 200 4.1841', INK3);
+  R.line('n=4: a 12 b 3 c 8 d 4 · x* .2 · N_min 9.5', INK4);
+  R.line('  15 1.0126 · 20 1.0472 · 50 .8845 · 200 .0443', INK4);
+  R.line('b/c=3: k 2 통과 · k 3 탈락', INK4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOUND — Web Audio 자체 합성 (기본 OFF · 외부 음원 0)
+   DILEMMA  : 협력이면 두 음이 맞물리고(도–솔), 배신이면 한 음이 끊긴다
+   TRIANGLE : 궤도가 도는 속도에 따라 음높이가 오르고, 호프 분기에서 두 음이 갈라진다
+   COMMONS  : f_C(또는 이익 비)가 오르면 화음, 내려가면 잡음
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SND = (() => {
+  let AC = null;
+  try { AC = window.AudioContext || window.webkitAudioContext || null; } catch (e) { AC = null; }
+  const api = { on: false, mode: AC ? 'web' : 'none', ready: false, state: 'closed', error: null, last: '' };
+  let ac = null, master = null, comp = null, whiteBuf = null;
+  let o1 = null, o2 = null, g1 = null, g2 = null;
+  let noiseSrc = null, noiseF = null, noiseG = null;
+  function makeWhite(sec) {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function build() {
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.35;
+    master.connect(comp); comp.connect(ac.destination);
+    whiteBuf = makeWhite(2.5);
+    o1 = ac.createOscillator(); o1.type = 'sine'; o1.frequency.value = 220;
+    o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = 220;
+    g1 = ac.createGain(); g1.gain.value = 0;
+    g2 = ac.createGain(); g2.gain.value = 0;
+    o1.connect(g1); o1.start();
+    o2.connect(g2); o2.start();
+    g1.connect(master); g2.connect(master);
+    noiseSrc = ac.createBufferSource(); noiseSrc.buffer = whiteBuf; noiseSrc.loop = true;
+    noiseF = ac.createBiquadFilter(); noiseF.type = 'bandpass'; noiseF.frequency.value = 900; noiseF.Q.value = 0.8;
+    noiseG = ac.createGain(); noiseG.gain.value = 0;
+    noiseSrc.connect(noiseF); noiseF.connect(noiseG); noiseG.connect(master); noiseSrc.start();
+    api.ready = true;
+  }
+  function enable() {
+    try {
+      if (!AC) { api.mode = 'none'; return false; }
+      if (!ac) build();
+      if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      api.on = true; api.state = ac.state;
+      const t = ac.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.85, t, 0.2);
+      return true;
+    } catch (e) { api.error = String((e && e.message) || e); return false; }
+  }
+  function disable() {
+    api.on = false;
+    try { if (ac) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.1); } } catch (e) {}
+  }
+  function toggle() { if (api.on) disable(); else enable(); return api.on; }
+  function unlock() { try { if (ac && api.on && ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+  function ok() { return api.on && ac && ac.state === 'running'; }
+  function describe() { return { on: api.on, mode: api.mode, ready: api.ready, state: ac ? ac.state : 'closed', error: api.error, last: api.last }; }
+  function tick(vol, freq, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq || 440, t0);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.04 : vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.09));
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.09) + 0.05);
+      api.last = 'tick';
+    } catch (e) {}
+  }
+  function beat(f1, f2, vol, dur) {
+    if (!ok()) return;
+    try {
+      const t0 = ac.currentTime;
+      [f1, f2].forEach(f => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol == null ? 0.03 : vol, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.6));
+        o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + (dur || 0.6) + 0.05);
+      });
+      api.last = 'beat';
+    } catch (e) {}
+  }
+  function frame(dt) {
+    if (!ac) return;
+    const run = ok();
+    let fa = 120, fb = 120, ga = 0, gb = 0, ng = 0, nf = 900;
+    if (run && S.mode === 'dilemma') {
+      if (DI.t > 0) {
+        const a = DI.hm[DI.t - 1], b = DI.ho[DI.t - 1];
+        if (a === 1 && b === 1) { fa = 196; fb = 294; ga = 0.016; gb = 0.016; }
+        else if (a === 0 && b === 0) { fa = 98; fb = 98 * 1.045; ga = 0.012; gb = 0.012; ng = 0.006; nf = 300; }
+        else { fa = 196; fb = 294; ga = 0.014; gb = 0; }
+      }
+    } else if (run && S.mode === 'triangle') {
+      const D = triDerived();
+      fa = 140 + 520 * clamp01(D.speed * 1.5);
+      let split = 0.006;
+      if (TRI.b > TRI.a) {
+        const muc = (TRI.b - TRI.a) / 6;
+        split += 0.055 * clamp01(1 - Math.abs(TRI.mu - muc) / 0.025);
+      }
+      fb = fa * (1 + split);
+      ga = TRI.auto ? 0.015 : 0.006; gb = ga;
+    } else if (run && S.mode === 'commons') {
+      let v = 0.5;
+      if (FL.sub === 'field') v = FL.fC;
+      else if (FL.sub === 'herd') { const H = herdState(); v = clamp01(H.tot / H.V.PS); }
+      else { const RC = ruleChecks(); v = ['kin', 'dir', 'ind', 'net', 'grp'].filter(k => RU.on[k] && RC[k].pass).length / 5; }
+      fa = 196; fb = v > 0.5 ? 294 : 196 * 1.06;
+      ga = 0.006 + 0.014 * v;
+      gb = v > 0.5 ? ga * clamp01((v - 0.3) / 0.7) : 0;
+      ng = 0.024 * (1 - v);
+      nf = 700 + 900 * (1 - v);
+    }
+    try {
+      o1.frequency.setTargetAtTime(fa || 120, ac.currentTime, 0.12);
+      o2.frequency.setTargetAtTime(fb || 120, ac.currentTime, 0.12);
+      g1.gain.setTargetAtTime(ga, ac.currentTime, 0.15);
+      g2.gain.setTargetAtTime(gb, ac.currentTime, 0.15);
+      noiseG.gain.setTargetAtTime(ng, ac.currentTime, 0.2);
+      noiseF.frequency.setTargetAtTime(nf, ac.currentTime, 0.2);
+    } catch (e) {}
+  }
+  return { get on() { return api.on; }, enable: enable, disable: disable, toggle: toggle, unlock: unlock, ok: ok, describe: describe, tick: tick, beat: beat, frame: frame };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIMULATION — each act's clock
+   ═══════════════════════════════════════════════════════════════════════════ */
+let diAcc = 0;
+function diFrame(dt) {
+  if (S.mode !== 'dilemma' || !DI.playing) { diAcc = 0; return; }
+  diAcc += dt * DI.rate;
+  let n = Math.floor(diAcc);
+  if (n <= 0) return;
+  diAcc -= n;
+  n = Math.min(n, 24);
+  for (let k = 0; k < n; k++) {
+    if (DI.t >= DI.rounds) { DI.playing = false; break; }
+    const mv = diStep();
+    if (SND.on && mv) {
+      const cc = mv[0] === 1 && mv[1] === 1, dd = mv[0] === 0 && mv[1] === 0;
+      SND.tick(0.022, cc ? 523 : dd ? 196 : 392, 0.06);
+    }
+  }
+  if (DI.t >= DI.rounds) DI.playing = false;
+}
+function triFrame() {
+  if (S.mode !== 'triangle' || !TRI.auto) return;
+  for (let k = 0; k < 8; k++) triStepOnce();
+}
+let flAcc = 0, flUpd = 0;
+function flFrame(dt) {
+  if (S.mode !== 'commons' || FL.sub !== 'field' || !FL.running) { flAcc = 0; flUpd = 0; return; }
+  if (FL.sync) {
+    const rate = [4, 16, 64][FL.speed];
+    flAcc += dt * rate;
+    let n = Math.floor(flAcc);
+    if (n <= 0) return;
+    flAcc -= n;
+    n = Math.min(n, 5);
+    for (let k = 0; k < n; k++) flStepSync();
+  } else {
+    const rate = [18000, 46000, 96000][FL.speed];
+    flUpd += dt * rate;
+    const n = Math.min(6000, Math.floor(flUpd));
+    if (n <= 0) return;
+    flUpd -= n;
+    flAsyncStepSteps(n);
+  }
+}
+
+/* 디바운스 — 토너먼트 · 생태계 재계산 */
+function diNeedTour(force) {
+  if (DI.tour && DI.tourKey === DI.noise.toFixed(2) && !force) return;
+  clearTimeout(DI.tourTimer);
+  DI.tourTimer = setTimeout(function () {
+    const key = DI.noise.toFixed(2);
+    if (DI.tourKey === key && DI.tour) return;
+    const t0 = performance.now();
+    DI.tour = pdTournament(DI.noise);
+    DI.tourKey = key; DI.tourMs = performance.now() - t0;
+  }, 110);
+}
+function diNeedEco(force) {
+  if (DI.eco && DI.ecoKey === DI.noise.toFixed(2) && !force) return;
+  clearTimeout(DI.ecoTimer);
+  DI.ecoTimer = setTimeout(function () {
+    const key = DI.noise.toFixed(2);
+    if (DI.ecoKey === key && DI.eco) return;
+    const t0 = performance.now();
+    DI.eco = pdEcology(DI.noise);
+    DI.ecoKey = key; DI.ecoMs = performance.now() - t0;
+  }, 130);
+}
+/* 재계산을 즉시 끝내는 헬퍼 (검증 · 초기화용) */
+function diComputeNow() {
+  clearTimeout(DI.tourTimer); clearTimeout(DI.ecoTimer);
+  const key = DI.noise.toFixed(2);
+  if (!DI.tour || DI.tourKey !== key) { DI.tour = pdTournament(DI.noise); DI.tourKey = key; }
+  if (!DI.eco || DI.ecoKey !== key) { DI.eco = pdEcology(DI.noise); DI.ecoKey = key; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COPY
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CAPS = {
+  dilemma: {
+    match: {
+      a: '두 죄수가 마주 앉았다. 상대가 무엇을 고르든 배신이 이득이지만, 둘 다 배신하면 둘 다 잃는다 — 같은 두 사람이 되풀이해 만나면 달라진다.',
+      b: 'T = 5 · R = 3 · P = 1 · S = 0. 한 번만 겨루면 (배신, 배신)이 유일한 균형이다. 그러나 200수를 되풀이하면 팃포탯(TFT)이 이긴다 — 먼저 배신하지 않고, 배신하면 똑같이 돌려주고, 다시 협력하면 용서한다. MY RULE과 OPPONENT를 고르고 PLAY를 누르면 마지막 40수가 두 줄의 네모로 놓인다(협력 = 상아, 배신 = 슬레이트). NOISE는 손이 미끄러지는 확률이다 — 1%만 들어와도 TFT 두 사람은 실수 한 번에 보복의 사슬을 시작하고, 파블로프(이기면 유지, 지면 바꾸기)는 한 수 만에 실수를 고친다. 할인 문턱은 팃포탯 δ ≥ (T−R)/(R−S) = 2/3, 방아쇠 δ ≥ (T−R)/(T−P) = 1/2.',
+      bs: 'TFT–TFT 600:600 → 570:575 → 516:511 · TFT–ALLD 199:204 → 208:213 → 224:269 · PAVLOV–ALLC 600:600 → 698:443 → 778:293 · PAVLOV–ALLD 100:600 → 111:596 → 134:589 · δ ≥ 2/3 (TFT) · 1/2 (GRIM)'
+    },
+    tournament: {
+      a: '액셀로드는 열네 개의 프로그램을 겨루게 했다. 가장 단순한 네 줄짜리 팃포탯이 이겼다 — 그러나 소음 앞에서는 다른 이름이 1위에 오른다.',
+      b: '14전략 라운드로빈, 각 상대와 200수씩 다섯 번 — 최대 600점(200수 × R 3). 소음이 없으면 TFT 524.29로 1위, 다음은 GTFT 517.14 · TFTT 516.00 · CONTRITE 507.14 · GRIM 499.33. 1%의 소음만 들어와도 TFT는 9위(464.99)로 내려앉고 ALTERNATOR · PAVLOV · GRIM · ALLD가 올라온다. 5%에서도 TFT는 461.7로 9위. NOISE 슬라이더를 움직이면 토너먼트를 다시 돌려 순위를 실시간으로 보여 준다.',
+      bs: '0% TFT 524.29 · 1% ALTERNATOR 495.56 · TFT 464.99 (9위) · 5% ALTERNATOR 490.3 · TFT 461.7 (9위) · 최대 600'
+    },
+    ecology: {
+      a: '한 번의 토너먼트가 아니라 세대를 이어 번식시키면 — 1%의 소음 앞에서 팃포탯은 목표가 아니라 경첩이 된다.',
+      b: '전략의 다음 세대 비율을 그 전략의 평균 점수에 비례하게 놓고 400세대 번식시킨다(x′ᵢ ∝ xᵢ (Mx)ᵢ, 보수 행렬은 각 짝을 세 번 겨룬 평균). 소음 0%에서는 ALLD-LATE .1845 · TFT .1744 · GRIM .1515 · GTFT .1266 · CONTRITE .1133이 공존한다. 소음 1%에서는 관대한 팃포탯 GTFT가 .8352까지 오르고 TFT는 .0438로 줄어든다 — 노박과 지그문트 1992: TFT는 협력으로 향하는 진화의 목표가 아니라 경첩이다.',
+      bs: '0% ALLD-LATE .1845 · TFT .1744 · GRIM .1515 · GTFT .1266 · CONTRITE .1133 · 1% GTFT .8352 · CONTRITE .0883 · TFT .0438 · TFTT .0190'
+    }
+  },
+  triangle: {
+    a: '가위는 보를 자르고, 보는 바위를 덮고, 바위는 가위를 갈고. 세 전략이 한 바퀴 도는 판에서 같은 규칙이 세 운명을 만든다.',
+    b: '복제자 방정식 ẋᵢ = xᵢ(fᵢ − f̄) + μ(⅓ − xᵢ), 보수 행렬 A = [[0, −b, a], [a, 0, −b], [−b, a, 0]]. det A = a³ − b³의 부호가 운명을 가른다 — a > b면 가운데(⅓, ⅓, ⅓)로 말려들고(STABLE), a = b면 x₁x₂x₃가 한 바퀴 내내 그대로인 닫힌 고리를 돌고(CLOSED ORBITS), a < b면 순환이 커져 꼭짓점을 향한다(HETEROCLINIC). 돌연변이 μ가 (b − a)/6 = 1/6을 넘으면 호프 분기를 지나 고정점으로 잦아든다(FIXED), 그 아래에서는 리미트 사이클이 돈다(LIMIT CYCLE). 삼각형 안을 끌어 x(0)를 정하고, FIELD · ORBIT · TRAIL을 켜고 끈다.',
+    bs: 'det 0 · x₁x₂x₃ .03 · x₁ .1773–.5193 · T 11.398 · 선형 10.883 · det +7 → 30.48 · det −7 → minima 6.61 10.19 15.18 23.05 36.70 · μ_c 1/6 · μ .16: .243–.433 T 7.36 · μ .17: .310–.358 T 7.26'
+  },
+  commons: {
+    field: {
+      a: '이웃이 있으면 협력은 스스로 무늬를 이룬다. 그러나 유혹 b가 조금만 커지면 그 무늬는 부서진다.',
+      b: '64×64 격자, 8 이웃 + 자기 자신. 보수는 R = 1, T = b, S = P = 0 — 협력자는 자기 둘레의 협력자 수만큼, 배신자는 둘레의 협력자 수 × b를 받는다. 한 세대에 모든 칸이 자기 아홉 칸 안에서 가장 높은 점수의 전략을 베낀다. b 1.10 → f_C .99, 1.50 → .86, 1.90 → .31(협력자가 무늬로 남는다), 2.00 → 0. b = 1.9에서 1×1 씨앗은 사라지지만 2×2 씨앗 하나가 판 전체를 덮는다. 손가락으로 칸을 칠해 협력자를 심고, SYNC와 ASYNC(한 칸씩 무작위로)를 오간다.',
+      bs: 'b 1.10 .9858 · 1.30 .8840 · 1.50 .8599 · 1.70 .8903 · 1.80 .4032 · 1.90 .3146 · 2.00 0 · 2×2 씨앗 → 1.0000 · ASYNC 1.5 → .6709'
+    },
+    herd: {
+      a: '목초지는 모든 사람의 것이므로, 모두가 자기에게 최선인 만큼만 놓으면 목초지가 망한다.',
+      b: 'n명의 목동이 각자 소 xᵢ마리를 놓는다. πᵢ = xᵢ(a − bX) − c xᵢ, a = 100, b = 1, c = 20. 대칭 내시 x* = (a − c)/(b(n + 1)) = 7.2727(n = 10), 총 X_N = 72.727, 총이익 Π_N = 528.93(한 명 52.89). 사회적 최적은 X_S = (a − c)/(2b) = 40, Π_S = 1,600(한 명 160). 비 X_N/X_S = 2n/(n + 1) = 1.8182, Π_N/Π_S = .3306. 최적에서 한 명이 자기만 x = 22로 늘리면 484를 챙긴다(협력 160). 내시에서 한 마리를 더 놓으면 나는 1을 잃는다(−1.000).',
+      bs: 'x* 7.2727 · X_N 72.727 · Π_N 528.93 · X_S 40 · Π_S 1,600 · X_FA 80 · 1.8182 · .3306 · x=22 → 484 · 내시 +1 → 51.893'
+    },
+    rules: {
+      a: '협력은 다섯 개의 문으로 들어온다. 그리고 문 안쪽에는 하나의 법칙이 있다 — x*가 1/3보다 작으면 협력자가 번진다.',
+      b: '친족 r > c/b, 직접 상호성 w > c/b, 간접 상호성 q > c/b, 네트워크 b/c > k, 집단 선택 b/c > 1 + n/m — 모두 "이득이 비용을 상대의 수만큼 넘는가" 하나의 부등식이다. 아래는 유한 무리: N명 중 TFT 한 명이 AllD 무리에 섞여 들었을 때의 정착 확률 ρ_A를 출생–사망 과정으로 정확히 계산해 N·ρ_A를 그린다. w = 0.01, R 3 · T 5 · P 1 · S 0. n = 10이면 a = 30, b = 9, c = 14, d = 10, x* = 1/17 = .05882, N_min = 3.071. N·ρ_A > 1이 되는 최소 n은 N 3 → 11, N 4 → 7, N 10·50 → 4. 1/3 법칙: x* < 1/3 ↔ a + 2b > c + 2d.',
+      bs: 'x* 1/17 .05882 · N_min 3.071 · N·ρ_A 40 → 3.2071 · 최소 n 11·7·4 · b/c 3 → k 2 통과 k 3 탈락'
+    }
+  }
+};
+const COMMON_NOTE = '<b>공통</b> — Imaginarium 56 《서로를 겨룰 때, 협력은 어디서 오는가》. 세 막은 "서로의 선택을 계산하는 이들에게 협력은 어디서 오는가"를 손으로 만진다: 겨룸(DILEMMA — 반복 죄수의 딜레마, 마지막 40수, 소음, 14전략 토너먼트, 생태계 진화), 세 갈래(TRIANGLE — 가위바위보 복제자 삼각형, 세 운명, 보존 고리, 호프 분기), 공유지(COMMONS — 64×64 공간 죄수 게임, 목초지, 다섯 규칙과 1/3 법칙). ' +
+  '<b>DILEMMA</b> — MY RULE(7) · OPPONENT(9) · PLAY · RESET · MATCH / TOURNAMENT / ECOLOGY · NOISE 0–5%(주 슬라이더) · ROUNDS 50–200(드로어). 판독: 내 점수 · 상대 점수 · 협력률 · 연속 · 순위 · 평균 점수. ' +
+  '<b>TRIANGLE</b> — REWARD a 0.50–3.00 · PENALTY b 0.50–3.00 · MUTATION μ 0–0.30 · 프리셋 ZERO-SUM (1,1) / ESS (2,1) / ANTI (1,2) / HOPF μ 0.167 / RESET · STEPS ×1/×10/×100/AUTO · FIELD · ORBIT · TRAIL · 삼각형 안을 끌어 x(0). 판독: x₁ · x₂ · x₃ · x₁x₂x₃ · det A = a³ − b³ · regime · ‖v‖ · period · μ_c = 1/6. ' +
+  '<b>COMMONS</b> — FIELD: TEMPTATION b 1.00–2.20 · SYNC/ASYNC · SPEED 1×/4×/16× · RESET · SEED 1×1/2×2/3×3 · 칸을 칠해 협력자 심기. COMMONS(목초지): n 2–20 · MY HERD x₁ · +1 ANIMAL · NASH · OPTIMUM · RESET. RULES: b/c 1–8 · 다섯 메커니즘 KIN · DIRECT · INDIRECT · NETWORK · GROUP(r · w · q · k · n/m) · 유한 무리 N 3–200 · n 2–20 · w 0.01. ' +
+  '<b>소리</b> — Web Audio 자체 합성, 기본 OFF. SOUND 버튼 또는 첫 캔버스 조작에서 켜진다. DILEMMA: 협력이면 두 음이 맞물리고, 배신이면 한 음이 끊긴다. TRIANGLE: 궤도가 도는 속도에 따라 음이 오르고, 호프 분기에서 두 음이 갈라진다. COMMONS: f_C가 오르면 화음, 내려가면 잡음. ' +
+  '<b>조작</b> — 주 슬라이더: NOISE · REWARD a · TEMPTATION b · n · b/c. 1·2·3 막, S 소리, Esc 드로어, 방향키 ±1 눈금, Home/End. 주소에 ?mode=dilemma|triangle|commons&sub=…&note=0 을 붙일 수 있다.';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UI WIRING
+   ═══════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const tabs = $$('#modeTabs .shape');
+const noteEl = $('#note'), noteMain = $('#noteMain'), noteSub = $('#noteSub');
+const btnNote = $('#btnNote'), btnSound = $('#btnSound'), btnDrawer = $('#btnDrawer'), btnReset = $('#btnReset');
+const hudInter = $('#hudInter'), hudHint = $('#hudHint');
+const mainSlab = $('#mainSlab'), mainRange = $('#mainRange'), mainVal = $('#mainVal'), srow = $('#srow');
+const drawer = $('#drawer'), scrim = $('#scrim'), btnCloseDrawer = $('#btnCloseDrawer');
+const listenCue = $('#listenCue');
+const btnResetScene = $('#btnResetScene'), btnResetAll = $('#btnResetAll');
+const commonNote = $('#commonNote');
+const actEls = $$('[data-act]');
+const D = {
+  dRounds: $('#dRounds'), dNoise: $('#dNoise'),
+  tA: $('#tA'), tB: $('#tB'), tMu: $('#tMu'),
+  cB: $('#cB'), cN: $('#cN'), cX1: $('#cX1'), cBC: $('#cBC'),
+  cR: $('#cR'), cW: $('#cW'), cQ: $('#cQ'), cGN: $('#cGN'), cGM: $('#cGM'),
+  cPopN: $('#cPopN'), cPopn: $('#cPopn')
+};
+const DOUT = {
+  dRounds: $('#dRoundsV'), dNoise: $('#dNoiseV'),
+  tA: $('#tAV'), tB: $('#tBV'), tMu: $('#tMuV'),
+  cB: $('#cBV'), cN: $('#cNV'), cX1: $('#cX1V'), cBC: $('#cBCV'),
+  cR: $('#cRV'), cW: $('#cWV'), cQ: $('#cQV'), cGN: $('#cGNV'), cGM: $('#cGMV'),
+  cPopN: $('#cPopNV'), cPopn: $('#cPopnV')
+};
+let cv = null, ctx = null, bgCv = null, bgKey = '';
+
+function setRangeFill(el) {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--p', (mx > mn ? ((v - mn) / (mx - mn)) * 100 : 50).toFixed(1) + '%');
+}
+function curSub() {
+  if (S.mode === 'dilemma') return DI.sub;
+  if (S.mode === 'triangle') return 'simplex';
+  return FL.sub;
+}
+let capCache = '';
+function refreshNotes() {
+  const c = S.mode === 'dilemma' ? CAPS.dilemma[DI.sub] : S.mode === 'triangle' ? CAPS.triangle : CAPS.commons[FL.sub];
+  const b = (S.w < 560 && c.bs) ? c.bs : c.b;
+  const key = c.a + '|' + b;
+  if (key === capCache) return; capCache = key;
+  noteMain.textContent = c.a; noteSub.textContent = b;
+  if (commonNote) commonNote.innerHTML = COMMON_NOTE;
+}
+let hudCache = '';
+function refreshHud() {
+  const compact = S.w < 660;
+  let main = '', hint = '';
+  if (S.mode === 'dilemma') {
+    if (DI.sub === 'tournament') {
+      const t = DI.tour;
+      const top3 = t ? t.order.slice(0, 3).map(i => T_ORDER[i] + ' ' + t.avg[i].toFixed(2)).join(' · ') : '…';
+      main = compact ? 'TOURNAMENT · noise <b>' + (DI.noise * 100).toFixed(1) + '%</b>' : 'TOURNAMENT · noise <b>' + (DI.noise * 100).toFixed(1) + '%</b> · ' + top3;
+      hint = compact ? 'SLIDER: noise' : 'NOISE SLIDER → 순위가 바뀐다 · 14 전략 · 200수 × 5회';
+    } else if (DI.sub === 'ecology') {
+      const e = DI.eco;
+      const top = e ? e.order.slice(0, 3).map(i => T_ORDER[i] + ' ' + e.final[i].toFixed(3)).join(' · ') : '…';
+      main = compact ? 'ECOLOGY · noise <b>' + (DI.noise * 100).toFixed(1) + '%</b>' : 'ECOLOGY · noise <b>' + (DI.noise * 100).toFixed(1) + '%</b> · ' + top;
+      hint = compact ? 'SLIDER: noise' : '400세대 · x′ᵢ ∝ xᵢ (Mx)ᵢ · NOISE SLIDER';
+    } else {
+      const coop = DI.t ? (DI.hm.reduce((s, v) => s + v, 0) + DI.ho.reduce((s, v) => s + v, 0)) / (2 * DI.t) : 0;
+      main = compact
+        ? DI.my + ' vs ' + DI.opp + ' · <b>' + DI.sm + ' : ' + DI.so + '</b>'
+        : 'DILEMMA · ' + DI.my + ' vs ' + DI.opp + ' · <b>' + DI.sm + ' : ' + DI.so + '</b> · COOP <b>' + (coop * 100).toFixed(1) + '%</b> · CC ' + DI.cc + ' CD ' + DI.cd + ' DC ' + DI.dc + ' DD ' + DI.dd + ' · noise <b>' + (DI.noise * 100).toFixed(1) + '%</b> · rounds <b>' + DI.rounds + '</b>';
+      hint = compact ? 'PLAY · RESET · SLIDER: noise' : 'PLAY · RESET · MATCH / TOURNAMENT / ECOLOGY · SLIDER : noise';
+    }
+  } else if (S.mode === 'triangle') {
+    const Dv2 = triDerived();
+    main = compact
+      ? 'a <b>' + TRI.a.toFixed(2) + '</b> · b <b>' + TRI.b.toFixed(2) + '</b> · μ <b>' + TRI.mu.toFixed(3) + '</b> · <b>' + Dv2.reg + '</b>'
+      : 'TRIANGLE · a <b>' + TRI.a.toFixed(2) + '</b> · b <b>' + TRI.b.toFixed(2) + '</b> · μ <b>' + TRI.mu.toFixed(3) + '</b> · <b>' + Dv2.reg + '</b> · det <b>' + sgn(Dv2.det, 0) + '</b> · x₁x₂x₃ <b>' + Dv2.prod.toFixed(5) + '</b> · period <b>' + (Dv2.period ? Dv2.period.toFixed(2) : '—') + '</b> · steps <b>' + TRI.steps + '</b>';
+    hint = compact ? 'STEPS · AUTO · SLIDER: a' : 'STEPS ×1/×10/×100 · AUTO · FIELD · ORBIT · TRAIL · SLIDER : a';
+  } else {
+    if (FL.sub === 'field') {
+      main = compact
+        ? 'FIELD · b <b>' + FL.b.toFixed(2) + '</b> · f_C <b>' + FL.fC.toFixed(4) + '</b> · gen <b>' + FL.gen + '</b>'
+        : 'FIELD · b <b>' + FL.b.toFixed(2) + '</b> · ' + (FL.sync ? 'SYNC' : 'ASYNC') + ' · f_C <b>' + FL.fC.toFixed(4) + '</b> · gen <b>' + FL.gen + '</b> · 100세대 평균 <b>' + FL.mean100.toFixed(4) + '</b> · 최소 <b>' + FL.min100.toFixed(4) + '</b> · 최대 <b>' + FL.max100.toFixed(4) + '</b>';
+      hint = compact ? 'PAUSE · SPEED · SLIDER: b' : 'PAUSE · SYNC/ASYNC · SPEED 1×/4×/16× · RESET · SLIDER : b';
+    } else if (FL.sub === 'herd') {
+      const H = herdState(), V = H.V;
+      main = compact
+        ? 'COMMONS · n <b>' + HD.n + '</b> · X <b>' + H.X.toFixed(1) + '</b> · Π <b>' + H.tot.toFixed(0) + '</b>'
+        : 'COMMONS · n <b>' + HD.n + '</b> · x* <b>' + V.xStar.toFixed(4) + '</b> · X_N <b>' + V.XN.toFixed(3) + '</b> · Π_N <b>' + V.PN.toFixed(2) + '</b> · X_S <b>' + V.XS.toFixed(0) + '</b> · Π_S <b>' + V.PS.toFixed(2) + '</b> · 지금 X <b>' + H.X.toFixed(1) + '</b> · π₁ <b>' + H.pi1.toFixed(2) + '</b>';
+      hint = compact ? '+1 ANIMAL · NASH · OPTIMUM · SLIDER: n' : '+1 ANIMAL · NASH · OPTIMUM · RESET · SLIDER : n';
+    } else {
+      const Dv2 = finDerived(), RC = ruleChecks();
+      const passed = ['kin', 'dir', 'ind', 'net', 'grp'].filter(k => RU.on[k] && RC[k].pass).length;
+      main = compact
+        ? 'RULES · b/c <b>' + RU.bc.toFixed(1) + '</b> · 통과 <b>' + passed + '/5</b> · N·ρ_A <b>' + Dv2.Nrho.toFixed(3) + '</b>'
+        : 'RULES · b/c <b>' + RU.bc.toFixed(2) + '</b> · 통과 <b>' + passed + '/5</b> · x* <b>' + Dv2.xStar.toFixed(5) + '</b> · N <b>' + RU.N + '</b> · N·ρ_A <b>' + Dv2.Nrho.toFixed(4) + '</b> · N_min <b>' + Dv2.Nmin.toFixed(3) + '</b> · n <b>' + RU.n + '</b>';
+      hint = compact ? 'SLIDER: b/c' : 'SLIDER : b/c · 다섯 메커니즘 · N · n (드로어)';
+    }
+  }
+  const key = main + '|' + hint;
+  if (key === hudCache) return; hudCache = key;
+  hudInter.innerHTML = main; hudHint.textContent = hint;
+}
+function mainInfo() {
+  if (S.mode === 'dilemma') return { show: true, min: 0, max: 5, step: 0.1, raw: +(DI.noise * 100).toFixed(1), txt: (DI.noise * 100).toFixed(1) + '%', label: 'NOISE · 소음', aria: 'NOISE (0–5%)' };
+  if (S.mode === 'triangle') return { show: true, min: 0.5, max: 3, step: 0.01, raw: TRI.a, txt: TRI.a.toFixed(2), label: 'REWARD a · 이기는 보수', aria: 'REWARD a (0.50–3.00)' };
+  if (FL.sub === 'field') return { show: true, min: 1, max: 2.2, step: 0.01, raw: FL.b, txt: FL.b.toFixed(2), label: 'TEMPTATION b · 유혹', aria: 'TEMPTATION b (1.00–2.20)' };
+  if (FL.sub === 'herd') return { show: true, min: 2, max: 20, step: 1, raw: HD.n, txt: String(HD.n), label: 'HERDERS n · 목동 수', aria: 'n (2–20)' };
+  return { show: true, min: 1, max: 8, step: 0.1, raw: RU.bc, txt: RU.bc.toFixed(1), label: 'b/c · 이득 ÷ 비용', aria: 'b/c (1.0–8.0)' };
+}
+function paintMainVal() {
+  const mi = mainInfo(); if (!mi.show) return;
+  if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+  setRangeFill(mainRange);
+}
+function paintSoundUI() {
+  const on = SND.on;
+  btnSound.classList.toggle('is-on', on);
+  btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (listenCue) listenCue.classList.toggle('is-off', on);
+}
+function syncSlidersFromState() {
+  const mi = mainInfo();
+  srow.classList.toggle('is-off', !mi.show);
+  if (mi.show) {
+    if (mainRange.min !== String(mi.min)) mainRange.min = String(mi.min);
+    if (mainRange.max !== String(mi.max)) mainRange.max = String(mi.max);
+    if (mainRange.step !== String(mi.step)) mainRange.step = String(mi.step);
+    if (mainSlab.textContent !== mi.label) mainSlab.textContent = mi.label;
+    mainRange.setAttribute('aria-label', mi.aria);
+    const rv = String(clamp(mi.raw, mi.min, mi.max));
+    if (mainRange.value !== rv) mainRange.value = rv;
+    if (mainVal.textContent !== mi.txt) mainVal.textContent = mi.txt;
+    setRangeFill(mainRange);
+  }
+}
+function syncDrawerFromState() {
+  if (!D.dRounds) return;
+  const set = (el, v) => { if (el && +el.value !== v) el.value = v; };
+  set(D.dRounds, DI.rounds);
+  set(D.dNoise, Math.round(DI.noise * 1000) / 10);
+  set(D.tA, Math.round(TRI.a * 100));
+  set(D.tB, Math.round(TRI.b * 100));
+  set(D.tMu, Math.round(TRI.mu * 1000));
+  set(D.cB, Math.round(FL.b * 100));
+  set(D.cN, HD.n);
+  const hs = herdState();
+  set(D.cX1, clamp(Math.round(hs.x1), 0, 30));
+  set(D.cBC, Math.round(RU.bc * 10));
+  set(D.cR, Math.round(RU.r * 100));
+  set(D.cW, Math.round(RU.w * 100));
+  set(D.cQ, Math.round(RU.q * 100));
+  set(D.cGN, RU.gn);
+  set(D.cGM, RU.gm);
+  set(D.cPopN, RU.N);
+  set(D.cPopn, RU.n);
+  Object.keys(D).forEach(k => setRangeFill(D[k]));
+  DOUT.dRounds.textContent = String(DI.rounds);
+  DOUT.dNoise.textContent = (DI.noise * 100).toFixed(1) + '%';
+  DOUT.tA.textContent = TRI.a.toFixed(2);
+  DOUT.tB.textContent = TRI.b.toFixed(2);
+  DOUT.tMu.textContent = TRI.mu.toFixed(3);
+  DOUT.cB.textContent = FL.b.toFixed(2);
+  DOUT.cN.textContent = String(HD.n);
+  DOUT.cX1.textContent = String(clamp(Math.round(hs.x1), 0, 30));
+  DOUT.cBC.textContent = RU.bc.toFixed(1);
+  DOUT.cR.textContent = RU.r.toFixed(2);
+  DOUT.cW.textContent = RU.w.toFixed(2);
+  DOUT.cQ.textContent = RU.q.toFixed(2);
+  DOUT.cGN.textContent = String(RU.gn);
+  DOUT.cGM.textContent = String(RU.gm);
+  DOUT.cPopN.textContent = String(RU.N);
+  DOUT.cPopn.textContent = String(RU.n);
+}
+function syncActBtns() {
+  actEls.forEach(el => {
+    const a = el.dataset.act || '';
+    let on = null, press = null, label = null;
+    if (a === 'di:play') { label = DI.playing ? 'PAUSE' : 'PLAY'; on = DI.playing; press = true; }
+    else if (a.indexOf('di:my:') === 0) { on = DI.my === a.slice(6); }
+    else if (a.indexOf('di:opp:') === 0) { on = DI.opp === a.slice(7); }
+    else if (a === 'tri:auto') { label = TRI.auto ? 'AUTO ■' : 'AUTO'; on = TRI.auto; press = true; }
+    else if (a === 'tri:field') { on = TRI.field; press = true; }
+    else if (a === 'tri:orbit') { on = TRI.orbit; press = true; }
+    else if (a === 'tri:trail') { on = TRI.trail; press = true; }
+    else if (a === 'co:field:run') { label = FL.running ? 'PAUSE' : 'RUN'; on = FL.running; press = true; }
+    else if (a === 'co:field:mode') { label = FL.sync ? 'SYNC' : 'ASYNC'; on = FL.sync; press = true; }
+    else if (a === 'co:field:sync') { on = FL.sync; }
+    else if (a === 'co:field:async') { on = !FL.sync; }
+    else if (a === 'co:field:speed') { label = 'SPEED ' + ['1×', '4×', '16×'][FL.speed]; }
+    else if (a.indexOf('co:field:setSpeed:') === 0) { on = FL.speed === +a.slice(18); }
+    else if (a.indexOf('co:rule:') === 0) { on = !!RU.on[a.slice(8)]; press = true; }
+    else if (a.indexOf('co:k:') === 0) { on = RU.k === RU_K[+a.slice(5)]; }
+    else if (a === 'co:sub:field' || a === 'co:sub:herd' || a === 'co:sub:rules') { /* tab */ }
+    if (on !== null) el.classList.toggle('is-on', !!on);
+    if (press) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (label !== null && el.textContent !== label) el.textContent = label;
+  });
+  /* drawer toggles: five rules + presets */
+  $$('.dsec[data-for="commons"] [data-act^="co:rule:"]').forEach(el => {
+    const k = el.dataset.act.slice(8);
+    el.classList.toggle('is-on', !!RU.on[k]);
+    el.setAttribute('aria-pressed', RU.on[k] ? 'true' : 'false');
+  });
+}
+function syncUIlight() {
+  document.body.dataset.mode = S.mode;
+  document.body.dataset.sub = curSub();
+  syncActBtns(); syncSlidersFromState(); syncDrawerFromState();
+  hudCache = ''; refreshHud(); paintMainVal();
+}
+function syncUI() {
+  document.body.dataset.mode = S.mode;
+  document.body.dataset.sub = curSub();
+  tabs.forEach(b => { const on = b.dataset.mode === S.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  btnNote.classList.toggle('is-on', S.note); btnNote.setAttribute('aria-pressed', S.note ? 'true' : 'false');
+  noteEl.hidden = !S.note;
+  syncActBtns(); syncSlidersFromState(); syncDrawerFromState();
+  refreshNotes(); hudCache = ''; refreshHud(); paintMainVal(); paintSoundUI();
+  measureUI(); planLayouts();
+}
+function showMsg(text, sec) { S.msg = text; S.msgT = sec == null ? 1.6 : sec; }
+
+/* ── setters ── */
+function setMainValue(raw) {
+  raw = +raw;
+  if (S.mode === 'dilemma') {
+    const nv = clamp(Math.round(raw * 10) / 1000, 0, 0.05);
+    if (Math.abs(nv - DI.noise) > 1e-9) { DI.noise = nv; diRestart(true); }
+    diNeedTour(); diNeedEco();
+  } else if (S.mode === 'triangle') {
+    const v = clamp(Math.round(raw * 100) / 100, 0.5, 3);
+    if (Math.abs(v - TRI.a) > 1e-9) { TRI.a = v; triResetTrail(); }
+  } else if (FL.sub === 'field') {
+    FL.b = clamp(Math.round(raw * 100) / 100, 1, 2.2);
+  } else if (FL.sub === 'herd') {
+    const v = clamp(Math.round(raw), 2, 20);
+    if (v !== HD.n) { HD.n = v; HD.extra = 0; }
+  } else {
+    RU.bc = clamp(Math.round(raw * 10) / 10, 1, 8);
+  }
+}
+function applyMain(raw) {
+  setMainValue(raw);
+  S.lastInteract = performance.now();
+  syncSlidersFromState(); syncDrawerFromState(); syncActBtns(); hudCache = ''; refreshHud(); paintMainVal();
+}
+function nudgeMain(d) { const mi = mainInfo(); if (!mi.show) return; applyMain(clamp(mi.raw + d * mi.step, mi.min, mi.max)); }
+
+function setMode(m) {
+  if (MODES.indexOf(m) < 0 || S.mode === m) return;
+  S.mode = m;
+  if (m === 'dilemma') diComputeNow();
+  syncUI();
+}
+function setDiSub(sub) {
+  if (['match', 'tournament', 'ecology'].indexOf(sub) < 0) return;
+  DI.sub = sub;
+  if (sub === 'tournament' || sub === 'ecology') diComputeNow();
+  syncUI();
+}
+function setCoSub(sub) {
+  if (['field', 'herd', 'rules'].indexOf(sub) < 0) return;
+  FL.sub = sub;
+  syncUI();
+}
+function resetScene() {
+  if (S.mode === 'dilemma') {
+    DI.my = 'TFT'; DI.opp = 'ALLD'; DI.rounds = 200; DI.noise = 0; DI.sub = 'match';
+    diRestart(true); diComputeNow();
+    showMsg('DILEMMA RESET · TFT vs ALLD · 200수 · 소음 0%', 1.6);
+  } else if (S.mode === 'triangle') {
+    TRI.a = 1.00; TRI.b = 1.00; TRI.mu = 0; TRI.x0 = [0.5, 0.3, 0.2]; TRI.auto = true;
+    TRI.field = true; TRI.orbit = true; TRI.trail = true;
+    triResetTrail();
+    showMsg('TRIANGLE RESET · a 1.00 · b 1.00 · μ 0 · x(0) 0.5 / 0.3 / 0.2', 1.6);
+  } else {
+    FL.sub = 'field'; FL.b = 1.90; FL.sync = true; FL.running = true; FL.speed = 0; FL.gen = 0;
+    flRandomInit();
+    HD.n = 10; HD.base = 'nash'; HD.extra = 0;
+    RU.bc = 3.0; RU.on = { kin: true, dir: true, ind: true, net: true, grp: true };
+    RU.r = 0.40; RU.w = 0.25; RU.q = 0.50; RU.k = 3; RU.gn = 10; RU.gm = 5; RU.N = 40; RU.n = 10;
+    showMsg('COMMONS RESET · b 1.90 · n 10 · b/c 3.0', 1.6);
+  }
+  S.msgT = 1.6;
+  syncUI();
+}
+function resetAll() {
+  SND.disable();
+  S.note = true;
+  DI.my = 'TFT'; DI.opp = 'ALLD'; DI.rounds = 200; DI.noise = 0; DI.sub = 'match'; diRestart(true);
+  TRI.a = 1.00; TRI.b = 1.00; TRI.mu = 0; TRI.x0 = [0.5, 0.3, 0.2]; TRI.auto = true; TRI.field = true; TRI.orbit = true; TRI.trail = true;
+  triResetTrail();
+  FL.sub = 'field'; FL.b = 1.90; FL.sync = true; FL.running = true; FL.speed = 0; flRandomInit();
+  HD.n = 10; HD.base = 'nash'; HD.extra = 0;
+  RU.bc = 3.0; RU.on = { kin: true, dir: true, ind: true, net: true, grp: true };
+  RU.r = 0.40; RU.w = 0.25; RU.q = 0.50; RU.k = 3; RU.gn = 10; RU.gm = 5; RU.N = 40; RU.n = 10; RU.curveKey = '';
+  diComputeNow();
+  S.mode = 'dilemma';
+  openDrawer(false); syncUI(); showMsg('ALL RESET', 1.4);
+}
+function openDrawer(open) {
+  const db = drawer.querySelector('.dbody');
+  if (open && db) db.scrollTop = 0;
+  drawer.classList.toggle('is-open', open);
+  scrim.classList.toggle('is-open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+  btnDrawer.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function doAct(a) {
+  if (!a) return;
+  if (a.indexOf('di:my:') === 0) { DI.my = a.slice(6); diRestart(true); syncUIlight(); return; }
+  if (a.indexOf('di:opp:') === 0) { DI.opp = a.slice(7); diRestart(true); syncUIlight(); return; }
+  if (a.indexOf('di:sub:') === 0) { setDiSub(a.slice(7)); return; }
+  if (a.indexOf('tri:steps:') === 0) {
+    const n = +a.slice(10);
+    for (let i = 0; i < n; i++) triStepOnce();
+    syncUIlight(); return;
+  }
+  if (a.indexOf('tri:preset:') === 0) {
+    const p = a.slice(11);
+    if (p === 'zero') { TRI.a = 1.00; TRI.b = 1.00; TRI.mu = 0; }
+    else if (p === 'ess') { TRI.a = 2.00; TRI.b = 1.00; TRI.mu = 0; }
+    else if (p === 'anti') { TRI.a = 1.00; TRI.b = 2.00; TRI.mu = 0; }
+    else if (p === 'hopf') { TRI.a = 1.00; TRI.b = 2.00; TRI.mu = 0.167; }
+    else if (p === 'reset') { resetScene(); return; }
+    TRI.x0 = [0.5, 0.3, 0.2];
+    triResetTrail();
+    showMsg('PRESET · ' + p.toUpperCase() + ' · a ' + TRI.a.toFixed(2) + ' · b ' + TRI.b.toFixed(2) + ' · μ ' + TRI.mu.toFixed(3), 1.6);
+    syncUIlight(); return;
+  }
+  if (a.indexOf('co:sub:') === 0) { setCoSub(a.slice(7)); return; }
+  if (a.indexOf('co:field:setSpeed:') === 0) { FL.speed = clamp(+a.slice(18), 0, 2); syncUIlight(); return; }
+  if (a.indexOf('co:field:seed:') === 0) { flSeedBlock(+a.slice(14) + 1); showMsg('SEED ' + (+a.slice(14) + 1) + '×' + (+a.slice(14) + 1) + ' — 가운데에 협력자 블록', 1.5); syncUIlight(); return; }
+  if (a.indexOf('co:rule:') === 0) { const k = a.slice(8); RU.on[k] = !RU.on[k]; syncUIlight(); return; }
+  if (a.indexOf('co:k:') === 0) { RU.k = RU_K[clamp(+a.slice(5), 0, RU_K.length - 1)]; syncUIlight(); return; }
+  switch (a) {
+    case 'di:play':
+      if (DI.playing) DI.playing = false;
+      else { diClear(); DI.playing = true; }
+      syncUIlight(); return;
+    case 'di:reset': resetScene(); return;
+    case 'tri:auto': TRI.auto = !TRI.auto; syncUIlight(); return;
+    case 'tri:field': TRI.field = !TRI.field; syncUIlight(); return;
+    case 'tri:orbit': TRI.orbit = !TRI.orbit; syncUIlight(); return;
+    case 'tri:trail': TRI.trail = !TRI.trail; syncUIlight(); return;
+    case 'tri:reset': resetScene(); return;
+    case 'co:field:run': FL.running = !FL.running; syncUIlight(); return;
+    case 'co:field:mode': FL.sync = !FL.sync; syncUIlight(); return;
+    case 'co:field:sync': FL.sync = true; syncUIlight(); return;
+    case 'co:field:async': FL.sync = false; syncUIlight(); return;
+    case 'co:field:speed': FL.speed = (FL.speed + 1) % 3; syncUIlight(); return;
+    case 'co:field:reset': flRandomInit(); showMsg('FIELD RESET · 무작위 50% · gen 0', 1.4); syncUIlight(); return;
+    case 'co:herd:plus': HD.extra = clamp(HD.extra + 1, 0, 30); syncUIlight(); return;
+    case 'co:herd:nash': HD.base = 'nash'; HD.extra = 0; syncUIlight(); return;
+    case 'co:herd:opt': HD.base = 'opt'; HD.extra = 0; syncUIlight(); return;
+    case 'co:herd:reset': HD.n = 10; HD.base = 'nash'; HD.extra = 0; syncUIlight(); return;
+  }
+}
+
+/* ── pointer ── */
+function canvasPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function plateLogical(e) {
+  const p = canvasPos(e), pr = L.plate;
+  if (!pr) return null;
+  return [((p[0] - pr.x) / pr.w) * PL_W, ((p[1] - pr.y) / pr.h) * PL_H];
+}
+let lastPaint = null;
+function pointerDown(e) {
+  S.tapN++;
+  if (!SND.on) { SND.enable(); SND.unlock(); paintSoundUI(); }
+  S.lastInteract = performance.now();
+  const ll = plateLogical(e);
+  if (!ll) return;
+  if (S.mode === 'dilemma') {
+    if (DI.sub === 'match') { doAct('di:play'); }
+  } else if (S.mode === 'triangle') {
+    const w = triFromXY(ll[0], ll[1]);
+    TRI.x0 = w; triResetTrail(); TRI.drag = true;
+    syncUIlight();
+  } else if (FL.sub === 'field') {
+    const gx = Math.floor((ll[0] - FL_G.x) / FL_G.w * FL_L), gy = Math.floor((ll[1] - FL_G.y) / FL_G.h * FL_L);
+    if (gx >= 0 && gx < FL_L && gy >= 0 && gy < FL_L) {
+      flSetCell(gx, gy, 1); FL.hist[FL.hist.length - 1] = FL.fC;
+      lastPaint = [gx, gy];
+      syncUIlight();
+    }
+  }
+}
+function pointerMove(e) {
+  if (TRI.drag && S.mode === 'triangle') {
+    const ll = plateLogical(e); if (!ll) return;
+    TRI.x0 = triFromXY(ll[0], ll[1]); triResetTrail(); syncUIlight();
+    return;
+  }
+  if (S.mode === 'commons' && FL.sub === 'field' && lastPaint && e.buttons) {
+    const ll = plateLogical(e); if (!ll) return;
+    const gx = Math.floor((ll[0] - FL_G.x) / FL_G.w * FL_L), gy = Math.floor((ll[1] - FL_G.y) / FL_G.h * FL_L);
+    if (gx < 0 || gy < 0 || gx >= FL_L || gy >= FL_L) return;
+    /* 선을 그어 칠한다 */
+    if (lastPaint[0] !== gx || lastPaint[1] !== gy) {
+      let [x0, y0] = lastPaint; const dx = gx - x0, dy = gy - y0, n = Math.max(Math.abs(dx), Math.abs(dy));
+      for (let i = 0; i <= n; i++) flSetCell(Math.round(x0 + dx * i / Math.max(1, n)), Math.round(y0 + dy * i / Math.max(1, n)), 1);
+      lastPaint = [gx, gy];
+      FL.hist[FL.hist.length - 1] = FL.fC;
+    }
+  }
+}
+function pointerUp() { TRI.drag = false; lastPaint = null; }
+
+/* ── wiring ── */
+tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+btnNote.addEventListener('click', () => { S.note = !S.note; syncUI(); });
+btnSound.addEventListener('click', () => { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); });
+if (listenCue) listenCue.addEventListener('click', () => { SND.enable(); SND.unlock(); paintSoundUI(); });
+btnDrawer.addEventListener('click', () => openDrawer(!drawer.classList.contains('is-open')));
+btnCloseDrawer.addEventListener('click', () => openDrawer(false));
+scrim.addEventListener('click', () => openDrawer(false));
+btnReset.addEventListener('click', resetScene);
+btnResetScene.addEventListener('click', () => resetScene());
+btnResetAll.addEventListener('click', () => resetAll());
+actEls.forEach(el => el.addEventListener('click', () => doAct(el.dataset.act)));
+mainRange.addEventListener('input', () => applyMain(+mainRange.value));
+
+D.dRounds.addEventListener('input', function () { DI.rounds = clamp(Math.round(+this.value), 50, 200); diRestart(true); syncUIlight(); });
+D.dNoise.addEventListener('input', function () { DI.noise = clamp(Math.round(+this.value * 10) / 1000, 0, 0.05); diRestart(true); diNeedTour(); diNeedEco(); syncUIlight(); });
+D.tA.addEventListener('input', function () { TRI.a = clamp(Math.round(+this.value) / 100, 0.5, 3); triResetTrail(); syncUIlight(); });
+D.tB.addEventListener('input', function () { TRI.b = clamp(Math.round(+this.value) / 100, 0.5, 3); triResetTrail(); syncUIlight(); });
+D.tMu.addEventListener('input', function () { TRI.mu = clamp(Math.round(+this.value), 0, 300) / 1000; triResetTrail(); syncUIlight(); });
+D.cB.addEventListener('input', function () { FL.b = clamp(Math.round(+this.value) / 100, 1, 2.2); syncUIlight(); });
+D.cN.addEventListener('input', function () { HD.n = clamp(Math.round(+this.value), 2, 20); HD.extra = 0; syncUIlight(); });
+D.cX1.addEventListener('input', function () {
+  const hs = herdState(); const xo = HD.base === 'opt' ? hs.V.xS : hs.V.xStar;
+  HD.extra = clamp(Math.round(+this.value) - xo, 0, 30);
+  syncUIlight();
+});
+D.cBC.addEventListener('input', function () { RU.bc = clamp(Math.round(+this.value) / 10, 1, 8); syncUIlight(); });
+D.cR.addEventListener('input', function () { RU.r = clamp(Math.round(+this.value), 0, 100) / 100; syncUIlight(); });
+D.cW.addEventListener('input', function () { RU.w = clamp(Math.round(+this.value), 0, 100) / 100; syncUIlight(); });
+D.cQ.addEventListener('input', function () { RU.q = clamp(Math.round(+this.value), 0, 100) / 100; syncUIlight(); });
+D.cGN.addEventListener('input', function () { RU.gn = clamp(Math.round(+this.value), 2, 50); syncUIlight(); });
+D.cGM.addEventListener('input', function () { RU.gm = clamp(Math.round(+this.value), 1, 20); syncUIlight(); });
+D.cPopN.addEventListener('input', function () { RU.N = clamp(Math.round(+this.value), 3, 200); syncUIlight(); });
+D.cPopn.addEventListener('input', function () { RU.n = clamp(Math.round(+this.value), 2, 20); RU.curveKey = ''; syncUIlight(); });
+
+window.addEventListener('wheel', e => {
+  if (drawer.classList.contains('is-open')) return;
+  if (e.target && e.target.closest && e.target.closest('.drawer')) return;
+  const mi = mainInfo(); if (!mi.show) return;
+  e.preventDefault();
+  const dir = Math.sign(e.deltaY) * clamp(Math.abs(e.deltaY) / 100, 0.25, 2);
+  const q = mi.step < 1 ? mi.step : 1;
+  applyMain(clamp(mi.raw + Math.sign(dir) * q, mi.min, mi.max));
+}, { passive: false });
+window.addEventListener('keydown', e => {
+  const tg = e.target;
+  if (tg && tg.tagName === 'INPUT' && tg.type === 'range') return;
+  if (e.key === 'Escape') openDrawer(false);
+  else if (e.key === '1') setMode('dilemma');
+  else if (e.key === '2') setMode('triangle');
+  else if (e.key === '3') setMode('commons');
+  else if (e.key === 's' || e.key === 'S') { SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); }
+  else if (e.key === ' ') {
+    if (S.mode === 'dilemma') { if (DI.sub === 'match') doAct('di:play'); }
+    else if (S.mode === 'triangle') { TRI.auto = !TRI.auto; syncUIlight(); }
+    else if (FL.sub === 'field') { FL.running = !FL.running; syncUIlight(); }
+    e.preventDefault();
+  }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const mi = mainInfo(); if (!mi.show) return;
+    nudgeMain((e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : -1);
+    e.preventDefault();
+  } else if (e.key === 'Home' || e.key === 'End') {
+    const mi = mainInfo(); if (!mi.show) return;
+    applyMain(e.key === 'Home' ? mi.min : mi.max);
+    e.preventDefault();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIZING · BACKGROUND · MAIN LOOP
+   ═══════════════════════════════════════════════════════════════════════════ */
+function measureUI() {
+  const tabsEl = $('.shapebar'), dc = $('#dockCol');
+  let top = S.ui.top || 90, bot = S.ui.bot || (S.h - 180);
+  if (tabsEl) { const tr = tabsEl.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+  if (dc) { const dr = dc.getBoundingClientRect(); if (dr.top > 0) bot = dr.top; }
+  top = clamp(top, 0, S.h * 0.42);
+  bot = clamp(bot, top + 120, S.h * 0.94);
+  S.ui.top = top; S.ui.bot = bot; S.ui.stageH = Math.max(120, bot - top);
+}
+function sizeCanvas() {
+  S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.max(2, Math.round(S.w * S.dpr)), bh = Math.max(2, Math.round(S.h * S.dpr));
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+}
+function buildBg() {
+  const bw = cv.width, bh = cv.height;
+  bgCv = document.createElement('canvas'); bgCv.width = bw; bgCv.height = bh;
+  const g = bgCv.getContext('2d');
+  const grad = g.createRadialGradient(bw * 0.5, bh * 0.44, 0, bw * 0.5, bh * 0.44, Math.max(bw, bh) * 0.72);
+  grad.addColorStop(0, '#131211'); grad.addColorStop(0.54, '#0C0B09'); grad.addColorStop(1, '#0A0908');
+  g.fillStyle = grad; g.fillRect(0, 0, bw, bh);
+  bgKey = S.w + 'x' + S.h + 'x' + S.dpr;
+}
+function resize() {
+  sizeCanvas(); measureUI(); planLayouts(); bgKey = ''; syncUI();
+}
+let lastNow = performance.now(), frameN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  let raw = (now - lastNow) / 1000; lastNow = now;
+  if (!isFinite(raw) || raw < 0) raw = 0;
+  const dt = Math.min(raw, 0.25);
+  S.dt = dt; S.T += dt;
+  if (S.msgT > 0) S.msgT = Math.max(0, S.msgT - dt);
+  if (!L.valid) planLayouts();
+  if (!bgCv || bgKey !== S.w + 'x' + S.h + 'x' + S.dpr) buildBg();
+  diFrame(dt); triFrame(); flFrame(dt);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  drawPlate(ctx);
+  paintPanel(ctx, L.p1); paintPanel(ctx, L.p2);
+  drawMsg(ctx);
+  SND.frame(dt);
+  S.ready = true; frameN++;
+  if (frameN % 4 === 0) { refreshHud(); paintMainVal(); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════════════════════ */
+function readQuery() {
+  const out = { mode: null, sub: null, note: null };
+  try {
+    const qs = new URLSearchParams(location.search);
+    out.mode = qs.get('mode'); out.sub = qs.get('sub');
+    if (qs.get('note') === '0') out.note = false;
+  } catch (e) {}
+  return out;
+}
+const Q = readQuery();
+cv = document.getElementById('stage');
+ctx = cv.getContext('2d');
+if (Q.mode && MODES.indexOf(Q.mode) >= 0) S.mode = Q.mode;
+if (Q.note === false) S.note = false;
+S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight);
+sizeCanvas();
+cv.addEventListener('pointerdown', pointerDown);
+cv.addEventListener('pointermove', pointerMove);
+cv.addEventListener('pointerup', pointerUp);
+cv.addEventListener('pointercancel', pointerUp);
+cv.addEventListener('pointerleave', pointerUp);
+
+diClear(); diRunTo(DI.rounds);
+diComputeNow();
+triResetTrail();
+flRandomInit();
+if (Q.mode === 'commons' && Q.sub && ['field', 'herd', 'rules'].indexOf(Q.sub) >= 0) FL.sub = Q.sub;
+if (Q.mode === 'dilemma' && Q.sub && ['match', 'tournament', 'ecology'].indexOf(Q.sub) >= 0) DI.sub = Q.sub;
+syncUI(); measureUI(); planLayouts();
+if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+  document.fonts.ready.then(() => { measureUI(); planLayouts(); }).catch(() => {});
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastNow = performance.now(); });
+lastNow = performance.now();
+requestAnimationFrame(frame);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DIAGNOSTICS — quiet debug handle
+   ═══════════════════════════════════════════════════════════════════════════ */
+function getState() {
+  const rect = r => (r ? { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.w.toFixed(1), h: +r.h.toFixed(1), kind: r.kind } : null);
+  const H = herdState();
+  const TD = triDerived();
+  const FD = finDerived();
+  return {
+    version: 56, mode: S.mode, sub: curSub(), note: S.note, T: +S.T.toFixed(2), frameN: frameN, ready: S.ready, dpr: S.dpr, w: S.w, h: S.h,
+    tapN: S.tapN, msg: S.msg, layout: { valid: L.valid, wide: L.wide, main: rect(L.main), p1: rect(L.p1), p2: rect(L.p2), plate: rect(L.plate) },
+    ui: { top: +S.ui.top.toFixed(1), bot: +S.ui.bot.toFixed(1), stageH: +S.ui.stageH.toFixed(1) },
+    sound: SND.describe(),
+    dilemma: { sub: DI.sub, my: DI.my, opp: DI.opp, rounds: DI.rounds, noise: DI.noise, t: DI.t, sm: DI.sm, so: DI.so, cc: DI.cc, cd: DI.cd, dc: DI.dc, dd: DI.dd, playing: DI.playing,
+      tourKey: DI.tourKey, tourTop: DI.tour ? DI.tour.order.slice(0, 5).map(i => [T_ORDER[i], +DI.tour.avg[i].toFixed(2)]) : null,
+      ecoKey: DI.ecoKey, ecoTop: DI.eco ? DI.eco.order.slice(0, 5).map(i => [T_ORDER[i], +DI.eco.final[i].toFixed(4)]) : null },
+    triangle: { a: TRI.a, b: TRI.b, mu: TRI.mu, x: TRI.x.slice(), x0: TRI.x0.slice(), auto: TRI.auto, field: TRI.field, orbit: TRI.orbit, trail: TRI.trail,
+      steps: TRI.steps, t: +TRI.t.toFixed(3), reg: TD.reg, det: TD.det, prod: TD.prod, speed: TD.speed, period: TD.period, muC: TD.muC, crossGaps: TRI.crossGaps.map(v => +v.toFixed(3)) },
+    commons: { sub: FL.sub,
+      field: { b: FL.b, sync: FL.sync, running: FL.running, speed: FL.speed, gen: FL.gen, fC: FL.fC, mean100: FL.mean100, min100: FL.min100, max100: FL.max100, hist: FL.hist.length },
+      herd: { n: HD.n, base: HD.base, extra: HD.extra, x1: H.x1, X: H.X, pi1: H.pi1, tot: H.tot, xStar: H.V.xStar, XN: H.V.XN, PN: H.V.PN, XS: H.V.XS, PS: H.V.PS, XFA: H.V.XFA, ratioX: H.V.ratioX, ratioP: H.V.ratioP },
+      rules: { bc: RU.bc, on: Object.assign({}, RU.on), r: RU.r, w: RU.w, q: RU.q, k: RU.k, gn: RU.gn, gm: RU.gm, N: RU.N, n: RU.n, checks: ruleChecks(), xStar: FD.xStar, Nmin: FD.Nmin, rho: FD.rho, Nrho: FD.Nrho, law: FD.law } }
+  };
+}
+window.__G56 = {
+  version: 56,
+  getState: getState,
+  setMode: setMode, setDiSub: setDiSub, setCoSub: setCoSub, resetScene: resetScene, resetAll: resetAll, refresh: syncUIlight,
+  /* ── DILEMMA ── */
+  diSetMy: function (id) { doAct('di:my:' + id); },
+  diSetOpp: function (id) { doAct('di:opp:' + id); },
+  diSetRounds: function (n) { DI.rounds = clamp(Math.round(+n), 50, 200); diRestart(true); syncUIlight(); },
+  diSetNoise: function (pct) { DI.noise = clamp(Math.round(+pct * 10) / 1000, 0, 0.05); diRestart(true); diComputeNow(); syncUIlight(); },
+  diPlay: function () { doAct('di:play'); },
+  diReset: function () { diRestart(true); syncUIlight(); },
+  diPair: function (id1, id2, noise, rounds, seed) { return pdPair(id1, id2, noise || 0, rounds || 200, seed == null ? 1 : seed); },
+  diTour: function (noise) { const t = pdTournament(noise || 0); return { noise: t.noise, order: t.order.map(i => T_ORDER[i]), final: t.order.map(i => t.avg[i]), avg: t.avg }; },
+  diEco: function (noise) { const e = pdEcology(noise || 0); return { noise: e.noise, order: e.order.map(i => T_ORDER[i]), final: e.order.map(i => e.final[i]) }; },
+  diStep: function (n) { for (let i = 0; i < (n || 1); i++) diStep(); syncUIlight(); },
+  diRun: function () { diRestart(true); syncUIlight(); },
+  pay: PAY, tOrder: T_ORDER,
+  /* ── TRIANGLE ── */
+  triSetA: function (v) { TRI.a = clamp(Math.round(+v * 100) / 100, 0.5, 3); triResetTrail(); syncUIlight(); },
+  triSetB: function (v) { TRI.b = clamp(Math.round(+v * 100) / 100, 0.5, 3); triResetTrail(); syncUIlight(); },
+  triSetMu: function (v) { TRI.mu = clamp(Math.round(+v * 1000) / 1000, 0, 0.3); triResetTrail(); syncUIlight(); },
+  triSetX0: function (x) { TRI.x0 = triNorm(x || [0.5, 0.3, 0.2]); triResetTrail(); syncUIlight(); },
+  triSet: function (a, b, mu) { TRI.a = clamp(+a, 0.5, 3); TRI.b = clamp(+b, 0.5, 3); TRI.mu = clamp(+mu, 0, 0.3); triResetTrail(); syncUIlight(); },
+  triPreset: function (p) { doAct('tri:preset:' + p); },
+  triSteps: function (n) { doAct('tri:steps:' + (n || 1)); },
+  triSetAuto: function (b) { TRI.auto = b == null ? !TRI.auto : !!b; syncUIlight(); },
+  triToggle: function (k, b) { TRI[k] = b == null ? !TRI[k] : !!b; syncUIlight(); },
+  triReset: function () { triResetTrail(); syncUIlight(); },
+  triDerived: triDerived, triProbe: triProbe, triRegime: triRegime, triDet: triDet, triMat: triMat, triRK4: triRK4, triPeriod: triPeriod, triMuC: triMuC,
+  triPeriodic: triPeriodic, TRI_DT: TRI_DT,
+  /* ── COMMONS ── */
+  flSetB: function (v) { FL.b = clamp(Math.round(+v * 100) / 100, 1, 2.2); syncUIlight(); },
+  flSetSync: function (b) { FL.sync = b == null ? !FL.sync : !!b; syncUIlight(); },
+  flSetRunning: function (b) { FL.running = b == null ? !FL.running : !!b; syncUIlight(); },
+  flSetSpeed: function (i) { FL.speed = clamp(Math.round(+i), 0, 2); syncUIlight(); },
+  flReset: function () { flRandomInit(); syncUIlight(); },
+  flSeedBlock: function (k) { flSeedBlock(k); syncUIlight(); },
+  flRun: function (b, gens) {
+    gens = gens || 300;
+    if (b != null) FL.b = clamp(+b, 1, 2.2);
+    flRandomInit();
+    for (let g = 0; g < gens; g++) flStepSync();
+    const h = FL.hist.slice(-Math.floor(gens / 2));
+    return { mean: h.reduce((s, v) => s + v, 0) / h.length, min: Math.min.apply(null, h), max: Math.max.apply(null, h), fC: FL.fC, gen: FL.gen };
+  },
+  flAsync: function (b, steps) {
+    if (b != null) FL.b = clamp(+b, 1, 2.2);
+    flRandomInit(); FL.gen = 0;
+    for (let i = 0; i < (steps || 204800); i += 2048) flAsyncStepSteps(Math.min(2048, (steps || 204800) - i));
+    return { fC: FL.fC, gen: FL.gen };
+  },
+  flAdvance: function (n) { for (let i = 0; i < (n || 1); i++) flStepSync(); syncUIlight(); return { fC: FL.fC, gen: FL.gen }; },
+  herdSetN: function (n) { HD.n = clamp(Math.round(+n), 2, 20); HD.extra = 0; syncUIlight(); },
+  herdSetBase: function (b) { HD.base = b === 'opt' ? 'opt' : 'nash'; HD.extra = 0; syncUIlight(); },
+  herdSetX1: function (x) { const hs = herdState(); const xo = HD.base === 'opt' ? hs.V.xS : hs.V.xStar; HD.extra = clamp(Math.round(xo) === xo ? Math.round(+x) - xo : +x - xo, 0, 30); syncUIlight(); },
+  herdPlus: function () { doAct('co:herd:plus'); },
+  herdVals: herdVals, herdState: herdState,
+  rulesSetBc: function (v) { RU.bc = clamp(+v, 1, 8); syncUIlight(); },
+  rulesSetOn: function (k, b) { RU.on[k] = b == null ? !RU.on[k] : !!b; syncUIlight(); },
+  rulesSet: function (o) { Object.keys(o || {}).forEach(k => { RU[k] = o[k]; }); if (o && o.n != null) RU.curveKey = ''; syncUIlight(); },
+  rulesSetK: function (k) { RU.k = +k; syncUIlight(); },
+  rulesSetPop: function (N, n) { if (N != null) RU.N = clamp(Math.round(+N), 3, 200); if (n != null) { RU.n = clamp(Math.round(+n), 2, 20); RU.curveKey = ''; } syncUIlight(); },
+  ruleChecks: ruleChecks, finDerived: finDerived, finCurve: function () { return Array.from(finCurve()); }, finMinN: finMinN, finRho: finRho, finMat: finMat,
+  ruleK: RU_K,
+  /* ── misc ── */
+  soundToggle: function () { const r = SND.toggle(); if (SND.on) SND.unlock(); paintSoundUI(); return r; }
+};
+
+})();
+
+</script>
+</body>
+</html>
