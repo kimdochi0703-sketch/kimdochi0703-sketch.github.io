@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>68 · 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불 · No One Set the Threshold: Drop, Avalanche, Group, Burn — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 68 · 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불 (No One Set the Threshold: Drop, Avalanche, Group, Burn) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · DROP(쌓기): 64×64 판에 z ≥ 4 → z−4 · 이웃 +1 · 변은 싱크. 빈 판에서 한 알씩 떨어뜨리면 ⟨z⟩는 8,704알(= 17/8 × 64²) 근처에서 꺾여 2.125로 요동한다 — 정확값 17/8 = 2.125, L=63 측정 2.10294. ACT II · AVALANCHE(눈사태): 같은 데이터(눈사태 150,000–800,000개, L=15·25·31·45·63)에 두 추정기 — 밀도는 1.074·1.080·1.065·1.085·1.084, 누적은 1.321·1.265·1.248·1.228·1.213. 창을 옮기면 지수는 1.03에서 1.43까지 움직인다(문헌 외삽 1.247–1.293). ACT III · GROUP(군): 항등원 e = (6 − (6)° )° — e(8)·e(16)·e(32)·e(64) 알 136·544·2,288·9,320. e(64) 9,320알을 더하고 안정화해도 배치는 비트 단위로 같다(변화 0칸). 한 칸을 바꾸면(BREAK) 항등원은 더 이상 항등원이 아니다. 순환 구성 수 = det Δ = 192 · 100,352 · 557,568,000 · 32,565,539,635,200. ACT IV · BURN(불): 원환면에서는 a = 1.432·1.465·1.540 (L=33·65·129, 문헌 1.595), 열린 경계에서는 a = 0.663·0.684 (L=31·63). Canvas 2D 전용, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/no-one-set-the-threshold/">
+<meta property="og:title" content="68 · 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불 · No One Set the Threshold: Drop, Avalanche, Group, Burn — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="아무도 임계를 정하지 않는다. 쌓기만 하면 판은 스스로 2.125에 선다. DROP: 64×64, ⟨z⟩가 8,704알 근처에서 꺾여 2.10±0.02에 머문다. AVALANCHE: 같은 눈사태 데이터, 밀도 추정기 1.074·1.080·1.065·1.085·1.084 vs 누적 추정기 1.321·1.265·1.248·1.228·1.213 — 창을 옮기면 1.07 ↔ 1.32. GROUP: ⊕ e — e(64) 9,320알을 더해도 배치는 그대로, 변화 0칸. BURN: TORUS a 1.432 → 1.540, OPEN a 0.663·0.684.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/no-one-set-the-threshold/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/no-one-set-the-threshold/#page","url":"https://studio-ezy.com/imaginarium/no-one-set-the-threshold/","name":"68 · 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불 · No One Set the Threshold: Drop, Avalanche, Group, Burn — Imaginarium — Lee Ji Hwan","description":"Imaginarium 68 · No One Set the Threshold: Drop, Avalanche, Group, Burn — an interactive work by Lee Ji Hwan. ACT I · DROP: 64x64 Abelian sandpile, z >= 4 topples to z - 4 and gives +1 to four neighbours, border grain is lost; from an empty board mean height <z> rises linearly (t/4096) and bends near 8,704 grains (= 17/8 x 64^2), then fluctuates around 2.125 (exact 17/8; measured 2.10294 at L=63). ACT II · AVALANCHE: the same avalanche data (150,000-800,000 avalanches at L=15,25,31,45,63) fitted with two estimators — log-binned density tau_s = 1.074, 1.080, 1.065, 1.085, 1.084 and cumulative tau_s = 1.321, 1.265, 1.248, 1.228, 1.213; moving the WINDOW slider moves the exponent between about 1.03 and 1.43 (literature extrapolation 1.247-1.293; Creutz 1996 small-lattice 1.07). ACT III · GROUP: identity e = (6 - (6)degree)degree, e(8), e(16), e(32), e(64) with 136, 544, 2,288, 9,320 grains; adding e(64) to a recurrent 64x64 configuration and stabilising returns the identical board (0 cells changed), while BREAK (one cell changed) breaks the property; number of recurrent configurations = det Delta = 192, 100,352, 557,568,000, 32,565,539,635,200 for L=2..5. ACT IV · BURN: burning time map, torus-minus-sink gives a = 1.432, 1.465, 1.540 at L=33,65,129 (literature 1.595 +/- 0.020), open boundary gives a = 0.663, 0.684 at L=31,63; t* ~ L^1.271 vs 1.297. Canvas 2D only, no external requests, Web Audio synthesis (off by default).","inLanguage":["ko","en"],"isPartOf":{"@id":"https://studio-ezy.com/imaginarium/#page"},"about":{"@id":"https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 68 — 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불
+   NO ONE SET THE THRESHOLD: DROP, AVALANCHE, GROUP, BURN
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="drop"] .blk[data-act="drop"],
+body[data-act="avalanche"] .blk[data-act="avalanche"],
+body[data-act="group"] .blk[data-act="group"],
+body[data-act="burn"] .blk[data-act="burn"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+</style>
+<body data-act="drop">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">68</span></div>
+    <div class="sub">아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불 · NO ONE SET THE THRESHOLD: DROP, AVALANCHE, GROUP, BURN</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 68 — 아무도 정하지 않은 문턱 · 쌓기, 눈사태, 군, 불 · No One Set the Threshold — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · DROP ══════════ -->
+    <div class="blk" data-act="drop">
+      <div class="kicker">ACT I · DROP — 쌓기</div>
+      <h2 class="t">판이 스스로 2.125에 선다<small>64×64 · z ≥ 4 → z − 4 · 이웃 +1 · 변은 싱크</small></h2>
+      <p class="lede">규칙은 네 줄이다. 한 변 64의 판, 칸마다 높이 <span class="mono">z</span>. 한 알을 떨어뜨려 <span class="mono">z → z + 1</span>. <span class="mono">z ≥ 4</span>인 칸은 무너져 <span class="mono">z → z − 4</span>가 되고 네 이웃에 한 알씩 간다. 변 밖으로 나간 알은 사라진다. 기울기도, 온도도, 문턱을 맞추는 손잡이도 없다 — <b>그냥 쌓기만 한다</b>. 빈 판에서 시작하면 처음에는 ⟨z⟩가 거의 정확히 <span class="mono">t / 4096</span>으로 오르고, <span class="mono">17/8 × 64² = 8,704</span>알 근처에서 꺾여 <b>2.125</b> 아래에서 요동한다. 정확한 값은 <span class="mono">17/8 = 2.125</span>, 내가 63×63에서 잰 값은 <span class="mono">2.10294</span>다. 판을 누르면 그 칸에 한 알이 떨어진다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="rgRate">DROP RATE · 알/초<b>4–480 (기본 150)</b></label>
+          <input id="rgRate" type="range" min="4" max="480" step="1" value="150" aria-label="DROP RATE 알/초 (4–480)">
+          <output id="outRate" for="rgRate">150</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="drop:play" id="btnDropPlay" aria-pressed="true">PAUSE</button>
+          <button class="tbtn" type="button" data-act="drop:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roDrop" aria-live="off"></div>
+      <p class="cap">NOBODY SET 2.125. IT ARRIVED.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>정확값</b> — <span class="mono">⟨z⟩ = 17/8 = 2.125</span>(프리제프 1994 · 카라치올로–스포르티엘로 2012). 높이 확률 <span class="mono">0.07363 · 0.17390 · 0.30630 · 0.44610</span>.</p>
+        <p><b>내 측정 (L=63, 31,752번 떨어뜨림)</b> — ⟨z⟩ <span class="mono">2.10294</span> · 높이 확률 <span class="mono">0.07659 · 0.17966 · 0.30799 · 0.43577</span>. 크기별 ⟨z⟩: L=15 <span class="mono">2.03764</span> · 25 <span class="mono">2.07350</span> · 31 <span class="mono">2.08175</span> · 45 <span class="mono">2.09433</span> — 모두 2.125 아래에서 다가간다.</p>
+        <p><b>빈 판에서</b> — L=31(961칸) 궤적 §6.2: 960알 0.9927 → 1,920알 1.9407 → 2,160알 2.0739 → 2,400알 2.0916 → 2,640알 2.0656 → 2,880알 2.0843. 64×64에서 같은 꺾임은 <span class="mono">2.125 × 4096 = 8,704</span>알 근처다. 소산과 유입이 균형을 이루는 자리에서 ⟨z⟩가 스스로 머문다.</p>
+        <p><b>임계 표시</b> — 판독의 ⟨z⟩가 <span class="mono">2.10 ± 0.02</span>에 들어오면 CRITICAL이 켜진다. 2.125가 아니라 2.10을 중심으로 잡은 것은 내 L=63 측정값 2.10294가 그 안에 들어오기 때문이다.</p>
+        <p><b>조작</b> — DROP RATE는 1초에 떨어뜨리는 알 수(4–480). PAUSE는 쌓기를 멈추고, 다시 누르면 이어서 쌓는다. RESET은 빈 판·알 0·궤적 0에서 다시 시작한다. 판을 누르면 그 칸에 한 알.</p>
+        <p><b>소리</b> — 떨어지는 알 하나가 <span class="mono">110 · 2^(z/4)</span> Hz의 짧은 사인: z 0→1→2→3이 <span class="mono">110.0 · 130.8 · 155.6 · 185.0</span> Hz. 눈사태가 클수록 낮은 드론이 조금 올라온다. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · AVALANCHE ══════════ -->
+    <div class="blk" data-act="avalanche">
+      <div class="kicker">ACT II · AVALANCHE — 눈사태</div>
+      <h2 class="t">기울기는 판이 아니라 창에 있다<small>같은 눈사태 데이터 · 두 추정기 · 1.07 ↔ 1.32</small></h2>
+      <p class="lede">같은 판에서 나온 <b>같은 눈사태</b>를 두 가지로 잰다. <b>DENSITY</b>는 비율 2 로그 빈의 <span class="mono">P(s)</span>에, <b>CUMULATIVE</b>는 <span class="mono">N(≥s)</span>에 직선을 맞춘다. 다섯 판의 기준 창에서 밀도는 <span class="mono">1.074 · 1.080 · 1.065 · 1.085 · 1.084</span>, 누적은 <span class="mono">1.321 · 1.265 · 1.248 · 1.228 · 1.213</span>다. <b>같은 데이터에서 0.2 차이</b>가 난다. <b>WINDOW</b>를 옮기면 맞춤 구간이 바뀌며 지수가 1.03에서 1.43까지 움직인다 — 지수는 판 속에 없고, 내가 어디를 읽느냐에 있다. 문헌의 외삽 <span class="mono">1.247–1.293</span>과 1996년 리뷰의 <span class="mono">1.07</span>은 각각 누적과 밀도 쪽에 겹친다.</p>
+      <div class="ctl">
+        <div class="seg tile2" role="group" aria-label="추정기 FIT">
+          <button class="tbtn" type="button" data-act="av:fit" data-fit="density" aria-pressed="true">FIT · DENSITY<span>P(s) 로그 빈</span></button>
+          <button class="tbtn" type="button" data-act="av:fit" data-fit="cum" aria-pressed="false">FIT · CUMULATIVE<span>N(≥s)</span></button>
+        </div>
+        <div class="srow">
+          <label for="rgWin">WINDOW<b id="labWin">3.5 – 1,862</b></label>
+          <input id="rgWin" type="range" min="0" max="100" step="1" value="100" aria-label="맞춤 창 WINDOW (0–100)">
+          <output id="outWin" for="rgWin">100</output>
+        </div>
+        <div class="seg tile5" role="group" aria-label="판 크기 L">
+          <button class="tbtn" type="button" data-act="av:L" data-L="15" aria-pressed="true">15<span>80만</span></button>
+          <button class="tbtn" type="button" data-act="av:L" data-L="25" aria-pressed="false">25<span>60만</span></button>
+          <button class="tbtn" type="button" data-act="av:L" data-L="31" aria-pressed="false">31<span>50만</span></button>
+          <button class="tbtn" type="button" data-act="av:L" data-L="45" aria-pressed="false">45<span>30만</span></button>
+          <button class="tbtn" type="button" data-act="av:L" data-L="63" aria-pressed="false">63<span>15만</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="av:run">RUN ×1000</button>
+          <button class="tbtn" type="button" data-act="av:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roAv" aria-live="off"></div>
+      <p class="cap">THE SLOPE IS NOT IN THE PILE. IT IS IN THE WINDOW.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>데이터</b> — L=15 (800,000번) · 25 (600,000) · 31 (500,000) · 45 (300,000) · 63 (150,000). 3L²번은 과도기로 버리고 셈. 크기 <span class="mono">s</span>는 총 토플 횟수.</p>
+        <p><b>§8.6 표 — 크기 s</b><br>L=15: 밀도 <b>1.074</b>(4빈) · 밀도[3.5, L] — · 누적 <b>1.321</b>(6점)<br>L=25: <b>1.080</b>(6) · 1.037(3) · <b>1.265</b>(11)<br>L=31: <b>1.065</b>(6) · 1.036(3) · <b>1.248</b>(14)<br>L=45: <b>1.085</b>(8) · 1.060(3) · <b>1.228</b>(21)<br>L=63: <b>1.084</b>(9) · 1.050(4) · <b>1.213</b>(30)</p>
+        <p><b>기준 창</b> — 밀도는 <span class="mono">[3.5, max(40, s_max/8)]</span>: 15→[3.5, 52.5] · 25→[3.5, 198.6] · 31→[3.5, 311.1] · 45→[3.5, 731.9] · 63→[3.5, 1861.5]. 누적은 <span class="mono">[2, L/2]</span>. 밀도는 빈 안 건수 ≥ 30, 누적은 N(≥s) ≥ 50인 점만 쓴다.</p>
+        <p><b>WINDOW</b> — 슬라이더 0이 좁은 쪽, 100이 넓은 쪽. 밀도: 상한 <span class="mono">L → max(40, s_max/8)</span> 로그 보간. 누적: 상한 <span class="mono">L/2 → L²/8</span> 로그 보간. FIT을 바꾸면 그 추정기의 기준 창으로 되돌아간다(밀도 100, 누적 0). 맞춤 점이 3개(밀도)·4개(누적) 미만이면 “—”.</p>
+        <p><b>문헌</b> — 뤼베크–우자델 1997 외삽: τ_s <span class="mono">1.247–1.293</span>, τ_d 1.258–1.33, τ_t 1.405–1.48. 크로이츠 1996 작은 격자 요약: <span class="mono">P(s) ~ s^−1.07</span>. 2009년 클라우셋 등은 지수와 함께 <b>맞춤 구간과 표본 수</b>를 적으라고 요구했다 — 이 막은 그 요구를 화면으로 만든 것이다.</p>
+        <p><b>L=63 분포 14점 (§8.3, 비율 2 로그 빈)</b> — 빈 중심 1.41 → 11,585, P 5.244e−2 → 7.650e−8. 세 10진 구간(1–10, 10–100, 100–1000)에서 log10 P가 −1.28 → −2.30 → −3.25로 약 1.0씩 떨어진다.</p>
+        <p><b>RUN ×1000</b> — 위 판(L×L)에서 1,000알을 떨어뜨리며 이 판의 눈사태를 센다(누적 n · 최대 s · ⟨s⟩). 이 판은 L을 바꿀 때마다 시드로 정상 상태까지 쌓아 새로 만든다. 판을 누르면 그 칸에 한 알.</p>
+        <p><b>소리</b> — 눈사태마다 클릭 한 번, <span class="mono">s</span>를 <span class="mono">110 · 2^(log2 s/6)</span> Hz로: s=2 → 123.5 · 64 → 220.0 · 1024 → 349.2 Hz. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · GROUP ══════════ -->
+    <div class="blk" data-act="group">
+      <div class="kicker">ACT III · GROUP — 군</div>
+      <h2 class="t">아무것도 더하지 않는 배치<small>e = (6 − (6)° )° · e ⊕ c = c · L=64 알 9,320</small></h2>
+      <p class="lede">모든 칸에 6알을 채워 안정화하고(°), 그 결과를 6에서 빼고, 다시 안정화하면 <b>항등원</b> <span class="mono">e = (6 − (6)° )°</span>가 나온다. <b>⊕ e</b>를 누르면 64×64 항등원의 알 <b>9,320개</b>를 현재 판에 전부 더하고 안정화한다 — 그런데 화면은 <b>정확히 같은 배치로 돌아온다</b>: 변화 <b>0칸</b>. 그게 항등원의 정의다(순환 구성 위에서). <b>BREAK</b>는 판의 한 칸을 무작위로 골라 높이를 0으로 낮춘다 — 순환 구성이 아니게 되면 e는 더 이상 항등원이 아니고, ⊕ e는 판을 바꾼다. 위 네 무늬는 e(8) · e(16) · e(32) · e(64)이며, 같은 114 px 상자 안에서 자기닮음을 보인다.</p>
+      <div class="ctl">
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="group:add" id="btnAddE">⊕ e</button>
+          <button class="tbtn" type="button" data-act="group:break">BREAK</button>
+          <button class="tbtn" type="button" data-act="group:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roGroup" aria-live="off"></div>
+      <p class="cap">ONE OF THEM ADDS NOTHING.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>항등원의 알 수 (OEIS A307652)</b> — L=2 8 · 3 12 · 4 40 · 5 52 · 6 72 · 7 88 · 8 <b>136</b> · 9 160 · 10 216 · 16 <b>544</b> · 32 <b>2,288</b> · 64 <b>9,320</b> · 128 37,656 · 256 151,536 · 384 341,376. 밀도 2.1250 → 2.2754 → 2.2983 → 2.3151 (2.32로 수렴).</p>
+        <p><b>e(64)</b> — 알 9,320 · 밀도 2.2754 · 높이별 칸 수(0·1·2·3) <span class="mono">396 · 152 · 1,476 · 2,072</span>. e(128) 알 37,656 · 밀도 2.2983 · 높이 분포 <span class="mono">1,664 · 568 · 5,368 · 8,784</span>. e(256) 알 151,536 · 밀도 2.3123.</p>
+        <p><b>무늬</b> — 3-영역 경계의 상자 세기 차원 <span class="mono">1.752</span> (L=128) · <span class="mono">1.763</span> (L=256). 중앙 전부-2 사각형 한 변 53칸(0.414 L) · 107칸(0.418 L). 네 겹 회전 대칭이 모든 크기에서 성립한다.</p>
+        <p><b>군의 크기 = det Δ = 신장 나무 수</b> — L=1 4 · 2 <b>192</b> · 3 <b>100,352</b> · 4 <b>557,568,000</b> · 5 <b>32,565,539,635,200</b> · 6 19,872,369,301,840,986,112 (OEIS A007341). 불타기 전단사로 L=1·2·3에서 4→4 · 192→192 · 100,352→100,352를 전수로 확인했다.</p>
+        <p><b>왜 되돌아오는가</b> — 아벨 성질(더하는 순서와 무관) 때문에 안정화 결과가 유일하고, 순환 구성들의 집합은 그 연산 아래 군을 이룬다. 항등원 e는 그 군의 항등원이다. 노트 §7.4에서 L=2의 192개 전부, L=3·4 표본 200개씩에서 <span class="mono">e ⊕ c = c</span>를 확인했다.</p>
+        <p><b>조작</b> — ⊕ e를 누르면 e(64) 9,320알을 한꺼번에 더하고 안정화한 뒤 칸마다 비교한다. BREAK는 시드 PRNG로 고른 한 칸의 높이를 0으로 낮춘다 — 높이를 올리는 쪽은 순환성을 깨지 못하므로 내리는 쪽을 고르고, 불타기 검사가 실패하는 칸이 나올 때까지 다시 고른다. RESET은 처음의 순환 구성으로 되돌린다. 확인 횟수와 변화 칸 수가 판독에 오른다. 불타기 검사(안 탄 이웃 수 ≤ 높이인 칸을 차례로 태운다)로 지금 판이 순환 구성인지도 함께 센다.</p>
+        <p><b>소리</b> — ⊕ e는 여섯 음의 화음이 울렸다가 <b>정확히 원래 화음으로 돌아온다</b>(변화 없음의 소리). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · BURN ══════════ -->
+    <div class="blk" data-act="burn">
+      <div class="kicker">ACT IV · BURN — 불</div>
+      <h2 class="t">기하가 지수를 정한다<small>원환면 a 1.432 → 1.540 · 열린 경계 0.663 · 0.684</small></h2>
+      <p class="lede">순환 구성 하나에 불을 붙인다 — 안 탄 이웃 수보다 높이가 크거나 같은 칸이 다음 층에서 탄다(불타기 전단사). 그 <b>불타기 시간 지도</b>에서 <span class="mono">t</span>까지 탄 자리 수 <span class="mono">N(t) ~ t^a</span>를 잰다. <b>TORUS</b>는 원환면에서 한 점만 싱크로 뚫은 기하(문헌의 기하): 불이 한 점에서 원으로 번지며 <span class="mono">a = 1.432 → 1.465 → 1.540</span>(L=33·65·129)으로 커진다. <b>OPEN</b>은 싱크가 네 변 전부: 불이 네 변에서 동시에 번져 <span class="mono">a = 0.663 · 0.684</span>(L=31·63)로 떨어진다. <b>같은 규칙, 같은 순환 구성, 다른 기하 — 다른 지수.</b> 원환면에서는 지도를 눌러 불을 붙일 자리를 옮길 수 있다(원환면을 그만큼 돌린다).</p>
+      <div class="ctl">
+        <div class="seg tile2" role="group" aria-label="기하 GEOMETRY">
+          <button class="tbtn" type="button" data-act="burn:geom" data-geom="torus" aria-pressed="true">TORUS<span>원환면 − 싱크 한 점</span></button>
+          <button class="tbtn" type="button" data-act="burn:geom" data-geom="open" aria-pressed="false">OPEN<span>열린 경계 · 네 변</span></button>
+        </div>
+        <div class="seg tile3" role="group" aria-label="원환면 L" id="segBurnT">
+          <button class="tbtn" type="button" data-act="burn:L" data-L="33" aria-pressed="true">33<span>120표본</span></button>
+          <button class="tbtn" type="button" data-act="burn:L" data-L="65" aria-pressed="false">65<span>90표본</span></button>
+          <button class="tbtn" type="button" data-act="burn:L" data-L="129" aria-pressed="false">129<span>50표본</span></button>
+        </div>
+        <div class="seg tile2" role="group" aria-label="열린 경계 L" id="segBurnO" hidden>
+          <button class="tbtn" type="button" data-act="burn:L" data-L="31" aria-pressed="false">31<span>60표본</span></button>
+          <button class="tbtn" type="button" data-act="burn:L" data-L="63" aria-pressed="false">63<span>40표본</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="burn:reburnt">REBURN</button>
+          <button class="tbtn" type="button" data-act="burn:play" id="btnBurnPlay" aria-pressed="false">PLAY</button>
+        </div>
+      </div>
+      <div class="ro" id="roBurn" aria-live="off"></div>
+      <p class="cap">CHANGE THE EDGE, CHANGE THE EXPONENT.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>원환면 − 싱크 한 점 (마줌다르–다르 1992의 기하)</b><br>L=33: 표본 120 · 평균 t* <b>123.8</b> · 맞춤 t∈[4, 43] · <b>a = 1.432</b><br>L=65: 90 · <b>308.9</b> · [4, 108] · <b>a = 1.465</b><br>L=129: 50 · <b>700.3</b> · [4, 245] · <b>a = 1.540</b><br>t* ~ L^<b>1.271</b> (문헌 1.254 ± 0.016) · 붕괴 검사 t*/L^1.25 = <b>1.57 · 1.67 · 1.61</b> · 문헌 <b>a = 1.595 ± 0.020</b> · 문헌 z = 1.254 ± 0.016.</p>
+        <p><b>열린 경계 (싱크 = 네 변)</b><br>L=31: 평균 t* <b>73.5</b> · 맞춤 [4, 37] · <b>a = 0.663</b> · N(t)/L² (t=1·8·32) 0.0440 · 0.2908 · 0.7019<br>L=63: <b>184.3</b> · [4, 92] · <b>a = 0.684</b> · 0.0229 · 0.1493 · 0.4257<br>t* ~ L^<b>1.297</b>. t*의 지수는 원환면과 비슷하지만 N(t)의 지수는 절반이다 — 원환면에서는 한 점에서 원으로, 열린 경계에서는 네 변에서 동시에 번지기 때문이다.</p>
+        <p><b>이 화면의 지도</b> — 각 (기하, L)마다 실제로 쌓아 정상 상태에서 꺼낸 순환 구성 하나를 넣고, 브라우저에서 직접 불을 붙여 시간 지도와 N(t)를 다시 계산한다. 판독의 a · t*는 <b>이 지도 하나</b>의 값이고, 참조값은 위 표본 평균이다. 단일 표본의 a는 표본마다 ±0.1쯤 흔들린다 — 그래서 참조는 평균이고 화면의 값은 하나의 실측이다.</p>
+        <p><b>불타기 규칙</b> — 안 탄 이웃의 수를 U라 할 때 <span class="mono">z ≥ U</span>인 칸이 다음 층에서 탄다(0..3 높이 규약). 원환면은 U가 4에서 시작해 싱크의 네 이웃만 3, 열린 경계는 변의 칸이 3·모서리가 2에서 시작한다(판 밖 = 이미 탄 것). 모든 칸이 타면 순환 구성, 못 타는 칸이 남으면 과도 구성이다.</p>
+        <p><b>조작</b> — GEOMETRY를 바꾸면 그 기하의 L로, L을 바꾸면 그 판으로 지도를 다시 그린다. REBURN은 같은 구성에 다시 불을 붙인다(처음 상태로). PLAY는 층을 하나씩 드러낸다(약 6초). 원환면에서 지도를 누르면 그 자리가 싱크가 된다(원환면을 그만큼 돌린 것 — 번역은 순환성을 보존한다).</p>
+        <p><b>소리</b> — 불이 한 층 오를 때마다 반음씩 올라가고, 마지막 자리가 타면 낮은 종(원환면 98 Hz) 또는 네 방향에서 화음(열린 경계). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="drop" aria-selected="true"><b>I</b><span class="tn">DROP</span><span class="tk">쌓기</span></button>
+  <button class="tab" type="button" role="tab" data-act="avalanche" aria-selected="false"><b>II</b><span class="tn">AVALANCHE</span><span class="tk">눈사태</span></button>
+  <button class="tab" type="button" role="tab" data-act="group" aria-selected="false"><b>III</b><span class="tn">GROUP</span><span class="tk">군</span></button>
+  <button class="tab" type="button" role="tab" data-act="burn" aria-selected="false"><b>IV</b><span class="tn">BURN</span><span class="tk">불</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ═══════════ EMBEDDED DATA — STUDY 22 실측 (2026-12-31) ═══════════ */
+const DATA = {"act2":{"15":{"xs":[1.4142,2.8284,5.6569,11.3137,22.6274,45.2548,90.5097,181.0193,362.0387],"cnt":[54943,51393,47841,46205,44229,40942,31475,8418,401],"P":[0.06867875,0.032120625,0.0149503125,0.00721953125,0.003455390625,0.001599296875,0.00061474609375,8.220703125e-05,1.9580078125e-06],"c":[54943,31922,19471,15780,12284,10733,9044,7907,7189,6506,5872,5245,4890,4391,4205,3977,3780,3483,3295,3070,3032,2816,2665,2615,2526,2366,2294,2201,2045,2066,1998,1945,1840,1732,1717,1649,1616,1604,1500,1461,1423,1446,1351,1371,1338,1234,1236,1193,1172,1125,1051,1072,1077,1068,1056,1045,999,998,985,965,885,917,871,857,791,869,813,779,764,764,782,775,664,705,683,676,624,680,658,636,620,616,616,558,556,563,575,556,538,514,489,497,470,475,486,455,470,441,413,417,439,378,403,416,394,388,366,349,367,356,350,321,344,307,294,301,296,288,267,249,287,275,277,228,252,246,192,201,215,227,209,197,197,190,174,171,161,158,154,154,173,149,151,143,116,126,139,131,126,117,80,112,107,119,97,127,108,99,87,100,83,90,95,93,70,77,90,70,71,75,76,76,64,77,59,65,66,55,58,59,67,58,56,55,53,37,57,53,50,42,31,44,47,39,38,36,43,52,39,31,55,31,28,36,34,39,30,48,46,24,30,26,27,19,31,26,36,25,19,23,24,23,15,36,26,23,23,21,23,20,16,19,20,12,15,15,13,12,17,15,12,13,12,9,12,15,9,17,21,9,12,12,12,9,11,9,10,11,6,8,10,11,14,8,5,8,5,6,6,5,10,6,6,7,9,9,6,8,2,7,2,6,4,6,2,4,4,2,1,7,2,4,4,4,4,8,6,2,4,5,3,2,4,1,2,3,2,2,3,2,3,2,2,1,6,5,2,4,6,3,1,1,2,1,3,0,0,1,4,1,1,0,2,2,1,0,3,4,1,0,2,2,0,0,0,1,1,1,2,3,0,0,3,0,0,2,1,1,1,1,0,0,1,3,1,0,1,0,0,0,1,0,0,1,1,0,2,1,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":800000,"maxS":420,"nz":325847},"25":{"xs":[1.4142,2.8284,5.6569,11.3137,22.6274,45.2548,90.5097,181.0193,362.0387,724.0773,1448.1547],"cnt":[36346,33484,30694,30053,29156,27639,26084,22910,12846,2693,88],"P":[0.06057666666666667,0.027903333333333332,0.012789166666666667,0.0062610416666666665,0.0030370833333333335,0.00143953125,0.0006792708333333334,0.00029830729166666666,8.36328125e-05,8.766276041666667e-06,1.4322916666666666e-07],"c":[36346,20914,12570,10171,7933,6786,5804,5113,4555,4200,3783,3372,3251,2993,2786,2531,2368,2305,2107,2058,1982,1922,1803,1700,1661,1606,1576,1432,1405,1371,1329,1316,1292,1152,1108,1117,1032,1039,1022,951,999,943,939,900,857,855,825,854,785,747,767,738,760,710,752,666,715,674,638,670,610,620,586,603,551,593,555,560,569,568,503,536,608,474,521,490,475,499,479,485,438,440,464,449,462,450,439,392,412,408,422,378,414,413,400,399,378,355,376,377,390,369,345,346,344,371,348,357,336,302,310,352,322,317,310,293,311,318,317,299,306,273,281,300,302,323,307,302,274,243,270,255,268,257,253,267,255,267,232,247,240,279,249,262,234,229,222,223,222,226,225,224,219,211,209,217,189,225,218,250,211,213,176,200,226,226,222,194,193,196,192,194,213,200,194,174,174,214,178,192,180,181,160,180,176,193,185,151,193,181,168,175,175,184,169,176,166,156,185,177,162,141,167,141,155,139,146,168,137,154,173,170,135,143,141,151,139,138,150,149,153,140,140,137,142,129,135,130,117,129,135,140,127,140,130,117,139,126,110,130,115,123,117,132,120,123,114,138,127,110,121,120,113,109,127,110,124,124,115,118,115,101,124,111,114,99,110,103,96,87,106,103,96,107,116,90,96,108,104,96,101,106,90,84,73,87,101,99,84,80,87,81,92,82,84,76,100,99,76,82,82,87,81,83,94,65,76,73,99,81,83,75,77,97,85,66,61,72,76,77,64,54,76,61,83,73,62,75,77,69,64,54,54,64,48,52,70,62,56,77,70,59,62,39,58,40,49,56,68,40,45,43,54,62,56,58,49,48,68,51,51,50,39,56,36,44,55,53,38,46,46,49,42,45,32,43,41,44,46,31,40,42,33,39,45,34,36,28,48,30,33,36,37,47,39,30,40,44,49,40,31,34,37,41,23,38,32,37,38,42,44,32,38,36,22,35,26,31,31,30,28,22,29,28,26,21,30,25,23,28,30,30,38,23,28,36,31,22,25,30,28,27,30,36,26,26,20,36,32,24,24,20,22,23,26,27,33,18,20,25,21,35,20,18,24,20,24,21,22,20,23,24,24,26,21,15,25,14,29,19,18,24,10,26,22,24,14,15,21,19,16,24,28,20,16,16,25,17,24,20,20,14,20,13,24,16,12,19,21,16,19,12],"total":600000,"maxS":1589,"nz":251993},"31":{"xs":[1.4142,2.8284,5.6569,11.3137,22.6274,45.2548,90.5097,181.0193,362.0387,724.0773,1448.1547,2896.3094],"cnt":[29396,26756,24318,23547,23141,22301,21095,19111,15649,6696,1099,20],"P":[0.058792,0.026756,0.012159,0.00588675,0.002892625,0.0013938125,0.00065921875,0.000298609375,0.0001222578125,2.615625e-05,2.146484375e-06,1.953125e-08],"c":[29396,16519,10237,8151,6280,5336,4551,4041,3478,3178,3030,2769,2519,2255,2277,2061,1950,1827,1776,1677,1487,1473,1436,1368,1252,1269,1202,1157,1095,1059,1052,1002,950,984,984,862,832,849,821,797,797,767,746,717,706,675,676,634,635,622,620,597,601,580,560,603,561,537,496,532,566,512,480,429,462,484,475,499,428,454,418,410,413,410,403,372,428,407,380,435,382,410,358,362,377,332,355,316,347,331,345,330,326,313,289,310,312,312,278,311,277,269,287,291,271,287,275,277,277,289,260,275,242,257,271,263,241,244,248,242,268,244,240,270,236,248,243,238,230,241,203,219,226,200,217,211,192,184,212,204,211,196,215,215,189,161,197,185,166,181,184,166,172,185,204,158,187,193,155,186,175,169,159,174,152,171,142,149,167,158,180,174,168,180,165,144,156,147,137,129,162,175,156,141,169,129,149,124,147,146,119,139,133,139,155,136,131,142,143,138,145,152,130,131,130,129,116,125,142,140,110,125,146,124,113,120,142,123,111,132,116,126,119,126,108,107,119,127,116,116,111,121,123,118,112,123,108,131,135,116,117,111,114,117,107,118,110,101,112,80,104,89,96,112,107,98,80,109,105,105,105,86,102,104,75,94,102,107,92,99,102,88,82,84,78,98,89,100,83,84,91,90,90,100,100,73,90,82,88,88,106,96,97,95,77,103,102,73,77,93,79,113,83,66,89,72,66,73,83,88,83,71,78,89,92,67,75,81,78,71,86,81,73,75,71,79,62,86,81,84,83,54,69,79,58,77,55,71,66,77,64,60,100,61,64,74,68,60,62,52,59,67,75,65,68,70,60,66,73,71,65,62,61,64,66,76,58,69,73,75,55,56,68,56,67,54,72,44,53,61,62,62,60,47,49,54,68,65,64,57,49,52,50,66,55,58,53,64,49,59,58,54,52,50,53,65,52,51,50,59,54,46,48,46,42,59,60,52,51,65,55,46,48,39,54,54,54,56,60,41,46,44,47,50,50,40,50,42,51,43,50,46,50,50,48,38,38,37,34,31,42,41,36,26,39,31,53,35,32,42,45,37,39,26,48,40,43,32,38,33,35,42,32,48,41,48,49,38,38,39,31,45,39,34,27,44,31,47,38,24,39,30,36,39,41,28,35,33,34,23,32,37,36,35,34,31,22,35,31,27,41,39],"total":500000,"maxS":2489,"nz":213129},"45":{"xs":[1.4142,2.8284,5.6569,11.3137,22.6274,45.2548,90.5097,181.0193,362.0387,724.0773,1448.1547,2896.3094,5792.6188],"cnt":[16469,14989,13599,12932,12508,12166,11649,10960,10067,8521,4287,1128,73],"P":[0.05489666666666667,0.024981666666666666,0.0113325,0.0053883333333333335,0.0026058333333333333,0.0012672916666666666,0.00060671875,0.0002854166666666667,0.00013108072916666666,5.5475260416666665e-05,1.3955078125e-05,1.8359375e-06,5.940755208333333e-08],"c":[16469,9277,5712,4507,3509,3026,2557,2238,1939,1766,1618,1505,1342,1295,1229,1071,1071,990,950,899,849,813,786,692,709,633,648,620,636,579,562,572,530,522,464,509,474,471,426,465,439,423,406,366,407,373,343,367,340,338,353,325,295,334,311,308,309,312,281,284,272,284,263,274,274,255,254,247,253,242,246,215,199,231,220,213,232,238,246,196,194,218,202,199,185,197,202,171,208,188,178,197,172,189,190,168,162,173,159,157,153,162,163,153,166,162,146,130,157,164,154,141,164,147,127,133,141,139,147,119,142,124,157,124,138,136,116,115,139,147,133,136,123,119,129,128,134,129,110,118,124,101,86,119,124,97,125,113,101,94,96,106,98,109,108,95,103,112,100,98,96,92,89,91,80,91,108,102,106,108,92,84,81,89,83,103,93,95,85,75,104,84,87,110,75,79,71,85,80,82,78,90,88,72,86,82,85,86,88,85,56,94,75,70,73,69,62,65,71,80,69,67,53,100,59,70,64,59,58,72,69,72,76,73,74,59,66,58,76,80,70,61,53,67,76,53,62,72,62,56,81,60,66,67,63,57,71,60,60,68,55,60,53,57,52,81,62,49,62,62,63,56,66,50,55,50,42,65,67,55,48,43,51,52,56,57,58,62,49,55,59,54,47,55,64,48,59,48,51,41,38,55,48,55,45,42,39,53,50,57,47,43,53,49,47,60,50,39,58,42,38,60,44,50,47,56,37,48,53,47,40,37,49,53,44,42,46,47,56,37,51,51,42,47,48,53,52,44,42,45,48,45,43,41,26,39,58,38,44,42,36,43,35,31,43,39,40,40,33,40,46,39,43,40,52,34,49,32,37,34,38,43,34,37,39,37,36,38,45,47,32,36,38,37,46,36,33,45,31,38,32,39,45,45,36,30,27,25,38,34,36,31,25,38,35,37,31,37,37,21,38,33,30,39,32,28,38,37,42,33,31,35,39,38,31,30,38,33,42,30,32,39,33,28,41,26,35,33,27,27,32,20,40,38,37,22,26,38,26,35,22,31,30,36,25,37,27,34,31,26,29,37,18,25,26,30,25,33,41,32,26,31,26,30,19,34,28,33,33,33,28,20,32,25,28,27,42,30,33,26,27,31,23,26,29,29,36,24,30,26,28,38,28,23,23,32,28,30,26,26,20,24],"total":300000,"maxS":5855,"nz":129348},"63":{"xs":[1.4142,2.8284,5.6569,11.3137,22.6274,45.2548,90.5097,181.0193,362.0387,724.0773,1448.1547,2896.3094,5792.6188,11585.2375],"cnt":[7866,7147,6330,5997,5965,5649,5373,5136,4767,4375,3844,1967,631,94],"P":[0.05244,0.023823333333333332,0.01055,0.0049975,0.0024854166666666666,0.001176875,0.0005596875,0.0002675,0.000124140625,5.6966145833333334e-05,2.5026041666666666e-05,6.402994791666666e-06,1.0270182291666667e-06,7.649739583333333e-08],"c":[7866,4441,2706,2121,1588,1424,1197,1013,898,815,784,710,642,575,560,535,499,461,444,446,408,376,346,346,326,303,318,332,277,295,253,286,240,228,229,236,210,209,184,229,201,187,178,195,190,163,177,167,168,145,144,171,166,170,132,141,113,126,131,134,143,140,116,120,113,116,126,115,104,113,125,112,115,96,87,88,99,92,100,82,103,110,101,87,88,75,99,84,86,94,82,84,78,93,78,77,98,88,70,81,75,74,83,71,82,74,75,69,72,59,68,64,63,68,79,61,74,52,66,72,65,67,45,54,60,49,73,60,60,55,61,55,55,71,58,59,64,49,50,47,43,56,73,52,52,53,63,55,56,41,57,54,41,40,48,55,51,42,59,45,43,48,48,37,43,38,43,45,34,41,41,39,47,53,47,44,42,45,38,41,48,38,38,27,37,44,39,45,32,43,35,47,38,27,33,43,43,23,37,50,45,34,43,52,37,37,41,31,35,32,25,25,37,34,46,21,30,35,26,18,37,28,29,26,26,38,34,33,33,43,26,39,41,36,36,30,33,21,23,37,30,28,28,28,30,24,27,26,18,25,19,27,28,30,31,29,29,18,37,28,29,22,30,22,32,27,23,37,23,32,26,25,22,25,24,23,29,25,23,26,23,19,20,27,21,27,28,17,26,28,30,33,27,24,19,24,11,22,16,25,14,24,18,20,24,18,29,25,25,21,20,16,24,22,25,24,30,18,30,30,23,15,17,20,22,22,19,27,20,29,21,27,16,13,19,24,34,17,32,21,23,14,18,23,20,18,30,24,22,21,20,24,18,23,20,19,20,20,16,17,13,28,22,27,15,19,21,17,15,18,18,14,28,22,14,21,13,20,22,17,11,16,23,14,13,16,20,13,16,16,17,13,16,12,13,13,19,17,17,11,19,23,25,19,19,11,21,10,8,13,16,22,9,17,18,12,10,15,21,14,20,13,19,17,14,17,13,15,18,16,18,12,15,12,14,21,12,11,14,22,19,6,14,15,13,14,11,13,19,12,17,12,12,22,12,14,17,22,19,17,16,16,20,11,18,13,14,11,15,17,15,13,10,18,17,17,12,15,17,9,13,9,19,9,20,14,12,18,12,16,9,11,9,13,19,11,15,13,16,13,8,15,14,6,15,18,18,10,12,12,11,10],"total":150000,"maxS":14892,"nz":65141}},"act3":{"e8":"0213312022333322132222313322223333222233132222312233332202133120","e16":"2113230330323112102213233231220112233133331332213230233333320323213222222222231233132222222231330233222222223320333322222222333333332222222233330233222222223320331322222222313321322222222223123230233333320323122331333313322110221323323122012113230330323112","e32":"2113230330230321123032033032311210221323320333033033302332312201122331333223032332303223331332213230233332312133331213233332032321322222213303333330331222222312331322333313233333323133332231330233230223313333333313322032332033332320302333333333320302323333333323232333333333333332323233330222133032222222222222230331222020233132322222222222222323133202333133133222222222222223313313330302023332222222222222233320203033313333322222222222222333331333202333333222222222222223333332021333333332222222222222233333333113333333322222222222222333333331202333333222222222222223333332023331333332222222222222233333133303020233322222222222222333202030333133133222222222222223313313332023313232222222222222232313320202221330322222222222222303312220333323232333333333333332323233333333232030233333333332030232333302332302233133333333133220323320331322333313233333323133332231332132222221330333333033122222231232302333323121333312132333320323122331333223032332303223331332211022132332033303303330233231220121132303302303211230320330323112","e64":"2113230330230320330230230320320330230230320320330230320330323112102213233203330233203203330230233203203330230233203330233231220112233133322303223323223303322323323223303322323322303223331332213230233332312132333023033303203333023033303203332312132333320323213222222133033233320333033302333320333033302333233033122222231233132233331323323332330333033233332330333033233323323133332231330233230223313332333303330333033333303330333033332333133220323320333323203023333233332303230323333332303230323333233332030232333333332323233333323333312131213333333312131213333323333332323233330222133032222221333333032303333333333032303333331222222303312220202331323223333313333323032333333333323032333331333332232313320233313313323022222023333121333333333333121333320222220323313313330302023332320223332023330333333333333330333202333220232333202030333133333232203022333133233333333333333233133322030223233333133320233333323223220303020233333333333333332020303022322323333332020222222221323022333331333333333333333333331333332203231222222220333333333312320320302333333333333333333333320302302321333333333333333333333032330223333333333333333333333333322033230333333333330223333333322303322222222222222222222222222222233032233333333220203022333333033303222222222222222222222222222230333033333322030233220302333323032322222222222222222222222222223230323333203022330223333313333121332222222222222222222222222222331213333133333220203030302023330333222222222222222222222222222233303332020303030233333333133133233322222222222222222222222222223332331331333333330303030232020233332222222222222222222222222222333320202320303030333333331331333333222222222222222222222222222233333313313333333320303030202333333322222222222222222222222222223333333202030303020223333313333333332222222222222222222222222222333333333133333220332203023333333333222222222222222222222222222233333333332030223320302233333333333322222222222222222222222222223333333333332203020223333333333333332222222222222222222222222222333333333333333220333333333333333333222222222222222222222222222233333333333333333333333333333333333322222222222222222222222222223333333333333333330223333333333333332222222222222222222222222222333333333333333220203022333333333333222222222222222222222222222233333333333322030233220302333333333322222222222222222222222222223333333333203022330223333313333333332222222222222222222222222222333333333133333220203030302023333333222222222222222222222222222233333332020303030233333333133133333322222222222222222222222222223333331331333333330303030232020233332222222222222222222222222222333320202320303030333333331331332333222222222222222222222222222233323313313333333320303030202333033322222222222222222222222222223330333202030303020223333313333121332222222222222222222222222222331213333133333220332203023333230323222222222222222222222222222232303233332030223320302233333303330322222222222222222222222222223033303333332203020223333333322303322222222222222222222222222222233032233333333220333333333330323302233333333333333333333333333220332303333333333333333333331232032030233333333333333333333332030230232133333333330222222221323022333331333333333333333333331333332203231222222220202333333232232203030202333333333333333320203030223223233333320233313333323220302233313323333333333333323313332203022323333313330302023332320223332023330333333333333330333202333220232333202030333133133230222220233331213333333333331213333202222203233133133320233132322333331333332303233333333332303233333133333223231332020222133032222221333333032303333333333032303333331222222303312220333323232333333233333121312133333333121312133333233333323232333333332320302333323333230323032333333230323032333323333203023233330233230223313332333303330333033333303330333033332333133220323320331322333313233233323303330332333323303330332333233231333322313321322222213303323332033303330233332033303330233323303312222223123230233332312132333023033303203333023033303203332312132333320323122331333223032233232233033223233232233033223233223032233313322110221323320333023320320333023023320320333023023320333023323122012113230330230320330230230320320330230230320320330230320330323112","c64":"3302330310201331233233313332223333331222112320303031103322233321123203231223332322322323322212223133332213333313032332111232103032123131331330222321122013130333112130221330323332323221231331332131013322331223201312313231321322032323330332333202313321213322332233103322023133323133212331322022332301232220223323312223331323301322022321122211333313213222331112133213332332333302032230303133132311322312113331323132203223233032333023233222231333222203222031321323233333321223102302302122112122033312220312222103113002330323111312023033203231121222333332320232333231312332232322222123213223233332331332303223332230131332331223131313321232323033322203323331323312311322033032033323331330332202303232102133122103221223212213113131331332031331102231113323311133033122233233332112202122333331230323211221232123331332311122232131213013323302223323130231322333233332332331223322333322023333121233133203313022203022331112130133220312312301222321023213231032333123033231233333123332303233213232131333223223122332323303132222330322332021013222332233212133321223113331133312320122333031313203220301332313131312331103030320233133102313320302312332030333203033322323121323023333123313231133122233231312223233213032331332123121333303320331131223332131133032123333232231322321133312321323320332033333323333221233313132213013330122232313331333113313223223203332303031311322313133233213333232123133322013222203322133331323231013133232103130120233023223130312133332023213133332132212312310323303332133313233311323312221133312321133333320232232031232332222232131133022132212323122223323023332323022032111232331133223123303132030322313213232331330332233223222323333313323332323311222311322232232322333011221223131312313212113121313133212133312133133330122333123032233223322332321333232223033023132332032223123202230133311213131313032220332212022233333320322133330330311331332323332013203232131333233313132033121333333333312320333311331322111303123323203333232013233132331331131302201302122220123313332320213133230333323321033332321220321232033302332133323213122322331322202223331332330331330322233212331333212213131113233221332203222323212032333323133311332321131310312213233311333332032223321332223113233023311333323203333332332233332033231331030330311331232230213112233312323131333132110133321310232322233332322303331333112232332230112133113213232123322223103320312331320222213202111323331322333323122223211220223132320323333313333333331021132323212112322303233232323323030333303322321320223222223203333303323312103312323322112303222131323332233131032223030223322123033203023233320332112332203220132313323321213231333333330132223123222322233110222221212332133133221311332222231220303033323322033212222101313230233303230322332313211232033333311302331122313222223323332331230223323203322203212212222023220303233220320232333112313213032331333233312133331233333022333333232122231223132333123232103022020232233132310313333313312323023330231302332231333033013312323133232132013311321330231312232023301332133333132223330331222303123323113023333332303222323211321123330333222233121333323222333313323222332022313123221333233233323033322302303030223122223312211032013112213333122203130133203203322133313333113233333233123313232023332023123131333033212233323133013311211331131231133233232122022113313230333332033132310323233232202332323323233211223103233333333123302310233220232033333103232232323223221231332103332311212323122311333323213231222203213323113333312222233303323322221333332322321330223131323223311223133333113222230232332333313322023330333023222133132031333313320312311332311332223313023102301223221323331223032030321333232322311031313333033233033323323313332321221121331223232331233313123133123032202120323332332322230202322302333322033123333323321313333023313113232221322021302331322313133213031223223212132021312131333232132112331232033313222321303213132323203333312112332201132112231322333321212223333022323221302011310213313333220323323123032122332021313323033032312332212232322233211231032123323312223333233021323332212232333123132232223213221233032132333320312023131322222132312023230322330312222321220133221","det":{"2":192,"3":100352,"4":557568000,"5":32565539635200},"counts":{"8":136,"16":544,"32":2288,"64":9320}},"act4":{"torus":{"33":{"cfg":"001323232133230310321223233332222332331211332132322023231333231232303313233123213133331223323032113321331222333013313132223022121131331031021333222233213321333331223031331233233323012322221223313132322313130331313132333332012230332332033303130333113311233131332233331231322323230232233333313202331112301333221133203312213323132033213213221223223322110130332123333323232202330122023321321133123303231232120313231322321233132213031231333222332133331333332333123223111131323032231330313212311333323332232233301132333323132220223022321312322231322133332222323231123011133332013232231122122313333233321321132233333023111332202213033113322233333233333123303221323233320233123313321311333133013301133213213312312221203333213323233131333322332330123212111232332123323130232232131313223223321223213123321122032222232223311033212333313033320333213323233122233220131313132321312321313312231233123303221232133333320223333333232312233231333222213331223303211023330233203213322232103231332222133323323313133033121230232233123132032213313303132231233121233223302321303333333203030323123132123313323313230","tstar":122,"a":1.428,"ref_t":123.8,"ref_a":1.432,"tstar_over_L125":1.542},"65":{"cfg":"0231031132221123332123231113331223221132031331332202123123233313331332322303333330223220333311332330233132322302122323113331313332111223222221302232303112232231313332022022303223322231312022222333122323333033213312333321133333333231133332120123223332302321221012323322333031230111131332231233313223112232323232023233313233232232123232322202212331332032122232323323102231333232223212311123232102313133330332322311333220302203113333123222012131113123132322222321333222330231232323130333113322302333212233233313212232323323012230331332322323123022021323222223323232333231230233122323103221322333022233213221321331320133133222211311223133322313232303203333230313202331323333313332333311203032123030320313333032233322112333322222232231212123321011332033223131222132321332231322303312330302303301120223333323133331233233331113222232131213333223122322332223332313133132233321301303333210312330233133303102332103133030131303232232322232330321323333213231233122330301321323123123322133323123333130233331312231233221023022123333233321223103023213131232322303130333311023330332310333213313323011330332333233231330323130133220333213233312323233233032130330332331333022331032022232223133232133331113312122123331232230231333202121232322033323333323121333112231313222320333031130323133013013302222023122313123202322322103131322332233022222331131311231212333331223333030221213313031323212322333220332312320333031333323233222113331031313031323233202122333213223332130323323112231232203032021311123232203223132111331323231213022230212311212320323302233213223331302312223331223332331211232212210223121313323112313131323203133023203233113312333213333233123230333231323023023331131313323132333321333123333333203210212322303331332332122122212030323330222222133232331223220230333121333222333331132022333333323121311231033212313321332110223231123333323331222223322330121030223333132333123233122233223220233223320122202322202232311322323331330332031202132013312122232223210203312130323223233211323033220222033132222333332331233333333333333213332331312332333232331233233331230332130301302232233130133032223313331322322203233032333123212121221332332332233133031313233102123223222203311233122123222033232331313133121221222213212231333322103221221231133122312223213303332330333223322312331113313120232322230122122112133212312223332223311333102103133233323331321221321321221230231233312313231303033122320333123323213332103203313332212123233231333233312233332323312313223022223232202202332202130322130123320321230331333323233313332223213331123333333131332322321323131233132133333023313013133233030330333333321012312222232313123311312233223312132202233131322232312323112302333313211231223033223213222132332331222331331321313312313333203113033133333323333223333233231332112131232232023112331232132213223212313201233313132212232102132123203123303321322233233213232030312232322332021222333133333331322031321211321213133212313232323311233333221331333033330213113102102332122322213331313032121220122322213311311033223313123133313233123313122323131232311231320323332323312333233322111332322232331311331231322211223333331332133231220121222233313031333322230222333320333223232213320230233322330331233233103113223031321232331213122323312032122301213222223202332132320333233131102321332212323333232322231332331233132213332123332333331222333122333113033212233211203123131310312333221333321330132123033333223322323102223312333313333133232322233330230333233332232231123331233232313331132031032102313112030313133033233221322222011231303222033321321313332333212313013322213232131132203223322223322333312233033032233013233323220113223333333313112332203320221323213233113122223302113133022322212303230322233032233133333133312222231033333232313332313031223223223213033231323330223333133022113133321312221313221332132332223203313032323323233321131302233132231332322331232323321332232323220332331332213333111322221313313133333303223223333313312013223032323133333223213133313231121130213211113313122123131103202211313331333032111231223112333231232033331131332333333330321333312333331121322333223131223212213332321231323232202231322220322133323333233013220203223223033332323232132123333223233331313333033030322231313312323313131122323322232322131113222123213122311233312213332113","tstar":304,"a":1.42,"ref_t":308.9,"ref_a":1.465,"tstar_over_L125":1.647},"129":{"cfg":"031232103313322233123233133213102321111232203321233231323333323123033212332210121223231233333302033223333331232311202232131233130333033323223033123232332201230313332032132223332321122032313233131322323123313320333331333133333333210333222031222222333133213331332202322232321203223203232323321032333323321333333313233303203331133321303131322113133233320320220223022033331222322203313333332230232212222220222323221323031333213031232123012133231230333122132130312222023133332013332311132313231230233333313333321122311132133330321212333322311331213323232313301133233123323331311333130133123231313222330222221333221221312232333323023331313312323213302232323113121132012332312022302223231132322133222221302032333333123230330323233331312323223233233312112232221333012323121311313032122333323022313333210323223121312232320212232301311332230132323113132022331022322333322323323123133233312332322122312232313132132023322123303323330133233221333223220332233332032133323222331221332322333221322231333102312133333231332332232111122322322221323332123322223121332222332131213022223131323222223223321231313132132232233230223311201123133112331331012112223121233333323221230320312323031331132323201310213212322211312222313320233112330322203133122132132021323222231301132323023332221222133222203230301233331333232322322123322322333232020230332330232231322303133323302031032312231233320232233321323132322113021302111323333212312023321323032323222133313332231033303223321321223202022313112223122333323303210131213032213302332321223233313332332332221330230231331332233212230123023331333033223331022202233323232230233321121330322231321333333321322323212032233332232222213231130123023033323112321221222323213332333203233302313133313302232112223333333312322221223333231131203123203222232233332232323231333033233331302123333012321332303323323212332323333331331113222313323032132113132202123023223233232313332330223332022322233102331333332232132311332131222320332333232313331222322021231123333332031132213221233021130332332301212232132222323332203321330310333202221213121222233233223133133013221221323332322220333103033013333332122332030303323313213032233210333032213311303233312213321202323130222131333331333112320230333132122113233012303213131332133023323321320331322232212313312322322313223331033321212331320233312330322332023322122323322313102113123322033312232323320312133312333223233212312212123312333303122213312332313231220322332212202333033212113333323223133133233331333332203313132232313013323303123220313233333223232233220221332232333233230132113033322023223323111133233222313103131233221311322123230333223312130322311302223112221233022303233303022331332123212023211223222233211033222231332133332332323213321233322030231322322103113013112323333232131332332312310322331311212233333221312013211233333223331332233232323332322233120231112113323331312233221133122223313221122203033233233210133233133333333033323032131023212233303221223132223331323322223223302321333333312222031132233330312322313122313033033313212313132322223313123212331112231332333332323233201223331322011331330321122333332332303223222233320201232302333333312303232223012332122233133023211332233333222033031311131223313223332230313322233032233323203321233113133330333332323312233031223122333333332321233122233331323323203201223222213122302231131021312302233301122122203211321323230303232323323122013333203331112131303312221321123303211030333213303333032213123123331131233213320301332232233333333331232333221112311332123332022333023230123213031333031222123031333123331131022321311233213323322313211312320223232130321222133312202203313223231323223322333323313333331313322123233332231113313303202221333322103033221132133033323122323133321302323232302313230323332130212221330333323320230131303323303222323320333233201223332213131332013333323331323113222323323223230220323211212233212021303303133322302112020233033323132032213031312122233122332231130123222233203330321312332033122231033332333303303210212330303221333223211112333312312333333332103233232101332323133311303132212133223212313233123232233312123230212323232212230233233032332333213230221222230231231332222331132312233031332322320310232123303222133230332122333031323113133231332333132210332233222323330112233031223331123312232033313323032132322132233233231313132323023232132223211210333321323113033130313213221331333130323333321133323302322333312323233133333321131122031333323312332322313202132131323223332132333312132331211201333013122313232303303123332021213113121122130111323323321213123303222213133323333233310223333333231131321333320320221231132133333323313222232130231132333021323332323132232233333210233131323330312331322231313122213223222112333333332133023332233331212323232013131311332230223233122331130221123333333333313333333313030132333322132332333201302321112333310320133013231222233213133332331223232312333111233222123322311331333220322231020232322211233312231221322133222232333312230330303121303223332323210333313211233103121102133333333333302303113333211210323202332233332213223030133211323332231232012113323303233033333322113313202033313222323202313332223203232321333223033322320323333330233111333131232231122333323333103332221313312303332122312323231302223032332021220332122313321303222320323122312321212323230313303113323332303321132333323223123212111303111233322303202321123132220323123032223023222313123222312222332213123332313333132322102232123120331312323312232302232332332313322323313332322332323123223333302323120313332023203323210330331123133211223301121311231333232122032112132223011233123113123221223232321023322333320223210302213223331231332122332332212133313202322323133031333123303332221112222333331321123312123322133022210323011312223223302233310333330230331322232223022033202323321322022321233323321131302132332321223223313313212222033320321212333333212323213132222323013333211323332233332132213232131333033223233221121222333232333320233202313323222012311331333323321332022332013123333133333201312213312332021231303032313321332303131323130323232332230333301321131323333332331232323223113213123032033312302332233211332320332133333202232323213333333122313312132203030322312213232332230212320332032023020331313130323132331312232323323123120323321023023112233330132222313323012033132223220312331322211113233122322223323323033223322321233133311322232322213331231312312303013333213301233332133303032232033132331133122322323223333033333033132031122111132233221233213203331322322312221223020321112333333220223031331231132132031322222233221312332322333033213103132230320333323223333233233223323132223032220132230112213222313221233302333113223313322223332322333231231223313323030312322222323130303031321230130113123033220303320333333333331032333222320302332032333313332013230323132331122301123333122021303322333330122333332133233032231232323330331332311232333132232023333321221232222212333303112332323233021323321303331333212213223223222132332131332332333212113122333323313023133332312321330332123103223323333022223033330122230322333313333211312322232220330323320332022122313122322222302232133203031332202132023222122013302333130230231033322333322222311131122332212202013330131331331323213031230321321323131301203233211313213332203213033130221311313212223233331322323321303021201333333131223303231331331330213232232322231133333320332302121223332332233223223332222323303202333223223230231322323211133323332032221322322331313022321222233332313133333233132322032311332333332132133133023130222333323113232222131210322212223202013233211112323222033331322033232123223023211012023220220323132113132233033332103321133332223033232322323302233121323321023032132222113022332233033222130223323323133232322323332132233312332123223023131113330232133113321130323313132222123131023332233122222333333333332232321133331232311332220220222233030333213212130221333023122323332312322132333130232321313313230333331302311312333332313123030322312332323013132321232222333322213303013322330313233231323223203233313333332312223312322211322133231333231232233012332333223333131313120332213223232322032323333323133221122223313223223332332133112333122213313231033123231013233323333230212133233133333132323333223313233323331113331132321233333113323033022330221231313320322230233331322222333202313323230233131120223333332322121122233330333303302221030322232233230213032313232102303132332313220331332312132031332221333032322102301303323223022233303033013132230302322132133313121213023033311312332332230233333331332233320223301333302223323221333302203232233032333222332333122233311311323333232302232233033223321322221120322323213111230313023333202223130332233131232330312013233223310323222203122232332313120332223113231331331310312331332323323332123203233332331232231332223333222212321123323223233332132303032331221323121231302222333323333323222211232233123303131110233332132333333211333313033223013312133223133333323332332013331222213223232203321221131132131222232213131222223232123223332332333213211113233132033323213223323311232323022333113111033323230133323130311313330233133133030233201323221221323133313333332103223123211221321301222202011322212333232321213322323133333122330332333333322302212323333331113312323121223332132122023312213233231332123221232313231202331312121231232102033213203330212121330313013311203030132203232122333333332331133220322113333323221213023221321132233213321322333332213333302131131331031330322301333321333311230322333132323320313313021102223331132333323203132333320333231033331322333230310232132130233332231332133112312133223323202212332022332332333133222122233133133203023212122202232033323223221332223223320331031333132332033233203313232332121233032022132333232213333333332303102032323333333213223232030303233130332202330131332013323323202221232231323321102323331330123332330322322232133333132232323312313232122131111321233123303322332223123130222222133033133033133022313223313112333213333203313111213113223231233233110313231232012333132122233332233133103213333323332333212321332302303231323130333132212313311133231312122302233303310222111312023213123211333333220223323330213223313333311220233323231103131223321221222112333023220230122330332312033333332123333122321322233122222202203322023122333211331323221333322123133223313332233223123133133323230230321223232332123203333333233223211302232211332331322322032322332202213231132313331312322323332222102033232333221330332323211312302233323202132302323302032202131323332313032223102231333321233203322232011332332123332233331111223233223203033032022031113223332323323232322331031122231332113323303230233333333233232102333231332333321132303123230223110132332220233332132323223221322223312133311323331022333323322333032133233321333332101220330233233222102222221323322123233132033313232031132211231102213233233330322120230223022333122220332123333330232220333220303233303313332332103320131023332133123333202323122122310230332032223333323312313213231223223320333323333333011312313323202331233113132332303132332331133313223113212323201332233223033312312332112312311331231103312313323232313212332311122132303322232312322231233213232122332310321332223212330313333132222233222333032123213133333322033322333231312112222332030331322303333313332111322111231213313032023132033133330322213213033312113203313130213303223332333011223112301333112223133232033332312323312332130232023323332233212122133223323113332311332032123331122332131323233131231333132233232133233233103320333322033211303222321332313312232331322032022313033313320332333022033132332323132203203333301332123133313223203022332312101233033322133203132130322233022333231223122233222323023231233013113232313313313223113332323233211213303222123313012323333323232213233330330313213233123022310311133303111011332023132332222120322131222313221230313323332232331232111333232120131332313311123132332332213221223312131333133233131333123223333301321123332023133132323102333332231131301121131310323223332322323223232123322222113311131031123213212320333233120123213330331131231203333223331323223023330323111333233323322323131322331231333320311031302333230233123332213132332322333330232032331333332223323322220322032313223233210323101223320313101222322323222221323031322313333232222213323133222312323110333330221323223012130133312230312212323333230131231122320333332311131223233123232322202222231320223331022112212322223022123302323213331131233332331323223020231123233223333212201313323122320312321313033230213331211331330312012232233233333033332102333230133321231332233303211333030132223223333232201321322312331232313313113233032213031223220233022233222333303323031312111333233313032123232312213123033023322232232230313232031333311122323113023323323212333322321323231123023333032332133222333133232323223332121333333132132332113303331320333123332303223111330133233331303232032232323221123201333132123133032333122123213122313333032222212333232302012323132210332313302231033021333103313232330322102221220332031033112322232302313033201212132310132111230232113213222231122333222233101133223132332321203222323321223332322313233332333323230222212233330333133332232332333233333330332223312211220332222102233332223232311232322231132031223331202231131313330232223321332223332221222133223332132331213330222332232302330221233312123103321330112333112333112233322232323332133123133230112233330302121030301303221123323312212223223032302310331232313323233322323333313232223323333332222322231303222322312233213120322233232323312302232233231330232131322332113023313033322231133313301322021333310333232223223330323110323232132323132020313223322333231232111232333113331233312332022223212322333232322303120230131323233333130213332321231313102133323233111312013321331232133232323212310232122122330323303330121322333333321311103130223313333123322123330133231232221112312332122323313331323332211123330223202213233222332213013233223211322113331221033112333122232322221013233333120233320202223333302133232331213012313232233333232021123032232033331033231133222323323312312333132312233221323132331333333312233133333112233322211323303322233312332111320322121222223233133333331033233023112013223012133132333333210223133121123032323303133103123111320331230223332222012132113333313312333331312322031122322023231022333322323220223322333233202323231031303313332223233011332023203233113133213230223313323133012333312221320332132313313331322233233301322313312232223223032113033331230231303211132232123223332323212231023132213211321123311322232033231312302233220331013332223220313303332323232220222332212333133233332312333231330323022320332311133333220322233222330233032232331133213333122303303313133330223333320131333322233202322233332223201320233232321233031322031121322022333302333222222132133132211232032321122302221332323323213012232323322122121322321013031303133133331322321033212233323331322223133232233333323331323222331312232123130313133232323333130332322232112210322332133332233322211131321333023033312313323222113333232120311301223312333331233222232133223213033231230330230222312211323131213013212303223122211333231212012331331223332333333123113221332213322321222321133313232133021332213332032313321133133222033333330312323211221312331313321202320232132313321303132102122033330333312231321103232221330332212323203201233223231331231303231331303122333220332332033133101222221322323323023123330333323212332032332322233321330322131233130333133323333122312331121313323230310212312133333132311112133331123332122333332221023302330331323322213302133312213132133233320123332122303302322132022333321313222323133331132032233332223331233223011132301133323331233032303333303131311333233133013132123223221202223232313031323133233113213020331232302313323203333332022233331122333212211321320213230333123323330313323203233232122313123030233130331323302203231310123333333312233333133232232031302201330213231233223332231232331323332221123322031302333212202331233213333313033133211332113312133333333212303303020222032322302221333023213133322333323302331323023323233203233233331312203133122301233131033123332322233322223321021320231222333233321323212123333210232333332332211121220311203331332022231322101313032221321333231132221302321101333033122311233332223323132321302323233230233233332323333233232222330233232231232132232332231331222133123330331322321313323302232222113122313313120323231221311332121302333321113223322132210202023122113122131303310301232223233202331233221133122310222133032133203233132232332033222313323331232233212310303312330231132231312312233333332213311223321223031312333133203021230313323331231331333232332333223313331320132122333321322332223130231312312322232131233332313333233023323321113333032303033233333312231222301122313330333313211330313210331331231312230312232122332321230232303012323211330231131332232133022330231323333133121022233213131312313211113","tstar":696,"a":1.589,"ref_t":700.3,"ref_a":1.54,"tstar_over_L125":1.601}},"open":{"31":{"cfg":"3213223111232032302232223221311111321313031133103223123323311212330113230321121123123313332323112133231331222233323221310233232320330332323202223231323222013331313331223232313312212232210132231123233332302232013303333131303032102231333301231232231221332321333320123323133332122331312133131021321021230332131021313112232123233121333113211221323232323233031322330123233213010311322132032013323223331333333203223321112233232330322102233133233121233333333323232323333222323202301323030123123323021222310231332321320331330311133223323233212233323133110213331232223032232033211333322233133133203233313213013322313312323333331232230231312233213123313233211321213320333312322133331303310301023332223112233101222132323133313322012103321321311323212320213221322333133203213232213312331211333121323222333030233223112332112031323323322332313202322221331231322332222201333322203222032133032223201302233113313231113132322012231222232233231313033212311321313323131123303033121","tstar":76,"a":0.668,"ref_t":73.5,"ref_a":0.663,"tstar_over_L125":1.039},"63":{"cfg":"313113303221123233223213132333313132213203101330321321221231033223213333323322201221313302312312321133232331223230201123333323212331313022312331202123333110212033221032112023113331232221220331331322133212121321232123323321132203323132322302323223012222333220331331132302233322313332232210211302130311313301333133133023233020332320321323321303312302333322222332323123231332223122230232223233222233232223233332323332220222310303330313131331312223233323302013033332232211223231113323231323322012332322033313131133332313211223302133223312313322222122301323333211132332031333213313333323120313022320303313212333333223322233013320221332102303123312232232233302132312122112203123333232233133233312223313033131332223311233132103323221323133233332331322123323133322131310233213232322223203332233323231213213113321312123233322312203121133302132121303213223221223213333312333331333330332122222131223322233023223131233133230313322313112313222113332320323113333222333331331023232120210313223303232302202333312123203132331222222313330323321321333322332321131030133231203230322333323213032303303012303232323331222013232313233332303333102233131011230322333133313212321332310233333111303322123131213132231233213232223321132212313222031132331322330323022233333311331323212313233201312232221330123333231310333313133312322332230232333331323331332033332122312232322130333201303332331033121231333230332202333122130231012323212210333022213212020231332132013322222123311312313323333322133331223033232331233232233321333332303211233322020330323011123303110333233230332233213222132211322133232213233232122023233331323123123120333132332322033230212233130233221333221333332301233232333231313132323231211331221233310303103133012330233123312313313130313220232232202321222113330331312333303312222120121323331302233330302323332033232123332323022312322232333323322313331220232333221333220132231023312331313123132312123131311232303033103232103333321212313223312333123330231303121233333231120333232133032123321232122333203323123302133231333323232131320313233332132313133210131333333131230322233311222323020313223021032312231122331312233320322230323023101333230120123313332121132212312121213110130232103233321333132323331222333323232133313231203223212321333213132223113323132223313233013022222212032302322323013332321033330330331323203313122332233313311203133233333123133320233123331021312221321333333012323030332113330331103213233221221321203023333231332132023331132122231203023332313312030332112032312231132223123323320213131333313233321232203321222313301331332332213313033333201222333323113223031333201232223122333213133233332321133133203133333201112133233330231233330323312213133123232312332322310131323222233330232322133133313212212231132322201330131223121322333131313323103333133333312233231333232323233332313333313331032332313311230312031322211332232131333323023313302223331131313132233323122202233113122233131032223211123123312121312313233221222313121222333332223323221322232132222302332213313313322033233313112331222313013333223323112222313333333331331230230333303310123222133202203321033332313133112321111220231323122232112112322203330322333321222233223313322333123233333323333330233331222331322323232303030313223211313223310313331133132221331313213203222323332031313332231330320322212132333032323323302023133323322313133332332323321330323333212231323203332032132220212332323013321303333332012323331222132230113310311232123130133322201330323033211323303233132122332313033232232232223232313330023331322233322333112323031311311331333121323233313310313120212323123323330133302132312123033230322213331302030313113321313220211213322113333323121030312231321223212103331332322321233313213302332321023320233322123231332222330313323322303132122032221233321112232133211312231230132320312133203333123122013313323133332322223032322312302223231322233223312232231110132323113323032030112321312321321330303332313301321133231312233130231232210212311122331222323113222221110122033123023302332113212323031132230313","tstar":198,"a":0.681,"ref_t":184.3,"ref_a":0.684,"tstar_over_L125":1.116}}}};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 68 — 아무도 정하지 않은 문턱 — 쌓기, 눈사태, 군, 불
+   NO ONE SET THE THRESHOLD: DROP, AVALANCHE, GROUP, BURN
+   ACT I  · DROP      — 64×64 아벨 모래더미 · z ≥ 4 → z−4 · 이웃 +1 · 변은 싱크 · 17/8 = 2.125
+   ACT II · AVALANCHE — 같은 데이터, 두 추정기(밀도·누적), WINDOW · τ_s 1.04 ↔ 1.32
+   ACT III· GROUP     — 항등원 e = (6 − (6)° )° · e ⊕ c = c · det Δ · BREAK
+   ACT IV · BURN      — 불타기 시간 지도 · 원환면 a 1.432→1.540 vs 열린 경계 0.663·0.684
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const sup = n => String(n).split('').map(c => ({ '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻', '+': '' })[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function strToU8(s) { const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) - 48; return a; }
+
+/* ═══════════ 아벨 모래더미 — 열린 경계 (싱크 = 판 밖) ═══════════ */
+/* stabilizeOpen: z ≥ 4인 모든 칸을 안정화. stamp/sid가 있으면 무너진 서로 다른 칸 수 area를 센다. */
+function stabilizeOpen(z, L, stamp, sid) {
+  const N = L * L;
+  let cap = 64, st = new Int32Array(cap), sp = 0;
+  const push = k => { if (sp >= cap) { const ns = new Int32Array(cap * 2); ns.set(st); st = ns; cap *= 2; } st[sp++] = k; };
+  for (let i = 0; i < N; i++) if (z[i] >= 4) push(i);
+  let s = 0, area = 0;
+  while (sp > 0) {
+    const k = st[--sp];
+    const v = z[k];
+    if (v < 4) continue;
+    const q = v >> 2; z[k] = v & 3;
+    s += q;
+    if (stamp) { if (stamp[k] !== sid) { stamp[k] = sid; area++; } }
+    if (k >= L) { const nk = k - L; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (k < N - L) { const nk = k + L; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (k % L !== 0) { const nk = k - 1; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (k % L !== L - 1) { const nk = k + 1; z[nk] += q; if (z[nk] >= 4) push(nk); }
+  }
+  return { s: s, area: area };
+}
+
+/* 한 칸에 알 하나를 더하고 그 칸에서만 시작해 안정화 — 매 떨어뜨림용 */
+function addTopple(z, L, k, stamp, sid, flash) {
+  z[k]++;
+  if (z[k] < 4) return { s: 0, area: 0 };
+  const N = L * L;
+  let cap = 64, st = new Int32Array(cap), sp = 0;
+  const push = q => { if (sp >= cap) { const ns = new Int32Array(cap * 2); ns.set(st); st = ns; cap *= 2; } st[sp++] = q; };
+  push(k);
+  let s = 0, area = 0;
+  while (sp > 0) {
+    const c = st[--sp];
+    const v = z[c];
+    if (v < 4) continue;
+    const q = v >> 2; z[c] = v & 3;
+    s += q;
+    if (stamp) { if (stamp[c] !== sid) { stamp[c] = sid; area++; } }
+    if (flash) flash[c] = 1;
+    if (c >= L) { const nk = c - L; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (c < N - L) { const nk = c + L; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (c % L !== 0) { const nk = c - 1; z[nk] += q; if (z[nk] >= 4) push(nk); }
+    if (c % L !== L - 1) { const nk = c + 1; z[nk] += q; if (z[nk] >= 4) push(nk); }
+  }
+  return { s: s, area: area };
+}
+
+/* ═══════════ 불타기 검사 (열린 경계) — 순환 구성인가 · 불타기 시간 지도 ═══════════ */
+function burnOpen(z, L) {
+  const N = L * L;
+  const d = new Int16Array(N), inside = new Uint8Array(N), unb = new Uint8Array(N), state = new Uint8Array(N);
+  for (let i = 0; i < L; i++) for (let j = 0; j < L; j++) {
+    const k = i * L + j; let n = 0;
+    if (i > 0) n++; if (i < L - 1) n++; if (j > 0) n++; if (j < L - 1) n++;
+    inside[k] = n; unb[k] = n;
+  }
+  let cur = [];
+  for (let k = 0; k < N; k++) if (z[k] >= inside[k]) { state[k] = 1; cur.push(k); }
+  let t = 1, burnt = 0, lastT = 0, nxt = [];
+  while (cur.length) {
+    for (let a = 0; a < cur.length; a++) { const k = cur[a]; d[k] = t; state[k] = 2; burnt++; }
+    lastT = t; nxt = [];
+    for (let a = 0; a < cur.length; a++) {
+      const k = cur[a], i = (k / L) | 0, j = k - i * L;
+      for (let b = 0; b < 4; b++) {
+        let q = -1;
+        if (b === 0) { if (i > 0) q = k - L; }
+        else if (b === 1) { if (i < L - 1) q = k + L; }
+        else if (b === 2) { if (j > 0) q = k - 1; }
+        else { if (j < L - 1) q = k + 1; }
+        if (q < 0 || state[q] === 2) continue;
+        unb[q]--;
+        if (state[q] === 0 && unb[q] < inside[q] && z[q] >= unb[q]) { state[q] = 1; nxt.push(q); }
+      }
+    }
+    cur = nxt; t++;
+    if (t > 20 * L) break;
+  }
+  return { d: d, burnt: burnt, tmax: lastT, complete: burnt === N };
+}
+
+/* ═══════════ 불타기 시간 지도 (원환면 − 싱크 한 점) ═══════════ */
+function burnTorus(z, L, si, sj) {
+  /* 싱크 = (si, sj) — 기본 (0, 0) */
+  const N = L * L, sk = (si || 0) * L + (sj || 0);
+  const d = new Int16Array(N), unb = new Uint8Array(N).fill(4), state = new Uint8Array(N);
+  d[sk] = 1; state[sk] = 2; unb[sk] = 0;
+  const I = (si || 0), J = (sj || 0);
+  const nb0 = [((I + 1) % L) * L + J, ((I + L - 1) % L) * L + J, I * L + ((J + 1) % L), I * L + ((J + L - 1) % L)];
+  let cur = [];
+  for (let a = 0; a < 4; a++) {
+    const k = nb0[a]; unb[k] = 3;
+    if (z[k] >= 3) { state[k] = 1; cur.push(k); }
+  }
+  let t = 1, burnt = 1, lastT = 1, nxt = [];
+  const nb = new Int32Array(4);
+  while (cur.length) {
+    for (let a = 0; a < cur.length; a++) { const k = cur[a]; d[k] = t; state[k] = 2; burnt++; }
+    lastT = t; nxt = [];
+    for (let a = 0; a < cur.length; a++) {
+      const k = cur[a], i = (k / L) | 0, j = k - i * L;
+      nb[0] = (i + 1 === L ? 0 : i + 1) * L + j;
+      nb[1] = (i === 0 ? L - 1 : i - 1) * L + j;
+      nb[2] = i * L + (j + 1 === L ? 0 : j + 1);
+      nb[3] = i * L + (j === 0 ? L - 1 : j - 1);
+      for (let b = 0; b < 4; b++) {
+        const q = nb[b];
+        if (state[q] === 2) continue;
+        unb[q]--;
+        if (state[q] === 0 && unb[q] < 4 && z[q] >= unb[q]) { state[q] = 1; nxt.push(q); }
+      }
+    }
+    cur = nxt; t++;
+    if (t > 20 * L) break;
+  }
+  return { d: d, burnt: burnt, tmax: lastT, complete: burnt === N };
+}
+
+/* N(t) 누적 곡선과 기울기 a — 불타기 지도 d에서 */
+function burnCurve(d, L, torus, tmax) {
+  const cnt = new Float64Array(tmax + 2);
+  for (let k = 0; k < d.length; k++) { const v = d[k]; if (v > 0 && v <= tmax) cnt[v]++; }
+  const denom = torus ? (L * L - 1) : (L * L);
+  const N = new Float64Array(tmax + 2); let acc = 0;
+  for (let t = 1; t <= tmax; t++) { acc += cnt[t]; N[t] = acc / denom; }
+  return N;
+}
+function burnFitA(N, tmax, torus) {
+  const lo = 4, hi = torus ? Math.max(lo + 3, tmax * 0.35) : tmax * 0.5;
+  const xs = [], ys = [];
+  for (let t = lo; t <= hi && t <= tmax; t++) if (N[t] > 0) { xs.push(Math.log10(t)); ys.push(Math.log10(N[t])); }
+  if (xs.length < 4) return null;
+  return ols(xs, ys).slope;
+}
+function ols(xs, ys) {
+  const n = xs.length; if (n < 2) return { slope: NaN, intercept: NaN, n: n };
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i]; }
+  const den = n * sxx - sx * sx;
+  const slope = den === 0 ? NaN : (n * sxy - sx * sy) / den;
+  return { slope: slope, intercept: (sy - slope * sx) / n, n: n };
+}
+
+/* ═══════════ ACT I · DROP — 64×64 아벨 모래더미 ═══════════ */
+const DROP_L = 64, DROP_N = 4096;
+const DROP_WINDOW = 12000;          /* 궤적 x축 창 (알) */
+const DROP_BEND = 8704;            /* 17/8 × 64² — 빈 판이 꺾이는 자리 */
+const DROP_CRIT = 2.10, DROP_CRIT_TOL = 0.02;
+const DROP_REF_BEND = 8704;
+const DROP_HEIGHTS_P = [0.07363, 0.17390, 0.30630, 0.44610];
+const DROP_HEIGHTS_M = [0.07659, 0.17966, 0.30799, 0.43577];   /* L=63 측정 */
+const DROP_MEAN_L = { 15: 2.03764, 25: 2.07350, 31: 2.08175, 45: 2.09433, 63: 2.10294 };
+
+const DROP = {
+  z: new Uint8Array(DROP_N), grains: 0, drops: 0, avCount: 0, lastS: 0, maxS: 0, sumZ: 0,
+  rate: 150, running: true, acc: 0, rng: makeRng(20261231),
+  sid: 0, stamp: new Uint32Array(DROP_N),
+  pts: [], SAMPLE: 8, ptsMax: 1900,
+  hist: [0, 0, 0, 0], noteAt: 0,
+};
+
+function dropReset() {
+  DROP.z.fill(0); DROP.grains = 0; DROP.drops = 0; DROP.avCount = 0; DROP.lastS = 0; DROP.maxS = 0;
+  DROP.sumZ = 0; DROP.acc = 0; DROP.pts = []; DROP.rng = makeRng(20261231); DROP.sid = 0;
+  DROP.hist = [0, 0, 0, 0]; DROP.stamp.fill(0);
+}
+
+function dropSample() {
+  let sum = 0; const h = [0, 0, 0, 0];
+  for (let i = 0; i < DROP_N; i++) { const v = DROP.z[i]; sum += v; h[v & 3]++; }
+  DROP.sumZ = sum; DROP.hist = h;
+  DROP.pts.push([DROP.drops, sum / DROP_N]);
+  if (DROP.pts.length > DROP.ptsMax) DROP.pts.splice(0, DROP.pts.length - DROP.ptsMax);
+}
+
+function dropAt(k) {
+  DROP.drops++; DROP.grains++; DROP.sid++;
+  const v = DROP.z[k] + 1;
+  const r = addTopple(DROP.z, DROP_L, k, DROP.stamp, DROP.sid, null);
+  if (r.s > 0) {
+    DROP.avCount++; DROP.lastS = r.s; if (r.s > DROP.maxS) DROP.maxS = r.s;
+    if (AUDIO.isOn()) AUDIO.dropDrone(r.s);
+  } else if (AUDIO.isOn()) {
+    AUDIO.dropTone(v);
+  }
+  if (DROP.drops % DROP.SAMPLE === 0) dropSample();
+  return r.s;
+}
+
+function dropMeanZ() { return DROP.sumZ / DROP_N; }
+function dropIsCrit() { return Math.abs(dropMeanZ() - DROP_CRIT) <= DROP_CRIT_TOL; }
+
+/* ═══════════ ACT II · AVALANCHE — 같은 데이터, 두 추정기, 창 ═══════════ */
+const AV_LS = [15, 25, 31, 45, 63];
+const AV_REF = {
+  15: { d: 1.074, n1: 4, dNarrow: null, c: 1.321, n3: 6, total: 800000 },
+  25: { d: 1.080, n1: 6, dNarrow: 1.037, c: 1.265, n3: 11, total: 600000 },
+  31: { d: 1.065, n1: 6, dNarrow: 1.036, c: 1.248, n3: 14, total: 500000 },
+  45: { d: 1.085, n1: 8, dNarrow: 1.060, c: 1.228, n3: 21, total: 300000 },
+  63: { d: 1.084, n1: 9, dNarrow: 1.050, c: 1.213, n3: 30, total: 150000 },
+};
+const AV_LIT = [1.247, 1.293];
+
+/* N(≥x)/N(s>0) — x = 1..512 정확값 (정수 히스토그램에서) */
+const AVC = (function () {
+  const o = {};
+  for (let a = 0; a < AV_LS.length; a++) {
+    const L = AV_LS[a], d = DATA.act2[String(L)];
+    const nge = new Float64Array(513);
+    let below = 0;
+    for (let x = 1; x <= 512; x++) {
+      nge[x] = (d.nz - below) / d.nz;
+      below += (x <= 512 ? d.c[x - 1] : 0);
+    }
+    o[L] = nge;
+  }
+  return o;
+})();
+
+const AV = {
+  L: 15, N: 225, z: new Uint8Array(225), rng: makeRng(6815),
+  stamp: new Uint32Array(225), flash: new Float32Array(225),
+  grains: 0, avCount: 0, lastS: 0, maxS: 0, sumS: 0, nS: 0, sumZ: 0, sid: 0,
+  fit: 'density', win: 100,
+  liveDrops: 0, liveAns: 0, liveSum: 0, liveMax: 0,
+};
+
+function avRecount() {
+  let sum = 0; for (let i = 0; i < AV.N; i++) sum += AV.z[i];
+  AV.sumZ = sum;
+}
+function avMeanZ() { return AV.sumZ / AV.N; }
+
+function avInitBoard(L) {
+  AV.L = L; AV.N = L * L;
+  AV.z = new Uint8Array(AV.N); AV.stamp = new Uint32Array(AV.N); AV.flash = new Float32Array(AV.N);
+  AV.rng = makeRng(6800 + L);
+  AV.grains = 0; AV.avCount = 0; AV.lastS = 0; AV.maxS = 0; AV.sumS = 0; AV.nS = 0; AV.sumZ = 0; AV.sid = 0;
+  AV.liveDrops = 0; AV.liveAns = 0; AV.liveSum = 0; AV.liveMax = 0;
+  const burn = 3 * L * L;
+  for (let i = 0; i < burn; i++) {
+    AV.sid++;
+    addTopple(AV.z, L, (AV.rng() * AV.N) | 0, null, 0, null);
+  }
+  AV.grains = burn;
+  avRecount();
+}
+
+function avDrop(k) {
+  AV.sid++; AV.grains++; AV.liveDrops++;
+  const r = addTopple(AV.z, AV.L, k, AV.stamp, AV.sid, AV.flash);
+  if (r.s > 0) {
+    AV.avCount++; AV.liveAns++;
+    AV.lastS = r.s; if (r.s > AV.maxS) AV.maxS = r.s;
+    AV.sumS += r.s; AV.nS++; AV.liveSum += r.s; if (r.s > AV.liveMax) AV.liveMax = r.s;
+    if (AUDIO.isOn()) AUDIO.avClick(r.s);
+  }
+  avRecount();
+  return r.s;
+}
+
+function avRun1000() {
+  const N = AV.N, L = AV.L;
+  for (let i = 0; i < 1000; i++) {
+    const k = (AV.rng() * N) | 0;
+    AV.sid++; AV.grains++; AV.liveDrops++;
+    const r = addTopple(AV.z, L, k, AV.stamp, AV.sid, AV.flash);
+    if (r.s > 0) {
+      AV.avCount++; AV.liveAns++;
+      AV.lastS = r.s; if (r.s > AV.maxS) AV.maxS = r.s;
+      AV.sumS += r.s; AV.nS++; AV.liveSum += r.s; if (r.s > AV.liveMax) AV.liveMax = r.s;
+    }
+  }
+  avRecount();
+  return { n: AV.liveAns, mean: AV.liveAns ? AV.liveSum / AV.liveAns : 0, max: AV.liveMax };
+}
+
+/* 창 — 슬라이더 0..100 → [lo, hi] */
+function avWindowInfo() {
+  const d = DATA.act2[String(AV.L)];
+  if (AV.fit === 'density') {
+    const hiMax = Math.max(40, d.maxS / 8);
+    const hi = AV.L * Math.pow(hiMax / AV.L, AV.win / 100);
+    return { lo: 3.5, hi: hi, hiMin: AV.L, hiMax: hiMax };
+  }
+  const hiMax = Math.min(d.maxS, AV.L * AV.L / 8);
+  const lo = AV.L / 2;
+  const hi = lo * Math.pow(hiMax / lo, AV.win / 100);
+  return { lo: 2, hi: hi, hiMin: lo, hiMax: hiMax };
+}
+
+/* 지금 창·추정기의 τ_s — 두 모드 모두 STUDY 22 §8.6의 정의를 그대로 쓴다 */
+function avFit() {
+  const d = DATA.act2[String(AV.L)], w = avWindowInfo();
+  if (AV.fit === 'density') {
+    const xs = [], ys = [];
+    for (let i = 0; i < d.xs.length; i++) {
+      const x = d.xs[i];
+      if (x < w.lo || x > w.hi) continue;
+      if (d.cnt[i] < 30 || !(d.P[i] > 0)) continue;
+      xs.push(Math.log10(x)); ys.push(Math.log10(d.P[i]));
+    }
+    if (xs.length < 3) return { tau: null, n: xs.length, w: w, slope: NaN, intercept: NaN, xlo: NaN, xhi: NaN };
+    const r = ols(xs, ys);
+    return { tau: -r.slope, n: xs.length, w: w, slope: r.slope, intercept: r.intercept, xlo: xs[0], xhi: xs[xs.length - 1] };
+  }
+  const nge = AVC[AV.L], nz = d.nz, xs = [], ys = [];
+  const xhi = Math.min(Math.floor(w.hi), 512);
+  for (let x = Math.floor(w.lo); x <= xhi; x++) {
+    const N = nge[x] * nz;
+    if (N < 50) continue;
+    xs.push(Math.log10(x)); ys.push(Math.log10(nge[x]));
+  }
+  if (xs.length < 4) return { tau: null, n: xs.length, w: w, slope: NaN, intercept: NaN, xlo: NaN, xhi: NaN };
+  const r = ols(xs, ys);
+  return { tau: 1 - r.slope, n: xs.length, w: w, slope: r.slope, intercept: r.intercept, xlo: xs[0], xhi: xs[xs.length - 1] };
+}
+
+/* 창을 그 추정기의 기준 창으로 되돌린다 — 밀도 100(넓게), 누적 0(좁게) */
+function avResetWindow() { AV.win = (AV.fit === 'density') ? 100 : 0; }
+
+/* ═══════════ ACT III · GROUP — 항등원 e · ⊕ e · BREAK ═══════════ */
+const GRP_L = 64, GRP_N = 4096;
+const GRP_E = {
+  8: strToU8(DATA.act3.e8), 16: strToU8(DATA.act3.e16), 32: strToU8(DATA.act3.e32), 64: strToU8(DATA.act3.e64),
+};
+const GRP_COUNTS = { 8: 136, 16: 544, 32: 2288, 64: 9320 };
+const GRP_DENS = { 8: '2.1250', 16: '2.1250', 32: '2.2344', 64: '2.2754' };
+const GRP_DET = [192, 100352, 557568000, 32565539635200, 19872369301840986112];
+
+const GROUP = {
+  base: strToU8(DATA.act3.c64),
+  z: strToU8(DATA.act3.c64),
+  e64: GRP_E[64],
+  checks: 0, lastChanged: -1, lastTopples: 0, lastArea: 0, broken: false, recurrent: true,
+  sid: 0, stamp: new Uint32Array(GRP_N),
+  flashAll: 0, flash: new Float32Array(GRP_N),
+  rng: makeRng(6868), lastBreak: null, burnT: 0,
+};
+
+function groupRecurrentCheck() {
+  const r = burnOpen(GROUP.z, GRP_L);
+  GROUP.recurrent = r.complete;
+  GROUP.burnT = r.tmax;
+  return r.complete;
+}
+
+function groupAddE() {
+  const before = GROUP.z.slice();
+  for (let k = 0; k < GRP_N; k++) GROUP.z[k] += GROUP.e64[k];
+  GROUP.sid++;
+  const r = stabilizeOpen(GROUP.z, GRP_L, GROUP.stamp, GROUP.sid);
+  let changed = 0;
+  for (let k = 0; k < GRP_N; k++) if (GROUP.z[k] !== before[k]) changed++;
+  GROUP.checks++;
+  GROUP.lastChanged = changed;
+  GROUP.lastTopples = r.s;
+  GROUP.lastArea = r.area;
+  GROUP.flashAll = 1;
+  groupRecurrentCheck();
+  if (AUDIO.isOn()) AUDIO.eChord(changed === 0);
+  return changed;
+}
+
+function groupBreak() {
+  /* 한 칸을 무작위로 골라 0으로 낮춘다 — 순환 구성이 아니게 되는 칸이 나올 때까지(시드 PRNG) */
+  let info = null;
+  for (let attempt = 0; attempt < 64; attempt++) {
+    const k = (GROUP.rng() * GRP_N) | 0;
+    const cur = GROUP.z[k];
+    if (cur === 0) continue;
+    GROUP.z[k] = 0;
+    GROUP.flash[k] = 1;
+    if (!groupRecurrentCheck()) { info = { k: k, from: cur, to: 0 }; break; }
+    GROUP.z[k] = cur;          /* 아직 순환이면 되돌리고 다른 칸 */
+    GROUP.flash[k] = 0;
+  }
+  if (!info) {                 /* 아주 드문 경우 — 마지막 시도 그대로 */
+    const k = (GROUP.rng() * GRP_N) | 0; const cur = GROUP.z[k]; GROUP.z[k] = 0;
+    groupRecurrentCheck(); info = { k: k, from: cur, to: 0 };
+  }
+  GROUP.broken = true;
+  GROUP.lastBreak = info;
+  return info;
+}
+
+function groupReset() {
+  GROUP.z.set(GROUP.base);
+  GROUP.checks = 0; GROUP.lastChanged = -1; GROUP.lastTopples = 0; GROUP.lastArea = 0;
+  GROUP.broken = false; GROUP.lastBreak = null;
+  GROUP.flash.fill(0); GROUP.flashAll = 0;
+  GROUP.rng = makeRng(6868);
+  GROUP.stamp.fill(0); GROUP.sid = 0;
+  groupRecurrentCheck();
+}
+
+function groupStats() {
+  let sum = 0; const h = [0, 0, 0, 0];
+  for (let k = 0; k < GRP_N; k++) { sum += GROUP.z[k]; h[GROUP.z[k]]++; }
+  return { sum: sum, mean: sum / GRP_N, h: h };
+}
+
+/* ═══════════ ACT IV · BURN — 불타기 시간 지도 ═══════════ */
+const BURN_LS = { torus: [33, 65, 129], open: [31, 63] };
+const BURN_REF = {
+  torus: { 33: { a: 1.432, t: 123.8, n: 120 }, 65: { a: 1.465, t: 308.9, n: 90 }, 129: { a: 1.540, t: 700.3, n: 50 } },
+  open: { 31: { a: 0.663, t: 73.5, n: 60 }, 63: { a: 0.684, t: 184.3, n: 40 } },
+};
+const BURN = {
+  geom: 'torus', L: 33, cfgBase: null, cfg: null, d: null, tmax: 0, N: null, a: null,
+  complete: true, burnt: 0, reveal: 0, playing: false, sinkI: 0, sinkJ: 0, col: 0, rec: null,
+  playDur: 6, uiPlayT: 0,
+};
+
+function burnLoad(geom, L) {
+  BURN.geom = geom; BURN.L = L;
+  const rec = DATA.act4[geom][String(L)];
+  BURN.rec = rec;
+  BURN.cfgBase = strToU8(rec.cfg);
+  BURN.sinkI = 0; BURN.sinkJ = 0;
+  BURN.cfg = BURN.cfgBase.slice();
+  burnReburn();
+}
+
+function burnReburn() {
+  const L = BURN.L;
+  const r = BURN.geom === 'torus' ? burnTorus(BURN.cfg, L, BURN.sinkI, BURN.sinkJ) : burnOpen(BURN.cfg, L);
+  BURN.d = r.d; BURN.tmax = r.tmax; BURN.complete = r.complete; BURN.burnt = r.burnt;
+  BURN.N = burnCurve(r.d, L, BURN.geom === 'torus', r.tmax);
+  BURN.a = burnFitA(BURN.N, r.tmax, BURN.geom === 'torus');
+  BURN.col = r.tmax / Math.pow(L, 1.25);
+  BURN.reveal = r.tmax;
+  BURN.playing = false;
+  return r;
+}
+
+/* 원환면에서 누른 자리를 싱크로 — c'[i][j] = base[(i−ti) mod L][(j−tj) mod L] (번역은 순환성을 보존한다) */
+function burnSetSink(ti, tj) {
+  const L = BURN.L, out = new Uint8Array(L * L), src = BURN.cfgBase;
+  for (let i = 0; i < L; i++) for (let j = 0; j < L; j++) {
+    out[i * L + j] = src[((i - ti + L) % L) * L + ((j - tj + L) % L)];
+  }
+  BURN.cfg = out; BURN.sinkI = ti; BURN.sinkJ = tj;
+  burnReburn();
+  return { i: ti, j: tj };
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function rect(g, x, y, w, h, st, lw) { g.strokeStyle = st; g.lineWidth = lw || 1; g.strokeRect(x + 0.5, y + 0.5, w, h); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txt(g, right, 494, 31, '500 8.2px ' + MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+
+/* ── 오프스크린 판 이미지 — 칸 하나가 픽셀 하나 ── */
+const HPAL = [[18, 16, 14], [58, 42, 29], [165, 124, 80], [243, 236, 221]];
+function mkImg(L) {
+  const c = document.createElement('canvas'); c.width = L; c.height = L;
+  const g = c.getContext('2d');
+  return { c: c, g: g, img: g.createImageData(L, L) };
+}
+function paintHeights(im, z, L, flash, flashAll) {
+  const d = im.img.data, N = L * L;
+  for (let k = 0; k < N; k++) {
+    const p = HPAL[z[k] & 3], o = k * 4;
+    let r = p[0], gg = p[1], b = p[2];
+    let f = flash ? flash[k] : 0;
+    if (flashAll > f) f = flashAll;
+    if (f > 0) { const a = Math.min(1, f) * 0.8; r = lerp(r, 236, a); gg = lerp(gg, 231, a); b = lerp(b, 219, a); }
+    d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
+  }
+  im.g.putImageData(im.img, 0, 0);
+}
+function paintStatic(im, z, L) {
+  const d = im.img.data;
+  for (let k = 0; k < L * L; k++) { const p = HPAL[z[k] & 3], o = k * 4; d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; }
+  im.g.putImageData(im.img, 0, 0);
+}
+function blit(g, im, x, y, w, h) {
+  const was = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(im.c, x, y, w, h);
+  g.imageSmoothingEnabled = was;
+}
+
+const IMG = {
+  drop: mkImg(64), av: mkImg(15), grp: mkImg(64),
+  e8: mkImg(8), e16: mkImg(16), e32: mkImg(32), e64: mkImg(64),
+  burn: mkImg(33),
+};
+paintStatic(IMG.e8, GRP_E[8], 8); paintStatic(IMG.e16, GRP_E[16], 16);
+paintStatic(IMG.e32, GRP_E[32], 32); paintStatic(IMG.e64, GRP_E[64], 64);
+
+/* ═════════════════════════════════════════════════════════════════
+   ACT I · DROP
+   ═════════════════════════════════════════════════════════════════ */
+function drawDrop(g) {
+  const mz = dropMeanZ(), crit = dropIsCrit();
+  chrome(g, 'I', 'DROP', '64×64 · z ≥ 4 → z − 4 · ' + (DROP.running ? 'DROP ' + DROP.rate + '/s' : 'PAUSED'), 'NOBODY SET 2.125. IT ARRIVED.');
+
+  /* 위 수치 */
+  txt(g, '⟨z⟩ · 평균 높이', 68, 64, '500 7.8px ' + MONO, INK_A(.44), 'left', '1.1px');
+  txt(g, mz.toFixed(4), 68, 94, '400 27px ' + SERIF, crit ? BRONZE : INK, 'left');
+  const wv = g.measureText(mz.toFixed(4)).width;
+  txt(g, '/ 2.125 = ' + (mz / 2.125).toFixed(3), 68 + wv + 8, 94, '500 8.4px ' + MONO, INK_A(.5), 'left', '0.4px');
+  txt(g, '알 ' + fmtInt(DROP.drops), 452, 79, '500 10px ' + MONO, INK_A(.76), 'right', '0.5px');
+  txt(g, '눈사태 ' + fmtInt(DROP.avCount) + ' · 최대 s ' + fmtInt(DROP.maxS), 452, 95, '500 8px ' + MONO, INK_A(.44), 'right', '0.3px');
+  if (crit) txt(g, 'CRITICAL · 2.10 ± 0.02', 452, 63, '500 8.2px ' + MONO, BRZ_A(.95), 'right', '1.4px');
+
+  /* 판 */
+  paintHeights(IMG.drop, DROP.z, 64, null, 0);
+  blit(g, IMG.drop, 68, 100, 384, 384);
+  rect(g, 67.5, 99.5, 385, 385, INK_A(.14), 1);
+
+  /* ⟨z⟩(t) 궤적 — 창 12,000알 */
+  const x0 = 68, x1 = 452, yT = 512, yB = 628;
+  const t1 = DROP.drops, t0 = Math.max(0, t1 - DROP_WINDOW);
+  const X = t => x0 + ((t - t0) / DROP_WINDOW) * (x1 - x0);
+  const Y = v => yB - (v / 2.6) * (yB - yT);
+  txt(g, '⟨z⟩(t) · 알 수 t — 창 12,000알', x0, 504, '500 7.8px ' + MONO, INK_A(.44), 'left', '1px');
+  txt(g, 't ' + fmtInt(t0) + ' → ' + fmtInt(t1), x1, 504, '500 7.8px ' + MONO, INK_A(.38), 'right', '0.3px');
+  line(g, x0, yB, x1, yB, INK_A(.18), 1);
+  line(g, x0, yT, x0, yB, INK_A(.14), 1);
+  line(g, x0, Y(1), x0 + 4, Y(1), INK_A(.3), 1); txt(g, '1.0', x0 - 4, Y(1) + 2.5, '500 6.6px ' + MONO, INK_A(.34), 'right');
+  line(g, x0, Y(2), x0 + 4, Y(2), INK_A(.3), 1); txt(g, '2.0', x0 - 4, Y(2) + 2.5, '500 6.6px ' + MONO, INK_A(.34), 'right');
+  /* 17/8 기준선 */
+  dash(g, x0, Y(2.125), x1, Y(2.125), SLT_A(.85), 1, [3, 3]);
+  txt(g, '17/8 = 2.125', x1, Y(2.125) - 4, '500 7.2px ' + MONO, INK_A(.55), 'right', '0.3px');
+  /* 손실 없는 선형 안내선 z = t/4096 (t ≤ 8,704) */
+  if (t0 < DROP_BEND) {
+    const ta = Math.max(0, t0), tb = Math.min(DROP_BEND, t1);
+    if (tb > ta) dash(g, X(ta), Y(ta / 4096), X(tb), Y(tb / 4096), BRZ_A(.28), 1, [1.5, 3]);
+  }
+  /* 꺾임 표시 */
+  if (DROP_BEND >= t0 && DROP_BEND <= t1) {
+    dash(g, X(DROP_BEND), yT, X(DROP_BEND), yB, BRZ_A(.4), 1, [2, 3]);
+    txt(g, '8,704 = 17/8 × 64²', X(DROP_BEND) + 4, yT + 8, '500 6.8px ' + MONO, BRZ_A(.8), 'left', '0.2px');
+  }
+  /* 궤적 */
+  const pts = DROP.pts;
+  if (pts.length > 1) {
+    g.save(); g.beginPath(); g.rect(x0, yT - 2, x1 - x0, yB - yT + 4); g.clip();
+    g.beginPath(); let started = false, lastX = x0, lastY = yB;
+    for (let i = 0; i < pts.length; i++) {
+      const tt = pts[i][0]; if (tt < t0) { lastX = X(tt); lastY = Y(pts[i][1]); continue; }
+      const px = X(tt), py = Y(pts[i][1]);
+      if (!started) { g.moveTo(lastX, lastY); g.lineTo(px, py); started = true; } else g.lineTo(px, py);
+      lastX = px; lastY = py;
+    }
+    g.strokeStyle = BRZ_A(.9); g.lineWidth = 1.3; g.stroke();
+    g.restore();
+    const lp = pts[pts.length - 1];
+    if (lp[0] >= t0) dot(g, X(lp[0]), Y(lp[1]), 2.4, crit ? BRONZE : INK);
+  }
+
+  /* 높이 분포 — 측정 막대 vs 17/8 확률 눈금 */
+  const hy1 = 712, hm = 44;
+  txt(g, '높이 분포 0 · 1 · 2 · 3 — 막대 = 측정 · 금색 선 = 0.07363 · 0.17390 · 0.30630 · 0.44610', 68, 650, '500 7.2px ' + MONO, INK_A(.42), 'left', '0.2px');
+  for (let i = 0; i < 4; i++) {
+    const cx = 68 + i * 96 + 48;
+    const val = DROP.hist[i] / DROP_N;
+    const hh = Math.max(0.6, (val / 0.5) * hm);
+    g.fillStyle = i === 3 ? INK_A(.8) : (i === 2 ? BRZ_A(.8) : INK_A(.32));
+    g.fillRect(cx - 22, hy1 - hh, 44, hh);
+    const ry = hy1 - (DROP_HEIGHTS_P[i] / 0.5) * hm;
+    line(g, cx - 28, ry, cx + 28, ry, BRZ_A(.92), 1.2);
+    txt(g, String(i), cx, hy1 + 12, '500 8px ' + MONO, INK_A(.5), 'center');
+    txt(g, (val * 100).toFixed(1) + '%', cx, hy1 - hh - 4, '500 7px ' + MONO, INK_A(.62), 'center', '0.2px');
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ACT II · AVALANCHE
+   ═════════════════════════════════════════════════════════════════ */
+function drawAvalanche(g) {
+  const d = DATA.act2[String(AV.L)], ref = AV_REF[AV.L];
+  const fit = avFit(), w = fit.w;
+  const isD = AV.fit === 'density';
+  chrome(g, 'II', 'AVALANCHE', 'L ' + AV.L + ' · FIT ' + (isD ? 'DENSITY' : 'CUMULATIVE') + ' · WINDOW ' + AV.win,
+    'THE SLOPE IS NOT IN THE PILE. IT IS IN THE WINDOW.');
+
+  /* 판 — 이 판의 눈사태가 상아로 번쩍인다 */
+  paintHeights(IMG.av, AV.z, AV.L, AV.flash, 0);
+  blit(g, IMG.av, 140, 56, 240, 240);
+  rect(g, 139.5, 55.5, 241, 241, INK_A(.14), 1);
+
+  /* 왼쪽 — 지금 창의 τ_s */
+  txt(g, 'τ_s · 지금 창', 26, 70, '500 7.8px ' + MONO, INK_A(.44), 'left', '1px');
+  txt(g, fit.tau === null ? '—' : fit.tau.toFixed(3), 26, 104, '400 28px ' + SERIF, fit.tau === null ? INK_A(.4) : BRONZE, 'left');
+  txt(g, isD ? 'P(s) 로그 빈 회귀' : 'N(≥s) 누적 회귀', 26, 120, '500 7px ' + MONO, INK_A(.44), 'left', '0.2px');
+  txt(g, fit.n + '점', 26, 136, '500 8.4px ' + MONO, INK_A(.7), 'left', '0.3px');
+  txt(g, '참조 ' + (isD ? ref.d.toFixed(3) : ref.c.toFixed(3)), 26, 154, '500 7.8px ' + MONO, BRZ_A(.9), 'left', '0.2px');
+  txt(g, '문헌 1.247–1.293', 26, 168, '500 7.4px ' + MONO, INK_A(.42), 'left', '0.2px');
+  txt(g, '크로이츠 1.07', 26, 182, '500 7.4px ' + MONO, INK_A(.42), 'left', '0.2px');
+
+  /* 오른쪽 — 창과 데이터 */
+  txt(g, 'WINDOW · 맞춤 구간', 494, 70, '500 7.8px ' + MONO, INK_A(.44), 'right', '1px');
+  txt(g, (isD ? '3.5 – ' : '2 – ') + fmtInt(w.hi), 494, 90, '500 10.6px ' + MONO, INK_A(.8), 'right', '0.2px');
+  txt(g, 'L = ' + AV.L + ' · ' + fmtInt(d.total) + ' 눈사태', 494, 108, '500 7.8px ' + MONO, INK_A(.54), 'right', '0.2px');
+  txt(g, '데이터 s_max ' + fmtInt(d.maxS), 494, 122, '500 7.8px ' + MONO, INK_A(.44), 'right', '0.2px');
+  txt(g, isD ? '기준 창 100 = [3.5, ' + fmtInt(Math.round(w.hiMax)) + ']' : '기준 창 0 = [2, ' + fmtInt(AV.L / 2) + ']', 494, 136, '500 7.4px ' + MONO, INK_A(.36), 'right', '0.2px');
+
+  /* 이 판의 살아 있는 기록 */
+  txt(g, '이 판 L=' + AV.L + ' · 알 ' + fmtInt(AV.grains) + ' · 눈사태 ' + fmtInt(AV.avCount) + ' · 최대 s ' + fmtInt(AV.maxS) + ' · ⟨z⟩ ' + avMeanZ().toFixed(3), 260, 310, '500 7.8px ' + MONO, INK_A(.44), 'center', '0.3px');
+
+  /* 로그-로그 패널 */
+  const px0 = 56, px1 = 470, pyT = 330, pyB = 624;
+  const xmaxLog = Math.log10(d.maxS) + 0.08;
+  const X = v => px0 + (v / xmaxLog) * (px1 - px0);
+  let ymin, ymax;
+  if (isD) {
+    let mn = 99, mx = -99;
+    for (let i = 0; i < d.xs.length; i++) if (d.cnt[i] > 0 && d.xs[i] >= 1) { const lp = Math.log10(d.P[i]); if (lp < mn) mn = lp; if (lp > mx) mx = lp; }
+    ymin = mn - 0.25; ymax = mx + 0.25;
+  } else {
+    const nge = AVC[AV.L]; let mn = 0;
+    for (let x = 1; x <= 512; x++) if (nge[x] > 0) mn = Math.log10(nge[x]);
+    let acc = 0;
+    for (let i = d.xs.length - 1; i >= 0; i--) { acc += d.cnt[i]; if (d.xs[i] > 512 && acc > 0) mn = Math.min(mn, Math.log10(acc / d.nz)); }
+    ymin = mn - 0.25; ymax = 0.06;
+  }
+  const Y = v => pyB - ((v - ymin) / (ymax - ymin)) * (pyB - pyT);
+  rect(g, px0, pyT, px1 - px0, pyB - pyT, INK_A(.12), 1);
+  /* decade 격자 */
+  for (let e = 0; e <= 4; e++) {
+    if (e > xmaxLog) break;
+    const xx = X(e);
+    line(g, xx, pyT, xx, pyB, INK_A(.06), 1);
+    txt(g, e === 0 ? '1' : fmtInt(Math.pow(10, e)), xx, pyB + 12, '500 6.8px ' + MONO, INK_A(.34), 'center', '0.2px');
+  }
+  for (let e = Math.ceil(ymin); e <= Math.floor(ymax); e++) {
+    const yy = Y(e);
+    line(g, px0, yy, px1, yy, INK_A(.055), 1);
+    txt(g, '10' + sup(e), px0 + 4, yy - 3, '500 6.6px ' + MONO, INK_A(.32), 'left', '0.2px');
+  }
+  /* 맞춤 창 띠 */
+  const wlo = X(Math.log10(w.lo)), whi = X(Math.min(Math.log10(w.hi), xmaxLog));
+  g.fillStyle = BRZ_A(.055); g.fillRect(wlo, pyT + 1, Math.max(1, whi - wlo), pyB - pyT - 1);
+  line(g, wlo, pyT, wlo, pyB, BRZ_A(.3), 1); line(g, whi, pyT, whi, pyB, BRZ_A(.3), 1);
+  txt(g, isD ? 'P(s) · 비율 2 로그 빈' : 'N(≥s) / N', px0 + 8, pyT + 14, '500 7.8px ' + MONO, INK_A(.52), 'left', '0.6px');
+  txt(g, 's', px1 - 6, pyB + 12, '500 8px ' + MONO, INK_A(.4), 'right');
+
+  /* 점 */
+  if (isD) {
+    for (let i = 0; i < d.xs.length; i++) {
+      if (d.cnt[i] <= 0) continue;
+      const lx = Math.log10(d.xs[i]), ly = Math.log10(d.P[i]);
+      if (lx > xmaxLog) continue;
+      const used = (d.xs[i] >= w.lo && d.xs[i] <= w.hi && d.cnt[i] >= 30);
+      g.fillStyle = used ? INK_A(.88) : INK_A(.26);
+      g.fillRect(X(lx) - 1.3, Y(ly) - 1.3, 2.6, 2.6);
+    }
+  } else {
+    const nge = AVC[AV.L], nz = d.nz;
+    const xhi = Math.min(512, Math.floor(w.hi));
+    for (let x = 1; x <= 512; x++) {
+      const f = nge[x]; if (f <= 0) continue;
+      const ly = Math.log10(f); if (ly < ymin) continue;
+      const used = (x >= w.lo && x <= xhi && f * nz >= 50);
+      g.fillStyle = used ? INK_A(.82) : INK_A(.24);
+      g.fillRect(X(Math.log10(x)) - .8, Y(ly) - .8, 1.6, 1.6);
+    }
+    let acc = 0;
+    for (let i = d.xs.length - 1; i >= 0; i--) {
+      acc += d.cnt[i];
+      if (d.xs[i] > 512) { const ly = Math.log10(acc / nz); g.fillStyle = INK_A(.24); g.fillRect(X(Math.log10(d.xs[i])) - .8, Y(ly) - .8, 1.6, 1.6); }
+      else break;
+    }
+  }
+  /* 맞춤 직선 */
+  if (fit.tau !== null && isFinite(fit.xlo)) {
+    const xa = Math.max(fit.xlo, Math.log10(w.lo)), xb = Math.min(fit.xhi, xmaxLog);
+    line(g, X(xa), Y(fit.intercept + fit.slope * xa), X(xb), Y(fit.intercept + fit.slope * xb), BRZ_A(.95), 1.6);
+  }
+
+  /* 아래 문장들 */
+  txt(g, '참조 (표본 평균) — 밀도 1.074 · 1.080 · 1.065 · 1.085 · 1.084  (L 15·25·31·45·63)', 40, 656, '500 7.6px ' + MONO, INK_A(.5), 'left', '0.2px');
+  txt(g, '누적 1.321 · 1.265 · 1.248 · 1.228 · 1.213 — 같은 데이터에서 추정기 둘이 0.2만큼 벌어진다', 40, 672, '500 7.6px ' + MONO, INK_A(.42), 'left', '0.2px');
+  if (AV.liveDrops > 0) txt(g, 'RUN ×1000 누적 — ' + fmtInt(AV.liveDrops) + '알 · 눈사태 ' + fmtInt(AV.liveAns) + '회 · 최대 s ' + fmtInt(AV.liveMax) + ' · ⟨s⟩ ' + (AV.liveAns ? (AV.liveSum / AV.liveAns).toFixed(1) : '—'), 40, 688, '500 7.6px ' + MONO, BRZ_A(.8), 'left', '0.2px');
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ACT III · GROUP
+   ═════════════════════════════════════════════════════════════════ */
+function drawGroup(g) {
+  const st = groupStats();
+  chrome(g, 'III', 'GROUP', 'e = (6 − (6)° )°  ·  ' + (GROUP.recurrent ? 'RECURRENT' : 'NOT RECURRENT'), 'ONE OF THEM ADDS NOTHING.');
+
+  /* 항등원 네 크기 — 같은 114 px */
+  const sq = [[8, 20], [16, 142], [32, 264], [64, 386]];
+  for (let a = 0; a < 4; a++) {
+    const L = sq[a][0], x = sq[a][1];
+    blit(g, IMG['e' + L], x, 56, 114, 114);
+    rect(g, x - .5, 55.5, 115, 115, INK_A(.28), 1);
+    txt(g, 'e(' + L + ')', x, 186, '400 11px ' + SERIF, INK_A(.86), 'left', '0.4px');
+    txt(g, fmtInt(GRP_COUNTS[L]) + '알 · ' + GRP_DENS[L], x, 199, '500 6.9px ' + MONO, INK_A(.44), 'left', '0.1px');
+  }
+
+  /* 지금 판 */
+  paintHeights(IMG.grp, GROUP.z, 64, GROUP.flash, GROUP.flashAll);
+  blit(g, IMG.grp, 100, 212, 320, 320);
+  rect(g, 99.5, 211.5, 321, 321, INK_A(.14), 1);
+
+  txt(g, '지금 판 64×64 · 알 ' + fmtInt(st.sum) + ' · 밀도 ' + st.mean.toFixed(4), 40, 550, '500 8.4px ' + MONO, INK_A(.72), 'left', '0.3px');
+  txt(g, '높이 0·1·2·3 — ' + fmtInt(st.h[0]) + ' · ' + fmtInt(st.h[1]) + ' · ' + fmtInt(st.h[2]) + ' · ' + fmtInt(st.h[3]), 40, 565, '500 7.8px ' + MONO, INK_A(.46), 'left', '0.2px');
+  txt(g, '⊕ e 확인 ' + GROUP.checks + '회 · 마지막 변화 ' + (GROUP.lastChanged < 0 ? '—' : GROUP.lastChanged + '칸') + ' · 토플 ' + fmtInt(GROUP.lastTopples), 40, 581, '500 8.2px ' + MONO, GROUP.lastChanged === 0 ? BRZ_A(.95) : INK_A(.66), 'left', '0.2px');
+  txt(g, 'burning test — ' + (GROUP.recurrent ? '모든 칸이 탄다 · 순환 구성 ✓' : '못 타는 칸이 남는다 · 과도 구성 ✗') + ' (t* ' + GROUP.burnT + ')', 40, 597, '500 7.8px ' + MONO, GROUP.recurrent ? INK_A(.52) : BRZ_A(.9), 'left', '0.2px');
+
+  txt(g, 'e(64) — 알 9,320 · 밀도 2.2754 · 높이 396 · 152 · 1,476 · 2,072', 40, 618, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+  txt(g, '상자 세기 차원 1.752 (L=128) · 1.763 (L=256) · 중앙 전각 53칸 · 107칸', 40, 633, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+  txt(g, 'det Δ = 신장 나무 수 — 192 · 100,352 · 557,568,000 · 32,565,539,635,200 (L=2..5)', 40, 648, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+  txt(g, 'A307652 — 8 · 12 · 40 · 52 · 72 · 88 · 136 · 160 · 216 · 544 · 2,288', 40, 663, '500 7.4px ' + MONO, INK_A(.4), 'left', '0.2px');
+
+  if (GROUP.lastBreak) {
+    const b = GROUP.lastBreak, i = (b.k / 64) | 0, j = b.k % 64;
+    txt(g, 'BREAK — 칸 (' + i + ', ' + j + ') ' + b.from + ' → ' + b.to + (GROUP.recurrent ? ' · 다시 순환 구성' : ' · 순환 구성이 아니다 — 이제 ⊕ e는 판을 바꾼다'), 40, 686, '500 7.8px ' + MONO, BRZ_A(.9), 'left', '0.2px');
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ACT IV · BURN
+   ═════════════════════════════════════════════════════════════════ */
+const BURN_BANDS = [[58, 42, 29], [90, 66, 40], [122, 86, 52], [165, 124, 80], [190, 150, 104], [212, 178, 138], [232, 212, 184], [243, 236, 221]];
+function paintBurn(im, L, d, tmax, reveal) {
+  const data = im.img.data, N = L * L;
+  for (let k = 0; k < N; k++) {
+    const t = d[k], o = k * 4;
+    let p;
+    if (t === 0 || t > reveal) p = [18, 16, 14];
+    else {
+      let b = Math.floor(((t - 1) / Math.max(1, tmax)) * 8); if (b > 7) b = 7; if (b < 0) b = 0;
+      p = BURN_BANDS[b];
+    }
+    data[o] = p[0]; data[o + 1] = p[1]; data[o + 2] = p[2]; data[o + 3] = 255;
+  }
+  im.g.putImageData(im.img, 0, 0);
+}
+
+function burnFitLine() {
+  const L = BURN.L, torus = BURN.geom === 'torus', tmax = BURN.tmax, N = BURN.N;
+  const lo = 4, hi = torus ? Math.max(lo + 3, tmax * 0.35) : tmax * 0.5;
+  const xs = [], ys = [];
+  for (let t = lo; t <= hi && t <= tmax; t++) if (N[t] > 0) { xs.push(Math.log10(t)); ys.push(Math.log10(N[t])); }
+  if (xs.length < 4) return { slope: NaN, intercept: NaN, xlo: NaN, xhi: NaN, n: xs.length };
+  const r = ols(xs, ys);
+  return { slope: r.slope, intercept: r.intercept, xlo: xs[0], xhi: xs[xs.length - 1], n: xs.length };
+}
+
+function drawBurn(g) {
+  const L = BURN.L, torus = BURN.geom === 'torus';
+  const right = (torus ? 'TORUS' : 'OPEN') + ' · L ' + L + ' · t ' + Math.round(BURN.reveal) + ' / ' + BURN.tmax;
+  chrome(g, 'IV', 'BURN', right, 'CHANGE THE EDGE, CHANGE THE EXPONENT.');
+
+  paintBurn(IMG.burn, L, BURN.d, BURN.tmax, BURN.reveal);
+  blit(g, IMG.burn, 60, 56, 400, 400);
+  rect(g, 59.5, 55.5, 401, 401, INK_A(.16), 1);
+  /* 싱크 표시 */
+  const cs = 400 / L;
+  if (torus) {
+    ring(g, 60 + (BURN.sinkJ + .5) * cs, 56 + (BURN.sinkI + .5) * cs, Math.max(4, cs * .7), BRZ_A(.95), 1.2);
+  }
+
+  /* N(t) 로그-로그 */
+  const px0 = 60, px1 = 460, pyT = 482, pyB = 622;
+  const N = BURN.N, tmax = BURN.tmax;
+  const xmaxLog = Math.log10(Math.max(2, tmax)) + 0.06;
+  const xminLog = 0;
+  let ymin = 0;
+  for (let t = 1; t <= tmax; t++) if (N[t] > 0) ymin = Math.min(ymin, Math.log10(N[t]));
+  ymin -= 0.25; const ymax = 0.06;
+  const X = v => px0 + ((v - xminLog) / (xmaxLog - xminLog)) * (px1 - px0);
+  const Y = v => pyB - ((v - ymin) / (ymax - ymin)) * (pyB - pyT);
+  rect(g, px0, pyT, px1 - px0, pyB - pyT, INK_A(.12), 1);
+  for (let e = 0; e <= 4; e++) {
+    if (e > xmaxLog) break;
+    line(g, X(e), pyT, X(e), pyB, INK_A(.06), 1);
+    txt(g, e === 0 ? '1' : fmtInt(Math.pow(10, e)), X(e), pyB + 11, '500 6.8px ' + MONO, INK_A(.34), 'center');
+  }
+  for (let e = Math.ceil(ymin); e <= 0; e++) {
+    line(g, px0, Y(e), px1, Y(e), INK_A(.055), 1);
+    txt(g, '10' + sup(e), px0 + 4, Y(e) - 3, '500 6.6px ' + MONO, INK_A(.32), 'left');
+  }
+  txt(g, 'N(t) · t까지 탄 자리 수 (비율)', px0 + 8, pyT + 13, '500 7.8px ' + MONO, INK_A(.52), 'left', '0.5px');
+  /* 점 */
+  for (let t = 1; t <= tmax; t++) {
+    const n = N[t]; if (n <= 0) continue;
+    const ly = Math.log10(n); if (ly < ymin) continue;
+    const inFit = t >= 4 && t <= (torus ? Math.max(7, tmax * 0.35) : tmax * 0.5);
+    g.fillStyle = inFit ? INK_A(.82) : INK_A(.38);
+    g.fillRect(X(Math.log10(t)) - .9, Y(ly) - .9, 1.8, 1.8);
+  }
+  const fl = burnFitLine();
+  if (isFinite(fl.slope)) {
+    line(g, X(fl.xlo), Y(fl.intercept + fl.slope * fl.xlo), X(fl.xhi), Y(fl.intercept + fl.slope * fl.xhi), BRZ_A(.95), 1.6);
+  }
+
+  /* 아래 문장들 */
+  const aTxt = BURN.a === null || !isFinite(BURN.a) ? '—' : BURN.a.toFixed(3);
+  txt(g, 'a = ' + aTxt, 40, 654, '400 21px ' + SERIF, BRONZE, 'left');
+  const wa = g.measureText('a = ' + aTxt).width;
+  txt(g, 't* ' + BURN.tmax + ' · t*/L^1.25 ' + BURN.col.toFixed(3) + ' · ' + (BURN.complete ? '모든 칸이 탔다 ✓' : '못 탄 칸 ' + (L * L - BURN.burnt) + '개'), 40 + wa + 14, 654, '500 8px ' + MONO, INK_A(.62), 'left', '0.3px');
+  txt(g, '이 지도 하나 — 실제로 쌓은 순환 구성 · 브라우저에서 다시 불을 붙인 값', 40, 670, '500 7.2px ' + MONO, INK_A(.36), 'left', '0.2px');
+  txt(g, '참조 (표본 평균) TORUS — L33 1.432 · L65 1.465 · L129 1.540 · 문헌 1.595 ± 0.020', 40, 688, '500 7.6px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  txt(g, 'OPEN — L31 0.663 · L63 0.684 · t* ~ L^1.271 (torus) · L^1.297 (open)', 40, 704, '500 7.6px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  txt(g, '같은 규칙, 같은 순환 구성, 다른 기하 — 다른 지수.', 40, 720, '500 7.4px ' + MONO, INK_A(.42), 'left', '0.2px');
+}
+
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════ */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null;
+  let lastDrop = 0, lastDrone = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, glideTo, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.04);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  /* DROP — 떨어지는 알 하나: 110 · 2^(z/4) Hz (110.0 · 130.8 · 155.6 · 185.0) · 초당 ~14회로 제한 */
+  function dropTone(v) {
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (now - lastDrop < 70) return; lastDrop = now;
+    tone(110 * Math.pow(2, clamp(v, 0, 4) / 4), 0.085, 0.05, 'sine');
+  }
+  /* DROP — 무너짐이 클수록 낮은 드론이 올라온다 */
+  function dropDrone(s) {
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (now - lastDrone < 220) return; lastDrone = now;
+    const f = 55 * Math.pow(2, Math.min(2.5, Math.log2(1 + s) / 5));
+    tone(f, 0.42, 0.05, 'sine', f * 1.4, 0);
+    tone(f * 2.003, 0.22, 0.018, 'sine', f * 2.6, 0);
+  }
+  /* AVALANCHE — 눈사태마다 클릭 한 번: s → 110 · 2^(log2 s / 6) Hz */
+  function avClick(s) {
+    const f = 110 * Math.pow(2, Math.min(4, Math.log2(Math.max(1, s)) / 6));
+    tone(f, 0.06, 0.055, 'triangle');
+  }
+  /* GROUP — ⊕ e: 여섯 음의 화음이 울렸다가 정확히 원래 화음으로 돌아온다 */
+  const E_CHORD = [220.00, 277.18, 329.63, 440.00, 554.37, 659.25];
+  function eChord(ok) {
+    for (let i = 0; i < 6; i++) tone(E_CHORD[i], 0.20, 0.035, 'sine', null, i * 0.012);
+    /* 한 음씩 반음 어긋났다가 */
+    for (let i = 0; i < 6; i++) tone(E_CHORD[i] * Math.pow(2, 1 / 12), 0.16, 0.026, 'sine', null, 0.22 + i * 0.012);
+    /* 원래 화음으로 정확히 돌아온다 */
+    for (let i = 0; i < 6; i++) tone(E_CHORD[i], 0.42, 0.035, 'sine', null, 0.44 + i * 0.012);
+  }
+  /* BURN — 한 층 오를 때마다 반음씩 */
+  function burnLayer(t) {
+    const f = 220 * Math.pow(2, clamp(t % 24, 0, 24) / 12);
+    tone(f, 0.09, 0.045, 'sine');
+  }
+  function burnEnd(torus) {
+    if (torus) { tone(98, 1.10, 0.16, 'sine'); tone(98 * 2.003, 0.60, 0.05, 'sine'); tone(49, 1.30, 0.07, 'sine'); }
+    else {
+      /* 네 방향에서 화음 */
+      tone(196, 0.9, 0.06, 'sine', null, 0); tone(246.94, 0.9, 0.06, 'sine', null, 0.06);
+      tone(293.66, 0.9, 0.06, 'sine', null, 0.12); tone(392, 0.9, 0.06, 'sine', null, 0.18);
+    }
+  }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, dropTone: dropTone, dropDrone: dropDrone, avClick: avClick,
+    eChord: eChord, burnLayer: burnLayer, burnEnd: burnEnd, tone: tone,
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const $ = id => document.getElementById(id);
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['drop', 'avalanche', 'group', 'burn'];
+let ACT = 'drop';
+
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+
+function dropBoardSum() { let s = 0; for (let i = 0; i < DROP_N; i++) s += DROP.z[i]; return s; }
+
+function roDrop() {
+  const bs = dropBoardSum(), mz = bs / DROP_N, crit = dropIsCrit(), h = DROP.hist;
+  let s = '';
+  s += row('⟨z⟩ · 평균 높이', mz.toFixed(4), crit ? 'hi' : '');
+  s += row('⟨z⟩ / 2.125', (mz / 2.125).toFixed(3));
+  s += row('판 위의 알 = 판의 총합', fmtInt(bs));
+  s += row('떨어뜨린 알', fmtInt(DROP.drops));
+  s += row('소산 — 떨어뜨림 − 판', fmtInt(DROP.drops - bs));
+  s += row('높이 0·1·2·3', fmtInt(h[0]) + ' · ' + fmtInt(h[1]) + ' · ' + fmtInt(h[2]) + ' · ' + fmtInt(h[3]));
+  s += row('눈사태 수', fmtInt(DROP.avCount));
+  s += row('마지막 s · 최대 s', fmtInt(DROP.lastS) + ' · ' + fmtInt(DROP.maxS));
+  s += row('상태', crit ? 'CRITICAL · 2.10 ± 0.02' : (DROP.running ? '쌓는 중' : '일시정지'), crit ? 'hi' : '');
+  s += row('DROP RATE', DROP.rate + ' 알/초');
+  s += row('기준 — 17/8 · 내 L=63 측정', '2.125 · 2.10294', 'lo');
+  return s;
+}
+
+function roAv() {
+  const d = DATA.act2[String(AV.L)], ref = AV_REF[AV.L], fit = avFit(), isD = AV.fit === 'density';
+  const w = fit.w;
+  let s = '';
+  s += row('FIT · 추정기', isD ? 'DENSITY — P(s) 로그 빈' : 'CUMULATIVE — N(≥s)');
+  s += row('WINDOW · 맞춤 구간', '[' + (isD ? '3.5' : '2') + ', ' + (w.hi >= 100 ? fmtInt(Math.round(w.hi)) : w.hi.toFixed(1)) + ']');
+  s += row('τ_s · 지금 창', fit.tau === null ? '— (점이 모자란다)' : fit.tau.toFixed(4), fit.tau === null ? '' : 'hi');
+  s += row('맞춤 점 수', String(fit.n));
+  s += row('참조 — 기준 창에서', isD ? ref.d.toFixed(3) + ' (' + ref.n1 + '빈)' : ref.c.toFixed(3) + ' (' + ref.n3 + '점)', 'hi');
+  s += row('L · 데이터', 'L ' + AV.L + ' · ' + fmtInt(d.total) + ' 눈사태 · s_max ' + fmtInt(d.maxS));
+  s += row('문헌 외삽 1.247–1.293', '크로이츠 1996 · 1.07', 'lo');
+  s += row('이 판 — 알 · ⟨z⟩', fmtInt(AV.grains) + ' · ' + avMeanZ().toFixed(4));
+  s += row('이 판 — 눈사태 · 최대 s', fmtInt(AV.avCount) + ' · ' + fmtInt(AV.maxS));
+  if (AV.liveDrops > 0) s += row('RUN ×1000 누적', fmtInt(AV.liveDrops) + '알 · ' + fmtInt(AV.liveAns) + '회 · 최대 ' + fmtInt(AV.liveMax) + ' · ⟨s⟩ ' + (AV.liveAns ? (AV.liveSum / AV.liveAns).toFixed(1) : '—'));
+  s += rowStack('표 — 밀도 (L 15·25·31·45·63)', '1.074 · 1.080 · 1.065 · 1.085 · 1.084', 'lo');
+  s += rowStack('표 — 누적 (L 15·25·31·45·63)', '1.321 · 1.265 · 1.248 · 1.228 · 1.213', 'lo');
+  return s;
+}
+
+function roGroup() {
+  const st = groupStats();
+  let s = '';
+  s += row('지금 판 — 알 · 밀도', fmtInt(st.sum) + ' · ' + st.mean.toFixed(4));
+  s += row('높이 0·1·2·3', fmtInt(st.h[0]) + ' · ' + fmtInt(st.h[1]) + ' · ' + fmtInt(st.h[2]) + ' · ' + fmtInt(st.h[3]));
+  s += row('순환 구성 (burning test)', GROUP.recurrent ? '✓ 모든 칸이 탄다 (t* ' + GROUP.burnT + ')' : '✗ 못 타는 칸이 남는다', 'hi');
+  s += row('⊕ e 확인 횟수', String(GROUP.checks));
+  s += row('마지막 변화 칸', GROUP.lastChanged < 0 ? '—' : GROUP.lastChanged + '칸', GROUP.lastChanged === 0 ? 'hi' : '');
+  s += row('마지막 토플 · 무너진 칸', fmtInt(GROUP.lastTopples) + ' · ' + fmtInt(GROUP.lastArea));
+  if (GROUP.lastBreak) s += row('BREAK 칸 (' + ((GROUP.lastBreak.k / 64) | 0) + ', ' + (GROUP.lastBreak.k % 64) + ')', GROUP.lastBreak.from + ' → ' + GROUP.lastBreak.to);
+  s += row('e(64) — 알 · 밀도', '9,320 · 2.2754');
+  s += row('e(8) · e(16) · e(32) · e(64)', '136 · 544 · 2,288 · 9,320');
+  s += rowStack('det Δ = 신장 나무 수 (L=2..5)', '192 · 100,352 · 557,568,000 · 32,565,539,635,200', 'lo');
+  s += row('3-영역 경계 상자 차원', '1.752 (L=128) · 1.763 (L=256)', 'lo');
+  s += rowStack('A307652 — 알 수', '8 · 12 · 40 · 52 · 72 · 88 · 136 · 160 · 216 · 544 · 2,288', 'lo');
+  return s;
+}
+
+function roBurn() {
+  const L = BURN.L, geom = BURN.geom, ref = BURN_REF[geom][L];
+  let s = '';
+  s += row('GEOMETRY · L', (geom === 'torus' ? 'TORUS — 원환면 − 싱크 한 점' : 'OPEN — 네 변이 싱크') + ' · L ' + L);
+  s += row('t* — 이 지도', String(BURN.tmax));
+  s += row('a — 이 지도 (N(t) ~ t^a)', BURN.a === null || !isFinite(BURN.a) ? '—' : BURN.a.toExponential ? BURN.a.toFixed(4) : String(BURN.a), 'hi');
+  s += row('t* / L^1.25', BURN.col.toFixed(3));
+  s += row('완전 연소', fmtInt(BURN.burnt) + ' / ' + fmtInt(L * L) + (BURN.complete ? ' ✓' : ' — 못 탄 칸 ' + (L * L - BURN.burnt)));
+  s += row('참조 — 이 L의 표본 평균', 'a ' + ref.a.toFixed(3) + ' · t* ' + ref.t.toFixed(1) + ' (' + ref.n + '표본)');
+  if (geom === 'torus') s += row('문헌 (마줌다르–다르 1992)', 'a 1.595 ± 0.020 · z 1.254 ± 0.016');
+  s += row('원환면 a — L 33·65·129', '1.432 · 1.465 · 1.540', geom === 'torus' ? 'hi' : 'lo');
+  s += row('열린 경계 a — L 31·63', '0.663 · 0.684', geom === 'open' ? 'hi' : 'lo');
+  s += row('t* ~ L^z', '1.271 (torus) · 1.297 (open)', 'lo');
+  s += row('싱크', geom === 'torus' ? '(' + BURN.sinkI + ', ' + BURN.sinkJ + ') — 지도를 눌러 옮긴다' : '네 변');
+  s += row('PLAY', BURN.playing ? 'playing · t ' + Math.round(BURN.reveal) : 't ' + Math.round(BURN.reveal) + ' / ' + BURN.tmax);
+  return s;
+}
+
+function refreshReadout() {
+  if (ACT === 'drop') { const el = $('roDrop'); if (el) el.innerHTML = roDrop(); }
+  else if (ACT === 'avalanche') { const el = $('roAv'); if (el) el.innerHTML = roAv(); }
+  else if (ACT === 'group') { const el = $('roGroup'); if (el) el.innerHTML = roGroup(); }
+  else { const el = $('roBurn'); if (el) el.innerHTML = roBurn(); }
+}
+
+function refresh() {
+  const or = $('outRate'), rr = $('rgRate');
+  if (or) or.textContent = String(DROP.rate);
+  if (rr) rr.value = String(DROP.rate);
+  const dw = $('outWin'), rw = $('rgWin');
+  if (dw) dw.textContent = String(AV.win);
+  if (rw) rw.value = String(AV.win);
+  const lw = $('labWin');
+  if (lw) { const w = avWindowInfo(); lw.textContent = (AV.fit === 'density' ? '3.5 – ' : '2 – ') + (w.hi >= 100 ? fmtInt(Math.round(w.hi)) : w.hi.toFixed(1)); }
+  const bp = $('btnDropPlay'); if (bp) { bp.textContent = DROP.running ? 'PAUSE' : 'RESUME'; bp.setAttribute('aria-pressed', DROP.running ? 'true' : 'false'); }
+  const bb = $('btnBurnPlay'); if (bb) { bb.textContent = BURN.playing ? 'PAUSE' : 'PLAY'; bb.setAttribute('aria-pressed', BURN.playing ? 'true' : 'false'); }
+  document.querySelectorAll('[data-act="av:fit"]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-fit') === AV.fit ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="av:L"]').forEach(b => b.setAttribute('aria-pressed', (+b.getAttribute('data-L')) === AV.L ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="burn:geom"]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-geom') === BURN.geom ? 'true' : 'false'));
+  document.querySelectorAll('[data-act="burn:L"]').forEach(b => b.setAttribute('aria-pressed', (+b.getAttribute('data-L')) === BURN.L ? 'true' : 'false'));
+  const st = $('segBurnT'), so = $('segBurnO');
+  if (st) st.hidden = BURN.geom !== 'torus';
+  if (so) so.hidden = BURN.geom !== 'open';
+  refreshReadout();
+  dirty = true;
+}
+
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 애니메이션 ═══════════ */
+let dropUiTick = 0;
+function animate(dt) {
+  if (ACT === 'drop') {
+    if (DROP.running) {
+      DROP.acc += dt * DROP.rate;
+      let n = Math.floor(DROP.acc); DROP.acc -= n;
+      if (n > 120) n = 120;
+      for (let i = 0; i < n; i++) dropAt((DROP.rng() * DROP_N) | 0);
+      dirty = true;
+      dropUiTick++;
+      if (dropUiTick % 8 === 0) refreshReadout();
+    }
+  } else if (ACT === 'avalanche') {
+    let any = false;
+    for (let k = 0; k < AV.N; k++) if (AV.flash[k] > 0) { AV.flash[k] = Math.max(0, AV.flash[k] - dt * 2.4); any = true; }
+    if (any) dirty = true;
+  } else if (ACT === 'group') {
+    let any = false;
+    for (let k = 0; k < GRP_N; k++) if (GROUP.flash[k] > 0) { GROUP.flash[k] = Math.max(0, GROUP.flash[k] - dt * 2.2); any = true; }
+    if (GROUP.flashAll > 0) { GROUP.flashAll = Math.max(0, GROUP.flashAll - dt * 1.8); any = true; }
+    if (any) dirty = true;
+  } else if (ACT === 'burn') {
+    if (BURN.playing) {
+      BURN.reveal = Math.min(BURN.tmax, BURN.reveal + dt * (BURN.tmax / BURN.playDur));
+      const lay = Math.floor(BURN.reveal);
+      if (lay !== BURN.lastLayer) { BURN.lastLayer = lay; if (AUDIO.isOn()) AUDIO.burnLayer(lay); }
+      dirty = true;
+      if (BURN.reveal >= BURN.tmax) {
+        BURN.playing = false;
+        if (AUDIO.isOn()) AUDIO.burnEnd(BURN.geom === 'torus');
+        refreshReadout();
+      }
+    }
+  }
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'drop:play') { DROP.running = !DROP.running; refresh(); }
+  else if (a === 'drop:reset') { dropReset(); DROP.running = true; refresh(); }
+  else if (a === 'av:fit') { AV.fit = btn.getAttribute('data-fit'); avResetWindow(); refresh(); }
+  else if (a === 'av:L') {
+    const L = +btn.getAttribute('data-L');
+    if (L !== AV.L) { avInitBoard(L); IMG.av = mkImg(L); refresh(); }
+  } else if (a === 'av:run') { avRun1000(); refresh(); }
+  else if (a === 'av:reset') { avInitBoard(AV.L); refresh(); }
+  else if (a === 'group:add') { groupAddE(); refresh(); }
+  else if (a === 'group:break') { groupBreak(); refresh(); }
+  else if (a === 'group:reset') { groupReset(); refresh(); }
+  else if (a === 'burn:geom') {
+    const g = btn.getAttribute('data-geom');
+    if (g !== BURN.geom) { burnLoad(g, BURN_LS[g][0]); IMG.burn = mkImg(BURN.L); refresh(); }
+  } else if (a === 'burn:L') {
+    const L = +btn.getAttribute('data-L');
+    if (L !== BURN.L || btn.getAttribute('data-geom') !== BURN.geom) { burnLoad(BURN.geom, L); IMG.burn = mkImg(L); refresh(); }
+  } else if (a === 'burn:reburnt') { burnReburn(); refresh(); }
+  else if (a === 'burn:play') {
+    if (BURN.playing) BURN.playing = false;
+    else { BURN.reveal = 0; BURN.lastLayer = 0; BURN.playing = true; }
+    refresh();
+  }
+});
+$('rgRate').addEventListener('input', ev => {
+  DROP.rate = clamp(Math.round(+ev.target.value), 4, 480);
+  $('outRate').textContent = String(DROP.rate);
+  dirty = true;
+});
+$('rgWin').addEventListener('input', ev => {
+  AV.win = clamp(Math.round(+ev.target.value), 0, 100);
+  refresh();
+});
+$('tabs').addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+
+/* ═══════════ 크기 · 포인터 · 루프 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.52, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+cv.addEventListener('pointerdown', ev => {
+  const p = evToPlate(ev); let ok = false;
+  if (ACT === 'drop') {
+    const j = Math.floor((p.x - 68) / 6), i = Math.floor((p.y - 100) / 6);
+    if (i >= 0 && i < 64 && j >= 0 && j < 64) { dropAt(i * 64 + j); ok = true; }
+  } else if (ACT === 'avalanche') {
+    const cs = 240 / AV.L;
+    const j = Math.floor((p.x - 140) / cs), i = Math.floor((p.y - 56) / cs);
+    if (i >= 0 && i < AV.L && j >= 0 && j < AV.L) { avDrop(i * AV.L + j); ok = true; }
+  } else if (ACT === 'burn' && BURN.geom === 'torus') {
+    const cs = 400 / BURN.L;
+    const j = Math.floor((p.x - 60) / cs), i = Math.floor((p.y - 56) / cs);
+    if (i >= 0 && i < BURN.L && j >= 0 && j < BURN.L) { burnSetSink(i, j); ok = true; }
+  }
+  if (ok) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+$('btnSound').addEventListener('click', () => { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0, dropUiRefresh = 0;
+function frame(t) {
+  const dt = Math.min(0.06, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+
+function draw() {
+  const g = ctx;
+  if (ACT === 'drop') drawDrop(g);
+  else if (ACT === 'avalanche') drawAvalanche(g);
+  else if (ACT === 'group') drawGroup(g);
+  else drawBurn(g);
+}
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(t => { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  dropReset();
+  avInitBoard(15); IMG.av = mkImg(15);
+  groupReset();
+  burnLoad('torus', 33); IMG.burn = mkImg(33);
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+
+/* ═══════════ 검증용 API (window.__G68) ═══════════ */
+function chkDrop(total) {
+  const N = 4096, z = new Uint8Array(N), rng = makeRng(20261231), stamp = new Uint32Array(N);
+  let sid = 0, critAt = -1, at4096 = null, at8704 = null;
+  const pts = [], totalN = total || 10000;
+  for (let t = 1; t <= totalN; t++) {
+    sid++; addTopple(z, 64, (rng() * N) | 0, stamp, sid, null);
+    if (t % 64 === 0) {
+      let s = 0; for (let i = 0; i < N; i++) s += z[i];
+      const mz = s / N;
+      if (critAt < 0 && Math.abs(mz - 2.10) <= 0.02) critAt = t;
+      if (t === 4096) at4096 = +mz.toFixed(4);
+      if (t === 8704) at8704 = +mz.toFixed(4);
+      if (t % 512 === 0) pts.push([t, +mz.toFixed(4)]);
+    }
+  }
+  let s = 0; const h = [0, 0, 0, 0];
+  for (let i = 0; i < N; i++) { s += z[i]; h[z[i]]++; }
+  return { n: totalN, meanZ: +(s / N).toFixed(4), hist: h, critAt: critAt, at4096: at4096, at8704: at8704, pts: pts };
+}
+
+function chkAvTable() {
+  const saved = { L: AV.L, fit: AV.fit, win: AV.win };
+  const out = {};
+  for (let i = 0; i < AV_LS.length; i++) {
+    const L = AV_LS[i]; AV.L = L;
+    AV.fit = 'density'; AV.win = 100; const d = avFit();
+    AV.win = 0; const dn = avFit();
+    AV.fit = 'cum'; AV.win = 0; const c = avFit();
+    AV.win = 100; const cw = avFit();
+    out[L] = { d_ref: d.tau === null ? null : +d.tau.toFixed(3), d_n: d.n, d_narrow: dn.tau === null ? null : +dn.tau.toFixed(3), c_ref: c.tau === null ? null : +c.tau.toFixed(3), c_n: c.n, c_wide: cw.tau === null ? null : +cw.tau.toFixed(3) };
+  }
+  AV.L = saved.L; AV.fit = saved.fit; AV.win = saved.win;
+  return out;
+}
+
+function chkAvSweep(L, fit) {
+  const saved = { L: AV.L, fit: AV.fit, win: AV.win };
+  AV.L = L; AV.fit = fit;
+  const out = [];
+  for (let w = 0; w <= 100; w += 20) { AV.win = w; const f = avFit(); out.push({ win: w, hi: +f.w.hi.toFixed(1), tau: f.tau === null ? null : +f.tau.toFixed(3), n: f.n }); }
+  AV.L = saved.L; AV.fit = saved.fit; AV.win = saved.win;
+  return out;
+}
+
+function chkGroup() {
+  const out = {};
+  out.eCounts = {};
+  const ls = [8, 16, 32, 64];
+  for (let a = 0; a < 4; a++) { const L = ls[a], arr = GRP_E[L]; let s = 0; for (let i = 0; i < arr.length; i++) s += arr[i]; out.eCounts[L] = s; }
+  /* e ⊕ e = e */
+  const ze = GRP_E[64].slice(); stabilizeOpen(ze, 64, null, 0);
+  let dE = 0; for (let i = 0; i < GRP_N; i++) if (ze[i] !== GRP_E[64][i]) dE++;
+  out.ePlusE_changed = dE;
+  /* e ⊕ c = c */
+  const zc = GROUP.base.slice(); for (let i = 0; i < GRP_N; i++) zc[i] += GRP_E[64][i];
+  const r = stabilizeOpen(zc, 64, null, 0);
+  let dC = 0; for (let i = 0; i < GRP_N; i++) if (zc[i] !== GROUP.base[i]) dC++;
+  out.ePlusC_changed = dC; out.ePlusC_topples = r.s;
+  /* break one cell (lower to 0 until the burning test fails) then e ⊕ c' */
+  let bk = -1, zb = null;
+  for (let k = 0; k < GRP_N && bk < 0; k++) {
+    if (GROUP.base[k] === 0) continue;
+    const zt = GROUP.base.slice(); zt[k] = 0;
+    if (!burnOpen(zt, 64).complete) { bk = k; zb = zt; }
+  }
+  const zb2 = zb.slice(); for (let i = 0; i < GRP_N; i++) zb2[i] += GRP_E[64][i];
+  const rb = stabilizeOpen(zb2, 64, null, 0);
+  let dB = 0; for (let i = 0; i < GRP_N; i++) if (zb2[i] !== zb[i]) dB++;
+  out.breakCell = bk; out.break_changed = dB; out.break_topples = rb.s;
+  out.recurrent_base = burnOpen(GROUP.base, 64).complete;
+  out.recurrent_broken = burnOpen(zb, 64).complete;
+  out.checks = GROUP.checks; out.lastChanged = GROUP.lastChanged;
+  return out;
+}
+
+function chkBurn() {
+  const out = { torus: {}, open: {} };
+  const geoms = ['torus', 'open'];
+  for (let g = 0; g < 2; g++) {
+    const geom = geoms[g];
+    for (let li = 0; li < BURN_LS[geom].length; li++) {
+      const L = BURN_LS[geom][li], rec = DATA.act4[geom][String(L)];
+      const cfg = strToU8(rec.cfg);
+      const r = geom === 'torus' ? burnTorus(cfg, L, 0, 0) : burnOpen(cfg, L);
+      const N = burnCurve(r.d, L, geom === 'torus', r.tmax);
+      const a = burnFitA(N, r.tmax, geom === 'torus');
+      out[geom][L] = { tmax: r.tmax, a: a === null ? null : +a.toFixed(3), col: +(r.tmax / Math.pow(L, 1.25)).toFixed(3), complete: r.complete, refA: rec.ref_a, refT: rec.ref_t };
+    }
+  }
+  return out;
+}
+
+window.__G68 = {
+  setAct: setAct,
+  getState: function () {
+    const fit = avFit(), st = groupStats(), w = fit.w;
+    return {
+      act: ACT,
+      drop: { drops: DROP.drops, sumZ: DROP.sumZ, boardSum: dropBoardSum(), meanZ: +(dropBoardSum() / DROP_N).toFixed(4), crit: dropIsCrit(), avCount: DROP.avCount, lastS: DROP.lastS, maxS: DROP.maxS, rate: DROP.rate, running: DROP.running, hist: DROP.hist.slice(), npts: DROP.pts.length, lastPt: DROP.pts.length ? DROP.pts[DROP.pts.length - 1].slice() : null },
+      av: { L: AV.L, fit: AV.fit, win: AV.win, tau: fit.tau === null ? null : +fit.tau.toFixed(4), n: fit.n, lo: w.lo, hi: +w.hi.toFixed(2), hiMax: +w.hiMax.toFixed(2), ref: AV_REF[AV.L], grains: AV.grains, avCount: AV.avCount, maxS: AV.maxS, meanZ: +avMeanZ().toFixed(4), liveDrops: AV.liveDrops, liveAns: AV.liveAns, liveMax: AV.liveMax },
+      group: { checks: GROUP.checks, lastChanged: GROUP.lastChanged, lastTopples: GROUP.lastTopples, recurrent: GROUP.recurrent, broken: GROUP.broken, sum: st.sum, mean: +st.mean.toFixed(4), hist: st.h, burnT: GROUP.burnT, lastBreak: GROUP.lastBreak },
+      burn: { geom: BURN.geom, L: BURN.L, tmax: BURN.tmax, a: BURN.a === null ? null : +BURN.a.toFixed(4), col: +BURN.col.toFixed(3), complete: BURN.complete, burnt: BURN.burnt, sinkI: BURN.sinkI, sinkJ: BURN.sinkJ, playing: BURN.playing, reveal: Math.round(BURN.reveal), ref: BURN_REF[BURN.geom][BURN.L] },
+      sound: AUDIO.describe(), frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      dom: { outRate: $('outRate').textContent, rgRate: $('rgRate').value, outWin: $('outWin').textContent, rgWin: $('rgWin').value, labWin: $('labWin').textContent, btnDropPlay: $('btnDropPlay').textContent, btnBurnPlay: $('btnBurnPlay').textContent }
+    };
+  },
+  chk: { drop: chkDrop, avTable: chkAvTable, avSweep: chkAvSweep, group: chkGroup, burn: chkBurn },
+  util: {
+    makeRng: makeRng, ols: ols, stabilizeOpen: stabilizeOpen, addTopple: addTopple, burnOpen: burnOpen, burnTorus: burnTorus,
+    burnCurve: burnCurve, burnFitA: burnFitA, AV_LS: AV_LS, AV_REF: AV_REF, BURN_REF: BURN_REF, BURN_LS: BURN_LS,
+    DATA: DATA, GRP_E: GRP_E
+  },
+  set: {
+    dropRate: function (v) { DROP.rate = clamp(Math.round(+v), 4, 480); refresh(); },
+    dropRunning: function (b) { DROP.running = !!b; refresh(); },
+    dropReset: function () { dropReset(); refresh(); },
+    dropFast: function (n) { for (let i = 0; i < n; i++) dropAt((DROP.rng() * DROP_N) | 0); refresh(); },
+    avFit: function (f) { AV.fit = f; avResetWindow(); refresh(); },
+    avWin: function (w) { AV.win = clamp(Math.round(+w), 0, 100); refresh(); },
+    avL: function (L) { if (L !== AV.L) { avInitBoard(L); IMG.av = mkImg(L); } refresh(); },
+    avRun: function () { avRun1000(); refresh(); },
+    groupAdd: function () { groupAddE(); refresh(); },
+    groupBreak: function () { groupBreak(); refresh(); },
+    groupReset: function () { groupReset(); refresh(); },
+    burnGeom: function (g, L) { burnLoad(g, L || BURN_LS[g][0]); IMG.burn = mkImg(BURN.L); refresh(); },
+    burnL: function (L) { burnLoad(BURN.geom, L); IMG.burn = mkImg(L); refresh(); },
+    burnSink: function (i, j) { burnSetSink(i, j); refresh(); },
+    burnPlay: function () { BURN.reveal = 0; BURN.lastLayer = 0; BURN.playing = true; refresh(); }
+  }
+};
+
+})();
+</script>
+</body>
+</html>
