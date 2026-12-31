@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>70 · 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리 · Three Moves, One Polynomial: Reidemeister, Smoothing, Mirror, Link — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 70 · 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리 (Three Moves, One Polynomial: Reidemeister, Smoothing, Mirror, Link) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · REIDEMEISTER(수선): 4₁ 도면에 R1·R2·R3을 적용해도 존스 V(t) = t⁻² − t⁻¹ + 1 − t + t² 은 그대로, 브래킷은 R1에서만 ×(−A³) · 래이트 w +1. 내 계산 R1 60/60 · R2 120/120 · R3 120/120 · 켤레이션 60/60. ACT II · SMOOTH(매끄러움): 3₁ = σ₁³ 의 여덟 상태 — 고리 수 2·1·1·2·1·2·2·3, ⟨D⟩ = −A⁵ − A⁻³ + A⁻⁷, V = t + t³ − t⁴. ACT III · MIRROR(거울): 3₁·5₁·5₂ 는 V(t) 와 V(t⁻¹) 이 다르고(키랄), 4₁ 은 겹친다(양손성). 알렉산더 Δ = 1 − t + t² · 1 − 3t + t² · 1 − t + t² − t³ + t⁴ · 2 − 3t + 2t² 는 모든 대상에서 팔린드롬. ACT IV · LINK(고리): 호프 lk = +1 · 보로메안 lk = 0·0·0 (det 16) · 3₁ 3색 칠하기 9색칠(상수 3 + 비자명 6) · σ₁ 추가로 det 2 → 3, 3색 3 → 9. Canvas 2D 전용, 외부 JS 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/three-moves-one-polynomial/">
+<meta property="og:title" content="70 · 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리 · Three Moves, One Polynomial: Reidemeister, Smoothing, Mirror, Link — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="늘여도 지워지지 않는 것. REIDEMEISTER: R1·R2·R3을 눌러도 존스는 그대로, 브래킷은 ×(−A³). SMOOTH: 3₁ 여덟 상태 → −A⁵ − A⁻³ + A⁻⁷ → t + t³ − t⁴. MIRROR: 존스는 거울을 보고 알렉산더는 못 본다. LINK: 호프 lk +1 · 보로메안 0·0·0 · 3₁ 9색칠.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/three-moves-one-polynomial/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://studio-ezy.com/imaginarium/three-moves-one-polynomial/#page","url":"https://studio-ezy.com/imaginarium/three-moves-one-polynomial/","name":"70 · 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리 · Three Moves, One Polynomial: Reidemeister, Smoothing, Mirror, Link — Imaginarium — Lee Ji Hwan","description":"Imaginarium 70 · Three Moves, One Polynomial: Reidemeister, Smoothing, Mirror, Link — an interactive work by Lee Ji Hwan. ACT I · REIDEMEISTER: starting from the figure-eight 4_1 = (s1 s2^-1)^2, the buttons R1, R2, R3 apply Reidemeister moves; the Jones polynomial V(t) = t^-2 - t^-1 + 1 - t + t^2 never changes, the Kauffman bracket changes only under R1 by a factor of (-A^3) and the writhe by +1 (verified R1 60/60, R2 120/120, R3 120/120, conjugation 60/60; state sum vs Temperley-Lieb trace 300/300). ACT II · SMOOTH: the eight smoothings of the trefoil 3_1 = s1^3 leave 2,1,1,2,1,2,2,3 loops; their sum is the bracket -A^5 - A^-3 + A^-7 and V = t + t^3 - t^4. ACT III · MIRROR: for 3_1, 5_1, 5_2 the bars of V(t) and V(t^-1) do not overlap (chiral); for 4_1 they coincide; the Alexander polynomial 1 - t + t^2, 1 - 3t + t^2, 1 - t + t^2 - t^3 + t^4, 2 - 3t + 2t^2 is palindromic for every target. ACT IV · LINK: Hopf link lk = +1 (det 2), Borromean rings lk = 0,0,0 (det 16), trefoil has 9 tricolorings (3 constant + 6 non-constant); adding s1 turns the Hopf link into the trefoil, det 2 to 3 and 3-colorings 3 to 9. Canvas 2D only, no external requests, Web Audio synthesis (off by default).","inLanguage":["ko","en"],"isPartOf":{"@id":"https://studio-ezy.com/imaginarium/#page"},"about":{"@id":"https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 70 — 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리
+   THE MIRROR OF THE THRESHOLD: DUAL, CROSS, FRACTAL, DISK
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="reid"] .blk[data-act="reid"],
+body[data-act="smooth"] .blk[data-act="smooth"],
+body[data-act="mirror"] .blk[data-act="mirror"],
+body[data-act="link"] .blk[data-act="link"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile7{ grid-template-columns:repeat(7, minmax(0,1fr)); }
+.seg.tile7 .tbtn{ font-size:8.2px; letter-spacing:.01em; padding:0 1px; }
+.seg.tile7 .tbtn span{ font-size:6.8px; }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+/* ───────── 70 · 상태 표 (SMOOTH) ───────── */
+.stt{ display:grid; gap:3px; margin:8px 0 10px; }
+.stt .hd{ display:grid; grid-template-columns:46px 18px 18px 46px 1fr; gap:4px; padding:0 8px; font:500 7.8px/1.4 var(--mono); letter-spacing:.14em; color:var(--ink4); }
+.stt .hd span:last-child{ text-align:right; }
+.stt .sr{
+  display:grid; grid-template-columns:46px 18px 18px 46px 1fr; gap:4px; align-items:center;
+  height:26px; padding:0 8px; border:1px solid var(--hair2); background:rgba(var(--ink),.012);
+  font:500 10px/1 var(--mono); color:var(--ink3); text-align:left; letter-spacing:.03em;
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+}
+.stt .sr:hover{ border-color:rgba(var(--ink),.30); color:var(--ink1); }
+.stt .sr .bt{ letter-spacing:.2em; }
+.stt .sr .tm{ color:var(--ink3); text-align:right; font-size:9.4px; }
+.stt .sr.seen{ color:var(--ink2); border-color:var(--hair); background:rgba(var(--ink),.035); }
+.stt .sr.seen .tm{ color:var(--ink2); }
+.stt .sr.cur{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.stt .sr.cur .tm{ color:rgba(10,9,8,.72); }
+
+/* ───────── 70 · 3색 칠하기 (LINK) ───────── */
+.cg{ display:grid; gap:4px; margin:4px 0 8px; }
+.crow{ display:grid; grid-template-columns:48px repeat(3, minmax(0,1fr)); gap:4px; align-items:center; }
+.crow .ck{ font:500 8.8px/1 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.cbtn{ height:26px; border:1px solid var(--hair); background:rgba(var(--ink),.015); font:500 9.6px/1 var(--mono); color:var(--ink2); transition:color .2s ease, border-color .2s ease, background .2s ease; }
+.cbtn:hover{ border-color:rgba(var(--ink),.34); color:var(--ink1); }
+.cbtn.c0[aria-pressed="true"]{ background:#ECE7DB; border-color:#ECE7DB; color:#0A0908; }
+.cbtn.c1[aria-pressed="true"]{ background:#C69D6B; border-color:#C69D6B; color:#0A0908; }
+.cbtn.c2[aria-pressed="true"]{ background:#B4AEA4; border-color:#B4AEA4; color:#0A0908; }
+.cbtn.clr[aria-pressed="true"]{ color:var(--ink1); border-color:rgba(var(--ink),.4); }
+
+@media (max-width: 780px){
+  .stt .sr{ height:30px; }
+  .cbtn{ height:30px; }
+}
+
+.r .v sub{ font-size:.74em; vertical-align:-.22em; line-height:0; letter-spacing:0; }
+.seg .tbtn sub{ font-size:.72em; vertical-align:-.2em; line-height:0; }
+.lede sub{ font-size:.74em; vertical-align:-.2em; line-height:0; }
+
+</style>
+<body data-act="reid">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">70</span></div>
+    <div class="sub">세 번의 수선, 한 줄의 다항식 — 수선 · 매끄러움 · 거울 · 고리 · THREE MOVES, ONE POLYNOMIAL: REIDEMEISTER, SMOOTHING, MIRROR, LINK</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 70 — 세 번의 수선, 한 줄의 다항식 · 수선, 매끄러움, 거울, 고리 · Three Moves, One Polynomial — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · REIDEMEISTER ══════════ -->
+    <div class="blk" data-act="reid">
+      <div class="kicker">ACT I · REIDEMEISTER — 수선</div>
+      <h2 class="t">세 번의 수선은 다항식을 흔들지 못한다<small>4₁ = (σ₁σ₂⁻¹)² · R1 · R2 · R3 · 존스는 그대로</small></h2>
+      <p class="lede"><span class="mono">4₁</span> 의 도면에 라이데마이스터의 세 수선을 하나씩 적용한다. <b>R1</b> 은 끄임 하나(교차 ±1, 래이트 ±1), <b>R2</b> 는 <span class="mono">σσ⁻¹</span> 한 쌍(교차 +2, 래이트 0), <b>R3</b> 은 삼각형 한 번(교차 0, 래이트 0)이다. 도면이 어떻게 바뀌어도 존스 다항식 <span class="mono">V(t)</span> 는 한 글자도 바뀌지 않는다. 브래킷 <span class="mono">⟨D⟩</span> 은 R1 에서만 <span class="mono">×(−A³)</span> 배로 움직이고, 래이트가 함께 움직여 정규화 <span class="mono">(−A³)^{−w}</span> 에서 정확히 상쇄된다.</p>
+      <div class="ctl">
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="reid:r1p" title="R1 양의 끄임 — β σ_n">R1 +</button>
+          <button class="tbtn" type="button" data-act="reid:r1n" title="R1 음의 끄임 — β σ_n⁻¹">R1 −</button>
+          <button class="tbtn" type="button" data-act="reid:r2" title="R2 — σσ⁻¹ 한 쌍">R2</button>
+          <button class="tbtn" type="button" data-act="reid:r3" title="R3 — 브레이드 관계">R3</button>
+          <button class="tbtn" type="button" data-act="reid:reset" title="4₁ 으로 되돌리기">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roReid" aria-live="off"></div>
+      <p class="cap">RUB IT OUT. THE POLYNOMIAL STAYS.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>라이데마이스터 정리 (1927)</b> — 두 도면이 같은 고리를 나타내면 R1·R2·R3 의 유한 열로 이어진다. 그래서 세 수선에 흔들리지 않는 양은 곧 매듭 불변량이다.</p>
+        <p><b>수선이 불변량에 하는 일</b><br>R1 양의 끄임: 교차 +1 · 래이트 +1 · 브래킷 <span class="mono">×(−A³)</span> · 존스 불변<br>R1 음의 끄임: 교차 +1 · 래이트 −1 · 브래킷 <span class="mono">×(−A⁻³)</span> · 존스 불변<br>R2 (<span class="mono">σσ⁻¹</span>): 교차 +2 · 래이트 0 · 브래킷 그대로 · 존스 불변<br>R3 (브레이드 관계): 교차 0 · 래이트 0 · 브래킷 그대로 · 존스 불변</p>
+        <p><b>계산 2 — 기계 검증</b><br>R1(안정화) <span class="mono">60/60</span> · 브래킷 <span class="mono">×(−A³)</span>, 래이트 +1<br>R2(<span class="mono">σσ⁻¹</span> 삽입) <span class="mono">120/120</span> 그대로<br>R3(브레이드 관계) <span class="mono">120/120</span> 그대로<br>켤레이션(마르코프 I) <span class="mono">60/60</span> 그대로<br>상태합 ↔ Temperley–Lieb 자취, 무작위 낱말 300개 <span class="mono">불일치 0</span></p>
+        <p><b>4₁ — 출발 도면</b> — (σ₁σ₂⁻¹)², 교차 4, 래이트 0, 성분 1, 16상태.<br>브래킷 <span class="mono">A⁸ − A⁴ + 1 − A⁻⁴ + A⁻⁸</span><br>존스 <span class="mono">t⁻² − t⁻¹ + 1 − t + t²</span> (거울과 같다 — 양손성)<br>알렉산더 <span class="mono">1 − 3t + t²</span> · det 5 · 스팬 4 · 3색 불가</p>
+        <p><b>조작</b> — R1 ± 는 마르코프 안정화 <span class="mono">β ∈ B_n → βσ_n^{±1} ∈ B_{n+1}</span> 이다(가닥 하나와 교차 하나가 붙는다). R2 는 낱말 아무 자리에 <span class="mono">σᵢσᵢ⁻¹</span> 한 쌍을 넣는다. R3 은 <span class="mono">σᵢσᵢ₊₁σᵢ ↔ σᵢ₊₁σᵢσᵢ₊₁</span> 을 한 번 적용한다. 4₁ 의 낱말 (σ₁σ₂⁻¹)² 에는 같은 부호의 삼각형이 놓여 있지 않아서, <b>첫 R3</b> 은 켤레이션 <span class="mono">(σ₁σ₂)·β·(σ₁σ₂)⁻¹</span> 로 <span class="mono">σ₁σ₂σ₁</span> 을 놓은 뒤 <span class="mono">σ₂σ₁σ₂</span> 로 넘긴다 — 켤레이션도 브래킷을 그대로 둔다(60/60). 그 뒤로는 R3 이 그 삼각형을 되돌리고 다시 넘긴다. 도면은 교차 14개(2¹⁴ = 16,384 상태)까지 쌓이며, 그 뒤로는 버튼이 잠긴다. RESET 은 4₁ 으로 되돌린다.</p>
+        <p><b>음의 끄임</b> — R1 − 는 래이트를 −1 만큼 내리고 브래킷을 <span class="mono">×(−A⁻³)</span> 배로 바꾼다. 정규화에서 <span class="mono">(−A³)^{+1}·(−A⁻³) = 1</span> — 역시 제자리다.</p>
+        <p><b>소리</b> — R1 을 누르면 한 옥타브 내려갔다가 래이트와 함께 제자리로 돌아오는 음(440 → 220 → 440 Hz). R2·R3 은 짧은 같은 음. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · SMOOTH ══════════ -->
+    <div class="blk" data-act="smooth">
+      <div class="kicker">ACT II · SMOOTH — 매끄러움</div>
+      <h2 class="t">여덟 상태가 한 줄을 만든다<small>3₁ = σ₁³ · 8상태 · ⟨D⟩ = −A⁵ − A⁻³ + A⁻⁷ · V = t + t³ − t⁴</small></h2>
+      <p class="lede"><span class="mono">3₁ = σ₁³</span> 의 교차 셋을 하나씩 누르면 그 교차가 <b>A-매끄러움</b>(양의 교차에서는 세로 두 줄)과 <b>B-매끄러움</b>(가로 두 활) 사이에서 뒤집히고, 곡선이 다시 그려진다. 상태마다 남는 고리의 수가 다르다 — <span class="mono" style="white-space:nowrap">2 · 1 · 1 · 2 · 1 · 2 · 2 · 3</span>. 처음 밟는 상태는 누적 <span class="mono">⟨D⟩</span> 에 더해진다. 여덟 상태를 모두 더하면 <span class="mono">⟨D⟩ = −A⁵ − A⁻³ + A⁻⁷</span>, 래이트 <span class="mono">w = 3</span> 으로 <span class="mono">(−A³)⁻³</span> 을 곱하면 <span class="mono">V = t + t³ − t⁴</span> 이다.</p>
+      <div class="ctl">
+        <div class="stt" id="stateTable" role="group" aria-label="3₁ 여덟 상태 표">
+          <div class="hd"><span>상태</span><span>a</span><span>b</span><span>고리</span><span>항</span></div>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="smooth:all">ALL 8</button>
+          <button class="tbtn" type="button" data-act="smooth:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roSmooth" aria-live="off"></div>
+      <p class="cap">EIGHT STATES. ONE LINE.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>상태 표 — 3₁ (비트 0 = A, 1 = B, 왼쪽 비트가 첫 교차)</b><br>000: a 3 · b 0 · 고리 2 · 길이 7·7 · 항 A³·d → −A⁵ − A<br>100 · 010 · 001: a 2 · b 1 · 고리 1 · 길이 14 · 항 A<br>110 · 011: a 1 · b 2 · 고리 2 · 길이 10·4 · 항 A⁻¹·d<br>101: a 1 · b 2 · 고리 2 · 길이 8·6 · 항 A⁻¹·d<br>111: a 0 · b 3 · 고리 3 · 길이 6·4·4 · 항 A⁻³·d²</p>
+        <p><b>상태 분포 (a, b, 고리) : 상태 수</b><br>3₁ (8상태) — (3,0,2):1 · (2,1,1):3 · (1,2,2):3 · (0,3,3):1<br>4₁ (16상태) — (4,0,3):1 · (3,1,2):4 · (2,2,1):5 · (2,2,3):1 · (1,3,2):4 · (0,4,3):1<br>5₁ (32상태) — (0,5,5):1 · (1,4,4):5 · (2,3,3):10 · (3,2,2):10 · (4,1,1):5 · (5,0,2):1<br>호프 + (4상태) — (2,0,2):1 · (1,1,1):2 · (0,2,2):1<br>보로메안 (64상태) — (6,0,4):1 · (5,1,3):6 · (4,2,2):15 · (3,3,1):16 · (3,3,3):4 · (2,4,2):15 · (1,5,3):6 · (0,6,4):1</p>
+        <p><b>브래킷</b> — d = −A² − A⁻².<br>⟨3₁⟩ = A³·d + 3A + 3A⁻¹·d + A⁻³·d²<br>= (−A⁵ − A) + 3A + (−3A − 3A⁻³) + (A + 2A⁻³ + A⁻⁷)<br>= <span class="mono">−A⁵ − A⁻³ + A⁻⁷</span><br>w = 3 → (−A³)⁻³ = −A⁻⁹ → V = −A⁻⁹(−A⁵ − A⁻³ + A⁻⁷) = A⁻⁴ + A⁻¹² − A⁻¹⁶ = <span class="mono">t + t³ − t⁴</span> (t = A⁻⁴).</p>
+        <p><b>조작</b> — 도면의 교차 셋(1·2·3)이나 아래 상태 표의 줄을 누르면 그 상태로 간다. 처음 밟는 상태가 누적 ⟨D⟩ 에 더해진다(되돌아가도 두 번 더하지 않는다). <b>ALL 8</b> 은 여덟 상태를 000 → 111 차례로 훑는다. <b>RESET</b> 은 000 으로 돌아가 누적을 비운다.</p>
+        <p><b>소리</b> — 상태가 바뀔 때 남는 고리 수만큼 화음이 늘어난다(고리 1 → 220 Hz, 2 → 220 + 330 Hz, 3 → 220 + 330 + 440 Hz). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · MIRROR ══════════ -->
+    <div class="blk" data-act="mirror">
+      <div class="kicker">ACT III · MIRROR — 거울</div>
+      <h2 class="t">존스는 거울을 보고 알렉산더는 못 본다<small>3₁ · 4₁ · 5₁ · 5₂ · V(t⁻¹) 대 Δ(t)</small></h2>
+      <p class="lede">거울상은 <span class="mono">t → t⁻¹</span> 이다. <b>존스 막대</b>(상아)는 지수 <span class="mono">e</span> 마다 서 있고, <b>그 거울의 막대</b>(청동)는 세로축에 대한 반사 <span class="mono">e → −e</span> 로 겹쳐 그린다. <span class="mono">3₁ · 5₁ · 5₂</span> 에서는 두 막대가 어긋나고(키랄), <span class="mono">4₁</span> 에서는 정확히 포개진다(양손성). 아래 토글 <b>JONES ↔ ALEXANDER</b> 로 바꾸면 알렉산더 <span class="mono">Δ(t)</span> 막대는 가운데를 <span class="mono">0</span> 에 맞춰 그리는데 — 모든 대상에서 <b>반사해도 제자리</b>다. 알렉산더는 원리적으로 거울을 구별하지 못한다.</p>
+      <div class="ctl">
+        <div class="seg tile4" role="group" aria-label="대상">
+          <button class="tbtn" type="button" data-act="mirror:target" data-t="3_1" aria-pressed="true">3<sub>1</sub></button>
+          <button class="tbtn" type="button" data-act="mirror:target" data-t="4_1" aria-pressed="false">4<sub>1</sub></button>
+          <button class="tbtn" type="button" data-act="mirror:target" data-t="5_1" aria-pressed="false">5<sub>1</sub></button>
+          <button class="tbtn" type="button" data-act="mirror:target" data-t="5_2" aria-pressed="false">5<sub>2</sub></button>
+        </div>
+        <div class="seg tile2" role="group" aria-label="다항식 종류">
+          <button class="tbtn" type="button" data-act="mirror:mode" data-m="jones" aria-pressed="true">JONES <span>V(t)</span></button>
+          <button class="tbtn" type="button" data-act="mirror:mode" data-m="alex" aria-pressed="false">ALEXANDER <span>Δ(t)</span></button>
+        </div>
+      </div>
+      <div class="ro" id="roMirror" aria-live="off"></div>
+      <p class="cap">JONES SEES THE MIRROR. ALEXANDER DOES NOT.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>3₁</b> — V = t + t³ − t⁴ · V(t⁻¹) = t⁻¹ + t⁻³ − t⁻⁴ → 대칭 <b>아니오</b>(키랄). Δ = 1 − t + t² → 대칭 <b>예</b>. det 3 · 9색칠.</p>
+        <p><b>4₁</b> — V = t⁻² − t⁻¹ + 1 − t + t² = V(t⁻¹) → 대칭 <b>예</b>(양손성). Δ = 1 − 3t + t² → 예. det 5 · 3색 불가.</p>
+        <p><b>5₁</b> — V = t² + t⁴ − t⁵ + t⁶ − t⁷ · V(t⁻¹) = −t⁻⁷ + t⁻⁶ − t⁻⁵ + t⁻⁴ + t⁻² → <b>아니오</b>. Δ = 1 − t + t² − t³ + t⁴ → 예. det 5 · 3색 불가.</p>
+        <p><b>5₂</b> — V = −t⁻⁶ + t⁻⁵ − t⁻⁴ + 2t⁻³ − t⁻² + t⁻¹ · V(t⁻¹) = t − t² + 2t³ − t⁴ + t⁵ − t⁶ → <b>아니오</b>. Δ = 2 − 3t + 2t² → 예. det 7 · 3색 불가.</p>
+        <p><b>왜 알렉산더는 못 보는가</b> — Δ(t) ≐ t^k Δ(t⁻¹) 라는 팔린드롬 대칭을 언제나 만족하고, 거울은 t → t⁻¹ 이므로 Δ(거울) = Δ 다. 행렬식 det = |Δ(−1)| 도, 3색 칠하기의 수도 거울에서 그대로다.</p>
+        <p><b>같은 다항식을 갖는 다른 매듭 — 존스의 눈이 멀 때</b> — 5₁ ↔ 10₁₃₂ (존스도 알렉산더도 같다, det 5) · 5₂ ↔ 11n57 (존스가 같다) · 변이 쌍 11n34(콘웨이 매듭) ↔ 11n42(기노시타–데라사카 매듭) (존스·HOMFLY·알렉산더가 모두 같다, Δ = 1). 존스는 완전한 불변량이 아니고, 언노트를 검출하는지는 열린 문제다(22교차까지는 참).</p>
+        <p><b>조작</b> — 대상 칩(3₁·4₁·5₁·5₂)과 JONES ↔ ALEXANDER 토글. 막대의 높이는 계수의 크기(1눈금 38px), 상아가 V(t)(또는 Δ(t)), 청동이 그 거울이다.</p>
+        <p><b>소리</b> — 막대를 반사할 때 소리가 거꾸로 뒤집힌다(주파수 f → 880 − f Hz). 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · LINK ══════════ -->
+    <div class="blk" data-act="link">
+      <div class="kicker">ACT IV · LINK — 고리</div>
+      <h2 class="t">쌍마다 0 이어도 묶여 있다<small>호프 σ₁² · 보로메안 (σ₁σ₂⁻¹)³ · 3₁ 3색 칠하기</small></h2>
+      <p class="lede">왼쪽은 <span class="mono">σ₁</span> 로 닫은 두 가닥 고리 <span class="mono">σ₁^k</span> — <b>+ σ₁</b> 을 누르면 <span class="mono">k = 2</span> 호프 고리에서 <span class="mono">σ₁³ = 3₁</span> 로 넘어가고, <span class="mono">det</span> 이 2 → 3 으로, 3색 칠하기가 3 → <b>9</b> 로 바뀐다. 오른쪽 보로메안 <span class="mono">(σ₁σ₂⁻¹)³</span> 은 세 쌍의 연결 수가 모두 <b>0 · 0 · 0</b> 인데도 세 고리가 서로 떨어지지 않는다. 아래 판은 <span class="mono">3₁</span> 의 호 셋(호 X · Y · Z)에 색 0·1·2 를 칠하며, 모든 교차에서 <span class="mono">a + b + c ≡ 0 (mod 3)</span> 인지 판독한다.</p>
+      <div class="ctl">
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="link:add" title="σ₁ 하나 더 — σ₁^k → σ₁^{k+1}">+ σ₁</button>
+          <button class="tbtn" type="button" data-act="link:sub" title="σ₁ 하나 빼기">− σ₁</button>
+          <button class="tbtn" type="button" data-act="link:reset" title="호프 고리 σ₁² 로">RESET</button>
+        </div>
+        <div class="cg" id="colorGrid" role="group" aria-label="3₁ 호 색칠">
+          <div class="crow"><span class="ck">호 X</span>
+            <button class="cbtn c0" type="button" data-act="link:col" data-arc="0" data-c="0" aria-pressed="false">0</button>
+            <button class="cbtn c1" type="button" data-act="link:col" data-arc="0" data-c="1" aria-pressed="false">1</button>
+            <button class="cbtn c2" type="button" data-act="link:col" data-arc="0" data-c="2" aria-pressed="false">2</button></div>
+          <div class="crow"><span class="ck">호 Y</span>
+            <button class="cbtn c0" type="button" data-act="link:col" data-arc="1" data-c="0" aria-pressed="false">0</button>
+            <button class="cbtn c1" type="button" data-act="link:col" data-arc="1" data-c="1" aria-pressed="false">1</button>
+            <button class="cbtn c2" type="button" data-act="link:col" data-arc="1" data-c="2" aria-pressed="false">2</button></div>
+          <div class="crow"><span class="ck">호 Z</span>
+            <button class="cbtn c0" type="button" data-act="link:col" data-arc="2" data-c="0" aria-pressed="false">0</button>
+            <button class="cbtn c1" type="button" data-act="link:col" data-arc="2" data-c="1" aria-pressed="false">1</button>
+            <button class="cbtn c2" type="button" data-act="link:col" data-arc="2" data-c="2" aria-pressed="false">2</button></div>
+          <div class="crow"><span class="ck">지우기</span>
+            <button class="cbtn clr" type="button" data-act="link:clear" aria-pressed="false" style="grid-column:2 / span 3;">CLEAR</button></div>
+        </div>
+      </div>
+      <div class="ro" id="roLink" aria-live="off"></div>
+      <p class="cap">ZERO LINKING, STILL TIED.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>연결 수 — 계산 3</b><br>호프 (+) σ₁²: 성분 2 · 쌍 0–1 부호합 +2 → <span class="mono">lk = +1</span> · V = −t^{1/2} − t^{5/2} · Δ = t − 1 · det 2 · 3색 불가<br>호프 (−) σ₁⁻²: 부호합 −2 → lk = −1<br>보로메안 (σ₁σ₂⁻¹)³: 성분 3 · 0–1: 0 · 0–2: 0 · 1–2: 0 → <span class="mono">lk = 0 · 0 · 0</span> · V = −t⁻³ + 3t⁻² − 2t⁻¹ + 4 − 2t + 3t² − t³ · Δ = (1 − t)⁴ · det 16 · 3색 불가</p>
+        <p><b>보로메안</b> — 세 쌍의 연결 수가 모두 0 인데도 세 고리는 서로 떨어지지 않는다. 어느 하나를 자르면 나머지 둘이 풀린다. 쌍별 연결 수만으로는 고리가 풀린다고 말할 수 없다 — 보로메안을 보는 것은 존스와 알렉산더다.</p>
+        <p><b>3색 칠하기 — 계산 3 (GF(3) 영공간)</b><br>언노트 3 · <b>3₁ 9</b> · 4₁ 3 · 5₁ 3 · 5₂ 3 · 호프 3 · 보로메안 3 · 9₁ 9.<br>3₁ 의 9색칠 = 상수 3개 (0,0,0) (1,1,1) (2,2,2) + 비자명 6개 (0,1,2) (0,2,1) (1,0,2) (1,2,0) (2,0,1) (2,1,0) — 세 색을 한 번씩 쓰는 여섯 순열뿐.<br><b>3 | det ⇔ 3색 가능</b> — 여덟 줄에서 한 번도 어긋나지 않는다.</p>
+        <p><b>σ₁ 를 더하면 — T(2, k)</b><br>k=2 호프: 성분 2 · lk +1 · det 2 · 3색 3<br>k=3 3₁: 매듭 · det 3 · 3색 <b>9</b><br>k=4: 성분 2 · lk +2 · det 4 · 3색 3<br>k=5 5₁: 매듭 · det 5 · 3색 3<br>k=6: 성분 2 · lk +3 · det 6 · 3색 <b>9</b> (3 | 6)<br>k=7 7₁: 매듭 · det 7 · 3색 3<br>k=8: 성분 2 · lk +4 · det 8 · 3색 3<br>k=9 9₁: 매듭 · det 9 · 3색 <b>9</b> · V = t⁴ + t⁶ − t⁷ + t⁸ − t⁹ + t¹⁰ − t¹¹ + t¹² − t¹³</p>
+        <p><b>조작</b> — + σ₁ / − σ₁ 은 왼쪽 고리 σ₁^k 를 k = 2…9 안에서 옮긴다. 아래 3₁ 판에서는 색 버튼(호 X · Y · Z 의 0·1·2)이나 도면의 호를 눌러 색을 바꾼다. 유효한 색칠을 처음 찾을 때마다 "찾은 색칠" 이 하나씩 늘고, 아홉을 다 찾으면 세 음이 함께 울린다.</p>
+        <p><b>소리</b> — 색을 칠할 때 호마다 한 음(0·1·2 → 262·330·392 Hz). 9색칠을 다 채우면 세 음이 한 번에 울린다. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="reid" aria-selected="true"><b>I</b><span class="tn">REIDEMEISTER</span><span class="tk">수선</span></button>
+  <button class="tab" type="button" role="tab" data-act="smooth" aria-selected="false"><b>II</b><span class="tn">SMOOTH</span><span class="tk">매끄러움</span></button>
+  <button class="tab" type="button" role="tab" data-act="mirror" aria-selected="false"><b>III</b><span class="tn">MIRROR</span><span class="tk">거울</span></button>
+  <button class="tab" type="button" role="tab" data-act="link" aria-selected="false"><b>IV</b><span class="tn">LINK</span><span class="tk">고리</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ═══════════ EMBEDDED DATA — STUDY 24 실측 (_study24, 2026-12-31) ═══════════ */
+const DATA = {"st31":[{"mask":0,"bits":"000","a":3,"b":0,"loops":2,"sizes":[7,7]},{"mask":1,"bits":"100","a":2,"b":1,"loops":1,"sizes":[14]},{"mask":2,"bits":"010","a":2,"b":1,"loops":1,"sizes":[14]},{"mask":3,"bits":"110","a":1,"b":2,"loops":2,"sizes":[10,4]},{"mask":4,"bits":"001","a":2,"b":1,"loops":1,"sizes":[14]},{"mask":5,"bits":"101","a":1,"b":2,"loops":2,"sizes":[8,6]},{"mask":6,"bits":"011","a":1,"b":2,"loops":2,"sizes":[10,4]},{"mask":7,"bits":"111","a":0,"b":3,"loops":3,"sizes":[6,4,4]}],"hist":{"3_1":[[3,0,2,1],[2,1,1,3],[1,2,2,3],[0,3,3,1]],"4_1":[[4,0,3,1],[3,1,2,4],[2,2,1,5],[2,2,3,1],[1,3,2,4],[0,4,3,1]],"5_1":[[5,0,2,1],[4,1,1,5],[3,2,2,10],[2,3,3,10],[1,4,4,5],[0,5,5,1]],"Hopf+":[[2,0,2,1],[1,1,1,2],[0,2,2,1]],"Borromean":[[6,0,4,1],[5,1,3,6],[4,2,2,15],[3,3,1,16],[3,3,3,4],[2,4,2,15],[1,5,3,6],[0,6,4,1]]},"targets":{"3_1":{"disp":"3₁","jones":[[1,1],[3,1],[4,-1]],"alex":[[0,1],[1,-1],[2,1]],"alexCenter":1.0,"det":3,"span":3,"sym":false,"alexSym":true,"tri":9,"writhe":3,"cross":3},"4_1":{"disp":"4₁","jones":[[-2,1],[-1,-1],[0,1],[1,-1],[2,1]],"alex":[[0,1],[1,-3],[2,1]],"alexCenter":1.0,"det":5,"span":4,"sym":true,"alexSym":true,"tri":3,"writhe":0,"cross":4},"5_1":{"disp":"5₁","jones":[[2,1],[4,1],[5,-1],[6,1],[7,-1]],"alex":[[0,1],[1,-1],[2,1],[3,-1],[4,1]],"alexCenter":2.0,"det":5,"span":5,"sym":false,"alexSym":true,"tri":3,"writhe":5,"cross":5},"5_2":{"disp":"5₂","jones":[[-6,-1],[-5,1],[-4,-1],[-3,2],[-2,-1],[-1,1]],"alex":[[0,2],[1,-3],[2,2]],"alexCenter":1.0,"det":7,"span":5,"sym":false,"alexSym":true,"tri":3,"writhe":-4,"cross":5}},"tri31":[[0,0,0],[0,1,2],[0,2,1],[1,0,2],[1,1,1],[1,2,0],[2,0,1],[2,1,0],[2,2,2]],"tri31non":[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],"linking":{"Hopf+":{"components":2,"sign_sums":{"0-1":2},"linking_numbers":{"0-1":1}},"Hopf-":{"components":2,"sign_sums":{"0-1":-2},"linking_numbers":{"0-1":-1}},"Borromean":{"components":3,"sign_sums":{"0-1":0,"0-2":0,"1-2":0},"linking_numbers":{"0-1":0,"0-2":0,"1-2":0}}},"checks":{"R1":{"trials":60,"ok":60,"factor":"−A³"},"R2":{"trials":120,"ok":120},"R3":{"trials":120,"ok":120},"conj":{"trials":60,"ok":60},"tl":{"trials":300,"mismatches":0},"mirror":true,"disjoint":true},"words":{"unknot":{"word":[1],"n":2,"writhe":1,"bracket":[[3,-1]],"jones":[[0,1]],"det":1,"tri":3},"3_1":{"word":[1,1,1],"n":2,"writhe":3,"bracket":[[5,-1],[-3,-1],[-7,1]],"jones":[[4,1],[12,1],[16,-1]],"det":3,"tri":9},"3_1*":{"word":[-1,-1,-1],"n":2,"writhe":-3,"bracket":[[7,1],[3,-1],[-5,-1]],"jones":[[-16,-1],[-12,1],[-4,1]],"det":3,"tri":9},"4_1":{"word":[1,-2,1,-2],"n":3,"writhe":0,"bracket":[[8,1],[4,-1],[0,1],[-4,-1],[-8,1]],"jones":[[-8,1],[-4,-1],[0,1],[4,-1],[8,1]],"det":5,"tri":3},"5_1":{"word":[1,1,1,1,1],"n":2,"writhe":5,"bracket":[[7,-1],[-1,-1],[-5,1],[-9,-1],[-13,1]],"jones":[[8,1],[16,1],[20,-1],[24,1],[28,-1]],"det":5,"tri":3},"5_2":{"word":[-1,-1,-1,-2,1,-2],"n":3,"writhe":-4,"bracket":[[12,-1],[8,1],[4,-1],[0,2],[-4,-1],[-8,1]],"jones":[[-24,-1],[-20,1],[-16,-1],[-12,2],[-8,-1],[-4,1]],"det":7,"tri":3},"Hopf+":{"word":[1,1],"n":2,"writhe":2,"bracket":[[4,-1],[-4,-1]],"jones":[[2,-1],[10,-1]],"det":2,"tri":3},"Borromean":{"word":[1,-2,1,-2,1,-2],"n":3,"writhe":0,"bracket":[[12,-1],[8,3],[4,-2],[0,4],[-4,-2],[-8,3],[-12,-1]],"jones":[[-12,-1],[-8,3],[-4,-2],[0,4],[4,-2],[8,3],[12,-1]],"det":16,"tri":3},"7_1":{"word":[1,1,1,1,1,1,1],"n":2,"writhe":7,"bracket":[[9,-1],[1,-1],[-3,1],[-7,-1],[-11,1],[-15,-1],[-19,1]],"jones":[[12,1],[20,1],[24,-1],[28,1],[32,-1],[36,1],[40,-1]],"det":7,"tri":3},"9_1":{"word":[1,1,1,1,1,1,1,1,1],"n":2,"writhe":9,"bracket":[[11,-1],[3,-1],[-1,1],[-5,-1],[-9,1],[-13,-1],[-17,1],[-21,-1],[-25,1]],"jones":[[16,1],[24,1],[28,-1],[32,1],[36,-1],[40,1],[44,-1],[48,1],[52,-1]],"det":9,"tri":9}},"seedB":{"act2":[{"mask":0,"bits":"000","a":3,"b":0,"loops":2,"loop_sizes":[7,7]},{"mask":1,"bits":"001","a":2,"b":1,"loops":1,"loop_sizes":[14]},{"mask":2,"bits":"010","a":2,"b":1,"loops":1,"loop_sizes":[14]},{"mask":3,"bits":"011","a":1,"b":2,"loops":2,"loop_sizes":[10,4]},{"mask":4,"bits":"100","a":2,"b":1,"loops":1,"loop_sizes":[14]},{"mask":5,"bits":"101","a":1,"b":2,"loops":2,"loop_sizes":[8,6]},{"mask":6,"bits":"110","a":1,"b":2,"loops":2,"loop_sizes":[10,4]},{"mask":7,"bits":"111","a":0,"b":3,"loops":3,"loop_sizes":[6,4,4]}],"act3":{"3_1":{"jones":"t^1 + t^3 − t^4","symmetric":false,"alexander":"1 − t^1 + t^2","alex_symmetric":true},"3_1*":{"jones":"−t^-4 + t^-3 + t^-1","symmetric":false,"alexander":"1 − t^1 + t^2","alex_symmetric":true},"4_1":{"jones":"t^-2 − t^-1 + 1 − t^1 + t^2","symmetric":true,"alexander":"1 − 3·t^1 + t^2","alex_symmetric":true},"5_1":{"jones":"t^2 + t^4 − t^5 + t^6 − t^7","symmetric":false,"alexander":"1 − t^1 + t^2 − t^3 + t^4","alex_symmetric":true},"5_2":{"jones":"−t^-6 + t^-5 − t^-4 + 2·t^-3 − t^-2 + t^-1","symmetric":false,"alexander":"2 − 3·t^1 + 2·t^2","alex_symmetric":true}},"act4":{"tricolor_3_1":[[0,0,0],[0,1,2],[0,2,1],[1,0,2],[1,1,1],[1,2,0],[2,0,1],[2,1,0],[2,2,2]],"tricolor_3_1_nonconstant":[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],"linking":{"Hopf+":{"components":2,"sign_sums":{"0-1":2},"linking_numbers":{"0-1":1}},"Hopf-":{"components":2,"sign_sums":{"0-1":-2},"linking_numbers":{"0-1":-1}},"Borromean":{"components":3,"sign_sums":{"0-1":0,"0-2":0,"1-2":0},"linking_numbers":{"0-1":0,"0-2":0,"1-2":0}}}}}};
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 70 — 세 번의 수선, 한 줄의 다항식 — 수선, 매끄러움, 거울, 고리
+   THREE MOVES, ONE POLYNOMIAL: REIDEMEISTER, SMOOTHING, MIRROR, LINK
+   ACT I  · REIDEMEISTER — 4₁ 도면에 R1 · R2 · R3 · 존스는 그대로, 브래킷은 ×(−A³)
+   ACT II · SMOOTH       — 3₁ = σ₁³ 여덟 상태 → ⟨D⟩ = −A⁵ − A⁻³ + A⁻⁷ → V = t + t³ − t⁴
+   ACT III· MIRROR       — V(t) 대 V(t⁻¹) · 4₁ 은 겹치고 3₁·5₁·5₂ 는 어긋난다 · Δ 는 팔린드롬
+   ACT IV · LINK         — 호프 lk +1 · 보로메안 0·0·0 · 3₁ 3색 9색칠 · σ₁ 추가 det 2 → 3
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', IVORY = '#F3ECDD', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const IVY_A = a => 'rgba(243,236,221,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻' };
+const SUB = { '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+const supN = n => String(n).split('').map(c => SUP[c] || c).join('');
+const subN = n => String(n).split('').map(c => SUB[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 (재현용) */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.lineCap = 'round'; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function rect(g, x, y, w, h, st, lw) { g.strokeStyle = st; g.lineWidth = lw || 1; g.strokeRect(x + 0.5, y + 0.5, w, h); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txtS(g, right, 494, 31, '500', 8.2, MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+/* 아래첨자(₁₂₃…)를 작게 내려 그리는 텍스트 — 모노 폴백에 첨자 글자가 없어 직접 그린다 */
+function txtS(g, s, x, y, wt, size, fam, color, align, ls) {
+  const S2 = { '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const str = String(s);
+  const parts = []; let cur = '', curT = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i], t = S2[ch] ? 1 : 0;
+    if (t !== curT && cur) { parts.push([cur, curT]); cur = ''; }
+    curT = t; cur += (t ? S2[ch] : ch);
+  }
+  if (cur) parts.push([cur, curT]);
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = ls || '0px';
+  g.textBaseline = 'alphabetic';
+  let total = 0;
+  const ws = [];
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    const w = g.measureText(parts[i][0]).width; ws.push(w); total += w;
+  }
+  let cx = align === 'center' ? x - total / 2 : (align === 'right' ? x - total : x);
+  g.fillStyle = color; g.textAlign = 'left';
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    g.fillText(parts[i][0], cx, parts[i][1] ? y + size * 0.22 : y);
+    cx += ws[i];
+  }
+  if (hasLS) g.letterSpacing = '0px';
+  return total;
+}
+function poly(g, pts, st, w, close) {
+  if (!pts || pts.length < 2) return;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  if (close) g.closePath();
+  g.strokeStyle = st; g.lineWidth = w || 1; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+}
+/* 둥근 모서리 꺾은선 — 폐포 호 */
+function cornerPath(g, pts, r, col, lw) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+    const v0x = p1[0] - p0[0], v0y = p1[1] - p0[1], v1x = p2[0] - p1[0], v1y = p2[1] - p1[1];
+    const l0 = Math.hypot(v0x, v0y) || 1, l1 = Math.hypot(v1x, v1y) || 1;
+    const rr = Math.min(r, l0 / 2, l1 / 2);
+    const ax = p1[0] - v0x / l0 * rr, ay = p1[1] - v0y / l0 * rr;
+    const bx = p1[0] + v1x / l1 * rr, by = p1[1] + v1y / l1 * rr;
+    g.lineTo(ax, ay); g.quadraticCurveTo(p1[0], p1[1], bx, by);
+  }
+  const last = pts[pts.length - 1];
+  g.lineTo(last[0], last[1]);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+function curve2(g, x0, y0, cx, cy, x1, y1, col, lw) {
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+function curve3(g, x0, y0, c1x, c1y, c2x, c2y, x1, y1, col, lw) {
+  g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(c1x, c1y, c2x, c2y, x1, y1);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+/* 3차 베지어 표본 — 수선 도면의 S 곡선 가닥 */
+function cubicPts(x0, y0, c1x, c1y, c2x, c2y, x1, y1, n) {
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t;
+    out.push([
+      u * u * u * x0 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * x1,
+      u * u * u * y0 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * y1
+    ]);
+  }
+  return out;
+}
+function strokePts(g, pts, i0, i1, col, w) {
+  if (i1 <= i0) return;
+  g.beginPath(); g.moveTo(pts[i0][0], pts[i0][1]);
+  for (let i = i0 + 1; i <= i1; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   20_knot.js — 매듭 계산 엔진 (STUDY 24 common24.py 의 JS 포트)
+   · 브레이드 낱말 → 반쪽 변 그래프 (4c+0 TL, 4c+1 TR, 4c+2 BL, 4c+3 BR)
+   · 카우프만 브래킷 상태합 (2ⁿ 상태, 합집합–탐색) — d = −A² − A⁻²
+   · V(t) = (−A³)^(−w) ⟨D⟩,  t = A⁻⁴  (지수는 4배 정수 exp4 로 정확히)
+   · 성분 라벨·연결 수 · GF(3) 3색 칠하기
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 반쪽 변 그래프 — common24.braid_diagram 과같은 순서 */
+function braidEdges(word, n) {
+  const nc = word.length, N = 4 * nc + n;
+  const top = new Int16Array(n);
+  for (let p = 0; p < n; p++) top[p] = 4 * nc + p;
+  const above = Array.prototype.slice.call(top);
+  const edges = [];
+  for (let c = 0; c < nc; c++) {
+    const i = Math.abs(word[c]) - 1;
+    edges.push([above[i], 4 * c]); edges.push([above[i + 1], 4 * c + 1]);
+    above[i] = 4 * c + 2; above[i + 1] = 4 * c + 3;
+  }
+  for (let p = 0; p < n; p++) edges.push([above[p], top[p]]);
+  return { nc: nc, N: N, edges: edges, top: top };
+}
+
+/* d^k = (−A² − A⁻²)^k 를 A^e • d^k 에서 펼쳐 map 에 더한다 */
+function addD(map, e, k) {
+  const sgn = (k & 1) ? -1 : 1;
+  let binom = 1;
+  for (let j = 0; j <= k; j++) {
+    const ex = e + 2 * k - 4 * j;
+    const v = (map.get(ex) || 0) + sgn * binom;
+    if (v) map.set(ex, v); else map.delete(ex);
+    binom = binom * (k - j) / (j + 1);
+  }
+}
+
+/* 카우프만 브래킷 상태합. wantDetail 이면 상태별 고리·길이도 */
+function stateSum(word, n, wantDetail) {
+  const nc = word.length, N = 4 * nc + n;
+  const ed = braidEdges(word, n).edges;
+  const p0 = new Int16Array(N);
+  for (let i = 0; i < N; i++) p0[i] = i;
+  function find(p, x) { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }
+  function uni(p, a, b) { const ra = find(p, a), rb = find(p, b); if (ra !== rb) p[ra] = rb; }
+  for (let e = 0; e < ed.length; e++) uni(p0, ed[e][0], ed[e][1]);
+  /* 교차별 매끄러움 쌍 — 양의 교차: A = 세로 (TL–BL, TR–BR), B = 가로 (TL–TR, BL–BR) */
+  const SA = new Array(nc), SB = new Array(nc);
+  for (let c = 0; c < nc; c++) {
+    const TL = 4 * c, TR = 4 * c + 1, BL = 4 * c + 2, BR = 4 * c + 3;
+    if (word[c] > 0) { SA[c] = [TL, BL, TR, BR]; SB[c] = [TL, TR, BL, BR]; }
+    else { SA[c] = [TL, TR, BL, BR]; SB[c] = [TL, BL, TR, BR]; }
+  }
+  const total = new Map(), hist = new Map();
+  const p = new Int16Array(N);
+  const states = wantDetail ? [] : null;
+  const steps = 1 << nc;
+  for (let mask = 0; mask < steps; mask++) {
+    p.set(p0);
+    let a = 0;
+    for (let c = 0; c < nc; c++) {
+      const bit = (mask >> c) & 1;
+      const pr = bit ? SB[c] : SA[c];
+      if (!bit) a++;
+      uni(p, pr[0], pr[1]); uni(p, pr[2], pr[3]);
+    }
+    let loops = 0, sizes = null;
+    if (wantDetail) {
+      const cnt = new Map();
+      for (let x = 0; x < N; x++) { const r = find(p, x); cnt.set(r, (cnt.get(r) || 0) + 1); }
+      loops = cnt.size; sizes = Array.from(cnt.values()); sizes.sort(function (u, v) { return v - u; });
+    } else {
+      for (let x = 0; x < N; x++) if (find(p, x) === x) loops++;
+    }
+    addD(total, 2 * a - nc, loops - 1);
+    const key = a + '|' + (nc - a) + '|' + loops;
+    hist.set(key, (hist.get(key) || 0) + 1);
+    if (wantDetail) states.push({ mask: mask, a: a, b: nc - a, loops: loops, sizes: sizes });
+  }
+  const bracket = Array.from(total.entries()).filter(function (kv) { return kv[1]; }).sort(function (u, v) { return v[0] - u[0]; });
+  const harr = [];
+  hist.forEach(function (cnt, key) { const q = key.split('|'); harr.push([+q[0], +q[1], +q[2], cnt]); });
+  harr.sort(function (u, v) { return (v[0] - u[0]) || (u[2] - v[2]); });
+  return { bracket: bracket, hist: harr, states: states, nc: nc, N: N };
+}
+
+/* V(t) = (−A³)^{−w} ⟨D⟩, t = A⁻⁴.  반환: [[exp4, coef]] 지수 오름차순 (exp4 = 4×지수) */
+function jonesFromBracket(bracket, w) {
+  const sign = (Math.abs(w) % 2) ? -1 : 1;
+  const m = new Map();
+  for (let i = 0; i < bracket.length; i++) {
+    const e = bracket[i][0], c = bracket[i][1] * sign;
+    const e4 = -(e - 3 * w);
+    const v = (m.get(e4) || 0) + c;
+    if (v) m.set(e4, v); else m.delete(e4);
+  }
+  return Array.from(m.entries()).sort(function (u, v) { return u[0] - v[0]; });
+}
+/* 거울 — t → t⁻¹ : exp4 → −exp4 */
+function mirrorTerms(terms) {
+  return terms.map(function (t) { return [-t[0], t[1]]; }).sort(function (u, v) { return u[0] - v[0]; });
+}
+/* 두 [[exp,coef]...] 가 같은가 (부호 포함) */
+function sameTerms(a, b) {
+  if (a.length !== b.length) return false;
+  const A = a.slice().sort(function (u, v) { return u[0] - v[0]; });
+  const B = b.slice().sort(function (u, v) { return u[0] - v[0]; });
+  for (let i = 0; i < A.length; i++) if (A[i][0] !== B[i][0] || A[i][1] !== B[i][1]) return false;
+  return true;
+}
+function writheOf(word) { let w = 0; for (let i = 0; i < word.length; i++) w += word[i] > 0 ? 1 : -1; return w; }
+
+/* 성분 라벨 — 위 위치 p 의 가닥이 속한 성분 번호 */
+function componentInfo(word, n) {
+  const par = []; for (let p = 0; p < n; p++) par.push(p);
+  function find(x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }
+  function uni(a, b) { a = find(a); b = find(b); if (a !== b) par[a] = b; }
+  const at = []; for (let p = 0; p < n; p++) at.push(p);
+  const before = [];
+  for (let c = 0; c < word.length; c++) {
+    before.push(at.slice());
+    const i = Math.abs(word[c]) - 1, t = at[i]; at[i] = at[i + 1]; at[i + 1] = t;
+  }
+  for (let p = 0; p < n; p++) uni(at[p], p);       /* 폐포: 아래 p ↔ 위 p */
+  const map = new Map(), comp = [];
+  for (let p = 0; p < n; p++) { const r = find(p); if (!map.has(r)) map.set(r, map.size); comp.push(map.get(r)); }
+  const rowComp = before.map(function (arr) { return arr.map(function (t) { return comp[t]; }); });
+  const afterComp = at.map(function (t) { return comp[t]; });
+  return { nComp: map.size, comp: comp, rowComp: rowComp, afterComp: afterComp };
+}
+
+/* 연결 수 — 성분 쌍마다 부호합/2 */
+function linkingInfo(word, n) {
+  const ci = componentInfo(word, n);
+  const sums = new Map();
+  for (let c = 0; c < word.length; c++) {
+    const g = word[c], i = Math.abs(g) - 1;
+    const oc = g > 0 ? ci.rowComp[c][i] : ci.rowComp[c][i + 1];
+    const uc = g > 0 ? ci.rowComp[c][i + 1] : ci.rowComp[c][i];
+    if (oc === uc) continue;                        /* 같은 성분의 자기 교차 */
+    const a = Math.min(oc, uc), b = Math.max(oc, uc), key = a + '-' + b;
+    sums.set(key, (sums.get(key) || 0) + (g > 0 ? 1 : -1));
+  }
+  const pairs = [];
+  sums.forEach(function (v, k) { const q = k.split('-'); pairs.push({ a: +q[0], b: +q[1], sum: v, lk: v / 2 }); });
+  pairs.sort(function (u, v) { return (u.a - v.a) || (u.b - v.b); });
+  return { nComp: ci.nComp, comp: ci.comp, rowComp: ci.rowComp, afterComp: ci.afterComp, pairs: pairs };
+}
+
+/* 3색 칠하기 — GF(3) 영공간 (common24.tricolor_braid 포트) */
+function tricolorCount(word, n) {
+  let cur = []; for (let p = 0; p < n; p++) cur.push(p);
+  let nxt = n; const raw = [];
+  for (let c = 0; c < word.length; c++) {
+    const g = word[c], i = Math.abs(g) - 1;
+    if (g > 0) {
+      const over = cur[i], uin = cur[i + 1], uout = nxt++;
+      raw.push([[over, 1], [uin, 1], [uout, 1]]);
+      cur[i] = uout; cur[i + 1] = over;
+    } else {
+      const over = cur[i + 1], uin = cur[i], uout = nxt++;
+      raw.push([[over, 1], [uin, 1], [uout, 1]]);
+      cur[i] = over; cur[i + 1] = uout;
+    }
+  }
+  for (let p = 0; p < n; p++) raw.push([[cur[p], 1], [p, -1]]);
+  const nv = nxt;
+  const rows = raw.map(function (d) {
+    const row = new Array(nv).fill(0);
+    for (let k = 0; k < d.length; k++) row[d[k][0]] = ((row[d[k][0]] + d[k][1]) % 3 + 3) % 3;
+    return row;
+  });
+  let r = 0; const piv = [];
+  for (let c = 0; c < nv; c++) {
+    let pr = -1; for (let i = r; i < rows.length; i++) if (rows[i][c] % 3) { pr = i; break; }
+    if (pr < 0) continue;
+    const tmp = rows[r]; rows[r] = rows[pr]; rows[pr] = tmp;
+    const inv = rows[r][c] % 3 === 1 ? 1 : 2;
+    if (inv === 2) rows[r] = rows[r].map(function (x) { return (x * 2) % 3; });
+    for (let i = 0; i < rows.length; i++) {
+      if (i !== r && rows[i][c] % 3) {
+        const f = rows[i][c] % 3;
+        rows[i] = rows[i].map(function (x, k) { return ((x - f * rows[r][k]) % 3 + 3) % 3; });
+      }
+    }
+    piv.push(c); r++;
+  }
+  const nullity = nv - r;
+  return { vars: nv, rank: r, nullity: nullity, n: Math.pow(3, nullity), tricolorable: nullity >= 2 };
+}
+
+/* ═══════════ 다항식 문자열 ═══════════ */
+/* A 의 로랑 다항식 [[e, c]...] 내림차순 → "−A⁵ − A⁻³ + A⁻⁷" */
+function fmtA(br) {
+  if (!br || !br.length) return '0';
+  let s = '';
+  for (let i = 0; i < br.length; i++) {
+    const e = br[i][0], c = br[i][1], ac = Math.abs(c), neg = c < 0;
+    const t = e === 0 ? String(ac) : (ac === 1 ? '' : String(ac)) + (e === 1 ? 'A' : 'A' + supN(e));
+    s += i === 0 ? (neg ? '−' : '') + t : (neg ? ' − ' : ' + ') + t;
+  }
+  return s;
+}
+/* t 의 다항식 [[exp4, c]...] 지수 오름차순 → "t + t³ − t⁴" (반정수는 t^{1/2}) */
+function fmtT(terms) {
+  if (!terms || !terms.length) return '0';
+  const arr = terms.slice().sort(function (u, v) { return u[0] - v[0]; });
+  let s = '';
+  for (let i = 0; i < arr.length; i++) {
+    const e4 = arr[i][0], c = arr[i][1], ac = Math.abs(c), neg = c < 0;
+    let t;
+    if (e4 % 4 === 0) {
+      const e = e4 / 4;
+      if (e === 0) t = String(ac);
+      else t = (ac === 1 ? '' : String(ac)) + 't' + (e === 1 ? '' : supN(e));
+    } else {
+      const num = e4 / 2;
+      t = (ac === 1 ? '' : String(ac)) + 't^{' + (num < 0 ? '−' + Math.abs(num) : String(num)) + '/2}';
+    }
+    s += i === 0 ? (neg ? '−' : '') + t : (neg ? ' − ' : ' + ') + t;
+  }
+  return s;
+}
+/* 알렉산더 Δ(t) [[e, c]...] (e ≥ 0) → "1 − t + t²" */
+function fmtD(alex) { return fmtT(alex.map(function (t) { return [4 * t[0], t[1]]; })); }
+/* 상태의 항 A^e · d^k → "A³·d" */
+function fmtStateTerm(e, k) {
+  const es = e === 0 ? '' : (e === 1 ? 'A' : 'A' + supN(e));
+  const ds = k === 0 ? '' : (k === 1 ? 'd' : 'd' + supN(k));
+  if (!es && !ds) return '1';
+  return es + (es && ds ? '·' : '') + ds;
+}
+function fmtHist(h) {
+  return h.map(function (t) { return '(' + t[0] + ',' + t[1] + ',' + t[2] + '):' + t[3]; }).join(' · ');
+}
+/* 낱말 표기 — [1,-2,1,-2] → σ₁σ₂⁻¹σ₁σ₂⁻¹ */
+function wordStr(word) {
+  let s = '';
+  for (let i = 0; i < word.length; i++) {
+    const g = word[i];
+    s += 'σ' + subN(Math.abs(g)) + (g < 0 ? '⁻¹' : '');
+  }
+  return s;
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   30_act1.js — ACT I · REIDEMEISTER
+   낱말 4₁ = (σ₁σ₂⁻¹)² (B₃) 위의 세 수선 — R1± (마르코프 안정화) · R2 (σσ⁻¹ 삽입) · R3 (브레이드 관계)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const RE_CAP = 14;
+const RE_BASE = { word: [1, -2, 1, -2], n: 3 };
+
+function reRecompute(st) {
+  const ss = stateSum(st.word, st.n, false);
+  st.bracket = ss.bracket; st.hist = ss.hist;
+  st.writhe = writheOf(st.word);
+  st.jones = jonesFromBracket(st.bracket, st.writhe);
+  st.comps = componentInfo(st.word, st.n).nComp;
+  st.nc = st.word.length;
+}
+
+function reNew() {
+  const st = {
+    word: RE_BASE.word.slice(), n: RE_BASE.n,
+    r2i: 0, r2pos: 2,
+    counts: { r1p: 0, r1n: 0, r2: 0, r3: 0, conj: 0 },
+    last: null, hi: [], resets: 0, moves: 0
+  };
+  reRecompute(st);
+  st.baseJones = st.jones.map(function (t) { return t.slice(); });
+  st.baseBracket = st.bracket.map(function (t) { return t.slice(); });
+  return st;
+}
+
+/* 브레이드 관계가 놓일 수 있는 자리 — 같은 부호 · |i − j| = 1 · 양 끝 생성원이 같음 */
+function reFindTriple(word) {
+  for (let i = 0; i + 2 < word.length; i++) {
+    const a = word[i], b = word[i + 1], c = word[i + 2];
+    if (Math.abs(a) === Math.abs(c) && Math.abs(Math.abs(a) - Math.abs(b)) === 1 &&
+      (a > 0) === (b > 0) && (b > 0) === (c > 0)) return i;
+  }
+  return -1;
+}
+
+function reMove(st, kind) {
+  const nc = st.word.length;
+  if (kind === 'r1p' || kind === 'r1n') {
+    if (nc + 1 > RE_CAP) return false;
+    const s = kind === 'r1p' ? 1 : -1;
+    const stride = st.n;
+    st.word = st.word.concat([s * stride]);
+    st.n = st.n + 1;
+    st.counts[kind === 'r1p' ? 'r1p' : 'r1n']++;
+    st.last = { kind: kind, g: s * stride, g0: stride };
+    st.hi = [nc];
+  } else if (kind === 'r2') {
+    if (nc + 2 > RE_CAP) return false;
+    const g = 1 + (st.r2i % Math.max(1, st.n - 1));
+    const pos = st.r2pos % (nc + 1);
+    st.word = st.word.slice(0, pos).concat([g, -g], st.word.slice(pos));
+    st.r2i++; st.r2pos = (st.r2pos + 3) % 11;
+    st.counts.r2++;
+    st.last = { kind: 'r2', g: g, pos: pos };
+    st.hi = [pos, pos + 1];
+  } else if (kind === 'r3') {
+    let i = reFindTriple(st.word);
+    let conj = false;
+    if (i < 0) {
+      if (nc + 4 > RE_CAP || st.n < 3) return false;
+      st.word = [1, 2].concat(st.word, [-2, -1]);     /* 켤레이션 (σ₁σ₂)·β·(σ₁σ₂)⁻¹ */
+      st.counts.conj++;
+      conj = true;
+      i = reFindTriple(st.word);
+      if (i < 0) return false;
+    }
+    const a = st.word[i], b = st.word[i + 1], s = a > 0 ? 1 : -1;
+    st.word = st.word.slice(0, i).concat([s * Math.abs(b), s * Math.abs(a), s * Math.abs(b)], st.word.slice(i + 3));
+    st.counts.r3++;
+    st.last = { kind: 'r3', conj: conj, i: i, a: a, b: b };
+    st.hi = [i, i + 1, i + 2];
+  } else if (kind === 'reset') {
+    const keepResets = st.resets + 1;
+    const fresh = reNew();
+    fresh.counts = st.counts;      /* 누적 횟수는 지킨다 */
+    fresh.resets = keepResets;
+    Object.keys(fresh).forEach(function (k) { st[k] = fresh[k]; });
+    return true;
+  } else return false;
+  st.moves++;
+  reRecompute(st);
+  return true;
+}
+
+
+const RE = reNew();
+
+/* 마지막 수선의 설명 (판독용) */
+function reLastText(st) {
+  const L = st.last;
+  if (!L) return '없음 — 4₁ 그대로';
+  const sg = k => 'σ' + subN(k);
+  if (L.kind === 'r1p') return 'R1 + — 끄임 ' + sg(L.g0) + ' 하나 (교차 +1 · 래이트 +1) · ⟨D⟩ × (−A³)';
+  if (L.kind === 'r1n') return 'R1 − — 끄임 ' + sg(L.g0) + '⁻¹ 하나 (교차 +1 · 래이트 −1) · ⟨D⟩ × (−A⁻³)';
+  if (L.kind === 'r2') return 'R2 — ' + sg(L.g) + sg(L.g) + '⁻¹ 한 쌍 삽입 (교차 +2 · 래이트 0) · ⟨D⟩ 그대로';
+  if (L.kind === 'r3') {
+    if (L.conj) return 'R3 준비 — 켤레이션 (σ₁σ₂)·β·(σ₁σ₂)⁻¹ 로 ' + sg(L.a) + sg(L.b) + sg(L.a) + ' 를 놓고 → ' + sg(L.b) + sg(L.a) + sg(L.b) + ' (교차 +4 · 래이트 0)';
+    return 'R3 — ' + sg(L.a) + sg(L.b) + sg(L.a) + ' → ' + sg(L.b) + sg(L.a) + sg(L.b) + ' (교차 0 · 래이트 0) · ⟨D⟩ 그대로';
+  }
+  return '';
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   40_act2.js — ACT II · SMOOTH
+   3₁ = σ₁³ 여덟 상태 — 교차를 누르면 A ↔ B 매끄러움이 뒤집히고, 밟은 상태가 ⟨D⟩ 에 더해진다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SM_WORD = [1, 1, 1], SM_N = 2;
+
+const SM = {
+  mask: 0, visited: new Set(), order: [],
+  queue: [], animT: 0, allRuns: 0, resets: 0,
+  detail: [], bracketFull: null, hist: null, jones: null, bracket: null, jonesFlat: null
+};
+
+function smInit() {
+  const ss = stateSum(SM_WORD, SM_N, true);
+  SM.detail = ss.states;               /* 8상태: {mask, a, b, loops, sizes} */
+  SM.bracketFull = ss.bracket;
+  SM.hist = ss.hist;
+  SM.jones = jonesFromBracket(ss.bracket, 3);
+  const t = DATA.targets['3_1'];
+  SM.jonesFlat = t.jones.map(function (q) { return [4 * q[0], q[1]]; });
+}
+smInit();
+
+/* 표시용 비트 — 왼쪽 비트가 첫 교차 (c0 c1 c2) */
+function smBitsL(mask) { return ((mask & 1) ? '1' : '0') + ((mask & 2) ? '1' : '0') + ((mask & 4) ? '1' : '0'); }
+
+/* 상태 하나의 항 A^{2a−3} d^{loops−1} 를 펼친 [[e, c]...] (내림차순) */
+function smTermPoly(mask) {
+  const s = SM.detail[mask], m = new Map();
+  addD(m, 2 * s.a - 3, s.loops - 1);
+  return Array.from(m.entries()).filter(function (kv) { return kv[1]; }).sort(function (u, v) { return v[0] - u[0]; });
+}
+
+/* 지금까지 밟은 상태들의 누적 ⟨D⟩ */
+function smAccBracket() {
+  const m = new Map();
+  const self = SM;
+  SM.visited.forEach(function (mask) {
+    const s = self.detail[mask];
+    addD(m, 2 * s.a - 3, s.loops - 1);
+  });
+  return Array.from(m.entries()).filter(function (kv) { return kv[1]; }).sort(function (u, v) { return v[0] - u[0]; });
+}
+
+function smVisit(mask, add) {
+  if (add && !SM.visited.has(mask)) { SM.visited.add(mask); SM.order.push(mask); return true; }
+  return false;
+}
+
+function smSetMask(mask, add) {
+  SM.mask = mask & 7;
+  const isNew = smVisit(SM.mask, add !== false);
+  SM.bracket = smAccBracket();
+  return isNew;
+}
+
+function smToggle(c) {
+  SM.queue.length = 0;
+  const m = SM.mask ^ (1 << c);
+  const isNew = smSetMask(m);
+  if (AUDIO.isOn()) AUDIO.smoothChord(SM.detail[SM.mask].loops);
+  return isNew;
+}
+
+function smAll8() {
+  SM.queue = [0, 4, 2, 6, 1, 5, 3, 7];      /* 000 → 111 (왼쪽 비트가 첫 교차) */
+  SM.animT = 0; SM.allRuns++;
+  if (REDUCED) {
+    for (let i = 0; i < SM.queue.length; i++) { SM.mask = SM.queue[i]; smVisit(SM.mask, true); }
+    SM.queue = [];
+    SM.bracket = smAccBracket();
+    if (AUDIO.isOn()) AUDIO.smoothChord(SM.detail[SM.mask].loops);
+  }
+}
+
+function smReset() {
+  SM.queue = []; SM.mask = 0; SM.visited = new Set(); SM.order = [];
+  SM.bracket = smAccBracket(); SM.resets++;
+}
+
+/* 프레임마다 — ALL 8 의 차례 훑기 */
+function smAnimate(dt) {
+  if (!SM.queue.length) return;
+  SM.animT += dt;
+  if (SM.animT < 0.11) return;
+  SM.animT = 0;
+  const m = SM.queue.shift();
+  SM.mask = m;
+  const isNew = smVisit(m, true);
+  SM.bracket = smAccBracket();
+  if (AUDIO.isOn()) AUDIO.smoothChord(SM.detail[m].loops);
+  refreshReadout();
+  dirty = true;
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   50_act3.js — ACT III · MIRROR — 존스는 거울을 보고 알렉산더는 못 본다
+   ═══════════════════════════════════════════════════════════════════════════ */
+const MU = { target: '3_1', mode: 'jones', swaps: 0, toggles: 0 };
+const MU_NAMES = {
+  '3_1': '오른손 세잎매듭', '4_1': '8자매듭 — 양손성',
+  '5_1': '오엽매듭 T(2,5)', '5_2': '세 번 꼬인 매듭'
+};
+const MU_ORDER = ['3_1', '4_1', '5_1', '5_2'];
+
+function muData(t) {
+  const T = DATA.targets[t];
+  const vTerms = T.jones.map(function (q) { return [4 * q[0], q[1]]; });      /* exp4 */
+  const vMirror = mirrorTerms(vTerms);
+  const aTerms = T.alex.map(function (q) { return [4 * (q[0] - T.alexCenter), q[1]]; }); /* 가운데 정렬 */
+  const aMirror = mirrorTerms(aTerms);
+  return {
+    T: T, name: MU_NAMES[t],
+    vTerms: vTerms, vMirror: vMirror, aTerms: aTerms, aMirror: aMirror,
+    sym: sameTerms(vTerms, vMirror), alexSym: sameTerms(aTerms, aMirror)
+  };
+}
+
+/* 막대 — [[e, c]...] (e 는 중심 0, 반사는 e → −e) */
+function muBars() {
+  const d = muData(MU.target);
+  if (MU.mode === 'jones') {
+    return {
+      d: d, unit: 1,
+      main: d.vTerms.map(function (q) { return [q[0] / 4, q[1]]; }),
+      mirror: d.vMirror.map(function (q) { return [q[0] / 4, q[1]]; }),
+      sym: d.sym
+    };
+  }
+  return {
+    d: d, unit: 1,
+    main: d.aTerms.map(function (q) { return [q[0] / 4, q[1]]; }),
+    mirror: d.aMirror.map(function (q) { return [q[0] / 4, q[1]]; }),
+    sym: d.alexSym
+  };
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   60_act4.js — ACT IV · LINK — 호프 lk +1 · 보로메안 0·0·0 · 3₁ 3색 칠하기
+   ═══════════════════════════════════════════════════════════════════════════ */
+const LK_MIN = 2, LK_MAX = 9;
+const LK_WORD_BOR = [1, -2, 1, -2, 1, -2];
+const LK = {
+  k: 2, colors: [null, null, null], found: [], foundSet: new Set(),
+  adds: 0, subs: 0, resets: 0, chimes: 0, arcTaps: 0,
+  link: null, tri: null, jones: null, bracket: null, writhe: 0, det: 2
+};
+const BOR = (function () {
+  const ss = stateSum(LK_WORD_BOR, 3, false);
+  const w = writheOf(LK_WORD_BOR);
+  return {
+    word: LK_WORD_BOR, n: 3, bracket: ss.bracket, writhe: w,
+    jones: jonesFromBracket(ss.bracket, w),
+    link: linkingInfo(LK_WORD_BOR, 3), tri: tricolorCount(LK_WORD_BOR, 3), det: 16
+  };
+})();
+
+function lkWord() { const w = []; for (let i = 0; i < LK.k; i++) w.push(1); return w; }
+
+function lkRecompute() {
+  const w = lkWord();
+  const ss = stateSum(w, 2, false);
+  LK.bracket = ss.bracket;
+  LK.writhe = writheOf(w);
+  LK.jones = jonesFromBracket(LK.bracket, LK.writhe);
+  LK.link = linkingInfo(w, 2);
+  LK.tri = tricolorCount(w, 2);
+  LK.det = LK.k;      /* T(2,k): Δ(t) = 1 − t + … + (−t)^{k−1} → |Δ(−1)| = k */
+  LK.word = w;
+}
+lkRecompute();
+
+function lkCheckColors() {
+  const c = LK.colors;
+  if (c[0] === null || c[1] === null || c[2] === null) return { all: false, sum: null, valid: false };
+  const sum = c[0] + c[1] + c[2];
+  return { all: true, sum: sum, valid: sum % 3 === 0 };
+}
+
+function lkSetColor(arc, c) {
+  LK.colors[arc] = c;
+  const chk = lkCheckColors();
+  if (chk.valid) {
+    const key = LK.colors[0] * 9 + LK.colors[1] * 3 + LK.colors[2];
+    if (!LK.foundSet.has(key)) { LK.foundSet.add(key); LK.found.push(LK.colors.slice()); }
+  }
+  if (AUDIO.isOn()) AUDIO.linkTone(c);
+  if (AUDIO.isOn() && LK.foundSet.size === 9 && !LK.chimed) { LK.chimed = true; LK.chimes++; AUDIO.linkComplete(); }
+  return chk;
+}
+function lkCycleArc(arc) {
+  LK.arcTaps++;
+  const cur = LK.colors[arc];
+  const nxt = (cur === null) ? 0 : (cur + 1) % 3;
+  return lkSetColor(arc, nxt);
+}
+function lkClear() {
+  LK.colors = [null, null, null];
+  LK.chimed = false;
+}
+function lkAdd() {
+  if (LK.k >= LK_MAX) return false;
+  LK.k++; LK.adds++; lkRecompute();
+  if (AUDIO.isOn()) AUDIO.linkStep(LK.k);
+  return true;
+}
+function lkSub() {
+  if (LK.k <= LK_MIN) return false;
+  LK.k--; LK.subs++; lkRecompute();
+  if (AUDIO.isOn()) AUDIO.linkStep(LK.k);
+  return true;
+}
+function lkReset() { LK.k = 2; LK.resets++; lkRecompute(); }
+function lkClearAll() { lkClear(); LK.found = []; LK.foundSet = new Set(); }
+/* ═══════════════════════════════════════════════════════════════════════════
+   65_draw.js — 네 막의 판 (플레이트 520 × 760, 논리 좌표)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────── 브레이드 도면의 자리 ───────── */
+function braidGeom(n, nc, area, maxPitch, maxSpan) {
+  const maxDepth = Math.ceil(n / 2) - 1;
+  const M = 34 + 16 * maxDepth;
+  const pad = 13 + 5 * maxDepth;              /* 폐포 호가 위·아래로 넘어가는 몫 */
+  let bw = area.w - 2 * M;
+  if (maxSpan && bw > maxSpan) bw = maxSpan;
+  const bx = area.x + (area.w - bw) / 2;
+  const dx = bw / Math.max(1, n - 1);
+  const inner = Math.max(20, area.h - 2 * pad);
+  const pitch = Math.min(maxPitch || 96, inner / nc);
+  const bh = pitch * nc;
+  const by = area.y + pad + (inner - bh) / 2;
+  const cellH = pitch * 0.70;
+  return {
+    n: n, nc: nc, bx: bx, bw: bw, dx: dx, by: by, bh: bh, pitch: pitch, cellH: cellH, gap: pitch - cellH,
+    yTop: by, yBot: by + (nc - 1) * pitch + cellH,
+    xs: function (p) { return bx + p * dx; },
+    rowY: function (c) { return by + c * pitch; }
+  };
+}
+/* 폐포 호의 꺾은선 — 슬롯 p 의 아래 끝에서 바깥으로 돌아 위 끝으로 */
+function closurePts(geo, p) {
+  const n = geo.n;
+  const left = p < Math.floor(n / 2);
+  const depth = left ? p : (n - 1 - p);
+  const off = 13 + 5 * depth;
+  const sx = left ? geo.bx - 26 - 16 * depth : geo.bx + geo.bw + 26 + 16 * depth;
+  const xp = geo.xs(p);
+  return [[xp, geo.yBot], [xp, geo.yBot + off], [sx, geo.yBot + off], [sx, geo.yTop - off], [xp, geo.yTop - off], [xp, geo.yTop]];
+}
+function compColor(c) { return c === 0 ? INK_A(.88) : c === 1 ? BRZ_A(.95) : SIL_A(.96); }
+
+/* ───────── 브레이드 도면 (위/아래 있음) ───────── */
+function drawBraid(g, word, geo, opt) {
+  opt = opt || {};
+  const n = geo.n, nc = geo.nc, cellH = geo.cellH;
+  const lw = opt.lw || 2.0;
+  const cl = opt.comps || null;
+  const cc = opt.compCol || compColor;
+  const baseCol = opt.col || INK_A(.86);
+  const hi = opt.hi || [];
+  const NS = 20, K = 0.44;
+  /* 행 사이 세로 연결 */
+  for (let c = 0; c < nc - 1; c++) {
+    const y1 = geo.rowY(c) + cellH, y2 = geo.rowY(c + 1);
+    for (let p = 0; p < n; p++) line(g, geo.xs(p), y1, geo.xs(p), y2, cl ? cc(cl.rowComp[c + 1][p]) : baseCol, lw);
+  }
+  for (let c = 0; c < nc; c++) {
+    const gv = word[c], i = Math.abs(gv) - 1, pos = gv > 0;
+    const y0 = geo.rowY(c), y1 = y0 + cellH;
+    for (let p = 0; p < n; p++) if (p !== i && p !== i + 1) line(g, geo.xs(p), y0, geo.xs(p), y1, cl ? cc(cl.rowComp[c][p]) : baseCol, lw);
+    const oS = pos ? i : i + 1, oT = pos ? i + 1 : i;
+    const uS = oT, uT = oS;
+    const oCol = cl ? cc(cl.rowComp[c][oS]) : (opt.col || IVY_A(.95));
+    const uCol = cl ? cc(cl.rowComp[c][uS]) : INK_A(.60);
+    /* S 곡선 — 세로로 들어와 교차 가운데에서 엇갈려 세로로 나간다 */
+    const oP = cubicPts(geo.xs(oS), y0, geo.xs(oS), y0 + K * cellH, geo.xs(oT), y1 - K * cellH, geo.xs(oT), y1, NS);
+    const uP = cubicPts(geo.xs(uS), y0, geo.xs(uS), y0 + K * cellH, geo.xs(uT), y1 - K * cellH, geo.xs(uT), y1, NS);
+    const b0 = Math.round(NS * 0.40), b1 = Math.round(NS * 0.60);
+    strokePts(g, uP, 0, b0, uCol, lw);
+    strokePts(g, uP, b1, NS, uCol, lw);
+    strokePts(g, oP, 0, NS, oCol, lw);
+    if (hi.length && hi.indexOf(c) >= 0) {
+      g.save(); g.setLineDash([3, 3]); g.strokeStyle = BRZ_A(.50); g.lineWidth = 1;
+      g.strokeRect(geo.xs(i) - 7, y0 + 2.5, geo.xs(i + 1) - geo.xs(i) + 14, cellH - 5); g.restore();
+    }
+    if (opt.marks) {
+      const ym = (y0 + y1) / 2;
+      txt(g, pos ? '+' : '−', geo.xs(i + 1) + 9, ym + 3.5, '600 11px ' + MONO, pos ? BRZ_A(.92) : SIL_A(.88), 'left');
+    }
+  }
+  /* 폐포 호 */
+  for (let p = 0; p < n; p++) cornerPath(g, closurePts(geo, p), 14, cl ? cc(cl.comp[p]) : baseCol, lw);
+}
+
+/* ───────── 매끄러운 도면 (상태합의 상태 하나) ───────── */
+function drawSmoothed(g, word, geo, mask, opt) {
+  opt = opt || {};
+  const n = geo.n, nc = geo.nc, cellH = geo.cellH;
+  const lw = opt.lw || 2.3;
+  const col = opt.col || IVY_A(.95);
+  const D = Math.min(geo.gap * 0.62, 20);
+  for (let c = 0; c < nc - 1; c++) {
+    const y1 = geo.rowY(c) + cellH, y2 = geo.rowY(c + 1);
+    for (let p = 0; p < n; p++) line(g, geo.xs(p), y1, geo.xs(p), y2, col, lw);
+  }
+  for (let c = 0; c < nc; c++) {
+    const gv = word[c], i = Math.abs(gv) - 1, pos = gv > 0;
+    const y0 = geo.rowY(c), y1 = y0 + cellH, ym = (y0 + y1) / 2;
+    const bit = (mask >> c) & 1;
+    const vertical = (bit === 0) ? pos : !pos;      /* 양의 교차: A = 세로 */
+    for (let p = 0; p < n; p++) if (p !== i && p !== i + 1) line(g, geo.xs(p), y0, geo.xs(p), y1, col, lw);
+    if (vertical) {
+      const bul = Math.min(geo.dx * 0.20, 16);
+      curve2(g, geo.xs(i), y0, geo.xs(i) - bul, ym, geo.xs(i), y1, col, lw);
+      curve2(g, geo.xs(i + 1), y0, geo.xs(i + 1) + bul, ym, geo.xs(i + 1), y1, col, lw);
+    } else {
+      curve3(g, geo.xs(i), y0, geo.xs(i), y0 + D, geo.xs(i + 1), y0 + D, geo.xs(i + 1), y0, col, lw);
+      curve3(g, geo.xs(i), y1, geo.xs(i), y1 + D, geo.xs(i + 1), y1 + D, geo.xs(i + 1), y1, col, lw);
+    }
+  }
+  for (let p = 0; p < n; p++) cornerPath(g, closurePts(geo, p), 14, col, lw);
+  if (opt.cells) {
+    for (let c = 0; c < nc; c++) {
+      const gv = word[c], i = Math.abs(gv) - 1;
+      const y0 = geo.rowY(c), y1 = y0 + cellH;
+      const bit = (mask >> c) & 1;
+      g.save(); g.setLineDash([2.5, 3]); g.strokeStyle = INK_A(.16); g.lineWidth = 1;
+      g.strokeRect(geo.xs(i) - 18, y0 - 4, geo.xs(i + 1) - geo.xs(i) + 36, cellH + 8); g.restore();
+      txt(g, (c + 1) + ' · ' + (bit ? 'B' : 'A'), geo.xs(i + 1) + 23, (y0 + y1) / 2 + 3, '500 8.6px ' + MONO, bit ? BRZ_A(.95) : INK_A(.6), 'left', '0.4px');
+    }
+  }
+}
+
+/* ═════════════════════ ACT I · REIDEMEISTER ═════════════════════ */
+const RE_AREA = { x: 20, y: 56, w: 480, h: 400 };
+function drawReid(g) {
+  const st = RE;
+  const w = st.writhe;
+  chrome(g, 'I', 'REIDEMEISTER', 'CROSSINGS ' + st.word.length + '/' + RE_CAP + ' · WRITHE ' + (w < 0 ? '−' : '+') + Math.abs(w) + ' · STRANDS ' + st.n, 'RUB IT OUT. THE POLYNOMIAL STAYS.');
+  const geo = braidGeom(st.n, st.word.length, RE_AREA, 100, 300);
+  drawBraid(g, st.word, geo, { hi: st.hi, lw: 2.1 });
+
+  /* 아래 — 다항식 */
+  line(g, 40, 474, 480, 474, INK_A(.12), 1);
+  txt(g, 'KAUFFMAN BRACKET  ⟨D⟩', 40, 500, '500 8.6px ' + MONO, INK_A(.5), 'left', '1.8px');
+  const bs = fmtA(st.bracket);
+  txt(g, bs, 40, 526, '500 ' + (bs.length > 26 ? 12.5 : 15) + 'px ' + MONO, INK_A(.93), 'left', '0.2px');
+  txt(g, 'JONES  V(t) — 세 수선이 못 흔드는 것', 40, 562, '500 8.6px ' + MONO, BRZ_A(.72), 'left', '1.8px');
+  const js = fmtT(st.jones);
+  txt(g, 'V(t) = ' + js, 40, 592, '600 ' + (js.length > 22 ? 16 : 20) + 'px ' + MONO, BRZ_A(.98), 'left', '0.2px');
+  txtS(g, '낱말  ' + wordStr(st.word), 40, 620, '500', 9.4, MONO, INK_A(.64), 'left', '0.3px');
+  txtS(g, '가닥 ' + st.n + '  ·  교차 ' + st.word.length + '  ·  래이트 ' + (w < 0 ? '−' : '+') + Math.abs(w) + '  ·  성분 ' + st.comps + '  ·  Δ(t) = 1 − 3t + t²  ·  det 5', 40, 642, '500', 8.6, MONO, INK_A(.5), 'left', '0.3px');
+  const lt = reLastText(st);
+  txtS(g, lt.length > 84 ? lt.slice(0, 83) + '…' : lt, 40, 668, '500', 9, MONO, INK_A(.74), 'left', '0.2px');
+  txt(g, 'R1 60/60 ×(−A³) · R2 120/120 · R3 120/120 · 켤레이션 60/60 · 상태합↔TL 300/300 · 불일치 0', 40, 694, '500 8px ' + MONO, INK_A(.38), 'left', '0.6px');
+}
+
+/* ═════════════════════ ACT II · SMOOTH ═════════════════════ */
+const SM_GEO = braidGeom(2, 3, { x: 140, y: 70, w: 240, h: 330 }, 104, 156);
+function drawSmooth(g) {
+  const d = SM.detail[SM.mask];
+  chrome(g, 'II', 'SMOOTH', '3₁ = σ₁³ · STATE ' + smBitsL(SM.mask) + ' · LOOPS ' + d.loops, 'EIGHT STATES. ONE LINE.');
+  drawSmoothed(g, SM_WORD, SM_GEO, SM.mask, { cells: true });
+
+  line(g, 40, 392, 480, 392, INK_A(.12), 1);
+  txt(g, 'LOOPS', 48, 424, '500 8.6px ' + MONO, INK_A(.5), 'left', '1.8px');
+  txt(g, String(d.loops), 46, 486, '400 54px ' + SERIF, INK_A(.95), 'left');
+  txt(g, 'a ' + d.a + '  ·  b ' + d.b, 168, 432, '500 12px ' + MONO, INK_A(.85), 'left', '0.6px');
+  txt(g, '고리 길이  ' + d.sizes.join(' · '), 168, 458, '500 10px ' + MONO, INK_A(.62), 'left', '0.4px');
+  txt(g, '항  ' + fmtStateTerm(2 * d.a - 3, d.loops - 1), 168, 486, '500 14px ' + MONO, BRZ_A(.96), 'left', '0.4px');
+
+  line(g, 40, 512, 480, 512, INK_A(.12), 1);
+  const done = SM.visited.size >= 8;
+  txt(g, '⟨D⟩ 누적 — ' + SM.visited.size + ' / 8 상태', 40, 538, '500 8.6px ' + MONO, INK_A(.5), 'left', '1.8px');
+  const acc = SM.bracket && SM.bracket.length ? fmtA(SM.bracket) : '—';
+  txt(g, acc, 40, 568, '500 ' + (acc.length > 26 ? 13 : 16) + 'px ' + MONO, done ? BRZ_A(.98) : INK_A(.88), 'left', '0.2px');
+  if (done) {
+    txt(g, 'w = 3  ·  (−A³)⁻³ ⟨D⟩  =  V(t)', 40, 606, '500 8.6px ' + MONO, BRZ_A(.72), 'left', '1.8px');
+    const js = fmtT(SM.jones);
+    txt(g, 'V(t) = ' + js, 40, 640, '600 22px ' + MONO, BRZ_A(1), 'left', '0.2px');
+  } else {
+    txt(g, '여덟 상태를 모두 더하면 V(t) 가 나온다 — ALL 8', 40, 610, '500 9.6px ' + MONO, INK_A(.42), 'left', '0.4px');
+  }
+  txt(g, '상태 분포 (3₁)  (3,0,2):1 · (2,1,1):3 · (1,2,2):3 · (0,3,3):1', 40, 692, '500 8.2px ' + MONO, INK_A(.36), 'left', '0.5px');
+}
+
+/* ═════════════════════ ACT III · MIRROR ═════════════════════ */
+function drawMirror(g) {
+  const b = muBars(), d = b.d, T = d.T;
+  const jones = MU.mode === 'jones';
+  chrome(g, 'III', 'MIRROR', jones ? 'JONES  V(t) · V(t⁻¹)' : 'ALEXANDER  Δ(t) · Δ(t⁻¹)', 'JONES SEES THE MIRROR. ALEXANDER DOES NOT.');
+  const cx = 260, cy = 252, sc = 26, H = 44;
+
+  txt(g, T.disp + ' — ' + d.name, 48, 76, '400 17px ' + KRSERIF, INK_A(.93), 'left', '0.2px');
+  txt(g, jones ? 'JONES' : 'ALEXANDER', 472, 76, '500 9.4px ' + MONO, BRZ_A(.85), 'right', '1.8px');
+  line(g, 40, 90, 480, 90, INK_A(.12), 1);
+
+  /* 축 */
+  line(g, 54, cy, 466, cy, INK_A(.22), 1);
+  dash(g, cx, 104, cx, 392, INK_A(.14), 1, [3, 4]);
+  for (let e = -7; e <= 7; e++) {
+    const x = cx + sc * e;
+    line(g, x, cy - 3, x, cy + 4, INK_A(.24), 1);
+    txt(g, e < 0 ? '−' + Math.abs(e) : String(e), x, cy + 17, '500 7.4px ' + MONO, INK_A(e === 0 ? .62 : .34), 'center');
+  }
+  txt(g, jones ? 'e — t 의 지수' : 'e — 가운데 정렬 (t ↔ t⁻¹)', 472, cy + 34, '500 7.8px ' + MONO, INK_A(.36), 'right', '0.6px');
+
+  /* 청동 — 거울의 막대 (뒤, 넓게) */
+  for (let i = 0; i < b.mirror.length; i++) {
+    const e = b.mirror[i][0], c = b.mirror[i][1];
+    const x = cx + sc * e, y1 = cy, y0 = cy - c * H;
+    const top = Math.min(y0, y1), h = Math.abs(y0 - y1);
+    g.fillStyle = BRZ_A(.46); g.fillRect(x - 9.5, top, 19, h);
+    g.strokeStyle = BRZ_A(.85); g.lineWidth = 1; g.strokeRect(x - 9.5 + .5, top + .5, 18, Math.max(0, h - 1));
+  }
+  /* 상아 — V(t) / Δ(t) 막대 (앞, 좁게) */
+  for (let i = 0; i < b.main.length; i++) {
+    const e = b.main[i][0], c = b.main[i][1];
+    const x = cx + sc * e, y1 = cy, y0 = cy - c * H;
+    const top = Math.min(y0, y1), h = Math.abs(y0 - y1);
+    g.fillStyle = IVY_A(.94); g.fillRect(x - 5, top, 10, h);
+    txt(g, (c > 0 ? '+' : '−') + Math.abs(c), x, c > 0 ? top - 5 : top + h + 10, '500 7.4px ' + MONO, INK_A(.5), 'center');
+  }
+
+  /* 범례 */
+  const ly = 418;
+  g.fillStyle = IVY_A(.94); g.fillRect(48, ly - 8, 10, 10);
+  txt(g, jones ? 'V(t)' : 'Δ(t)', 64, ly + 1, '500 9.6px ' + MONO, INK_A(.78), 'left', '0.4px');
+  g.fillStyle = BRZ_A(.46); g.fillRect(128, ly - 8, 10, 10); g.strokeStyle = BRZ_A(.85); g.strokeRect(128.5, ly - 7.5, 9, 9);
+  txt(g, jones ? 'V(t⁻¹) — 거울 (e → −e)' : 'Δ(t⁻¹) — 거울', 144, ly + 1, '500 9.6px ' + MONO, INK_A(.78), 'left', '0.4px');
+  txt(g, b.sym ? '겹친다 ✓' : '어긋난다 ✗', 472, ly + 1, '500 9.6px ' + MONO, b.sym ? INK_A(.72) : BRZ_A(.95), 'right', '0.6px');
+
+  /* 다항식 */
+  if (jones) {
+    txt(g, 'V(t) = ' + fmtT(d.vTerms), 40, 458, '500 13.5px ' + MONO, IVY_A(.95), 'left', '0.2px');
+    txt(g, 'V(t⁻¹) = ' + fmtT(d.vMirror), 40, 484, '500 13.5px ' + MONO, BRZ_A(.95), 'left', '0.2px');
+    txt(g, b.sym ? '겹친다 — V(t) = V(t⁻¹): 양손성과 어긋나지 않는다 (필요조건)' : '어긋난다 — 키랄: 거울은 다른 매듭이다', 40, 520, '500 9.6px ' + MONO, b.sym ? INK_A(.7) : BRZ_A(.95), 'left', '0.2px');
+  } else {
+    txt(g, 'Δ(t) = ' + fmtD(T.alex), 40, 458, '500 13.5px ' + MONO, IVY_A(.95), 'left', '0.2px');
+    txt(g, 'Δ(t) ≐ t^k Δ(t⁻¹) — 가운데를 0 에 맞추면 제자리', 40, 484, '500 10.6px ' + MONO, BRZ_A(.92), 'left', '0.2px');
+    txt(g, b.sym ? '반사해도 제자리 — 팔린드롬 · 거울을 못 본다' : '——', 40, 520, '500 9.6px ' + MONO, INK_A(.7), 'left', '0.2px');
+  }
+
+  line(g, 40, 544, 480, 544, INK_A(.10), 1);
+  txt(g, 'V(1) = 1 (매듭)  ·  |V(−1)| = det = ' + T.det + '  ·  span ' + T.span + ' = 교차수 ' + T.cross, 40, 570, '500 9.4px ' + MONO, INK_A(.56), 'left', '0.3px');
+  txt(g, 'Δ(t) = ' + fmtD(T.alex) + '  ·  det = |Δ(−1)| = ' + T.det + '  ·  3색 ' + (T.tri === 9 ? '9색칠' : '3색칠 (상수뿐)'), 40, 594, '500 9.4px ' + MONO, INK_A(.56), 'left', '0.3px');
+  txt(g, 'V(t⁻¹) = V(거울)  ·  Δ(거울) = Δ  ·  행렬식도 3색도 거울을 못 본다', 40, 618, '500 9.4px ' + MONO, INK_A(.56), 'left', '0.3px');
+  const foot = MU.target === '5_1' ? '5₁ ↔ 10₁₃₂ — 존스도 알렉산더도 같은 다른 매듭 (det 5)'
+    : MU.target === '5_2' ? '5₂ ↔ 11n57 — 존스가 같은 다른 매듭'
+      : MU.target === '3_1' ? '존스는 완전한 불변량이 아니다 — 5₁ ↔ 10₁₃₂ · 5₂ ↔ 11n57 · 변이 쌍 11n34 ↔ 11n42'
+        : '변이 쌍 11n34 ↔ 11n42 — 존스·HOMFLY·알렉산더가 모두 같다';
+  txtS(g, foot, 40, 660, '500', 8.6, MONO, INK_A(.42), 'left', '0.3px');
+  txt(g, '같은 다항식 ≠ 같은 매듭', 40, 684, '500 8.6px ' + MONO, INK_A(.36), 'left', '0.3px');
+}
+
+/* ═════════════════════ ACT IV · LINK ═════════════════════ */
+const LK_GEO_A = function (k) { return braidGeom(2, k, { x: 26, y: 80, w: 222, h: 238 }, 62, 104); };
+const LK_GEO_BOR = braidGeom(3, 6, { x: 276, y: 80, w: 222, h: 238 }, 42, 150);
+const LK_GEO_TRI = braidGeom(2, 3, { x: 120, y: 366, w: 280, h: 282 }, 82, 142);
+
+function triPieces(geo) {
+  /* 3₁ = σ₁³ 의 세 호 — X(위 교차 0 을 지나는 호), Y(교차 1), Z(교차 2).  좌표 목록 [[x0,y0,x1,y1]...] + closure */
+  const x0 = geo.xs(0), x1 = geo.xs(1);
+  const y0 = c => geo.rowY(c), y1 = c => geo.rowY(c) + geo.cellH;
+  const under = (c, ta, tb) => {   /* TR(c) → BL(c) 의 ta..tb 구간 */
+    const ax = lerp(x1, x0, ta), ay = lerp(y0(c), y1(c), ta);
+    const bx = lerp(x1, x0, tb), by = lerp(y0(c), y1(c), tb);
+    return [ax, ay, bx, by];
+  };
+  const over = c => [x0, y0(c), x1, y1(c)];
+  const vs0 = c => [x0, y1(c), x0, y0(c + 1)];
+  const vs1 = c => [x1, y1(c), x1, y0(c + 1)];
+  return [
+    /* 호 X */
+    { lines: [over(0), vs1(0), under(1, 0, 0.42), under(2, 0.58, 1)], closure: 0 },
+    /* 호 Y */
+    { lines: [under(0, 0.58, 1), vs0(0), over(1), vs1(1), under(2, 0, 0.42)], closure: -1 },
+    /* 호 Z */
+    { lines: [under(1, 0.58, 1), vs0(1), over(2), under(0, 0, 0.42)], closure: 1 }
+  ];
+}
+
+function drawTri31(g, geo, colors) {
+  const X0 = geo.xs(0), X1 = geo.xs(1);
+  const colOf = c => c === null ? INK_A(.30) : (c === 0 ? IVORY : c === 1 ? BRONZE : SILVER);
+  const lw = 2.5;
+  const P = triPieces(geo);
+  for (let a = 0; a < 3; a++) {
+    const col = colOf(colors[a]);
+    for (let i = 0; i < P[a].lines.length; i++) { const s = P[a].lines[i]; line(g, s[0], s[1], s[2], s[3], col, lw); }
+    if (P[a].closure >= 0) cornerPath(g, closurePts(geo, P[a].closure), 14, col, lw);
+  }
+  /* 호 이름 */
+  for (let c = 0; c < 3; c++) {
+    const ym = (geo.rowY(c) + geo.rowY(c) + geo.cellH) / 2;
+    txt(g, ['X', 'Y', 'Z'][c], X0 - 46, ym + 4, '600 11px ' + MONO, colOf(colors[c] === null ? null : colors[c]), 'right', '0.5px');
+  }
+}
+
+/* 호 X·Y·Z 의 표본점 — 터치 판정용 */
+function triSamples(geo) {
+  const P = triPieces(geo), out = [[], [], []];
+  for (let a = 0; a < 3; a++) {
+    const arr = out[a];
+    for (let i = 0; i < P[a].lines.length; i++) {
+      const s = P[a].lines[i];
+      for (let k = 0; k <= 10; k++) arr.push([lerp(s[0], s[2], k / 10), lerp(s[1], s[3], k / 10)]);
+    }
+    if (P[a].closure >= 0) {
+      const pts = closurePts(geo, P[a].closure);
+      for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k <= 8; k++) arr.push([lerp(pts[i][0], pts[i + 1][0], k / 8), lerp(pts[i][1], pts[i + 1][1], k / 8)]);
+    }
+  }
+  return out;
+}
+const LK_TRI_SAMPLES = triSamples(LK_GEO_TRI);
+
+function triArcAt(px, py) {
+  let best = -1, bd = 24 * 24;
+  for (let a = 0; a < 3; a++) {
+    const arr = LK_TRI_SAMPLES[a];
+    for (let i = 0; i < arr.length; i++) {
+      const dx = arr[i][0] - px, dy = arr[i][1] - py, d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = a; }
+    }
+  }
+  return best;
+}
+
+function drawLink(g) {
+  const lk = LK.link;
+  let lkTxt;
+  if (lk.nComp === 2) lkTxt = 'HOPF lk ' + (lk.pairs.length && lk.pairs[0].lk > 0 ? '+' : '') + (lk.pairs.length ? lk.pairs[0].lk : '—');
+  else lkTxt = 'KNOT 3₁';
+  chrome(g, 'IV', 'LINK', 'T(2,' + LK.k + ') · det ' + LK.det + ' · 3색 ' + LK.tri.n + ' · ' + lkTxt, 'ZERO LINKING, STILL TIED.');
+
+  /* 두 고리 */
+  txtS(g, 'σ₁' + supN(LK.k) + ' — T(2,' + LK.k + ')' + (LK.k === 2 ? ' · 호프' : LK.k === 3 ? ' · 3₁' : ''), 26, 60, '500', 9, MONO, INK_A(.66), 'left', '1.0px');
+  txtS(g, '(σ₁σ₂⁻¹)³ — 보로메안', 300, 60, '500', 9, MONO, INK_A(.66), 'left', '1.0px');
+  const geoA = LK_GEO_A(LK.k);
+  drawBraid(g, LK.word, geoA, { comps: lk, marks: true, lw: LK.k > 5 ? 1.7 : 2.0 });
+  drawBraid(g, LK_WORD_BOR, LK_GEO_BOR, { comps: BOR.link, marks: true, lw: 2.0 });
+
+  /* 구분선 */
+  line(g, 26, 342, 494, 342, INK_A(.12), 1);
+  txtS(g, 'TRICOLOR — 3₁', 26, 362, '500', 9, MONO, INK_A(.62), 'left', '1.6px');
+  txt(g, 'a + b + c ≡ 0 (mod 3)', 494, 362, '500 9px ' + MONO, INK_A(.5), 'right', '1.0px');
+
+  drawTri31(g, LK_GEO_TRI, LK.colors);
+
+  /* 색 칠하기 판독 */
+  const chk = lkCheckColors();
+  const c = LK.colors;
+  const lbl = k => c[k] === null ? '·' : String(c[k]);
+  let s = '호 X · Y · Z = (' + lbl(0) + ', ' + lbl(1) + ', ' + lbl(2) + ')';
+  txt(g, s, 40, 668, '500 11px ' + MONO, INK_A(.8), 'left', '0.4px');
+  if (chk.all) {
+    txt(g, c[0] + ' + ' + c[1] + ' + ' + c[2] + ' = ' + chk.sum + ' ≡ ' + (chk.sum % 3) + ' (mod 3)  ' + (chk.valid ? '✓ 해' : '✗'), 40, 692, '500 10.4px ' + MONO, chk.valid ? BRZ_A(.98) : SIL_A(.75), 'left', '0.4px');
+  } else {
+    txt(g, '색 버튼이나 도면의 호를 눌러 색을 칠하세요', 40, 692, '500 9.6px ' + MONO, INK_A(.42), 'left', '0.4px');
+  }
+  /* 찾은 색칠 9칸 */
+  const found = DATA.tri31;
+  for (let i = 0; i < found.length; i++) {
+    const key = found[i][0] * 9 + found[i][1] * 3 + found[i][2];
+    const has = LK.foundSet.has(key);
+    const bx = 40 + i * 42, by = 712;
+    for (let k = 0; k < 3; k++) {
+      const cc = found[i][k];
+      const col = cc === 0 ? IVORY : cc === 1 ? BRONZE : SILVER;
+      if (has) dot(g, bx + k * 10 + 4, by, 3.4, col);
+      else ring(g, bx + k * 10 + 4, by, 3.0, INK_A(.22), 1);
+    }
+  }
+  txt(g, '찾은 색칠 ' + LK.foundSet.size + ' / 9', 494, 715, '500 8.6px ' + MONO, LK.foundSet.size === 9 ? BRZ_A(.95) : INK_A(.5), 'right', '0.6px');
+}
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════ */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null, lastT = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, glideTo, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), t0 + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  /* REIDEMEISTER — R1: 브래킷의 −A³ 만큼 한 옥타브 내려갔다 래이트와 함께 제자리로 */
+  function reidR1(sign) {
+    if (sign > 0) { tone(440, 0.17, 0.05, 'sine', 220); tone(220, 0.17, 0.05, 'sine', 440, null, 0.17); }
+    else { tone(220, 0.17, 0.05, 'sine', 440); tone(440, 0.17, 0.05, 'sine', 220, null, 0.17); }
+  }
+  function reidOther() { const now = (window.performance && performance.now ? performance.now() : Date.now()); if (now - lastT < 60) return; lastT = now; tone(294, 0.09, 0.035, 'sine'); }
+  /* SMOOTH — 고리 수만큼 화음이 늘어난다: 1 → 220, 2 → +330, 3 → +440 */
+  function smoothChord(loops) {
+    tone(220, 0.20, 0.05, 'sine');
+    if (loops >= 2) tone(330, 0.20, 0.04, 'sine');
+    if (loops >= 3) tone(440, 0.22, 0.035, 'sine');
+  }
+  /* MIRROR — 막대를 반사할 때 소리가 거꾸로 뒤집힌다 (f → 880 − f) */
+  function mirrorFlip(f) {
+    tone(f, 0.16, 0.05, 'sine');
+    tone(Math.max(60, 880 - f), 0.18, 0.045, 'sine', null, 0.17);
+  }
+  /* LINK — 호마다 한 음 (0·1·2 → 262·330·392 Hz), 9색칠을 다 채우면 세 음이 한 번에 */
+  const LCOL = [262, 330, 392];
+  function linkTone(c) { tone(LCOL[c] || 262, 0.16, 0.05, 'sine'); }
+  function linkComplete() { tone(262, 1.0, 0.07, 'sine'); tone(330, 1.0, 0.055, 'sine'); tone(392, 1.0, 0.045, 'sine'); }
+  function linkStep(k) { tone(180 + k * 22, 0.10, 0.04, 'sine'); }
+
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, tone: tone,
+    reidR1: reidR1, reidOther: reidOther, smoothChord: smoothChord, mirrorFlip: mirrorFlip,
+    linkTone: linkTone, linkComplete: linkComplete, linkStep: linkStep,
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['reid', 'smooth', 'mirror', 'link'];
+let ACT = 'reid';
+
+const SUBINV = { '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+function hsub(s) { return String(s).replace(/[₁₂₃₄₅₆₇₈₉]/g, function (ch) { return '<sub>' + SUBINV[ch] + '</sub>'; }); }
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+
+/* ───────── ACT I 판독 ───────── */
+function reBracketFactor() {
+  const a = RE.bracket, b = RE.baseBracket;
+  if (sameTerms(a, b)) return '그대로';
+  if (a.length === b.length && a.length) {
+    const k = (a[0][0] - b[0][0]) / 3;
+    if (Math.floor(k) === k) {
+      let ok = true;
+      const sg = Math.pow(-1, Math.abs(k));
+      for (let i = 0; i < a.length; i++) if (a[i][0] !== b[i][0] + 3 * k || a[i][1] !== b[i][1] * sg) { ok = false; break; }
+      if (ok) return '× (−A³)' + (k === 1 ? '' : k === -1 ? '⁻¹' : supN(k));
+    }
+  }
+  return '—';
+}
+function roReid() {
+  const st = RE, c = st.counts;
+  const same = sameTerms(st.jones, st.baseJones);
+  let s = '';
+  s += row('도면 — 4₁', '가닥 ' + st.n + ' · 교차 ' + st.word.length + ' · 성분 ' + st.comps);
+  s += row('램이트 w', (st.writhe < 0 ? '−' : '+') + Math.abs(st.writhe));
+  s += row('교차 수', st.word.length + ' / ' + RE_CAP + '<em>' + fmtInt(Math.pow(2, st.word.length)) + ' 상태</em>');
+  s += row('브래킷 ⟨D⟩', fmtA(st.bracket), 'hi');
+  s += row('브래킷 변화 — 4₁ 대비', reBracketFactor());
+  s += row('존스 V(t)', fmtT(st.jones), 'hi');
+  s += row('존스 변화 — 4₁ 대비', same ? '없음 ✓' : '달라짐 ✗', same ? 'hi' : '');
+  s += rowStack('수선 횟수', 'R1+ ' + c.r1p + ' · R1− ' + c.r1n + ' · R2 ' + c.r2 + ' · R3 ' + c.r3 + ' · 켤레이션 ' + c.conj + ' · RESET ' + st.resets);
+  s += rowStack('마지막 수선', reLastText(st));
+  s += rowStack('기계 검증 — 계산 2', 'R1 60/60 ×(−A³) · R2 120/120 · R3 120/120 · 켤레이션 60/60 · 상태합↔TL 300/300', 'lo');
+  s += rowStack('4₁ — 출발 도면', '⟨D⟩ = A⁸ − A⁴ + 1 − A⁻⁴ + A⁻⁸ · V = t⁻² − t⁻¹ + 1 − t + t² · Δ = 1 − 3t + t² · det 5', 'lo');
+  return s;
+}
+
+/* ───────── ACT II 판독 ───────── */
+function roSmooth() {
+  const d = SM.detail[SM.mask], n = SM.visited.size;
+  let s = '';
+  s += row('상태 — 비트 c0 c1 c2', smBitsL(SM.mask) + '<em>' + n + ' / 8 밟음</em>', 'hi');
+  s += row('a · b', d.a + ' · ' + d.b);
+  s += row('남는 고리', String(d.loops), 'hi');
+  s += row('고리 길이 (반쪽 변)', d.sizes.join(' · '));
+  s += row('이 상태의 항', fmtStateTerm(2 * d.a - 3, d.loops - 1), 'hi');
+  const acc = (SM.bracket && SM.bracket.length) ? fmtA(SM.bracket) : '—';
+  s += rowStack('⟨D⟩ 누적 — ' + n + ' / 8 상태', acc, n >= 8 ? 'hi' : '');
+  s += rowStack('w = 3 → (−A³)⁻³ ⟨D⟩', n >= 8 ? 'V(t) = ' + fmtT(SM.jones) : '여덟 상태를 모두 더하면 나온다', n >= 8 ? 'hi' : 'lo');
+  s += rowStack('상태 분포 (3₁) · 8상태', fmtHist(DATA.hist['3_1']), 'lo');
+  s += rowStack('4₁ · 16상태', fmtHist(DATA.hist['4_1']), 'lo');
+  s += rowStack('5₁ · 32상태', fmtHist(DATA.hist['5_1']), 'lo');
+  s += rowStack('호프 + · 4상태', fmtHist(DATA.hist['Hopf+']), 'lo');
+  s += rowStack('보로메안 · 64상태', fmtHist(DATA.hist['Borromean']), 'lo');
+  return s;
+}
+
+/* ───────── ACT III 판독 ───────── */
+function roMirror() {
+  const d = muData(MU.target), T = d.T;
+  let s = '';
+  s += row('대상', T.disp + ' — ' + d.name, 'hi');
+  s += row('V(t)', fmtT(d.vTerms), 'hi');
+  s += row('V(t⁻¹) — 거울', fmtT(d.vMirror), 'hi');
+  s += row('V 대칭', d.sym ? '예 — V(t) = V(t⁻¹)' : '아니오 — 키랄', d.sym ? '' : 'hi');
+  s += row('Δ(t)', fmtD(T.alex));
+  s += row('Δ 대칭', d.alexSym ? '예 — 팔린드롬' : '아니오');
+  s += row('det = |Δ(−1)|', String(T.det));
+  s += row('스팬 V = 교차수', T.span + ' = ' + T.cross);
+  s += row('3색 칠하기', T.tri === 9 ? '9색칠' : '3색칠 (상수뿐)');
+  s += row('모드', MU.mode === 'jones' ? 'JONES — 막대는 e → −e 반사' : 'ALEXANDER — 가운데 정렬 (e − c)');
+  s += rowStack('같은 다항식의 다른 매듭', '5₁ ↔ 10₁₃₂ · 5₂ ↔ 11n57 · 변이 쌍 11n34 ↔ 11n42', 'lo');
+  return s;
+}
+
+/* ───────── ACT IV 판독 ───────── */
+function lkColorStr() {
+  return '(' + LK.colors.map(function (c) { return c === null ? '·' : String(c); }).join(', ') + ')';
+}
+function lkNonconstFound() {
+  let n = 0;
+  LK.found.forEach(function (c) { if (!(c[0] === c[1] && c[1] === c[2])) n++; });
+  return n;
+}
+function roLink() {
+  const lk = LK.link, tri = LK.tri;
+  const chk = lkCheckColors();
+  let s = '';
+  s += row('왼쪽 고리 — σ₁' + supN(LK.k), 'T(2,' + LK.k + ') · 성분 ' + lk.nComp, 'hi');
+  if (lk.nComp === 1) s += row('연결 수', '— 성분 하나 (매듭)');
+  else s += row('연결 수 lk(A, B)', (lk.pairs.length ? ((lk.pairs[0].lk > 0 ? '+' : '') + lk.pairs[0].lk + ' (부호합 ' + lk.pairs[0].sum + ' / 2)') : '—'), 'hi');
+  s += row('det = |Δ(−1)|', String(LK.det), 'hi');
+  s += row('3색 칠하기', tri.n + '색칠' + (tri.tricolorable ? ' — 3색 가능' : ' — 상수뿐'), tri.tricolorable ? 'hi' : '');
+  s += row('V(t)', fmtT(LK.jones), 'hi');
+  s += rowStack('보로메안 — (σ₁σ₂⁻¹)³', '성분 3 · lk 0·0·0 · det 16 · 3색 3 · V = −t⁻³ + 3t⁻² − 2t⁻¹ + 4 − 2t + 3t² − t³', 'lo');
+  s += rowStack('보로메안 — 쌍별 부호합', 'A–B 0 · A–C 0 · B–C 0 (모두 0) · 그런데도 안 풀린다', 'lo');
+  s += row('3₁ 색칠 — 호 X · Y · Z', lkColorStr(), 'hi');
+  s += row('a + b + c (mod 3)', chk.all ? (chk.sum + ' ≡ ' + (chk.sum % 3) + (chk.valid ? ' ✓ 해' : ' ✗')) : '—', chk.valid ? 'hi' : '');
+  s += row('찾은 색칠', LK.foundSet.size + ' / 9 (비자명 ' + lkNonconstFound() + ' / 6)', LK.foundSet.size === 9 ? 'hi' : '');
+  s += rowStack('9색칠 — 상수 3 + 비자명 6', '(0,0,0) (1,1,1) (2,2,2) · (0,1,2) (0,2,1) (1,0,2) (1,2,0) (2,0,1) (2,1,0)', 'lo');
+  return s;
+}
+
+/* ───────── ACT II 상태 표 (여덟 줄 000 … 111) ───────── */
+const SM_ORDER = [0, 4, 2, 6, 1, 5, 3, 7];
+function buildStateTable() {
+  const el = $('stateTable'); if (!el) return;
+  let html = '<div class="hd"><span>상태</span><span>a</span><span>b</span><span>고리</span><span>항</span></div>';
+  for (let i = 0; i < SM_ORDER.length; i++) {
+    const m = SM_ORDER[i], d = SM.detail[m];
+    html += '<button class="sr" type="button" data-act="smooth:state" data-m="' + m + '" aria-label="상태 ' + smBitsL(m) + '">' +
+      '<span class="bt">' + smBitsL(m) + '</span><span>' + d.a + '</span><span>' + d.b + '</span><span>' + d.loops + '</span>' +
+      '<span class="tm">' + fmtStateTerm(2 * d.a - 3, d.loops - 1) + '</span></button>';
+  }
+  el.innerHTML = html;
+}
+
+function refreshReadout() {
+  /* 상태 표의 현재·밟은 줄 표시는 어느 막에서도 갱신한다 */
+  const rows = document.querySelectorAll('#stateTable .sr');
+  for (let i = 0; i < rows.length; i++) {
+    const m = +rows[i].getAttribute('data-m');
+    rows[i].classList.toggle('cur', m === SM.mask);
+    rows[i].classList.toggle('seen', SM.visited.has(m));
+  }
+  if (ACT === 'reid') { const el = $('roReid'); if (el) el.innerHTML = roReid(); }
+  else if (ACT === 'smooth') { const el = $('roSmooth'); if (el) el.innerHTML = roSmooth(); }
+  else if (ACT === 'mirror') { const el = $('roMirror'); if (el) el.innerHTML = roMirror(); }
+  else { const el = $('roLink'); if (el) el.innerHTML = roLink(); }
+}
+
+function refresh() {
+  /* REIDEMEISTER 버튼 잠금 */
+  const nc = RE.word.length;
+  const dis = {
+    'reid:r1p': nc + 1 > RE_CAP, 'reid:r1n': nc + 1 > RE_CAP, 'reid:r2': nc + 2 > RE_CAP,
+    'reid:r3': (reFindTriple(RE.word) < 0) && (nc + 4 > RE_CAP || RE.n < 3)
+  };
+  Object.keys(dis).forEach(function (k) {
+    const b = document.querySelector('button[data-act="' + k + '"]');
+    if (b) { if (dis[k]) b.setAttribute('disabled', ''); else b.removeAttribute('disabled'); }
+  });
+  /* MIRROR 칩 */
+  document.querySelectorAll('button[data-act="mirror:target"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === MU.target ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="mirror:mode"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === MU.mode ? 'true' : 'false'); });
+  /* LINK */
+  const ba = document.querySelector('button[data-act="link:add"]'), bs = document.querySelector('button[data-act="link:sub"]');
+  if (ba) { if (LK.k >= LK_MAX) ba.setAttribute('disabled', ''); else ba.removeAttribute('disabled'); }
+  if (bs) { if (LK.k <= LK_MIN) bs.setAttribute('disabled', ''); else bs.removeAttribute('disabled'); }
+  document.querySelectorAll('button[data-act="link:col"]').forEach(function (b) {
+    const a = +b.getAttribute('data-arc'), c = +b.getAttribute('data-c');
+    b.setAttribute('aria-pressed', LK.colors[a] === c ? 'true' : 'false');
+  });
+  refreshReadout();
+  dirty = true;
+}
+
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 애니메이션 — SMOOTH 의 ALL 8 차례 훑기만 ═══════════ */
+function animate(dt) {
+  if (ACT === 'smooth') smAnimate(dt);
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+function mirrorSound() {
+  if (!AUDIO.isOn()) return;
+  const f = { '3_1': 440, '4_1': 520, '5_1': 620, '5_2': 380 }[MU.target] || 440;
+  AUDIO.mirrorFlip(f);
+}
+
+document.addEventListener('click', function (ev) {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'reid:r1p' || a === 'reid:r1n' || a === 'reid:r2' || a === 'reid:r3' || a === 'reid:reset') {
+    const kind = a.slice(5);
+    const ok = reMove(RE, kind);
+    if (ok && AUDIO.isOn()) { if (kind === 'r1p') AUDIO.reidR1(1); else if (kind === 'r1n') AUDIO.reidR1(-1); else if (kind !== 'reset') AUDIO.reidOther(); }
+    refresh();
+  } else if (a === 'smooth:state') {
+    SM.queue.length = 0;
+    smSetMask(+btn.getAttribute('data-m'));
+    if (AUDIO.isOn()) AUDIO.smoothChord(SM.detail[SM.mask].loops);
+    refresh();
+  } else if (a === 'smooth:all') { smAll8(); refresh(); }
+  else if (a === 'smooth:reset') { smReset(); refresh(); }
+  else if (a === 'mirror:target') { MU.target = btn.getAttribute('data-t'); MU.swaps++; mirrorSound(); refresh(); }
+  else if (a === 'mirror:mode') { MU.mode = btn.getAttribute('data-m'); MU.toggles++; if (AUDIO.isOn()) AUDIO.mirrorFlip(330); refresh(); }
+  else if (a === 'link:add') { if (lkAdd()) refresh(); }
+  else if (a === 'link:sub') { if (lkSub()) refresh(); }
+  else if (a === 'link:reset') { lkReset(); refresh(); }
+  else if (a === 'link:col') { lkSetColor(+btn.getAttribute('data-arc'), +btn.getAttribute('data-c')); refresh(); }
+  else if (a === 'link:clear') { lkClear(); refresh(); }
+});
+
+$('tabs').addEventListener('keydown', function (ev) {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+$('btnSound').addEventListener('click', function () { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 120); });
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0;
+function frame(t) {
+  const dt = Math.min(0.06, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+function draw() {
+  const g = ctx;
+  if (ACT === 'reid') drawReid(g);
+  else if (ACT === 'smooth') drawSmooth(g);
+  else if (ACT === 'mirror') drawMirror(g);
+  else drawLink(g);
+}
+
+/* ═══════════ 크기 · 포인터 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.58, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+cv.addEventListener('pointerdown', function (ev) {
+  const p = evToPlate(ev); let ok = false;
+  if (ACT === 'smooth') {
+    for (let c = 0; c < 3; c++) {
+      const y0 = SM_GEO.rowY(c) - 8, y1 = SM_GEO.rowY(c) + SM_GEO.cellH + 8;
+      if (p.x >= SM_GEO.xs(0) - 24 && p.x <= SM_GEO.xs(1) + 24 && p.y >= y0 && p.y <= y1) { smToggle(c); ok = true; break; }
+    }
+  } else if (ACT === 'link') {
+    const a = triArcAt(p.x, p.y);
+    if (a >= 0) { lkCycleArc(a); ok = true; }
+  }
+  if (ok) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  buildStateTable();
+  SM.bracket = smAccBracket();
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+/* ═══════════ 검증용 API (window.__G70) ═══════════ */
+function chkReid() {
+  const st = reNew();
+  const seq = ['r1p', 'r2', 'r1n', 'r2', 'r3', 'r3'];
+  const steps = []; let ok = true;
+  for (let i = 0; i < seq.length; i++) {
+    const kind = seq[i];
+    const b0 = st.bracket.map(function (t) { return t.slice(); });
+    const nc0 = st.word.length, w0 = st.writhe;
+    const moved = reMove(st, kind);
+    const sameJ = sameTerms(st.jones, st.baseJones);
+    let deg = 0, fok = true;
+    if (!sameTerms(st.bracket, b0)) {
+      deg = (st.bracket[0][0] - b0[0][0]) / 3;
+      if (st.bracket.length !== b0.length || Math.floor(deg) !== deg) fok = false;
+      else for (let j = 0; j < b0.length; j++) {
+        if (st.bracket[j][0] !== b0[j][0] + 3 * deg || st.bracket[j][1] !== b0[j][1] * Math.pow(-1, Math.abs(deg))) { fok = false; break; }
+      }
+    }
+    const wDelta = st.writhe - w0, ncDelta = st.word.length - nc0;
+    let okStep = moved && sameJ && fok;
+    if (kind === 'r1p') okStep = okStep && deg === 1 && wDelta === 1 && ncDelta === 1;
+    else if (kind === 'r1n') okStep = okStep && deg === -1 && wDelta === -1 && ncDelta === 1;
+    else if (kind === 'r2') okStep = okStep && deg === 0 && wDelta === 0 && ncDelta === 2;
+    else if (kind === 'r3') okStep = okStep && deg === 0 && wDelta === 0 && (ncDelta === 0 || ncDelta === 4);
+    ok = ok && okStep;
+    steps.push({ kind: kind, moved: moved, deg: deg, wDelta: wDelta, ncDelta: ncDelta, nc: st.word.length, sameJ: sameJ, fok: fok, ok: okStep });
+  }
+  /* 단독 R1 — 브래킷 ×(−A³) 확인 */
+  const a = reNew(); reMove(a, 'r1p');
+  const r1deg = (a.bracket[0][0] - a.baseBracket[0][0]) / 3;
+  const r1coef = a.bracket[0][1] / a.baseBracket[0][1];
+  return {
+    ok: ok, steps: steps, baseJones: fmtT(st.baseJones), finalJones: fmtT(st.jones),
+    finalBracket: fmtA(st.bracket), r1: { deg: r1deg, coefRatio: r1coef, writhe: a.writhe, jones: fmtT(a.jones) }
+  };
+}
+
+function chkSmooth() {
+  const ss = stateSum(SM_WORD, SM_N, true);
+  const rows = ss.states.map(function (s) { return { mask: s.mask, bits: smBitsL(s.mask), a: s.a, b: s.b, loops: s.loops, sizes: s.sizes }; });
+  let okSeed = true;
+  for (let i = 0; i < DATA.st31.length; i++) {
+    const d = DATA.st31[i], s = ss.states[d.mask];
+    if (s.loops !== d.loops || s.a !== d.a || s.b !== d.b || JSON.stringify(s.sizes) !== JSON.stringify(d.sizes)) okSeed = false;
+  }
+  const seq = [0, 4, 2, 6, 1, 5, 3, 7].map(function (m) { return ss.states[m].loops; });
+  const histOk = fmtHist(ss.hist) === fmtHist(DATA.hist['3_1']);
+  const brStr = fmtA(ss.bracket), jStr = fmtT(jonesFromBracket(ss.bracket, 3));
+  const okVal = (brStr === '−A⁵ − A⁻³ + A⁻⁷') && (jStr === 't + t³ − t⁴');
+  return {
+    ok: okSeed && histOk && okVal,
+    okSeed: okSeed, histOk: histOk, okVal: okVal,
+    bracket: brStr, jones: jStr,
+    hist: fmtHist(ss.hist), rows: rows, loopsSeq: seq.join('·')
+  };
+}
+
+function chkMirror() {
+  const out = {};
+  for (let i = 0; i < MU_ORDER.length; i++) {
+    const t = MU_ORDER[i], d = muData(t);
+    out[t] = {
+      sym: d.sym, alexSym: d.alexSym, symData: d.T.sym, alexSymData: d.T.alexSym,
+      v: fmtT(d.vTerms), vm: fmtT(d.vMirror), a: fmtD(d.T.alex), det: d.T.det, tri: d.T.tri
+    };
+  }
+  return out;
+}
+
+function chkLink() {
+  const table = [];
+  for (let k = 2; k <= 9; k++) {
+    const w = []; for (let i = 0; i < k; i++) w.push(1);
+    const ss = stateSum(w, 2, false), wr = writheOf(w);
+    const link = linkingInfo(w, 2), tri = tricolorCount(w, 2);
+    table.push({
+      k: k, comps: link.nComp, lk: link.pairs.map(function (p) { return p.lk; }), sums: link.pairs.map(function (p) { return p.sum; }),
+      det: k, tri: tri.n, tricolor: tri.tricolorable, v: fmtT(jonesFromBracket(ss.bracket, wr))
+    });
+  }
+  const bor = {
+    nComp: BOR.link.nComp, pairs: BOR.link.pairs, det: BOR.det, tri: BOR.tri.n,
+    jones: fmtT(BOR.jones), bracket: fmtA(BOR.bracket), tricolor: BOR.tri.tricolorable
+  };
+  const sols = [];
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) if ((a + b + c) % 3 === 0) sols.push([a, b, c]);
+  const nonconst = sols.filter(function (s) { return !(s[0] === s[1] && s[1] === s[2]); });
+  return {
+    table: table, bor: bor, hopf: table[0],
+    tri31: sols, tri31ok: JSON.stringify(sols) === JSON.stringify(DATA.tri31),
+    tri31count: sols.length, nonconst: nonconst.length
+  };
+}
+
+function chkEngine() {
+  const out = {}; let ok = true;
+  Object.keys(DATA.words).forEach(function (nm) {
+    const W = DATA.words[nm];
+    const ss = stateSum(W.word, W.n, false), wr = writheOf(W.word);
+    const j = jonesFromBracket(ss.bracket, wr);
+    const bOK = JSON.stringify(ss.bracket) === JSON.stringify(W.bracket);
+    const jOK = JSON.stringify(j) === JSON.stringify(W.jones);
+    const tri = tricolorCount(W.word, W.n).n;
+    const triOK = tri === W.tri;
+    ok = ok && bOK && jOK && triOK;
+    out[nm] = { bOK: bOK, jOK: jOK, triOK: triOK, bracket: fmtA(ss.bracket), jones: fmtT(jonesFromBracket(ss.bracket, wr)), tri: tri };
+  });
+  return { ok: ok, out: out };
+}
+
+window.__G70 = {
+  setAct: setAct,
+  getState: function () {
+    const reDis = {};
+    ['r1p', 'r1n', 'r2', 'r3'].forEach(function (k) { const b = document.querySelector('button[data-act="reid:' + k + '"]'); reDis[k] = !!(b && b.disabled); });
+    const lk = LK.link, chk = lkCheckColors();
+    return {
+      act: ACT,
+      reid: {
+        word: RE.word.slice(), n: RE.n, nc: RE.word.length, writhe: RE.writhe, comps: RE.comps,
+        bracket: fmtA(RE.bracket), jones: fmtT(RE.jones), factor: reBracketFactor(),
+        jonesSame: sameTerms(RE.jones, RE.baseJones), counts: RE.counts, last: reLastText(RE),
+        resets: RE.resets, hi: RE.hi.slice(), disabled: reDis, moves: RE.moves
+      },
+      smooth: {
+        mask: SM.mask, bits: smBitsL(SM.mask), loops: SM.detail[SM.mask].loops, a: SM.detail[SM.mask].a, b: SM.detail[SM.mask].b,
+        sizes: SM.detail[SM.mask].sizes, visited: SM.visited.size, acc: (SM.bracket && SM.bracket.length) ? fmtA(SM.bracket) : '—',
+        complete: SM.visited.size >= 8, v: fmtT(SM.jones), queue: SM.queue.length, allRuns: SM.allRuns, resets: SM.resets
+      },
+      mirror: (function () {
+        const d = muData(MU.target);
+        return {
+          target: MU.target, mode: MU.mode, swaps: MU.swaps, toggles: MU.toggles, sym: d.sym, alexSym: d.alexSym,
+          v: fmtT(d.vTerms), vm: fmtT(d.vMirror), a: fmtD(d.T.alex), det: d.T.det, tri: d.T.tri
+        };
+      })(),
+      link: {
+        k: LK.k, comps: lk.nComp, pairs: lk.pairs, det: LK.det, tri: LK.tri.n, tricolor: LK.tri.tricolorable,
+        v: fmtT(LK.jones), colors: LK.colors.slice(), found: LK.foundSet.size, nonconst: lkNonconstFound(),
+        valid: chk.valid, sum: chk.sum, adds: LK.adds, subs: LK.subs, resets: LK.resets, arcTaps: LK.arcTaps,
+        bor: { comps: BOR.link.nComp, pairs: BOR.link.pairs, det: BOR.det, tri: BOR.tri.n, v: fmtT(BOR.jones) }
+      },
+      sound: AUDIO.describe(), frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      dom: {
+        roReid: $('roReid').innerHTML.length, roSmooth: $('roSmooth').innerHTML.length,
+        roMirror: $('roMirror').innerHTML.length, roLink: $('roLink').innerHTML.length,
+        stRows: document.querySelectorAll('#stateTable .sr').length,
+        stCur: document.querySelectorAll('#stateTable .sr.cur').length,
+        stSeen: document.querySelectorAll('#stateTable .sr.seen').length
+      }
+    };
+  },
+  chk: { reid: chkReid, smooth: chkSmooth, mirror: chkMirror, link: chkLink, engine: chkEngine },
+  util: {
+    stateSum: stateSum, jonesFromBracket: jonesFromBracket, fmtA: fmtA, fmtT: fmtT, fmtD: fmtD,
+    tricolorCount: tricolorCount, linkingInfo: linkingInfo, componentInfo: componentInfo,
+    sameTerms: sameTerms, mirrorTerms: mirrorTerms, DATA: DATA, makeRng: makeRng,
+    SM_GEO: SM_GEO, LK_TRI_SAMPLES: LK_TRI_SAMPLES, LK_GEO_TRI: LK_GEO_TRI, RE_CAP: RE_CAP, audio: AUDIO
+  },
+  set: {
+    reidMove: function (k) { const ok = reMove(RE, k); refresh(); return ok; },
+    reidReset: function () { reMove(RE, 'reset'); refresh(); },
+    smoothMask: function (m) { SM.queue.length = 0; smSetMask(+m); refresh(); },
+    smoothToggle: function (c) { smToggle(+c); refresh(); },
+    smoothAll: function () { smAll8(); refresh(); },
+    smoothReset: function () { smReset(); refresh(); },
+    mirrorTarget: function (t) { MU.target = t; refresh(); },
+    mirrorMode: function (m) { MU.mode = m; refresh(); },
+    linkAdd: function () { const ok = lkAdd(); refresh(); return ok; },
+    linkSub: function () { const ok = lkSub(); refresh(); return ok; },
+    linkReset: function () { lkReset(); refresh(); },
+    linkColor: function (arc, c) { lkSetColor(+arc, c); refresh(); },
+    linkClear: function () { lkClear(); refresh(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
