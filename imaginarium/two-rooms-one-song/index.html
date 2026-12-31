@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>71 · 두 방이 같은 노래를 부를 때 — 두드림, 모래, 두 방, 소리 · Two Rooms, One Song: Tap, Sand, Two Rooms, Hear — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 71 · 두 방이 같은 노래를 부를 때 — 두드림, 모래, 두 방, 소리 (Two Rooms, One Song: Tap, Sand, Two Rooms, Hear) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · TAP(두드림): 정사각형 막 λ/π² = m²+n² — (1,1) (1,2) (2,2) (2,3) (1,3) (3,3) 여섯 모드의 배음비 1.000000 · 1.581139 · 2.000000 · 2.549510 · 2.236068 · 3.000000, 마디영역 1·2·4·6·3·9, 교차 0·0·1·2·0·4, 2,400개의 모래 입자가 마디선 위에 내려앉는다. (1,2)± 는 대각선 하나(마디영역 2, 길이 √2 = 1.4142). ACT II · SAND(모래): 원형 막의 베셀 영점 j₀₁ = 2.404826, j₁₁ = 3.831706, j₂₁ = 5.135622, j₀₂ = 5.520078, j₃₁ = 6.380162, j₁₂ = 7.015587 — 마디영역 1·2·4·2·6·4, (1,2) 마디선 길이 5.4317, (0,2) 2.7373. ACT III · TWO ROOMS(두 방): 등스펙트럼 드럼 두 개가 하나의 λ 슬라이더(10.0–50.0)로 함께 울린다 — λ₁…λ₈ = 10.151776, 14.622039, 20.702237, 26.150230, 28.992311, 36.837180, 42.387943, 46.165582 (두 드럼 상대차 ≤ 3e−15), 마디영역 드럼1 1·2·3·3·4·4·4·4 대 드럼2 1·2·3·4·4·5·4·5. ACT IV · HEAR(듣기): 스펙트럼 막대 여덟 개(10.152 … 46.166)만으로 어느 방인지 맞혀 본다 — 답은 둘 다, 스펙트럼으로는 구별할 수 없다. Weyl 세 항 A=3.5, P=10.242641, 모서리 항 −0.080159: k=12 에서 11.107 대 12, k=16 에서 15.735 대 16. Canvas 2D 전용, 외부 요청 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/two-rooms-one-song/">
+<meta property="og:title" content="71 · 두 방이 같은 노래를 부를 때 — 두드림, 모래, 두 방, 소리 · Two Rooms, One Song: Tap, Sand, Two Rooms, Hear — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="두 방이 같은 노래를 부를 때. TAP: 정사각형 막 여섯 모드 — 모래가 마디선 위에서 멈춘다. SAND: 베셀 영점이 긋는 지름과 동심원. TWO ROOMS: 등스펙트럼 드럼 둘과 슬라이더 하나 — 같은 λ, 다른 선. HEAR: 막대 여덟 개만으로는 어느 방인지 모른다. 넓이와 둘레는 들리지만 모양은 들리지 않는다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/two-rooms-one-song/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/two-rooms-one-song/#page", "url": "https://studio-ezy.com/imaginarium/two-rooms-one-song/", "name": "71 · 두 방이 같은 노래를 부를 때 — 두드림, 모래, 두 방, 소리 · Two Rooms, One Song: Tap, Sand, Two Rooms, Hear — Imaginarium — Lee Ji Hwan", "description": "Imaginarium 71 · Two Rooms, One Song: Tap, Sand, Two Rooms, Hear — an interactive work by Lee Ji Hwan. ACT I · TAP: a square membrane u = sin(mπx) sin(nπy), λ/π² = m²+n² — six modes (1,1) (1,2) (2,2) (2,3) (1,3) (3,3) with overtone ratios 1.000000, 1.581139, 2.000000, 2.549510, 2.236068, 3.000000, nodal domains 1,2,4,6,3,9 and crossings 0,0,1,2,0,4; 2,400 sand particles slide down |u| and settle on the nodal lines; the diagonal combination (1,2)± is a single diagonal (2 domains, length √2 = 1.4142). ACT II · SAND: a circular membrane J_m(j r) cos(mθ) — Bessel zeros j01 = 2.404826, j11 = 3.831706, j21 = 5.135622, j02 = 5.520078, j31 = 6.380162, j12 = 7.015587; nodal domains 1,2,4,2,6,4; nodal length 5.4317 for (1,2) and 2.7373 for (0,2). ACT III · TWO ROOMS: two Gordon–Webb–Wolpert isospectral drums share one λ slider (10.0–50.0): λ1…λ8 = 10.151776, 14.622039, 20.702237, 26.150230, 28.992311, 36.837180, 42.387943, 46.165582 (relative difference ≤ 3e−15); the same eigenvalue draws different nodal lines, nodal domains drum 1: 1,2,3,3,4,4,4,4 versus drum 2: 1,2,3,4,4,5,4,5. ACT IV · HEAR: eight spectrum bars (10.152 … 46.166) with no label of which drum — the answer is both, the spectrum cannot tell them apart. Weyl's three terms (area 3.5, perimeter 10.242641, corner term −0.080159) give 11.107 against 12 at k=12 and 15.735 against 16 at k=16. Canvas 2D only, no external requests, Web Audio synthesis off by default.", "inLanguage": ["ko", "en"], "isPartOf": {"@id": "https://studio-ezy.com/imaginarium/#page"}, "about": {"@id": "https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 71 — 두 방이 같은 노래를 부를 때 — 두드림 · 모래 · 두 방 · 듣기
+   TWO ROOMS, ONE SONG: TAP, SAND, TWO ROOMS, HEAR
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="tap"] .blk[data-act="tap"],
+body[data-act="sand"] .blk[data-act="sand"],
+body[data-act="rooms"] .blk[data-act="rooms"],
+body[data-act="hear"] .blk[data-act="hear"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile7{ grid-template-columns:repeat(7, minmax(0,1fr)); }
+.seg.tile7 .tbtn{ font-size:8.2px; letter-spacing:.01em; padding:0 1px; }
+.seg.tile7 .tbtn span{ font-size:6.8px; }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+/* ───────── 71 · 모드 칩 · 질문 칩 ───────── */
+.seg.tile2 .tbtn.q{ height:38px; letter-spacing:.06em; font-size:9.2px; }
+.seg.tile3.tall .tbtn{ height:38px; }
+.srow .unit{ font:500 8.6px/1 var(--mono); letter-spacing:.1em; color:var(--ink4); flex:0 0 auto; }
+.hint{ margin:6px 0 0; font-size:10.6px; line-height:1.6; color:var(--ink4); }
+.hint b{ color:var(--ink2); font-weight:500; }
+.r .v.wrap{ white-space:normal; }
+@media (max-width: 780px){
+  .seg.tile2 .tbtn.q{ height:42px; }
+  .seg.tile3.tall .tbtn{ height:42px; }
+  input[type=range]{ height:34px; }
+}
+
+</style>
+<body data-act="tap">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">71</span></div>
+    <div class="sub">두 방이 같은 노래를 부를 때 — 두드림 · 모래 · 두 방 · 소리 · TWO ROOMS, ONE SONG: TAP, SAND, TWO ROOMS, HEAR</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 71 — 두 방이 같은 노래를 부를 때 · 두드림, 모래, 두 방, 소리 · Two Rooms, One Song — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · TAP ══════════ -->
+    <div class="blk" data-act="tap">
+      <div class="kicker">ACT I · TAP — 두드림</div>
+      <h2 class="t">두드리면, 모래가 멈출 자리를 안다<small>정사각형 막 · u = sin(mπx) sin(nπy) · λ/π² = m² + n²</small></h2>
+      <p class="lede">판을 한 번 두드리면 판은 온통 떨고, 모래는 가속이 큰 곳에서 튕겨 나와 <b>멈춰 있는 선</b> 위에만 앉는다. 그 선이 마디선 <span class="mono">u = 0</span> 이다. 아래 모드 칩으로 진동 모드를 바꾸거나 판을 직접 눌러 보라 — 모래 <b>2,400개</b>가 새 선으로 흘러가 멈춘다. 겹치는 두 모드 <span class="mono">(1,2)</span> · <span class="mono">(2,3)</span> 은 <b>대각 결합 ±</b> 으로 섞어 마디선이 어떻게 바뀌는지 볼 수 있다.</p>
+      <div class="ctl">
+        <div class="seg tile3 tall" role="group" aria-label="정사각형 막의 여섯 모드">
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="0" aria-pressed="false">(1,1)<span>N 2 · 1.000</span></button>
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="1" aria-pressed="false">(1,2)<span>N 5 · 1.581</span></button>
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="2" aria-pressed="false">(2,2)<span>N 8 · 2.000</span></button>
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="3" aria-pressed="true">(2,3)<span>N 13 · 2.550</span></button>
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="4" aria-pressed="false">(1,3)<span>N 10 · 2.236</span></button>
+          <button class="tbtn" type="button" data-act="tap:mode" data-i="5" aria-pressed="false">(3,3)<span>N 18 · 3.000</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" id="tapCombo" data-act="tap:combo" aria-pressed="false">대각 결합 ± — 끔</button>
+          <button class="tbtn" type="button" data-act="tap:tap" title="판 한가운데를 두드린다">TAP</button>
+        </div>
+      </div>
+      <div class="ro" id="roTap" aria-live="off"></div>
+      <p class="cap">TAP. THE SAND FINDS THE STILL LINES.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>여섯 모드 — 계산 1 (격자 481×481)</b><br>(1,1) N 2 · 배음비 1.000000 · 0.00 센트 · 마디영역 1 · 교차 0 · 길이 0.0000<br>(1,2) N 5 · 1.581139 · 793.16 센트 · 2 · 0 · 0.9979<br>(2,2) N 8 · 2.000000 · 1200.00 센트 · 4 · 1 · 1.9958<br>(2,3) N 13 · 2.549510 · 1620.26 센트 · 6 · 2 · 2.9931<br>(1,3) N 10 · 2.236068 · 1393.16 센트 · 3 · 0 · 1.9958<br>(3,3) N 18 · 3.000000 · 1901.96 센트 · 9 · 4 · 3.9892</p>
+        <p><b>겹치는 모드의 대각 결합</b> — u± = sin(mπx) sin(nπy) ± sin(nπx) sin(mπy). (1,2)± 는 정확히 <span class="mono">2 sin πx sin πy (cos πy ± cos πx)</span> 로 인수분해된다(최대오차 4.44e−16). 마디선은 각각 <b>x + y = 1</b> 과 <b>x = y</b> 대각선 <b>하나뿐</b> — 마디영역 2 · 교차 0 · 길이 √2 = 1.4142 (수치 1.4113). (2,3)± 는 마디영역 4 · 교차 0 · 길이 2.8168 로 곱 모드(6 · 2 · 2.9931)와 전혀 다른 무늬다.</p>
+        <p><b>모래는 왜 그 위에 모이는가</b> — 입자는 판의 가속이 큰 곳(배)에서 튕겨 나와 가속이 0 인 곳(마디선)에 내려앉는다. 화면의 입자는 |u| 의 내리막을 따라 미끄러져 내려와 u = 0 위에서 멈추도록 짰다. 판을 누르거나 모드를 바꾸면 입자가 다시 흩어져 새 선으로 흐른다.</p>
+        <p><b>쿠랑의 정리</b> — k 번째 고유함수의 마디영역은 k 를 넘지 못한다. 여섯 모드의 번호 k = 1 · 2 · 4 · 7 · 5 · 11, 마디영역 1 · 2 · 4 · 6 · 3 · 9 — 모두 k 이하 ✓.</p>
+        <p><b>소리</b> — f = 40·√λ Hz, λ = π²(m²+n²) → f = 40π√N. (1,1) 177.7 · (1,2) 280.9 · (2,2) 355.4 · (2,3) 453.2 · (1,3) 397.3 · (3,3) 533.1 Hz. 기본 꺼짐.</p>
+        <p><b>조작</b> — 모드 칩 · 판 위의 격자 · 판 두드리기(누르면 모래가 다시 흩어진다). 겹치는 (1,2) 나 (2,3) 에서 <b>대각 결합 ±</b> 를 누르면 끔 → + → − 로 돈다.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · SAND ══════════ -->
+    <div class="blk" data-act="sand">
+      <div class="kicker">ACT II · SAND — 모래</div>
+      <h2 class="t">둥근 막에서는 지름과 동심원이 남는다<small>원형 막 · J_m(j r) cos(mθ) · 베셀 함수의 영점</small></h2>
+      <p class="lede">반지름 R 인 원형 막의 마디선은 두 족뿐이다 — <b>지름 m 개</b>(θ = (2k+1)π/(2m), 모두 중심 한 점에서 만난다)와 <b>동심원 n−1 개</b>(r/R = jₘₖ / jₘₙ). 모래는 이 지름과 원 위에 내려앉는다. 모드를 바꿔 보라 — <span class="mono">(0,2)</span> 는 원 하나, <span class="mono">(1,2)</span> 는 지름 하나와 원 하나다.</p>
+      <div class="ctl">
+        <div class="seg tile3 tall" role="group" aria-label="원형 막의 여섯 모드">
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="0" aria-pressed="false">(0,1)<span>j 2.405 · 1.000</span></button>
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="1" aria-pressed="false">(1,1)<span>j 3.832 · 1.593</span></button>
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="2" aria-pressed="false">(2,1)<span>j 5.136 · 2.136</span></button>
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="3" aria-pressed="false">(0,2)<span>j 5.520 · 2.295</span></button>
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="4" aria-pressed="false">(3,1)<span>j 6.380 · 2.653</span></button>
+          <button class="tbtn" type="button" data-act="sand:mode" data-i="5" aria-pressed="true">(1,2)<span>j 7.016 · 2.917</span></button>
+        </div>
+      </div>
+      <div class="ro" id="roSand" aria-live="off"></div>
+      <p class="cap">EVERY RING AND DIAMETER IS A ZERO OF A BESSEL FUNCTION.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>여섯 모드 — 계산 2 (극좌표 격자 220×1440 · 직교 격자 601×601)</b><br>(0,1) j 2.404826 · 배음비 1.000000 · 마디영역 1 · 중심 차수 0 · 교차 0 · 길이 0.0000<br>(1,1) j 3.831706 · 1.593341 · 2 · 2 · 0 · 2.0000<br>(2,1) j 5.135622 · 2.135549 · 4 · 4 · 0 · 4.0000<br>(0,2) j 5.520078 · 2.295417 · 2 · 0 · 0 · 2.7373<br>(3,1) j 6.380162 · 2.653066 · 6 · 6 · 0 · 6.0000<br>(1,2) j 7.015587 · 2.917295 · 4 · 2 · 2 · 5.4317</p>
+        <p><b>마디영역</b> — m = 0 이면 n 개, m ≥ 1 이면 2mn 개. <b>중심 꼭짓점 차수</b> 2m. <b>원×지름 교차</b> 2m(n−1) — (1,2) 에서 2개, (2,2) 에서 4개.</p>
+        <p><b>마디선 길이 (R = 1)</b> — L = 2m + 2π Σₖ jₘₖ / jₘₙ. (0,2) 는 동심원 하나의 둘레 2π·(2.404826/5.520078) = 2.7373. (1,2) 는 지름 2 + 원 2π·(3.831706/7.015587) = 5.4317 (수치 5.4276).</p>
+        <p><b>베셀 영점 35개</b> — 문헌값과 최대오차 1.57e−8. 서로 다른 차수의 영점이 겹치는 경우 0건 (Bourget–Siegel). 그래서 원판의 겹침은 cos/sin 의 이중 겹침뿐이다.</p>
+        <p><b>쿠랑 · 클라드니</b> — 마디영역은 모두 번호 k 이하 ✓. 베셀 영점 35개로 적합한 클라드니 지수 p = 1.094 → 1.038 — 막은 p = 1, 판은 p = 2.</p>
+        <p><b>소리</b> — f = 40·√λ Hz, λ = j² → f = 40·j. (0,1) 96.2 · (1,1) 153.3 · (2,1) 205.4 · (0,2) 220.8 · (3,1) 255.2 · (1,2) 280.6 Hz. 기본 꺼짐.</p>
+        <p><b>조작</b> — 모드 칩 · 원판 위의 격자 · 원판 누르기(모래를 다시 흔든다).</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · TWO ROOMS ══════════ -->
+    <div class="blk" data-act="rooms">
+      <div class="kicker">ACT III · TWO ROOMS — 두 방</div>
+      <h2 class="t">같은 소리, 다른 선<small>고든–웹–울퍼트 등스펙트럼 드럼 두 개 · λ 슬라이더 하나</small></h2>
+      <p class="lede">일곱 개의 직각이등변삼각형을 서로 다르게 이어 붙인 두 드럼이 있다. 넓이 <b>3.5</b>, 둘레 <b>6 + 3√2 = 10.242641</b>, 오목 모서리 6개, 모서리 항 <b>−0.080159</b> — 그리고 <b>고유값 목록이 하나까지 같다</b>. 아래 <b>λ 슬라이더</b>를 움직여 λ 가 여덟 고유값(±0.15)에 닿게 하면 두 드럼이 <b>동시에</b> 금빛으로 번쩍이며 그 모드의 마디선이 함께 그려진다. 두 드럼에는 <b>하나뿐인 슬라이더</b>다 — 같은 음 안에서 선만 다르다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="lamSlider">λ 슬라이더<b>10.0 – 50.0</b></label>
+          <input id="lamSlider" type="range" min="10" max="50" step="0.01" value="26.15" aria-label="λ 슬라이더 — 두 드럼에 하나">
+          <output id="lamOut">26.15</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="rooms:step" data-d="-1">◀ 이전 λ</button>
+          <button class="tbtn" type="button" data-act="rooms:step" data-d="1">다음 λ ▶</button>
+          <button class="tbtn" type="button" data-act="rooms:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roRooms" aria-live="off"></div>
+      <p class="cap">ONE SPECTRUM. TWO SHAPES.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>고유값 여덟 — 계산 3 · 드리스콜(1997) × 4</b><br>λ₁ 10.151776 · λ₂ 14.622039 · λ₃ 20.702237 · λ₄ 26.150230 · λ₅ 28.992311 · λ₆ 36.837180 · λ₇ 42.387943 · λ₈ 46.165582<br>아홉 번째는 정확히 5π² = 49.348022 (문헌 49.348022006) — 슬라이더에는 여덟 모드만 그린다.</p>
+        <p><b>같은 고유값, 다른 마디선 — 마디영역 수</b><br>드럼1: 1 · 2 · 3 · 3 · 4 · 4 · 4 · 4<br>드럼2: 1 · 2 · 3 · 4 · 4 · 5 · 4 · 5<br>4번(3 대 4) · 6번(4 대 5) · 8번(4 대 5)에서 갈린다. 화면의 점이 그 수다.</p>
+        <p><b>왜 같은가 — 이식(transplantation)</b> — 드럼1의 고유함수를 일곱 조각으로 잘라 회전·반사해 다시 붙이면 드럼2의 고유함수가 된다. Rayleigh 몫 차 2e−14 · 상대잔차 1.1e−12 · 겹침 1.000000000 · 노름비 √2 = 1.414214 · 7×7 계수행렬 det = −24 (특이값 3, √2×6). 유한차분 격자 n = 64 에서 두 드럼 고유값 상대차 ≤ 3e−15.</p>
+        <p><b>대조군</b> — 드럼1의 꼭짓점 (2,3) 을 (2.05,3.0) 으로 옮기면 첫 여덟 고유값이 +0.02% ~ +1.39% 어긋난다 — 더 이상 같지 않다.</p>
+        <p><b>소리</b> — f = 40·√λ Hz → 127.4 · 153.0 · 182.0 · 204.5 · 215.4 · 242.7 · 260.5 · 271.8 Hz. 슬라이더가 고유값에 닿는 순간 한 음이 울리고 두 드럼이 함께 번쩍인다. 기본 꺼짐.</p>
+        <p><b>조작</b> — 슬라이더 · 이전 λ / 다음 λ(고유값으로 딱 맞춰 옮긴다) · RESET(λ₄ 26.15) · 판 아래 눈금(λ 10–50)을 눌러도 옮겨진다.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · HEAR ══════════ -->
+    <div class="blk" data-act="hear">
+      <div class="kicker">ACT IV · HEAR — 듣기</div>
+      <h2 class="t">이 목록을 내는 방은 어느 쪽일까<small>막대 여덟 개 · 어느 드럼인지 표시가 없다 · 정답은 둘 다</small></h2>
+      <p class="lede">화면에는 스펙트럼 막대 여덟 개와 숫자 여덟 개(<span class="mono">10.152 · 14.622 · 20.702 · 26.150 · 28.992 · 36.837 · 42.388 · 46.166</span>)뿐이다. 어느 드럼의 것인지 표시가 없다. <b>드럼1일까, 드럼2일까?</b> — 어느 쪽을 눌러도 정답은 <b>둘 다</b>. 누르면 두 드럼의 마디선 패널이 나란히 나타난다. 같은 고유값 26.150 · 36.837 · 46.166 에서 드럼1 은 3 · 4 · 4 개의 마디영역을, 드럼2 는 4 · 5 · 5 개를 그린다. 스펙트럼으로는 구별할 수 없다.</p>
+      <div class="ctl">
+        <div class="seg tile2" role="group" aria-label="어느 드럼일까">
+          <button class="tbtn q" type="button" data-act="hear:pick" data-w="drum1" aria-pressed="false">드럼1일까?</button>
+          <button class="tbtn q" type="button" data-act="hear:pick" data-w="drum2" aria-pressed="false">드럼2일까?</button>
+        </div>
+        <div class="seg tile3 tall" role="group" aria-label="이 목록을 내는 방은 몇 개나 될까">
+          <button class="tbtn" type="button" data-act="hear:quiz" data-q="1" aria-pressed="false">1</button>
+          <button class="tbtn" type="button" data-act="hear:quiz" data-q="2" aria-pressed="false">2</button>
+          <button class="tbtn" type="button" data-act="hear:quiz" data-q="many" aria-pressed="false">셀 수 없다</button>
+        </div>
+      </div>
+      <div class="ro" id="roHear" aria-live="off"></div>
+      <p class="cap">YOU CAN HEAR THE AREA. YOU CAN HEAR THE PERIMETER. YOU CANNOT HEAR THE SHAPE.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>들을 수 있는 것 — Weyl 세 항 (계산 3)</b><br>N(λ) ≈ Aλ/4π − P√λ/4π + (모서리 항), A = 3.5 · P = 6 + 3√2 = 10.242641 · 모서리 항 Σ(π²−α²)/(24πα) = −0.080159<br>k = 12 (λ 63.485): 11.107 대 12 · k = 16 (λ 83.530): 15.735 대 16 · k = 8 (λ 46.166): 7.240 대 8<br>넓이 · 둘레 · 모서리의 각도까지 들린다 — 두 드럼에서 모두 같다.</p>
+        <p><b>들을 수 없는 것</b> — 1966년 마크 카츠의 물음 “북의 모양을 들을 수 있는가?” 에 1992년 고든·웹·울퍼트가 아니오라고 답했다. 일곱 조각의 직각이등변삼각형으로 만든 두 드럼의 고유값 목록은 하나까지 같은데, 마디선은 전혀 다르다.</p>
+        <p><b>이 목록을 내는 방은 둘</b> — 화면의 두 드럼. 그러나 목록이 같아도 다른 방은 수없이 많다 — 목록은 방을 정하지 못한다. (넓이와 둘레가 같은 방은 무수히 많다.)</p>
+        <p><b>소리</b> — 막대를 누르면 그 고유값의 음(40·√λ Hz)이 난다. 기본 꺼짐.</p>
+        <p><b>조작</b> — 드럼1일까? / 드럼2일까? · 1 / 2 / 셀 수 없다 · 막대 누르기.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="tap" aria-selected="true"><b>I</b><span class="tn">TAP</span><span class="tk">두드림</span></button>
+  <button class="tab" type="button" role="tab" data-act="sand" aria-selected="false"><b>II</b><span class="tn">SAND</span><span class="tk">모래</span></button>
+  <button class="tab" type="button" role="tab" data-act="rooms" aria-selected="false"><b>III</b><span class="tn">TWO ROOMS</span><span class="tk">두 방</span></button>
+  <button class="tab" type="button" role="tab" data-act="hear" aria-selected="false"><b>IV</b><span class="tn">HEAR</span><span class="tk">듣기</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ═══════════ EMBEDDED DATA — STUDY 25 실측 (_study25, 2026-12-31) ═══════════ */
+const DATA = {"square":{"modes":[{"m":1,"n":1,"N":2,"k":1,"ratio":1.0,"cents":0.0,"dom":1,"cross":0,"ends":0,"len":0.0},{"m":1,"n":2,"N":5,"k":2,"ratio":1.581139,"cents":793.16,"dom":2,"cross":0,"ends":2,"len":0.9979},{"m":2,"n":2,"N":8,"k":4,"ratio":2.0,"cents":1200.0,"dom":4,"cross":1,"ends":4,"len":1.9958},{"m":2,"n":3,"N":13,"k":7,"ratio":2.54951,"cents":1620.26,"dom":6,"cross":2,"ends":6,"len":2.9931},{"m":1,"n":3,"N":10,"k":5,"ratio":2.236068,"cents":1393.16,"dom":3,"cross":0,"ends":4,"len":1.9958},{"m":3,"n":3,"N":18,"k":11,"ratio":3.0,"cents":1901.96,"dom":9,"cross":4,"ends":8,"len":3.9892}],"combos":{"1,2+":{"label":"(1,2)+","dom":2,"cross":0,"ends":2,"len":1.4113,"lenExact":1.414214,"factor":"2 sin πx sin πy (cos πy + cos πx) → x + y = 1"},"1,2-":{"label":"(1,2)−","dom":2,"cross":0,"ends":0,"len":1.4113,"lenExact":1.414214,"factor":"2 sin πx sin πy (cos πy − cos πx) → x = y"},"2,3+":{"label":"(2,3)+","dom":4,"cross":0,"ends":6,"len":2.8168,"lenExact":2.8168,"factor":"sin 2πx sin 3πy + sin 3πx sin 2πy → 마디영역 4"},"2,3-":{"label":"(2,3)−","dom":4,"cross":0,"ends":4,"len":2.8168,"lenExact":2.8168,"factor":"sin 2πx sin 3πy − sin 3πx sin 2πy → 마디영역 4"}}},"circle":{"modes":[{"m":0,"n":1,"j":2.404826,"ratio":1.0,"dom":1,"deg":0,"cross":0,"len":0.0,"lenNum":0.0},{"m":1,"n":1,"j":3.831706,"ratio":1.593341,"dom":2,"deg":2,"cross":0,"len":2.0,"lenNum":1.9967},{"m":2,"n":1,"j":5.135622,"ratio":2.135549,"dom":4,"deg":4,"cross":0,"len":4.0,"lenNum":3.9909},{"m":0,"n":2,"j":5.520078,"ratio":2.295417,"dom":2,"deg":0,"cross":0,"len":2.7373,"lenNum":2.7373},{"m":3,"n":1,"j":6.380162,"ratio":2.653066,"dom":6,"deg":6,"cross":0,"len":6.0,"lenNum":5.9801},{"m":1,"n":2,"j":7.015587,"ratio":2.917295,"dom":4,"deg":2,"cross":2,"len":5.4317,"lenNum":5.4276}],"j":{"0":{"1":2.404826,"2":5.520078,"3":8.653728,"4":11.791534,"5":14.930918},"1":{"1":3.831706,"2":7.015587,"3":10.173468,"4":13.323692,"5":16.47063},"2":{"1":5.135622,"2":8.417244,"3":11.619841,"4":14.795952,"5":17.959819},"3":{"1":6.380162,"2":9.761023,"3":13.015201,"4":16.223466,"5":19.409415},"4":{"1":7.588342,"2":11.064709,"3":14.372537,"4":17.615966,"5":20.826933},"5":{"1":8.771484,"2":12.338604,"3":15.700174,"4":18.980134,"5":22.2178},"6":{"1":9.93611,"2":13.58929,"3":17.00382,"4":20.320789,"5":23.586084}}},"drums":{"lam":[10.151776,14.622039,20.702237,26.15023,28.992311,36.83718,42.387943,46.165582],"dom1":[1,2,3,3,4,4,4,4],"dom2":[1,2,3,4,4,5,4,5],"G":41,"patterns":{"drum1_k1":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000------------00000000000000","00000000000000-------------00000000000000","0000000000000---------------------------0","000000000000---------------------------00","00000000000---------------------------000","0000000000---------------------------0000","000000000---------------------------00000","00000000---------------------------000000","0000000---------------------------0000000","000000---------------------------00000000","00000---------------------------000000000","0000---------------------------0000000000","000---------------------------00000000000","00---------------------------000000000000","0---------------------------0000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k1":["00000000000000000000000000000000000000000","000000000000000000000000000-0000000000000","000000000000000000000000000--000000000000","000000000000000000000000000---00000000000","000000000000000000000000000----0000000000","000000000000000000000000000-----000000000","000000000000000000000000000------00000000","000000000000000000000000000-------0000000","000000000000000000000000000--------000000","000000000000000000000000000---------00000","000000000000000000000000000----------0000","000000000000000000000000000-----------000","000000000000000000000000000------------00","000000000000000000000000000-------------0","0---------------------------------------0","0--------------------------------------00","0-------------------------------------000","0------------------------------------0000","0-----------------------------------00000","0----------------------------------000000","0---------------------------------0000000","0--------------------------------00000000","0-------------------------------000000000","0------------------------------0000000000","0-----------------------------00000000000","0----------------------------000000000000","0---------------------------0000000000000","0-------------000000000000000000000000000","00------------000000000000000000000000000","000-----------000000000000000000000000000","0000----------000000000000000000000000000","00000---------000000000000000000000000000","000000--------000000000000000000000000000","0000000-------000000000000000000000000000","00000000------000000000000000000000000000","000000000-----000000000000000000000000000","0000000000----000000000000000000000000000","00000000000---000000000000000000000000000","000000000000--000000000000000000000000000","0000000000000-000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k2":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000------------00000000000000","00000000000000-------------00000000000000","0000000000000+--------------------------0","000000000000+++------------------------00","00000000000++++-----------------------000","0000000000++++++---------------------0000","000000000++++++++-------------------00000","00000000+++++++++------------------000000","0000000+++++++++++----------------0000000","000000++++++++++++---------------00000000","00000++++++++++++++-------------000000000","0000+++++++++++++++------------0000000000","000++++++++++++++++-----------00000000000","00+++++++++++++++++----------000000000000","0++++++++++++++++++---------0000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k2":["00000000000000000000000000000000000000000","000000000000000000000000000-0000000000000","000000000000000000000000000--000000000000","000000000000000000000000000---00000000000","000000000000000000000000000----0000000000","000000000000000000000000000-----000000000","000000000000000000000000000------00000000","000000000000000000000000000-------0000000","000000000000000000000000000--------000000","000000000000000000000000000---------00000","000000000000000000000000000----------0000","000000000000000000000000000-----------000","000000000000000000000000000------------00","000000000000000000000000000-------------0","0+++++++++++++--------------------------0","0+++++++++++++-------------------------00","0+++++++++++++------------------------000","0+++++++++++++-----------------------0000","0+++++++++++++----------------------00000","0+++++++++++++---------------------000000","0+++++++++++++--------------------0000000","0+++++++++++++-------------------00000000","0+++++++++++++------------------000000000","0++++++++++++++----------------0000000000","0++++++++++++++---------------00000000000","0++++++++++++++--------------000000000000","0++++++++++++++-------------0000000000000","0+++++++++++++000000000000000000000000000","00++++++++++++000000000000000000000000000","000+++++++++++000000000000000000000000000","0000++++++++++000000000000000000000000000","00000+++++++++000000000000000000000000000","000000++++++++000000000000000000000000000","0000000+++++++000000000000000000000000000","00000000++++++000000000000000000000000000","000000000+++++000000000000000000000000000","0000000000++++000000000000000000000000000","00000000000+++000000000000000000000000000","000000000000++000000000000000000000000000","0000000000000+000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k3":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000++----------00000000000000","00000000000000++++---------00000000000000","0000000000000++++++---------------------0","000000000000+++++++--------------------00","00000000000+++++++++------------------000","0000000000++++++++++-----------------0000","000000000+++++++++++----------------00000","00000000+++++++++++++--------------000000","0000000++++++++++++++-------------0000000","000000+++++++++++++++------------00000000","00000++++++++++++++++-----------000000000","0000+++++++++++++++++----------0000000000","000+++++++++++++++++++--------00000000000","00--++++++++++++++++++-------000000000000","0-----++++++++++++++++------0000000000000","0------+++++++000000000000000000000000000","0--------+++++000000000000000000000000000","0------------+000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k3":["00000000000000000000000000000000000000000","000000000000000000000000000-0000000000000","000000000000000000000000000--000000000000","000000000000000000000000000---00000000000","000000000000000000000000000----0000000000","000000000000000000000000000-----000000000","000000000000000000000000000------00000000","000000000000000000000000000-------0000000","000000000000000000000000000--------000000","000000000000000000000000000---------00000","000000000000000000000000000----------0000","000000000000000000000000000-----------000","000000000000000000000000000------------00","000000000000000000000000000-------------0","0--------++++++++++++++-----------------0","0--------++++++++++++++----------------00","0--------++++++++++++++---------------000","0--------++++++++++++++--------------0000","0---------+++++++++++++-------------00000","0---------+++++++++++++------------000000","0---------++++++++++++++----------0000000","0----------+++++++++++++---------00000000","0----------+++++++++++++--------000000000","0----------+++++++++++++-------0000000000","0-----------++++++++++++------00000000000","0------------+++++++++++-----000000000000","0------------++++++++++++---0000000000000","0-------------000000000000000000000000000","00------------000000000000000000000000000","000-----------000000000000000000000000000","0000----------000000000000000000000000000","00000---------000000000000000000000000000","000000--------000000000000000000000000000","0000000-------000000000000000000000000000","00000000------000000000000000000000000000","000000000-----000000000000000000000000000","0000000000----000000000000000000000000000","00000000000---000000000000000000000000000","000000000000--000000000000000000000000000","0000000000000-000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k4":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000------------00000000000000","00000000000000-------------00000000000000","0000000000000--------------+++++++++++++0","000000000000--------------+++++++++++++00","00000000000--------------+++++++++++++000","0000000000+-------------+++++++++++++0000","000000000+++-----------+++++++++++++00000","00000000+++++--------++++++++++++++000000","0000000++++++++----+++++++++++++++0000000","000000+++++++++++++++++++++++++++00000000","00000+++++++++++++++++++++++++++000000000","0000+++++++++++++++++++++++++++0000000000","000+++++++++++++++++++++++++++00000000000","00+++++++++++++++++++++++++++000000000000","0+++++++++++++++++++++++++++0000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0----+++++++++000000000000000000000000000","0--------+++++000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k4":["00000000000000000000000000000000000000000","000000000000000000000000000-0000000000000","000000000000000000000000000--000000000000","000000000000000000000000000---00000000000","000000000000000000000000000----0000000000","000000000000000000000000000-----000000000","000000000000000000000000000------00000000","000000000000000000000000000-------0000000","000000000000000000000000000--------000000","000000000000000000000000000---------00000","000000000000000000000000000----------0000","000000000000000000000000000-----------000","000000000000000000000000000------------00","000000000000000000000000000-------------0","0------------------+++++++--------------0","0------------------++++++++------------00","0------------------++++++++-----------000","0------------------+++++++++---------0000","0+-----------------++++++++++-------00000","0++++--------------+++++++++++-----000000","0+++++-------------++++++++++++---0000000","0+++++++-----------+++++++++++++-00000000","0++++++++----------+++++++++++++000000000","0+++++++++---------++++++++++++0000000000","0+++++++++++------++++++++++++00000000000","0++++++++++++-----+++++++++++000000000000","0+++++++++++++----++++++++++0000000000000","0+++++++++++++000000000000000000000000000","00++++++++++++000000000000000000000000000","000+++++++++++000000000000000000000000000","0000++++++++++000000000000000000000000000","00000+++++++++000000000000000000000000000","000000++++++++000000000000000000000000000","0000000+++++++000000000000000000000000000","00000000++++++000000000000000000000000000","000000000+++++000000000000000000000000000","0000000000++++000000000000000000000000000","00000000000+++000000000000000000000000000","000000000000++000000000000000000000000000","0000000000000+000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k5":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000------------00000000000000","00000000000000+------------00000000000000","0000000000000+++------------------------0","000000000000++++++---------------------00","00000000000+++++++++------------------000","0000000000-++++++++++----------------0000","000000000---+++++++++++-------------00000","00000000----++++++++++++-----------000000","0000000------++++++++++++---------0000000","000000--------++++++++++++-------00000000","00000---------+++++++++++++-----000000000","0000----------++++++++++++++---0000000000","000------------++++++++++++++-00000000000","00-------------++++++++++++++000000000000","0--------------+++++++++++++0000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0++++---------000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k5":["00000000000000000000000000000000000000000","000000000000000000000000000+0000000000000","000000000000000000000000000++000000000000","000000000000000000000000000+++00000000000","000000000000000000000000000++++0000000000","000000000000000000000000000+++++000000000","000000000000000000000000000++++++00000000","000000000000000000000000000+++++++0000000","000000000000000000000000000++++++++000000","000000000000000000000000000+++++++++00000","000000000000000000000000000++++++++++0000","000000000000000000000000000+++++++++++000","000000000000000000000000000++++++++++++00","000000000000000000000000000+++++++++++++0","0--------------+++++-------+++++++++++++0","0--------------+++++--------+++++++++++00","0-------------++++++---------+++++++++000","0-------------++++++----------+++++++0000","0-------------++++++-----------+++++00000","0------------++++++++-----------+++000000","0-----------+++++++++------------+0000000","0----------++++++++++------------00000000","0---------+++++++++++-----------000000000","0-------+++++++++++++----------0000000000","0-----+++++++++++++++---------00000000000","0--++++++++++++++++++--------000000000000","0++++++++++++++++++++-------0000000000000","0+++++++++++++000000000000000000000000000","00++++++++++++000000000000000000000000000","000+++++++++++000000000000000000000000000","0000++++++++++000000000000000000000000000","00000+++++++++000000000000000000000000000","000000++++++++000000000000000000000000000","0000000+++++++000000000000000000000000000","00000000++++++000000000000000000000000000","000000000+++++000000000000000000000000000","0000000000++++000000000000000000000000000","00000000000+++000000000000000000000000000","000000000000++000000000000000000000000000","0000000000000+000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k6":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000-----------00000000000000","000000000000000------------00000000000000","00000000000000-----+-------00000000000000","0000000000000-----++++------------------0","000000000000------+++++----------------00","00000000000-------++++++--------------000","0000000000-------+++++++-------------0000","000000000--------++++++++-----------00000","00000000---------++++++++----------000000","0000000----------+++++++++--------0000000","000000-----------+++++++++-------00000000","00000++----------++++++++++-----000000000","0000++++---------++++++++++----0000000000","000++++++--------+++++++++++--00000000000","00++++++++-------++++++++++++000000000000","0+++++++++++-----+++++++++++0000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++++++++++000000000000000000000000000","0+++++--------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k6":["00000000000000000000000000000000000000000","000000000000000000000000000+0000000000000","000000000000000000000000000++000000000000","000000000000000000000000000+++00000000000","000000000000000000000000000++++0000000000","000000000000000000000000000+++++000000000","000000000000000000000000000++++++00000000","000000000000000000000000000+++++++0000000","000000000000000000000000000++++++++000000","000000000000000000000000000+++++++++00000","000000000000000000000000000++++++++++0000","000000000000000000000000000+++++++++++000","000000000000000000000000000++++++++++++00","000000000000000000000000000+++++++++++++0","0+++++++--------++++++++-----+++++++++++0","0+++++++--------++++++++-------++++++++00","0+++++++--------++++++++---------+++++000","0+++++++--------++++++++----------+++0000","0+++++++--------++++++++-----------+00000","0+++++++--------++++++++-----------000000","0+++++++--------++++++++----------0000000","0+++++++--------++++++++---------00000000","0+++++++--------++++++++--------000000000","0+++++++--------++++++++-------0000000000","0+++++++--------+++++++++-----00000000000","0+++++++--------+++++++++----000000000000","0+++++++--------+++++++++---0000000000000","0+++++++------000000000000000000000000000","00++++++------000000000000000000000000000","000+++++------000000000000000000000000000","0000+++-------000000000000000000000000000","00000++-------000000000000000000000000000","000000--------000000000000000000000000000","0000000-------000000000000000000000000000","00000000------000000000000000000000000000","000000000-----000000000000000000000000000","0000000000----000000000000000000000000000","00000000000---000000000000000000000000000","000000000000--000000000000000000000000000","0000000000000-000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k7":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000++---------00000000000000","000000000000000++++--------00000000000000","00000000000000++++++-------00000000000000","0000000000000++++++++------+++++++++++++0","000000000000++++++++++----+++++++++++++00","00000000000+++++++++++----++++++++++++000","0000000000+++++++++++++--++++++++++++0000","000000000-++++++++++++---+++++++++++00000","00000000---++++++++++-----+++++++++000000","0000000------+++++++------++++++++0000000","000000----------+----------++++++00000000","00000-----------------------++++000000000","0000++----------------------+++0000000000","000++++----------------------+00000000000","00++++++---------------------000000000000","0++++++++-------------------0000000000000","0++++++++-----000000000000000000000000000","0+++++++++----000000000000000000000000000","0+++++++++----000000000000000000000000000","0+++++++++----000000000000000000000000000","0++++++++-----000000000000000000000000000","0+++++++------000000000000000000000000000","0++++++-------000000000000000000000000000","0++++---------000000000000000000000000000","0++-----------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","0-------------000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k7":["00000000000000000000000000000000000000000","000000000000000000000000000+0000000000000","000000000000000000000000000++000000000000","000000000000000000000000000+++00000000000","000000000000000000000000000++++0000000000","000000000000000000000000000+++++000000000","000000000000000000000000000++++++00000000","000000000000000000000000000+++++++0000000","000000000000000000000000000++++++++000000","000000000000000000000000000+++++++++00000","000000000000000000000000000++++++++++0000","000000000000000000000000000+++++++++++000","000000000000000000000000000++++++++++++00","000000000000000000000000000---++++++++++0","0------------------------------+++++++++0","0-------------------------------+++++++00","0+--------------------------------++++000","0+++-------------------------------++0000","0+++++-----------------------------+00000","0+++++++++-------------------------000000","0+++++++++++++-------+++++++++----0000000","0-+++++++++++++++++++++++++++++--00000000","0---++++++++++++++++++++++++++++000000000","0----++++++++++++++++++++++++++0000000000","0------+++++++++++++++++++++++00000000000","0-------+++++++++++++++++++++000000000000","0---------++++++++++++++++++0000000000000","0-----------++000000000000000000000000000","00------------000000000000000000000000000","000-----------000000000000000000000000000","0000----------000000000000000000000000000","00000---------000000000000000000000000000","000000--------000000000000000000000000000","0000000-------000000000000000000000000000","00000000------000000000000000000000000000","000000000-----000000000000000000000000000","0000000000----000000000000000000000000000","00000000000---000000000000000000000000000","000000000000--000000000000000000000000000","0000000000000-000000000000000000000000000","00000000000000000000000000000000000000000"],"drum1_k8":["00000000000000000000000000000000000000000","00000000000000000000000000-00000000000000","0000000000000000000000000--00000000000000","000000000000000000000000---00000000000000","00000000000000000000000----00000000000000","0000000000000000000000-----00000000000000","000000000000000000000------00000000000000","00000000000000000000-------00000000000000","0000000000000000000--------00000000000000","000000000000000000---------00000000000000","00000000000000000----------00000000000000","0000000000000000++---------00000000000000","000000000000000++++--------00000000000000","00000000000000++++++-------00000000000000","0000000000000+++++++++------------------0","000000000000+++++++++++++--------------00","00000000000-+++++++++++++++-----------000","0000000000---++++++++++++++----------0000","000000000-----+++++++++++++---------00000","00000000--------+++++++++++--------000000","0000000------------++++++++-------0000000","000000++--------------+++--------00000000","00000--+++----------------------000000000","0000---++++--------------------0000000000","000----+++++------------------00000000000","00-----++++++----------------000000000000","0------+++++++--------------0000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","0------+++++++000000000000000000000000000","00000000000000000000000000000000000000000"],"drum2_k8":["00000000000000000000000000000000000000000","000000000000000000000000000+0000000000000","000000000000000000000000000++000000000000","000000000000000000000000000+++00000000000","000000000000000000000000000++++0000000000","000000000000000000000000000+++++000000000","000000000000000000000000000++++++00000000","000000000000000000000000000+++++++0000000","000000000000000000000000000++++++++000000","000000000000000000000000000+++++++++00000","000000000000000000000000000++++++++++0000","000000000000000000000000000+++++++++++000","000000000000000000000000000++++++++++++00","000000000000000000000000000--+++++++++++0","0+++++++++++++++----------------++++++++0","0++++++++++++++--------------------++++00","0++++++++++++++----------------------+000","0++++++++++++++-------++-------------0000","0++++++++++++++------++++-----------00000","0---++++++++++-------+++++---------000000","0------++++++-------+++++++-------0000000","0--------+++--------++++++++-----00000000","0-------------------+++++++++---000000000","0-------------------++++++++++-0000000000","0------------------+++++++++++00000000000","0---------++-------++++++++++000000000000","0-------+++++------+++++++++0000000000000","0------+++++++000000000000000000000000000","00----++++++++000000000000000000000000000","000--+++++++++000000000000000000000000000","0000++++++++++000000000000000000000000000","00000+++++++++000000000000000000000000000","000000++++++++000000000000000000000000000","0000000+++++++000000000000000000000000000","00000000++++++000000000000000000000000000","000000000+++++000000000000000000000000000","0000000000++++000000000000000000000000000","00000000000+++000000000000000000000000000","000000000000++000000000000000000000000000","0000000000000+000000000000000000000000000","00000000000000000000000000000000000000000"]},"geom":{"drum1":{"poly":[[0.0,3.0],[0.0,2.0],[2.0,0.0],[2.0,1.0],[3.0,1.0],[2.0,2.0],[1.0,2.0],[1.0,3.0]],"tris":[[[0.0,3.0],[0.0,2.0],[1.0,3.0]],[[0.0,2.0],[1.0,2.0],[1.0,3.0]],[[0.0,2.0],[1.0,1.0],[1.0,2.0]],[[1.0,2.0],[1.0,1.0],[2.0,2.0]],[[1.0,1.0],[2.0,1.0],[2.0,2.0]],[[1.0,1.0],[2.0,0.0],[2.0,1.0]],[[2.0,1.0],[3.0,1.0],[2.0,2.0]]]},"drum2":{"poly":[[1.0,3.0],[0.0,2.0],[0.0,1.0],[2.0,1.0],[2.0,0.0],[3.0,1.0],[2.0,2.0],[1.0,2.0]],"tris":[[[1.0,3.0],[0.0,2.0],[1.0,2.0]],[[0.0,2.0],[1.0,1.0],[1.0,2.0]],[[0.0,2.0],[0.0,1.0],[1.0,1.0]],[[1.0,2.0],[1.0,1.0],[2.0,2.0]],[[1.0,1.0],[2.0,1.0],[2.0,2.0]],[[2.0,2.0],[2.0,1.0],[3.0,1.0]],[[2.0,1.0],[2.0,0.0],[3.0,1.0]]]}},"meta":{"area":3.5,"perimeter":10.242641,"corner":-0.080159,"reentrant":6,"angles":[270.0,225.0,315.0,90.0,315.0,225.0,90.0,270.0],"det":-24.0,"rank":7,"normRatio":1.414214,"relDiff":3e-15},"weyl":[{"k":8,"lam":46.166,"weyl":7.24},{"k":12,"lam":63.485,"weyl":11.107},{"k":16,"lam":83.53,"weyl":15.735},{"k":20,"lam":97.917,"weyl":19.126},{"k":25,"lam":118.279,"weyl":23.999}]},"notes":{"weylDrumText":"k=12 λ=63.485 → 11.107 대 12 · k=16 λ=83.530 → 15.735 대 16"}};
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 71 — 두 방이 같은 노래를 부를 때 — 두드림, 모래, 두 방, 소리
+   TWO ROOMS, ONE SONG: TAP, SAND, TWO ROOMS, HEAR
+   ACT I  · TAP        — 정사각형 막 sin(mπx)sin(nπy) · λ/π² = m²+n² · 모래 2,400개가 마디선에
+   ACT II · SAND       — 원형 막 J_m(j_{m,n} r) cos(mθ) · 베셀 영점 · 지름 m + 동심원 n−1
+   ACT III· TWO ROOMS  — GWW 등스펙트럼 드럼 두 개 · λ 슬라이더 하나 · 같은 소리, 다른 선
+   ACT IV · HEAR       — 막대 여덟 개만으로는 어느 방인지 모른다 · 넓이·둘레는 들리고 모양은 안 들린다
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', IVORY = '#F3ECDD', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const IVY_A = a => 'rgba(243,236,221,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻' };
+const SUB = { '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+const supN = n => String(n).split('').map(c => SUP[c] || c).join('');
+const subN = n => String(n).split('').map(c => SUB[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 (재현용) */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.lineCap = 'round'; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function rect(g, x, y, w, h, st, lw) { g.strokeStyle = st; g.lineWidth = lw || 1; g.strokeRect(x + 0.5, y + 0.5, w, h); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function chrome(g, no, name, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, 'ACT ' + no + ' · ' + name, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txtS(g, right, 494, 31, '500', 8.2, MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+/* 아래첨자(₁₂₃…)를 작게 내려 그리는 텍스트 — 모노 폴백에 첨자 글자가 없어 직접 그린다 */
+function txtS(g, s, x, y, wt, size, fam, color, align, ls) {
+  const S2 = { '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const str = String(s);
+  const parts = []; let cur = '', curT = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i], t = S2[ch] ? 1 : 0;
+    if (t !== curT && cur) { parts.push([cur, curT]); cur = ''; }
+    curT = t; cur += (t ? S2[ch] : ch);
+  }
+  if (cur) parts.push([cur, curT]);
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = ls || '0px';
+  g.textBaseline = 'alphabetic';
+  let total = 0;
+  const ws = [];
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    const w = g.measureText(parts[i][0]).width; ws.push(w); total += w;
+  }
+  let cx = align === 'center' ? x - total / 2 : (align === 'right' ? x - total : x);
+  g.fillStyle = color; g.textAlign = 'left';
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    g.fillText(parts[i][0], cx, parts[i][1] ? y + size * 0.22 : y);
+    cx += ws[i];
+  }
+  if (hasLS) g.letterSpacing = '0px';
+  return total;
+}
+function poly(g, pts, st, w, close) {
+  if (!pts || pts.length < 2) return;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  if (close) g.closePath();
+  g.strokeStyle = st; g.lineWidth = w || 1; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+}
+/* 둥근 모서리 꺾은선 — 폐포 호 */
+function cornerPath(g, pts, r, col, lw) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+    const v0x = p1[0] - p0[0], v0y = p1[1] - p0[1], v1x = p2[0] - p1[0], v1y = p2[1] - p1[1];
+    const l0 = Math.hypot(v0x, v0y) || 1, l1 = Math.hypot(v1x, v1y) || 1;
+    const rr = Math.min(r, l0 / 2, l1 / 2);
+    const ax = p1[0] - v0x / l0 * rr, ay = p1[1] - v0y / l0 * rr;
+    const bx = p1[0] + v1x / l1 * rr, by = p1[1] + v1y / l1 * rr;
+    g.lineTo(ax, ay); g.quadraticCurveTo(p1[0], p1[1], bx, by);
+  }
+  const last = pts[pts.length - 1];
+  g.lineTo(last[0], last[1]);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+function curve2(g, x0, y0, cx, cy, x1, y1, col, lw) {
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+function curve3(g, x0, y0, c1x, c1y, c2x, c2y, x1, y1, col, lw) {
+  g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(c1x, c1y, c2x, c2y, x1, y1);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+/* 3차 베지어 표본 — 수선 도면의 S 곡선 가닥 */
+function cubicPts(x0, y0, c1x, c1y, c2x, c2y, x1, y1, n) {
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t;
+    out.push([
+      u * u * u * x0 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * x1,
+      u * u * u * y0 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * y1
+    ]);
+  }
+  return out;
+}
+function strokePts(g, pts, i0, i1, col, w) {
+  if (i1 <= i0) return;
+  g.beginPath(); g.moveTo(pts[i0][0], pts[i0][1]);
+  for (let i = i0 + 1; i <= i1; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+/* ═══════════ 장(field) — 격자 위 고유함수 · 등고선(마칭 스퀘어) · 마디영역 · 모래 ═══════════ */
+const FN = 128;                                    /* 장 격자 노드 수 (한 변) */
+
+function besselJ(m, x) {
+  /* 급수 J_m(x) = Σ (−1)^k (x/2)^{2k+m} / (k! (k+m)!) */
+  let fact = 1; for (let i = 2; i <= m; i++) fact *= i;
+  let term = Math.pow(x / 2, m) / fact, sum = 0;
+  for (let k = 0; k < 40; k++) {
+    if (k > 0) term *= -(x * x / 4) / (k * (k + m));
+    sum += term;
+    if (Math.abs(term) < 1e-15 * Math.abs(sum) + 1e-18) break;
+  }
+  return sum;
+}
+
+function makeField(box, fn) {
+  const N = FN, vals = new Float32Array(N * N);
+  const dx = (box.x1 - box.x0) / (N - 1), dy = (box.y1 - box.y0) / (N - 1);
+  for (let j = 0; j < N; j++) {
+    const y = box.y0 + j * dy;
+    for (let i = 0; i < N; i++) vals[j * N + i] = fn(box.x0 + i * dx, y);
+  }
+  return { N: N, vals: vals, box: box, dx: dx, dy: dy, fn: fn };
+}
+
+/* 쌍선형 보간 — [u, ∂u/∂x, ∂u/∂y] */
+function fieldSample(F, x, y) {
+  const N = F.N, dx = F.dx, dy = F.dy;
+  let fx = (x - F.box.x0) / dx, fy = (y - F.box.y0) / dy;
+  fx = clamp(fx, 0, N - 1.0001); fy = clamp(fy, 0, N - 1.0001);
+  const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
+  const v = F.vals, k = j * N + i;
+  const u00 = v[k], u10 = v[k + 1], u01 = v[k + N], u11 = v[k + N + 1];
+  const u = (u00 * (1 - tx) + u10 * tx) * (1 - ty) + (u01 * (1 - tx) + u11 * tx) * ty;
+  const ux = ((u10 - u00) * (1 - ty) + (u11 - u01) * ty) / dx;
+  const uy = ((u01 - u00) * (1 - tx) + (u11 - u10) * tx) / dy;
+  return [u, ux, uy];
+}
+
+/* 장 → ImageData (N×N). + 는 상아, − 는 깊은 갈색. y 는 화면 좌표(아래로 증가) */
+function paintField(F) {
+  const N = F.N, vals = F.vals;
+  const img = new ImageData(N, N), d = img.data;
+  for (let p = 0; p < N * N; p++) {
+    const u = vals[p], a = Math.pow(Math.min(1, Math.abs(u)), 0.72) * 0.66;
+    let r, g2, b;
+    if (u >= 0) { r = 10 + (243 - 10) * a; g2 = 9 + (236 - 9) * a; b = 8 + (221 - 8) * a; }
+    else { r = 10 + (122 - 10) * a; g2 = 9 + (86 - 9) * a; b = 8 + (54 - 8) * a; }
+    const o = p * 4;
+    d[o] = r; d[o + 1] = g2; d[o + 2] = b; d[o + 3] = 255;
+  }
+  const cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+  cv.getContext('2d').putImageData(img, 0, 0);
+  return cv;
+}
+
+/* 마칭 스퀘어 — u = 0 등고선 조각들 (장 좌표). 반환: [x0,y0,x1,y1] 배열 */
+function isoLines(F) {
+  const N = F.N, v = F.vals, segs = [];
+  const bx = F.box.x0, by = F.box.y0, dx = F.dx, dy = F.dy;
+  for (let j = 1; j < N - 2; j++) {
+    for (let i = 1; i < N - 2; i++) {
+      const a = v[j * N + i], b = v[j * N + i + 1], c = v[(j + 1) * N + i + 1], d = v[(j + 1) * N + i];
+      const idx = (a > 0 ? 1 : 0) | (b > 0 ? 2 : 0) | (c > 0 ? 4 : 0) | (d > 0 ? 8 : 0);
+      if (idx === 0 || idx === 15) continue;
+      const x0 = bx + i * dx, y0 = by + j * dy, x1 = x0 + dx, y1 = y0 + dy;
+      const ep = function (e) {
+        if (e === 0) { const t = a / (a - b); return [x0 + t * dx, y0]; }
+        if (e === 1) { const t = b / (b - c); return [x1, y0 + t * dy]; }
+        if (e === 2) { const t = d / (d - c); return [x0 + t * dx, y1]; }
+        const t = a / (a - d); return [x0, y0 + t * dy];   /* e === 3 */
+      };
+      const push = function (e0, e1) { const p = ep(e0), q = ep(e1); segs.push([p[0], p[1], q[0], q[1]]); };
+      const avg = (a + b + c + d) / 4;
+      switch (idx) {
+        case 1: push(3, 0); break;
+        case 2: push(0, 1); break;
+        case 3: push(3, 1); break;
+        case 4: push(1, 2); break;
+        case 5: if (avg > 0) { push(0, 1); push(2, 3); } else { push(3, 0); push(1, 2); } break;
+        case 6: push(0, 2); break;
+        case 7: push(3, 2); break;
+        case 8: push(2, 3); break;
+        case 9: push(0, 2); break;
+        case 10: if (avg > 0) { push(3, 0); push(1, 2); } else { push(0, 1); push(2, 3); } break;
+        case 11: push(1, 2); break;
+        case 12: push(1, 3); break;
+        case 13: push(0, 1); break;
+        case 14: push(3, 0); break;
+      }
+    }
+  }
+  return segs;
+}
+
+/* 등고선 조각 길이 합 (장 좌표) */
+function isoLength(segs) {
+  let L = 0;
+  for (let i = 0; i < segs.length; i++) L += Math.hypot(segs[i][2] - segs[i][0], segs[i][3] - segs[i][1]);
+  return L;
+}
+
+/* 마디영역 수 — 칸 중심의 부호(함수값 직접 평가) 연결 성분 (4-이웃).
+   칸 중심은 (i + 0.5)·dx — 마디선이 격자점에 정확히 걸리지 않아 교차점에서 성분이 새지 않는다 */
+function countDomainsAt(N, box, fn, mask) {
+  const lab = new Int8Array(N * N);
+  const dx = (box.x1 - box.x0) / N, dy = (box.y1 - box.y0) / N;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = box.x0 + (i + 0.5) * dx, y = box.y0 + (j + 0.5) * dy;
+    if (mask && !mask(x, y)) continue;
+    const u = fn(x, y);
+    lab[j * N + i] = Math.abs(u) < 1e-12 ? 0 : (u > 0 ? 1 : -1);
+  }
+  let dom = 0;
+  const stack = new Int32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const p0 = j * N + i, s0 = lab[p0];
+    if (s0 === 0 || s0 === 2) continue;
+    dom++; lab[p0] = 2; let sp = 0; stack[sp++] = p0;
+    while (sp > 0) {
+      const p = stack[--sp], pi = p % N, pj = (p - pi) / N;
+      for (let k = 0; k < 4; k++) {
+        const ni = pi + (k === 0 ? 1 : k === 1 ? -1 : 0), nj = pj + (k === 2 ? 1 : k === 3 ? -1 : 0);
+        if (ni < 0 || nj < 0 || ni >= N || nj >= N) continue;
+        const q = nj * N + ni;
+        if (lab[q] === s0) { lab[q] = 2; stack[sp++] = q; }
+      }
+    }
+  }
+  return dom;
+}
+function countDomainsSquare(fn) { return countDomainsAt(128, { x0: 0, y0: 0, x1: 1, y1: 1 }, fn, null); }
+function countDomainsDisc(fn) {
+  /* 중심 r < 0.04 는 뺀다 — 모든 지름이 만나는 한 점이라 격자에서 성분이 새는 것을 막는다.
+     점 하나를 도려내도 마디영역의 연결 성분 수는 그대로다 */
+  const m = function (x, y) { const r2 = x * x + y * y; return r2 < 0.985 * 0.985 && r2 > 0.04 * 0.04; };
+  return countDomainsAt(160, { x0: -1, y0: -1, x1: 1, y1: 1 }, fn, m);
+}
+
+/* ───────── 모래 입자 ───────── */
+function makeSand(n, seed, disc) {
+  const rng = makeRng(seed);
+  const px = new Float32Array(n), py = new Float32Array(n), vx = new Float32Array(n), vy = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    if (disc) {
+      let x, y; do { x = rng() * 2 - 1; y = rng() * 2 - 1; } while (x * x + y * y > 0.9);
+      px[i] = x; py[i] = y;
+    } else { px[i] = rng(); py[i] = rng(); }
+  }
+  return { n: n, rng: rng, px: px, py: py, vx: vx, vy: vy, disc: !!disc, onFrac: 0, energy: 0 };
+}
+
+function sandKick(S, power) {
+  const r = S.rng, pw = power || 1;
+  for (let i = 0; i < S.n; i++) {
+    S.vx[i] = (r() - 0.5) * 1.7 * pw; S.vy[i] = (r() - 0.5) * 1.7 * pw;
+  }
+  S.energy = 1;
+}
+
+/* |u| 의 내리막(마디선 u=0)을 따라 미끄러져 내려와 멈춘다 */
+function sandStep(S, F, dt) {
+  const n = S.n, px = S.px, py = S.py, vx = S.vx, vy = S.vy, r = S.rng;
+  const ACC = 3.4;
+  let on = 0;
+  for (let i = 0; i < n; i++) {
+    let x = px[i], y = py[i];
+    const s = fieldSample(F, x, y), u = s[0], ux = s[1], uy = s[2];
+    const au = Math.abs(u), g = Math.sqrt(ux * ux + uy * uy) + 1e-9;
+    const push = Math.min(1, au * 10);
+    const sg = u >= 0 ? 1 : -1;
+    const jit = au > 0.015 ? 0.85 : 0.06;
+    let ax = -ux / g * sg * push * ACC + (r() - 0.5) * jit;
+    let ay = -uy / g * sg * push * ACC + (r() - 0.5) * jit;
+    let fr = au > 0.015 ? 4.2 : 16.0;
+    const damp = Math.exp(-fr * dt);
+    let nvx = (vx[i] + ax * dt) * damp, nvy = (vy[i] + ay * dt) * damp;
+    const vmax = 1.6; const sp = Math.sqrt(nvx * nvx + nvy * nvy);
+    if (sp > vmax) { nvx *= vmax / sp; nvy *= vmax / sp; }
+    x += nvx * dt; y += nvy * dt;
+    if (!S.disc) {
+      if (x < 0.004) { x = 0.004; nvx = Math.abs(nvx) * 0.4; }
+      if (x > 0.996) { x = 0.996; nvx = -Math.abs(nvx) * 0.4; }
+      if (y < 0.004) { y = 0.004; nvy = Math.abs(nvy) * 0.4; }
+      if (y > 0.996) { y = 0.996; nvy = -Math.abs(nvy) * 0.4; }
+    } else {
+      const rr = Math.sqrt(x * x + y * y);
+      if (rr > 0.985) {
+        const k = 0.985 / rr; x *= k; y *= k;
+        const nx = x / 0.985, ny = y / 0.985, vr = nvx * nx + nvy * ny;
+        if (vr > 0) { nvx -= 1.5 * vr * nx; nvy -= 1.5 * vr * ny; }
+      }
+    }
+    vx[i] = nvx; vy[i] = nvy; px[i] = x; py[i] = y;
+    if (au < 0.025) on++;
+  }
+  S.onFrac = on / n;
+}
+/* ═══════════ ACT I · TAP — 정사각형 막 · 모래가 마디선 위에서 멈춘다 ═══════════ */
+const TAP = {
+  i: 3, combo: 0, taps: 0, changes: 0, ripple: 0, rpx: 0.5, rpy: 0.5,
+  key: '', field: null, iso: null, img: null, sand: null, dom: 0, cross: 0, len: 0, lenNum: 0, label: '(2,3)',
+  onFrac: 0, hitT: 0,
+};
+const TAP_BOX = { x: 100, y: 90, w: 320, h: 320 };
+const TAP_GRID = { x: 104, y: 448, cw: 100, ch: 34, gx: 6, gy: 4 };
+const TAP_N = 2400;
+
+function tapComboOk(i) { return i === 1 || i === 3; }
+function tapKeyFor(i, combo) {
+  const d = DATA.square.modes[i];
+  const suf = (combo && tapComboOk(i)) ? (combo === 1 ? '+' : '-') : '';
+  return d.m + ',' + d.n + suf;
+}
+function tapComboData(key) { return DATA.square.combos[key] || null; }
+
+function sqFn(m, n, suf) {
+  const mp = m * PI, np = n * PI;
+  if (suf === '+') return function (x, y) { return Math.sin(mp * x) * Math.sin(np * y) + Math.sin(np * x) * Math.sin(mp * y); };
+  if (suf === '-') return function (x, y) { return Math.sin(mp * x) * Math.sin(np * y) - Math.sin(np * x) * Math.sin(mp * y); };
+  return function (x, y) { return Math.sin(mp * x) * Math.sin(np * y); };
+}
+
+function tapBuild(force) {
+  const d = DATA.square.modes[TAP.i];
+  const key = tapKeyFor(TAP.i, TAP.combo);
+  if (!force && key === TAP.key && TAP.field) return;
+  const suf = (TAP.combo && tapComboOk(TAP.i)) ? (TAP.combo === 1 ? '+' : '-') : '';
+  TAP.key = key;
+  TAP.field = makeField({ x0: 0, y0: 0, x1: 1, y1: 1 }, sqFn(d.m, d.n, suf === '+' ? '+' : suf === '-' ? '-' : ''));
+  TAP.iso = isoLines(TAP.field);
+  TAP.img = paintField(TAP.field);
+  TAP.domCalc = countDomainsSquare(TAP.field.fn);
+  TAP.lineLen = isoLength(TAP.iso);
+  if (suf) {
+    const cd = tapComboData(key);
+    TAP.label = cd.label; TAP.dom = cd.dom; TAP.cross = cd.cross; TAP.len = cd.len; TAP.lenNum = cd.len;
+  } else {
+    TAP.label = '(' + d.m + ',' + d.n + ')'; TAP.dom = d.dom; TAP.cross = d.cross; TAP.len = d.len; TAP.lenNum = d.len;
+  }
+  if (!TAP.sand) TAP.sand = makeSand(TAP_N, 0x71A9, false);
+  sandKick(TAP.sand, 1.0);
+  TAP.hitT = 0.5;
+}
+
+function tapSetMode(i) {
+  if (i < 0 || i >= DATA.square.modes.length) return;
+  if (TAP.i === i && !TAP.combo) { /* 같은 버튼을 다시 눌러도 두드린다 */ }
+  TAP.i = i;
+  if (!tapComboOk(i)) TAP.combo = 0;
+  TAP.changes++;
+  tapBuild(false);
+}
+function tapCycleCombo() {
+  if (!tapComboOk(TAP.i)) return false;
+  TAP.combo = (TAP.combo + 1) % 3;          /* 0 끔 → 1 + → 2 − */
+  TAP.changes++;
+  tapBuild(false);
+  return true;
+}
+function tapTap(x, y) {
+  TAP.taps++;
+  TAP.rpx = clamp(x, 0, 1); TAP.rpy = clamp(y, 0, 1);
+  TAP.ripple = 1;
+  sandKick(TAP.sand, 1.25);
+  TAP.hitT = 0.4;
+  if (AUDIO.isOn()) AUDIO.tapSquare(tapFreq());
+}
+function tapFreq() {
+  const d = DATA.square.modes[TAP.i];
+  return 40 * Math.sqrt(PI * PI * d.N);     /* 40·√λ, λ = π²(m²+n²) = 40π√N */
+}
+
+/* 격자 칸 → 모드 인덱스 (플레이트 좌표) */
+function tapGridAt(x, y) {
+  const G = TAP_GRID;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const cx = G.x + c * (G.cw + G.gx), cy = G.y + r * (G.ch + G.gy);
+    if (x >= cx && x <= cx + G.cw && y >= cy && y <= cy + G.ch) return r * 3 + c;
+  }
+  return -1;
+}
+/* ═══════════ ACT II · SAND — 원형 막 · 지름 m 개 + 동심원 n−1 개 ═══════════ */
+const SND = {
+  i: 5, changes: 0, key: '', field: null, iso: null, img: null, sand: null, dom: 0, onFrac: 0, hitT: 0, taps: 0,
+};
+const SND_C = { cx: 260, cy: 250, r: 160 };
+const SND_GRID = { x: 104, y: 448, cw: 100, ch: 34, gx: 6, gy: 4 };
+const SND_N = 2400;
+
+function circFn(m, j) {
+  return function (x, y) {
+    const r2 = x * x + y * y;
+    if (r2 > 1) return 0;
+    const r = Math.sqrt(r2), th = Math.atan2(y, x);
+    const v = besselJ(m, j * r);
+    return m === 0 ? v : v * Math.cos(m * th);
+  };
+}
+const SND_MASK = function (x, y) { return x * x + y * y < 0.985 * 0.985; };
+
+function sndBuild(force) {
+  const d = DATA.circle.modes[SND.i];
+  const key = d.m + ',' + d.n;
+  if (!force && key === SND.key && SND.field) return;
+  SND.key = key;
+  SND.field = makeField({ x0: -1, y0: -1, x1: 1, y1: 1 }, circFn(d.m, d.j));
+  SND.iso = isoLines(SND.field);
+  SND.img = paintField(SND.field);
+  SND.domCalc = countDomainsDisc(SND.field.fn);
+  SND.dom = d.dom;
+  SND.lineLen = isoLength(SND.iso);
+  if (!SND.sand) SND.sand = makeSand(SND_N, 0x71B2, true);
+  sandKick(SND.sand, 1.0);
+  SND.hitT = 0.5;
+}
+function sndSetMode(i) {
+  if (i < 0 || i >= DATA.circle.modes.length) return;
+  SND.i = i; SND.changes++;
+  sndBuild(false);
+}
+function sndFreq() { return 40 * DATA.circle.modes[SND.i].j; }   /* 40·√λ, λ = j² → 40 j */
+
+/* 정확한 마디선 길이 (R = 1): 2m + 2π Σ_{k=1}^{n−1} j_{m,k}/j_{m,n} */
+function sndLength(m, n) {
+  const jt = DATA.circle.j[String(m)];
+  const jn = jt[String(n)];
+  let s = 0;
+  for (let k = 1; k < n; k++) s += jt[String(k)] / jn;
+  return 2 * m + 2 * PI * s;
+}
+function sndGridAt(x, y) {
+  const G = SND_GRID;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const cx = G.x + c * (G.cw + G.gx), cy = G.y + r * (G.ch + G.gy);
+    if (x >= cx && x <= cx + G.cw && y >= cy && y <= cy + G.ch) return r * 3 + c;
+  }
+  return -1;
+}
+function sndTapPlate(x, y) {
+  /* 원판 안을 누르면 모래를 다시 흔든다 — 판 좌표(플레이트) */
+  const dx = x - SND_C.cx, dy = y - SND_C.cy;
+  if (dx * dx + dy * dy > SND_C.r * SND_C.r) return false;
+  SND.taps++;
+  sandKick(SND.sand, 1.2);
+  SND.hitT = 0.4;
+  if (AUDIO.isOn()) AUDIO.tapSquare(sndFreq());
+  return true;
+}
+/* ═══════════ ACT III · TWO ROOMS — GWW 등스펙트럼 드럼 두 개 · λ 슬라이더 하나 ═══════════ */
+const RO = { lam: 26.15, hit: 3, hits: 0, moves: 0, steps: 0, flash: 0.9, resets: 0 };
+const RO_LAM = DATA.drums.lam;                 /* [10.151776, 14.622039, 20.702237, 26.150230, 28.992311, 36.837180, 42.387943, 46.165582] */
+const RO_TOL = 0.15, RO_MIN = 10.0, RO_MAX = 50.0;
+const RO_LAY = { ox1: 68, ox2: 318, oy: 92, S: 61.6 };      /* 3 단위 × 61.6 = 184.8 px */
+
+function roNearest(v) {
+  let best = -1, bd = 1e9;
+  for (let k = 0; k < RO_LAM.length; k++) {
+    const dd = Math.abs(v - RO_LAM[k]);
+    if (dd <= RO_TOL && dd < bd) { bd = dd; best = k; }
+  }
+  return best;
+}
+function roSetLam(v, quiet) {
+  v = clamp(+v, RO_MIN, RO_MAX);
+  if (!isFinite(v)) return;
+  RO.lam = Math.round(v * 1000) / 1000;
+  const prev = RO.hit, nw = roNearest(RO.lam);
+  if (nw !== prev && nw >= 0) {
+    RO.hits++; RO.flash = 1;
+    if (!quiet && AUDIO.isOn()) AUDIO.drumHit(roFreq(nw));
+  }
+  RO.hit = nw;
+  RO.moves++;
+  const sl = $('lamSlider'), out = $('lamOut');
+  if (sl && Math.abs(+sl.value - RO.lam) > 1e-9) sl.value = String(RO.lam);
+  if (out) out.textContent = RO.lam.toFixed(2);
+}
+function roFreq(k) { return 40 * Math.sqrt(RO_LAM[k]); }
+function roStep(dir) {
+  let k = RO.hit;
+  if (k < 0) {                       /* 닿지 않았으면 가까운 쪽 고유값으로 */
+    let bd = 1e9;
+    for (let i = 0; i < RO_LAM.length; i++) { const dd = Math.abs(RO_LAM[i] - RO.lam); if (dd < bd) { bd = dd; k = i; } }
+    if (dir > 0 && RO_LAM[k] < RO.lam) k++;
+    if (dir < 0 && RO_LAM[k] > RO.lam) k--;
+  } else k += dir;
+  k = clamp(k, 0, RO_LAM.length - 1);
+  RO.steps++;
+  roSetLam(RO_LAM[k]);
+  return k;
+}
+function roReset() { RO.resets++; roSetLam(RO_LAM[3]); }
+
+/* 부호 격자(41×41) → 마디영역 수 (4-이웃 연결 성분, '+' 와 '−' 를 따로) */
+function patternDomains(rows) {
+  const G = rows.length, seen = new Uint8Array(G * G);
+  let dom = 0; const st = new Int32Array(G * G);
+  for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
+    const p0 = j * G + i, ch = rows[j][i];
+    if (seen[p0] || (ch !== '+' && ch !== '-')) continue;
+    dom++; seen[p0] = 1; let sp = 0; st[sp++] = p0;
+    while (sp > 0) {
+      const p = st[--sp], pi = p % G, pj = (p - pi) / G;
+      for (let k = 0; k < 4; k++) {
+        const ni = pi + (k === 0 ? 1 : k === 1 ? -1 : 0), nj = pj + (k === 2 ? 1 : k === 3 ? -1 : 0);
+        if (ni < 0 || nj < 0 || ni >= G || nj >= G) continue;
+        const q = nj * G + ni;
+        if (!seen[q] && rows[nj][ni] === ch) { seen[q] = 1; st[sp++] = q; }
+      }
+    }
+  }
+  return dom;
+}
+function patternRows(drum, k) { return DATA.drums.patterns[drum + '_k' + k]; }
+
+/* Weyl 세 항: N(λ) ≈ Aλ/4π − P√λ/4π + 모서리 항 */
+function weylDrums(lam) {
+  const m = DATA.drums.meta;
+  return m.area * lam / (4 * PI) - m.perimeter * Math.sqrt(lam) / (4 * PI) + m.corner;
+}
+/* ═══════════ ACT IV · HEAR — 막대 여덟 개만으로 어느 방인지 맞혀 본다 · 답은 둘 다 ═══════════ */
+const HR = { pick: null, quiz: null, answers: 0, quizN: 0, tones: 0, bars: 0 };
+const HR_MODES = [4, 6, 8];                    /* 패널에 그리는 세 모드 (1-기준) */
+const HR_LAB = [(4, 6, 8)][0];
+function hrPick(w) {
+  if (w !== 'drum1' && w !== 'drum2') return;
+  HR.pick = w; HR.answers++;
+  if (AUDIO.isOn()) AUDIO.drumHit(40 * Math.sqrt(RO_LAM[3]));
+}
+function hrQuiz(q) {
+  if (q !== '1' && q !== '2' && q !== 'many') return;
+  HR.quiz = q; HR.quizN++;
+  if (AUDIO.isOn()) AUDIO.tick(q === '2' ? 392 : 220);
+}
+function hrBar(i) {
+  if (i < 0 || i >= RO_LAM.length) return;
+  HR.bars++;
+  if (AUDIO.isOn()) AUDIO.drumHit(40 * Math.sqrt(RO_LAM[i]));
+}
+function hrAnswered() { return HR.pick !== null; }
+function hrQuizRight() { return HR.quiz === '2'; }
+/* ═══════════ 그리기 — 네 막 (논리 무대 520 × 760) ═══════════ */
+function actHead(g, left, right, caption, csize, cls) {
+  txt(g, left, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txtS(g, right, 494, 31, '500', 8.2, MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 ' + (csize || 9.4) + 'px ' + MONO, INK_A(.74), 'center', (cls || '1.9') + 'px');
+}
+function polyPath(g, L, pts) {
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++) {
+    const X = L.ox + pts[i][0] * L.S, Y = L.oy + pts[i][1] * L.S;
+    if (i === 0) g.moveTo(X, Y); else g.lineTo(X, Y);
+  }
+  g.closePath();
+}
+
+/* ───────── ACT I · TAP ───────── */
+function drawTap(g) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  actHead(g, 'ACT I · TAP — 두드림', 'SQUARE MEMBRANE · λ/π² = m² + n²', 'TAP. THE SAND FINDS THE STILL LINES.');
+  const B = TAP_BOX;
+  g.save();
+  g.beginPath(); g.rect(B.x, B.y, B.w, B.h); g.clip();
+  g.imageSmoothingEnabled = true;
+  g.drawImage(TAP.img, B.x, B.y, B.w, B.h);
+  const iso = TAP.iso;
+  g.beginPath();
+  for (let i = 0; i < iso.length; i++) {
+    const s = iso[i];
+    g.moveTo(B.x + s[0] * B.w, B.y + s[1] * B.h); g.lineTo(B.x + s[2] * B.w, B.y + s[3] * B.h);
+  }
+  g.strokeStyle = SLT_A(.9); g.lineWidth = 1.1; g.stroke();
+  if (TAP.hitT > 0) { g.fillStyle = BRZ_A(0.12 * TAP.hitT); g.fillRect(B.x, B.y, B.w, B.h); }
+  const S = TAP.sand;
+  g.save(); g.beginPath(); g.rect(B.x, B.y, B.w, B.h); g.clip();
+  g.fillStyle = IVY_A(.88);
+  for (let i = 0; i < S.n; i++) g.fillRect(B.x + S.px[i] * B.w - 0.8, B.y + S.py[i] * B.h - 0.8, 1.6, 1.6);
+  g.restore();
+  if (TAP.ripple > 0) {
+    const t = 1 - TAP.ripple;
+    ring(g, B.x + TAP.rpx * B.w, B.y + TAP.rpy * B.h, 8 + t * 150, IVY_A(.34 * TAP.ripple), 1.4);
+  }
+  g.restore();
+  g.strokeStyle = INK_A(.42); g.lineWidth = 1.0; g.strokeRect(B.x, B.y, B.w, B.h);
+
+  /* 모드 격자 3 × 2 */
+  const G = TAP_GRID;
+  for (let i = 0; i < 6; i++) {
+    const c = i % 3, r = (i / 3) | 0;
+    const x = G.x + c * (G.cw + G.gx), y = G.y + r * (G.ch + G.gy);
+    const d = DATA.square.modes[i], on = (i === TAP.i);
+    if (on) { g.fillStyle = INK_A(.93); g.fillRect(x, y, G.cw, G.ch); }
+    else { g.strokeStyle = INK_A(.22); g.lineWidth = 1; g.strokeRect(x + .5, y + .5, G.cw - 1, G.ch - 1); }
+    const lab = '(' + d.m + ',' + d.n + ')' + (on && TAP.combo ? (TAP.combo === 1 ? '+' : '−') : '');
+    txt(g, lab, x + G.cw / 2, y + 14.5, '500 11.5px ' + MONO, on ? '#0A0908' : INK_A(.76), 'center', '0.4px');
+    txt(g, 'N ' + d.N + ' · ' + d.ratio.toFixed(3), x + G.cw / 2, y + 27, '500 7.2px ' + MONO, on ? 'rgba(10,9,8,.66)' : INK_A(.4), 'center', '0.2px');
+  }
+
+  /* 판독 */
+  const d = DATA.square.modes[TAP.i];
+  line(g, 104, 534, 416, 534, INK_A(.12), 1);
+  txt(g, TAP.label, 104, 566, '400 22px ' + MONO, INK_A(.94), 'left', '0.5px');
+  txt(g, 'N = ' + d.N, 416, 566, '500 12px ' + MONO, BRZ_A(.95), 'right', '0.8px');
+  txt(g, '배음비 √(N/2) = ' + d.ratio.toFixed(6) + '   ·   ' + d.cents.toFixed(2) + ' 센트', 104, 590, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  txt(g, 'λ/π² = m² + n² = ' + d.N + '   ·   f = 40√λ = ' + tapFreq().toFixed(1) + ' Hz', 104, 609, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  txt(g, '마디영역 ' + TAP.dom + '   ·   교차 ' + TAP.cross + '   ·   마디선 길이 ' + TAP.len.toFixed(4), 104, 628, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  for (let i = 0; i < TAP.dom && i < 12; i++) dot(g, 110 + i * 13, 648, 3.1, BRZ_A(.92));
+  txt(g, '모래 ' + fmtInt(TAP_N) + ' · 마디선 위 ' + Math.round((S.onFrac || 0) * 100) + '%', 416, 652, '500 8.8px ' + MONO, INK_A(.5), 'right', '0.3px');
+  txt(g, '판을 눌러 두드려 보라 — 모래가 다시 흩어져 새 선으로 흐른다', 104, 696, '500 8.6px ' + MONO, INK_A(.34), 'left', '0.2px');
+}
+
+/* ───────── ACT II · SAND ───────── */
+function drawSand(g) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  actHead(g, 'ACT II · SAND — 모래', 'CIRCULAR MEMBRANE · J_m(j r) cos(mθ)', 'EVERY RING AND DIAMETER IS A ZERO OF A BESSEL FUNCTION.');
+  const C = SND_C, R = C.r;
+  g.save();
+  g.beginPath(); g.arc(C.cx, C.cy, R, 0, TAU); g.clip();
+  g.imageSmoothingEnabled = true;
+  g.drawImage(SND.img, C.cx - R, C.cy - R, 2 * R, 2 * R);
+  const iso = SND.iso;
+  g.beginPath();
+  for (let i = 0; i < iso.length; i++) {
+    const s = iso[i], mx = (s[0] + s[2]) / 2, my = (s[1] + s[3]) / 2;
+    if (mx * mx + my * my > 0.99 * 0.99) continue;
+    g.moveTo(C.cx + s[0] * R, C.cy + s[1] * R); g.lineTo(C.cx + s[2] * R, C.cy + s[3] * R);
+  }
+  g.strokeStyle = SLT_A(.9); g.lineWidth = 1.1; g.stroke();
+  if (SND.hitT > 0) { g.fillStyle = BRZ_A(0.12 * SND.hitT); g.fillRect(C.cx - R, C.cy - R, 2 * R, 2 * R); }
+  const S = SND.sand;
+  g.save(); g.beginPath(); g.arc(C.cx, C.cy, R, 0, TAU); g.clip();
+  g.fillStyle = IVY_A(.88);
+  for (let i = 0; i < S.n; i++) g.fillRect(C.cx + S.px[i] * R - 0.8, C.cy + S.py[i] * R - 0.8, 1.6, 1.6);
+  g.restore();
+  g.restore();
+  ring(g, C.cx, C.cy, R, INK_A(.45), 1.1);
+  dot(g, C.cx, C.cy, 1.6, INK_A(.5));
+
+  /* 모드 격자 3 × 2 */
+  const G = SND_GRID;
+  for (let i = 0; i < 6; i++) {
+    const c = i % 3, r = (i / 3) | 0;
+    const x = G.x + c * (G.cw + G.gx), y = G.y + r * (G.ch + G.gy);
+    const d = DATA.circle.modes[i], on = (i === SND.i);
+    if (on) { g.fillStyle = INK_A(.93); g.fillRect(x, y, G.cw, G.ch); }
+    else { g.strokeStyle = INK_A(.22); g.lineWidth = 1; g.strokeRect(x + .5, y + .5, G.cw - 1, G.ch - 1); }
+    txt(g, '(' + d.m + ',' + d.n + ')', x + G.cw / 2, y + 14.5, '500 11.5px ' + MONO, on ? '#0A0908' : INK_A(.76), 'center', '0.4px');
+    txt(g, 'j ' + d.j.toFixed(3) + ' · ' + d.ratio.toFixed(3), x + G.cw / 2, y + 27, '500 7.2px ' + MONO, on ? 'rgba(10,9,8,.66)' : INK_A(.4), 'center', '0.2px');
+  }
+
+  /* 판독 */
+  const d = DATA.circle.modes[SND.i];
+  line(g, 104, 534, 416, 534, INK_A(.12), 1);
+  txt(g, '(' + d.m + ',' + d.n + ')', 104, 566, '400 22px ' + MONO, INK_A(.94), 'left', '0.5px');
+  txt(g, 'j = ' + d.j.toFixed(6), 416, 566, '500 12px ' + MONO, BRZ_A(.95), 'right', '0.8px');
+  txt(g, '배음비 j / j₀₁ = ' + d.ratio.toFixed(6) + '   ·   f = 40·j = ' + sndFreq().toFixed(1) + ' Hz', 104, 590, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  txt(g, '마디영역 ' + d.dom + '   ·   중심 꼭짓점 차수 ' + d.deg + '   ·   원×지름 교차 ' + d.cross, 104, 609, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  txt(g, '지름 ' + d.m + ' 개 + 동심원 ' + (d.n - 1) + ' 개   ·   길이 ' + d.len.toFixed(4), 104, 628, '500 9.6px ' + MONO, INK_A(.64), 'left', '0.3px');
+  for (let i = 0; i < d.dom && i < 12; i++) dot(g, 110 + i * 13, 648, 3.1, BRZ_A(.92));
+  txt(g, '모래 ' + fmtInt(SND_N) + ' · 마디선 위 ' + Math.round((S.onFrac || 0) * 100) + '%', 416, 652, '500 8.8px ' + MONO, INK_A(.5), 'right', '0.3px');
+  txt(g, '원판을 눌러 모래를 다시 흔들어 보라', 104, 696, '500 8.6px ' + MONO, INK_A(.34), 'left', '0.2px');
+}
+
+/* ───────── 드럼 — 일곱 조각 밝기 · 41×41 부호 격자 · 마칭 스퀘어 ───────── */
+const DRUM_LEVELS = [1.00, 0.88, 0.76, 0.64, 0.52, 0.42, 0.32];
+function rampRGBA(t, a) {
+  const st = [[0.0, 53, 40, 31], [0.36, 106, 75, 46], [0.55, 165, 124, 80], [0.78, 198, 157, 107], [1.0, 243, 236, 221]];
+  let i = 0; while (i < st.length - 2 && t > st[i + 1][0]) i++;
+  const p = st[i], q = st[i + 1], k = clamp((t - p[0]) / (q[0] - p[0]), 0, 1);
+  return 'rgba(' + Math.round(lerp(p[1], q[1], k)) + ',' + Math.round(lerp(p[2], q[2], k)) + ',' + Math.round(lerp(p[3], q[3], k)) + ',' + a + ')';
+}
+function drawDrumBase(g, dname, L, dim) {
+  const G = DATA.drums.geom[dname];
+  for (let i = 0; i < G.tris.length; i++) {
+    polyPath(g, L, G.tris[i]);
+    g.fillStyle = rampRGBA(DRUM_LEVELS[i], dim ? 0.30 : 0.9); g.fill();
+    g.strokeStyle = SLT_A(dim ? 0.3 : 0.72); g.lineWidth = 0.8; g.stroke();
+  }
+  polyPath(g, L, G.poly);
+  g.strokeStyle = IVY_A(dim ? 0.3 : 0.85); g.lineWidth = dim ? 1.0 : 1.5; g.lineJoin = 'miter'; g.stroke();
+}
+const _patIso = {};
+function patternIso(rows) {
+  const G = rows.length, segs = [];
+  const val = function (r, c) { const ch = rows[r][c]; return ch === '+' ? 1 : ch === '-' ? -1 : 0; };
+  for (let j = 0; j < G - 1; j++) for (let i = 0; i < G - 1; i++) {
+    const a = val(j, i), b = val(j, i + 1), c = val(j + 1, i + 1), d = val(j + 1, i);
+    if (a === 0 || b === 0 || c === 0 || d === 0) continue;
+    const idx = (a > 0 ? 1 : 0) | (b > 0 ? 2 : 0) | (c > 0 ? 4 : 0) | (d > 0 ? 8 : 0);
+    if (idx === 0 || idx === 15) continue;
+    const P = [[i + 0.5, j], [i + 1, j + 0.5], [i + 0.5, j + 1], [i, j + 0.5]];
+    const add = function (e0, e1) { segs.push([P[e0][0], P[e0][1], P[e1][0], P[e1][1]]); };
+    switch (idx) {
+      case 1: add(3, 0); break; case 2: add(0, 1); break; case 3: add(3, 1); break; case 4: add(1, 2); break;
+      case 5: add(0, 1); add(2, 3); break; case 6: add(0, 2); break; case 7: add(3, 2); break; case 8: add(2, 3); break;
+      case 9: add(0, 2); break; case 10: add(3, 0); add(1, 2); break; case 11: add(1, 2); break; case 12: add(1, 3); break;
+      case 13: add(0, 1); break; case 14: add(3, 0); break;
+    }
+  }
+  return segs;
+}
+function patIsoOf(dname, k) {
+  const key = dname + '_' + k;
+  if (!_patIso[key]) _patIso[key] = patternIso(patternRows(dname, k));
+  return _patIso[key];
+}
+function drawDrumPattern(g, dname, L, k) {
+  const rows = patternRows(dname, k), G = rows.length, cw = 3 * L.S / (G - 1);
+  const x0 = L.ox - cw / 2, y0 = L.oy - cw / 2;
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
+    const ch = rows[r][c]; if (ch === '0') continue;
+    g.fillStyle = ch === '+' ? IVY_A(.92) : 'rgba(20,15,11,.92)';
+    g.fillRect(x0 + c * cw, y0 + r * cw, cw + 0.35, cw + 0.35);
+  }
+  const segs = patIsoOf(dname, k);
+  g.beginPath();
+  for (let i = 0; i < segs.length; i++) { const s = segs[i]; g.moveTo(x0 + s[0] * cw, y0 + s[1] * cw); g.lineTo(x0 + s[2] * cw, y0 + s[3] * cw); }
+  g.strokeStyle = SLT_A(.9); g.lineWidth = Math.max(0.6, cw * 0.22); g.stroke();
+  polyPath(g, L, DATA.drums.geom[dname].poly);
+  g.strokeStyle = IVY_A(.95); g.lineWidth = Math.max(1, L.S * 0.022); g.lineJoin = 'miter'; g.stroke();
+}
+
+/* ───────── ACT III · TWO ROOMS ───────── */
+function drawRooms(g) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  actHead(g, 'ACT III · TWO ROOMS — 두 방', 'GWW ISOSPECTRAL DRUMS · λ₁ … λ₈', 'ONE SPECTRUM. TWO SHAPES.');
+  const lay = RO_LAY, hit = RO.hit, fl = clamp(RO.flash, 0, 1);
+  const L1 = { ox: lay.ox1, oy: lay.oy, S: lay.S }, L2 = { ox: lay.ox2, oy: lay.oy, S: lay.S };
+  txt(g, 'DRUM 1', lay.ox1 + 92.4, 84, '500 8.4px ' + MONO, INK_A(.55), 'center', '1.4px');
+  txt(g, 'DRUM 2', lay.ox2 + 92.4, 84, '500 8.4px ' + MONO, INK_A(.55), 'center', '1.4px');
+  drawDrumBase(g, 'drum1', L1, false); drawDrumBase(g, 'drum2', L2, false);
+  if (hit >= 0) {
+    drawDrumPattern(g, 'drum1', L1, hit + 1); drawDrumPattern(g, 'drum2', L2, hit + 1);
+    if (fl > 0) {
+      g.save();
+      polyPath(g, L1, DATA.drums.geom.drum1.poly); g.fillStyle = BRZ_A(.26 * fl); g.fill();
+      g.strokeStyle = BRZ_A(.55 + .45 * fl); g.lineWidth = 2.2; g.stroke();
+      polyPath(g, L2, DATA.drums.geom.drum2.poly); g.fillStyle = BRZ_A(.26 * fl); g.fill();
+      g.strokeStyle = BRZ_A(.55 + .45 * fl); g.lineWidth = 2.2; g.stroke();
+      g.restore();
+    }
+  }
+  /* 마디영역 점 — 모드 1…8 여덟 열 (드럼1 · 드럼2) */
+  const domSets = [DATA.drums.dom1, DATA.drums.dom2], oxs = [lay.ox1, lay.ox2];
+  for (let w = 0; w < 2; w++) {
+    const dom = domSets[w], ox = oxs[w];
+    for (let k = 0; k < 8; k++) {
+      const x = ox + 12 + k * 23, on = (k === hit);
+      for (let q = 0; q < dom[k]; q++) dot(g, x, 354 - q * 6.6, on ? 2.6 : 2.1, on ? BRZ_A(.96) : INK_A(.3));
+      txt(g, String(k + 1), x, 366, '500 6.4px ' + MONO, on ? BRZ_A(.95) : INK_A(.32), 'center');
+    }
+    txtS(g, dom.join('·'), ox + 92.4, 386, '500', 8.2, MONO, INK_A(.6), 'center', '0.6px');
+  }
+
+  /* 판독 */
+  line(g, 40, 402, 480, 402, INK_A(.12), 1);
+  if (hit >= 0) {
+    txtS(g, 'λ' + subN(hit + 1) + ' = ' + RO_LAM[hit].toFixed(6), 40, 432, '400', 21, MONO, INK_A(.96), 'left', '0.5px');
+    txt(g, '같은 소리, 다른 선', 480, 430, '500 11px ' + KRSERIF, BRZ_A(.96), 'right', '0.06em');
+    txt(g, '마디영역 — 드럼1 ' + DATA.drums.dom1[hit] + ' · 드럼2 ' + DATA.drums.dom2[hit] + '  ·  두 드럼이 같은 λ 에서 동시에 번쩍인다', 40, 452, '500 9.4px ' + SANS, INK_A(.66), 'left', '0.01em');
+    txt(g, '슬라이더는 하나뿐 — 같은 음 안에서 선만 다르다', 40, 470, '500 8.6px ' + MONO, INK_A(.42), 'left', '0.2px');
+  } else {
+    txt(g, 'λ = ' + RO.lam.toFixed(2), 40, 432, '400 21px ' + MONO, INK_A(.6), 'left', '0.5px');
+    txt(g, '어떤 고유값에도 닿지 않았다 (±0.15)', 480, 430, '500 10px ' + KRSERIF, INK_A(.5), 'right', '0.04em');
+    txt(g, 'λ 를 움직여 여덟 고유값 10.151776 … 46.165582 중 하나에 닿게 하라 — 두 드럼이 함께 번쩍인다', 40, 452, '500 9.4px ' + SANS, INK_A(.62), 'left', '0.01em');
+    txt(g, '10.151776 · 14.622039 · 20.702237 · 26.150230 · 28.992311 · 36.837180 · 42.387943 · 46.165582', 40, 470, '500 6.9px ' + MONO, INK_A(.42), 'left', '0.1px');
+  }
+
+  /* 공유 눈금 — λ 10 … 50 */
+  const ax = 612, tx = function (v) { return 40 + (v - RO_MIN) / (RO_MAX - RO_MIN) * 440; };
+  line(g, 40, ax, 480, ax, INK_A(.2), 1);
+  for (let k = 0; k < 8; k++) {
+    const x = tx(RO_LAM[k]), h = 6 + (RO_LAM[k] - 10) * 2.7, on = (k === hit);
+    g.fillStyle = on ? BRZ_A(.96) : INK_A(.42);
+    g.fillRect(x - 3, ax - h, 6, h);
+    txt(g, RO_LAM[k].toFixed(3), x, ax + 13, '500 6.7px ' + MONO, on ? BRZ_A(.96) : INK_A(.44), 'center', '0.1px');
+  }
+  const mx = tx(RO.lam);
+  line(g, mx, ax - 122, mx, ax + 3, IVY_A(.85), 1.2);
+  g.beginPath(); g.moveTo(mx - 4.5, ax - 122); g.lineTo(mx + 4.5, ax - 122); g.lineTo(mx, ax - 115); g.closePath(); g.fillStyle = IVY_A(.9); g.fill();
+  txt(g, 'λ 10', 40, ax + 26, '500 7.2px ' + MONO, INK_A(.36), 'left');
+  txt(g, '50', 480, ax + 26, '500 7.2px ' + MONO, INK_A(.36), 'right');
+
+  txt(g, 'A = 3.5 · P = 6 + 3√2 = 10.242641 · 오목 모서리 6 · 모서리 항 −0.080159 · 이식 7×7 det = −24', 40, 664, '500 7.9px ' + MONO, INK_A(.52), 'left', '0.1px');
+  txt(g, '고유값 상대차 ≤ 3e−15 · Rayleigh 몫 차 2e−14 · 상대잔차 1.1e−12 · 노름비 √2 = 1.414214', 40, 682, '500 7.9px ' + MONO, INK_A(.44), 'left', '0.1px');
+}
+
+/* ───────── ACT IV · HEAR ───────── */
+function drawHear(g) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  actHead(g, 'ACT IV · HEAR — 듣기', 'EIGHT BARS · NO SHAPE', 'YOU CAN HEAR THE AREA. YOU CAN HEAR THE PERIMETER. YOU CANNOT HEAR THE SHAPE.', 7.6, 1.15);
+  /* 막대 여덟 개 — 어느 드럼인지 표시가 없다 */
+  const base = 250, x0 = 78, step = 50;
+  line(g, 40, base + 1, 480, base + 1, INK_A(.2), 1);
+  for (let i = 0; i < 8; i++) {
+    const x = x0 + i * step, h = 14 + (RO_LAM[i] - 10) * 4.0, top = base - h;
+    g.fillStyle = INK_A(.86); g.fillRect(x - 13, top, 26, h);
+    txt(g, RO_LAM[i].toFixed(3), x, top - 7, '500 8px ' + MONO, INK_A(.82), 'center', '0.2px');
+    txt(g, 'k' + (i + 1), x, base + 13, '500 6.8px ' + MONO, INK_A(.38), 'center');
+  }
+  const S = 42, oy = 330;
+  if (!hrAnswered()) {
+    const L1 = { ox: 118, oy: oy, S: S }, L2 = { ox: 300, oy: oy, S: S };
+    drawDrumBase(g, 'drum1', L1, true); drawDrumBase(g, 'drum2', L2, true);
+    txt(g, '?', 118 + 1.5 * S, oy + 1.5 * S + 10, '400 30px ' + MONO, INK_A(.28), 'center');
+    txt(g, '?', 300 + 1.5 * S, oy + 1.5 * S + 10, '400 30px ' + MONO, INK_A(.28), 'center');
+    txt(g, '이 목록은 어느 방의 것일까?', 260, 500, '400 17px ' + KRSERIF, INK_A(.74), 'center', '0.02em');
+    txt(g, '드럼1일까, 드럼2일까 — 오른쪽 버튼으로 답해 보라.', 260, 524, '500 9.4px ' + SANS, INK_A(.46), 'center');
+    line(g, 90, 552, 430, 552, INK_A(.1), 1);
+    txt(g, 'Weyl 세 항   N(λ) = Aλ/4π − P√λ/4π − 0.080159', 260, 578, '500 9px ' + MONO, INK_A(.52), 'center', '0.2px');
+    txt(g, 'A = 3.5 · P = 10.242641 → N(63.485) = 11.107 (실제 12)', 260, 596, '500 8.4px ' + MONO, INK_A(.42), 'center', '0.2px');
+    txt(g, 'N(83.530) = 15.735 (실제 16)', 260, 612, '500 8.4px ' + MONO, INK_A(.42), 'center', '0.2px');
+    return;
+  }
+  /* 답한 뒤 — 마디선 패널 3 × 2 (위 드럼1 · 아래 드럼2) */
+  const cols = [74, 210, 346], pw = 116, r1 = 322, r2 = 472, ps = pw / 3;
+  for (let c = 0; c < 3; c++) {
+    const k = HR_MODES[c], x = cols[c];
+    txtS(g, 'λ' + subN(k) + ' ' + RO_LAM[k - 1].toFixed(3), x + pw / 2, 315, '500', 8.4, MONO, INK_A(.66), 'center', '0.4px');
+    for (let r = 0; r < 2; r++) {
+      const dn = r === 0 ? 'drum1' : 'drum2', yy = r === 0 ? r1 : r2;
+      g.strokeStyle = INK_A(.12); g.lineWidth = 1; g.strokeRect(x + .5, yy + .5, pw - 1, pw - 1);
+      const L = { ox: x, oy: yy, S: ps };
+      drawDrumPattern(g, dn, L, k);
+      const dom = r === 0 ? DATA.drums.dom1[k - 1] : DATA.drums.dom2[k - 1];
+      for (let q = 0; q < dom; q++) dot(g, x + 10 + q * 11, yy + pw + 12, 3.0, BRZ_A(.92));
+      txt(g, dom + ' 마디영역', x + pw, yy + pw + 15, '500 7.6px ' + MONO, INK_A(.6), 'right', '0.2px');
+    }
+  }
+  txt(g, 'DRUM 1', 40, r1 + pw / 2 + 3, '500 8px ' + MONO, INK_A(.6), 'left', '1px');
+  txt(g, 'DRUM 2', 40, r2 + pw / 2 + 3, '500 8px ' + MONO, INK_A(.6), 'left', '1px');
+  txt(g, '같은 고유값 — 마디영역 드럼1 3 · 4 · 4  대  드럼2 4 · 5 · 5', 260, 622, '500 10px ' + SANS, INK_A(.76), 'center');
+  txt(g, '어느 쪽을 눌러도 정답은 둘 다 — 스펙트럼으로는 구별할 수 없다.', 260, 642, '400 11px ' + KRSERIF, BRZ_A(.95), 'center', '0.02em');
+  txt(g, '이 목록을 내는 방은 둘. 그러나 목록이 같아도 다른 방은 수없이 많다 — 목록은 방을 정하지 못한다.', 260, 662, '500 8.8px ' + SANS, INK_A(.5), 'center');
+  txt(g, 'Weyl 세 항  A = 3.5 · P = 10.242641 · 모서리 −0.080159', 260, 684, '500 8px ' + MONO, INK_A(.46), 'center', '0.1px');
+  txt(g, '→ N(63.485) = 11.107 (실제 12) · N(83.530) = 15.735 (실제 16)', 260, 700, '500 8px ' + MONO, INK_A(.46), 'center', '0.1px');
+}
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════
+   주파수 규약 하나: f = 40·√λ Hz.
+   정사각형 막 λ = π²(m²+n²) → 40π√N · 원형 막 λ = j² → 40·j · 드럼 λ = 10.151776 … 46.165582 → 127.4 … 271.8 Hz */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null, lastT = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  /* 막을 한 번 두드린 소리 — 기본음 + 옥타브 배음 하나가 조금 늦게 옅어지며 사라진다 */
+  function pluck(f, dur, vol) {
+    tone(f, dur, vol, 'sine');
+    tone(f * 2, dur * 0.55, vol * 0.28, 'sine', 0.012);
+  }
+  function tapSquare(f) { pluck(f, 1.05, 0.06); }
+  function circleTone(f) { pluck(f, 1.05, 0.06); }
+  function drumHit(f) { pluck(f, 1.15, 0.062); }
+  function tick(f) { tone(f, 0.09, 0.035, 'sine'); }
+  function use() { const now = (window.performance && performance.now ? performance.now() : Date.now()); if (now - lastT < 50) return false; lastT = now; return true; }
+
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, tone: tone,
+    tapSquare: tapSquare, circleTone: circleTone, drumHit: drumHit, tick: tick,
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['tap', 'sand', 'rooms', 'hear'];
+let ACT = 'tap';
+
+const SUBINV = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+function hsub(s) { return String(s).replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (ch) { return '<sub>' + SUBINV[ch] + '</sub>'; }); }
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+
+/* ───────── ACT I 판독 ───────── */
+function roTap() {
+  const d = DATA.square.modes[TAP.i];
+  const cd = TAP.combo && tapComboOk(TAP.i) ? tapComboData(tapKeyFor(TAP.i, TAP.combo)) : null;
+  let s = '';
+  s += row('모드', TAP.label, 'hi');
+  s += row('λ/π² = m² + n²', String(d.N), 'hi');
+  s += row('배음비 √(N/2)', d.ratio.toFixed(6));
+  s += row('기준음에서', d.cents.toFixed(2) + ' 센트');
+  s += row('f = 40√λ', tapFreq().toFixed(1) + ' Hz');
+  s += row('마디영역', String(TAP.dom), 'hi');
+  s += row('교차', String(TAP.cross));
+  if (cd) s += row('마디선 길이', cd.len.toFixed(4) + ' · 정확 ' + cd.lenExact.toFixed(4));
+  else s += row('마디선 길이', d.len.toFixed(4) + ' <em>수치 격자</em>');
+  s += row('모래 2,400 — 마디선 위', '<span id="tapOnFrac">–</span>');
+  if (cd) s += rowStack('결합', cd.factor, 'lo');
+  else s += rowStack('고유함수', 'u = sin(' + d.m + 'πx) · sin(' + d.n + 'πy)', 'lo');
+  s += rowStack('여섯 모드 — 마디영역 · 교차', '1·0 · 2·0 · 4·1 · 6·2 · 3·0 · 9·4 — 여섯 모드 모두 수치와 일치', 'lo');
+  return s;
+}
+
+/* ───────── ACT II 판독 ───────── */
+function roSand() {
+  const d = DATA.circle.modes[SND.i];
+  let s = '';
+  s += row('모드', '(' + d.m + ',' + d.n + ')', 'hi');
+  s += row('베셀 영점 jₘₙ', d.j.toFixed(6), 'hi');
+  s += row('배음비 j / j₀₁', d.ratio.toFixed(6));
+  s += row('f = 40·j', sndFreq().toFixed(1) + ' Hz');
+  s += row('마디영역', String(d.dom), 'hi');
+  s += row('중심 꼭짓점 차수 2m', String(d.deg));
+  s += row('원×지름 교차 2m(n−1)', String(d.cross));
+  s += row('마디선 길이', d.len.toFixed(4) + ' <em>정확식</em> · 수치 ' + d.lenNum.toFixed(4));
+  s += row('모래 2,400 — 마디선 위', '<span id="sandOnFrac">–</span>');
+  s += rowStack('마디선', '지름 ' + d.m + ' 개 (θ = (2k+1)π/' + (d.m === 0 ? '—' : (2 * d.m)) + ') + 동심원 ' + (d.n - 1) + ' 개 (r = jₘₖ / jₘₙ)', 'lo');
+  s += rowStack('길이 공식', 'L = 2m + 2π Σ jₘₖ / jₘₙ — (1,2) 5.4317 · (0,2) 2.7373', 'lo');
+  return s;
+}
+
+/* ───────── ACT III 판독 ───────── */
+function roRooms() {
+  const hit = RO.hit;
+  let s = '';
+  s += row('λ — 슬라이더 (10.0 – 50.0)', RO.lam.toFixed(2) + (hit >= 0 ? '' : ' <em>모드 없음</em>'), hit >= 0 ? 'hi' : '');
+  if (hit >= 0) {
+    s += row('닿은 고유값 — ' + (hit + 1) + '번', RO_LAM[hit].toFixed(6), 'hi');
+    s += row('마디영역 — 드럼1', String(DATA.drums.dom1[hit]), 'hi');
+    s += row('마디영역 — 드럼2', String(DATA.drums.dom2[hit]), 'hi');
+    s += row('같은 소리, 다른 선', DATA.drums.dom1[hit] === DATA.drums.dom2[hit] ? '예 — 선은 다른데 마디 수는 같다' : '예 — 마디 수까지 다르다 (' + DATA.drums.dom1[hit] + ' 대 ' + DATA.drums.dom2[hit] + ')', 'hi');
+  } else {
+    s += row('닿은 고유값', '없음 — ±0.15 안에 들지 않았다');
+    s += row('여덟 고유값', RO_LAM.map(function (v) { return v.toFixed(3); }).join(' · '));
+  }
+  s += row('드럼1 마디영역 — 모드 1…8', DATA.drums.dom1.join('·'));
+  s += row('드럼2 마디영역 — 모드 1…8', DATA.drums.dom2.join('·'));
+  s += rowStack('두 드럼 고유값 상대차', '≤ 3e−15 (기계정밀도) · 9번째 λ = 5π² = 49.348022', 'lo');
+  s += rowStack('이식 검증', 'Rayleigh 몫 차 2e−14 · 상대잔차 1.1e−12 · 겹침 1.000000000 · 노름비 √2 = 1.414214 · 7×7 det = −24', 'lo');
+  s += rowStack('기하', '넓이 3.5 · 둘레 6+3√2 = 10.242641 · 오목 모서리 6 · 모서리 항 −0.080159 · 직각이등변삼각형 7개', 'lo');
+  return s;
+}
+
+/* ───────── ACT IV 판독 ───────── */
+function roHear() {
+  let s = '';
+  s += rowStack('스펙트럼 막대 여덟', '10.152 · 14.622 · 20.702 · 26.150 · 28.992 · 36.837 · 42.388 · 46.166', 'hi');
+  if (hrAnswered()) {
+    s += row('고른 답', HR.pick === 'drum1' ? '드럼1' : '드럼2', 'hi');
+    s += row('정답', '둘 다 — 어느 쪽이든 같은 목록', 'hi');
+    s += row('판정', '스펙트럼으로는 구별할 수 없다', 'hi');
+    s += rowStack('패널 — 모드 4 · 6 · 8', '드럼1 ' + [4, 6, 8].map(function (k) { return DATA.drums.dom1[k - 1]; }).join('·') + ' 대 드럼2 ' + [4, 6, 8].map(function (k) { return DATA.drums.dom2[k - 1]; }).join('·') + ' 마디영역 (λ 26.150 · 36.837 · 46.166)');
+  } else {
+    s += row('고른 답', '— 아직 없다');
+    s += row('막대가 말하는 것', '넓이 3.5 · 둘레 10.242641 · 모서리 6개');
+  }
+  if (HR.quiz) s += row('이 목록을 내는 방 — 답', HR.quiz === '2' ? '2 ✓ (드럼1 · 드럼2)' : (HR.quiz === '1' ? '1 ✗ — 둘이다' : '셀 수 없다 ✗ — 이 목록은 둘'), hrQuizRight() ? 'hi' : '');
+  s += rowStack('Weyl 세 항 (A=3.5, P=10.242641, 모서리 −0.080159)', 'k=12 λ=63.485 → 11.107 대 12 · k=16 λ=83.530 → 15.735 대 16', 'lo');
+  s += rowStack('들을 수 있는 것', '넓이 · 둘레 · 모서리 각도(= 모서리 항 −0.080159, 두 드럼 같다)', 'lo');
+  s += rowStack('들을 수 없는 것', '모양 — 목록이 같아도 다른 방은 수없이 많다 (카츠 1966 → GWW 1992)', 'lo');
+  return s;
+}
+
+function refreshReadout() {
+  if (ACT === 'tap') { const el = $('roTap'); if (el) el.innerHTML = roTap(); }
+  else if (ACT === 'sand') { const el = $('roSand'); if (el) el.innerHTML = roSand(); }
+  else if (ACT === 'rooms') { const el = $('roRooms'); if (el) el.innerHTML = roRooms(); }
+  else { const el = $('roHear'); if (el) el.innerHTML = roHear(); }
+}
+
+function refresh() {
+  document.querySelectorAll('button[data-act="tap:mode"]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === TAP.i ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="sand:mode"]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === SND.i ? 'true' : 'false'); });
+  const cb = $('tapCombo');
+  if (cb) {
+    const ok = tapComboOk(TAP.i);
+    if (ok) { cb.removeAttribute('disabled'); } else cb.setAttribute('disabled', '');
+    const on = ok && TAP.combo > 0;
+    cb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    cb.textContent = !ok ? '대각 결합 ± — 이 모드에는 없다' : (TAP.combo === 0 ? '대각 결합 ± — 끔' : (TAP.combo === 1 ? '대각 결합 + — 켬' : '대각 결합 − — 켬'));
+  }
+  document.querySelectorAll('button[data-act="hear:pick"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-w') === HR.pick ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="hear:quiz"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-q') === HR.quiz ? 'true' : 'false'); });
+  const sl = $('lamSlider'), out = $('lamOut');
+  if (sl && document.activeElement !== sl) sl.value = String(RO.lam);
+  if (out) out.textContent = RO.lam.toFixed(2);
+  refreshReadout();
+  dirty = true;
+}
+
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 애니메이션 — 모래와 번쩍임 ═══════════ */
+let fracTick = 0;
+function liveFrac(id, S) {
+  if ((fracTick++ % 10) !== 0 || !S) return;
+  const el = $(id); if (el) el.textContent = Math.round(S.onFrac * 100) + '%';
+}
+function animate(dt) {
+  if (ACT === 'tap') {
+    sandStep(TAP.sand, TAP.field, dt);
+    if (TAP.ripple > 0) TAP.ripple = Math.max(0, TAP.ripple - dt * 1.5);
+    if (TAP.hitT > 0) TAP.hitT = Math.max(0, TAP.hitT - dt * 1.3);
+    liveFrac('tapOnFrac', TAP.sand);
+    dirty = true;
+  } else if (ACT === 'sand') {
+    sandStep(SND.sand, SND.field, dt);
+    if (SND.hitT > 0) SND.hitT = Math.max(0, SND.hitT - dt * 1.3);
+    liveFrac('sandOnFrac', SND.sand);
+    dirty = true;
+  } else if (ACT === 'rooms') {
+    if (RO.flash > 0) { RO.flash = Math.max(0, RO.flash - dt * 1.3); dirty = true; }
+  }
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', function (ev) {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'tap:mode') {
+    tapSetMode(+btn.getAttribute('data-i'));
+    if (AUDIO.isOn()) AUDIO.tapSquare(tapFreq());
+    refresh();
+  } else if (a === 'tap:combo') {
+    if (tapCycleCombo()) { if (AUDIO.isOn()) AUDIO.tapSquare(tapFreq()); refresh(); }
+  } else if (a === 'tap:tap') {
+    tapTap(0.5, 0.5); refresh();
+  } else if (a === 'sand:mode') {
+    sndSetMode(+btn.getAttribute('data-i'));
+    if (AUDIO.isOn()) AUDIO.circleTone(sndFreq());
+    refresh();
+  } else if (a === 'rooms:step') {
+    roStep(+btn.getAttribute('data-d')); refresh();
+  } else if (a === 'rooms:reset') {
+    roReset(); refresh();
+  } else if (a === 'hear:pick') {
+    hrPick(btn.getAttribute('data-w')); refresh();
+  } else if (a === 'hear:quiz') {
+    hrQuiz(btn.getAttribute('data-q')); refresh();
+  }
+});
+const lamSliderEl = $('lamSlider');
+if (lamSliderEl) lamSliderEl.addEventListener('input', function () { roSetLam(+this.value); refresh(); });
+
+$('tabs').addEventListener('keydown', function (ev) {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+$('btnSound').addEventListener('click', function () { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 120); });
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0;
+function frame(t) {
+  const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+  animate(dt);
+  if (dirty) { dirty = false; draw(); }
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+function draw() {
+  const g = ctx;
+  if (ACT === 'tap') drawTap(g);
+  else if (ACT === 'sand') drawSand(g);
+  else if (ACT === 'rooms') drawRooms(g);
+  else drawHear(g);
+}
+
+/* ═══════════ 크기 · 포인터 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.58, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+cv.addEventListener('pointerdown', function (ev) {
+  const p = evToPlate(ev); let ok = false;
+  if (ACT === 'tap') {
+    const gi = tapGridAt(p.x, p.y);
+    if (gi >= 0) { tapSetMode(gi); if (AUDIO.isOn()) AUDIO.tapSquare(tapFreq()); ok = true; }
+    else if (p.x >= TAP_BOX.x && p.x <= TAP_BOX.x + TAP_BOX.w && p.y >= TAP_BOX.y && p.y <= TAP_BOX.y + TAP_BOX.h) {
+      tapTap((p.x - TAP_BOX.x) / TAP_BOX.w, (p.y - TAP_BOX.y) / TAP_BOX.h); ok = true;
+    }
+  } else if (ACT === 'sand') {
+    const gi = sndGridAt(p.x, p.y);
+    if (gi >= 0) { sndSetMode(gi); if (AUDIO.isOn()) AUDIO.circleTone(sndFreq()); ok = true; }
+    else if (sndTapPlate(p.x, p.y)) ok = true;
+  } else if (ACT === 'rooms') {
+    if (p.y >= 490 && p.y <= 640 && p.x >= 36 && p.x <= 484) {
+      roSetLam(RO_MIN + (p.x - 40) / 440 * (RO_MAX - RO_MIN)); ok = true;
+    }
+  } else if (ACT === 'hear') {
+    if (p.y >= 60 && p.y <= 262) {
+      const i = Math.round((p.x - 78) / 50);
+      if (i >= 0 && i < 8) { hrBar(i); ok = true; }
+    }
+  }
+  if (ok) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  TAP.i = 3; TAP.combo = 0; tapBuild(true);
+  SND.i = 5; sndBuild(true);
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+/* ═══════════ 검증용 API (window.__G71) ═══════════ */
+function chkTap() {
+  const out = { modes: [], combos: {} }; let ok = true;
+  for (let i = 0; i < DATA.square.modes.length; i++) {
+    const d = DATA.square.modes[i];
+    const F = makeField({ x0: 0, y0: 0, x1: 1, y1: 1 }, sqFn(d.m, d.n, ''));
+    const dom = countDomainsSquare(F.fn), iso = isoLines(F), len = isoLength(iso);
+    const domOk = dom === d.dom, lenOk = Math.abs(len - d.len) < 0.02 * Math.max(0.5, d.len) + 0.01;
+    if (!domOk) ok = false;
+    out.modes.push({ i: i, label: '(' + d.m + ',' + d.n + ')', N: d.N, dom: dom, domData: d.dom, domOk: domOk, len: +len.toFixed(4), lenData: d.len, lenOk: lenOk });
+  }
+  const keys = ['1,2-', '1,2+', '2,3-', '2,3+'];
+  for (let ki = 0; ki < keys.length; ki++) {
+    const key = keys[ki], cd = DATA.square.combos[key];
+    const parts = key.split(',');
+    const m = parseInt(parts[0], 10), n = parseInt(parts[1], 10), suf = key[key.length - 1];
+    const F = makeField({ x0: 0, y0: 0, x1: 1, y1: 1 }, sqFn(m, n, suf));
+    const dom = countDomainsSquare(F.fn), iso = isoLines(F), len = isoLength(iso);
+    let factorErr = null;
+    if (key === '1,2+' || key === '1,2-') {
+      let mx = 0;
+      for (let s = 1; s < 440; s++) {
+        const t = s / 440;
+        const x = key === '1,2+' ? t : t, y = key === '1,2+' ? 1 - t : t;
+        mx = Math.max(mx, Math.abs(sqFn(m, n, suf)(x, y)));
+      }
+      factorErr = mx;
+    }
+    const okc = dom === cd.dom && (factorErr === null || factorErr < 1e-9);
+    if (!okc) ok = false;
+    out.combos[key] = { label: cd.label, dom: dom, domData: cd.dom, cross: cd.cross, len: +len.toFixed(4), lenExact: cd.lenExact, factorErr: factorErr, ok: okc };
+  }
+  out.ok = ok;
+  return out;
+}
+
+function chkSand() {
+  const out = { modes: [] }; let ok = true;
+  for (let i = 0; i < DATA.circle.modes.length; i++) {
+    const d = DATA.circle.modes[i];
+    const F = makeField({ x0: -1, y0: -1, x1: 1, y1: 1 }, circFn(d.m, d.j));
+    const dom = countDomainsDisc(F.fn);
+    const L = sndLength(d.m, d.n);
+    const domOk = dom === d.dom, lenOk = Math.abs(L - d.len) < 1e-3, ratioOk = Math.abs(d.j / DATA.circle.modes[0].j - d.ratio) < 1e-5;
+    if (!domOk || !lenOk || !ratioOk) ok = false;
+    out.modes.push({ i: i, label: '(' + d.m + ',' + d.n + ')', j: d.j, dom: dom, domData: d.dom, domOk: domOk, len: +L.toFixed(4), lenData: d.len, lenOk: lenOk, ratioOk: ratioOk });
+  }
+  out.zeroGap = Math.abs(DATA.circle.modes[5].j - 7.015587) < 1e-6 && Math.abs(DATA.circle.modes[0].j - 2.404826) < 1e-6;
+  out.ok = ok;
+  return out;
+}
+
+function chkDrums() {
+  const out = { dom1: [], dom2: [], ok: true };
+  for (let k = 1; k <= 8; k++) {
+    const a = patternDomains(patternRows('drum1', k)), b = patternDomains(patternRows('drum2', k));
+    out.dom1.push(a); out.dom2.push(b);
+    if (a !== DATA.drums.dom1[k - 1] || b !== DATA.drums.dom2[k - 1]) out.ok = false;
+  }
+  out.dom1Data = DATA.drums.dom1.slice(); out.dom2Data = DATA.drums.dom2.slice();
+  out.diffModes = [];
+  for (let k = 0; k < 8; k++) if (DATA.drums.dom1[k] !== DATA.drums.dom2[k]) out.diffModes.push(k + 1);
+  out.lam = RO_LAM.slice();
+  out.sameLam = RO_LAM.length === 8 && RO_LAM.every(function (v, i) { return Math.abs(v - [10.151776, 14.622039, 20.702237, 26.150230, 28.992311, 36.837180, 42.387943, 46.165582][i]) < 1e-6; });
+  out.rel = '≤ 3e−15';
+  out.ok = out.ok && out.sameLam;
+  return out;
+}
+
+function chkWeyl() {
+  const w = function (v) { return weylDrums(v); };
+  const a = w(63.4852), b = w(83.5296), c = w(46.1656);
+  return {
+    k12: +a.toFixed(3), k16: +b.toFixed(3), k8: +c.toFixed(3),
+    ok: Math.abs(a - 11.107) < 0.01 && Math.abs(b - 15.735) < 0.01 && Math.abs(c - 7.240) < 0.01,
+    meta: DATA.drums.meta
+  };
+}
+
+function sandStats(which) {
+  const S = which === 'sand' ? SND.sand : TAP.sand, F = which === 'sand' ? SND.field : TAP.field;
+  let rim = 0, inner = 0, other = 0;
+  for (let i = 0; i < S.n; i++) {
+    const x = S.px[i], y = S.py[i];
+    const d = S.disc ? 1 - Math.sqrt(x * x + y * y) : Math.min(x, 1 - x, y, 1 - y);
+    const u = fieldSample(F, x, y)[0];
+    if (Math.abs(u) < 0.025) { if (d < 0.03) rim++; else inner++; } else other++;
+  }
+  return { n: S.n, rim: rim, inner: inner, other: other, onFrac: +S.onFrac.toFixed(4) };
+}
+
+window.__G71 = {
+  setAct: setAct,
+  getState: function () {
+    const d1 = DATA.square.modes[TAP.i], d2 = DATA.circle.modes[SND.i];
+    return {
+      act: ACT,
+      sound: AUDIO.describe(),
+      frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      tap: {
+        i: TAP.i, m: d1.m, n: d1.n, N: d1.N, combo: TAP.combo, key: TAP.key, label: TAP.label,
+        dom: TAP.dom, domCalc: TAP.domCalc, cross: TAP.cross, len: TAP.len, lineLen: +(TAP.lineLen || 0).toFixed(4),
+        particles: TAP.sand ? TAP.sand.n : 0, onFrac: +(TAP.sand ? TAP.sand.onFrac : 0).toFixed(4),
+        taps: TAP.taps, changes: TAP.changes, freq: +tapFreq().toFixed(2)
+      },
+      sand: {
+        i: SND.i, m: d2.m, n: d2.n, j: d2.j, label: '(' + d2.m + ',' + d2.n + ')',
+        dom: SND.dom, domCalc: SND.domCalc, deg: d2.deg, cross: d2.cross, len: d2.len, lineLen: +(SND.lineLen || 0).toFixed(4),
+        particles: SND.sand ? SND.sand.n : 0, onFrac: +(SND.sand ? SND.sand.onFrac : 0).toFixed(4),
+        taps: SND.taps, changes: SND.changes, freq: +sndFreq().toFixed(2)
+      },
+      rooms: {
+        lam: RO.lam, hit: RO.hit, lamHit: RO.hit >= 0 ? RO_LAM[RO.hit] : null,
+        dom1: RO.hit >= 0 ? DATA.drums.dom1[RO.hit] : null, dom2: RO.hit >= 0 ? DATA.drums.dom2[RO.hit] : null,
+        hits: RO.hits, moves: RO.moves, steps: RO.steps, resets: RO.resets, flash: +RO.flash.toFixed(3),
+        slider: lamSliderEl ? +lamSliderEl.value : null, out: $('lamOut') ? $('lamOut').textContent : ''
+      },
+      hear: {
+        pick: HR.pick, answered: hrAnswered(), quiz: HR.quiz, quizRight: hrQuizRight(),
+        answers: HR.answers, quizN: HR.quizN, bars: HR.bars
+      },
+      dom: {
+        roTap: $('roTap') ? $('roTap').innerHTML.length : 0,
+        roSand: $('roSand') ? $('roSand').innerHTML.length : 0,
+        roRooms: $('roRooms') ? $('roRooms').innerHTML.length : 0,
+        roHear: $('roHear') ? $('roHear').innerHTML.length : 0
+      }
+    };
+  },
+  chk: { tap: chkTap, sand: chkSand, drums: chkDrums, weyl: chkWeyl },
+  sandStats: sandStats,
+  util: {
+    DATA: DATA, makeField: makeField, isoLines: isoLines, isoLength: isoLength, countDomainsSquare: countDomainsSquare, countDomainsDisc: countDomainsDisc, countDomainsAt: countDomainsAt,
+    sqFn: sqFn, circFn: circFn, sndLength: sndLength, patternDomains: patternDomains, weylDrums: weylDrums,
+    patternRows: patternRows, besselJ: besselJ, audio: AUDIO, RO_LAM: RO_LAM, RO_TOL: RO_TOL
+  },
+  set: {
+    tapMode: function (i) { tapSetMode(+i); refresh(); },
+    tapCombo: function () { const ok = tapCycleCombo(); refresh(); return ok; },
+    tapTap: function (x, y) { tapTap(typeof x === 'number' ? x : 0.5, typeof y === 'number' ? y : 0.5); refresh(); },
+    sandMode: function (i) { sndSetMode(+i); refresh(); },
+    sandTap: function (px, py) { const ok = sndTapPlate(px, py); refresh(); return ok; },
+    roomsLam: function (v) { roSetLam(v); refresh(); },
+    roomsStep: function (d) { roStep(+d); refresh(); },
+    roomsReset: function () { roReset(); refresh(); },
+    hearPick: function (w) { hrPick(w); refresh(); },
+    hearQuiz: function (q) { hrQuiz(q); refresh(); },
+    hearBar: function (i) { hrBar(+i); refresh(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
