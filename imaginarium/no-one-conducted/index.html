@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>72 · 아무도 지휘하지 않았는데 — 두 시계추, 문턱, 불빛, 반쪽 고리 · No One Conducted: Two Clocks, A Threshold, A Flash, Half a Ring — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 72 · 아무도 지휘하지 않았는데 — 두 시계추, 문턱, 불빛, 반쪽 고리 (No One Conducted: Two Clocks, A Threshold, A Flash, Half a Ring) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · BEAM(빔): 같은 빔 위의 두 발진기가 서로의 박자를 지연 τ 로 늦게 듣는다 — ω̄ = 1, Δω = 1.8, K = 1. 잠금 조건 |cos(ω̄τ)| ≥ Δω/2K = 0.9 → τ_c = arccos(0.9) = 0.451027; 계산 3 에서 잠긴 최대 τ 0.4, 처음 풀린 τ 0.5, 그 뒤 τ 6.3 까지 다시 잠기지 않는다. ACT II · THRESHOLD(문턱): 쿠라모토 발진자 180개, 로렌츠 γ = 0.5, Kc = 2γ = 1.0 — r∞ = 0.0462 (K 0.5) · 0.0413 (0.9) · 0.1460 (1.0) · 0.2642 (1.05) · 0.3374 (1.1) · 0.5096 (1.3) · 0.6370 (1.6) · 0.7301 (2.0) · 0.8385 (3.0), 이론 r = √(1 − 1/K), 임계 감쇠 r ~ t^−0.4511. ACT III · FLASH(불빛): 미롤로–스트로가츠 펄스 결합 N = 120, 오목 f(b) = 1 − (1 − b)², ε = 0.02 — 5.63초에 하나가 된다 (계산 4, N = 200: 5.78초, r 0.699 → 0.814 → 0.844 → 0.880 → 0.978 → 1.000; 선형 f, ε = 0.01 은 동기 없음, r 0.0804; 오목 ε = 0.01 은 26.46초). Pteroptyx malaccae 의 주기 적응 — T_s/T_nat 잠금 범위 [0.90, 1.11], 0.94 → 발광 주기 0.9356, |ψ| 0.0316. ACT IV · HALF RING(반쪽 고리): 아브람스–스트로가츠 고리 N = 256, A = 0.995, β = 0.18 (α = 1.390796) — 반쪽 키메라: R(x) 0.4774–0.8067, Ω 고원 −0.7300 대 봉우리 −0.1807, 잠긴 비율 0.277 (해석 0.2992), 자기일관 해 c = 0.628668, a = −0.169842 + 0.115588i, Δ = 0.732010; β 경계 0.18–0.24, 0.24 이상은 완전 동기. Canvas 2D 전용, 외부 요청 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/no-one-conducted/">
+<meta property="og:title" content="72 · 아무도 지휘하지 않았는데 — 두 시계추, 문턱, 불빛, 반쪽 고리 · No One Conducted: Two Clocks, A Threshold, A Flash, Half a Ring — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="아무도 지휘하지 않았는데. BEAM: 늦게 들으면 박자가 어긋난다 — 두 바늘, 지연 τ, 문턱 τ_c 0.4510. THRESHOLD: Kc = 2γ = 1.0 아래에는 아무것도, 위에는 갑자기 하나. FLASH: 펄스 한 방에 반딧불이 한 박으로 — 오목함이 마법이다. HALF RING: 똑같은 것들이 똑같이 연결되었는데 반만 맞춘다 — 반쪽 키메라.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/no-one-conducted/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/no-one-conducted/#page", "url": "https://studio-ezy.com/imaginarium/no-one-conducted/", "name": "72 · 아무도 지휘하지 않았는데 — 두 시계추, 문턱, 불빛, 반쪽 고리 · No One Conducted: Two Clocks, A Threshold, A Flash, Half a Ring — Imaginarium — Lee Ji Hwan", "description": "Imaginarium 72 · No One Conducted: Two Clocks, A Threshold, A Flash, Half a Ring — an interactive work by Lee Ji Hwan. ACT I · BEAM: two oscillators on one beam hear each other through a delay τ; θ̇1 = ω1 + K sin(θ2(t−τ) − θ1(t)), θ̇2 = ω2 + K sin(θ1(t−τ) − θ2(t)), ω̄ = 1, Δω = 1.8, K = 1. A locked state requires |cos(ω̄τ)| ≥ Δω/2K = 0.9, so the first threshold is τ_c = arccos(0.9) = 0.451027; in calc 3 the two clocks stay locked up to τ = 0.40 and slip at τ = 0.50, and never re-lock up to τ = 6.3. ACT II · THRESHOLD: Kuramoto oscillators, N = 180, Lorentzian γ = 0.5, Kc = 2γ = 1.0; r∞ = 0.0462 (K 0.5), 0.0413 (0.9), 0.1460 (1.0), 0.2642 (1.05), 0.3374 (1.1), 0.5096 (1.3), 0.6370 (1.6), 0.7301 (2.0), 0.8385 (3.0), with r = √(1 − 1/K) above threshold and critical slowing r ~ t^−0.4511. ACT III · FLASH: Mirollo–Strogatz pulse-coupled fireflies, N = 120, concave f(b) = 1 − (1 − b)², ε = 0.02 — the many become one in 5.63 s (calc 4 with N = 200: 5.78 s; r 0.699 → 0.814 → 0.844 → 0.880 → 0.978 → 1.000; linear f at ε = 0.01 never synchronizes, r = 0.0804; concave at ε = 0.01 takes 26.46 s); and Pteroptyx malaccae period adaptation locks for T_s/T_nat in [0.90, 1.11], giving period 0.9356 and |ψ| = 0.0316 at ratio 0.94. ACT IV · HALF RING: Abrams–Strogatz ring of N = 256 identical oscillators, G(x) = (1/2π)(1 + A cos x), A = 0.995, β = 0.18 (α = 1.390796) — a half-ring chimera with R(x) from 0.4774 to 0.8067, Ω plateau −0.7300 against a bump of −0.1807, 27.7% of oscillators locked (analytic 29.9%); the self-consistent solution is c = 0.628668, a = −0.169842 + 0.115588i, Δ = 0.732010; the simulated boundary lies between β = 0.18 and 0.24, and above it the ring collapses to full synchrony. Canvas 2D only, no external requests, Web Audio synthesis off by default.", "inLanguage": ["ko", "en"], "isPartOf": {"@id": "https://studio-ezy.com/imaginarium/#page"}, "about": {"@id": "https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 71 — 두 방이 같은 노래를 부를 때 — 두드림 · 모래 · 두 방 · 듣기
+   TWO ROOMS, ONE SONG: TAP, SAND, TWO ROOMS, HEAR
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0908, 상아 #ECE7DB, 청동 #C69D6B,
+   은회 #B4AEA4, 슬레이트 #6A686E. 둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0908;
+  --ink:236,231,219;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --bronze:#C69D6B;
+  --silver:#B4AEA4;
+  --slate:#6A686E;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0908;
+  background-image:radial-gradient(94% 72% at 50% 42%, #141312 0%, #0C0B0A 52%, #0A0908 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0908; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,9,8,.94), rgba(10,9,8,.55) 80%, rgba(10,9,8,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="beam"] .blk[data-act="beam"],
+body[data-act="threshold"] .blk[data-act="threshold"],
+body[data-act="flash"] .blk[data-act="flash"],
+body[data-act="ring"] .blk[data-act="ring"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(22px, 2.4vw, 28px)/1.18 var(--kr); letter-spacing:.01em; color:var(--ink1); }
+h2.t{ word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.4 var(--serif); letter-spacing:.04em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0908; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,9,8,.6); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile7{ grid-template-columns:repeat(7, minmax(0,1fr)); }
+.seg.tile7 .tbtn{ font-size:8.2px; letter-spacing:.01em; padding:0 1px; }
+.seg.tile7 .tbtn span{ font-size:6.8px; }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,9,8,.98), rgba(10,9,8,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,9,8,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+/* ───────── 71 · 모드 칩 · 질문 칩 ───────── */
+.seg.tile2 .tbtn.q{ height:38px; letter-spacing:.06em; font-size:9.2px; }
+.seg.tile3.tall .tbtn{ height:38px; }
+.srow .unit{ font:500 8.6px/1 var(--mono); letter-spacing:.1em; color:var(--ink4); flex:0 0 auto; }
+.hint{ margin:6px 0 0; font-size:10.6px; line-height:1.6; color:var(--ink4); }
+.hint b{ color:var(--ink2); font-weight:500; }
+.r .v.wrap{ white-space:normal; }
+@media (max-width: 780px){
+  .seg.tile2 .tbtn.q{ height:42px; }
+  .seg.tile3.tall .tbtn{ height:42px; }
+  input[type=range]{ height:34px; }
+}
+
+/* ───────── 72 · 하위 장면 (FLASH — PULSE / ADAPT) · 프리셋 칩 ───────── */
+.blk[data-act="flash"] .sub{ display:none; }
+body[data-sub="pulse"] .blk[data-act="flash"] .sub[data-scene="pulse"],
+body[data-sub="adapt"] .blk[data-act="flash"] .sub[data-scene="adapt"]{ display:block; }
+.seg.tile2 .tbtn.sc{ height:42px; letter-spacing:.05em; font-size:9.2px; }
+.seg.tile2 .tbtn.sc span{ font-size:7.2px; letter-spacing:.02em; }
+.seg.tile3 .tbtn.p span{ font-size:6.8px; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+
+</style>
+<body data-act="beam" data-sub="pulse">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">72</span></div>
+    <div class="sub">아무도 지휘하지 않았는데 — 두 시계추 · 문턱 · 불빛 · 반쪽 고리 · NO ONE CONDUCTED: TWO CLOCKS, A THRESHOLD, A FLASH, HALF A RING</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 72 — 아무도 지휘하지 않았는데 · 두 시계추, 문턱, 불빛, 반쪽 고리 · No One Conducted — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · BEAM ══════════ -->
+    <div class="blk" data-act="beam">
+      <div class="kicker">ACT I · BEAM — 빔</div>
+      <h2 class="t">늦게 들리면, 박자가 어긋난다<small>두 발진기 · 지연 결합 · θ̇ᵢ = ωᵢ + K sin(θⱼ(t − τ) − θᵢ(t))</small></h2>
+      <p class="lede">같은 빔에 매달린 두 시계가 서로의 박자를 <b>늦게</b> 듣는다고 하자. 지연 τ 가 짧으면 두 바늘은 <b>잠긴다</b> — 위상차가 한 값에 머물고 둘은 함께 돈다. 잠김 조건은 <span class="mono">|cos(ω̄τ)| ≥ Δω/2K = 0.9</span> 이고, 첫 문턱은 <span class="mono">τ_c = arccos(0.9) = 0.4510</span> 이다. 그 위로 가면 두 바늘이 서로를 앞지르며 <b>미끄러진다</b>. τ 슬라이더를 움직여 보라 — 아래 위상차 δ(t) 가 곧게 누운 줄에서 톱니로 바뀌는 순간이 문턱이다. 고정값 <span class="mono">ω̄ = 1 · Δω = 1.8 · K = 1</span>.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="tauSlider">τ — 지연<b>0.000 – 2.000</b></label>
+          <input id="tauSlider" type="range" min="0" max="2" step="0.001" value="0.4" aria-label="τ 슬라이더 — 두 발진기 사이의 지연">
+          <output id="tauOut">0.400</output>
+        </div>
+        <div class="seg tile3" role="group" aria-label="τ 프리셋 여섯">
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="0" aria-pressed="false">0.000<span>잠김</span></button>
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="0.4" aria-pressed="true">0.400<span>잠김 끝</span></button>
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="0.451" aria-pressed="false">0.451<span>τ_c 이론</span></button>
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="0.5" aria-pressed="false">0.500<span>풀림</span></button>
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="1" aria-pressed="false">1.000<span>미끄러짐</span></button>
+          <button class="tbtn p" type="button" data-act="beam:preset" data-v="2" aria-pressed="false">2.000<span>미끄러짐</span></button>
+        </div>
+      </div>
+      <div class="ro" id="roBeam" aria-live="off"></div>
+      <p class="cap">LISTEN TOO LATE, AND THE BEAT SLIPS.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>잠금 경계 (유도)</b> — θᵢ = Ωt + φᵢ, δ = φ₂ − φ₁ 로 두면 <span class="mono">Δω = −2K sin δ · cos(Ωτ)</span>, <span class="mono">Ω = ω̄ − K cos δ · sin(Ωτ)</span>. 잠금의 경계(안장–마디)에서 cos δ = 0 이므로 Ω = ω̄, 따라서 <span class="mono">|cos(ω̄τ)| = Δω/(2K) = 0.9</span> → <b>τ_c = arccos(0.9)/1 = 0.451027</b>.</p>
+        <p><b>계산 3 [D]</b> — Δω 1.8, K 1, ω̄ 1, dt 0.01, T 300: τ = 0.0 … 0.4 (0.1 간격) <b>잠김</b>(위상차 폭 &lt; 1 rad), τ ≥ 0.5 <b>풀림</b>(위상차가 100 라디안 넘게 벌어진다). 관측 경계 0.40 &lt; τ_c &lt; 0.50 ✓. τ 를 6.3 까지 늘려도 다시 잠기지 않았다(2π 근처의 두 번째 창은 이 시간창에서 관측되지 않음).</p>
+        <p><b>화면의 계산</b> — 같은 두 식을 dt 0.01 의 RK4 로 실시간 적분하고, 지연은 과거 위상 완충에서 읽는다. θ₁(0) = 0.3, θ₂(0) = 1.2, 시간 2.5 단위/초. '잠김/풀림' 상태는 조건 |cos(ω̄τ)| ≥ 0.9 로 정하고, 판독의 '위상차 폭' 은 최근 20 단위 관측이다 — 잠겨 있으면 0 에 가깝고, 문턱을 넘으면 자란다(문턱 바로 위에서는 미끄러짐이 몇 단위씩 모였다가 터진다).</p>
+        <p><b>τ = 0 의 위상차</b> — Δω = −2K sin δ 에서 δ = arcsin(−0.9) = −1.119766 rad (−64.16°). 문턱 쪽으로 갈수록 δ 는 −π/2 (−90°) 에 다가간다.</p>
+        <p><b>호이겐스 1665</b> — 같은 빔 위의 두 항해용 시계가 서로의 박자를 옮겨 180° 반대 위상으로 동기를 이뤘고(베넷 등 2002 재현), 결합이 홀함수 사인이 아닌 까닭이다. 이 화면의 결합은 사인 하나이므로 잠긴 위상차는 반대가 아니라 −64.16° 에서 시작한다.</p>
+        <p><b>소리</b> — 잠김/풀림이 바뀔 때 두 음(잠김) 또는 낮은 한 음(풀림), 잠긴 동안 바늘이 한 바퀴 돌 때마다 옅은 째깍. 기본 꺼짐.</p>
+        <p><b>조작</b> — τ 슬라이더 · 여섯 프리셋 · 판 아래 τ 눈금 클릭·드래그.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · THRESHOLD ══════════ -->
+    <div class="blk" data-act="threshold">
+      <div class="kicker">ACT II · THRESHOLD — 문턱</div>
+      <h2 class="t">문턱 아래에는 아무것도, 위에는 갑자기 하나<small>쿠라모토 N = 180 · 로렌츠 γ = 0.5 · Kc = 2γ = 1.0</small></h2>
+      <p class="lede">고리 위 <b>180</b> 개의 발진기가 저마다의 고유 각진동수로 돈다 — 로렌츠 분포 <span class="mono">γ = 0.5</span>. 결합 K 가 작으면 위상들은 고리 둘레에 흩어져 흩날리고(<b>r ≈ 0</b>), <span class="mono">Kc = 2/(π g(0)) = 2γ = 1.0</span> 을 넘는 순간 하나의 무리로 뭉치기 시작한다. 문턱 위의 이론값은 <span class="mono">r = √(1 − 1/K)</span>. K 슬라이더로 문턱을 넘어 보라 — 점들이 고리 위 한곳에 모이고 가운데에서 청동 화살표가 자란다. 화살표의 길이가 r, 방향이 평균 위상 ψ 다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="kSlider">K — 결합 세기<b>0.10 – 3.00</b></label>
+          <input id="kSlider" type="range" min="0.1" max="3" step="0.01" value="2" aria-label="K 슬라이더 — 쿠라모토 결합 세기">
+          <output id="kOut">2.00</output>
+        </div>
+        <div class="seg tile3 tall" role="group" aria-label="문턱 앞뒤 세 프리셋">
+          <button class="tbtn" type="button" data-act="threshold:k" data-v="0.5" aria-pressed="false">K&lt;Kc<span>0.5 · r 0.046</span></button>
+          <button class="tbtn" type="button" data-act="threshold:k" data-v="1" aria-pressed="false">K=Kc<span>1.0 · r 0.146</span></button>
+          <button class="tbtn" type="button" data-act="threshold:k" data-v="2" aria-pressed="true">K&gt;Kc<span>2.0 · r 0.730</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="threshold:reset" title="초기 위상을 무작위로 다시 뿌린다">RESET — 무작위 위상</button>
+        </div>
+      </div>
+      <div class="ro" id="roThr" aria-live="off"></div>
+      <p class="cap">BELOW 2γ, NOTHING. ABOVE, SUDDENLY ONE.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형</b> — θ̇ᵢ = ωᵢ + (K/N) Σⱼ sin(θⱼ − θᵢ) = ωᵢ + K r sin(ψ − θᵢ), <span class="mono">r e^{iψ} = (1/N) Σⱼ e^{iθⱼ}</span>. 대칭 단봉 g 에 대해 <span class="mono">Kc = 2/(π g(0))</span>; 로렌츠 <span class="mono">g(ω) = γ/(π(ω² + γ²))</span> → g(0) = 1/(πγ) → <b>Kc = 2γ = 1.0</b>, 그 위로 <span class="mono">r = √(1 − Kc/K)</span> (쿠라모토·오트–안톤센 정확해).</p>
+        <p><b>계산 1</b> — N = 500, γ = 0.5, |ω| ≤ 30γ = 15 등확률 격자. 잘린 질량 P = (2/π) arctan 30 = 0.978787, 잘림 임계 Kc_trunc = 0.9788. r∞: 0.0462 (K 0.5) · 0.0413 (0.9) · 0.1460 (1.0) · 0.2642 (1.05) · 0.3374 (1.1) · 0.5096 (1.3) · 0.6370 (1.6) · 0.7301 (2.0) · 0.8385 (3.0). 자기일관 방정식의 r 과 최대 차 0.0028. 임계 감쇠 <span class="mono">r ~ t^−0.4511</span>.</p>
+        <p><b>화면의 계산</b> — N = 180, 같은 로렌츠 격자(ω −11.937 … +11.937), dt 0.01 RK4, 시간 8 단위/초. 유한한 N 이라 r 은 시시각각 요동한다 — K = 1.0 에서는 0.1–0.3, K = 0.5 에서는 0.02–0.2 사이를 오간다.</p>
+        <p><b>세 프리셋의 참조값 (계산 1, N = 500)</b> — K&lt;Kc (0.5) 0 근처 요동 · K=Kc (1.0) 0.1460 · K&gt;Kc (2.0) 0.7301. 이론 √(1 − 1/K): 0.3015 (1.1) · 0.4804 (1.3) · 0.6124 (1.6) · 0.7071 (2.0) · 0.8165 (3.0).</p>
+        <p><b>소리</b> — K &gt; Kc 이면 낮은 두 음의 맥박이 r 이 커질수록 한 음으로 합쳐진다. 기본 꺼짐.</p>
+        <p><b>조작</b> — K 슬라이더 · 세 프리셋 · RESET · 판 아래 K 눈금 클릭·드래그.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · FLASH ══════════ -->
+    <div class="blk" data-act="flash">
+      <div class="kicker">ACT III · FLASH — 불빛</div>
+      <div class="seg tile2" role="group" aria-label="불빛의 두 장면" style="margin-bottom:10px">
+        <button class="tbtn sc" type="button" data-act="flash:scene" data-s="pulse" aria-pressed="true">A · PULSE<span>미롤로–스트로가츠 · 펄스 결합</span></button>
+        <button class="tbtn sc" type="button" data-act="flash:scene" data-s="adapt" aria-pressed="false">B · ADAPT<span>Pteroptyx malaccae · 주기 적응</span></button>
+      </div>
+
+      <div class="sub" data-scene="pulse">
+        <h2 class="t">펄스 한 방에, 무리가 하나가 된다<small>미롤로–스트로가츠 · N = 120 · 오목 f(b) = 1 − (1 − b)² · ε = 0.02</small></h2>
+        <p class="lede">반딧불은 번쩍일 때만 서로를 본다. 위상 b 가 1 에 닿은 한 마리가 번쩍이면 다른 모든 마리의 상태 <span class="mono">x = f(b)</span> 가 <span class="mono">ε</span> 만큼 끌어올려진다. f 가 <b>오목</b>하면(위로 볼록하면) 뒤진 쪽일수록 펄스 한 방의 이득이 커서, 사슬처럼 흡수가 일어나 <b>5.6초</b> 만에 120마리가 한 박으로 합쳐진다. 아래 그래프가 상승 곡선 x = f(b) 이고, 점 하나가 반딧불 한 마리다 — 오른쪽 위 모서리, x = 1 에 닿는 순간이 번쩍임이다. f 를 <b>선형</b> f(b) = b 로 바꾸면 같은 규칙으로는 끝내 합쳐지지 않는다.</p>
+        <div class="ctl">
+          <div class="seg tile2" role="group" aria-label="상승 곡선의 모양">
+            <button class="tbtn sc" type="button" data-act="flash:kind" data-k="concave" aria-pressed="true">오목 f — 1−(1−b)²<span>ε 0.02</span></button>
+            <button class="tbtn sc" type="button" data-act="flash:kind" data-k="linear" aria-pressed="false">선형 f — b<span>ε 0.01</span></button>
+          </div>
+          <div class="btnrow">
+            <button class="tbtn" type="button" data-act="flash:reset" title="초기 위상을 무작위로 다시 뿌린다">RESET — 무작위 위상</button>
+          </div>
+        </div>
+        <div class="ro" id="roFlash" aria-live="off"></div>
+        <p class="cap">ONE PULSE AT A TIME, THE MANY BECOME ONE.</p>
+        <details class="note">
+          <summary>기준값 · 검증</summary>
+          <p><b>규칙 (미롤로–스트로가츠 1990)</b> — b ∈ [0,1), db/dt = 1/T, x = f(b). x 가 1 에 닿으면 발사: 그 발진자는 x → 0, 다른 모든 발진자는 x → min(1, x + ε); 1 에 닿은 다른 이는 같은 사건에서 연쇄로 발사한다.</p>
+          <p><b>계산 4 [A]</b> — N = 200, 오목 f, ε = 0.02, 씨앗 0: 동기 <b>t = 5.78</b> (사건 451, 총 발사 80,400). r(t): 0.699 (t 0) → 0.814 (1.1) → 0.844 (2.1) → 0.880 (3.0) → 0.978 (4.8) → 1.000 (5.78). 오목 ε = 0.01 → 26.46. 선형 f(b) = b, ε = 0.01 → <b>동기 없음</b>, r = 0.0804, 위상 폭 0.79 (사건 25,905). ε 스캔 (N = 200, 씨앗 2): 0.001 → 358.4 · 0.002 → 95.5 · 0.005 → 50.3 · 0.01 → 22.4 · 0.02 → 6.64 · 0.05 → 0.02. 이질성 Tᵢ ∈ 1±1% / ±3% / ±7% (ε 0.02) → 12.96 / 32.71 / 16.17, 최종 r 1.0000.</p>
+          <p><b>정직한 단서</b> — ε &gt; 1/N 이면 선형 f 도 한 사건에서 사슬 흡수가 일어나 사실상 즉시 동기한다(내 계산의 관찰). 문헌의 '선형은 동기하지 않는다'는 연속 극한, 곧 작은 ε 의 이야기다. 그래서 선형 f 는 ε 을 0.01 로 낮춰 보여 준다.</p>
+          <p><b>화면의 계산</b> — N = 120, 오목 f, ε = 0.02, 씨앗 32 의 초기 위상(박혀 있음) → 동기 5.63 s, 사건 108. 선형 f 는 ε = 0.01 (같은 초기 위상으로 60 단위까지 돌려도 동기 없음, r 0.039). 시간 2 단위/초.</p>
+          <p><b>실제 반딧불</b> — Pteroptyx malaccae 무리의 번쩍임 주기 560 ± 6 ms, 일치 창 ±20 ms (벅·벅 1968). 개체 간 주기 변동은 3% 안쪽.</p>
+          <p><b>소리</b> — 발사 사건마다 짧은 클릭. 흩어져 있을 때는 잦은 클릭이, 합쳐지면 하나의 박이 된다. 기본 꺼짐.</p>
+        </details>
+      </div>
+
+      <div class="sub" data-scene="adapt">
+        <h2 class="t">주기 자체를 바꿔 박자를 맞춘다<small>Pteroptyx malaccae · 주기 적응 · ω ← ω − ηψ, ω̇ = ε(ω_nat − ω)</small></h2>
+        <p class="lede">다른 종은 자극에 위상만 맞추지만, <i>Pteroptyx malaccae</i> 는 <b>자기 주기 자체를 바꾼다</b>. 자극이 닿은 순간의 위상 오차 ψ 가 양수(늦음)면 조금 빨라지고, 음수(이름)면 느려진다 — <span class="mono">ω ← ω − ηψ</span> (η = 0.05). 자극이 없으면 고유 주기로 천천히 돌아간다 — <span class="mono">ω̇ = ε(ω_nat − ω)</span> (ε = 0.01), ω 는 <span class="mono">0.85 – 1.15 ω_nat</span> 안에서만 움직인다. 자극 주기 비 <span class="mono">T_s/T_nat</span> 을 움직여 보라. <b>0.90 – 1.11</b> 안에서는 발광 주기가 자극 주기를 따라가 위상차가 <b>0</b> 에 잠기고, 밖에서는 고유 주기 <b>~1</b> 로 되돌아가 박이 어긋난다.</p>
+        <div class="ctl">
+          <div class="srow">
+            <label for="tsSlider">T_s / T_nat — 자극 주기 비<b>0.850 – 1.150</b></label>
+            <input id="tsSlider" type="range" min="0.85" max="1.15" step="0.001" value="0.94" aria-label="자극 주기 비 T_s/T_nat 슬라이더">
+            <output id="tsOut">0.940</output>
+          </div>
+          <div class="seg tile3" role="group" aria-label="자극 주기 비 프리셋 여섯">
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="0.88" aria-pressed="false">0.880<span>밖</span></button>
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="0.9" aria-pressed="false">0.900<span>경계</span></button>
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="0.94" aria-pressed="true">0.940<span>잠김</span></button>
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="1" aria-pressed="false">1.000<span>잠김</span></button>
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="1.06" aria-pressed="false">1.060<span>잠김</span></button>
+            <button class="tbtn p" type="button" data-act="adapt:ratio" data-v="1.14" aria-pressed="false">1.140<span>밖</span></button>
+          </div>
+          <div class="btnrow">
+            <button class="tbtn" type="button" data-act="adapt:reset" title="ω 를 고유값 1 로 되돌리고 다시 시작한다">RESET — 처음 상태에서 다시</button>
+          </div>
+        </div>
+        <div class="ro" id="roAdapt" aria-live="off"></div>
+        <p class="cap">IT CHANGES ITS OWN PERIOD TO KEEP ZERO PHASE LAG.</p>
+        <details class="note">
+          <summary>기준값 · 검증</summary>
+          <p><b>계산 4 [B] — 모형</b> — θ̇ = ω, ω̇ = ε(ω_nat − ω); 자극 순간 φ = θ mod 1, ψ = φ − round(φ) ∈ [−½, ½) → ω ← ω − ηψ; ω ∈ [0.85, 1.15] ω_nat. η = 0.05, ε = 0.01, T_nat = 1, T_sim = 400, dt = 0.001.</p>
+          <p><b>표 (T_s/T_nat → 최종 발광 주기 · |ψ| 평균 · 잠김)</b><br>1.00 → 0.9998 · 0.0118 ● &nbsp; 0.94 → 0.9356 · 0.0316 ● &nbsp; 0.90 → 0.8968 · 0.0279 ● &nbsp; 0.88 → 0.9831 · 0.2776 ·<br>0.86 → 0.9829 · 0.2668 · &nbsp; 0.84 → 0.9801 · 0.2701 · &nbsp; 1.06 → 1.0641 · 0.0299 ● &nbsp; 1.10 → 1.1030 · 0.0341 ●<br>1.14 → 1.0159 · 0.2728 · &nbsp; 1.16 → 1.0131 · 0.2550 · &nbsp; 1.20 → 1.0014 · 0.2514 ·</p>
+          <p><b>잠금 범위</b> — 0.01 간격 스캔으로 <b>T_s/T_nat ∈ [0.90, 1.11]</b> (약 −10% ~ +11%). 문헌의 ±15% 보다 좁은데, 이는 고른 η·ε 값에서 오는 것이고 매개변수를 데이터에 맞추지 않았으므로 이 범위는 모형의 성질이지 측정이 아니다(η 를 키우면 넓어진다).</p>
+          <p><b>화면의 계산</b> — 같은 모형, dt 0.001, 시간 1 단위/초. 슬라이더를 옮기면 그 비율에 대해 고유 주기 ω = 1 과 초기 위상 0.637 에서 모형을 400 단위 계산해 정상 상태에서부터 보여 주고, 그 뒤로는 실시간으로 계속 돈다 (계산 4 [B] 의 fly(ratio) 와 같은 조건 — 그래서 판독값이 위의 표와 소수 넷째 자리까지 맞는다). 발광 주기는 최근 15 번의 번쩍임(14 간격), |ψ| 는 최근 20 번의 자극에서 잰다. 잠금 판정은 |주기 − T_s|/T_s &lt; 0.01 그리고 |ψ| &lt; 0.05.</p>
+          <p><b>소리</b> — 자극마다 낮은 째깍, 번쩍임마다 짧은 음. 잠기면 둘이 겹쳐 한 소리가 된다. 기본 꺼짐.</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- ══════════ ACT IV · HALF RING ══════════ -->
+    <div class="blk" data-act="ring">
+      <div class="kicker">ACT IV · HALF RING — 반쪽 고리</div>
+      <h2 class="t">똑같은 것들이 똑같이 연결되었는데, 반쪽만 맞춘다<small>아브람스–스트로가츠 고리 · N = 256 · A = 0.995 · G(x) = (1/2π)(1 + A cos x)</small></h2>
+      <p class="lede">고리 위 256 개의 발진기는 모두 <b>같은</b> 고유 진동수를 가지고 모두 <b>같은</b> 커널로 이웃을 듣는다. 위상 지연 α (β = π/2 − α)가 있으면 대칭은 스스로 깨진다 — 고리 한쪽(잠긴 무리)은 한 속도로 함께 돌고, 다른 쪽(흩어진 핵)은 제각각 미끄러진다. β 가 0.18 근처일 때 <b>반쪽 키메라</b>: R(x) 가 0.48 에서 0.81 로 오르고, 잠긴 발진자는 28% 다. β 를 0.30 위로 올리면 스르르 완전 동기로 접힌다 — 0.24 이상에서 RESET 하면 무작위 위상에서 곧장 하나로 모인다. β 를 낮추면 반대로 흩어진 핵이 넓어진다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="betaSlider">β — 위상 지연<b>0.050 – 0.350</b></label>
+          <input id="betaSlider" type="range" min="0.05" max="0.35" step="0.001" value="0.18" aria-label="β 슬라이더 — 위상 지연 π/2 − α">
+          <output id="betaOut">0.180</output>
+        </div>
+        <div class="seg tile3 tall" role="group" aria-label="β 프리셋 여섯">
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.08" aria-pressed="false">0.08<span>키메라</span></button>
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.14" aria-pressed="false">0.14<span>키메라</span></button>
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.18" aria-pressed="true">0.18<span>키메라</span></button>
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.24" aria-pressed="false">0.24<span>경계</span></button>
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.30" aria-pressed="false">0.30<span>동기</span></button>
+          <button class="tbtn" type="button" data-act="ring:beta" data-v="0.35" aria-pressed="false">0.35<span>동기</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="ring:reset" title="초기 위상을 무작위로 다시 뿌린다 (씨앗 0 → 1 → 2)">RESET — 무작위 위상 · 다음 씨앗</button>
+        </div>
+      </div>
+      <div class="ro" id="roRing" aria-live="off"></div>
+      <p class="cap">IDENTICAL. EQUALLY CONNECTED. HALF IN STEP.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형</b> — ∂φ/∂t = ω − ∫ G(x − x') sin[φ(x,t) − φ(x',t) + α] dx', G(x) = (1/2π)(1 + A cos x), A = 0.995, α = π/2 − β, N = 256. 회전틀로 ω = 0. 공간 오더 파라미터 R(x) e^{iΘ(x)} = ∫ G(x − x') e^{iθ(x')} dx'. α = 0 이거나 A = 0 이면 완전 동기(R = 1) — 키메라에는 비국소 결합과 위상 지연이 둘 다 필요하다.</p>
+        <p><b>계산 2 [1]</b> — A 0.995, β 0.18 (α 1.390796), N 256, dt 0.025, T 2000 (시간평균 t 1500–2000): R 최소 <b>0.4774</b> (x = 0, 흩어진 중심) · 최대 <b>0.8067</b> (x = π, 잠긴 중심) · 전역 r 0.5955 · Ω 고원 <b>−0.7300</b> · 봉우리 −0.1807 · 잠긴 비율 <b>0.277</b> (71/256). 프로파일 16칸 — R: 0.48 0.49 0.52 0.57 0.63 0.70 0.75 0.79 0.81 0.79 0.75 0.70 0.63 0.57 0.52 0.49 / Ω: −0.18 −0.19 −0.22 −0.27 −0.36 −0.50 −0.73 −0.73 −0.73 −0.73 −0.73 −0.52 −0.37 −0.27 −0.22 −0.19.</p>
+        <p><b>계산 2 [2] — 자기일관 해 (뉴턴, 잔차 9.0×10⁻¹⁴)</b> — c = 0.628668, a = −0.169842 + 0.115588 i, Δ = 0.732010. R(x)² = c² + 2 c a_r cos x + |a|² cos²x → R(0) 0.4732 · R(π/2) 0.6287 · R(π) 0.8068. 해석 잠긴 비율 0.2992 (R(x) ≥ Δ ⇔ cos x ≤ −0.5897). 모의 시간평균과 해석 R(x) 최대 차 0.0043, 평균 0.0019.</p>
+        <p><b>계산 2 [3]–[5]</b> — 대조군: α = 0 · A = 0 · α = 1.20 (β 0.37) → 모두 완전 동기 R = 1.000. β 스캔 (씨앗 0·1·2): 0.08 · 0.14 · 0.18 <b>키메라 3/3</b>, 0.24 · 0.30 · 0.37 <b>완전 동기 0/3</b> — 경계는 모의로 0.18 과 0.24 사이. N 128 · 256 · 512 프로파일 거의 같다 (0.479–0.806 · 0.472–0.805 · 0.474–0.807). β = 0.18 에서도 완전 동기는 안정 — <b>다중안정</b>이라 이미 자리 잡은 키메라는 β 0.30 위로 올려야 풀린다.</p>
+        <p><b>화면의 계산</b> — 고리 위상 256 개 (씨앗 0, t = 80 에서 이어 시작), RK4 dt 0.025, 시간 14 단위/초. R(x)² 는 코사인 커널 덕에 합 세 개로 정확히 계산한다. R_min · R_max · 잠긴 비율은 발진자마다의 R 과 Ω 를 25 단위 지수평균으로 재어 읽고, Ω 고원은 Ω 평균값들의 최빈 구간(폭 0.01)이다.</p>
+        <p><b>소리</b> — R_min 이 1 에 가까우면(완전 동기) 낮은 한 음, 키메라일 때는 낮은 박. 기본 꺼짐.</p>
+        <p><b>조작</b> — β 슬라이더 · 여섯 프리셋 · RESET (씨앗 0 → 1 → 2) · 판 아래 β 눈금 클릭·드래그.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="beam" aria-selected="true"><b>I</b><span class="tn">BEAM</span><span class="tk">빔</span></button>
+  <button class="tab" type="button" role="tab" data-act="threshold" aria-selected="false"><b>II</b><span class="tn">THRESHOLD</span><span class="tk">문턱</span></button>
+  <button class="tab" type="button" role="tab" data-act="flash" aria-selected="false"><b>III</b><span class="tn">FLASH</span><span class="tk">불빛</span></button>
+  <button class="tab" type="button" role="tab" data-act="ring" aria-selected="false"><b>IV</b><span class="tn">HALF RING</span><span class="tk">반쪽 고리</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ═══════════ EMBEDDED DATA — STUDY 26 실측 (_study26, 2026-12-31) ═══════════ */
+const DATA = {"beam":{"domega":1.8,"K":1.0,"wbar":1.0,"tau_c":0.45102681179626236,"max_locked_tau":0.4,"first_unlocked_tau":0.5,"delta0":-1.1197695149986342,"scan":[{"tau":0.0,"locked":true,"spread":0.0},{"tau":0.1,"locked":true,"spread":0.0},{"tau":0.2,"locked":true,"spread":0.0},{"tau":0.3,"locked":true,"spread":0.0},{"tau":0.4,"locked":true,"spread":0.0},{"tau":0.5,"locked":false,"spread":31.939},{"tau":0.6,"locked":false,"spread":70.027},{"tau":0.7,"locked":false,"spread":93.873},{"tau":0.8,"locked":false,"spread":107.984},{"tau":0.9,"locked":false,"spread":115.431},{"tau":1.0,"locked":false,"spread":118.518},{"tau":1.1,"locked":false,"spread":117.99},{"tau":1.2,"locked":false,"spread":115.677},{"tau":1.3,"locked":false,"spread":112.594},{"tau":1.4,"locked":false,"spread":109.452},{"tau":1.5,"locked":false,"spread":106.569},{"tau":1.6,"locked":false,"spread":102.368},{"tau":1.7,"locked":false,"spread":100.132},{"tau":1.8,"locked":false,"spread":95.799},{"tau":1.9,"locked":false,"spread":92.411},{"tau":2.0,"locked":false,"spread":89.933},{"tau":2.1,"locked":false,"spread":87.432},{"tau":2.2,"locked":false,"spread":84.008},{"tau":2.3,"locked":false,"spread":82.32},{"tau":2.4,"locked":false,"spread":79.041},{"tau":2.5,"locked":false,"spread":78.426},{"tau":2.6,"locked":false,"spread":75.719},{"tau":2.7,"locked":false,"spread":134.757},{"tau":2.8,"locked":false,"spread":133.388},{"tau":2.9,"locked":false,"spread":132.485},{"tau":3.0,"locked":false,"spread":130.791},{"tau":3.1,"locked":false,"spread":127.81},{"tau":3.2,"locked":false,"spread":126.222},{"tau":3.3,"locked":false,"spread":124.185},{"tau":3.4,"locked":false,"spread":119.94},{"tau":3.5,"locked":false,"spread":119.455},{"tau":3.6,"locked":false,"spread":118.969},{"tau":3.7,"locked":false,"spread":116.707},{"tau":3.8,"locked":false,"spread":110.942},{"tau":3.9,"locked":false,"spread":107.559},{"tau":4.0,"locked":false,"spread":106.949},{"tau":4.1,"locked":false,"spread":106.886},{"tau":4.2,"locked":false,"spread":103.8},{"tau":4.3,"locked":false,"spread":100.989},{"tau":4.4,"locked":false,"spread":100.578},{"tau":4.5,"locked":false,"spread":97.031},{"tau":4.6,"locked":false,"spread":141.072},{"tau":4.7,"locked":false,"spread":139.69},{"tau":4.8,"locked":false,"spread":137.753},{"tau":4.9,"locked":false,"spread":135.672},{"tau":5.0,"locked":false,"spread":133.97},{"tau":5.1,"locked":false,"spread":131.87},{"tau":5.2,"locked":false,"spread":130.195},{"tau":5.3,"locked":false,"spread":128.286},{"tau":5.4,"locked":false,"spread":125.856},{"tau":5.5,"locked":false,"spread":124.576},{"tau":5.6,"locked":false,"spread":122.398},{"tau":5.7,"locked":false,"spread":119.902},{"tau":5.8,"locked":false,"spread":118.987},{"tau":5.9,"locked":false,"spread":116.852},{"tau":6.0,"locked":false,"spread":81.228},{"tau":6.1,"locked":false,"spread":79.843},{"tau":6.2,"locked":false,"spread":75.518},{"tau":6.3,"locked":false,"spread":76.917}]},"threshold":{"gamma":0.5,"N":500,"W_mult":30,"P":0.9787871951889292,"Kc":1.0,"Kc_trunc":0.978787,"crit_slope":-0.4511,"curves":[{"K":0.5,"R_inf":0.046235,"r_th":0.0,"r_closed":0.0},{"K":0.9,"R_inf":0.041292,"r_th":0.0,"r_closed":0.0},{"K":1.0,"R_inf":0.146043,"r_th":0.148803,"r_closed":0.0},{"K":1.05,"R_inf":0.264178,"r_th":0.26607,"r_closed":0.218218},{"K":1.1,"R_inf":0.337405,"r_th":0.339148,"r_closed":0.301511},{"K":1.3,"R_inf":0.509556,"r_th":0.507851,"r_closed":0.480384},{"K":1.6,"R_inf":0.637013,"r_th":0.636608,"r_closed":0.612372},{"K":2.0,"R_inf":0.730117,"r_th":0.730054,"r_closed":0.707107},{"K":3.0,"R_inf":0.838526,"r_th":0.838604,"r_closed":0.816497}],"N_live":180,"W":15.0},"flash":{"N":120,"N_ref":200,"epsC":0.02,"epsL":0.01,"initA":[0.160243,0.572229,0.377136,0.322935,0.686614,0.972232,0.96683,0.671298,0.830102,0.459712,0.317078,0.542556,0.601223,0.913027,0.408457,0.550916,0.410485,0.15239,0.040542,0.233183,0.607784,0.904828,0.008684,0.459207,0.812564,0.961789,0.161198,0.066666,0.149306,0.326845,0.365441,0.591441,0.046604,0.92453,0.663864,0.53567,0.987275,0.430913,0.298618,0.748917,0.808803,0.717076,0.865246,0.119165,0.9309,0.272142,0.621733,0.255943,0.518952,0.940752,0.339202,0.990976,0.497664,0.930349,0.49443,0.38408,0.815334,0.285707,0.809997,0.283246,0.372738,0.755296,0.381574,0.75035,0.168707,0.187798,0.112949,0.85334,0.81543,0.797253,0.909462,0.0026,0.794036,0.024791,0.166208,0.040113,0.135175,0.023979,0.887572,0.234818,0.540598,0.64403,0.349646,0.499824,0.65011,0.925135,0.472823,0.309849,0.867308,0.563477,0.56373,0.861561,0.873468,0.570061,0.542309,0.948325,0.835103,0.166975,0.800122,0.319277,0.316818,0.784997,0.777537,0.983573,0.686985,0.216821,0.068399,0.165421,0.082536,0.302011,0.597559,0.705623,0.253545,0.453621,0.705649,0.305329,0.142336,0.105829,0.042186,0.225121],"initB":[0.085649,0.236811,0.801274,0.582162,0.094129,0.433127,0.479051,0.159739,0.734577,0.113672,0.391228,0.51674,0.430628,0.586799,0.737838,0.956267,0.284201,0.648547,0.696216,0.292721,0.00149,0.97346,0.298401,0.313986,0.891711,0.585163,0.47131,0.773277,0.030346,0.706965,0.374244,0.090853,0.6605,0.931464,0.207191,0.63009,0.298163,0.741757,0.722165,0.218715,0.829887,0.657652,0.682799,0.820076,0.428573,0.758705,0.87848,0.10232,0.849768,0.393927,0.479684,0.146335,0.698426,0.291979,0.871139,0.275374,0.56181,0.399656,0.612909,0.196639,0.180288,0.74686,0.752223,0.566978,0.92108,0.205775,0.850901,0.168987,0.964358,0.623693,0.606884,0.970559,0.787033,0.789917,0.054094,0.369286,0.084895,0.193528,0.213867,0.858642,0.126755,0.296758,0.492847,0.84946,0.965231,0.708145,0.213687,0.544983,0.705959,0.051883,0.679884,0.368282,0.5897,0.669533,0.669127,0.52305,0.554737,0.19815,0.495187,0.125409,0.480747,0.536245,0.774105,0.393665,0.0196,0.52775,0.205232,0.741258,0.388697,0.380473,0.909455,0.39297,0.348852,0.34802,0.480766,0.093292,0.546747,0.921427,0.562922,0.74391],"liveA":{"sync":5.629,"events":108,"r_end":1.0},"liveB":{"sync":11.492,"events":113,"r_end":1.0},"liveLinearA":{"sync":null,"events":2733,"r_end":0.0387},"ref":{"concave_eps002":{"events":451,"sync_time":5.776101048877816,"r_end":1.0,"n_firings":80400},"concave_eps002_hist":[[0.003,0.699],[1.094,0.8135],[2.054,0.8444],[3.008,0.8801],[4.787,0.9776],[5.776,1.0],[6.776,1.0],[7.776,1.0]],"concave_eps001":{"events":3105,"sync_time":26.457536454616683,"r_end":1.0,"b_spread":0.0},"linear_eps001":{"events":25905,"sync_time":null,"r_end":0.08041932471296173,"b_spread":0.7901110328765325},"eps_scan":[{"eps":0.001,"sync_time":358.3509409286534,"r_end":1.0,"events":4008},{"eps":0.002,"sync_time":95.50537393270756,"r_end":1.0,"events":3394},{"eps":0.005,"sync_time":50.31495838865976,"r_end":1.0,"events":3182},{"eps":0.01,"sync_time":22.39833393307465,"r_end":1.0,"events":3106},{"eps":0.02,"sync_time":6.644866072172642,"r_end":1.0,"events":3055},{"eps":0.05,"sync_time":0.018116656804901377,"r_end":1.0,"events":3021}],"hetero":{"01":12.961088279383633,"03":32.709581778652,"07":16.173696320516317}},"adapt":{"eta":0.05,"eps":0.01,"clamp":[0.85,1.15],"Tsim":400.0,"rows":[{"ratio":1.0,"period_ratio":0.9998,"phase_dev":0.0118,"locked":true},{"ratio":0.94,"period_ratio":0.9356,"phase_dev":0.0316,"locked":true},{"ratio":0.9,"period_ratio":0.8968,"phase_dev":0.0279,"locked":true},{"ratio":0.88,"period_ratio":0.9831,"phase_dev":0.2776,"locked":false},{"ratio":0.86,"period_ratio":0.9829,"phase_dev":0.2668,"locked":false},{"ratio":0.84,"period_ratio":0.9801,"phase_dev":0.2701,"locked":false},{"ratio":1.06,"period_ratio":1.0641,"phase_dev":0.0299,"locked":true},{"ratio":1.1,"period_ratio":1.103,"phase_dev":0.0341,"locked":true},{"ratio":1.14,"period_ratio":1.0159,"phase_dev":0.2728,"locked":false},{"ratio":1.16,"period_ratio":1.0131,"phase_dev":0.255,"locked":false},{"ratio":1.2,"period_ratio":1.0014,"phase_dev":0.2514,"locked":false}],"lock_range":[0.9,1.11]}},"ring":{"N":256,"A":0.995,"beta":0.18,"alpha":1.390796327,"c":0.628668,"a_re":-0.169842,"a_im":0.115588,"Delta":0.73201,"R0":0.473162,"R_pi2":0.628668,"R_pi":0.806833,"Rmin_ref":0.477429,"Rmax_ref":0.806707,"rGlobal":0.5955,"OmegaFlat":-0.73,"OmegaBump":-0.1807,"locked_ref":0.27734,"analytic_locked":0.29923,"maxDiff":0.0043,"meanDiff":0.00192,"R16":[0.477,0.488,0.518,0.567,0.63,0.695,0.753,0.792,0.807,0.793,0.754,0.697,0.631,0.568,0.519,0.488],"O16":[-0.18,-0.19,-0.22,-0.27,-0.36,-0.5,-0.73,-0.73,-0.73,-0.73,-0.73,-0.52,-0.37,-0.27,-0.22,-0.19],"beta_band":[0.18,0.24],"initConverged":[-23.239406,-25.0549,-27.319231,-27.506299,-22.494906,-21.953321,-23.271964,-22.815377,-23.483935,-21.753567,-22.43109,-27.47871,-22.216604,-27.179718,-22.795684,-25.660961,-22.195102,-23.491757,-24.65282,-23.987399,-27.327448,-26.347504,-23.072417,-23.169482,-23.297477,-24.291644,-21.515985,-21.679173,-23.117497,-23.265789,-23.152727,-24.480314,-26.89638,-23.115292,-23.903838,-25.353271,-24.190418,-22.612498,-22.464928,-25.3406,-24.000751,-25.973111,-24.026571,-26.130363,-25.743474,-23.02548,-27.705389,-24.331247,-28.746702,-23.514846,-23.797861,-28.300399,-23.597296,-29.264867,-28.191262,-29.110444,-27.865779,-24.873111,-29.131019,-29.921182,-28.755371,-29.594916,-30.225056,-28.542234,-29.667016,-28.526793,-30.579167,-27.321944,-30.290796,-32.912739,-29.725183,-28.571053,-32.087209,-28.855897,-33.368331,-34.112056,-34.155177,-30.251062,-34.128181,-34.995605,-35.062243,-35.234198,-35.336108,-35.418538,-35.543336,-35.623039,-35.72818,-35.836722,-42.243851,-36.126538,-36.320723,-36.585013,-43.243739,-37.513205,-38.269059,-39.106891,-46.082489,-40.283155,-40.609156,-40.836151,-41.001938,-47.410151,-41.225819,-41.305829,-47.655367,-41.428329,-47.759688,-41.518506,-47.838652,-41.588311,-41.617726,-47.927427,-41.668281,-47.973363,-41.710201,-48.011755,-41.745475,-48.044246,-41.775457,-48.07196,-48.084289,-48.09571,-41.823107,-41.83291,-48.125169,-48.133561,-41.858124,-48.14845,-48.155013,-48.161027,-41.883329,-41.888311,-41.892807,-41.896833,-48.183588,-48.186715,-41.906224,-41.908494,-41.910349,-48.19498,-41.912836,-41.913475,-41.913717,-48.196746,-48.196192,-41.912054,-48.193885,-41.90894,-48.189955,-41.904183,-48.184355,-48.180906,-48.177011,-41.88947,-48.167823,-41.879312,-41.873471,-48.150276,-41.860146,-48.135788,-48.127614,-48.118766,-41.826013,-41.815671,-41.804492,-48.07559,-48.062507,-41.765144,-41.749754,-41.733009,-47.997924,-41.694742,-47.955947,-47.931678,-41.62154,-41.59141,-41.557463,-41.518857,-41.474471,-41.422767,-41.361574,-47.57088,-47.479805,-41.08098,-40.928899,-47.003275,-40.422197,-39.975716,-39.320572,-38.485091,-43.937479,-37.100238,-36.701715,-42.702157,-36.22197,-36.070665,-42.220332,-35.831469,-35.724666,-35.63833,-35.552315,-35.478882,-35.324643,-35.259879,-35.028418,-34.788819,-33.270133,-34.955254,-32.979162,-31.144296,-32.053648,-30.550666,-32.140946,-29.678988,-30.444727,-29.656111,-28.91556,-29.405853,-27.566322,-28.892051,-25.441627,-29.383612,-29.412769,-29.352641,-24.541673,-28.358261,-28.554483,-28.946422,-27.167943,-28.538462,-25.399905,-27.845957,-27.318247,-23.620303,-28.628737,-25.437063,-28.115009,-23.209984,-25.563474,-22.393476,-27.710509,-22.393852,-23.005406,-24.644239,-22.879231,-23.733063,-23.448816,-22.349645,-27.700053,-22.631918,-24.643892,-24.981835,-21.687201,-22.753059,-23.877357,-24.144387],"initRand":[[0.860556,-1.446473,-2.884148,-3.037746,1.968335,2.59342,0.670012,1.441969,0.274104,2.733641,1.984566,-3.124386,2.245637,-2.930568,1.442968,-2.037916,2.28192,0.260509,-1.258447,-0.485771,-2.963655,-2.360698,1.072065,0.924819,0.724986,-0.730875,3.124062,3.021178,1.165795,0.945364,1.184046,-0.697927,-2.292756,1.391652,0.159306,-1.192285,-0.088999,2.447224,2.727176,-0.893499,0.449435,-1.119228,0.592505,-1.018434,-0.680978,2.452166,-1.714319,0.774008,-2.613709,2.090065,1.803892,-1.63759,2.36552,-2.773599,-1.029707,-2.197359,-0.312027,1.86186,-1.692425,-2.814733,-0.599718,-1.894298,-2.571374,0.504743,-1.26483,1.080676,-1.888,2.777879,-0.847538,-2.478746,0.81121,2.683891,-0.374621,2.856276,-0.000655,-0.469802,0.755323,3.110783,2.820796,-0.251044,1.619358,-0.016194,0.184174,1.795645,-0.536233,1.473304,1.32665,2.714711,-2.41945,1.438944,2.685584,2.940067,-3.04919,2.284818,3.023438,2.872736,-2.206881,2.969614,2.450037,2.025534,-0.12574,-1.681551,1.896772,2.661118,-1.469447,0.244632,-0.359695,2.708162,-2.887056,1.457738,0.718628,-2.963368,1.377398,-3.041114,1.620754,0.080165,2.696141,-2.726384,2.14456,-2.722567,-0.978229,-0.437946,2.928354,0.391014,-1.515098,-1.623099,2.438619,-1.722413,-2.358992,-1.329957,0.541127,0.339861,1.94597,0.379982,-1.329389,-0.547288,1.998813,0.794864,2.88447,-0.820556,0.330568,0.590143,2.188378,-2.227555,-0.587413,2.575848,-2.870995,2.027623,-0.531658,2.07222,-3.079046,-0.84794,-2.647546,0.958906,-1.420948,1.273301,2.788487,-2.344777,2.29197,-2.767968,-0.749141,-0.441243,-0.07006,2.993701,1.732219,-1.200985,-1.446158,2.281552,2.395824,0.067271,-0.978319,3.109657,-1.156461,-1.993577,2.388227,1.962461,1.05488,2.880298,2.674844,1.559791,2.266354,-1.588724,-2.254114,1.06853,1.348488,-2.091968,-0.656233,2.577713,0.385792,0.492199,-1.921839,0.163503,0.147245,-2.582794,3.028135,0.448592,-3.101324,1.713105,3.005032,0.56467,-1.132974,-1.963447,1.084017,-1.915697,0.488127,0.642388,2.90549,-2.687537,-0.000171,1.53371,-2.028044,-0.703297,-2.746409,1.419251,-2.590131,-0.659158,2.346912,-0.174042,2.59258,1.670807,2.609557,-2.341096,-2.679383,-2.69972,2.31758,0.842387,-0.021541,-2.114019,1.091599,-1.14343,1.324997,-0.249095,0.046935,1.820023,-2.558856,0.494854,-1.902329,1.93608,-0.070082,3.070563,-1.992126,2.909235,1.890718,-0.117744,1.969993,0.646219,0.974654,2.599296,-2.731487,2.104793,-0.74258,-1.096129,3.104062,1.766772,-0.090885,-0.48614],[0.074277,2.830347,-2.235811,2.818948,-1.182298,-0.481754,2.059016,-0.570519,0.311606,-2.968434,1.59287,0.239662,-1.069827,1.812251,-1.236563,-0.292181,-2.299384,-0.608759,-1.863246,-1.493429,1.573088,-1.379732,-0.093048,3.020561,2.900678,1.412397,0.259036,-1.401834,-2.132186,2.952628,0.100962,-2.413588,0.775909,1.738451,0.710021,2.621959,-2.892823,0.179632,-0.2555,-2.749839,0.887991,2.215657,0.583966,-1.507352,2.135539,0.059664,0.068417,1.589836,-2.212171,2.008274,1.151626,1.803883,-1.937632,1.89981,-1.939469,-2.629182,2.231957,2.270011,2.365852,-0.176496,-1.419696,-3.097033,0.915591,1.381731,2.108444,-1.370502,-1.789337,0.875445,1.916716,2.91333,-2.195817,-0.111763,2.480073,-0.485584,0.562358,-2.987713,1.089881,2.633211,2.053504,2.422295,1.007543,-1.598742,1.687142,-1.811601,2.081461,-2.747524,2.0451,-2.107963,-0.784475,-1.151468,1.202206,-2.019592,-0.651842,-3.104996,-1.49229,-0.495185,-2.47607,0.836669,-0.751316,1.415564,0.966769,-0.432115,2.307943,0.830229,1.949511,-0.994033,0.274382,-1.908223,3.117347,-1.613425,-1.527647,-2.681726,-1.521768,1.653285,1.243402,-2.333115,-0.777616,-0.496866,1.036627,-0.276906,0.543611,2.134301,1.422976,-0.848184,-0.324236,-0.831268,-2.452109,-1.864588,-1.358384,-1.167831,-1.174655,0.481919,2.963716,1.725766,1.829249,1.629032,0.609392,2.624438,1.191481,0.00224,-2.657261,-0.072576,-1.804336,-2.307837,0.038107,1.791244,-1.288013,1.688743,0.161035,-2.205096,2.921478,-0.618038,-1.286581,2.180255,-2.359585,1.467692,-1.961455,-0.675494,-1.684523,2.143999,-0.690682,2.982583,0.787041,1.216568,0.135246,-1.200288,-0.656238,2.770471,-1.877396,3.06757,1.622984,-0.880985,0.889156,-0.747815,-0.744602,0.023895,-3.03652,-0.040391,2.96314,-1.347962,1.559599,-0.359468,-1.826641,2.544706,-3.035864,-1.23459,3.135472,-1.494476,2.193111,0.664027,1.922879,0.818811,-0.862701,1.638584,-2.975185,-0.334184,-0.805161,-0.144048,-2.339728,-1.743541,0.389882,-0.705167,1.83253,0.660593,2.269906,1.459966,0.639776,-1.334451,1.776636,-1.562832,-2.669027,2.908264,0.251398,1.720929,0.183612,0.701076,-2.928641,-1.967933,1.097606,0.44337,-2.145362,2.840184,-2.17176,0.064737,-2.236796,1.365787,-1.405467,-2.298804,-2.852647,-2.043069,-1.936486,0.232302,-0.307632,2.873265,2.853517,1.863254,1.078117,2.167844,2.756759,-2.999481,-2.399516,-0.877988,-2.553569,0.625331,-1.505676,-1.480697,-1.329974,-2.527627,1.513899,0.946703,0.66921,-2.927678,-0.44319,1.163668,-2.159238,-0.718433],[-1.497835,-1.266117,1.974339,-2.564068,0.62895,1.436088,-1.960975,-2.795096,-1.413909,0.989181,0.391227,-2.198724,-0.423293,1.063726,-0.485158,0.836822,2.936987,1.15023,-0.680941,-1.96505,-0.967858,0.06953,2.458041,1.731419,-1.142619,2.665433,-0.182779,1.217423,-2.467989,-2.484726,-1.872971,2.415569,1.129789,2.194317,0.90752,-0.587211,0.104164,0.587123,2.275254,-0.388388,2.464517,0.714505,2.069406,-0.012214,1.209627,-1.011433,0.143436,-1.783021,-2.508853,-2.899036,1.268886,-0.273754,2.499037,2.106018,-0.721969,2.976211,0.578443,1.670594,-0.583115,-1.909021,-2.062286,-2.00304,0.652229,-2.4339,-3.01649,2.092282,-2.516974,-0.310487,-0.072266,0.755694,0.025224,2.747908,1.573288,0.467887,0.736843,0.041164,2.920185,-1.717659,1.187693,0.346183,-2.877625,-1.280827,2.683969,1.787974,-3.060973,-1.277834,-3.079984,2.057535,-2.448133,-2.780591,3.027762,-0.34011,-1.14107,-2.833632,-0.693693,-0.841701,0.147534,-3.098958,-2.211914,-1.822837,-0.373821,-1.242165,0.712059,-1.348167,2.5738,2.902015,-2.768152,-1.828032,0.395986,1.700608,-2.739317,-1.980443,-0.271935,1.059915,2.534184,2.305759,1.84572,-2.810267,2.994795,0.720229,-2.600511,-1.539828,0.75872,-0.718544,-0.3355,1.913764,2.035947,0.293971,1.837524,-0.590588,2.981257,0.660735,2.938633,-2.86521,2.404529,0.373078,1.342334,-1.931483,0.305937,-1.324006,-2.478839,-3.12157,2.556251,1.073823,-1.853403,-1.52167,-0.216177,1.999858,-2.402529,2.939179,2.789174,-1.604348,0.884559,-0.879033,1.239819,-2.595483,-0.18871,0.556004,0.79467,1.21137,2.459122,-1.625773,-2.179044,-0.687337,0.43246,2.893588,1.322646,1.498179,2.970169,-1.459313,-1.511347,-0.48669,-1.285414,0.949411,2.838202,-2.177051,0.112769,1.115756,-0.042866,2.599629,1.488474,2.401288,-2.439353,-1.911574,-2.728761,2.069175,2.907975,-3.053684,1.817434,1.431506,2.564713,-1.442711,1.349485,-1.649821,-2.663862,1.540663,-2.876361,1.254089,-1.360545,-0.079021,2.460075,-1.612216,-0.199024,-0.910751,-1.945394,-0.165553,-2.000376,1.878719,0.721446,-1.36263,2.972606,-0.972154,1.076037,1.465388,-1.475126,-3.067679,2.466878,2.86775,-2.072018,-2.176463,-0.423063,0.613048,3.072368,2.912232,3.06527,-1.598635,0.621301,-0.402946,-1.687649,-2.730815,-2.081441,-0.889374,-2.588536,-2.194472,-2.861039,0.772243,-0.045764,-1.611304,0.165554,-0.474715,0.999989,2.718528,-0.921793,0.912014,-1.766098,2.763969,0.739484,-2.144153,-1.526493,-2.141615,-2.01606,-1.213919,2.029911,-0.269808,-1.400082,-0.508461]]},"seedB":{"act1":{"domega":1.8,"K":1.0,"wbar":1.0,"tau_c":0.45102681179626236,"max_locked_tau":0.4,"first_unlocked_tau":0.5},"act2":{"gamma":0.5,"Kc":1.0,"Kc_trunc":0.978787,"R_inf":{"0.5":0.0462,"0.9":0.0413,"1.0":0.146,"1.05":0.2642,"1.1":0.3374,"1.3":0.5096,"1.6":0.637,"2.0":0.7301,"3.0":0.8385}},"act3":{"eps":0.02,"sync_time":5.776,"linear_r":0.0804,"concave_eps001_sync":26.458,"lock_range":[0.9,1.11]},"act4":{"A":0.995,"beta":0.18,"N":256,"R_min":0.4774,"R_max":0.8067,"locked_fraction":0.2773,"beta_sim_band":[0.18,0.24]}}};
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 72 — 아무도 지휘하지 않았는데 — 두 시계추, 문턱, 불빛, 반쪽 고리
+   NO ONE CONDUCTED: TWO CLOCKS, A THRESHOLD, A FLASH, HALF A RING
+   ACT I  · BEAM       — 두 발진기 지연 결합 θ̇ᵢ = ωᵢ + K sin(θⱼ(t−τ) − θᵢ(t)) · τ_c = arccos(0.9) = 0.4510
+   ACT II · THRESHOLD  — 쿠라모토 N = 180 로렌츠 γ = 0.5 · Kc = 2γ = 1.0 · r = √(1 − 1/K)
+   ACT III· FLASH      — 미롤로–스트로가츠 N = 120 (오목 f, ε 0.02) · Pteroptyx malaccae 주기 적응
+   ACT IV · HALF RING  — 아브람스–스트로가츠 고리 N = 256, A = 0.995, β = 0.18 · 반쪽 키메라
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const INK = '#ECE7DB', IVORY = '#F3ECDD', BRONZE = '#C69D6B', BRONZE_D = '#A57C50', SILVER = '#B4AEA4', SLATE = '#6A686E';
+const INK_A = a => 'rgba(236,231,219,' + a + ')';
+const IVY_A = a => 'rgba(243,236,221,' + a + ')';
+const BRZ_A = a => 'rgba(198,157,107,' + a + ')';
+const SIL_A = a => 'rgba(180,174,164,' + a + ')';
+const SLT_A = a => 'rgba(106,104,110,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const wrapPi = a => { a = (a + PI) % TAU; if (a < 0) a += TAU; return a - PI; };
+const SUB = { '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+const subN = n => String(n).split('').map(c => SUB[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 (재현용) */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.lineCap = 'round'; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function tri(g, x, y, hw, h, up, st) {
+  g.beginPath();
+  if (up) { g.moveTo(x, y - h); g.lineTo(x + hw, y); g.lineTo(x - hw, y); }
+  else { g.moveTo(x, y + h); g.lineTo(x + hw, y); g.lineTo(x - hw, y); }
+  g.closePath(); g.fillStyle = st; g.fill();
+}
+/* 아래첨자(₁₂₃…)를 작게 내려 그리는 텍스트 — 모노 폴백에 첨자 글자가 없어 직접 그린다 */
+function txtS(g, s, x, y, wt, size, fam, color, align, ls) {
+  const S2 = { '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const str = String(s);
+  const parts = []; let cur = '', curT = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i], t = S2[ch] ? 1 : 0;
+    if (t !== curT && cur) { parts.push([cur, curT]); cur = ''; }
+    curT = t; cur += (t ? S2[ch] : ch);
+  }
+  if (cur) parts.push([cur, curT]);
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = ls || '0px';
+  g.textBaseline = 'alphabetic';
+  let total = 0;
+  const ws = [];
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    const w = g.measureText(parts[i][0]).width; ws.push(w); total += w;
+  }
+  let cx = align === 'center' ? x - total / 2 : (align === 'right' ? x - total : x);
+  g.fillStyle = color; g.textAlign = 'left';
+  for (let i = 0; i < parts.length; i++) {
+    g.font = wt + ' ' + (parts[i][1] ? (size * 0.74) : size) + 'px ' + fam;
+    g.fillText(parts[i][0], cx, parts[i][1] ? y + size * 0.22 : y);
+    cx += ws[i];
+  }
+  if (hasLS) g.letterSpacing = '0px';
+  return total;
+}
+function poly(g, pts, st, w, close) {
+  if (!pts || pts.length < 2) return;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  if (close) g.closePath();
+  g.strokeStyle = st; g.lineWidth = w || 1; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+}
+function actHead(g, left, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, left, 26, 31, '500 9px ' + MONO, INK_A(.52), 'left', '1.6px');
+  txtS(g, right, 494, 31, '500', 8.2, MONO, INK_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, INK_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, INK_A(.74), 'center', '1.9px');
+}
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════
+   ACT I  · 잠김 = 두 음(659 · 880 Hz), 풀림 = 낮은 한 음(196 Hz), 잠긴 동안 바퀴마다 옅은 째깍
+   ACT II · K > Kc 이면 낮은 두 음(110 Hz ± r 이 커질수록 한 음으로 모임)의 맥박
+   ACT III· 발사 클릭 · 자극 째깍 · 발광 음 — 잠기면 둘이 겹친다
+   ACT IV · 완전 동기 = 낮은 한 음(98 Hz), 키메라 = 낮은 박(146.8 Hz) */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null, lastT = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  function pluck(f, dur, vol) {
+    tone(f, dur, vol, 'sine');
+    tone(f * 2, dur * 0.55, vol * 0.28, 'sine', 0.012);
+  }
+  function tick(f) { tone(f, 0.09, 0.035, 'sine'); }
+  function use(gap) {
+    const now = (window.performance && performance.now ? performance.now() : Date.now());
+    if (now - lastT < (gap || 50)) return false;
+    lastT = now; return true;
+  }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('is-on', on); }
+    return on;
+  }
+  return {
+    toggle: toggle, isOn: function () { return on; }, tone: tone, pluck: pluck, tick: tick,
+    beamLock: function () { if (use(120)) { pluck(659.25, 0.9, 0.05); pluck(880, 0.9, 0.035); } },
+    beamSlip: function () { if (use(120)) tone(196, 0.85, 0.055, 'sine'); },
+    beamTick: function () { if (use(240)) tick(1046.5); },
+    thrPulse: function (r) { const d = 0.04 * (1 - r); tone(110 * (1 - d), 0.34, 0.036, 'sine'); tone(110 * (1 + d), 0.34, 0.036, 'sine', 0.006); },
+    thrCrossUp: function () { pluck(110, 1.2, 0.07); tone(165, 1.0, 0.03, 'sine', 0.05); },
+    thrCrossDown: function () { tick(196); },
+    fireClick: function (f) { if (use(45)) tick(f || 840); },
+    flyFlash: function () { if (use(60)) tone(523.25, 0.22, 0.04, 'sine'); },
+    flyStim: function () { if (use(60)) tick(329.63); },
+    ringPulse: function (sync) { tone(sync ? 98 : 146.83, 0.55, sync ? 0.045 : 0.028, 'sine'); },
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+/* ═══════════ ACT I · BEAM — 두 발진기, 지연 (θ̇ᵢ = ωᵢ + K sin(θⱼ(t−τ) − θᵢ(t))) ═══════════
+   ω̄ = 1, Δω = 1.8 (ω₁ = 1.9, ω₂ = 0.1), K = 1.
+   잠금 조건 |cos(ω̄τ)| ≥ Δω/(2K) = 0.9 → τ_c = arccos(0.9) = 0.451027. */
+const BM = {
+  tau: 0.40, dt: 0.01, speed: 2.5, w1: 1.9, w2: 0.1, K: 1.0,
+  th1: 0.3, th2: 1.2, head: 0, acc: 0, t: 0, sampAcc: 0, buf1: null, buf2: null,
+  WIN: 20, SAMP: 0.05, NS: 400, RW: 512,
+  raw: null, wrp: null, n: 0, ri: 0, winN: 0, tChange: 0,
+  delta: 0.3 - 1.2, deltaW: 0, span: 0, state: 'lock', // 'lock' | 'slip' | 'meas'
+  changes: 0, presets: 0, lockedEver: 0, flips: 0, lastTurn: 0,
+};
+
+function bmInit() {
+  BM.buf1 = new Float64Array(1024); BM.buf2 = new Float64Array(1024);
+  BM.buf1.fill(BM.th1); BM.buf2.fill(BM.th2);
+  BM.raw = new Float64Array(BM.RW); BM.wrp = new Float64Array(BM.RW);
+  BM.n = 0; BM.ri = 0; BM.winN = 0; BM.t = 0; BM.sampAcc = 0; BM.acc = 0; BM.head = 0;
+  BM.delta = BM.th2 - BM.th1; BM.deltaW = wrapPi(BM.delta); BM.span = 0;
+  BM.state = bmTheoryLocked(BM.tau) ? 'lock' : 'slip'; BM.tChange = 0;
+  /* 60 단위 미리 적분해 잠긴 상태에서 시작한다 (θ₁(0)=0.3, θ₂(0)=1.2 는 잠긴 자리에서 2.2 rad 떨어져 있어 transient 가 길다) */
+  const n = Math.round(60 / BM.dt);
+  for (let i = 0; i < n; i++) bmStep();
+  bmResetHistory();
+  BM.ri = 0; BM.n = 0;
+  bmSample();
+}
+function bmResetHistory() {
+  BM.n = 0; BM.ri = 0; BM.winN = 0; BM.tChange = BM.t; BM.span = 0;
+  BM.state = 'meas';
+}
+
+/* 지연 완충 — 지금(head)에서 mFloat 걸음 전의 값을 선형보간으로 읽는다 */
+function bmDelayed(buf, mFloat) {
+  const pos = BM.head - mFloat;
+  const i0 = Math.floor(pos), fr = pos - i0;
+  const a = buf[i0 & 1023], b = buf[(i0 + 1) & 1023];
+  return a + (b - a) * fr;
+}
+function bmStep() {
+  const h = BM.dt, w1 = BM.w1, w2 = BM.w2, K = BM.K;
+  const mf = BM.tau / h;
+  const d1 = bmDelayed(BM.buf2, mf), d2 = bmDelayed(BM.buf1, mf);
+  const a1 = BM.th1, a2 = BM.th2;
+  const k1a = w1 + K * Math.sin(d1 - a1), k1b = w2 + K * Math.sin(d2 - a2);
+  const k2a = w1 + K * Math.sin(d1 - (a1 + 0.5 * h * k1a)), k2b = w2 + K * Math.sin(d2 - (a2 + 0.5 * h * k1b));
+  const k3a = w1 + K * Math.sin(d1 - (a1 + 0.5 * h * k2a)), k3b = w2 + K * Math.sin(d2 - (a2 + 0.5 * h * k2b));
+  const k4a = w1 + K * Math.sin(d1 - (a1 + h * k3a)), k4b = w2 + K * Math.sin(d2 - (a2 + h * k3b));
+  BM.th1 = a1 + h / 6 * (k1a + 2 * k2a + 2 * k3a + k4a);
+  BM.th2 = a2 + h / 6 * (k1b + 2 * k2b + 2 * k3b + k4b);
+  BM.head = (BM.head + 1) & 1023;
+  BM.buf1[BM.head] = BM.th1; BM.buf2[BM.head] = BM.th2;
+  BM.t += h;
+}
+function bmSample() {
+  BM.delta = BM.th2 - BM.th1;
+  BM.deltaW = wrapPi(BM.delta);
+  BM.raw[BM.ri] = BM.delta; BM.wrp[BM.ri] = BM.deltaW;
+  BM.ri = (BM.ri + 1) % BM.RW;
+  if (BM.n < BM.NS) BM.n++;
+  // 창(최근 20 단위) 안의 감지 않은 위상차 폭
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < BM.n; i++) {
+    const v = BM.raw[(BM.ri - 1 - i + BM.RW) % BM.RW];
+    if (v < mn) mn = v; if (v > mx) mx = v;
+  }
+  BM.span = mx - mn;
+  BM.winN = Math.round(BM.n * BM.SAMP);
+  /* 상태는 잠금 조건 |cos(ω̄τ)| ≥ Δω/2K = 0.9 로 정하고, 위상차 폭이 그 증거를 보여 준다.
+     (문턱 바로 위에서는 미끄러짐이 몇 단위씩 모였다가 터지므로 관측만으로는 늦게 뒤집힌다) */
+  const prev = BM.state;
+  BM.state = bmTheoryLocked(BM.tau) ? 'lock' : 'slip';
+  if (prev !== BM.state) {
+    BM.flips++;
+    if (BM.state === 'lock') { BM.lockedEver++; if (AUDIO.isOn()) AUDIO.beamLock(); }
+    else if (AUDIO.isOn()) AUDIO.beamSlip();
+    markDirtyReadout();
+  }
+}
+function bmAnimate(dt) {
+  BM.acc += dt * BM.speed;
+  let guard = 0;
+  while (BM.acc >= BM.dt && guard++ < 40) {
+    BM.acc -= BM.dt;
+    bmStep();
+    BM.sampAcc += BM.dt;
+    if (BM.sampAcc >= BM.SAMP - 1e-9) { BM.sampAcc -= BM.SAMP; bmSample(); }
+  }
+  if (AUDIO.isOn() && BM.state === 'lock') {
+    const turn = Math.floor(BM.th1 / TAU);
+    if (turn !== BM.lastTurn) { BM.lastTurn = turn; AUDIO.beamTick(); }
+  }
+}
+function bmSetTau(v, isPreset) {
+  v = Math.round(clamp(+v, 0, 2) * 1000) / 1000;
+  if (!isFinite(v)) return;
+  if (isPreset) BM.presets++;
+  if (v !== BM.tau) { BM.tau = v; BM.changes++; bmResetHistory(); }
+  const sl = $('tauSlider'), out = $('tauOut');
+  if (sl && Math.abs(+sl.value - BM.tau) > 1e-9) sl.value = String(BM.tau);
+  if (out) out.textContent = BM.tau.toFixed(3);
+}
+function bmTheoryLocked(tau) { return Math.abs(Math.cos(1.0 * tau)) >= 0.9; }
+function bmTauC() { return Math.acos(0.9); }
+
+/* 검증용 — 같은 식을 τ 고정으로 dt 0.01, T 300 적분해 위상차 폭을 잰다 (계산 3 [D] 의 재현) */
+function bmMeasure(tau, T) {
+  const dt = 0.01, h = tau / dt, w1 = 1.9, w2 = 0.1, K = 1.0;
+  const n = Math.round(T / dt);
+  const buf1 = new Float64Array(2048), buf2 = new Float64Array(2048);
+  buf1.fill(0.3); buf2.fill(1.2);
+  let head = 0, th1 = 0.3, th2 = 1.2;
+  const dMin = Math.floor(T * 0.7 / dt);
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const pos = head - h; const i0 = Math.floor(pos), fr = pos - i0;
+    const d1 = buf2[i0 & 2047] + (buf2[(i0 + 1) & 2047] - buf2[i0 & 2047]) * fr;
+    const d2 = buf1[i0 & 2047] + (buf1[(i0 + 1) & 2047] - buf1[i0 & 2047]) * fr;
+    const a1 = th1, a2 = th2;
+    const k1a = w1 + K * Math.sin(d1 - a1), k1b = w2 + K * Math.sin(d2 - a2);
+    const k2a = w1 + K * Math.sin(d1 - (a1 + 0.5 * dt * k1a)), k2b = w2 + K * Math.sin(d2 - (a2 + 0.5 * dt * k1b));
+    const k3a = w1 + K * Math.sin(d1 - (a1 + 0.5 * dt * k2a)), k3b = w2 + K * Math.sin(d2 - (a2 + 0.5 * dt * k2b));
+    const k4a = w1 + K * Math.sin(d1 - (a1 + dt * k3a)), k4b = w2 + K * Math.sin(d2 - (a2 + dt * k3b));
+    th1 = a1 + dt / 6 * (k1a + 2 * k2a + 2 * k3a + k4a);
+    th2 = a2 + dt / 6 * (k1b + 2 * k2b + 2 * k3b + k4b);
+    head = (head + 1) & 2047; buf1[head] = th1; buf2[head] = th2;
+    if (i >= dMin) { const d = th2 - th1; if (d < mn) mn = d; if (d > mx) mx = d; }
+  }
+  return { tau: tau, spread: mx - mn, locked: (mx - mn) < 1.0 };
+}
+/* ═══════════ ACT II · THRESHOLD — 쿠라모토 N = 180, 로렌츠 γ = 0.5, Kc = 2γ = 1.0 ═══════════
+   θ̇ᵢ = ωᵢ + (K/N) Σⱼ sin(θⱼ − θᵢ) = ωᵢ + K r sin(ψ − θᵢ), r e^{iψ} = (1/N) Σ e^{iθⱼ}
+   ωᵢ — |ω| ≤ 30γ = 15 로 자른 로렌츠 분포의 등확률 격자 (P = (2/π) arctan 30 = 0.978787)
+   시간 8 단위/초 · RK4 dt 0.01 · 히스토리 창 60 단위 */
+const TH = {
+  K: 2.0, dt: 0.01, speed: 8.0, N: 180, gamma: 0.5, Kc: 1.0, KcTrunc: 0.9787871951889292,
+  w: null, th: null, th2: null, k1: null, k2: null, k3: null, k4: null,
+  r: 0, psi: 0, zr: 0, zi: 0, t: 0, acc: 0, sampleAcc: 0, hist: null, histN: 0, histI: 0, HISTW: 640,
+  changes: 0, presets: 0, resets: 0, seed: 0x721A11, audioAcc: 0, crosses: 0, above: false, runId: 0,
+};
+
+function thInit() {
+  const N = TH.N, g = TH.gamma, W = 30 * g;
+  TH.w = new Float64Array(N);
+  const P = (2 / PI) * Math.atan(W / g);
+  TH.P = P;
+  for (let i = 0; i < N; i++) {
+    const u = (1 - P) / 2 + P * (i + 0.5) / N;
+    TH.w[i] = g * Math.tan(PI * (u - 0.5));
+  }
+  TH.th = new Float64Array(N); TH.th2 = new Float64Array(N);
+  TH.k1 = new Float64Array(N); TH.k2 = new Float64Array(N); TH.k3 = new Float64Array(N); TH.k4 = new Float64Array(N);
+  TH.hist = new Float32Array(TH.HISTW);
+  thReseed(TH.seed);
+}
+function thReseed(seed) {
+  const rng = makeRng(seed);
+  for (let i = 0; i < TH.N; i++) TH.th[i] = (rng() * 2 - 1) * PI;
+  TH.histN = 0; TH.histI = 0; TH.sampleAcc = 0; TH.t = 0;
+  TH.runId++; TH.resets++;
+  thOrder();
+  thSample();
+}
+function thOrder() {
+  const N = TH.N, a = TH.th; let c = 0, s = 0;
+  for (let i = 0; i < N; i++) { c += Math.cos(a[i]); s += Math.sin(a[i]); }
+  c /= N; s /= N;
+  TH.zr = c; TH.zi = s; TH.r = Math.sqrt(c * c + s * s); TH.psi = Math.atan2(s, c);
+}
+function thDeriv(a, out) {
+  const N = TH.N, w = TH.w, K = TH.K; let c = 0, s = 0;
+  for (let i = 0; i < N; i++) { c += Math.cos(a[i]); s += Math.sin(a[i]); }
+  c /= N; s /= N;
+  for (let i = 0; i < N; i++) out[i] = w[i] + K * (s * Math.cos(a[i]) - c * Math.sin(a[i]));
+}
+function thStep() {
+  const N = TH.N, dt = TH.dt, th = TH.th, a = TH.th2, k1 = TH.k1, k2 = TH.k2, k3 = TH.k3, k4 = TH.k4;
+  thDeriv(th, k1);
+  for (let i = 0; i < N; i++) a[i] = th[i] + 0.5 * dt * k1[i];
+  thDeriv(a, k2);
+  for (let i = 0; i < N; i++) a[i] = th[i] + 0.5 * dt * k2[i];
+  thDeriv(a, k3);
+  for (let i = 0; i < N; i++) a[i] = th[i] + dt * k3[i];
+  thDeriv(a, k4);
+  for (let i = 0; i < N; i++) th[i] += dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  TH.t += dt;
+}
+function thSample() {
+  const r = TH.r;
+  TH.hist[TH.histI] = r; TH.histI = (TH.histI + 1) % TH.HISTW;
+  if (TH.histN < TH.HISTW) TH.histN++;
+}
+function thAnimate(dt) {
+  TH.acc += dt * TH.speed;
+  let steps = 0;
+  while (TH.acc >= TH.dt && steps++ < 60) { TH.acc -= TH.dt; thStep(); TH.sampleAcc += TH.dt; if (TH.sampleAcc >= 0.1 - 1e-9) { TH.sampleAcc -= 0.1; thOrder(); thSample(); } }
+  thOrder();
+  if (AUDIO.isOn()) {
+    TH.audioAcc += dt;
+    if (TH.audioAcc >= 1.15) { TH.audioAcc = 0; AUDIO.thrPulse(TH.r); }
+  }
+}
+function thSetK(v, isPreset) {
+  v = Math.round(clamp(+v, 0.1, 3.0) * 100) / 100;
+  if (!isFinite(v)) return;
+  if (isPreset) TH.presets++;
+  const prev = TH.K; TH.K = v;
+  if (v !== prev) {
+    TH.changes++;
+    const above = v >= 1.0;
+    if (above !== TH.above) {
+      TH.crosses++; TH.above = above;
+      if (AUDIO.isOn()) { if (above) AUDIO.thrCrossUp(); else AUDIO.thrCrossDown(); }
+    }
+    markDirtyReadout();
+  }
+  const sl = $('kSlider'), out = $('kOut');
+  if (sl && Math.abs(+sl.value - TH.K) > 1e-9) sl.value = String(TH.K);
+  if (out) out.textContent = TH.K.toFixed(2);
+}
+function thTheoryR(K) { return K > TH.Kc ? Math.sqrt(1 - TH.Kc / K) : 0; }
+
+/* 검증용 — 쿠라모토 RK4 를 T 만큼 돌려 r 을 잰다 (thInit 의 격자·같은 식) */
+function thMeasure(K, T, seed) {
+  const N = TH.N, dt = 0.01, w = TH.w;
+  const rng = makeRng(seed >>> 0);
+  let th = new Float64Array(N), th2 = new Float64Array(N), k1 = new Float64Array(N), k2 = new Float64Array(N), k3 = new Float64Array(N), k4 = new Float64Array(N);
+  for (let i = 0; i < N; i++) th[i] = (rng() * 2 - 1) * PI;
+  const deriv = function (a, out) {
+    let c = 0, s = 0;
+    for (let i = 0; i < N; i++) { c += Math.cos(a[i]); s += Math.sin(a[i]); }
+    c /= N; s /= N;
+    for (let i = 0; i < N; i++) out[i] = w[i] + K * (s * Math.cos(a[i]) - c * Math.sin(a[i]));
+  };
+  const n = Math.round(T / dt);
+  for (let n0 = 0; n0 < n; n0++) {
+    deriv(th, k1);
+    for (let i = 0; i < N; i++) th2[i] = th[i] + 0.5 * dt * k1[i];
+    deriv(th2, k2);
+    for (let i = 0; i < N; i++) th2[i] = th[i] + 0.5 * dt * k2[i];
+    deriv(th2, k3);
+    for (let i = 0; i < N; i++) th2[i] = th[i] + dt * k3[i];
+    deriv(th2, k4);
+    for (let i = 0; i < N; i++) th[i] += dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  }
+  let c = 0, s = 0;
+  for (let i = 0; i < N; i++) { c += Math.cos(th[i]); s += Math.sin(th[i]); }
+  return Math.sqrt(c * c + s * s) / N;
+}
+/* ═══════════ ACT III · FLASH — 불빛 ═══════════
+   A · PULSE  — 미롤로–스트로가츠 펄스 결합 N = 120. 오목 f(b) = 1 − (1−b)², ε = 0.02 / 선형 f(b) = b, ε = 0.01.
+                x 가 1 에 닿으면 발사: x → 0, 다른 모든 x → min(1, x + ε), 1 에 닿은 이는 연쇄 발사.
+   B · ADAPT  — Pteroptyx malaccae 주기 적응: θ̇ = ω, ω̇ = ε(ω_nat − ω); 자극 순간 ψ = φ − round(φ), ω ← ω − ηψ;
+                ω ∈ [0.85, 1.15] ω_nat. η = 0.05, ε = 0.01. 잠금 범위 T_s/T_nat ∈ [0.90, 1.11]. */
+const NANV = 0 / 0;
+const FL = {
+  scene: 'pulse', kind: 'concave', eps: 0.02, N: 120, speed: 2.0,
+  b: null, fired: null, t: 0, td: 0, frac: 0, pending: 0, acc: 0, events: 0, firings: 0, syncT: null,
+  r: 1, spread: 1, lastFire: -9, flash: 0, hist: null, histN: 0, histI: 0, sampleAcc: 0, nextSample: 0,
+  initIdx: 0, runId: 0, kindSwitches: 0, resets: 0,
+};
+const AD = {
+  ratio: 0.94, Ts: 0.94, w: 1.0, th: 0.5, t: 0, nextStim: 0.47,
+  eta: 0.05, eps: 0.01, dt: 0.001, speed: 1.0, acc: 0,
+  flashes: [], stims: [], psis: [], lastFlash: -9, flash: 0,
+  period: NANV, periodRatio: NANV, phaseDev: NANV, locked: false, psiLast: 0,
+  WIN: 13, ffing: false, resets: 0, changes: 0, ffs: 0, seed: 0x72AD,
+};
+
+/* ───────── A · PULSE ───────── */
+function flF(b) { return FL.kind === 'concave' ? 1 - (1 - b) * (1 - b) : b; }
+function flFinv(x) { return FL.kind === 'concave' ? 1 - Math.sqrt(Math.max(0, 1 - x)) : x; }
+function flInit() {
+  FL.b = new Float64Array(FL.N); FL.fired = new Uint8Array(FL.N);
+  FL.hist = new Float32Array(320); FL.histI = 0; FL.histN = 0;
+  FL.initIdx = 0; flResetPulse(true);
+}
+function flResetPulse(silent) {
+  const src = FL.initIdx === 0 ? DATA.flash.initA : DATA.flash.initB;
+  for (let i = 0; i < FL.N; i++) FL.b[i] = src[i];
+  FL.fired.fill(0);
+  FL.t = 0; FL.td = 0; FL.frac = 0; FL.pending = 0; FL.acc = 0; FL.events = 0; FL.firings = 0; FL.syncT = null;
+  FL.lastFire = -9; FL.flash = 0; FL.sampleAcc = 0; FL.nextSample = 0; FL.histN = 0; FL.histI = 0;
+  flPending();
+  FL.runId++; if (!silent) FL.resets++;
+  flStats(); flSampleHist();
+}
+function flPending() {
+  const N = FL.N, b = FL.b; let m = Infinity;
+  for (let i = 0; i < N; i++) { const d = 1 - b[i]; if (d < m) m = d; }
+  FL.pending = m;
+}
+function flStats() {
+  const N = FL.N, b = FL.b; let mn = Infinity, mx = -Infinity, c = 0, s = 0;
+  for (let i = 0; i < N; i++) {
+    const v = b[i]; if (v < mn) mn = v; if (v > mx) mx = v;
+    const a = TAU * v; c += Math.cos(a); s += Math.sin(a);
+  }
+  FL.spread = mx - mn;
+  FL.r = Math.sqrt(c * c + s * s) / N;
+  if (FL.syncT === null && FL.spread < 1e-6 && FL.t > 0) FL.syncT = FL.t;
+}
+function flSampleHist() {
+  FL.hist[FL.histI] = FL.r; FL.histI = (FL.histI + 1) % FL.hist.length;
+  if (FL.histN < FL.hist.length) FL.histN++;
+}
+/* 다음 발사 사건 하나 — 모든 b 를 pending 만큼 올리고, 1 에 닿은 무리를 발사·연쇄 흡수한다 */
+function flApplyEvent() {
+  const N = FL.N, b = FL.b, eps = FL.eps, fired = FL.fired;
+  const m = FL.pending;
+  FL.t += m;
+  for (let i = 0; i < N; i++) b[i] += m;
+  fired.fill(0);
+  let total = 0, guard = 0;
+  while (guard++ < 200) {
+    let k = 0;
+    for (let i = 0; i < N; i++) if (!fired[i] && b[i] >= 1 - 1e-12) { fired[i] = 1; b[i] = 0; k++; }
+    if (k === 0) break;
+    total += k; FL.firings += k; FL.events++;
+    for (let i = 0; i < N; i++) if (!fired[i]) {
+      let x = flF(b[i]) + eps; if (x > 1) x = 1;
+      b[i] = flFinv(x);
+    }
+  }
+  flPending();
+  if (total > 0) {
+    FL.lastFire = FL.t; FL.flash = 1;
+    if (!FL.suppressAudio && AUDIO.isOn()) AUDIO.fireClick(620 + 260 * (1 - Math.min(1, total / 30)));
+  }
+}
+function flAnimatePulse(dt) {
+  FL.flash = Math.max(0, FL.flash - dt * 5.5);
+  /* 보이는 시계 FL.td 는 매끄럽게 흐르고, 사건은 그 시계가 다음 발사 시각을 지날 때 적용한다 */
+  FL.td += dt * FL.speed;
+  let guard = 0;
+  while (FL.td >= FL.t + FL.pending - 1e-12 && guard++ < 600) flApplyEvent();
+  FL.frac = clamp(FL.td - FL.t, 0, Math.max(0, FL.pending));
+  flStats();
+  if (FL.td >= FL.nextSample) { FL.nextSample = FL.td + 0.25; flSampleHist(); }
+}
+function flSetKind(kind) {
+  if (kind !== 'concave' && kind !== 'linear') return;
+  if (FL.kind === kind) return;
+  FL.kind = kind;
+  FL.eps = kind === 'concave' ? DATA.flash.epsC : DATA.flash.epsL;
+  FL.kindSwitches++;
+  flResetPulse(true);
+  markDirtyReadout();
+}
+
+/* ───────── B · ADAPT ───────── */
+function adStart(th0) {
+  AD.w = 1.0; AD.th = th0; AD.t = 0; AD.nextStim = AD.Ts * 0.5;
+  AD.flashes = []; AD.stims = []; AD.psis = [];
+  AD.lastFlash = -9; AD.flash = 0; AD.acc = 0;
+  adFastForward(DATA.flash.adapt.Tsim);
+  adStats();
+}
+function adInit() {
+  adStart(0.6369616873214543);   /* 계산 4 [B] 와 같은 출발 — 고유 주기 ω = 1, 초기 위상 0.637 (씨앗 0 의 첫 난수) */
+}
+function adReset() {
+  const rng = makeRng((AD.seed + (++AD.resets) * 7919) >>> 0);
+  adStart(rng());
+  markDirtyReadout();
+}
+function adStep() {
+  const dt = AD.dt;
+  AD.w += AD.eps * (1.0 - AD.w) * dt;
+  AD.th += AD.w * dt;
+  if (AD.th >= 1.0) {
+    AD.th -= 1.0; AD.flashes.push(AD.t);
+    AD.lastFlash = AD.t; AD.flash = 1;
+    if (!AD.ffing && AUDIO.isOn()) AUDIO.flyFlash();
+  }
+  if (AD.t >= AD.nextStim - 1e-12) {
+    const phi = AD.th; const psi = phi - Math.round(phi);
+    AD.psis.push({ t: AD.t, v: Math.abs(psi), s: psi });
+    AD.stims.push(AD.t);
+    AD.w -= AD.eta * psi;
+    if (AD.w < 0.85) AD.w = 0.85; if (AD.w > 1.15) AD.w = 1.15;
+    AD.nextStim += AD.Ts;
+    if (!AD.ffing && AUDIO.isOn()) AUDIO.flyStim();
+    AD.psiLast = psi;
+  }
+  AD.t += dt;
+}
+function adTrim() {
+  const cut = AD.t - 40;
+  const trim = function (arr, key) {
+    let k = 0;
+    while (k < arr.length - 1 && (key ? arr[k][key] : arr[k]) < cut) k++;
+    if (k > 0) arr.splice(0, k);
+  };
+  trim(AD.flashes, null); trim(AD.stims, null); trim(AD.psis, 't');
+  if (AD.flashes.length > 90) AD.flashes.splice(0, AD.flashes.length - 90);
+  if (AD.stims.length > 90) AD.stims.splice(0, AD.stims.length - 90);
+  if (AD.psis.length > 90) AD.psis.splice(0, AD.psis.length - 90);
+}
+function adFastForward(T) {
+  AD.ffing = true;
+  const n = Math.round(T / AD.dt);
+  for (let i = 0; i < n; i++) { adStep(); if ((i & 1023) === 0) adTrim(); }
+  adTrim();
+  AD.ffing = false;
+  AD.ffs++;
+  adStats();
+}
+function adStats() {
+  const fl = AD.flashes, ps = AD.psis;
+  if (fl.length >= 16) {
+    const L = fl.length; let s = 0;
+    for (let i = L - 14; i < L; i++) s += fl[i] - fl[i - 1];
+    AD.period = s / 14;
+    AD.periodRatio = AD.period / AD.Ts;
+  } else if (fl.length >= 3) {
+    const L = fl.length; let s = 0;
+    for (let i = 1; i < L; i++) s += fl[i] - fl[i - 1];
+    AD.period = s / (L - 1); AD.periodRatio = AD.period / AD.Ts;
+  } else { AD.period = NANV; AD.periodRatio = NANV; }
+  if (ps.length >= 1) {
+    const L = ps.length, from = Math.max(0, L - 20); let s = 0;
+    for (let i = from; i < L; i++) s += ps[i].v;
+    AD.phaseDev = s / (L - from);
+  } else AD.phaseDev = NANV;
+  AD.locked = isFinite(AD.period) && isFinite(AD.phaseDev) && Math.abs(AD.period - AD.Ts) / AD.Ts < 0.01 && AD.phaseDev < 0.05;
+}
+function adAnimate(dt) {
+  AD.flash = Math.max(0, AD.flash - dt / 0.62);
+  AD.acc += dt * AD.speed;
+  let guard = 0;
+  while (AD.acc >= AD.dt && guard++ < 200) { AD.acc -= AD.dt; adStep(); }
+  if ((AD.frameTick = ((AD.frameTick || 0) + 1) % 30) === 0) { adTrim(); adStats(); }
+}
+function adSetRatio(v, isPreset) {
+  v = Math.round(clamp(+v, 0.85, 1.15) * 1000) / 1000;
+  if (!isFinite(v)) return;
+  if (v !== AD.ratio) {
+    AD.ratio = v; AD.Ts = v; AD.changes++;
+    adStart(0.6369616873214543);   /* 계산 4 [B] 와 같은 조건 — 매 비율을 고유 주기 ω = 1 에서 시작해 400 단위 돌린다 */
+    markDirtyReadout();
+  }
+  const sl = $('tsSlider'), out = $('tsOut');
+  if (sl && Math.abs(+sl.value - AD.ratio) > 1e-9) sl.value = String(AD.ratio);
+  if (out) out.textContent = AD.ratio.toFixed(3);
+  if (isPreset) AD.presets = (AD.presets || 0) + 1;
+}
+
+/* 검증용 — 계산 4 [B] 와 같은 모형을 독립적으로 한 번 돌린다 */
+function adFlyModel(ratio, Tsim, dt, seed) {
+  dt = dt || 0.001; Tsim = Tsim || 400; seed = seed || 0;
+  const rng = makeRng(seed >>> 0);
+  let w = 1.0, th = seed === 0 ? 0.6369616873214543 : rng(), t = 0, nextStim = ratio * 0.5;
+  const flashes = [], psis = [];
+  const n = Math.round(Tsim / dt);
+  for (let i = 0; i < n; i++) {
+    w += 0.01 * (1.0 - w) * dt;
+    th += w * dt;
+    if (th >= 1.0) { th -= 1.0; flashes.push(t); }
+    if (t >= nextStim - 1e-12) {
+      const phi = th; const psi = phi - Math.round(phi); psis.push(psi);
+      w -= 0.05 * psi;
+      if (w < 0.85) w = 0.85; if (w > 1.15) w = 1.15;
+      nextStim += ratio;
+    }
+    t += dt;
+  }
+  const L = flashes.length; let per = NANV;
+  if (L > 16) { let s = 0; for (let i = L - 14; i < L; i++) s += flashes[i] - flashes[i - 1]; per = s / 14; }
+  let ph = NANV;
+  if (psis.length >= 20) { let s = 0; for (let i = psis.length - 20; i < psis.length; i++) s += Math.abs(psis[i]); ph = s / 20; }
+  const locked = isFinite(per) && isFinite(ph) && Math.abs(per - ratio) / ratio < 0.01 && ph < 0.05;
+  return { ratio: ratio, period: per, periodRatio: per, phaseDev: ph, w: w, locked: locked };
+}
+/* ═══════════ ACT IV · HALF RING — 아브람스–스트로가츠 고리 N = 256, A = 0.995 ═══════════
+   ∂φ/∂t = ω − ∫ G(x − x') sin[φ(x,t) − φ(x',t) + α] dx',  G(x) = (1/2π)(1 + A cos x),  α = π/2 − β, ω = 0.
+   코사인 커널이라 합 세 개로 정확히: W(x_j) = Z + (A/2)(e^{ix_j} Z₁ + e^{−ix_j} Z₂),
+   Z = mean e^{iθ}, Z₁ = mean e^{i(θ−x)}, Z₂ = mean e^{i(θ+x)};  θ̇_j = −Im(e^{i(θ_j+α)} conj(W_j)).
+   R(x) = |W(x)|, Θ(x) = arg W(x). 시간 14 단위/초 · RK4 dt 0.025 · 지수평균 창 25 단위 */
+const RG = {
+  beta: 0.18, A: 0.995, N: 256, dt: 0.025, speed: 14.0, twin: 25,
+  th: null, th2: null, k1: null, k2: null, k3: null, k4: null, dd: null,
+  cx: null, sx: null, WR: null, WI: null, Rbar: null, Obar: null, binst: null,
+  al: PI / 2 - 0.18, ca: 0, sa: 0,
+  rMin: 0, rMax: 0, flat: 0, lockedFrac: 0, rGlob: 0, state: 'chimera',
+  t: 0, acc: 0, changes: 0, presets: 0, resets: 0, seedIdx: 0, betaSwitches: 0,
+  audioAcc: 0, runId: 0,
+};
+function rgInit() {
+  const N = RG.N;
+  RG.cx = new Float64Array(N); RG.sx = new Float64Array(N);
+  for (let j = 0; j < N; j++) { const x = TAU * j / N; RG.cx[j] = Math.cos(x); RG.sx[j] = Math.sin(x); }
+  RG.th = new Float64Array(N); RG.th2 = new Float64Array(N);
+  RG.k1 = new Float64Array(N); RG.k2 = new Float64Array(N); RG.k3 = new Float64Array(N); RG.k4 = new Float64Array(N);
+  RG.dd = new Float64Array(N); RG.WR = new Float64Array(N); RG.WI = new Float64Array(N);
+  RG.Rbar = new Float64Array(N); RG.Obar = new Float64Array(N); RG.binst = new Int16Array(220);
+  RG.seedIdx = 0;
+  rgLoadState(DATA.ring.initConverged);
+  RG.t = 80; RG.runId++;
+  rgStats();
+}
+function rgLoadState(arr) {
+  const N = RG.N;
+  for (let j = 0; j < N; j++) RG.th[j] = arr[j];
+  RG.al = PI / 2 - RG.beta; RG.ca = Math.cos(RG.al); RG.sa = Math.sin(RG.al);
+  rgDeriv(RG.th, RG.dd, true);
+  for (let j = 0; j < N; j++) { RG.Rbar[j] = Math.sqrt(RG.WR[j] * RG.WR[j] + RG.WI[j] * RG.WI[j]); RG.Obar[j] = RG.dd[j]; }
+}
+function rgDeriv(a, out, storeW) {
+  const N = RG.N, cx = RG.cx, sx = RG.sx, A = RG.A, ca = RG.ca, sa = RG.sa;
+  let Zr = 0, Zi = 0, Z1r = 0, Z1i = 0, Z2r = 0, Z2i = 0;
+  for (let j = 0; j < N; j++) {
+    const c = Math.cos(a[j]), s = Math.sin(a[j]);
+    Zr += c; Zi += s;
+    Z1r += c * cx[j] + s * sx[j]; Z1i += s * cx[j] - c * sx[j];
+    Z2r += c * cx[j] - s * sx[j]; Z2i += s * cx[j] + c * sx[j];
+  }
+  const h = 0.5 * A; Zr /= N; Zi /= N; Z1r /= N; Z1i /= N; Z2r /= N; Z2i /= N;
+  for (let j = 0; j < N; j++) {
+    const c = Math.cos(a[j]), s = Math.sin(a[j]);
+    const Wr = Zr + h * ((cx[j] * Z1r - sx[j] * Z1i) + (cx[j] * Z2r + sx[j] * Z2i));
+    const Wi = Zi + h * ((sx[j] * Z1r + cx[j] * Z1i) + (cx[j] * Z2i - sx[j] * Z2r));
+    if (storeW) { RG.WR[j] = Wr; RG.WI[j] = Wi; }
+    out[j] = -(s * ca + c * sa) * Wr + (c * ca - s * sa) * Wi;
+  }
+}
+function rgStep() {
+  const N = RG.N, dt = RG.dt, th = RG.th, a = RG.th2, k1 = RG.k1, k2 = RG.k2, k3 = RG.k3, k4 = RG.k4;
+  rgDeriv(th, k1, false);
+  for (let j = 0; j < N; j++) a[j] = th[j] + 0.5 * dt * k1[j];
+  rgDeriv(a, k2, false);
+  for (let j = 0; j < N; j++) a[j] = th[j] + 0.5 * dt * k2[j];
+  rgDeriv(a, k3, false);
+  for (let j = 0; j < N; j++) a[j] = th[j] + dt * k3[j];
+  rgDeriv(a, k4, false);
+  for (let j = 0; j < N; j++) th[j] += dt / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);
+  RG.t += dt;
+  rgDeriv(th, RG.dd, true);
+  const be = dt / RG.twin, Rb = RG.Rbar, Ob = RG.Obar;
+  for (let j = 0; j < N; j++) {
+    const R = Math.sqrt(RG.WR[j] * RG.WR[j] + RG.WI[j] * RG.WI[j]);
+    Rb[j] += (R - Rb[j]) * be;
+    Ob[j] += (RG.dd[j] - Ob[j]) * be;
+  }
+}
+function rgStats() {
+  const N = RG.N, Rb = RG.Rbar, Ob = RG.Obar;
+  let mn = Infinity, mx = -Infinity, c = 0, s = 0;
+  for (let j = 0; j < N; j++) {
+    const v = Rb[j]; if (v < mn) mn = v; if (v > mx) mx = v;
+    c += Math.cos(RG.th[j]); s += Math.sin(RG.th[j]);
+  }
+  RG.rMin = mn; RG.rMax = mx; RG.rGlob = Math.sqrt(c * c + s * s) / N;
+  // Ω 최빈 구간 (폭 0.01, −1.6 … 0.6)
+  const bin = RG.binst; bin.fill(0);
+  for (let j = 0; j < N; j++) {
+    let b = Math.floor((Ob[j] + 1.6) / 0.01);
+    if (b < 0) b = 0; if (b > 219) b = 219;
+    bin[b]++;
+  }
+  let bi = 0, bv = -1;
+  for (let b = 0; b < 220; b++) if (bin[b] > bv) { bv = bin[b]; bi = b; }
+  RG.flat = -1.6 + (bi + 0.5) * 0.01;
+  let lf = 0;
+  for (let j = 0; j < N; j++) if (Math.abs(Ob[j] - RG.flat) < 0.01) lf++;
+  RG.lockedFrac = lf / N;
+  if (RG.rMin > 0.985 || RG.rGlob > 0.9995) RG.state = 'sync';
+  else if (RG.rMax - RG.rMin > 0.10) RG.state = 'chimera';
+  else RG.state = 'transient';
+}
+function rgAnimate(dt) {
+  RG.acc += dt * RG.speed;
+  let guard = 0;
+  while (RG.acc >= RG.dt && guard++ < 40) { RG.acc -= RG.dt; rgStep(); }
+  rgStats();
+  if (AUDIO.isOn()) {
+    RG.audioAcc += dt;
+    if (RG.audioAcc >= 1.05) { RG.audioAcc = 0; AUDIO.ringPulse(RG.state === 'sync'); }
+  }
+}
+function rgSetBeta(v, isPreset) {
+  v = Math.round(clamp(+v, 0.05, 0.35) * 1000) / 1000;
+  if (!isFinite(v)) return;
+  if (isPreset) RG.presets++;
+  if (v !== RG.beta) {
+    RG.beta = v; RG.al = PI / 2 - v; RG.ca = Math.cos(RG.al); RG.sa = Math.sin(RG.al);
+    RG.changes++; RG.betaSwitches++;
+    markDirtyReadout();
+  }
+  const sl = $('betaSlider'), out = $('betaOut');
+  if (sl && Math.abs(+sl.value - RG.beta) > 1e-9) sl.value = String(RG.beta);
+  if (out) out.textContent = RG.beta.toFixed(3);
+}
+function rgReset(seedIdx) {
+  if (seedIdx == null) seedIdx = RG.seedIdx + 1;
+  RG.seedIdx = seedIdx % 3;
+  rgLoadState(DATA.ring.initRand[RG.seedIdx]);
+  RG.t = 0; RG.resets++; RG.runId++;
+  rgStats();
+  markDirtyReadout();
+}
+/* 해석 R(x) — R(x)² = c² + 2 c a_r cos x + |a|² cos²x (계산 2 [2]) */
+function rgAnalyticR(x) {
+  const d = DATA.ring, c = d.c, ar = d.a_re, ai = d.a_im;
+  const cs = Math.cos(x);
+  return Math.sqrt(c * c + 2 * c * ar * cs + (ar * ar + ai * ai) * cs * cs);
+}
+/* 검증용 — 현재 세팅에서 T 만큼 RK4 로 돌려 Rbar/Obar 통계를 잰다 */
+function rgMeasure(beta, initArr, T, twin, warm) {
+  const N = 256, A = 0.995, dt = 0.025, al = PI / 2 - beta, ca = Math.cos(al), sa = Math.sin(al);
+  const cx = new Float64Array(N), sx = new Float64Array(N);
+  for (let j = 0; j < N; j++) { const x = TAU * j / N; cx[j] = Math.cos(x); sx[j] = Math.sin(x); }
+  let th = new Float64Array(N), th2 = new Float64Array(N), k1 = new Float64Array(N), k2 = new Float64Array(N), k3 = new Float64Array(N), k4 = new Float64Array(N), dd = new Float64Array(N), WR = new Float64Array(N), WI = new Float64Array(N);
+  for (let j = 0; j < N; j++) th[j] = initArr[j];
+  const deriv = function (a, out, store) {
+    let Zr = 0, Zi = 0, Z1r = 0, Z1i = 0, Z2r = 0, Z2i = 0;
+    for (let j = 0; j < N; j++) { const c = Math.cos(a[j]), s = Math.sin(a[j]); Zr += c; Zi += s; Z1r += c * cx[j] + s * sx[j]; Z1i += s * cx[j] - c * sx[j]; Z2r += c * cx[j] - s * sx[j]; Z2i += s * cx[j] + c * sx[j]; }
+    const h = 0.5 * A; Zr /= N; Zi /= N; Z1r /= N; Z1i /= N; Z2r /= N; Z2i /= N;
+    for (let j = 0; j < N; j++) {
+      const c = Math.cos(a[j]), s = Math.sin(a[j]);
+      const Wr = Zr + h * ((cx[j] * Z1r - sx[j] * Z1i) + (cx[j] * Z2r + sx[j] * Z2i));
+      const Wi = Zi + h * ((sx[j] * Z1r + cx[j] * Z1i) + (cx[j] * Z2i - sx[j] * Z2r));
+      if (store) { WR[j] = Wr; WI[j] = Wi; }
+      out[j] = -(s * ca + c * sa) * Wr + (c * ca - s * sa) * Wi;
+    }
+  };
+  deriv(th, dd, true);
+  if (warm) {   /* 워밍업 — 지수평균 없이 먼저 돌린 뒤 그 시점의 순간값으로 평균을 새로 시작한다 */
+    const nw = Math.round(warm / dt);
+    for (let n0 = 0; n0 < nw; n0++) {
+      deriv(th, k1, false);
+      for (let j = 0; j < N; j++) th2[j] = th[j] + 0.5 * dt * k1[j];
+      deriv(th2, k2, false);
+      for (let j = 0; j < N; j++) th2[j] = th[j] + 0.5 * dt * k2[j];
+      deriv(th2, k3, false);
+      for (let j = 0; j < N; j++) th2[j] = th[j] + dt * k3[j];
+      deriv(th2, k4, false);
+      for (let j = 0; j < N; j++) th[j] += dt / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);
+    }
+    deriv(th, dd, true);
+  }
+  const Rb = new Float64Array(N), Ob = new Float64Array(N);
+  for (let j = 0; j < N; j++) { Rb[j] = Math.sqrt(WR[j] * WR[j] + WI[j] * WI[j]); Ob[j] = dd[j]; }
+  const be = dt / (twin || 25);
+  const n = Math.round(T / dt);
+  for (let n0 = 0; n0 < n; n0++) {
+    deriv(th, k1, false);
+    for (let j = 0; j < N; j++) th2[j] = th[j] + 0.5 * dt * k1[j];
+    deriv(th2, k2, false);
+    for (let j = 0; j < N; j++) th2[j] = th[j] + 0.5 * dt * k2[j];
+    deriv(th2, k3, false);
+    for (let j = 0; j < N; j++) th2[j] = th[j] + dt * k3[j];
+    deriv(th2, k4, false);
+    for (let j = 0; j < N; j++) th[j] += dt / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);
+    deriv(th, dd, true);
+    for (let j = 0; j < N; j++) {
+      const R = Math.sqrt(WR[j] * WR[j] + WI[j] * WI[j]);
+      Rb[j] += (R - Rb[j]) * be; Ob[j] += (dd[j] - Ob[j]) * be;
+    }
+  }
+  let mn = Infinity, mx = -Infinity;
+  for (let j = 0; j < N; j++) { if (Rb[j] < mn) mn = Rb[j]; if (Rb[j] > mx) mx = Rb[j]; }
+  const hist = new Int16Array(220);
+  for (let j = 0; j < N; j++) { let b = Math.floor((Ob[j] + 1.6) / 0.01); if (b < 0) b = 0; if (b > 219) b = 219; hist[b]++; }
+  let bi = 0, bv = -1; for (let b = 0; b < 220; b++) if (hist[b] > bv) { bv = hist[b]; bi = b; }
+  const flat = -1.6 + (bi + 0.5) * 0.01;
+  let lf = 0; for (let j = 0; j < N; j++) if (Math.abs(Ob[j] - flat) < 0.01) lf++;
+  let c = 0, s = 0; for (let j = 0; j < N; j++) { c += Math.cos(th[j]); s += Math.sin(th[j]); }
+  return { rMin: mn, rMax: mx, flat: flat, locked: lf / N, rGlob: Math.sqrt(c * c + s * s) / N };
+}
+/* ═══════════ 그리기 — 네 막 (논리 무대 520 × 760) ═══════════ */
+
+/* ───────── ACT I · BEAM ───────── */
+function drawBeam(g) {
+  actHead(g, 'ACT I · BEAM — 빔', 'TWO CLOCKS · DELAY τ', 'LISTEN TOO LATE, AND THE BEAT SLIPS.');
+  const cx = 260, cy = 232, R = 138;
+  txt(g, 'NEEDLE 1 · θ₁  (ω₁ 1.9)', 64, 72, '500 7.4px ' + MONO, IVY_A(.7), 'left', '0.6px');
+  txt(g, 'NEEDLE 2 · θ₂  (ω₂ 0.1)', 456, 72, '500 7.4px ' + MONO, BRZ_A(.85), 'right', '0.6px');
+  ring(g, cx, cy, R, INK_A(.46), 1.1);
+  ring(g, cx, cy, R - 12, INK_A(.09), 1);
+  for (let i = 0; i < 48; i++) {
+    const a = i / 48 * TAU, major = (i % 4) === 0;
+    const r0 = R - (major ? 9 : 5);
+    line(g, cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, cx + Math.cos(a) * R, cy + Math.sin(a) * R, INK_A(major ? .36 : .15), 1);
+  }
+  const card = [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [3 * PI / 2, '3π/2']];
+  for (let i = 0; i < 4; i++) {
+    const a = -card[i][0], rr = R + 17;
+    txt(g, card[i][1], cx + Math.cos(a) * rr, cy + Math.sin(a) * rr + 2.4, '500 6.6px ' + MONO, INK_A(.36), 'center');
+  }
+  /* 위상차 호 — θ₂ − θ₁ (감은 값) */
+  const a1 = -BM.th1, d = BM.deltaW, rArc = R - 30;
+  if (Math.abs(d) > 0.002) {
+    g.beginPath(); g.arc(cx, cy, rArc, a1, a1 - d, d > 0);
+    g.strokeStyle = BRZ_A(.78); g.lineWidth = 1.5; g.stroke();
+    for (let k = 0; k < 2; k++) {
+      const a = k === 0 ? a1 : a1 - d;
+      line(g, cx + Math.cos(a) * (rArc - 5), cy + Math.sin(a) * (rArc - 5), cx + Math.cos(a) * (rArc + 5), cy + Math.sin(a) * (rArc + 5), BRZ_A(.6), 1);
+    }
+  }
+  /* 두 바늘 */
+  const n1x = cx + Math.cos(-BM.th1) * (R - 6), n1y = cy + Math.sin(-BM.th1) * (R - 6);
+  const n2x = cx + Math.cos(-BM.th2) * (R - 6), n2y = cy + Math.sin(-BM.th2) * (R - 6);
+  line(g, cx, cy, n1x, n1y, IVY_A(.95), 2.4); dot(g, n1x, n1y, 3.3, IVORY);
+  line(g, cx, cy, n2x, n2y, BRZ_A(.97), 2.4); dot(g, n2x, n2y, 3.3, BRONZE);
+  ring(g, cx, cy, 6, INK_A(.42), 1); dot(g, cx, cy, 2.0, INK_A(.6));
+
+  /* 상태 */
+  const locked = BM.state === 'lock';
+  txt(g, locked ? 'LOCKED' : 'SLIPPING', 60, 408, '400 22px ' + MONO, locked ? BRONZE : IVORY, 'left', '1.2px');
+  txt(g, locked ? '잠김 — 위상차가 한 값에 머문 채 두 바늘이 함께 돈다' : '풀림 — 두 바늘이 서로를 앞지르며 어긋난다', 60, 426, '500 9.2px ' + SANS, INK_A(.55), 'left');
+  txt(g, 'τ = ' + BM.tau.toFixed(3), 460, 408, '400 14px ' + MONO, INK_A(.92), 'right', '0.4px');
+  txt(g, 'δ = ' + (BM.deltaW * 180 / PI).toFixed(1) + '°  ·  폭 ' + BM.span.toFixed(2) + ' rad', 460, 426, '500 8.6px ' + MONO, INK_A(.55), 'right', '0.2px');
+
+  /* δ(t) 띠 — 최근 20 단위 */
+  const sx0 = 60, sx1 = 460, sy0 = 454, sy1 = 598, mid = (sy0 + sy1) / 2, amp = (sy1 - sy0) / 2 - 10;
+  g.strokeStyle = INK_A(.12); g.lineWidth = 1; g.strokeRect(sx0 + .5, sy0 + .5, sx1 - sx0 - 1, sy1 - sy0 - 1);
+  dash(g, sx0, mid, sx1, mid, INK_A(.14), 1, [3, 4]);
+  dash(g, sx0, mid - amp, sx1, mid - amp, INK_A(.07), 1, [2, 5]);
+  dash(g, sx0, mid + amp, sx1, mid + amp, INK_A(.07), 1, [2, 5]);
+  txt(g, '+π', sx0 - 6, mid - amp + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, '0', sx0 - 6, mid + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, '−π', sx0 - 6, mid + amp + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, 'δ(t) = θ₂ − θ₁ (mod 2π) · 최근 20 단위', 60, 447, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.4px');
+  const n = BM.n, NS = BM.NS, dxs = (sx1 - sx0) / (NS - 1);
+  if (n > 1) {
+    g.beginPath();
+    for (let k = 0; k < n; k++) {
+      const idx = (BM.ri - 1 - k + BM.RW * 4) % BM.RW;   /* k=0 이 가장 오래된 표본 */
+      const x = sx1 - k * dxs, y = mid - (BM.wrp[idx] / PI) * amp;
+      if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.strokeStyle = IVY_A(.85); g.lineWidth = 1.2; g.lineJoin = 'round'; g.stroke();
+    dot(g, sx1, mid - (BM.deltaW / PI) * amp, 2.4, locked ? BRONZE : IVORY);
+  }
+
+  /* τ 눈금 — 잠김 구역과 τ_c */
+  const ty = 648, tx = function (v) { return 60 + v / 2 * 400; };
+  const txc = tx(bmTauC());
+  g.fillStyle = BRZ_A(.09); g.fillRect(60, 634, txc - 60, 26);
+  dash(g, txc, 630, txc, 662, BRZ_A(.55), 1, [2.5, 3]);
+  txt(g, 'LOCKED', 66, 651, '500 7px ' + MONO, BRZ_A(.8), 'left', '1.2px');
+  txt(g, 'SLIPPING', 460, 651, '500 7px ' + MONO, INK_A(.4), 'right', '1.2px');
+  line(g, 60, ty, 460, ty, INK_A(.28), 1);
+  for (let i = 0; i <= 20; i++) {
+    const v = i * 0.1, x = tx(v), major = (i % 5) === 0;
+    line(g, x, ty - (major ? 6 : 3), x, ty, INK_A(major ? .4 : .22), 1);
+    if (major) txt(g, v === 0 ? '0' : v.toFixed(1), x, ty + 26, '500 6.8px ' + MONO, INK_A(.4), 'center');
+  }
+  tri(g, txc, 634, 4.2, 8, true, BRZ_A(.95));
+  txt(g, 'τ_c = 0.4510', Math.min(txc + 6, 400), ty + 40, '500 7px ' + MONO, BRZ_A(.9), 'left', '0.4px');
+  const mx = tx(BM.tau);
+  line(g, mx, 630, mx, 660, IVY_A(.9), 1.4);
+  tri(g, mx, 630, 4.4, 7.5, true, IVY_A(.95));
+  txt(g, 'τ 슬라이더 · 아래 눈금을 눌러도 움직인다', 60, 714, '500 7.4px ' + MONO, INK_A(.34), 'left', '0.2px');
+}
+
+/* ───────── ACT II · THRESHOLD ───────── */
+function drawThreshold(g) {
+  actHead(g, 'ACT II · THRESHOLD — 문턱', 'KURAMOTO · N = 180 · γ = 0.5 · Kc = 2γ', 'BELOW 2γ, NOTHING. ABOVE, SUDDENLY ONE.');
+  const cx = 260, cy = 224, R = 128;
+  ring(g, cx, cy, R, INK_A(.42), 1.1);
+  ring(g, cx, cy, R - 10, INK_A(.07), 1);
+  if (TH.K > TH.Kc) {
+    const rr = R * thTheoryR(TH.K);
+    g.save(); g.setLineDash([3.5, 3.5]); g.beginPath(); g.arc(cx, cy, rr, 0, TAU); g.strokeStyle = BRZ_A(.55); g.lineWidth = 1; g.stroke(); g.restore();
+    txt(g, '√(1 − 1/K) = ' + thTheoryR(TH.K).toFixed(4), cx + Math.SQRT1_2 * rr + 6, cy - Math.SQRT1_2 * rr + 12, '500 7px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  }
+  const N = TH.N, th = TH.th;
+  for (let i = 0; i < N; i++) {
+    const a = -th[i];
+    dot(g, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 2.0, IVY_A(.84));
+  }
+  const ar = TH.r * R, apsi = -TH.psi;
+  const ax = cx + Math.cos(apsi) * ar, ay = cy + Math.sin(apsi) * ar;
+  line(g, cx, cy, ax, ay, BRZ_A(.96), 2.0);
+  dot(g, ax, ay, 3.4, BRONZE);
+  if (TH.r > 0.04) {
+    const ang = Math.atan2(ay - cy, ax - cx);
+    g.beginPath(); g.moveTo(ax, ay);
+    g.lineTo(ax - 9 * Math.cos(ang - 0.4), ay - 9 * Math.sin(ang - 0.4));
+    g.lineTo(ax - 9 * Math.cos(ang + 0.4), ay - 9 * Math.sin(ang + 0.4));
+    g.closePath(); g.fillStyle = BRZ_A(.95); g.fill();
+  }
+  ring(g, cx, cy, 5.5, INK_A(.4), 1); dot(g, cx, cy, 1.8, INK_A(.6));
+  txt(g, 'r = ' + TH.r.toFixed(4), 60, 398, '400 20px ' + MONO, BRZ_A(.98), 'left', '0.5px');
+  txt(g, TH.K < TH.Kc ? '문턱 아래 — 아무것도' : (TH.K <= TH.Kc + 0.005 ? '문턱 위 — 임계' : '문턱 위 — 하나의 무리'), 60, 418, '500 9.2px ' + SANS, INK_A(.55), 'left');
+  txt(g, 'K = ' + TH.K.toFixed(2), 460, 398, '400 20px ' + MONO, INK_A(.95), 'right', '0.5px');
+  txt(g, TH.K > TH.Kc ? '이론 √(1 − 1/K) = ' + thTheoryR(TH.K).toFixed(4) : '이론 — 문턱 아래', 460, 418, '500 8.6px ' + MONO, INK_A(.55), 'right', '0.2px');
+
+  /* K 눈금 */
+  const ty = 478, tx = function (v) { return 60 + (v - 0.1) / 2.9 * 400; };
+  const xc = tx(1.0);
+  g.fillStyle = SLT_A(.16); g.fillRect(60, 470, xc - 60, 16);
+  g.fillStyle = BRZ_A(.07); g.fillRect(xc, 470, 460 - xc, 16);
+  txt(g, 'NOTHING', (60 + xc) / 2, 481, '500 6.4px ' + MONO, INK_A(.38), 'center', '1.2px');
+  txt(g, 'ONE', (xc + 460) / 2, 481, '500 6.4px ' + MONO, BRZ_A(.62), 'center', '1.4px');
+  line(g, 60, ty, 460, ty, INK_A(.28), 1);
+  for (let i = 0; i <= 29; i++) {
+    const v = 0.1 + i * 0.1, x = tx(v), major = (i % 5) === 4 || i === 0;
+    line(g, x, ty, x, ty + (major ? 6 : 3), INK_A(major ? .4 : .22), 1);
+  }
+  const tk = [0.1, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0];
+  for (let i = 0; i < tk.length; i++) txt(g, tk[i] === 1 ? '1.0' : tk[i].toFixed(1), tx(tk[i]), ty + 18, '500 6.8px ' + MONO, tk[i] === 1 ? BRZ_A(.95) : INK_A(.4), 'center');
+  tri(g, xc, 470, 4.4, 8, true, BRZ_A(.95));
+  txt(g, 'Kc = 2γ = 1.0', xc + 6, 466, '500 7.2px ' + MONO, BRZ_A(.92), 'left', '0.3px');
+  const mx = tx(TH.K);
+  line(g, mx, 466, mx, 490, IVY_A(.9), 1.4);
+  tri(g, mx, 466, 4.4, 7.5, true, IVY_A(.95));
+
+  /* r(t) 그래프 — 최근 60 단위 */
+  const gx0 = 60, gx1 = 460, gy0 = 536, gy1 = 696, y0 = gy1 - 12, y1 = gy0 + 12;   /* r=0 → y0, r=1 → y1 */
+  const ry = function (v) { return y0 - v * (y0 - y1); };
+  g.strokeStyle = INK_A(.1); g.lineWidth = 1; g.strokeRect(gx0 + .5, gy0 + .5, gx1 - gx0 - 1, gy1 - gy0 - 1);
+  for (let k = 0; k <= 4; k++) { const v = k * 0.25; dash(g, gx0, ry(v), gx1, ry(v), INK_A(k === 0 ? .18 : .07), 1, [2, 4]); }
+  txt(g, '1.0', gx0 - 6, ry(1) + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, '0.5', gx0 - 6, ry(0.5) + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, '0', gx0 - 6, ry(0) + 2.4, '500 6.4px ' + MONO, INK_A(.36), 'right');
+  txt(g, 'r(t) — 최근 60 단위 · 시간 8 단위/초', 60, 528, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.4px');
+  if (TH.K > TH.Kc) {
+    const yr = ry(thTheoryR(TH.K));
+    dash(g, gx0, yr, gx1, yr, BRZ_A(.6), 1.1, [4, 3]);
+    txt(g, 'r∞ = √(1 − 1/K) = ' + thTheoryR(TH.K).toFixed(4), gx1 - 4, yr - 5, '500 6.8px ' + MONO, BRZ_A(.9), 'right', '0.2px');
+  }
+  const hn = TH.histN, HW = TH.HISTW, dxh = (gx1 - gx0) / (HW - 1);
+  if (hn > 1) {
+    g.beginPath();
+    for (let k = 0; k < hn; k++) {
+      const idx = (TH.histI - 1 - k + HW * 4) % HW;
+      const x = gx1 - k * dxh, y = ry(TH.hist[idx]);
+      if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.strokeStyle = IVY_A(.88); g.lineWidth = 1.25; g.lineJoin = 'round'; g.stroke();
+    dot(g, gx1, ry(TH.hist[(TH.histI - 1 + HW) % HW]), 2.4, BRONZE);
+  }
+}
+
+/* ───────── ACT III · FLASH — A · PULSE ───────── */
+function drawFlashPulse(g) {
+  actHead(g, 'ACT III · FLASH — 불빛', 'MIROLLO–STROGATZ · N = 120 · ε = ' + FL.eps.toFixed(2), 'ONE PULSE AT A TIME, THE MANY BECOME ONE.');
+  const GX = 100, GY0 = 630, GY1 = 120, GW = 330, GH = GY0 - GY1;
+  const bx = function (b) { return GX + b * GW; }, fy = function (x) { return GY0 - x * GH; };
+  line(g, GX, GY1, GX, GY0, INK_A(.24), 1);
+  line(g, GX, GY0, GX + GW, GY0, INK_A(.24), 1);
+  for (let k = 1; k <= 3; k++) {
+    const b = k * 0.25;
+    dash(g, bx(b), GY1, bx(b), GY0, INK_A(.06), 1, [2, 4]);
+    dash(g, GX, fy(b), GX + GW, fy(b), INK_A(.06), 1, [2, 4]);
+    txt(g, b.toFixed(2), bx(b), GY0 + 17, '500 6.4px ' + MONO, INK_A(.34), 'center');
+    txt(g, b.toFixed(2), GX - 7, fy(b) + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  }
+  txt(g, '0', GX - 7, GY0 + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  txt(g, '1', GX - 7, GY1 + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  txt(g, '0', GX, GY0 + 17, '500 6.4px ' + MONO, INK_A(.34), 'center');
+  txt(g, '1', GX + GW, GY0 + 17, '500 6.4px ' + MONO, INK_A(.34), 'center');
+  dash(g, GX, GY1, GX + GW, GY1, BRZ_A(.55), 1.1, [4, 3]);
+  txt(g, 'x = 1 — 문턱', GX + 2, GY1 - 8, '500 7.6px ' + MONO, BRZ_A(.9), 'left', '0.4px');
+  txt(g, 'b →', GX + GW + 8, GY0 + 4, '500 8px ' + MONO, INK_A(.44), 'left');
+  /* 상승 곡선 */
+  g.beginPath();
+  for (let k = 0; k <= 90; k++) { const b = k / 90, x = flF(b); const px = bx(b), py = fy(x); if (k === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+  g.strokeStyle = SIL_A(.78); g.lineWidth = 1.3; g.lineJoin = 'round'; g.stroke();
+  txt(g, FL.kind === 'concave' ? 'x = 1 − (1 − b)²' : 'x = b', GX + GW - 4, GY0 - 12, '500 8.6px ' + MONO, INK_A(.58), 'right', '0.2px');
+  /* 번쩍임 */
+  if (FL.flash > 0) {
+    const f = clamp(FL.flash, 0, 1);
+    g.fillStyle = BRZ_A(.055 * f); g.fillRect(GX, GY1, GW, GH);
+    const fx = GX + GW, fy1 = GY1;
+    const gr = g.createRadialGradient(fx, fy1, 0, fx, fy1, 80);
+    gr.addColorStop(0, BRZ_A(.42 * f)); gr.addColorStop(1, 'rgba(198,157,107,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(fx, fy1, 80, 0, TAU); g.fill();
+    ring(g, fx, fy1, 10 + (1 - f) * 70, BRZ_A(.34 * f), 1.2);
+  }
+  /* 반딧불 120 마리 — 보이는 시계 FL.frac 만큼 함께 올라가 있다 */
+  let mcx = 0, mcy = 0;
+  for (let i = 0; i < FL.N; i++) {
+    const b = Math.min(0.9999, FL.b[i] + FL.frac), px = bx(b), py = fy(flF(b));
+    dot(g, px, py, 2.6, IVY_A(.9));
+    mcx += Math.cos(TAU * b); mcy += Math.sin(TAU * b);
+  }
+  /* 무리의 평균 위상 — 발맞춤이 무리 위에 한 점으로 모인다 */
+  if (Math.sqrt(mcx * mcx + mcy * mcy) / FL.N > 0.25) {
+    let mb = Math.atan2(mcy, mcx) / TAU; if (mb < 0) mb += 1;
+    const mxp = bx(mb), myp = fy(flF(mb));
+    ring(g, mxp, myp, 6.0, BRZ_A(.95), 1.3);
+    line(g, mxp, myp + 8, mxp, GY0, BRZ_A(.28), 1);
+    dot(g, mxp, GY0, 2.2, BRZ_A(.9));
+  }
+  /* 상태 */
+  line(g, 60, 666, 460, 666, INK_A(.12), 1);
+  txt(g, 'r = ' + FL.r.toFixed(3), 60, 694, '400 20px ' + MONO, INK_A(.95), 'left', '0.5px');
+  txt(g, 't = ' + FL.td.toFixed(2), 460, 694, '400 13px ' + MONO, INK_A(.7), 'right', '0.3px');
+  let sub;
+  if (FL.syncT !== null) sub = '동기 — t = ' + FL.syncT.toFixed(2) + ' s 에 하나가 되었다 · 사건 ' + FL.events;
+  else if (FL.kind === 'linear') sub = '선형 f — 합쳐지지 않는다 · 위상 폭 ' + FL.spread.toFixed(2);
+  else sub = '합쳐지는 중 · 위상 폭 ' + FL.spread.toFixed(3) + ' · 사건 ' + FL.events;
+  txt(g, sub, 60, 714, '500 9px ' + SANS, INK_A(.55), 'left');
+}
+
+/* ───────── ACT III · FLASH — B · ADAPT ───────── */
+function drawFlashAdapt(g) {
+  actHead(g, 'ACT III · FLASH — 불빛', 'PTEROPTYX MALACCAE · T_s / T_nat = ' + AD.ratio.toFixed(3), 'IT CHANGES ITS OWN PERIOD TO KEEP ZERO PHASE LAG.');
+  const ox = 260, oy = 190, OR = 56, I = clamp(AD.flash, 0, 1);
+  const gr = g.createRadialGradient(ox, oy, 0, ox, oy, 118);
+  gr.addColorStop(0, IVY_A(0.20 + 0.60 * I)); gr.addColorStop(0.34, BRZ_A(0.09 + 0.24 * I)); gr.addColorStop(1, 'rgba(198,157,107,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(ox, oy, 118, 0, TAU); g.fill();
+  const cg = g.createRadialGradient(ox - 6, oy - 8, 0, ox, oy, 27);
+  cg.addColorStop(0, IVY_A(0.42 + 0.58 * I)); cg.addColorStop(0.55, BRZ_A(0.20 + 0.44 * I)); cg.addColorStop(1, BRZ_A(0.07 + 0.22 * I));
+  g.fillStyle = cg; g.beginPath(); g.arc(ox, oy, 27, 0, TAU); g.fill();
+  ring(g, ox, oy, OR, INK_A(.3), 1.0);
+  ring(g, ox, oy, OR + 22, INK_A(.09), 1.0);
+  const phi = AD.th - Math.floor(AD.th), aphi = TAU * phi - PI / 2;
+  dot(g, ox + Math.cos(aphi) * (OR + 22), oy + Math.sin(aphi) * (OR + 22), 2.4, BRZ_A(.85));
+  txt(g, 'PTEROPTYX MALACCAE', 60, 140, '500 7.2px ' + MONO, INK_A(.4), 'left', '1.2px');
+  txt(g, 'ω / ω_nat', 60, 188, '500 7px ' + MONO, INK_A(.4), 'left', '0.8px');
+  txt(g, AD.w.toFixed(4), 60, 208, '500 13px ' + MONO, BRZ_A(.95), 'left', '0.3px');
+  txt(g, '발광 주기 T_final', 460, 188, '500 7px ' + MONO, INK_A(.4), 'right', '0.8px');
+  txt(g, isFinite(AD.period) ? AD.period.toFixed(4) : '—', 460, 208, '500 13px ' + MONO, INK_A(.95), 'right', '0.3px');
+  txt(g, '자극 주기 T_s = ' + AD.Ts.toFixed(3), 460, 228, '500 7.6px ' + MONO, INK_A(.5), 'right', '0.2px');
+
+  /* 타임라인 — 최근 13 초 */
+  const bx0 = 60, bx1 = 460, by0 = 320, by1 = 560, pxs = (bx1 - bx0) / AD.WIN, now = AD.t;
+  const tx = function (tt) { return bx1 - (now - tt) * pxs; };
+  g.strokeStyle = INK_A(.12); g.lineWidth = 1; g.strokeRect(bx0 + .5, by0 + .5, bx1 - bx0 - 1, by1 - by0 - 1);
+  for (let s = 1; s < AD.WIN; s++) dash(g, bx1 - s * pxs, by0, bx1 - s * pxs, by1, INK_A(.045), 1, [2, 5]);
+  txt(g, '자극 T_s 와 발광 — 최근 13 초', bx0, by0 - 8, '500 7.4px ' + MONO, INK_A(.44), 'left', '0.4px');
+  txt(g, '지금 →', bx1, by0 - 8, '500 7.4px ' + MONO, INK_A(.44), 'right', '0.4px');
+  const yStim = 352, yFlash = 404, yPsi0 = 536, psiMax = 0.30, psiH = 84;
+  const py = function (v) { return yPsi0 - Math.min(v, psiMax) / psiMax * psiH; };
+  txt(g, 'T_s', bx0 - 8, yStim + 12, '500 7px ' + MONO, BRZ_A(.8), 'right');
+  txt(g, '발광', bx0 - 8, yFlash + 3, '500 7px ' + SANS, IVY_A(.7), 'right');
+  txt(g, '|ψ|', bx0 - 8, yPsi0 - psiH / 2 + 2, '500 7px ' + MONO, INK_A(.5), 'right');
+  line(g, bx0, yStim + 22, bx1, yStim + 22, INK_A(.07), 1);
+  line(g, bx0, yFlash + 22, bx1, yFlash + 22, INK_A(.07), 1);
+  for (let i = 0; i < AD.stims.length; i++) {
+    const tt = AD.stims[i]; if (tt < now - AD.WIN) continue;
+    const x = tx(tt);
+    line(g, x, yStim, x, yStim + 20, BRZ_A(.88), 1.6);
+  }
+  for (let i = 0; i < AD.flashes.length; i++) {
+    const tt = AD.flashes[i]; if (tt < now - AD.WIN) continue;
+    const x = tx(tt);
+    dot(g, x, yFlash, 4.0, IVY_A(.92));
+  }
+  /* |ψ| 계단 꺾은선 */
+  dash(g, bx0, py(0.05), bx1, py(0.05), BRZ_A(.4), 1, [3, 3]);
+  txt(g, '0.05', bx1 - 3, py(0.05) - 4, '500 6.4px ' + MONO, BRZ_A(.7), 'right');
+  let first = true, prevY = null;
+  g.beginPath();
+  for (let i = 0; i < AD.psis.length; i++) {
+    const p = AD.psis[i]; if (p.t < now - AD.WIN) continue;
+    const x = tx(p.t), y = py(p.v);
+    if (first) { g.moveTo(x, y); first = false; }
+    else { g.lineTo(x, prevY); g.lineTo(x, y); }
+    prevY = y;
+  }
+  if (!first) { g.strokeStyle = SIL_A(.85); g.lineWidth = 1.2; g.lineJoin = 'round'; g.stroke(); }
+  /* 시간 눈금 */
+  for (let s = 0; s <= AD.WIN; s += 2) {
+    const x = bx1 - s * pxs;
+    txt(g, s === 0 ? '0' : '-' + s, Math.max(bx0 + 12, x), by1 - 9, '500 6.4px ' + MONO, INK_A(.34), 'center');
+  }
+  line(g, bx1 - 1, by0 + 6, bx1 - 1, by1 - 6, IVY_A(.3), 1);
+
+  /* 상태 */
+  line(g, 60, 578, 460, 578, INK_A(.12), 1);
+  txt(g, 'T_final = ' + (isFinite(AD.period) ? AD.period.toFixed(4) : '—'), 60, 604, '400 18px ' + MONO, INK_A(.95), 'left', '0.4px');
+  txt(g, AD.locked ? '● LOCKED' : '· FREE', 460, 602, '500 11px ' + MONO, AD.locked ? BRONZE : SILVER, 'right', '0.8px');
+  const rr = isFinite(AD.periodRatio) ? AD.periodRatio.toFixed(4) : '—';
+  const pd = isFinite(AD.phaseDev) ? AD.phaseDev.toFixed(4) : '—';
+  txt(g, 'T_final / T_s = ' + rr + '   ·   |ψ| = ' + pd, 60, 624, '500 8.8px ' + MONO, INK_A(.6), 'left', '0.2px');
+  txt(g, AD.locked ? '위상차 0 잠금 — 자극과 함께 번쩍인다' : '고유 주기로 돌아감 — 박이 어긋난다', 460, 624, '500 8.8px ' + SANS, AD.locked ? BRZ_A(.9) : INK_A(.5), 'right');
+
+  /* T_s/T_nat 눈금 — 잠금 범위 [0.90, 1.11] */
+  const ty = 672, txr = function (v) { return 60 + (v - 0.85) / 0.30 * 400; };
+  g.fillStyle = BRZ_A(.1); g.fillRect(txr(0.90), 660, txr(1.11) - txr(0.90), 20);
+  line(g, 60, ty, 460, ty, INK_A(.28), 1);
+  for (let i = 0; i <= 30; i++) {
+    const v = 0.85 + i * 0.01, x = txr(v), major = (i % 5) === 0;
+    line(g, x, ty - (major ? 6 : 3), x, ty, INK_A(major ? .4 : .2), 1);
+    if (major) txt(g, v.toFixed(2), x, ty + 18, '500 6.8px ' + MONO, (Math.abs(v - 0.9) < 0.001 || Math.abs(v - 1.10) < 0.001) ? BRZ_A(.9) : INK_A(.4), 'center');
+  }
+  tri(g, txr(0.90), 660, 4.2, 8, true, BRZ_A(.95));
+  tri(g, txr(1.11), 660, 4.2, 8, true, BRZ_A(.95));
+  txt(g, '잠금 범위 0.90 – 1.11', txr(1.005), 652, '500 7.2px ' + MONO, BRZ_A(.9), 'center', '0.4px');
+  const mx = txr(AD.ratio);
+  line(g, mx, 656, mx, 684, IVY_A(.9), 1.4);
+  tri(g, mx, 656, 4.4, 7.5, true, IVY_A(.95));
+  txt(g, 'T_s/T_nat 슬라이더 · 아래 눈금을 눌러도 움직인다', 60, 714, '500 7.4px ' + MONO, INK_A(.34), 'left', '0.2px');
+}
+
+/* ───────── ACT IV · HALF RING ───────── */
+function mixRGB(a, b, t) {
+  return 'rgb(' + Math.round(lerp(a[0], b[0], t)) + ',' + Math.round(lerp(a[1], b[1], t)) + ',' + Math.round(lerp(a[2], b[2], t)) + ')';
+}
+function drawRing(g) {
+  actHead(g, 'ACT IV · HALF RING — 반쪽 고리', 'N 256 · A 0.995 · β = ' + RG.beta.toFixed(3), 'IDENTICAL. EQUALLY CONNECTED. HALF IN STEP.');
+  const cx = 260, cy = 250, R = 186, N = RG.N, Rb = RG.Rbar;
+  ring(g, cx, cy, R, INK_A(.16), 1.0);
+  /* 256 점 — 밝기 = 국소 질서 R̄(x) */
+  const SL = [106, 104, 110], IV = [243, 236, 221];
+  for (let j = 0; j < N; j++) {
+    const a = -TAU * j / N;
+    let t = clamp((Rb[j] - 0.50) / (0.78 - 0.50), 0, 1);
+    t = t * t * (3 - 2 * t);
+    const px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+    dot(g, px, py, 1.5 + 1.1 * t, mixRGB(SL, IV, 0.12 + 0.88 * t));
+  }
+  /* R(x) 리본 — 고리와 같은 각도 좌표 위에 R(x) 를 반지름으로 */
+  const rad = function (v) { return 62 + v * 108; };
+  g.beginPath();
+  for (let j = 0; j <= N; j++) { const jj = j % N, a = -TAU * jj / N, rr = rad(Rb[jj]); const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; if (j === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+  g.closePath(); g.strokeStyle = BRZ_A(.9); g.lineWidth = 1.35; g.lineJoin = 'round'; g.stroke();
+  if (Math.abs(RG.beta - 0.18) <= 0.02) {
+    g.save(); g.setLineDash([3, 4]);
+    g.beginPath();
+    for (let j = 0; j <= N; j++) { const jj = j % N, a = -TAU * jj / N, rr = rad(rgAnalyticR(TAU * jj / N)); const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; if (j === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+    g.closePath(); g.strokeStyle = BRZ_A(.4); g.lineWidth = 1; g.stroke(); g.restore();
+    txt(g, 'R(x) — 청동 실선 · 해석 (β 0.18) — 점선', cx, cy - 86, '500 6.8px ' + MONO, BRZ_A(.85), 'center', '0.4px');
+  } else {
+    txt(g, 'R(x)', cx, cy - 86, '500 7.4px ' + MONO, BRZ_A(.85), 'center', '0.8px');
+  }
+  txt(g, 'r = ' + RG.rGlob.toFixed(3), cx, cy - 4, '500 15px ' + MONO, INK_A(.82), 'center', '0.4px');
+  txt(g, '전역 질서변수', cx, cy + 12, '500 7px ' + SANS, INK_A(.4), 'center');
+  txt(g, 'x = 0', cx + R - 10, cy - 8, '500 6.6px ' + MONO, INK_A(.42), 'right');
+  txt(g, 'x = π', cx - R + 10, cy - 8, '500 6.6px ' + MONO, INK_A(.42), 'left');
+
+  /* R(x) 띠 — 0 … 2π */
+  const sx0 = 70, sx1 = 450, sy0 = 470, sy1 = 590;
+  const rx = function (j) { return sx0 + j / (N - 1) * (sx1 - sx0); }, ryv = function (v) { return sy1 - 10 - v * 100; };
+  txt(g, 'R(x) — 고리 둘레 x = 0 … 2π 를 따라 (시간평균 25 단위)', 70, 463, '500 7.2px ' + MONO, INK_A(.42), 'left', '0.3px');
+  g.strokeStyle = INK_A(.1); g.lineWidth = 1; g.strokeRect(sx0 + .5, sy0 + .5, sx1 - sx0 - 1, sy1 - sy0 - 1);
+  dash(g, sx0, ryv(0.5), sx1, ryv(0.5), INK_A(.08), 1, [2, 4]);
+  dash(g, sx0, ryv(1.0), sx1, ryv(1.0), INK_A(.1), 1, [2, 4]);
+  txt(g, '1.0', sx0 - 5, ryv(1) + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  txt(g, '0.5', sx0 - 5, ryv(0.5) + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  txt(g, '0', sx0 - 5, ryv(0) + 2.4, '500 6.4px ' + MONO, INK_A(.34), 'right');
+  if (Math.abs(RG.beta - 0.18) <= 0.02) {
+    g.save(); g.setLineDash([3, 3]); g.beginPath();
+    for (let j = 0; j < N; j++) { const px = rx(j), py = ryv(rgAnalyticR(TAU * j / N)); if (j === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+    g.strokeStyle = BRZ_A(.45); g.lineWidth = 1; g.stroke(); g.restore();
+  }
+  g.beginPath();
+  for (let j = 0; j < N; j++) { const px = rx(j), py = ryv(Rb[j]); if (j === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+  g.strokeStyle = BRZ_A(.95); g.lineWidth = 1.4; g.lineJoin = 'round'; g.stroke();
+  txt(g, '0', sx0, sy1 - 1 + 12, '500 6.2px ' + MONO, INK_A(.34), 'left');
+  txt(g, 'π', (sx0 + sx1) / 2, sy1 - 1 + 12, '500 6.2px ' + MONO, INK_A(.34), 'center');
+  txt(g, '2π', sx1, sy1 - 1 + 12, '500 6.2px ' + MONO, INK_A(.34), 'right');
+
+  /* 상태 */
+  txt(g, 'R_min ' + RG.rMin.toFixed(3) + '   ·   R_max ' + RG.rMax.toFixed(3) + '   ·   잠긴 비율 ' + (RG.lockedFrac * 100).toFixed(1) + '%   ·   Ω 고원 ' + RG.flat.toFixed(2), 70, 630, '500 8.8px ' + MONO, INK_A(.78), 'left', '0.2px');
+  const stateTxt = RG.state === 'sync' ? 'SYNCHRONY — 모두가 한 박으로' : (RG.state === 'chimera' ? 'CHIMERA — 반은 한 박, 반은 제 박' : '과도 — 자리를 잡는 중');
+  txt(g, stateTxt, 70, 648, '400 11px ' + KRSERIF, RG.state === 'sync' ? BRZ_A(.98) : INK_A(.82), 'left', '0.04em');
+
+  /* β 눈금 */
+  const ty = 684, txb = function (v) { return 60 + (v - 0.05) / 0.30 * 400; };
+  g.fillStyle = BRZ_A(.1); g.fillRect(txb(0.18), 674, txb(0.24) - txb(0.18), 16);
+  line(g, 60, ty, 460, ty, INK_A(.28), 1);
+  for (let i = 0; i <= 30; i++) {
+    const v = 0.05 + i * 0.01, x = txb(v), major = (i % 5) === 0;
+    line(g, x, ty - (major ? 6 : 3), x, ty, INK_A(major ? .4 : .2), 1);
+    if (major) txt(g, v.toFixed(2), x, ty + 17, '500 6.6px ' + MONO, INK_A(.4), 'center');
+  }
+  tri(g, txb(0.18), 674, 4.2, 7.5, true, BRZ_A(.9));
+  tri(g, txb(0.24), 674, 4.2, 7.5, true, BRZ_A(.9));
+  txt(g, '모의 경계 0.18 – 0.24', txb(0.24) + 6, 670, '500 6.8px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  const mx = txb(RG.beta);
+  line(g, mx, 670, mx, 696, IVY_A(.9), 1.4);
+  tri(g, mx, 670, 4.4, 7.5, true, IVY_A(.95));
+  txt(g, 'β 슬라이더 · 아래 눈금을 눌러도 움직인다', 60, 718, '500 7.2px ' + MONO, INK_A(.34), 'left', '0.2px');
+}
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['beam', 'threshold', 'flash', 'ring'];
+let ACT = 'beam';
+let dragAct = null;
+
+const SUBINV = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+function hsub(s) { return String(s).replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (ch) { return '<sub>' + SUBINV[ch] + '</sub>'; }); }
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function setTxt(id, s) { const el = $(id); if (el && el.textContent !== s) el.textContent = s; }
+function markDirtyReadout() { refreshReadout(); }
+
+/* ───────── ACT I 판독 ───────── */
+function bmStateLabel() { return BM.state === 'lock' ? 'LOCKED — 잠김' : 'SLIPPING — 풀림'; }
+function roBeam() {
+  const tl = bmTheoryLocked(BM.tau), cs = Math.abs(Math.cos(BM.tau));
+  let s = '';
+  s += row('τ — 지연', BM.tau.toFixed(3), 'hi');
+  s += row('상태', '<span id="bmState">' + bmStateLabel() + '</span>', BM.state === 'lock' ? 'hi' : '');
+  s += row('위상차 δ = θ₂ − θ₁', '<span id="bmDelta">' + (BM.deltaW * 180 / PI).toFixed(2) + '°</span>');
+  s += row('위상차 폭 — 최근 20 단위', '<span id="bmSpan">' + BM.span.toFixed(4) + ' rad</span>');
+  s += row('미끄러짐 — 폭 / 2π', '<span id="bmSlip">' + (BM.span / TAU).toFixed(3) + ' 바퀴</span>');
+  s += row('이론 잠김 조건 |cos(ω̄τ)| ≥ 0.9', (tl ? '예' : '아니오') + ' — |cos| = ' + cs.toFixed(4), tl ? 'hi' : '');
+  s += row('ω₁ · ω₂', '1.9 · 0.1 rad/단위');
+  s += row('K · ω̄ · Δω', '1.0 · 1.0 · 1.8');
+  s += row('τ_c = arccos(0.9)', '0.451027');
+  s += rowStack('관측 (계산 3) — Δω 1.8, K 1, ω̄ 1', 'τ 0.0 … 0.4 잠김 (위상차 폭 < 1) · τ ≥ 0.5 풀림 (100 라디안 넘게 벌어짐) · τ 6.3 까지 재잠김 없음', 'lo');
+  s += rowStack('화면', 'dt 0.01 RK4 · 지연 완충 선형보간 · 시간 2.5 단위/초 · 상태는 조건 |cos(ω̄τ)| ≥ 0.9 로, 위상차 폭은 최근 20 단위 관측', 'lo');
+  return s;
+}
+
+/* ───────── ACT II 판독 ───────── */
+function thStateLabel() { return TH.K < TH.Kc ? 'K < Kc — 아무것도' : (TH.K <= TH.Kc + 0.005 ? 'K = Kc — 임계' : 'K > Kc — 하나'); }
+function roThr() {
+  let s = '';
+  s += row('K — 결합 세기', TH.K.toFixed(2), 'hi');
+  s += row('r — 관측 (실시간)', '<span id="thR">' + TH.r.toFixed(4) + '</span>', 'hi');
+  s += row('r — 이론 √(1 − Kc/K)', TH.K > TH.Kc ? thTheoryR(TH.K).toFixed(4) : '— (K ≤ Kc)');
+  s += row('상태', '<span id="thState">' + thStateLabel() + '</span>');
+  s += row('Kc = 2γ', '1.0');
+  s += row('Kc (잘린 격자 W = 30γ)', '0.9788');
+  s += row('γ · N', '0.5 · 180');
+  s += row('ω 격자', '−11.937 … +11.937 · P 0.978787');
+  s += row('t', '<span id="thT">' + TH.t.toFixed(1) + '</span> 단위');
+  s += row('임계 감쇠', 'r ~ t^−0.4511');
+  s += rowStack('참조 r∞ (계산 1, N = 500)', '0.5 → 0.0462 · 0.9 → 0.0413 · 1.0 → 0.1460 · 1.05 → 0.2642 · 1.1 → 0.3374 · 1.3 → 0.5096 · 1.6 → 0.6370 · 2.0 → 0.7301 · 3.0 → 0.8385', 'lo');
+  s += rowStack('이론 r = √(1 − 1/K)', '1.1 → 0.3015 · 1.3 → 0.4804 · 1.6 → 0.6124 · 2.0 → 0.7071 · 3.0 → 0.8165', 'lo');
+  s += rowStack('프리셋 참조', 'K<Kc (0.5) 0 근처 요동 · K=Kc (1.0) 0.146 · K>Kc (2.0) 0.730', 'lo');
+  return s;
+}
+
+/* ───────── ACT III 판독 — A · PULSE / B · ADAPT ───────── */
+function roFlashPulse() {
+  let s = '';
+  s += row('곡선 f', FL.kind === 'concave' ? '오목 — 1 − (1 − b)²' : '선형 — b', 'hi');
+  s += row('ε', FL.eps.toFixed(2), 'hi');
+  s += row('N', '120 <em>참조 계산 4: 200</em>');
+  s += row('r — 관측', '<span id="flR">' + FL.r.toFixed(4) + '</span>', 'hi');
+  s += row('t', '<span id="flT">' + FL.td.toFixed(2) + '</span> 단위');
+  s += row('사건 수', '<span id="flEv">' + FL.events + '</span>');
+  s += row('총 발사 수', '<span id="flFi">' + FL.firings + '</span>');
+  s += row('위상 폭 b_max − b_min', '<span id="flSpread">' + FL.spread.toFixed(4) + '</span>');
+  s += row('동기 시각 (이 실행)', '<span id="flSync">' + (FL.syncT === null ? '—' : FL.syncT.toFixed(2) + ' s') + '</span>', FL.syncT !== null ? 'hi' : '');
+  s += rowStack('참조 (계산 4, N = 200)', '오목 ε 0.02 → 5.78 s (사건 451, 발사 80,400) · r 0.699 → 0.814 → 0.844 → 0.880 → 0.978 → 1.000 · 오목 ε 0.01 → 26.46 s · 선형 ε 0.01 → 동기 없음, r 0.0804, 폭 0.79', 'lo');
+  s += rowStack('ε 스캔 (N 200, 오목)', '0.001 → 358.4 · 0.002 → 95.5 · 0.005 → 50.3 · 0.01 → 22.4 · 0.02 → 6.64 · 0.05 → 0.02', 'lo');
+  s += rowStack('이질성 Tᵢ ∈ 1 ± δ', '±1% → 12.96 · ±3% → 32.71 · ±7% → 16.17 (최종 r 1.0000)', 'lo');
+  s += rowStack('화면', 'N 120 · 씨앗 32 초기 위상 (박힘) → 동기 5.63 s · 선형은 ε 0.01 · 시간 2 단위/초', 'lo');
+  return s;
+}
+function adLockLabel() { return AD.locked ? '● 잠김 — 위상차 0' : '· 잠기지 않음'; }
+function roAdapt() {
+  let s = '';
+  s += row('T_s / T_nat', AD.ratio.toFixed(3), 'hi');
+  s += row('발광 주기 T_final / T_nat', '<span id="adPer">' + (isFinite(AD.periodRatio) ? AD.periodRatio.toFixed(4) : '—') + '</span>', 'hi');
+  s += row('T_final / T_s', '<span id="adRat">' + (isFinite(AD.periodRatio) ? (AD.periodRatio / AD.ratio).toFixed(4) : '—') + '</span>');
+  s += row('|ψ| 평균 — 최근 20 자극', '<span id="adPsi">' + (isFinite(AD.phaseDev) ? AD.phaseDev.toFixed(4) : '—') + '</span>');
+  s += row('잠김', '<span id="adLock">' + adLockLabel() + '</span>', AD.locked ? 'hi' : '');
+  s += row('ω / ω_nat', '<span id="adW">' + AD.w.toFixed(4) + '</span>');
+  s += row('잠금 범위 (계산 4)', '0.90 – 1.11');
+  s += row('모형', 'η 0.05 · ε 0.01 · ω ∈ [0.85, 1.15] · dt 0.001');
+  s += rowStack('참조표 (계산 4 [B], T_sim 400)', '0.90 → 0.8968 · 0.0279 ● | 0.94 → 0.9356 · 0.0316 ● | 1.00 → 0.9998 · 0.0118 ● | 1.06 → 1.0641 · 0.0299 ● | 1.10 → 1.1030 · 0.0341 ● | 0.88 → 0.9831 · 0.2776 · | 1.14 → 1.0159 · 0.2728 ·', 'lo');
+  s += rowStack('화면', '같은 모형 · dt 0.001 · 시간 1 단위/초 · 슬라이더를 옮기면 그 비율에 대해 고유 주기 ω = 1 에서 400 단위 계산해 정상 상태에서부터 보여 준다', 'lo');
+  return s;
+}
+
+/* ───────── ACT IV 판독 ───────── */
+function rgStateLabel() { return RG.state === 'sync' ? '완전 동기 — 모두가 한 박' : (RG.state === 'chimera' ? '키메라 — 반은 한 박, 반은 제 박' : '과도 — 자리를 잡는 중'); }
+function roRing() {
+  let s = '';
+  s += row('β — 위상 지연', RG.beta.toFixed(3), 'hi');
+  s += row('α = π/2 − β', RG.al.toFixed(6), 'hi');
+  s += row('R_min — 시간평균 25 단위', '<span id="rgMin">' + RG.rMin.toFixed(4) + '</span>', 'hi');
+  s += row('R_max — 시간평균 25 단위', '<span id="rgMax">' + RG.rMax.toFixed(4) + '</span>', 'hi');
+  s += row('잠긴 비율 |Ω − Ω고원| < 0.01', '<span id="rgLf">' + (RG.lockedFrac * 100).toFixed(1) + '%</span>', 'hi');
+  s += row('Ω 고원 — 최빈 구간', '<span id="rgFlat">' + RG.flat.toFixed(3) + '</span>');
+  s += row('전역 r', '<span id="rgGlob">' + RG.rGlob.toFixed(4) + '</span>');
+  s += row('상태', '<span id="rgState">' + rgStateLabel() + '</span>');
+  s += row('t', '<span id="rgT">' + RG.t.toFixed(1) + '</span> 단위');
+  s += row('β 경계 (모의)', '0.18 – 0.24');
+  s += rowStack('참조 (계산 2, A 0.995, β 0.18, N 256)', 'R 0.4774 – 0.8067 · Ω 고원 −0.7300 · 봉우리 −0.1807 · 잠김 0.277 (71/256) · 전역 r 0.5955', 'lo');
+  s += rowStack('자기일관 해 (뉴턴, 잔차 9.0×10⁻¹⁴)', 'c 0.628668 · a −0.169842 + 0.115588i · Δ 0.732010 · R(0) 0.4732 · R(π/2) 0.6287 · R(π) 0.8068 · 잠긴 비율 0.2992', 'lo');
+  s += rowStack('β 스캔 (씨앗 0·1·2) · 대조군', '0.08 · 0.14 · 0.18 → 키메라 3/3 · 0.24 · 0.30 · 0.37 → 완전 동기 0/3 · α 0 · A 0 → R = 1 · N 128/256/512 프로파일 거의 같다', 'lo');
+  s += rowStack('화면', '씨앗 0 · t = 80 키메라에서 시작 · RK4 dt 0.025 · 시간 14 단위/초 · RESET = 씨앗 0 → 1 → 2', 'lo');
+  return s;
+}
+
+function refreshReadout() {
+  if (ACT === 'beam') { const el = $('roBeam'); if (el) el.innerHTML = roBeam(); }
+  else if (ACT === 'threshold') { const el = $('roThr'); if (el) el.innerHTML = roThr(); }
+  else if (ACT === 'flash') { const a = $('roFlash'); if (a) a.innerHTML = roFlashPulse(); const b = $('roAdapt'); if (b) b.innerHTML = roAdapt(); }
+  else { const el = $('roRing'); if (el) el.innerHTML = roRing(); }
+}
+function liveUpdate() {
+  if (ACT === 'beam') {
+    setTxt('bmState', bmStateLabel());
+    setTxt('bmDelta', (BM.deltaW * 180 / PI).toFixed(2) + '°');
+    setTxt('bmSpan', BM.span.toFixed(4) + ' rad');
+    setTxt('bmSlip', (BM.span / TAU).toFixed(3) + ' 바퀴');
+  } else if (ACT === 'threshold') {
+    setTxt('thR', TH.r.toFixed(4));
+    setTxt('thT', TH.t.toFixed(1));
+    setTxt('thState', thStateLabel());
+  } else if (ACT === 'flash') {
+    if (FL.scene === 'pulse') {
+      setTxt('flR', FL.r.toFixed(4)); setTxt('flT', FL.td.toFixed(2)); setTxt('flEv', String(FL.events));
+      setTxt('flFi', String(FL.firings)); setTxt('flSpread', FL.spread.toFixed(4));
+      setTxt('flSync', FL.syncT === null ? '—' : FL.syncT.toFixed(2) + ' s');
+    } else {
+      setTxt('adPer', isFinite(AD.periodRatio) ? AD.periodRatio.toFixed(4) : '—');
+      setTxt('adRat', isFinite(AD.periodRatio) ? (AD.periodRatio / AD.ratio).toFixed(4) : '—');
+      setTxt('adPsi', isFinite(AD.phaseDev) ? AD.phaseDev.toFixed(4) : '—');
+      setTxt('adLock', adLockLabel()); setTxt('adW', AD.w.toFixed(4));
+    }
+  } else {
+    setTxt('rgMin', RG.rMin.toFixed(4)); setTxt('rgMax', RG.rMax.toFixed(4));
+    setTxt('rgLf', (RG.lockedFrac * 100).toFixed(1) + '%'); setTxt('rgFlat', RG.flat.toFixed(3));
+    setTxt('rgGlob', RG.rGlob.toFixed(4)); setTxt('rgState', rgStateLabel()); setTxt('rgT', RG.t.toFixed(1));
+  }
+}
+
+function near(a, b, tol) { return Math.abs(a - b) <= (tol || 1e-9); }
+function refresh() {
+  document.querySelectorAll('button[data-act="beam:preset"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-v'), BM.tau, 0.0005) ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="threshold:k"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-v'), TH.K, 0.005) ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="flash:scene"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-s') === FL.scene ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="flash:kind"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === FL.kind ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="adapt:ratio"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-v'), AD.ratio, 0.0005) ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="ring:beta"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-v'), RG.beta, 0.0005) ? 'true' : 'false'); });
+  const setSlider = function (id, outId, v, digits) {
+    const sl = $(id), out = $(outId);
+    if (sl && document.activeElement !== sl && Math.abs(+sl.value - v) > 1e-9) sl.value = String(v);
+    if (out) out.textContent = v.toFixed(digits);
+  };
+  setSlider('tauSlider', 'tauOut', BM.tau, 3);
+  setSlider('kSlider', 'kOut', TH.K, 2);
+  setSlider('tsSlider', 'tsOut', AD.ratio, 3);
+  setSlider('betaSlider', 'betaOut', RG.beta, 3);
+  refreshReadout();
+  dirty = true;
+}
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+function setSub(sc) {
+  if (sc !== 'pulse' && sc !== 'adapt') return;
+  FL.scene = sc; document.body.setAttribute('data-sub', sc);
+  refresh();
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', function (ev) {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'beam:preset') { bmSetTau(+btn.getAttribute('data-v'), true); refresh(); }
+  else if (a === 'threshold:k') { thSetK(+btn.getAttribute('data-v'), true); refresh(); }
+  else if (a === 'threshold:reset') { TH.seed = (TH.seed + 0x9E3779B1) >>> 0; thReseed(TH.seed); refresh(); }
+  else if (a === 'flash:scene') { setSub(btn.getAttribute('data-s')); }
+  else if (a === 'flash:kind') { flSetKind(btn.getAttribute('data-k')); refresh(); }
+  else if (a === 'flash:reset') { FL.initIdx = 1 - FL.initIdx; flResetPulse(false); refresh(); }
+  else if (a === 'adapt:ratio') { adSetRatio(+btn.getAttribute('data-v'), true); refresh(); }
+  else if (a === 'adapt:reset') { adReset(); refresh(); }
+  else if (a === 'ring:beta') { rgSetBeta(+btn.getAttribute('data-v'), true); refresh(); }
+  else if (a === 'ring:reset') { rgReset(); refresh(); }
+});
+const tauSliderEl = $('tauSlider');
+if (tauSliderEl) tauSliderEl.addEventListener('input', function () { bmSetTau(+this.value, false); refresh(); });
+const kSliderEl = $('kSlider');
+if (kSliderEl) kSliderEl.addEventListener('input', function () { thSetK(+this.value, false); refresh(); });
+const tsSliderEl = $('tsSlider');
+if (tsSliderEl) tsSliderEl.addEventListener('input', function () { adSetRatio(+this.value, false); refresh(); });
+const betaSliderEl = $('betaSlider');
+if (betaSliderEl) betaSliderEl.addEventListener('input', function () { rgSetBeta(+this.value, false); refresh(); });
+
+$('tabs').addEventListener('keydown', function (ev) {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+$('btnSound').addEventListener('click', function () { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 120); });
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0, liveTick = 0;
+function frame(t) {
+  const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+  animate(dt);
+  dirty = true;
+  draw();
+  if ((liveTick++ % 6) === 0) liveUpdate();
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+function animate(dt) {
+  if (ACT === 'beam') bmAnimate(dt);
+  else if (ACT === 'threshold') thAnimate(dt);
+  else if (ACT === 'flash') { if (FL.scene === 'pulse') flAnimatePulse(dt); else adAnimate(dt); }
+  else rgAnimate(dt);
+}
+function draw() {
+  const g = ctx;
+  if (ACT === 'beam') drawBeam(g);
+  else if (ACT === 'threshold') drawThreshold(g);
+  else if (ACT === 'flash') { if (FL.scene === 'pulse') drawFlashPulse(g); else drawFlashAdapt(g); }
+  else drawRing(g);
+}
+
+/* ═══════════ 크기 · 포인터 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.58, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+function canvasPointer(p) {
+  let ok = false;
+  if (ACT === 'beam') {
+    if (p.y >= 622 && p.y <= 676 && p.x >= 50 && p.x <= 470) { bmSetTau((clamp(p.x, 60, 460) - 60) / 400 * 2); ok = true; dragAct = 'beam'; }
+  } else if (ACT === 'threshold') {
+    if (p.y >= 456 && p.y <= 504 && p.x >= 50 && p.x <= 470) { thSetK(0.1 + (clamp(p.x, 60, 460) - 60) / 400 * 2.9); ok = true; dragAct = 'thr'; }
+  } else if (ACT === 'flash') {
+    if (FL.scene === 'adapt' && p.y >= 650 && p.y <= 698 && p.x >= 50 && p.x <= 470) { adSetRatio(0.85 + (clamp(p.x, 60, 460) - 60) / 400 * 0.30); ok = true; dragAct = 'ad'; }
+  } else if (ACT === 'ring') {
+    if (p.y >= 660 && p.y <= 702 && p.x >= 50 && p.x <= 470) { rgSetBeta(0.05 + (clamp(p.x, 60, 460) - 60) / 400 * 0.30); ok = true; dragAct = 'ring'; }
+  }
+  return ok;
+}
+cv.addEventListener('pointerdown', function (ev) {
+  const p = evToPlate(ev);
+  if (canvasPointer(p)) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+cv.addEventListener('pointermove', function (ev) {
+  if (!dragAct) return;
+  const p = evToPlate(ev);
+  if (canvasPointer(p)) { refresh(); ev.preventDefault(); }
+});
+cv.addEventListener('pointerup', function () { dragAct = null; });
+cv.addEventListener('pointercancel', function () { dragAct = null; });
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+    const sc = q.get('scene'); if (sc === 'adapt' || sc === 'pulse') FL.scene = sc;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.body.setAttribute('data-sub', FL.scene);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  bmInit(); bmSetTau(0.40, false);
+  thInit(); TH.resets = 0; TH.K = 2.0; TH.above = true; thSetK(2.0, false);
+  flInit();
+  adInit();
+  rgInit();
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+/* ═══════════ 검증용 API (window.__G72) ═══════════ */
+function msRun(initArr, eps, kind, Tmax) {
+  const N = initArr.length, b = new Float64Array(N), fired = new Uint8Array(N);
+  for (let i = 0; i < N; i++) b[i] = initArr[i];
+  const f = function (v) { return kind === 'concave' ? 1 - (1 - v) * (1 - v) : v; };
+  const finv = function (x) { return kind === 'concave' ? 1 - Math.sqrt(Math.max(0, 1 - x)) : x; };
+  let t = 0, events = 0, firings = 0, syncT = null, guard = 0;
+  while (t < Tmax && guard++ < 20000) {
+    let m = Infinity;
+    for (let i = 0; i < N; i++) { const d = 1 - b[i]; if (d < m) m = d; }
+    t += m; for (let i = 0; i < N; i++) b[i] += m;
+    fired.fill(0);
+    let g2 = 0;
+    while (g2++ < 200) {
+      let k = 0;
+      for (let i = 0; i < N; i++) if (!fired[i] && b[i] >= 1 - 1e-12) { fired[i] = 1; b[i] = 0; k++; }
+      if (k === 0) break;
+      firings += k; events++;
+      for (let i = 0; i < N; i++) if (!fired[i]) { let x = f(b[i]) + eps; if (x > 1) x = 1; b[i] = finv(x); }
+    }
+    if (syncT === null) {
+      let mn = Infinity, mx = -Infinity; for (let i = 0; i < N; i++) { if (b[i] < mn) mn = b[i]; if (b[i] > mx) mx = b[i]; }
+      if (mx - mn < 1e-6) syncT = t;
+    }
+  }
+  let mn = Infinity, mx = -Infinity, c = 0, s = 0;
+  for (let i = 0; i < N; i++) { if (b[i] < mn) mn = b[i]; if (b[i] > mx) mx = b[i]; const a = TAU * b[i]; c += Math.cos(a); s += Math.sin(a); }
+  return { N: N, eps: eps, kind: kind, tEnd: t, events: events, firings: firings, syncT: syncT, spread: mx - mn, rEnd: Math.sqrt(c * c + s * s) / N, guardHit: guard >= 20000 };
+}
+function chkBeam() {
+  const tc = Math.acos(0.9);
+  const m40 = bmMeasure(0.40, 300), m45 = bmMeasure(0.45, 300), m50 = bmMeasure(0.50, 300), m10 = bmMeasure(1.0, 300), m20 = bmMeasure(2.0, 300);
+  const scanLocked = DATA.beam.scan.filter(function (r) { return r.locked; });
+  const ok = Math.abs(tc - 0.45102681179626236) < 1e-12 && Math.abs(DATA.beam.tau_c - tc) < 1e-12 &&
+    Math.abs(DATA.beam.delta0 - Math.asin(-0.9)) < 1e-12 &&
+    m40.locked && !m50.locked && m45.locked && !m10.locked && !m20.locked && m10.spread > 50 && m20.spread > 50 &&
+    Math.max.apply(null, scanLocked.map(function (r) { return r.tau; })) === 0.4;
+  return { tau_c: tc, delta0: Math.asin(-0.9), m40: m40, m45: m45, m50: m50, m10: m10, m20: m20, ok: ok };
+}
+function chkThreshold() {
+  const d = DATA.threshold;
+  const r20 = thMeasure(2.0, 60, 0x72A1), r05 = thMeasure(0.5, 60, 0x72A1), r30 = thMeasure(3.0, 60, 0x72A1);
+  let wmin = Infinity, wmax = -Infinity, wsum = 0;
+  for (let i = 0; i < TH.N; i++) { const v = TH.w[i]; if (v < wmin) wmin = v; if (v > wmax) wmax = v; wsum += v; }
+  const closedOk = d.curves.every(function (c) { if (!(c.K > 1)) return true; return Math.abs(c.r_closed - Math.sqrt(1 - 1 / c.K)) < 2e-4; });
+  const ref20 = d.curves.filter(function (c) { return c.K === 2.0; })[0].R_inf;
+  const ref05 = d.curves.filter(function (c) { return c.K === 0.5; })[0].R_inf;
+  const ref30 = d.curves.filter(function (c) { return c.K === 3.0; })[0].R_inf;
+  const ok = Math.abs(d.Kc - 2 * d.gamma) < 1e-12 && Math.abs(TH.KcTrunc - d.Kc_trunc) < 1e-5 &&
+    Math.abs(TH.P - 0.9787871951889292) < 1e-9 && Math.abs(wmin + 11.9369) < 1e-3 && Math.abs(wmax - 11.9369) < 1e-3 &&
+    Math.abs(wsum) < 1e-9 && closedOk && Math.abs(r20 - ref20) < 0.05 && Math.abs(r05 - ref05) < 0.06 && Math.abs(r30 - ref30) < 0.05;
+  return { Kc: d.Kc, KcTrunc: TH.KcTrunc, P: TH.P, wmin: wmin, wmax: wmax, wsum: wsum, closedOk: closedOk, r20: r20, ref20: ref20, r05: r05, ref05: ref05, r30: r30, ref30: ref30, ok: ok };
+}
+function chkFlash() {
+  const d = DATA.flash;
+  const c = msRun(d.initA, d.epsC, 'concave', 30);
+  const l = msRun(d.initA, d.epsL, 'linear', 60);
+  const c1 = msRun(d.initA, 0.01, 'concave', 80);
+  const ok = Math.abs(c.syncT - d.liveA.sync) < 0.02 && Math.abs(c.syncT - 5.629) < 0.05 &&
+    l.syncT === null && l.spread > 0.5 && l.rEnd < 0.3 &&
+    c1.syncT !== null && Math.abs(c1.syncT - d.liveA.sync) > 5 &&
+    Math.abs(d.ref.concave_eps002.sync_time - 5.776101) < 1e-3 && d.ref.linear_eps001.sync_time === null;
+  return { concave: c, linear: l, concaveEps001: c1, ok: ok };
+}
+function chkAdapt() {
+  const r94 = adFlyModel(0.94, 400, 0.001, 0);
+  const r88 = adFlyModel(0.88, 400, 0.001, 0);
+  const r106 = adFlyModel(1.06, 400, 0.001, 0);
+  const r114 = adFlyModel(1.14, 400, 0.001, 0);
+  const lockList = [];
+  for (let i = 0; i <= 30; i++) { const rr = Math.round((0.85 + i * 0.01) * 100) / 100; if (adFlyModel(rr, 400, 0.001, 0).locked) lockList.push(rr); }
+  const lo = Math.min.apply(null, lockList), hi = Math.max.apply(null, lockList);
+  const ok = Math.abs(r94.period - 0.9356) < 0.003 && Math.abs(r94.phaseDev - 0.0316) < 0.005 && r94.locked === true &&
+    Math.abs(r88.period - 0.9831) < 0.003 && Math.abs(r88.phaseDev - 0.2776) < 0.005 && r88.locked === false &&
+    Math.abs(r106.period - 1.0641) < 0.003 && Math.abs(r106.phaseDev - 0.0299) < 0.005 && r106.locked === true &&
+    Math.abs(r114.period - 1.0159) < 0.003 && Math.abs(r114.phaseDev - 0.2728) < 0.005 && r114.locked === false &&
+    Math.abs(lo - 0.90) < 1e-9 && Math.abs(hi - 1.11) < 1e-9;
+  return { r94: r94, r88: r88, r106: r106, r114: r114, lockLo: lo, lockHi: hi, lockList: lockList, ok: ok };
+}
+function chkRing() {
+  const d = DATA.ring;
+  const a0 = rgAnalyticR(0), api = rgAnalyticR(PI), amid = rgAnalyticR(PI / 2);
+  const meas = rgMeasure(0.18, d.initConverged, 50, 25, 0);
+  const sync = rgMeasure(0.30, d.initRand[0], 60, 25, 80);
+  const chim = rgMeasure(0.18, d.initRand[0], 60, 25, 80);
+  const ok = Math.abs(d.alpha - (PI / 2 - 0.18)) < 1e-9 && d.A === 0.995 && d.N === 256 &&
+    Math.abs(a0 - 0.473162) < 1e-4 && Math.abs(amid - 0.628668) < 1e-4 && Math.abs(api - 0.806833) < 1e-4 &&
+    Math.abs(meas.rMin - 0.4774) < 0.06 && Math.abs(meas.rMax - 0.8067) < 0.04 && Math.abs(meas.locked - 0.2773) < 0.07 && Math.abs(meas.flat + 0.73) < 0.04 &&
+    sync.rMin > 0.99 && chim.rMin < 0.70 && chim.rMax > 0.72;
+  return { analytic: { R0: a0, Rpi2: amid, Rpi: api }, meas: meas, sync30: sync, chimera18: chim, ok: ok };
+}
+function chkData() {
+  const d = DATA;
+  const ok = Math.abs(d.seedB.act1.tau_c - 0.451027) < 1e-5 && Math.abs(d.seedB.act1.domega - 1.8) < 1e-12 &&
+    Math.abs(d.seedB.act2.Kc - 1.0) < 1e-12 && Math.abs(d.seedB.act2.gamma - 0.5) < 1e-12 &&
+    Math.abs(d.seedB.act3.sync_time - 5.776) < 1e-3 && Math.abs(d.seedB.act3.linear_r - 0.0804) < 1e-3 &&
+    d.seedB.act3.lock_range[0] === 0.9 && d.seedB.act3.lock_range[1] === 1.11 &&
+    Math.abs(d.seedB.act4.R_min - 0.4774) < 1e-3 && Math.abs(d.seedB.act4.R_max - 0.8067) < 1e-3 && Math.abs(d.seedB.act4.locked_fraction - 0.2773) < 1e-3 &&
+    Math.abs(d.ring.Delta - 0.73201) < 1e-5 && Math.abs(d.ring.c - 0.628668) < 1e-6;
+  return { ok: ok, tau_c: d.seedB.act1.tau_c, sync: d.seedB.act3.sync_time, lock: d.seedB.act3.lock_range };
+}
+
+window.__G72 = {
+  setAct: setAct, setSub: setSub,
+  dbg: { BM: BM, TH: TH, FL: FL, AD: AD, RG: RG },
+  getState: function () {
+    return {
+      act: ACT, sub: FL.scene,
+      sound: AUDIO.describe(), frames: frameCount, fps: window.__fps || 0,
+      canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+      beam: { tau: BM.tau, state: BM.state, delta: +BM.delta.toFixed(5), deltaW: +BM.deltaW.toFixed(5), span: +BM.span.toFixed(5), t: +BM.t.toFixed(3), samples: BM.n, winN: BM.winN, th1: BM.th1, th2: BM.th2, changes: BM.changes, presets: BM.presets, flips: BM.flips, theoryLocked: bmTheoryLocked(BM.tau), out: $('tauOut').textContent, slider: tauSliderEl ? +tauSliderEl.value : null },
+      threshold: { K: TH.K, r: +TH.r.toFixed(4), psi: +TH.psi.toFixed(4), theory: +thTheoryR(TH.K).toFixed(4), t: +TH.t.toFixed(2), histN: TH.histN, changes: TH.changes, presets: TH.presets, resets: TH.resets, crosses: TH.crosses, out: $('kOut').textContent, slider: kSliderEl ? +kSliderEl.value : null, wMin: TH.w[0], wMax: TH.w[TH.N - 1], P: TH.P, N: TH.N },
+      flash: { scene: FL.scene, kind: FL.kind, eps: FL.eps, r: +FL.r.toFixed(5), t: +FL.td.toFixed(3), tEv: +FL.t.toFixed(3), frac: +FL.frac.toFixed(4), pending: +FL.pending.toFixed(4), events: FL.events, firings: FL.firings, spread: +FL.spread.toFixed(5), syncT: FL.syncT, initIdx: FL.initIdx, resets: FL.resets, kindSwitches: FL.kindSwitches, N: FL.N },
+      adapt: { ratio: AD.ratio, period: +AD.period.toFixed(5), periodRatio: +AD.periodRatio.toFixed(5), phaseDev: +AD.phaseDev.toFixed(5), locked: AD.locked, w: +AD.w.toFixed(5), t: +AD.t.toFixed(2), nFlash: AD.flashes.length, nStim: AD.stims.length, nPsi: AD.psis.length, changes: AD.changes, resets: AD.resets, ffs: AD.ffs, out: $('tsOut').textContent, slider: tsSliderEl ? +tsSliderEl.value : null },
+      ring: { beta: RG.beta, alpha: +RG.al.toFixed(7), rMin: +RG.rMin.toFixed(4), rMax: +RG.rMax.toFixed(4), flat: +RG.flat.toFixed(3), lockedFrac: +RG.lockedFrac.toFixed(4), rGlob: +RG.rGlob.toFixed(4), state: RG.state, t: +RG.t.toFixed(2), resets: RG.resets, presets: RG.presets, betaSwitches: RG.betaSwitches, seedIdx: RG.seedIdx, out: $('betaOut').textContent, slider: betaSliderEl ? +betaSliderEl.value : null },
+      dom: { roBeam: $('roBeam') ? $('roBeam').innerHTML.length : 0, roThr: $('roThr') ? $('roThr').innerHTML.length : 0, roFlash: $('roFlash') ? $('roFlash').innerHTML.length : 0, roAdapt: $('roAdapt') ? $('roAdapt').innerHTML.length : 0, roRing: $('roRing') ? $('roRing').innerHTML.length : 0 }
+    };
+  },
+  chk: { beam: chkBeam, threshold: chkThreshold, flash: chkFlash, adapt: chkAdapt, ring: chkRing, data: chkData },
+  util: { DATA: DATA, bmMeasure: bmMeasure, thMeasure: thMeasure, msRun: msRun, adFlyModel: adFlyModel, rgMeasure: rgMeasure, rgAnalyticR: rgAnalyticR, audio: AUDIO, bmTheoryLocked: bmTheoryLocked, thTheoryR: thTheoryR },
+  set: {
+    beamTau: function (v) { bmSetTau(v, false); refresh(); },
+    thK: function (v) { thSetK(v, false); refresh(); },
+    thReset: function () { TH.seed = (TH.seed + 0x9E3779B1) >>> 0; thReseed(TH.seed); refresh(); },
+    flashKind: function (k) { flSetKind(k); refresh(); },
+    flashReset: function () { FL.initIdx = 1 - FL.initIdx; flResetPulse(false); refresh(); },
+    flashScene: function (s) { setSub(s); },
+    adaptRatio: function (v) { adSetRatio(v, false); refresh(); },
+    adaptReset: function () { adReset(); refresh(); },
+    ringBeta: function (v) { rgSetBeta(v, false); refresh(); },
+    ringReset: function () { rgReset(); refresh(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
