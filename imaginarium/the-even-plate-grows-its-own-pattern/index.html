@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0C0F">
+<title>75 · 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계 · The Even Plate Grows Its Own Pattern: Threshold, Phase, Spiral, Clock — Imaginarium — Lee Ji Hwan</title>
+<meta name="description" content="Imaginarium 75 · 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계 (The Even Plate Grows Its Own Pattern: Threshold, Phase, Spiral, Clock) — Lee Ji Hwan의 인터랙티브 실험. 네 막에서 손으로 만진다. ACT I · THRESHOLD(문턱): 슈나켄베르크 확산–구동 불안정, 확산비 d = D_v/D_u 를 1–80 으로 옮기면 임계 d_c = 8.567627 을 넘는 순간 불안정 띠가 열리고 판이 파장을 고른다 — d=10 → k_max 0.5644, λ_max 0.0572, 판의 n* 5 (λ 10.0, 진폭 0.774), d=20 → k_max 0.4867, λ_max 0.2632, 띠 [0.2720, 0.8222], n* 4 (12.5, 1.808), d=40 → 0.4205 / 0.4110, n* 4 (12.5, 2.213), d=80 → 0.3620 / 0.5190, n* 2 (25.0, 3.807); 임계 아래 d=8 은 아무것도 자라지 않는다 (진폭 4.7×10⁻⁷). ACT II · PHASE(위상): 그레이–스콧 (F, k) 평면의 다섯 위상 — mitosis (0.0367, 0.0649) 덮음 0.254 · 덩어리 108 · λ 17.69, coral (0.0545, 0.0620) 0.596 · 1 · 16.50, maze (0.0290, 0.0570) 0.526 · 6 · 16.16, spots (0.0300, 0.0620) 0.293 · 127 · 16.04, chaos (0.0260, 0.0510) 시간상관 0.011. ACT III · SPIRAL(나선): Barkley 흥분성 매질 — 파면을 손가락으로 그어 끊으면 자유 끝이 말려 나선이 된다: 회전 주기 3.167, 파장 10.08, 유효 속도 3.14; 1차원 페이싱 곡선 c(T) 3.7736 → 4.3975. ACT IV · CLOCK(시계): 오리건레이터 호프 구간 0.505183 < f < 2.396568, f=1 의 주기 7.4424 τ, x_max 0.9518, x_min 7.6×10⁻⁵; 호프 가장자리 밖에서 진동은 꺼진다. Canvas 2D 전용, 외부 요청 없음, Web Audio 자체 합성(기본 꺼짐).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://studio-ezy.com/imaginarium/the-even-plate-grows-its-own-pattern/">
+<meta property="og:title" content="75 · 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계 · The Even Plate Grows Its Own Pattern: Threshold, Phase, Spiral, Clock — Imaginarium — Lee Ji Hwan">
+<meta property="og:description" content="고른 판이 스스로 무늬를 낳는다. THRESHOLD: 확산비 d 가 d_c 8.567627 을 넘으면 판이 파장을 고른다. PHASE: 그레이–스콧 (F,k) 위상도 — mitosis · coral · maze · spots · chaos. SPIRAL: 파면을 끊으면 끝이 말려 나선이 된다 — T 3.167 · λ 10.08. CLOCK: 오리건레이터 — 호프 구간 0.5052 < f < 2.3966, 밖에서는 시계가 멈춘다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studio-ezy.com/imaginarium/the-even-plate-grows-its-own-pattern/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://studio-ezy.com/imaginarium/the-even-plate-grows-its-own-pattern/#page", "url": "https://studio-ezy.com/imaginarium/the-even-plate-grows-its-own-pattern/", "name": "75 · 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계 · The Even Plate Grows Its Own Pattern: Threshold, Phase, Spiral, Clock — Imaginarium — Lee Ji Hwan", "description": "Imaginarium 75 · The Even Plate Grows Its Own Pattern: Threshold, Phase, Spiral, Clock — an interactive work by Lee Ji Hwan. Four acts. ACT I · THRESHOLD: the Schnakenberg reaction–diffusion plate with diffusion ratio d = D_v/D_u (slider 1–80); at the critical d_c = 8.567627 the unstable band opens and the plate picks a wavelength — at d=10 k_max 0.5644, lambda_max 0.0572, n*=5 (wavelength 10.0, amplitude 0.774); d=20 k_max 0.4867, lambda_max 0.2632, band [0.2720, 0.8222], n*=4 (12.5, 1.808); d=40 k_max 0.4205, lambda_max 0.4110, n*=4 (12.5, 2.213); d=80 k_max 0.3620, lambda_max 0.5190, n*=2 (25.0, 3.807); below the threshold at d=8 the amplitude falls to 4.7e-7 at t=200. ACT II · PHASE: the Gray–Scott (F, k) plane and its five phases on a 192×192 plate (displayed as 96×96), t = 20,000 — mitosis (0.0367, 0.0649) coverage 0.254, 108 blobs, wavelength 17.69; coral (0.0545, 0.0620) 0.596, 1 blob, 16.50; maze (0.0290, 0.0570) 0.526, 6 blobs, 16.16; spots (0.0300, 0.0620) 0.293, 127 blobs, 16.04; chaos (0.0260, 0.0510) time correlation 0.011. ACT III · SPIRAL: the Barkley excitable medium on a 300×300 plate — draw a line across the plate to erase u=0 and cut the wave front; the free end curls into a spiral with period 3.167, wavelength 10.08 and effective speed 3.14; the 1D pacing dispersion curve c(T) rises from 3.7736 to 4.3975 and the spiral sits past its end. ACT IV · CLOCK: the reduced Oregonator — Hopf interval 0.505183 < f < 2.396568, period 7.4424 tau at f=1, x_max 0.9518, x_min 7.6e-5; outside the Hopf edge the oscillation dies. Canvas 2D only, no external requests, Web Audio synthesis off by default.", "inLanguage": ["ko", "en"], "isPartOf": {"@id": "https://studio-ezy.com/imaginarium/#page"}, "about": {"@id": "https://studio-ezy.com/#artist"}}</script>
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM · 75 — 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계
+   THE EVEN PLATE GROWS ITS OWN PATTERN: THRESHOLD, PHASE, SPIRAL, CLOCK
+   studio-ezy.com 다크 룸 토큰 — 바탕 #0A0C0F, 상아 #F1E8D6, 주홍 #C64B2C,
+   청동 #C89A5E, 안개 청록 #3C6E72, 슬레이트 #6B6F76.
+   둥근 캡슐 없음 · 유리 상자 없음 · 네온 그림자 없음.
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0A0C0F;
+  --ink:241,232,214;
+  --ink1:rgba(var(--ink),.95);
+  --ink2:rgba(var(--ink),.72);
+  --ink3:rgba(var(--ink),.54);
+  --ink4:rgba(var(--ink),.38);
+  --hair:rgba(var(--ink),.15);
+  --hair2:rgba(var(--ink),.075);
+  --vermilion:#C64B2C;
+  --bronze:#C89A5E;
+  --teal:#3C6E72;
+  --slate:#6B6F76;
+  --serif:"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif;
+  --kr:"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sat:env(safe-area-inset-top, 0px);
+  --sab:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; padding:0; width:100%; height:100%; }
+body{
+  background-color:#0A0C0F;
+  background-image:radial-gradient(94% 72% at 50% 42%, #12161B 0%, #0C1014 52%, #0A0C0F 100%);
+  background-attachment:fixed; background-repeat:no-repeat;
+  color:rgb(var(--ink));
+  font-family:var(--sans); font-size:15px; line-height:1.66; letter-spacing:-.002em;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button{ font-family:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+::selection{ background:rgba(var(--ink),.9); color:#0A0C0F; }
+:focus{ outline:none; }
+:focus-visible{ outline:1px solid rgba(var(--ink),.55); outline-offset:3px; }
+
+#app{ height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+/* ───────── header ───────── */
+.top{
+  display:flex; align-items:center; gap:14px;
+  padding:calc(var(--sat) + 8px) 18px 8px; min-height:52px;
+  border-bottom:1px solid var(--hair2);
+  background:linear-gradient(180deg, rgba(10,12,15,.94), rgba(10,12,15,.55) 80%, rgba(10,12,15,0));
+}
+.back{
+  flex:0 0 auto; font:500 9.5px/1 var(--mono); letter-spacing:.14em;
+  color:var(--ink3); text-decoration:none; padding:8px 0; white-space:nowrap;
+  transition:color .25s ease;
+}
+.back:hover{ color:var(--ink1); }
+.brand{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.brand .word{ font:400 clamp(13px, 1.6vw, 17px)/1 var(--serif); letter-spacing:.2em; color:var(--ink1); white-space:nowrap; }
+.brand .word .num{ color:var(--bronze); letter-spacing:.12em; margin-left:6px; }
+.brand .sub{ font:500 8.2px/1.2 var(--mono); letter-spacing:.13em; color:var(--ink4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gbtn{
+  flex:0 0 auto; height:30px; padding:0 12px;
+  border:1px solid var(--hair); background:rgba(var(--ink),.02);
+  font:500 9.5px/1 var(--mono); letter-spacing:.16em; color:var(--ink2);
+  transition:color .25s ease, border-color .25s ease, background .25s ease;
+}
+.gbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.32); }
+.gbtn.is-on,.gbtn[aria-pressed="true"]{ color:#0A0C0F; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+
+/* ───────── main: plate + panel ───────── */
+.main{ display:grid; grid-template-columns:minmax(0,1fr) minmax(330px, 392px); min-height:0; overflow:hidden; }
+.plate{ position:relative; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; padding:6px 10px; }
+#stage{ display:block; touch-action:none; background:transparent; }
+.panel{ min-height:0; overflow-y:auto; padding:14px 20px 26px 22px; border-left:1px solid var(--hair2); scrollbar-width:thin; scrollbar-color:rgba(var(--ink),.18) transparent; }
+.panel::-webkit-scrollbar{ width:6px; }
+.panel::-webkit-scrollbar-thumb{ background:rgba(var(--ink),.16); }
+
+.blk{ display:none; }
+body[data-act="threshold"] .blk[data-act="threshold"],
+body[data-act="phase"] .blk[data-act="phase"],
+body[data-act="spiral"] .blk[data-act="spiral"],
+body[data-act="clock"] .blk[data-act="clock"]{ display:block; }
+
+.kicker{ font:500 8.6px/1 var(--mono); letter-spacing:.2em; color:var(--bronze); margin:2px 0 8px; }
+h2.t{ margin:0 0 6px; font:400 clamp(21px, 2.3vw, 27px)/1.2 var(--kr); letter-spacing:.01em; color:var(--ink1); word-break:keep-all; }
+h2.t small{ display:block; font:400 italic 12.5px/1.45 var(--serif); letter-spacing:.03em; color:var(--ink3); margin-top:5px; }
+.lede{ margin:8px 0 14px; font-size:12.4px; line-height:1.72; color:var(--ink2); }
+.lede b{ color:var(--ink1); font-weight:500; }
+.lede .mono{ font-family:var(--mono); font-size:11.4px; letter-spacing:0; color:var(--ink1); }
+
+.ctl{ border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:10px 0 12px; margin:0 0 12px; }
+.srow{ display:flex; align-items:center; gap:10px; margin:6px 0 9px; }
+.srow label{ flex:0 0 auto; min-width:118px; font:500 9.4px/1.3 var(--mono); letter-spacing:.12em; color:var(--ink3); }
+.srow label b{ display:block; font-weight:500; color:var(--ink1); letter-spacing:.06em; margin-top:3px; }
+.srow input[type=range]{ flex:1 1 auto; min-width:0; }
+.srow output{ flex:0 0 auto; min-width:66px; text-align:right; font:500 11px/1 var(--mono); color:var(--ink1); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; height:26px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:11px; height:11px; margin-top:-5px; background:var(--ink); border-radius:50%; }
+input[type=range]::-moz-range-track{ height:1px; background:rgba(var(--ink),.28); }
+input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:0; background:var(--ink); border-radius:50%; }
+input[type=range]:disabled{ opacity:.3; cursor:default; }
+
+.btnrow{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; }
+.tbtn{
+  height:28px; padding:0 9px; border:1px solid var(--hair); background:rgba(var(--ink),.015);
+  font:500 9px/1 var(--mono); letter-spacing:.12em; color:var(--ink2);
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{ color:var(--ink1); border-color:rgba(var(--ink),.34); }
+.tbtn[aria-pressed="true"]{ color:#0A0C0F; background:rgb(var(--ink)); border-color:rgb(var(--ink)); }
+.tbtn.sm{ font-size:8.4px; letter-spacing:.06em; padding:0 7px; }
+.seg{ display:grid; gap:0; border:1px solid var(--hair); margin:4px 0 8px; }
+.seg .tbtn{ border:0; border-right:1px solid var(--hair2); height:30px; letter-spacing:.04em; font-size:8.8px; padding:0 2px; }
+.seg .tbtn:last-child{ border-right:0; }
+.seg .tbtn span{ display:block; font-size:7.4px; color:var(--ink4); margin-top:2px; letter-spacing:0; }
+.seg .tbtn[aria-pressed="true"] span{ color:rgba(10,12,15,.62); }
+.seg.tile2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg.tile3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg.tile4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+.seg.tile5{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+.seg.tile6{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg.tile2 .tbtn, .seg.tile3 .tbtn{ height:32px; }
+.seg.tile5 .tbtn{ font-size:8px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile6 .tbtn{ font-size:8.4px; letter-spacing:.02em; padding:0 1px; }
+.seg.tile5 .tbtn span{ font-size:6.9px; }
+.seg.tile6 .tbtn span{ font-size:6.9px; }
+.seg.tile4 .tbtn span{ font-size:7.0px; }
+.seg.tile5 .tbtn.q{ height:36px; letter-spacing:.03em; font-size:8.4px; }
+.seg.tile6 .tbtn.q{ height:36px; letter-spacing:.02em; font-size:8.2px; }
+
+.ro{ margin:10px 0 0; border-top:1px solid var(--hair); }
+.r{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--hair2); }
+.r .k{ flex:0 0 auto; font:500 9.2px/1.4 var(--mono); letter-spacing:.1em; color:var(--ink3); }
+.r .v{ font:500 11.4px/1.4 var(--mono); color:var(--ink1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .v em{ font-style:normal; color:var(--ink3); font-size:9.6px; margin-left:4px; }
+.r.hi .v{ color:var(--bronze); }
+.r.lo .v{ color:var(--ink3); }
+.r.grp{ border-bottom:1px solid var(--hair); margin-top:5px; padding-top:7px; }
+.r.stack{ display:block; }
+.r.stack .v{ display:block; margin-top:3px; white-space:normal; text-align:left; word-break:break-word; font-size:10.2px; line-height:1.55; letter-spacing:.02em; }
+.r .k small{ display:block; font:400 8.6px/1.2 var(--sans); letter-spacing:0; color:var(--ink4); margin-top:2px; }
+.cap{ margin:14px 0 0; font:500 8.8px/1.6 var(--mono); letter-spacing:.18em; color:var(--ink3); }
+.note{ margin-top:14px; border-top:1px solid var(--hair2); padding-top:8px; font-size:11px; color:var(--ink3); }
+.note summary{ cursor:pointer; font:500 9px/1.6 var(--mono); letter-spacing:.14em; color:var(--ink3); }
+.note p{ margin:6px 0; line-height:1.65; }
+.note b{ color:var(--ink2); font-weight:500; }
+.hint{ margin:6px 0 0; font-size:10.6px; line-height:1.6; color:var(--ink4); }
+.hint b{ color:var(--ink2); font-weight:500; }
+
+/* ───────── bottom tabs ───────── */
+.tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  border-top:1px solid var(--hair);
+  background:linear-gradient(0deg, rgba(10,12,15,.98), rgba(10,12,15,.72));
+  padding-bottom:var(--sab);
+}
+.tab{
+  position:relative; height:52px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--ink3); transition:color .25s ease, background .25s ease;
+}
+.tab + .tab{ border-left:1px solid var(--hair2); }
+.tab b{ font:400 12px/1 var(--serif); letter-spacing:.04em; color:var(--ink4); }
+.tab .tn{ font:500 9.6px/1 var(--mono); letter-spacing:.2em; }
+.tab .tk{ font:400 11px/1 var(--kr); letter-spacing:.04em; color:var(--ink4); }
+.tab:hover{ color:var(--ink1); }
+.tab.is-on{ color:var(--ink1); }
+.tab.is-on b{ color:var(--bronze); }
+.tab.is-on .tk{ color:var(--ink3); }
+.tab.is-on::after{ content:""; position:absolute; left:0; right:0; top:-1px; height:1px; background:rgb(var(--ink)); }
+
+/* ───────── mobile ───────── */
+@media (max-width: 780px){
+  body{ overflow:auto; }
+  #app{ height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  .top{ position:sticky; top:0; z-index:20; padding:calc(var(--sat) + 6px) 12px 6px; gap:8px; background:rgba(10,12,15,.94); }
+  .brand .sub{ display:none; }
+  .main{ display:flex; flex-direction:column; overflow:visible; }
+  .plate{ padding:2px 0 0; }
+  .panel{ overflow:visible; border-left:0; border-top:1px solid var(--hair2); padding:12px 16px 92px; }
+  .tabs{ position:fixed; left:0; right:0; bottom:0; z-index:30; }
+  .tab{ height:50px; flex-direction:column; gap:3px; }
+  .tab b{ display:none; }
+  .tab .tn{ font-size:9px; letter-spacing:.14em; }
+  .tab .tk{ font-size:10px; }
+  h2.t{ font-size:21px; }
+  .lede{ font-size:12px; }
+  input[type=range]{ height:34px; }
+  .seg.tile5 .tbtn.q, .seg.tile6 .tbtn.q{ height:42px; }
+}
+@media (max-width: 374px){
+  .tab .tn{ font-size:8.2px; letter-spacing:.08em; }
+  .gbtn{ padding:0 9px; font-size:8.6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+.tbtn:disabled{ opacity:.26; cursor:default; }
+.tbtn:disabled:hover{ color:var(--ink2); border-color:var(--hair); }
+
+</style>
+</head>
+<body data-act="threshold">
+<div id="app">
+<header class="top">
+  <a class="back" href="../index.html" aria-label="Back to Imaginarium">← Imaginarium</a>
+  <div class="brand">
+    <div class="word">IMAGINARIUM <span class="num">75</span></div>
+    <div class="sub">고른 판이 스스로 무늬를 낳는다 — 문턱 · 위상 · 나선 · 시계 · THE EVEN PLATE GROWS ITS OWN PATTERN: THRESHOLD, PHASE, SPIRAL, CLOCK</div>
+  </div>
+  <button id="btnSound" class="gbtn" type="button" aria-pressed="false" aria-label="SOUND" title="사운드 켜기/끄기">SOUND</button>
+</header>
+
+<main class="main">
+  <section class="plate" id="plateWrap">
+    <canvas id="stage" aria-label="IMAGINARIUM 75 — 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계 · The Even Plate Grows Its Own Pattern — 캔버스"></canvas>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="조작과 판독">
+
+    <!-- ══════════ ACT I · THRESHOLD ══════════ -->
+    <div class="blk" data-act="threshold">
+      <div class="kicker">ACT I · THRESHOLD — 문턱</div>
+      <h2 class="t">비율이 문턱을 넘으면, 판이 파장을 고른다<small>슈나켄베르크 확산–구동 불안정 · a 0.1 · b 0.9 · d_c = 8.567627 · k_c = 0.584500 · λ_c = 10.749667</small></h2>
+      <p class="lede">고른 <b>판</b> 위에서 두 물질이 서로 다른 빠르기로 퍼진다 — 짧게 퍼지는 활성제 <span class="mono">u</span> 와 멀리 퍼지는 억제제 <span class="mono">v</span> 다. <span class="mono">∂u/∂t = a − u + u²v + u_xx</span>, <span class="mono">∂v/∂t = b − u²v + d v_xx</span>. 확산비 <span class="mono">d = D_v/D_u</span> 가 임계 <b>d_c = 8.567627</b> 를 넘기 전에는 잡음이 그대로 잦아들 뿐 아무 무늬도 나지 않는다(<span class="mono">d = 8</span> 에서 <span class="mono">t = 200</span> 의 진폭은 STUDY 29 기준 <span class="mono">4.7×10⁻⁷</span>, 이 화면 씨앗 51 에서는 <span class="mono">9.0×10⁻⁷</span>). 문턱을 넘는 순간 <b>불안정한 띠</b> 가 열리고, 가장 빨리 자라는 파수 <span class="mono">k_max</span> 가 고유 파장 <span class="mono">2π/k_max</span> 를 정한다. 128 칸 · 길이 50 의 고리에서는 <span class="mono">k_n = 2πn/L</span> 가운데 띠 안에 드는 정수 모드만 살 수 있다 — <span class="mono">d = 20</span> 에서 기다려 보라. 잡음에서 <b>네 마디(n* = 4, λ = 12.5)</b> 가 자라나 판을 덮는다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="dSlider">d — 확산비 D_v / D_u<b>1 – 80</b></label>
+          <input id="dSlider" type="range" min="1" max="80" step="0.5" value="20" aria-label="d 슬라이더 — 확산비 D_v / D_u">
+          <output id="dOut">20.0</output>
+        </div>
+        <div class="seg tile5" role="group" aria-label="d 프리셋 다섯">
+          <button class="tbtn q" type="button" data-act="threshold:preset" data-d="8" aria-pressed="false">8<span>임계 아래</span></button>
+          <button class="tbtn q" type="button" data-act="threshold:preset" data-d="10" aria-pressed="false">10<span>n* 5</span></button>
+          <button class="tbtn q" type="button" data-act="threshold:preset" data-d="20" aria-pressed="true">20<span>n* 4</span></button>
+          <button class="tbtn q" type="button" data-act="threshold:preset" data-d="40" aria-pressed="false">40<span>n* 4</span></button>
+          <button class="tbtn q" type="button" data-act="threshold:preset" data-d="80" aria-pressed="false">80<span>n* 2</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="threshold:curve" aria-pressed="true">λ(k)</button>
+          <button class="tbtn" type="button" data-act="threshold:marks" aria-pressed="true">CURVE</button>
+          <button class="tbtn" type="button" id="btnThPlay" data-act="threshold:play" aria-pressed="true">PLAY / PAUSE</button>
+          <button class="tbtn" type="button" data-act="threshold:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roThreshold" aria-live="off"></div>
+      <p class="cap">THE RATIO CROSSES A THRESHOLD — THEN THE PLATE PICKS A WAVELENGTH.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형</b> — 슈나켄베르크 <span class="mono">u_t = a − u + u²v + u_xx</span>, <span class="mono">v_t = b − u²v + d v_xx</span> (<span class="mono">a = 0.1, b = 0.9</span>; 고정점 <span class="mono">u* = 1.0, v* = 0.9</span>; <span class="mono">J = [[0.8, 1.0], [−1.8, −1.0]]</span>, <span class="mono">tr −0.2, det 1.0</span>). 판은 128 칸 · 길이 <span class="mono">L = 50</span> · 주기 경계, 스펙트럴 IMEX — 확산은 푸리에 공간에서 정확히 <span class="mono">û ← (û + Δt·f̂)/(1 + Δt k²)</span>, 반응은 외재적 오일러 <span class="mono">Δt = 0.02</span>. 처음은 고정점에 크기 <span class="mono">10⁻³</span> 의 잡음(씨앗 51, Box–Muller)뿐이다.</p>
+        <p><b>문턱</b> — 조건 <span class="mono">(0.8d − 1)² &gt; 4d</span> → <b>d_c = 8.567627</b>, 그때 <span class="mono">k_c = 0.584500</span>, 임계 파장 <span class="mono">λ_c = 2π/k_c = 10.749667</span>. 가장 짧은 판 <span class="mono">L_min = π/k_+ = 3.8209</span>.</p>
+        <p><b>검증값 (STUDY 29 계산 4 · 512칸 · 씨앗 7)</b> — <span class="mono">d = 8</span>: 띠 없음, <span class="mono">λ_max = −0.027067</span>, <span class="mono">t = 200</span> 진폭 <span class="mono">4.7×10⁻⁷</span>. <b>d = 10</b>: k_max 0.5644 · λ_max 0.057191 · 2π/k_max 11.133 · 띠 [0.4472, 0.7071] · n* 5 → λ 10.0 · 진폭 0.774. <b>d = 20</b>: k_max 0.48666 · λ_max 0.263158 · 12.911 · 띠 [0.271956, 0.822216] (파장 7.642 – 23.104) · n* 4 → λ 12.5 · 진폭 1.808. <b>d = 40</b>: k_max 0.42054 · λ_max 0.411011 · 14.941 · 띠 [0.1836, 0.8610] · n* 4 → λ 12.5 · 진폭 2.213. <b>d = 80</b>: k_max 0.36196 · λ_max 0.518987 · 17.359 · 띠 [0.1273, 0.8782] · n* 2 → λ 25.0 · 진폭 3.807.</p>
+        <p><b>이 화면 (128칸 · 씨앗 51, 같은 5점)</b> — n* · λ · 진폭: d 10 → 5 · 10.0 · 0.777 &nbsp;|&nbsp; d 20 → 4 · 12.5 · 1.804 &nbsp;|&nbsp; d 40 → 4 · 12.5 · 2.216 &nbsp;|&nbsp; d 80 → 2 · 25.0 · 3.805 &nbsp;|&nbsp; d 8 → 진폭 9.0×10⁻⁷ (띠 없음). 128 칸에서도 512 칸과 같은 모드가 자란다. L = 3 (L_min 3.8209 보다 짧은 판) · d = 20 에서는 t = 200 까지 진폭이 0 으로 잦아든다.</p>
+        <p><b>한 판의 모드 예시 (d = 20, 노이만 경계)</b> — L = 5 → n 1 · L = 10 → n 2 · L = 20 → n 3, 4 · L = 30 → n 5, 6 · L = 50 → n 8 … 13. L = 5 주기 판에서는 첫 파수 k₁ = 1.257 이 k_+ = 0.822 보다 커서 아무 모드도 자라지 않는다 — 판이 작으면 무늬가 못 들어간다.</p>
+        <p><b>화면의 계산</b> — 판독: d · k_max · λ_max · λ_lin = 2π/k_max · k_− · k_+ · 지금 판의 n* 와 λ = L/n* · 진폭 max − min · 시간 t. n* 는 u − 평균 의 이산 푸리에 파워가 가장 큰 빈(정수), k* 는 이웃 빈을 포물선 보간한 파수다. 분산 곡선은 지금의 d 로 매번 다시 그린다: <span class="mono">λ_±(k) = [T(k) ± √(T(k)² − 4Δ(k))]/2</span>, <span class="mono">T = −0.2 − (1+d)k²</span>, <span class="mono">Δ = 1 − (0.8d − 1)k² + d k⁴</span>.</p>
+        <p><b>조작</b> — d 슬라이더(1 – 80) · 프리셋 다섯(8 · 10 · 20 · 40 · 80) · λ(k)(분산 곡선 인셋) · CURVE(k_max 점 · 띠 · n* 표시) · PLAY/PAUSE · RESET. 프리셋은 판을 잡음에서 다시 시작한다. 슬라이더는 지금 판을 그대로 두고 d 만 바꾼다 — 무늬가 자라거나 잦아드는 것을 실시간으로 본다.</p>
+        <p><b>소리</b> — d 가 임계를 넘는 순간 한 음이 켜지고, 판의 파수 k_max 에 비례해 음높이가 정해진다. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT II · PHASE ══════════ -->
+    <div class="blk" data-act="phase">
+      <div class="kicker">ACT II · PHASE — 위상</div>
+      <h2 class="t">씨앗 하나에서 무늬가 자란다 — 다섯 위상<small>그레이–스콧 · (F, k) 평면 · 192 × 192 칸 (화면 96 × 96 · 288 × 288 px) · t = 20,000</small></h2>
+      <p class="lede">그레이–스콧의 한 줄 반응 <span class="mono">u + 2v → 3v, v → P</span> 에 흘려넣기 <span class="mono">F</span> 와 죽임 <span class="mono">k</span> 를 붙인다. <span class="mono">∂u/∂t = D_u∇²u − uv² + F(1−u)</span>, <span class="mono">∂v/∂t = D_v∇²v + uv² − (F+k)v</span> (<span class="mono">D_u = 1, D_v = 0.5</span>). 균일 상태 <span class="mono">(1, 0)</span> 은 모든 <span class="mono">(F, k)</span> 에서 <b>선형으로 안정</b>하다 — 그래서 여기서는 무늬가 요동에서 저절로 자라지 않는다. 대신 <b>중심 20 × 20 만 u = 0.5, v = 0.25 (±1 % 잡음)</b> 로 놓으면(피어슨의 조제법) 그 <b>유한한 얼룩</b> 하나가 스스로를 키우며 판을 채운다. 위 지도를 끌어 <span class="mono">(F, k)</span> 를 옮겨 보라 — 청동 곡선 <span class="mono">F = (1 − 8k − √(1 − 16k))/8</span> 은 비자명 고정점이 존재하기 시작하는 경계다. 아래 판은 20,000 걸음까지 자라고, 판독은 <b>덮음 · 엔트로피 · 덩어리 수 · 평균 넓이 · 파장 · 시간상관</b> 을 잰다.</p>
+      <div class="ctl">
+        <div class="seg tile5" role="group" aria-label="(F, k) 프리셋 다섯">
+          <button class="tbtn q" type="button" data-act="phase:preset" data-p="mitosis" aria-pressed="true">MITOSIS<span>0.0367 · 0.0649</span></button>
+          <button class="tbtn q" type="button" data-act="phase:preset" data-p="coral" aria-pressed="false">CORAL<span>0.0545 · 0.0620</span></button>
+          <button class="tbtn q" type="button" data-act="phase:preset" data-p="maze" aria-pressed="false">MAZE<span>0.0290 · 0.0570</span></button>
+          <button class="tbtn q" type="button" data-act="phase:preset" data-p="spots" aria-pressed="false">SPOTS<span>0.0300 · 0.0620</span></button>
+          <button class="tbtn q" type="button" data-act="phase:preset" data-p="chaos" aria-pressed="false">CHAOS<span>0.0260 · 0.0510</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="phase:seed">SEED — 얼룩 다시 놓기</button>
+          <button class="tbtn" type="button" data-act="phase:step">STEP</button>
+          <button class="tbtn" type="button" id="btnPhPlay" data-act="phase:play" aria-pressed="true">PLAY / PAUSE</button>
+          <button class="tbtn" type="button" data-act="phase:measure" aria-pressed="true">MEASURE</button>
+        </div>
+      </div>
+      <div class="ro" id="roPhase" aria-live="off"></div>
+      <p class="cap">NO SEED, NO PATTERN — HERE THE PATTERN GROWS FROM A FINITE SPECK.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형 (STUDY 29 계산 2)</b> — <span class="mono">u_t = D_u∇²u − uv² + F(1−u)</span>, <span class="mono">v_t = D_v∇²v + uv² − (F+k)v</span>, <span class="mono">D_u = 1.0, D_v = 0.5</span>, 9점 라플라시안(가장자리 0.2 · 대각 0.05 · 중심 −1), <span class="mono">Δt = 1</span>, 주기 경계, <span class="mono">N = 192</span>. 초기: <span class="mono">u = 1, v = 0</span>, 중심 20 × 20 만 <span class="mono">u = 0.5, v = 0.25</span> 에 ±1 % 잡음.</p>
+        <p><b>참조 — STUDY 29 계산 2 (192 × 192 · t = 20,000 · 씨앗 29 … 33)</b> — <b>mitosis</b> (0.0367, 0.0649): 평균 v 0.0967 · 덮음 0.2542 · H 3.648 · 덩어리 108 · 평균 넓이 86.8 · λ 17.69 · 시간상관 0.586 &nbsp;|&nbsp; <b>coral</b> (0.0545, 0.0620): 0.2035 · 0.5962 · 4.448 · 1 · 21,980 · 16.50 · 0.810 &nbsp;|&nbsp; <b>maze</b> (0.0290, 0.0570): 0.1645 · 0.5260 · 4.199 · 6 · 3,231.7 · 16.16 · 0.770 &nbsp;|&nbsp; <b>spots</b> (0.0300, 0.0620): 0.1106 · 0.2931 · 4.018 · 127 · 85.1 · 16.04 · 0.900 &nbsp;|&nbsp; <b>chaos</b> (0.0260, 0.0510): 0.1987 · 0.9473 · 3.169 · 1 · 34,920 · 고유 파장 없음(경계 모드) · 시간상관 0.011.</p>
+        <p><b>이 화면 (같은 조제법 · 씨앗 100 · 101 · 202 · 103 · 2)</b> — <b>mitosis</b>: 덮음 0.2544 · H 3.650 · 덩어리 108 · 넓이 86.8 · λ 17.55 · 상관 0.611 &nbsp;|&nbsp; <b>coral</b>: 0.5999 · 4.463 · 1 · 22,115 · 16.75 · 0.875 &nbsp;|&nbsp; <b>maze</b>: 0.5273 · 4.203 · 6 · 3,239.5 · 16.20 · 0.744 &nbsp;|&nbsp; <b>spots</b>: 0.2956 · 4.034 · 131 · 83.2 · 15.93 · 0.780 &nbsp;|&nbsp; <b>chaos</b>: 덮음 0.8910 · H 3.625 · 덩어리 1 · 고유 파장 없음 · 상관 0.004. 참조와 같은 위상, 같은 수(덩어리 수 mitosis 108 그대로)가 나온다.</p>
+        <p><b>96 × 96 축소 판</b> — 192 × 192 판을 두 칸씩 줄여 96 × 96 (칸당 3 px, 288 × 288 px)으로 그려도 <b>덩어리 수가 그대로 108</b> 다(덮음 0.2542 그대로, 줄인 판의 파장 추정 17.58 칸). 판독은 192 판에서 잽니다.</p>
+        <p><b>균일 상태의 선형 검사</b> — <span class="mono">(1, 0)</span> 의 고유값은 <span class="mono">−F, −(F+k)</span> 로 모든 점에서 음수다. 비자명 고정점은 <span class="mono">F u² − F u + (F+k)² = 0</span> 이 실근을 가질 때만 존재한다 — 판별식 <span class="mono">F² − 4F(F+k)² ≥ 0</span> 이 지도의 청동 곡선 <span class="mono">F = (1 − 8k − √(1 − 16k))/8</span> 이다. 곧 이 무늬는 '균일 상태의 선형 불안정'이 아니라 <b>유한 진폭의 씨앗이 스스로를 키우는</b> 갈래다.</p>
+        <p><b>잰 것</b> — 평균 v · 덮음(cov15: v &gt; 0.15 인 칸의 비율) · 히스토그램 엔트로피(40 칸, bit) · 덩어리 수(v &gt; 0.15, 4-연결, 넓이 ≥ 4) · 평균 덩어리 넓이 · 방사 평균 스펙트럼의 봉우리 k* → λ = 2π/k* · 시간상관(12,000 ↔ 20,000 걸음). 스펙트럼은 두 칸씩 줄인 96 × 96 에서 재고 파장은 원래 칸으로 환산한다.</p>
+        <p><b>화면의 계산</b> — PLAY 는 한 프레임에 4 걸음(최대 20,000 걸음), STEP 은 100 걸음. 지도 위를 끌면 (F, k) 가 바뀌고 그 자리에서 판을 다시 기른다. MEASURE 를 끄면 판독을 잰지 않고 그림만 그린다. 점의 반지름은 3 + 3·(덮음 cov30) — coral 이 가장 크고 chaos 가 가장 작다.</p>
+        <p><b>소리</b> — 덩어리 수가 바뀔 때마다 짧은 클릭. 기본 꺼짐.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT III · SPIRAL ══════════ -->
+    <div class="blk" data-act="spiral">
+      <div class="kicker">ACT III · SPIRAL — 나선</div>
+      <h2 class="t">파면을 끊으면, 그 끝이 제 꼬리를 문다<small>Barkley 흥분성 매질 · a 0.75 · b 0.02 · ε 0.02 · 300 × 300 칸 · dx 0.25 (L 75) · dt 0.004</small></h2>
+      <p class="lede">흥분성 매질은 세 상태를 오간다 — <b>쉼</b>(u ≈ 0), <b>흥분</b>(u ≈ 1), <b>회복</b>(v 높음). <span class="mono">∂u/∂t = ∇²u + (1/ε) u(1−u)(u − (v+b)/a)</span>, <span class="mono">∂v/∂t = u − v</span>. SEED 를 누르면 왼쪽 가장자리에서 <b>곧은 파면 하나</b> 가 판을 가로질러 간다. 파면이 판 가운데쯤 왔을 때 판 위를 <b>손가락으로 그어</b> 보라 — 그은 자리는 <span class="mono">u = 0</span> 으로 지워지고 파면의 <b>자유 끝</b> 이 생긴다. 끝 바로 뒤는 아직 회복 중이라 파가 돌아갈 수 없고, 그래서 끝은 <b>제 꼬리를 물며</b> 말려 들어간다. 회전 주기 <b>3.167</b>, 파장 <b>10.08</b>, 유효 속도 <b>3.14</b>. 아래 곡선은 왼쪽 끝을 주기 <span class="mono">T</span> 로 두드려 잰 1차원 분산 관계다: <span class="mono">T = 4 → 14</span> 에서 속도가 <b>3.7736 → 4.3975</b> 로 오르고, 나선의 점은 그 곡선의 끝을 지나 더 짧은 파장 · 낮은 속도 자리에 앉는다. <span class="mono">T &lt; 3.8</span> 의 두드림은 매 두 번째만 전파된다(2:1 차단).</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="paceSlider">PACE T — 두드림 주기<b>2 – 14</b></label>
+          <input id="paceSlider" type="range" min="2" max="14" step="0.1" value="5" aria-label="PACE T 슬라이더 — 1차원 페이싱 두드림 주기">
+          <output id="paceOut">5.0</output>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" data-act="spiral:seed">SEED — 파면 하나</button>
+          <button class="tbtn" type="button" data-act="spiral:step">STEP</button>
+          <button class="tbtn" type="button" id="btnSpPlay" data-act="spiral:play" aria-pressed="true">PLAY / PAUSE</button>
+          <button class="tbtn" type="button" data-act="spiral:reset">RESET</button>
+        </div>
+        <p class="hint"><b>판 위에서</b> — 드래그: 파면 끊기 (u = 0 으로 지우기) · 탭: 한 점 재점화</p>
+      </div>
+      <div class="ro" id="roSpiral" aria-live="off"></div>
+      <p class="cap">BREAK THE FRONT — THE END CURLS INTO A SPIRAL.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형 (STUDY 29 계산 3)</b> — <span class="mono">u_t = D∇²u + (1/ε)u(1−u)(u − (v+b)/a)</span>, <span class="mono">v_t = u − v</span>; <span class="mono">a = 0.75, b = 0.02, ε = 0.02, D = 1</span>, 노이만(no-flux) 경계, 명시적 오일러.</p>
+        <p><b>격자 — dx 0.25</b> — 계산 3b · 3c 의 수치를 그대로 재현하려고 격자를 <span class="mono">dx = 0.25</span> 로 세웠다: <span class="mono">300 × 300</span> 칸 = <span class="mono">L = 75</span>, <span class="mono">Δt = 0.004</span> (CFL 0.064). 같은 식을 <span class="mono">dx = 0.5</span> 로 굵히면 주기 3.27 · 파장 9.49 로 어긋난다 — 격자 오차다. <span class="mono">dx = 0.25</span> 에서 계산 3c (L 60) 는 T 3.1671 · λ 9.992, 계산 3b (L 150) 는 T 3.1671 · λ 10.0835, 이 화면 (L 75 · Δt 0.004) 은 T 3.160–3.164 · λ 9.97–10.01 이다.</p>
+        <p><b>검증값 (계산 3b · 3c)</b> — 수렴한 나선: <span class="mono">T_probe = 3.1671</span> (네 지점 3.1671 · 3.1671 · 3.1671 · 3.1672) · <span class="mono">ω_phase = 1.95895 → T_phase 3.2074</span> · 파장 <b>10.0835</b> (사분위 10.045 – 10.168) · <span class="mono">c_eff 3.1438</span> · r = 40 원 위 교차 5. 1차원 페이싱: T 4.0 → c 3.7736 · λ 15.094 &nbsp;|&nbsp; 4.5 → 3.9904 · 17.957 &nbsp;|&nbsp; 5.0 → 4.1374 · 20.687 &nbsp;|&nbsp; 6.0 → 4.2961 · 25.777 &nbsp;|&nbsp; 8.0 → 4.3834 · 35.067 &nbsp;|&nbsp; 10.0 → 4.3956 · 43.956 &nbsp;|&nbsp; 14.0 → 4.3975 · 61.566. 단일 펄스 c = 4.39634. 나선 절단면 고리 λ 10.5 → T 3.23, c 3.2508. T &lt; 3.8 페이싱은 2:1 차단(실효 주기 2T).</p>
+        <p><b>화면의 계산</b> — SEED: 왼쪽 8칸(2.0 단위)을 u = 1 로 세워 곧은 파면 하나를 띄운다(계산 3a 의 페이싱과 같은 방법). 드래그: 지나간 자리의 u 를 0 으로 지운다(파면 끊기) — 붓 반지름 14 칸(3.5 단위, 폭 7 단위). 끊은 틈이 파장(≈ 10 단위)보다 좁으면 파면은 곧바로 다시 붙어 버리고(폭 2 단위 실험에서 소멸), 넉넉히 끊겨야 자유 끝이 말려 들어간다(폭 4 단위 이상에서 나선). 탭: 누른 자리 5 × 5 칸을 u = 1 로 다시 세운다(재점화). PLAY 는 한 프레임에 9 걸음, STEP 은 25 걸음. 판독은 판 가운데에서 반지름 20 단위에 놓인 네 지점(동·남·서·북)의 u 상승 교차(0.5, 무장 0.2) 간격의 중앙값으로 국소 통과 주기 T 를 잰다; ω = 2π/T; 파장 λ 는 위상 특이점(복소장 (u − 0.5) + i(v − 0.2) 의 소용돌이)을 중심으로 놓은 16개 반직선 위 상승 교차 간격의 중앙값; c = λ/T.</p>
+        <p><b>소리</b> — 파면이 지날 때마다 회전 주기 T 만큼의 길이로 한 음. 기본 꺼짐.</p>
+        <p><b>조작</b> — 판 드래그(파면 끊기) · 판 탭(재점화) · PACE T 슬라이더 · SEED · STEP · PLAY/PAUSE · RESET.</p>
+      </details>
+    </div>
+
+    <!-- ══════════ ACT IV · CLOCK ══════════ -->
+    <div class="blk" data-act="clock">
+      <div class="kicker">ACT IV · CLOCK — 시계</div>
+      <h2 class="t">호프 가장자리 밖에서 시계는 멈춘다<small>오리건레이터 축약형 · ε 9.9×10⁻³ · q 7.62×10⁻⁵ · 호프 0.505183 &lt; f &lt; 2.396568</small></h2>
+      <p class="lede">벨루소프–자보틴스키 반응의 가장 작은 시계다. <span class="mono">ε dx/dτ = x(1−x) − f z (x−q)/(q+x)</span>, <span class="mono">dz/dτ = x − z</span> (<span class="mono">ε = 9.9×10⁻³, q = 7.62×10⁻⁵</span>). <span class="mono">f</span> 를 움직여 보라. 균일 고정점의 선형 안정성은 <span class="mono">tr</span> 이 0 을 지나는 두 자리 — <b>f = 0.505183</b> 과 <b>f = 2.396568</b> — 사이에서만 무너지고, 그 안에서 <span class="mono">x</span> 는 <b>호프 분기</b>로 태어난 극한주기를 돈다. <span class="mono">f = 1</span> 에서 주기 <b>7.4424 τ</b>, <span class="mono">x_max 0.9518</span>, <span class="mono">x_min (−q = −7.62×10⁻⁵) 7.6×10⁻⁵</span>. 가장자리 밖으로 나가면 파형은 곧게 식어 <b>진동이 꺼진다</b> — 시계가 멈춘다.</p>
+      <div class="ctl">
+        <div class="srow">
+          <label for="fSlider">f — 흘려넣기<b>0.50 – 2.40</b></label>
+          <input id="fSlider" type="range" min="0.5" max="2.4" step="0.01" value="1" aria-label="f 슬라이더 — 오리건레이터 흘려넣기">
+          <output id="fOut">1.000</output>
+        </div>
+        <div class="seg tile5" role="group" aria-label="f 프리셋 다섯">
+          <button class="tbtn q" type="button" data-act="clock:preset" data-f="0.6" aria-pressed="false">0.60<span>7.764</span></button>
+          <button class="tbtn q" type="button" data-act="clock:preset" data-f="1.0" aria-pressed="true">1.00<span>7.442</span></button>
+          <button class="tbtn q" type="button" data-act="clock:preset" data-f="1.5" aria-pressed="false">1.50<span>7.533</span></button>
+          <button class="tbtn q" type="button" data-act="clock:preset" data-f="2.0" aria-pressed="false">2.00<span>7.804</span></button>
+          <button class="tbtn q" type="button" data-act="clock:preset" data-f="2.2" aria-pressed="false">2.20<span>7.991</span></button>
+        </div>
+        <div class="btnrow">
+          <button class="tbtn" type="button" id="btnCkPlay" data-act="clock:play" aria-pressed="true">PLAY / PAUSE</button>
+          <button class="tbtn" type="button" data-act="clock:reset">RESET</button>
+        </div>
+      </div>
+      <div class="ro" id="roClock" aria-live="off"></div>
+      <p class="cap">OUTSIDE THE HOPF EDGE THE CLOCK STOPS.</p>
+      <details class="note">
+        <summary>기준값 · 검증</summary>
+        <p><b>모형 (STUDY 29 계산 5)</b> — <span class="mono">ε dx/dτ = x(1−x) − f z (x−q)/(q+x)</span>, <span class="mono">dz/dτ = x − z</span>; <span class="mono">ε = 9.90×10⁻³, q = 7.62×10⁻⁵</span>. x 는 암시적 오일러 + 뉴턴(0 &lt; x &lt; 1.3 로 제한), z 는 외재적 오일러, <span class="mono">ds = 0.05</span> (τ 걸음 = ε·ds = 4.95×10⁻⁴).</p>
+        <p><b>검증값</b> — 호프 구간 <b>0.505183 &lt; f &lt; 2.396568</b> (60번 이분법; 이론 극한 0.5 &lt; f &lt; 1 + √2 = 2.414214 보다 조금 좁다). f → T(τ) · 진폭: 0.6 → 7.764 · 0.968 &nbsp;|&nbsp; 0.8 → 7.501 · 0.960 &nbsp;|&nbsp; <b>1.0 → 7.4424 · 0.952</b> &nbsp;|&nbsp; 1.2 → 7.452 · 0.944 &nbsp;|&nbsp; 1.5 → 7.533 · 0.933 &nbsp;|&nbsp; 1.8 → 7.672 · 0.922 &nbsp;|&nbsp; 2.0 → 7.804 · 0.915 &nbsp;|&nbsp; 2.2 → 7.991 · 0.908. <span class="mono">x_ss(1.0) = 0.012307</span>, <span class="mono">tr(1.0) = +96.288</span>; <span class="mono">x_ss(0.5) = 0.500152</span>. ds 수렴 (f = 1): 0.1 → 7.4379 · 0.05 → 7.4424 · 0.02 → 7.4452. <span class="mono">x_min</span> 은 −q = −7.62×10⁻⁵ 근처에서 멈춘다.</p>
+        <p><b>고정점과 고유값</b> — <span class="mono">x_ss = [(1 − q − f) + √((1 − q − f)² + 4q(1+f))]/2</span>, <span class="mono">z_ss = x_ss</span>. 야코비: <span class="mono">f_x = [(1 − 2x) − f x·2q/(q+x)²]/ε</span>, <span class="mono">f_z = −f(x−q)/(q+x)/ε</span>, <span class="mono">g_x = 1, g_z = −1</span>. <span class="mono">tr = f_x − 1</span>, <span class="mono">det = −f_x − f_z</span>; 호프는 <span class="mono">tr = 0</span>.</p>
+        <p><b>화면의 계산</b> — PLAY 는 한 프레임에 90 걸음(τ 0.0446). x 가 0.5 를 위로 지날 때마다(무장 0.2) 봉우리 시각을 적고 주기는 마지막 간격들의 중앙값, x_max · x_min · 진폭은 최근 한 주기의 값. f 를 옮기면 판을 고정점 근처(<span class="mono">x = 1.05 x_ss, z = 0.95 x_ss</span>)에서 다시 시작한다.</p>
+        <p><b>소리</b> — 봉우리마다 짧은 맥박, 호프 밖에서는 침묵. 기본 꺼짐.</p>
+        <p><b>조작</b> — f 슬라이더(0.50 – 2.40) · 프리셋 다섯(0.6 · 1.0 · 1.5 · 2.0 · 2.2) · PLAY/PAUSE · RESET.</p>
+      </details>
+    </div>
+
+  </aside>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="실험의 네 막">
+  <button class="tab is-on" type="button" role="tab" data-act="threshold" aria-selected="true"><b>I</b><span class="tn">THRESHOLD</span><span class="tk">문턱</span></button>
+  <button class="tab" type="button" role="tab" data-act="phase" aria-selected="false"><b>II</b><span class="tn">PHASE</span><span class="tk">위상</span></button>
+  <button class="tab" type="button" role="tab" data-act="spiral" aria-selected="false"><b>III</b><span class="tn">SPIRAL</span><span class="tk">나선</span></button>
+  <button class="tab" type="button" role="tab" data-act="clock" aria-selected="false"><b>IV</b><span class="tn">CLOCK</span><span class="tk">시계</span></button>
+</nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ═══════════ EMBEDDED DATA — STUDY 29 실측 (2027-01-01) ═══════════ */
+const DATA = {"study":29,"no":75,"slug":"the-even-plate-grows-its-own-pattern","palette":{"ground":"#0A0C0F","ivory":"#F1E8D6","vermilion":"#C64B2C","bronze":"#C89A5E","teal":"#3C6E72","slate":"#6B6F76"},"threshold":{"d_c":8.5676274578,"k_c":0.5845004589,"lam_c":10.7496670209,"L_min":3.8208828277,"d8_lam_max":-0.027067,"d8_amp":4.705e-07,"a":0.1,"b":0.9,"u_star":1.0,"v_star":0.9,"rows":[{"d":8.0,"n_star":5,"lam":10.0,"amp":0.0,"k_star":0.6283,"u_min":1.0,"u_max":1.0,"peaks":5},{"d":10.0,"n_star":5,"lam":10.244,"amp":0.7744,"k_star":0.6133,"u_min":0.619,"u_max":1.3934,"peaks":5,"k_max":0.5644,"lam_max":0.057191,"lam_lin":11.1325,"k_minus":0.44721,"k_plus":0.70711},{"d":20.0,"n_star":4,"lam":12.5,"amp":1.8082,"k_star":0.5027,"u_min":0.2532,"u_max":2.0614,"peaks":4,"k_max":0.48666,"lam_max":0.263158,"lam_lin":12.9107,"k_minus":0.27196,"k_plus":0.82222},{"d":40.0,"n_star":4,"lam":12.5,"amp":2.2132,"k_star":0.5027,"u_min":0.1959,"u_max":2.4091,"peaks":4,"k_max":0.42054,"lam_max":0.411011,"lam_lin":14.9406,"k_minus":0.18365,"k_plus":0.86097},{"d":80.0,"n_star":2,"lam":25.0,"amp":3.8066,"k_star":0.2513,"u_min":0.1126,"u_max":3.9192,"peaks":2,"k_max":0.36196,"lam_max":0.518987,"lam_lin":17.3589,"k_minus":0.1273,"k_plus":0.87823}],"L_rows":[{"L":5.0,"unstable_n":[],"n_star":1,"amp":0.0},{"L":10.0,"unstable_n":[1],"n_star":1,"amp":1.415},{"L":12.0,"unstable_n":[1],"n_star":1,"amp":1.759},{"L":20.0,"unstable_n":[1,2],"n_star":2,"amp":1.415},{"L":30.0,"unstable_n":[2,3],"n_star":2,"amp":1.847},{"L":50.0,"unstable_n":[3,4,5,6],"n_star":4,"amp":1.808}],"seed_live":51},"phase":{"points":[{"name":"mitosis","F":0.0367,"k":0.0649,"t":20000,"mean_v":0.0967,"cov15":0.2542,"cov30":0.1211,"H":3.648,"nc":108,"area":86.8,"lam":17.69,"corr":0.586},{"name":"coral","F":0.0545,"k":0.062,"t":20000,"mean_v":0.2035,"cov15":0.5962,"cov30":0.3535,"H":4.448,"nc":1,"area":21980.0,"lam":16.5,"corr":0.81},{"name":"maze","F":0.029,"k":0.057,"t":20000,"mean_v":0.1645,"cov15":0.526,"cov30":0.0346,"H":4.199,"nc":6,"area":3231.7,"lam":16.16,"corr":0.77},{"name":"spots","F":0.03,"k":0.062,"t":20000,"mean_v":0.1106,"cov15":0.2931,"cov30":0.1201,"H":4.018,"nc":127,"area":85.1,"lam":16.04,"corr":0.9},{"name":"chaos","F":0.026,"k":0.051,"t":20000,"mean_v":0.1987,"cov15":0.9473,"cov30":0.0207,"H":3.169,"nc":1,"area":34920.0,"lam":96.0,"corr":0.011}],"N":192,"N_disp":96,"T_end":20000,"seeds":{"mitosis":100,"coral":101,"maze":202,"spots":103,"chaos":2}},"spiral":{"paced":[{"T":2.0,"eff":4.0,"c":3.773348,"lambda":15.09339,"blocked":true},{"T":2.5,"eff":5.0,"c":4.13736,"lambda":20.686802,"blocked":true},{"T":3.0,"eff":6.0,"c":4.296148,"lambda":25.776887,"blocked":true},{"T":3.5,"eff":7.0,"c":4.359831,"lambda":30.51882,"blocked":true},{"T":3.8,"eff":7.6,"c":4.376368,"lambda":33.260394,"blocked":true},{"T":4.0,"eff":4.0,"c":3.773585,"lambda":15.09434,"blocked":false},{"T":4.5,"eff":4.5,"c":3.990423,"lambda":17.956903,"blocked":false},{"T":5.0,"eff":5.0,"c":4.13736,"lambda":20.686802,"blocked":false},{"T":6.0,"eff":6.0,"c":4.296148,"lambda":25.776887,"blocked":false},{"T":8.0,"eff":8.0,"c":4.383402,"lambda":35.067212,"blocked":false},{"T":10.0,"eff":10.0,"c":4.395604,"lambda":43.956044,"blocked":false},{"T":14.0,"eff":14.0,"c":4.397537,"lambda":61.565523,"blocked":false}],"period":3.167142,"T_phase":3.207429,"omega_phase":1.958947,"wavelength":10.083539,"c_eff":3.143807,"c_inf":4.397537,"single":4.396341,"ring":{"lambda":10.5,"cells":42,"period":3.23,"c":3.250774,"alive":true,"u_max_end":0.998402},"L60":{"dt":0.002,"L":60.0,"probe_r":20.0,"probe_period":3.167104,"omega":1.984559,"T_rot_phase":3.166036,"phase_residual_std_rad":0.121897,"wavelength":{"median":9.992222,"q25":9.938274,"q75":10.100221,"n":12},"c_effective":3.156067,"arms_at_r20":9,"core_radius":0.25,"excited_fraction_final":0.314149,"u_max_final":0.99998,"n_crossings":16},"probes":[3.167145,3.167122,3.167139,3.167158]},"clock":{"hopf":[0.505183268,2.3965676407],"cycles":[{"f":0.6,"period":7.7642,"amp":0.9683,"x_max":0.9684,"x_min":7.62e-05},{"f":0.8,"period":7.5009,"amp":0.9598,"x_max":0.9599,"x_min":7.62e-05},{"f":1.0,"period":7.4424,"amp":0.9518,"x_max":0.9518,"x_min":7.62e-05},{"f":1.2,"period":7.4524,"amp":0.944,"x_max":0.9441,"x_min":7.62e-05},{"f":1.5,"period":7.533,"amp":0.9328,"x_max":0.9329,"x_min":7.62e-05},{"f":1.8,"period":7.6723,"amp":0.922,"x_max":0.9221,"x_min":7.62e-05},{"f":2.0,"period":7.8038,"amp":0.915,"x_max":0.9151,"x_min":7.62e-05},{"f":2.2,"period":7.9906,"amp":0.9082,"x_max":0.9083,"x_min":7.62e-05}],"scan":[{"f":0.2,"x_ss":0.800038,"tr":-61.618,"det":80.816,"lam_re":-1.341},{"f":0.4,"x_ss":0.600102,"tr":-21.233,"det":60.627,"lam_re":-3.4},{"f":0.5,"x_ss":0.500152,"tr":-1.046,"det":50.536,"lam_re":-0.523},{"f":0.6,"x_ss":0.400228,"tr":19.133,"det":40.45,"lam_re":16.712},{"f":0.8,"x_ss":0.200608,"tr":59.422,"det":20.325,"lam_re":59.078},{"f":1.0,"x_ss":0.012307,"tr":96.288,"det":2.479,"lam_re":96.263},{"f":1.2,"x_ss":0.000834,"tr":81.253,"det":18.673,"lam_re":81.022},{"f":1.5,"x_ss":0.000381,"tr":57.82,"det":42.152,"lam_re":57.082},{"f":1.8,"x_ss":0.000267,"tr":37.091,"det":62.893,"lam_re":35.309},{"f":2.0,"x_ss":0.000229,"tr":24.195,"det":75.792,"lam_re":20.497},{"f":2.2,"x_ss":0.000203,"tr":11.805,"det":88.184,"lam_re":5.903},{"f":2.4,"x_ss":0.000185,"tr":-0.203,"det":100.195,"lam_re":-0.102},{"f":2.6,"x_ss":0.000171,"tr":-11.919,"det":111.912,"lam_re":-5.96},{"f":3.0,"x_ss":0.000152,"tr":-34.706,"det":134.701,"lam_re":-4.452}],"dsConv":[{"ds":0.1,"period":7.4379},{"ds":0.05,"period":7.4424},{"ds":0.02,"period":7.4452}],"eps":0.0099,"q":7.62e-05}};
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGINARIUM 75 — 고른 판이 스스로 무늬를 낳는다 — 문턱, 위상, 나선, 시계
+   THE EVEN PLATE GROWS ITS OWN PATTERN: THRESHOLD, PHASE, SPIRAL, CLOCK
+   ACT I   · THRESHOLD — 슈나켄베르크 1차원 판 128 칸 · d_c 8.567627 · 분산 곡선 λ(k) · 모드 n*
+   ACT II  · PHASE     — 그레이–스콧 192×192 (화면 96×96) · (F, k) 평면 다섯 위상 · t 20,000
+   ACT III · SPIRAL    — Barkley 흥분성 매질 300×300 · dx 0.25 (L 75) · 파면 절단 → 나선
+   ACT IV  · CLOCK     — 오리건레이터 축약형 · 호프 0.505183 < f < 2.396568 · 주기 7.4424 τ
+   Canvas 2D 전용 · 외부 JS 0 · 외부 음원 0 · 소리는 Web Audio 자체 합성(기본 꺼짐)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const TAU = Math.PI * 2, PI = Math.PI;
+const PL_W = 520, PL_H = 760;
+const C_GROUND = '#0A0C0F', C_IVORY = '#F1E8D6', C_VERM = '#C64B2C', C_BRONZE = '#C89A5E', C_TEAL = '#3C6E72', C_SLATE = '#6B6F76';
+const IVY_A = a => 'rgba(241,232,214,' + a + ')';
+const VRM_A = a => 'rgba(198,75,44,' + a + ')';
+const BRZ_A = a => 'rgba(200,154,94,' + a + ')';
+const TEA_A = a => 'rgba(60,110,114,' + a + ')';
+const SLT_A = a => 'rgba(107,111,118,' + a + ')';
+const SERIF = '"Cormorant Garamond","Bodoni Moda",Georgia,"Liberation Serif","AppleMyungjo",serif';
+const KRSERIF = '"Noto Serif KR","Noto Serif CJK KR","Hahmlet","Bodoni Moda",Georgia,"AppleMyungjo",serif';
+const MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+const SANS = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+const subN = n => String(n).split('').map(c => SUB[c] || c).join('');
+const REDUCED = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+/* 시드 PRNG — mulberry32 (재현용, STUDY 29 의 수치와 같은 씨앗 규약) */
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0; let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/* Box–Muller 표준 정규 난수 한 쌍을 cos → sin 순으로 (파이썬 noise_seq 와 같은 순서) */
+function makeNorm(rng) {
+  let spare = null;
+  return function () {
+    if (spare !== null) { const v = spare; spare = null; return v; }
+    let u1 = rng(); const u2 = rng();
+    if (u1 < 1e-12) u1 = 1e-12;
+    const r = Math.sqrt(-2 * Math.log(u1)), th = TAU * u2;
+    spare = r * Math.sin(th);
+    return r * Math.cos(th);
+  };
+}
+
+/* ═══════════ 128점 복소 FFT (radix-2, in-place) — 스펙트럴 IMEX 용 ═══════════ */
+const FFT_N = 128;
+const FFT_BITREV = (() => { const r = new Int32Array(FFT_N); for (let i = 0; i < FFT_N; i++) { let x = i, y = 0; for (let b = 0; b < 7; b++) { y = (y << 1) | (x & 1); x >>= 1; } r[i] = y; } return r; })();
+const FFT_COS = new Float64Array(FFT_N / 2), FFT_SIN = new Float64Array(FFT_N / 2);
+for (let i = 0; i < FFT_N / 2; i++) { FFT_COS[i] = Math.cos(TAU * i / FFT_N); FFT_SIN[i] = Math.sin(TAU * i / FFT_N); }
+function fft128(re, im, inverse) {
+  const N = FFT_N;
+  for (let i = 0; i < N; i++) { const j = FFT_BITREV[i]; if (j > i) { const tr = re[i]; re[i] = re[j]; re[j] = tr; const ti = im[i]; im[i] = im[j]; im[j] = ti; } }
+  const sgn = inverse ? 1 : -1;
+  for (let len = 2; len <= N; len <<= 1) {
+    const half = len >> 1, step = N / len;
+    for (let i = 0; i < N; i += len) {
+      for (let k = 0; k < half; k++) {
+        const a = i + k, b = a + half;
+        const wr = FFT_COS[k * step], wi = sgn * FFT_SIN[k * step];
+        const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+      }
+    }
+  }
+  if (inverse) { const inv = 1 / N; for (let i = 0; i < N; i++) { re[i] *= inv; im[i] *= inv; } }
+}
+
+/* ═══════════ 그리기 도구 ═══════════ */
+let KSCALE = 1, DPR = 1;
+let dirty = true;
+
+function line(g, x0, y0, x1, y1, st, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.lineCap = 'round'; g.stroke(); }
+function dash(g, x0, y0, x1, y1, st, w, pat) { g.save(); g.setLineDash(pat || [3.5, 3.5]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); g.restore(); }
+function ring(g, x, y, r, st, w) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.strokeStyle = st; g.lineWidth = w || 1; g.stroke(); }
+function dot(g, x, y, r, st) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); g.fillStyle = st; g.fill(); }
+function txt(g, s, x, y, font, color, align, ls) {
+  g.font = font; g.fillStyle = color; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+  const hasLS = ('letterSpacing' in g);
+  if (hasLS) g.letterSpacing = (ls || '0px');
+  g.fillText(s, x, y);
+  if (hasLS) g.letterSpacing = '0px';
+}
+function tri(g, x, y, hw, h, up, st) {
+  g.beginPath();
+  if (up) { g.moveTo(x, y - h); g.lineTo(x + hw, y); g.lineTo(x - hw, y); }
+  else { g.moveTo(x, y + h); g.lineTo(x + hw, y); g.lineTo(x - hw, y); }
+  g.closePath(); g.fillStyle = st; g.fill();
+}
+function poly(g, pts, st, w, close) {
+  if (!pts || pts.length < 2) return;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  if (close) g.closePath();
+  g.strokeStyle = st; g.lineWidth = w || 1; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+}
+function rectBox(g, x, y, w, h, st, lw) { g.strokeStyle = st; g.lineWidth = lw || 1; g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1); }
+function fillRect(g, x, y, w, h, st) { g.fillStyle = st; g.fillRect(x, y, w, h); }
+function actHead(g, left, right, caption) {
+  g.setTransform(KSCALE, 0, 0, KSCALE, 0, 0);
+  g.clearRect(0, 0, PL_W, PL_H);
+  txt(g, left, 26, 31, '500 9px ' + MONO, IVY_A(.52), 'left', '1.6px');
+  txt(g, right, 494, 31, '500 8.2px ' + MONO, IVY_A(.40), 'right', '1.0px');
+  line(g, 26, 40.5, 494, 40.5, IVY_A(.12), 1);
+  txt(g, caption, 260, 742, '500 9.4px ' + MONO, IVY_A(.74), 'center', '1.9px');
+}
+/* ═══════════ 소리 — Web Audio 자체 합성 (기본 꺼짐, 외부 음원 0) ═══════════
+   ACT I  · THRESHOLD — d 가 임계를 넘는 순간 한 음이 켜지고, 판의 파수 k_max 에 비례해 음높이가 정해진다
+   ACT II · PHASE     — 덩어리 수가 바뀔 때마다 짧은 클릭
+   ACT III· SPIRAL    — 파면이 지날 때마다 회전 주기 T 만큼의 길이로 한 음
+   ACT IV · CLOCK     — 봉우리마다 짧은 맥박, 호프 밖에서는 침묵 */
+const AUDIO = (function () {
+  let ac = null, master = null, on = false, err = null, lastT = 0;
+  let droneOsc = null, droneGain = null, droneFreq = 0;
+  function init() {
+    if (ac) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { err = 'no AudioContext'; return false; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.0; master.connect(ac.destination); return true;
+    } catch (e) { err = String(e); return false; }
+  }
+  function tone(freq, dur, vol, type, delay) {
+    if (!on || !ac) return;
+    try {
+      const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t0);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) { } };
+    } catch (e) { }
+  }
+  function use(gap) {
+    const now = (window.performance && performance.now ? performance.now() : Date.now());
+    if (now - lastT < (gap || 50)) return false;
+    lastT = now; return true;
+  }
+  function enable() {
+    if (!init()) return false;
+    on = true;
+    try { if (ac.state === 'suspended') { const p = ac.resume(); if (p && p.catch) p.catch(function () { }); } } catch (e) { }
+    try { master.gain.setTargetAtTime(0.55, ac.currentTime, 0.12); } catch (e) { master.gain.value = 0.55; }
+    return true;
+  }
+  function disable() {
+    on = false;
+    if (ac) { try { master.gain.setTargetAtTime(0.0, ac.currentTime, 0.06); } catch (e) { master.gain.value = 0; } }
+    if (droneGain && ac) { try { droneGain.gain.setTargetAtTime(0, ac.currentTime, 0.08); } catch (e) { } }
+  }
+  function toggle() {
+    if (on) disable(); else enable();
+    const b = document.getElementById('btnSound');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('is-on', on); }
+    return on;
+  }
+  /* ACT I — 지속음: 임계를 넘은 판의 파수 k_max 에 비례하는 음높이 */
+  function thDrone(freq, level) {
+    if (!on || !ac) return;
+    try {
+      if (!droneOsc) {
+        droneOsc = ac.createOscillator(); droneGain = ac.createGain();
+        droneOsc.type = 'sine'; droneGain.gain.value = 0.0;
+        droneOsc.connect(droneGain); droneGain.connect(master); droneOsc.start();
+      }
+      const f = clamp(freq, 60, 1400);
+      if (Math.abs(f - droneFreq) > 0.4) { droneFreq = f; droneOsc.frequency.setTargetAtTime(f, ac.currentTime, 0.05); }
+      droneGain.gain.setTargetAtTime(clamp(level, 0, 0.09), ac.currentTime, 0.18);
+    } catch (e) { }
+  }
+  function thSilence() { if (droneGain && ac) { try { droneGain.gain.setTargetAtTime(0, ac.currentTime, 0.12); } catch (e) { } } }
+  return {
+    toggle: toggle, isOn: function () { return on; }, tone: tone, use: use,
+    /* THRESHOLD */
+    thEnter: function (freq) { tone(clamp(freq, 60, 1400), 0.7, 0.05, 'sine'); tone(clamp(freq, 60, 1400) * 1.5, 0.6, 0.024, 'sine', 0.02); },
+    thDrone: thDrone, thSilence: thSilence,
+    /* PHASE */
+    phClick: function (n) {
+      if (!use(90)) return;
+      const k = (n || 1) % 11;
+      tone(300 + k * 46, 0.06, 0.032, 'triangle');
+    },
+    /* SPIRAL */
+    spPass: function (T) {
+      if (!use(260)) return;
+      const f = clamp(210 * (3.163 / (T || 3.16)), 90, 720);
+      tone(f, 0.34, 0.034, 'sine'); tone(f * 2.01, 0.2, 0.012, 'sine', 0.01);
+    },
+    spCut: function () { tone(92, 0.22, 0.05, 'sine'); },
+    spSeed: function () { tone(196, 0.3, 0.04, 'sine'); },
+    /* CLOCK */
+    ckPulse: function (T) {
+      if (!use(220)) return;
+      const f = clamp(90 * (7.4424 / (T || 7.4424)) + 42, 50, 200);
+      tone(f, 0.11, 0.05, 'sine');
+    },
+    ckStop: function () { tone(64, 0.5, 0.035, 'sine'); },
+    describe: function () { return { on: on, state: ac ? ac.state : 'none', err: err }; }
+  };
+})();
+/* ═══════════ ACT I · THRESHOLD — 슈나켄베르크 1차원 판 (스펙트럴 IMEX, 128 칸) ═══════════
+   u_t = a − u + u²v + u_xx ,  v_t = b − u²v + d v_xx   (a = 0.1, b = 0.9, u* = 1.0, v* = 0.9)
+   λ_±(k) = [T(k) ± √(T(k)² − 4Δ(k))]/2,  T = −0.2 − (1+d)k²,  Δ = 1 − (0.8d − 1)k² + d k⁴
+   d_c = 8.5676274578, k_c = 0.5845004589, λ_c = 10.7496670209, L_min = 3.8208828277 */
+const NOT_A_NUM = 0 / 0;
+const TH = {
+  N: 128, L: 50, dt: 0.02, a: 0.1, b: 0.9, us: 1.0, vs: 0.9,
+  d: 20, t: 0, playing: true, showCurve: true, showMarks: true, seed: 51,
+  stepsPerFrame: 30, kymoEvery: 2, frameTick: 0,
+  u: new Float64Array(128), v: new Float64Array(128),
+  re: new Float64Array(128), im: new Float64Array(128), re2: new Float64Array(128), im2: new Float64Array(128),
+  k2: new Float64Array(128), lu: new Float64Array(128), lv: new Float64Array(128),
+  band: null, kmax: NOT_A_NUM, lammax: NOT_A_NUM, lamlin: NOT_A_NUM, unstable: false,
+  nStar: 0, kStar: 0, lam: 0, amp: 0, uMin: 1, uMax: 1, vMin: 0.9, vMax: 0.9, uMean: 1, peaks: 0, powerTop: 1,
+  hist: [], crossings: 0, resets: 0, dChanges: 0, presets: 0, curveToggles: 0, markToggles: 0, playToggles: 0,
+  kmaxPrevD: 20, wasAbove: false
+};
+(function () {
+  const L = TH.L, N = TH.N;
+  for (let m = 0; m < N; m++) {
+    const mm = Math.min(m, N - m);
+    const k = TAU * mm / L;
+    TH.k2[m] = k * k;
+  }
+})();
+function thLinFactors() {
+  const dt = TH.dt, N = TH.N, d = TH.d;
+  for (let m = 0; m < N; m++) {
+    TH.lu[m] = 1 / (1 + dt * TH.k2[m]);
+    TH.lv[m] = 1 / (1 + dt * d * TH.k2[m]);
+  }
+}
+/* λ_+(k) — 스펙트럴 분산 관계 */
+function thLambdaAt(k, d) {
+  const k2 = k * k;
+  const T = -0.2 - (1 + d) * k2;
+  const D = 1 - (0.8 * d - 1) * k2 + d * k2 * k2;
+  const disc = T * T - 4 * D;
+  if (disc < 0) return T / 2;
+  return (T + Math.sqrt(disc)) / 2;
+}
+function thRecalc(d) {
+  TH.d = d;
+  thLinFactors();
+  const B = 0.8 * d - 1, disc = B * B - 4 * d;
+  if (B > 0 && disc > 0) {
+    const s = Math.sqrt(disc);
+    TH.band = [Math.sqrt((B - s) / (2 * d)), Math.sqrt((B + s) / (2 * d))];
+    TH.unstable = true;
+  } else { TH.band = null; TH.unstable = false; }
+  // k_max : λ_+(k) 의 최대 — 0 … 1.2 를 훑고 포물선 보간
+  const lo = TH.band ? Math.max(0, TH.band[0] - 0.08) : 0;
+  const hi = TH.band ? Math.min(1.2, TH.band[1] + 0.08) : 1.2;
+  const M = 800; let bestK = 0, bestL = -1e9, bi = 0; const arr = new Float64Array(M + 1);
+  for (let i = 0; i <= M; i++) { const k = lo + (hi - lo) * i / M; const l = thLambdaAt(k, d); arr[i] = l; if (l > bestL) { bestL = l; bi = i; } }
+  if (bi > 0 && bi < M) {
+    const y0 = arr[bi - 1], y1 = arr[bi], y2 = arr[bi + 1], den = y0 - 2 * y1 + y2;
+    const sh = Math.abs(den) > 1e-30 ? 0.5 * (y0 - y2) / den : 0;
+    const step = (hi - lo) / M;
+    bestK = lo + (bi + sh) * step; bestL = y1 - 0.25 * (y0 - y2) * sh;
+  } else bestK = lo + (hi - lo) * bi / M;
+  TH.kmax = bestK; TH.lammax = bestL;
+  TH.lamlin = bestK > 0 ? TAU / bestK : NOT_A_NUM;
+}
+/* 판의 길이 L 을 바꾼다 (검증용 — L_min 보다 짧은 판 시험) */
+function thSetL(L) {
+  TH.L = L;
+  for (let m = 0; m < TH.N; m++) { const mm = Math.min(m, TH.N - m); const k = TAU * mm / L; TH.k2[m] = k * k; }
+  thLinFactors();
+}
+function thReset(seed) {
+  TH.seed = (seed === void 0 ? TH.seed : seed);
+  const rng = makeRng(TH.seed), norm = makeNorm(rng), N = TH.N;
+  for (let i = 0; i < N; i++) TH.u[i] = TH.us + 1e-3 * norm();
+  for (let i = 0; i < N; i++) TH.v[i] = TH.vs + 1e-3 * norm();
+  TH.t = 0; TH.crossings = 0; TH.resets++;
+  TH.hist = [];
+  thKymoClear();
+  thMeasure();
+}
+function thStepOnce() {
+  const N = TH.N, dt = TH.dt, a = TH.a, b = TH.b, u = TH.u, v = TH.v;
+  const re = TH.re, im = TH.im;
+  for (let i = 0; i < N; i++) {
+    const ui = u[i], vi = v[i], uvv = ui * ui * vi;
+    re[i] = ui + dt * (a - ui + uvv); im[i] = 0;
+  }
+  fft128(re, im, false);
+  for (let m = 0; m < N; m++) { const f = TH.lu[m]; re[m] *= f; im[m] *= f; }
+  fft128(re, im, true);
+  for (let i = 0; i < N; i++) u[i] = re[i];
+  for (let i = 0; i < N; i++) {
+    const ui = u[i], vi = v[i];
+    re[i] = vi + dt * (b - ui * ui * vi); im[i] = 0;
+  }
+  fft128(re, im, false);
+  for (let m = 0; m < N; m++) { const f = TH.lv[m]; re[m] *= f; im[m] *= f; }
+  fft128(re, im, true);
+  for (let i = 0; i < N; i++) v[i] = re[i];
+  TH.t += dt;
+}
+function thMeasure() {
+  const N = TH.N, u = TH.u, v = TH.v;
+  let mn = 1e9, mx = -1e9, sum = 0, vmn = 1e9, vmx = -1e9;
+  for (let i = 0; i < N; i++) { const x = u[i]; if (x < mn) mn = x; if (x > mx) mx = x; sum += x; const y = v[i]; if (y < vmn) vmn = y; if (y > vmx) vmx = y; }
+  TH.uMin = mn; TH.uMax = mx; TH.uMean = sum / N; TH.vMin = vmn; TH.vMax = vmx; TH.amp = mx - mn;
+  const mean = sum / N;
+  // 이산 푸리에 파워 — 진폭 최대 빈 n*
+  const re = TH.re2, im = TH.im2;
+  for (let i = 0; i < N; i++) { re[i] = u[i] - mean; im[i] = 0; }
+  fft128(re, im, false);
+  const P = new Float64Array(N / 2 + 1); let tot = 0;
+  for (let m = 1; m <= N / 2; m++) { P[m] = re[m] * re[m] + im[m] * im[m]; tot += P[m]; }
+  let bi = 1, bp = -1;
+  for (let m = 1; m <= N / 2; m++) if (P[m] > bp) { bp = P[m]; bi = m; }
+  TH.nStar = bi; TH.powerTop = tot > 0 ? bp / tot : 1;
+  TH.lam = TH.L / bi;
+  TH.kStar = TAU * bi / TH.L;
+  TH.peaks = 0; for (let i = 0; i < N; i++) { const j = (i + N - 1) % N; if (u[i] > mean && u[j] <= mean) TH.peaks++; }
+}
+/* 빠른 실행 — 검증용: 씨앗에서 t 까지 달리고 잰다 */
+function thRunFast(d, tEnd, seed) {
+  thRecalc(d); thReset(seed);
+  const n = Math.round((tEnd === void 0 ? 200 : tEnd) / TH.dt);
+  for (let i = 0; i < n; i++) thStepOnce();
+  thMeasure();
+  return { d: d, t: TH.t, n: TH.nStar, k_star: TH.kStar, lam: TH.lam, amp: TH.amp, u_min: TH.uMin, u_max: TH.uMax, top: TH.powerTop, peaks: TH.peaks };
+}
+/* ── 카이모그래프 (128 × 168) ── */
+const TH_KYMO_H = 168;
+let thKymo = null, thKymoCtx = null, thKymoImg = null, thKymoU32 = null, thKymoLUT = null;
+function thKymoInit() {
+  if (thKymo) return;
+  thKymo = document.createElement('canvas'); thKymo.width = TH.N; thKymo.height = TH_KYMO_H;
+  thKymoCtx = thKymo.getContext('2d');
+  thKymoImg = thKymoCtx.createImageData(TH.N, TH_KYMO_H);
+  thKymoU32 = new Uint32Array(thKymoImg.data.buffer);
+  // u 0 … 4.0 → 바탕 → 청록 → 상아 (packed ABGR, little-endian)
+  thKymoLUT = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255; let r, gg, b;
+    if (t < 0.32) { const q = t / 0.32; r = lerp(10, 60, q); gg = lerp(12, 110, q); b = lerp(15, 114, q); }
+    else { const q = (t - 0.32) / 0.68; r = lerp(60, 241, q); gg = lerp(110, 232, q); b = lerp(114, 214, q); }
+    thKymoLUT[i] = (255 << 24) | (Math.round(b) << 16) | (Math.round(gg) << 8) | Math.round(r);
+  }
+  thKymoClear();
+}
+function thKymoClear() {
+  if (!thKymo) return;
+  const buf = thKymoU32, c = (255 << 24) | (15 << 16) | (12 << 8) | 10;
+  buf.fill(c);
+  thKymoCtx.putImageData(thKymoImg, 0, 0);
+  TH.frameTick = 0;
+}
+function thKymoPush() {
+  if (!thKymo) return;
+  const buf = thKymoU32, N = TH.N, H = TH_KYMO_H, u = TH.u, LUT = thKymoLUT;
+  buf.copyWithin(0, N);
+  const off = (H - 1) * N;
+  for (let i = 0; i < N; i++) {
+    let idx = Math.round((u[i] - 0.1) / 2.8 * 255);
+    idx = idx < 0 ? 0 : idx > 255 ? 255 : idx;
+    buf[off + i] = LUT[idx];
+  }
+  thKymoCtx.putImageData(thKymoImg, 0, 0);
+}
+function thAnimate() {
+  if (!TH.playing) return;
+  const n = TH.stepsPerFrame;
+  for (let i = 0; i < n; i++) thStepOnce();
+  thMeasure();
+  TH.frameTick++;
+  if (TH.frameTick % TH.kymoEvery === 0) thKymoPush();
+  // 소리 — 임계 교차와 지속음
+  const above = TH.d > DATA.threshold.d_c && TH.unstable;
+  if (above && !TH.wasAbove) AUDIO.thEnter(165 * (TH.kmax / 0.5845));
+  if (above) AUDIO.thDrone(165 * (TH.kmax / 0.5845), 0.012 + 0.05 * clamp(TH.amp / 1.8, 0, 1));
+  else AUDIO.thSilence();
+  TH.wasAbove = above;
+}
+function thInit() {
+  thRecalc(20); thKymoInit(); thReset(DATA.threshold.seed_live);
+  TH.wasAbove = false;
+}
+/* ═══════════ ACT II · PHASE — 그레이–스콧 192×192 (화면 96×96) · (F, k) 평면 다섯 위상 ═══════════
+   u_t = Du∇²u − uv² + F(1−u) ,  v_t = Dv∇²v + uv² − (F+k)v   (Du = 1.0, Dv = 0.5, 9점 라플라시안, Δt = 1, 주기 경계)
+   초기: u = 1, v = 0; 중심 20×20 만 u = 0.5, v = 0.25 (±1 % 잡음) — Pearson 1993 의 조제법 */
+const PH = {
+  N: 192, T_end: 20000, stepsPerFrame: 4, stepBtn: 100,
+  F: 0.0367, k: 0.0649, preset: 'mitosis', playing: true, measureOn: true,
+  t: 0, u: null, v: null, u2: null, v2: null, snap12: null,
+  m: { mean_v: 0, cov15: 0, cov30: 0, H: 0, nc: 0, area: 0, lam: null, m_star: 0, corr: null },
+  measured: false, lastMeasureT: -1, measureCount: 0, resets: 0, presets: 0, seed: 100,
+  changes: 0, lastNc: -1, ticks: 0, fft64: null
+};
+(function () {
+  const N = PH.N, n = N * N;
+  PH.u = new Float32Array(n); PH.v = new Float32Array(n); PH.u2 = new Float32Array(n); PH.v2 = new Float32Array(n);
+})();
+
+function phSeedReset(seed) {
+  PH.seed = seed;
+  const N = PH.N, u = PH.u, v = PH.v;
+  u.fill(1); v.fill(0);
+  const rng = makeRng(seed), norm = makeNorm(rng);
+  const s = 10, c = N >> 1;
+  for (let r = c - s; r < c + s; r++) {
+    for (let q = c - s; q < c + s; q++) {
+      const nz = 1 + 0.01 * norm();
+      u[r * N + q] = 0.5 * nz; v[r * N + q] = 0.25 * nz;
+    }
+  }
+  PH.t = 0; PH.snap12 = null; PH.lastMeasureT = -1; PH.measured = false; PH.lastNc = -1;
+  PH.resets++;
+  PH.m = { mean_v: 0, cov15: 0, cov30: 0, H: 0, nc: 0, area: 0, lam: null, m_star: 0, corr: null };
+}
+function phStepOnce() {
+  const N = PH.N, u = PH.u, v = PH.v, u2 = PH.u2, v2 = PH.v2, F = PH.F, k = PH.k;
+  const Du = 1.0, Dv = 0.5, Fk = F + k;
+  for (let y = 0; y < N; y++) {
+    const ym = (y === 0 ? N - 1 : y - 1) * N, y0 = y * N, yp = (y === N - 1 ? 0 : y + 1) * N;
+    for (let x = 0; x < N; x++) {
+      const xm = (x === 0 ? N - 1 : x - 1), xp = (x === N - 1 ? 0 : x + 1), i = y0 + x;
+      const iu = u[i], iv = v[i];
+      const lu = 0.2 * (u[y0 + xm] + u[y0 + xp] + u[ym + x] + u[yp + x]) + 0.05 * (u[ym + xm] + u[ym + xp] + u[yp + xm] + u[yp + xp]) - iu;
+      const lv = 0.2 * (v[y0 + xm] + v[y0 + xp] + v[ym + x] + v[yp + x]) + 0.05 * (v[ym + xm] + v[ym + xp] + v[yp + xm] + v[yp + xp]) - iv;
+      const uvv = iu * iv * iv;
+      u2[i] = iu + Du * lu - uvv + F * (1 - iu);
+      v2[i] = iv + Dv * lv + uvv - Fk * iv;
+    }
+  }
+  PH.u = u2; PH.v = v2; PH.u2 = u; PH.v2 = v;
+  PH.t++;
+  if (PH.t === 12000) { PH.snap12 = PH.v.slice(); }
+}
+function phAdvance(n) {
+  const T = PH.T_end;
+  for (let i = 0; i < n && PH.t < T; i++) phStepOnce();
+  const due = PH.t % 250 === 0 || PH.t >= T;
+  if (PH.measureOn && (due || PH.t - PH.lastMeasureT >= 250)) phMeasure();
+}
+
+/* ── 덩어리: v > 0.15, 4-연결(주기 경계), 넓이 ≥ 4 ── */
+const PH_STACK = new Int32Array(192 * 192);
+const PH_SEEN = new Uint8Array(192 * 192);
+function phComponents() {
+  const N = PH.N, v = PH.v, seen = PH_SEEN, st = PH_STACK;
+  seen.fill(0);
+  let sizes = [], nc = 0, sumArea = 0;
+  for (let i0 = 0; i0 < N * N; i0++) {
+    if (seen[i0] || v[i0] <= 0.15) continue;
+    let sp = 0; st[sp++] = i0; seen[i0] = 1; let size = 0;
+    while (sp > 0) {
+      const i = st[--sp]; size++;
+      const x = i % N, y = (i - x) / N;
+      const xm = x === 0 ? N - 1 : x - 1, xp = x === N - 1 ? 0 : x + 1;
+      const ym = y === 0 ? N - 1 : y - 1, yp = y === N - 1 ? 0 : y + 1;
+      let j = y * N + xm; if (!seen[j] && v[j] > 0.15) { seen[j] = 1; st[sp++] = j; }
+      j = y * N + xp; if (!seen[j] && v[j] > 0.15) { seen[j] = 1; st[sp++] = j; }
+      j = ym * N + x; if (!seen[j] && v[j] > 0.15) { seen[j] = 1; st[sp++] = j; }
+      j = yp * N + x; if (!seen[j] && v[j] > 0.15) { seen[j] = 1; st[sp++] = j; }
+    }
+    if (size >= 4) { nc++; sumArea += size; sizes.push(size); }
+  }
+  return { nc: nc, area: nc > 0 ? sumArea / nc : 0 };
+}
+/* ── 방사 평균 스펙트럼: 두 칸씩 줄인 96×96 을 다시 3칸씩(→64×64) 줄여 FFT, 파장은 192 칸 단위로 환산 ── */
+function phSpectrum() {
+  const n = 64, stride = 3, N = PH.N, v = PH.v;   // 192 = 64 × 3
+  const reR = PH._re || (PH._re = new Float64Array(64 * 64));
+  const imR = PH._im || (PH._im = new Float64Array(64 * 64));
+  let mean = 0;
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) mean += v[(y * stride) * N + x * stride];
+  mean /= 64 * 64;
+  for (let y = 0; y < 64; y++) {
+    const row = y * 64;
+    for (let x = 0; x < 64; x++) { reR[row + x] = v[(y * stride) * N + x * stride] - mean; imR[row + x] = 0; }
+    const rr = reR.subarray(row, row + 64), ii = imR.subarray(row, row + 64);
+    phFft64(rr, ii);
+  }
+  const tmpR = new Float64Array(64), tmpI = new Float64Array(64);
+  for (let x = 0; x < 64; x++) {
+    for (let y = 0; y < 64; y++) { tmpR[y] = reR[y * 64 + x]; tmpI[y] = imR[y * 64 + x]; }
+    phFft64(tmpR, tmpI);
+    for (let y = 0; y < 64; y++) { reR[y * 64 + x] = tmpR[y]; imR[y * 64 + x] = tmpI[y]; }
+  }
+  const mmax = 45, rad = new Float64Array(mmax + 1), cnt = new Float64Array(mmax + 1);
+  for (let y = 0; y < 64; y++) {
+    const ky = y <= 32 ? y : y - 64;
+    for (let x = 0; x < 64; x++) {
+      const kx = x <= 32 ? x : x - 64;
+      const m = Math.round(Math.sqrt(kx * kx + ky * ky));
+      if (m > mmax) continue;
+      const p = reR[y * 64 + x] * reR[y * 64 + x] + imR[y * 64 + x] * imR[y * 64 + x];
+      rad[m] += p; cnt[m] += 1;
+    }
+  }
+  for (let m = 0; m <= mmax; m++) rad[m] /= Math.max(cnt[m], 1);
+  const lo = 2; let bi = lo, bp = -1;
+  for (let m = lo; m <= mmax; m++) if (rad[m] > bp) { bp = rad[m]; bi = m; }
+  let mstar = bi;
+  if (bi > lo && bi < mmax) {
+    const y0 = rad[bi - 1], y1 = rad[bi], y2 = rad[bi + 1], den = y0 - 2 * y1 + y2;
+    if (Math.abs(den) > 1e-30) { let sh = 0.5 * (y0 - y2) / den; sh = clamp(sh, -0.5, 0.5); mstar = bi + sh; }
+  }
+  // 파장 (원래 192 칸 단위): 두 칸씩(그리고 세 칸씩) 줄인 64×64 에서 잰 m* 는 192 칸 기준 파장 λ = 192 / m*
+  const lam = mstar > 0 ? N / mstar : null;
+  return { lam: lam, m_star: mstar };
+}
+function phFft64(re, im) {
+  // subarray 를 쓰므로 offset 0 기준으로 동작 — 길이 64
+  const N = 64;
+  for (let i = 0; i < N; i++) {
+    let x = i, y = 0; for (let b = 0; b < 6; b++) { y = (y << 1) | (x & 1); x >>= 1; }
+    if (y > i) { const tr = re[i]; re[i] = re[y]; re[y] = tr; const ti = im[i]; im[i] = im[y]; im[y] = ti; }
+  }
+  for (let len = 2; len <= N; len <<= 1) {
+    const half = len >> 1, ang = -TAU / len, wr0 = Math.cos(ang), wi0 = Math.sin(ang);
+    for (let i = 0; i < N; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < half; k++) {
+        const a = i + k, b = a + half;
+        const xr = re[b] * cr - im[b] * ci, xi = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        const nr = cr * wr0 - ci * wi0; ci = cr * wi0 + ci * wr0; cr = nr;
+      }
+    }
+  }
+}
+function phMeasure() {
+  const v = PH.v, N = PH.N, n = N * N;
+  let sum = 0, c15 = 0, c30 = 0;
+  const hist = new Int32Array(40);
+  for (let i = 0; i < n; i++) {
+    const x = v[i]; sum += x;
+    if (x > 0.15) c15++; if (x > 0.30) c30++;
+    let b = Math.floor(x / 0.015); if (b < 0) b = 0; if (b > 39) b = 39;
+    hist[b]++;
+  }
+  let H = 0;
+  for (let b = 0; b < 40; b++) if (hist[b] > 0) { const p = hist[b] / n; H -= p * Math.log2(p); }
+  const comp = phComponents();
+  const sp = phSpectrum();
+  let lam = sp.lam;
+  if (lam !== null && lam > 90) lam = null;   // 경계 모드 (m = 2, λ = 96) — 고유 파장 없음
+  let corr = null;
+  if (PH.snap12 && PH.t >= PH.T_end) {
+    const a = PH.snap12, b = v;
+    let ma = 0, mb = 0; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; }
+    ma /= n; mb /= n;
+    let sab = 0, saa = 0, sbb = 0;
+    for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+    corr = (saa > 0 && sbb > 0) ? sab / Math.sqrt(saa * sbb) : null;
+  }
+  PH.m = { mean_v: sum / n, cov15: c15 / n, cov30: c30 / n, H: H, nc: comp.nc, area: comp.area, lam: lam, m_star: sp.m_star, corr: corr };
+  PH.lastMeasureT = PH.t; PH.measured = true; PH.measureCount++;
+  return PH.m;
+}
+/* 프리셋 · 조작 */
+function phPresetByName(name) {
+  const P = DATA.phase.points;
+  for (let i = 0; i < P.length; i++) if (P[i].name === name) return P[i];
+  return null;
+}
+function phSetPreset(name) {
+  const p = phPresetByName(name); if (!p) return;
+  PH.F = p.F; PH.k = p.k; PH.preset = name; PH.presets++;
+  PH.playing = true;
+  phSeedReset(DATA.phase.seeds[name] || 100);
+  if (PH.measureOn) phMeasure();
+}
+function phSetCustom(F, k) {
+  PH.F = clamp(F, 0.020, 0.060); PH.k = clamp(k, 0.045, 0.070); PH.preset = '';
+  PH.changes++;
+  PH.playing = true;
+  phSeedReset(100);
+  if (PH.measureOn) phMeasure();
+}
+function phReseed() { phSeedReset(PH.seed + 1); if (PH.measureOn) phMeasure(); }
+function phAnimate() {
+  if (!PH.playing || PH.t >= PH.T_end) return;
+  phAdvance(PH.stepsPerFrame);
+  if (PH.measured && PH.m.nc !== PH.lastNc) { if (PH.lastNc >= 0) AUDIO.phClick(PH.m.nc); PH.lastNc = PH.m.nc; }
+}
+function phInit() {
+  phSetPreset('mitosis');
+}
+/* ═══════════ ACT III · SPIRAL — Barkley 흥분성 매질 300×300 · dx 0.25 (L 75) · Δt 0.004 ═══════════
+   u_t = D∇²u + (1/ε) u(1−u)(u − (v+b)/a) ,  v_t = u − v ;  a = 0.75, b = 0.02, ε = 0.02, D = 1
+   노이만(no-flux) 경계 · 명시적 오일러. 파면을 손가락으로 그어 u = 0 으로 지우면 자유 끝이 말려 나선이 된다. */
+const SP = {
+  N: 300, L: 75, dx: 0.25, dt: 0.004, a: 0.75, b: 0.02, eps: 0.02, D: 1.0,
+  stepsPerFrame: 9, stepBtn: 25, sampleEvery: 1,
+  t: 0, playing: true, paceT: 5, resets: 0, seeds: 0, cuts: 0, ignites: 0, steps: 0, playToggles: 0,
+  u: null, v: null, u2: null, v2: null,
+  T: null, omega: null, lam: null, c: null, excited: 0, uMax: 0,
+  coreX: 150, coreY: 150, coreFound: false, lastCoreT: -99, lamT: -99, measT: -99,
+  probes: [], probeHist: [], frameTick: 0, crossCount: 0,
+  W: 300, PX: 110, PY: 56, PS: 300
+};
+(function () {
+  const n = SP.N * SP.N;
+  SP.u = new Float32Array(n); SP.v = new Float32Array(n); SP.u2 = new Float32Array(n); SP.v2 = new Float32Array(n);
+  const c0 = SP.N >> 1, r = 80;   // 20 단위 = 80 칸
+  SP.probes = [{ r: c0, c: c0 + r, k: 'E' }, { r: c0 + r, c: c0, k: 'S' }, { r: c0, c: c0 - r, k: 'W' }, { r: c0 - r, c: c0, k: 'N' }];
+})();
+
+function spResetAll() {
+  SP.u.fill(0); SP.v.fill(0); SP.t = 0;
+  SP.T = null; SP.omega = null; SP.lam = null; SP.c = null; SP.excited = 0; SP.uMax = 0;
+  SP.coreX = SP.N >> 1; SP.coreY = SP.N >> 1; SP.coreFound = false; SP.lastCoreT = -99; SP.lamT = -99; SP.measT = -99;
+  SP.probeHist = SP.probes.map(function () { return { prevU: 0, prevT: 0, armed: true, crosses: [] }; });
+  SP.resets++;
+}
+function spStepOnce() {
+  const N = SP.N, u = SP.u, v = SP.v, u2 = SP.u2, v2 = SP.v2;
+  const dt = SP.dt, inv = 1 / (SP.dx * SP.dx), ieps = 1 / SP.eps, a = SP.a, b = SP.b;
+  for (let y = 0; y < N; y++) {
+    const ym = (y === 0 ? 0 : y - 1) * N, y0 = y * N, yp = (y === N - 1 ? N - 1 : y + 1) * N;
+    for (let x = 0; x < N; x++) {
+      const xm = x === 0 ? 0 : x - 1, xp = x === N - 1 ? N - 1 : x + 1, i = y0 + x;
+      const iu = u[i], iv = v[i];
+      const lap = (u[y0 + xm] + u[y0 + xp] + u[ym + x] + u[yp + x] - 4 * iu) * inv;
+      const rct = ieps * iu * (1 - iu) * (iu - (iv + b) / a);
+      u2[i] = iu + dt * (lap + rct);
+      v2[i] = iv + dt * (iu - iv);
+    }
+  }
+  SP.u = u2; SP.v = v2; SP.u2 = u; SP.v2 = v;
+  SP.t += dt; SP.steps++;
+}
+/* 파면 하나 — 왼쪽 8칸(2.0 단위)을 u = 1 로 */
+function spSeedFront() {
+  const N = SP.N, u = SP.u;
+  for (let y = 0; y < N; y++) for (let x = 0; x < 8; x++) u[y * N + x] = 1.0;
+  SP.seeds++;
+  spClearProbeHistory();
+}
+function spClearProbeHistory() {
+  for (let q = 0; q < SP.probeHist.length; q++) { const h = SP.probeHist[q]; h.crosses = []; h.armed = true; h.prevU = SP.u[SP.probes[q].r * SP.N + SP.probes[q].c]; h.prevT = SP.t; }
+  SP.T = null; SP.omega = null;
+}
+function spProbeSample() {
+  const N = SP.N, u = SP.u, t = SP.t;
+  for (let q = 0; q < SP.probes.length; q++) {
+    const pr = SP.probes[q], h = SP.probeHist[q];
+    const cur = u[pr.r * N + pr.c];
+    if (h.armed && h.prevU <= 0.5 && cur > 0.5) {
+      const tc = h.prevT + (0.5 - h.prevU) / (cur - h.prevU) * (t - h.prevT);
+      h.crosses.push(tc); if (h.crosses.length > 8) h.crosses.shift();
+      h.armed = false; SP.crossCount++;
+      if (h.crosses.length >= 2) { const d = h.crosses[h.crosses.length - 1] - h.crosses[h.crosses.length - 2]; AUDIO.spPass(d); }
+    } else if (!h.armed && cur < 0.2) h.armed = true;
+    h.prevU = cur; h.prevT = t;
+  }
+  // 국소 통과 주기 T — 네 지점의 마지막 간격 중앙값들의 중앙값
+  const Ts = [];
+  for (let q = 0; q < SP.probeHist.length; q++) {
+    const cs = SP.probeHist[q].crosses;
+    if (cs.length >= 3) {
+      const d = []; for (let i = Math.max(1, cs.length - 3); i < cs.length; i++) d.push(cs[i] - cs[i - 1]);
+      d.sort(function (a, b) { return a - b; });
+      Ts.push(d[Math.floor(d.length / 2)]);
+    }
+  }
+  if (Ts.length) { Ts.sort(function (a, b) { return a - b; }); SP.T = Ts[Math.floor(Ts.length / 2)]; SP.omega = TAU / SP.T; }
+}
+/* 위상 특이점 — 복소장 (u − 0.5) + i(v − 0.2) 의 소용돌이 */
+function spAngle(ui, vi) { return Math.atan2(vi - 0.2, ui - 0.5); }
+function spWindingAt(x, y) {
+  const N = SP.N, u = SP.u, v = SP.v, i00 = y * N + x, i01 = i00 + 1, i10 = i00 + N, i11 = i10 + 1;
+  const a0 = spAngle(u[i00], v[i00]), a1 = spAngle(u[i01], v[i01]), a2 = spAngle(u[i11], v[i11]), a3 = spAngle(u[i10], v[i10]);
+  let s = 0, d;
+  d = a1 - a0; d = d > PI ? d - TAU : d < -PI ? d + TAU : d; s += d;
+  d = a2 - a1; d = d > PI ? d - TAU : d < -PI ? d + TAU : d; s += d;
+  d = a3 - a2; d = d > PI ? d - TAU : d < -PI ? d + TAU : d; s += d;
+  d = a0 - a3; d = d > PI ? d - TAU : d < -PI ? d + TAU : d; s += d;
+  return s;
+}
+function spFindCore(forceFull) {
+  const N = SP.N;
+  let sx = 0, sy = 0, n = 0;
+  const scan = function (x0, x1, y0, y1, step) {
+    for (let y = Math.max(1, y0); y < Math.min(N - 2, y1); y += step) {
+      for (let x = Math.max(1, x0); x < Math.min(N - 2, x1); x += step) {
+        const w = spWindingAt(x, y);
+        if (w > 4 || w < -4) { sx += x + 0.5; sy += y + 0.5; n++; }
+      }
+    }
+  };
+  const cx = Math.round(SP.coreX), cy = Math.round(SP.coreY);
+  if (!forceFull) scan(cx - 45, cx + 45, cy - 45, cy + 45, 1);
+  if (n === 0) { sx = 0; sy = 0; n = 0; scan(1, N - 1, 1, N - 1, 1); }
+  if (n > 0) { SP.coreX = sx / n; SP.coreY = sy / n; SP.coreFound = true; }
+  return n > 0;
+}
+/* 파장 — 코어에서 16개 반직선 위 상승 교차 간격의 중앙값 */
+function spMeasureWavelength() {
+  const N = SP.N, u = SP.u, dx = SP.dx, cx = SP.coreX, cy = SP.coreY;
+  const lams = [];
+  for (let j = 0; j < 16; j++) {
+    const an = TAU * j / 16, ca = Math.cos(an), sa = Math.sin(an);
+    const xs = []; let armed = true, prev = 0;
+    for (let rr = 16; rr < N; rr++) {   // 4 단위(=16 칸) 부터 경계까지
+      const cc = Math.round(cx + rr * ca), rw = Math.round(cy + rr * sa);
+      if (cc < 2 || cc > N - 3 || rw < 2 || rw > N - 3) break;
+      const val = u[rw * N + cc];
+      if (armed && prev <= 0.5 && val > 0.5) {
+        xs.push((rr - 1) + (0.5 - prev) / (val - prev));
+        armed = false;
+      } else if (!armed && val < 0.2) armed = true;
+      prev = val;
+    }
+    for (let k = 1; k < xs.length; k++) lams.push((xs[k] - xs[k - 1]) * dx);
+  }
+  if (lams.length < 4) return null;
+  lams.sort(function (a, b) { return a - b; });
+  const med = lams[Math.floor(lams.length / 2)];
+  return { median: med, q25: lams[Math.floor(lams.length * 0.25)], q75: lams[Math.floor(lams.length * 0.75)], n: lams.length };
+}
+function spMeasureAll() {
+  const N = SP.N, u = SP.u; let cnt = 0, mx = 0;
+  for (let i = 0; i < N * N; i++) { const x = u[i]; if (x > 0.5) cnt++; if (x > mx) mx = x; }
+  SP.excited = cnt / (N * N); SP.uMax = mx;
+  if (SP.t - SP.lastCoreT > 1.2) { SP.coreFound = spFindCore(false); SP.lastCoreT = SP.t; }
+  if (SP.t - SP.lamT > 1.2) {
+    const wl = spMeasureWavelength();
+    if (wl) { SP.lam = wl.median; SP.lamQ = wl; SP.lamT = SP.t; }
+  }
+  if (SP.T && SP.lam) SP.c = SP.lam / SP.T;
+  SP.measT = SP.t;
+}
+function spAdvance(n) {
+  for (let i = 0; i < n; i++) spStepOnce();
+  spProbeSample();
+  SP.frameTick++;
+  if (SP.frameTick % 30 === 0) spMeasureAll();
+}
+/* 페이싱 보간 — DATA.spiral.paced (T, c, lambda, blocked) */
+function spPaceAt(T) {
+  const rows = DATA.spiral.paced;
+  const blocked = T < 3.9;
+  const list = rows.filter(function (r) { return r.blocked === blocked; }).map(function (r) { return { T: r.T, c: r.c, lam: r.lambda, eff: r.eff }; });
+  list.sort(function (a, b) { return a.T - b.T; });
+  if (T <= list[0].T) return list[0];
+  if (T >= list[list.length - 1].T) return list[list.length - 1];
+  for (let i = 1; i < list.length; i++) {
+    if (T <= list[i].T) {
+      const a = list[i - 1], b = list[i], f = (T - a.T) / (b.T - a.T);
+      return { T: T, c: lerp(a.c, b.c, f), lam: lerp(a.lam, b.lam, f), eff: lerp(a.eff, b.eff, f), blocked: blocked };
+    }
+  }
+  return list[list.length - 1];
+}
+/* 판 위 좌표 → 칸 */
+function spPlateToCell(px, py) { return { x: (px - SP.PX) / SP.PS * (SP.N - 1), y: (py - SP.PY) / SP.PS * (SP.N - 1) }; }
+/* 파면 끊기 — 선분 위의 u 를 0 으로 (붓 반지름 3.2 칸) */
+function spEraseLine(px0, py0, px1, py1) {
+  const a = spPlateToCell(px0, py0), b = spPlateToCell(px1, py1), N = SP.N, u = SP.u;
+  const dist = Math.hypot(b.x - a.x, b.y - a.y), steps = Math.max(1, Math.ceil(dist / 1.0));
+  const rad = 14, r2 = rad * rad;   // 붓 반지름 14 칸 = 3.5 단위 (폭 28 칸) — 파장보다 넓어야 끊긴 자리가 다시 붙지 않는다
+  let erased = 0;
+  for (let s = 0; s <= steps; s++) {
+    const fx = a.x + (b.x - a.x) * s / steps, fy = a.y + (b.y - a.y) * s / steps;
+    const x0 = Math.max(0, Math.floor(fx - rad)), x1 = Math.min(N - 1, Math.ceil(fx + rad));
+    const y0 = Math.max(0, Math.floor(fy - rad)), y1 = Math.min(N - 1, Math.ceil(fy + rad));
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const dx = x - fx, dy = y - fy;
+      if (dx * dx + dy * dy <= r2) { const i = y * N + x; if (u[i] > 0) { u[i] = 0; erased++; } }
+    }
+  }
+  if (erased > 0) { SP.coreX = clamp((a.x + b.x) / 2, 4, N - 5); SP.coreY = clamp((a.y + b.y) / 2, 4, N - 5); }
+  return erased;
+}
+/* 한 점 재점화 — 5 × 5 칸을 u = 1 로 */
+function spIgniteCell(gx, gy) {
+  const N = SP.N, u = SP.u, x0 = Math.round(gx), y0 = Math.round(gy);
+  for (let y = y0 - 2; y <= y0 + 2; y++) for (let x = x0 - 2; x <= x0 + 2; x++) {
+    if (x < 0 || y < 0 || x >= N || y >= N) continue;
+    u[y * N + x] = 1.0;
+  }
+  SP.ignites++;
+}
+function spAnimate() {
+  if (!SP.playing) return;
+  spAdvance(SP.stepsPerFrame);
+}
+function spInit() {
+  spResetAll();
+  spSeedFront();
+  spMeasureAll();
+}
+/* ═══════════ ACT IV · CLOCK — 오리건레이터 축약형 (BZ 반응) ═══════════
+   ε dx/dτ = x(1−x) − f z (x−q)/(q+x) ,  dz/dτ = x − z ;  ε = 9.90e-3, q = 7.62e-5
+   x 는 암시적 오일러 + 뉴턴(0 < x < 1.3), z 는 외재적 오일러, ds = 0.05 (τ 걸음 = ε ds = 4.95×10⁻⁴)
+   호프 구간 0.505183 < f < 2.396568 · f = 1 주기 7.4424 τ · x_max 0.9518 · x_min 7.6×10⁻⁵ */
+const CK = {
+  eps: 9.90e-3, q: 7.62e-5, ds: 0.05, stepsPerFrame: 90, sampleStep: 1,
+  f: 1.0, tau: 0, x: 0.0129, z: 0.0117, playing: true,
+  buf: [], bufMax: 900, crosses: [], T: null, xMax: null, xMin: null, amp: null, lastCross: null,
+  cycleMax: null, cycleMin: null, prevX: 0, prevT: 0, armed: true, crossCount: 0,
+  resets: 0, presets: 0, changes: 0, playToggles: 0, ticks: 0, lastTauPrint: 0,
+  hopf: null
+};
+function ckSteady(f) {
+  const q = CK.q, b = 1 - q - f;
+  return 0.5 * (b + Math.sqrt(b * b + 4 * q * (1 + f)));
+}
+function ckJ(f) {
+  const q = CK.q, eps = CK.eps, x = ckSteady(f), z = x;
+  const fx = ((1 - 2 * x) - f * z * (2 * q) / ((q + x) * (q + x))) / eps;
+  const fz = (-f * (x - q) / (q + x)) / eps;
+  const a = fx, b = fz, c = 1.0, d = -1.0;
+  const tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det;
+  let lamRe, lamIm;
+  if (disc >= 0) { const r = Math.sqrt(disc); lamRe = 0.5 * (tr + r); lamIm = 0; }
+  else { lamRe = 0.5 * tr; lamIm = 0.5 * Math.sqrt(-disc); }
+  return { x_ss: x, fx: fx, fz: fz, tr: tr, det: det, disc: disc, lamRe: lamRe, lamIm: lamIm, unstable: lamRe > 0 };
+}
+function ckHopfEdges() {
+  const uns = function (f) { return ckJ(f).unstable; };
+  let a0 = 0.4, b0 = 0.7;
+  for (let i = 0; i < 60; i++) { const m = 0.5 * (a0 + b0); if (uns(m)) b0 = m; else a0 = m; }
+  const left = 0.5 * (a0 + b0);
+  a0 = 2.2; b0 = 2.6;
+  for (let i = 0; i < 60; i++) { const m = 0.5 * (a0 + b0); if (uns(m)) a0 = m; else b0 = m; }
+  const right = 0.5 * (a0 + b0);
+  return [left, right];
+}
+function ckImplicitX(x0, z, f, ds) {
+  const q = CK.q; let x = x0 > 1e-9 ? x0 : 1e-9;
+  for (let it = 0; it < 80; it++) {
+    const qx = q + x;
+    const g = x * (1 - x) - f * z * (x - q) / qx;
+    const gx = (1 - 2 * x) - f * z * (2 * q) / (qx * qx);
+    const H = x - x0 - ds * g, dH = 1 - ds * gx;
+    let dx = -H / dH;
+    let xn = x + dx;
+    if (xn <= 0) { dx = 0.5 * (0 - x); xn = x + dx; }
+    if (xn > 1.3) { dx = 0.5 * (1.3 - x); xn = x + dx; }
+    x = xn;
+    if (Math.abs(dx) < 1e-13) break;
+  }
+  return x;
+}
+function ckReset(keepF) {
+  const J = ckJ(CK.f), xs = J.x_ss;
+  CK.x = xs * 1.05; CK.z = xs * 0.95; CK.tau = 0;
+  CK.buf = []; CK.crosses = []; CK.T = null; CK.xMax = null; CK.xMin = null; CK.amp = null; CK.lastCross = null;
+  CK.cycleMax = CK.x; CK.cycleMin = CK.x; CK.prevX = CK.x; CK.prevT = 0; CK.armed = CK.x < 0.2;
+  CK.resets++;
+}
+function ckStepOnce() {
+  const f = CK.f;
+  const x = ckImplicitX(CK.x, CK.z, f, CK.ds);
+  CK.z = CK.z + CK.ds * CK.eps * (x - CK.z);
+  CK.x = x; CK.tau += CK.eps * CK.ds; CK.ticks++;
+}
+function ckCrossCheck() {
+  const x = CK.x, t = CK.tau, px = CK.prevX, pt = CK.prevT;
+  if (CK.armed && px <= 0.5 && x > 0.5) {
+    const tc = pt + (0.5 - px) / (x - px) * (t - pt);
+    CK.crosses.push(tc); if (CK.crosses.length > 8) CK.crosses.shift();
+    CK.armed = false; CK.crossCount++; CK.lastCross = tc;
+    if (CK.crosses.length >= 2) {
+      const d = []; for (let i = Math.max(1, CK.crosses.length - 4); i < CK.crosses.length; i++) d.push(CK.crosses[i] - CK.crosses[i - 1]);
+      d.sort(function (a, b) { return a - b; }); CK.T = d[Math.floor(d.length / 2)];
+      if (CK.crosses.length >= 3) { CK.xMax = CK.cycleMax; CK.xMin = CK.cycleMin; CK.amp = CK.xMax - CK.xMin; }
+      CK.cycleMax = x; CK.cycleMin = x;
+    }
+    AUDIO.ckPulse(CK.T || 7.4424);
+  } else if (!CK.armed && x < 0.2) CK.armed = true;
+  if (x > CK.cycleMax) CK.cycleMax = x;
+  if (x < CK.cycleMin) CK.cycleMin = x;
+  CK.prevX = x; CK.prevT = t;
+}
+function ckAdvance(n, record) {
+  for (let i = 0; i < n; i++) { ckStepOnce(); ckCrossCheck(); }
+  if (record !== false) {
+    CK.buf.push({ t: CK.tau, x: CK.x, z: CK.z });
+    if (CK.buf.length > CK.bufMax) CK.buf.splice(0, 160);
+  }
+}
+function ckSetF(f) {
+  CK.f = clamp(f, 0.5, 2.4);
+  ckReset();
+  CK.changes++;
+}
+function ckInit() {
+  CK.hopf = ckHopfEdges();
+  ckReset();
+  // 예열: 극한주기까지 달린 뒤 최근 24 τ 를 버퍼에 채운다
+  const dtT = CK.eps * CK.ds;
+  const warm = Math.round(36 / dtT);
+  for (let i = 0; i < warm; i++) { ckStepOnce(); ckCrossCheck(); }
+  const rec = Math.round(24 / dtT), every = Math.round(CK.stepsPerFrame);
+  for (let i = 0; i < rec; i++) {
+    ckStepOnce(); ckCrossCheck();
+    if ((i + 1) % every === 0) CK.buf.push({ t: CK.tau, x: CK.x, z: CK.z });
+  }
+  CK.buf = CK.buf.slice(-CK.bufMax);
+}
+function ckAnimate() {
+  if (!CK.playing) return;
+  ckAdvance(CK.stepsPerFrame, true);
+}
+/* ═══════════ 그리기 — 네 막 (논리 무대 520 × 760) ═══════════ */
+
+/* ───────── ACT I · THRESHOLD ───────── */
+function thY(v, yLo, yHi, iy0, iy1) { return iy1 - (v - yLo) / (yHi - yLo) * (iy1 - iy0); }
+function drawThreshold(g) {
+  const d = TH.d;
+  actHead(g, 'ACT I · THRESHOLD — 문턱', 'd ' + d.toFixed(1) + ' · n* ' + (TH.amp > 1e-4 ? TH.nStar : '—') + ' · t ' + TH.t.toFixed(1), 'THE RATIO CROSSES A THRESHOLD — THEN THE PLATE PICKS A WAVELENGTH.');
+  /* 1차원 판 — 빛은 u 가 높은 자리에서 난다 */
+  const PX = 20, PY = 56, PW = 480, PHh = 120, cw = PW / TH.N;
+  fillRect(g, PX, PY, PW, PHh, 'rgba(241,232,214,0.016)');
+  for (let i = 0; i < TH.N; i++) {
+    let uu = (TH.u[i] - 0.15) / 3.70; uu = clamp(uu, 0, 1);
+    const a = 0.03 + 0.52 * Math.pow(uu, 1.5);
+    if (a > 0.04) fillRect(g, PX + i * cw, PY, cw + 0.4, PHh, IVY_A(a.toFixed(3)));
+  }
+  // u(x) 곡선
+  g.beginPath();
+  for (let i = 0; i < TH.N; i++) {
+    const x = PX + (i + 0.5) * cw, y = PY + PHh - clamp(TH.u[i], 0, 4.0) / 4.0 * PHh;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.strokeStyle = IVY_A(.95); g.lineWidth = 1.5; g.lineJoin = 'round'; g.stroke();
+  // 기준선 u* = 1
+  dash(g, PX, PY + PHh - 0.25 * PHh, PX + PW, PY + PHh - 0.25 * PHh, IVY_A(.18), 1, [3, 4]);
+  // v(x) 곡선 — 자기 눈금
+  const vlo = Math.min(TH.vMin, 0.6) - 0.08, vhi = Math.max(TH.vMax, 1.3) + 0.08;
+  g.beginPath();
+  for (let i = 0; i < TH.N; i++) {
+    const x = PX + (i + 0.5) * cw, y = PY + PHh - clamp((TH.v[i] - vlo) / (vhi - vlo), 0, 1) * PHh;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.strokeStyle = TEA_A(.95); g.lineWidth = 1.2; g.lineJoin = 'round'; g.stroke();
+  rectBox(g, PX, PY, PW, PHh, IVY_A(.16), 1);
+  txt(g, 'u(x) · ivory', PX + 8, PY + 13, '500 8px ' + MONO, IVY_A(.75), 'left', '0.6px');
+  txt(g, 'v(x) · teal', PX + 90, PY + 13, '500 8px ' + MONO, TEA_A(.95), 'left', '0.6px');
+  txt(g, '128 칸 · L = 50 · Δt = 0.02', PX + PW - 8, PY + 13, '500 7.6px ' + MONO, IVY_A(.42), 'right', '0.4px');
+  txt(g, 'u* = 1', PX + PW - 8, PY + PHh - 0.25 * PHh - 4, '500 7.2px ' + MONO, IVY_A(.30), 'right', '0.3px');
+  /* 카이모그래프 — 시간이 아래로 */
+  if (thKymo) {
+    g.save(); g.imageSmoothingEnabled = true;
+    g.drawImage(thKymo, 0, 0, TH.N, TH_KYMO_H, 20, 186, 480, TH_KYMO_H);
+    g.restore();
+    rectBox(g, 20, 186, 480, TH_KYMO_H, IVY_A(.16), 1);
+    txt(g, '잡음에서 자란 무늬 — 시간 ↓', 28, 199, '500 7.6px ' + MONO, IVY_A(.5), 'left', '0.5px');
+  }
+  /* 분산 곡선 인셋 */
+  if (TH.showCurve) {
+    const BX = 40, BY = 384, BW = 440, BH = 224;
+    const ix0 = 78, ix1 = 466, iy0 = 402, iy1 = 578;
+    const yLo = -0.10, yHi = Math.max(0.32, (isFinite(TH.lammax) ? TH.lammax : 0.26) * 1.16);
+    const kx = k => ix0 + clamp(k, 0, 1) / 1.0 * (ix1 - ix0);
+    const ly = v => thY(v, yLo, yHi, iy0, iy1);
+    fillRect(g, BX, BY, BW, BH, 'rgba(241,232,214,0.014)');
+    rectBox(g, BX, BY, BW, BH, IVY_A(.14), 1);
+    // y 눈금
+    const yStep = yHi > 0.45 ? 0.2 : 0.1;
+    for (let v = 0; v <= yHi + 1e-9; v += yStep) {
+      const y = ly(v); line(g, ix0, y, ix1, y, IVY_A(v === 0 ? .22 : .07), 1);
+      txt(g, v.toFixed(1), ix0 - 6, y + 2.6, '500 7px ' + MONO, IVY_A(.42), 'right', '0.2px');
+    }
+    // x 눈금
+    for (let k = 0; k <= 1.0001; k += 0.25) {
+      const x = kx(k); line(g, x, iy0, x, iy1, IVY_A(.06), 1);
+      txt(g, k.toFixed(2), x, iy1 + 12, '500 7px ' + MONO, IVY_A(.42), 'center', '0.2px');
+    }
+    line(g, ix0, iy1, ix1, iy1, IVY_A(.2), 1);
+    // 불안정 띠
+    if (TH.unstable && TH.band) {
+      const xa = kx(TH.band[0]), xb = kx(TH.band[1]);
+      fillRect(g, xa, iy0, xb - xa, iy1 - iy0, VRM_A(.10));
+      dash(g, xa, iy0, xa, iy1, VRM_A(.36), 1, [2.5, 3]); dash(g, xb, iy0, xb, iy1, VRM_A(.36), 1, [2.5, 3]);
+    }
+    // λ(k) 곡선
+    let started = false; g.beginPath();
+    for (let i = 0; i <= 240; i++) {
+      const k = i / 240, l = thLambdaAt(k, d), y = ly(l);
+      if (y < iy0 - 2 || y > iy1 + 2) { started = false; continue; }
+      const x = kx(k);
+      if (!started) { g.moveTo(x, y); started = true; } else g.lineTo(x, y);
+    }
+    g.strokeStyle = IVY_A(.95); g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
+    if (TH.showMarks) {
+      if (TH.unstable && TH.band) {
+        dot(g, kx(TH.band[0]), ly(0), 2.2, SLT_A(1)); dot(g, kx(TH.band[1]), ly(0), 2.2, SLT_A(1));
+        ring(g, kx(0.5845004589), ly(0), 3.2, VRM_A(.95), 1.2);
+        txt(g, 'k_c 0.5845', kx(0.5845004589) - 4, ly(0) + 13, '500 7px ' + MONO, VRM_A(.9), 'right', '0.2px');
+      }
+      if (isFinite(TH.kmax) && TH.lammax > yLo) {
+        const mx = kx(TH.kmax), my = ly(TH.lammax);
+        dot(g, mx, my, 3.0, C_IVORY);
+        txt(g, 'k_max ' + TH.kmax.toFixed(4) + ' · λ_max ' + TH.lammax.toFixed(4), mx + 7, my - 4, '500 7.2px ' + MONO, IVY_A(.8), 'left', '0.2px');
+      }
+      // 정수 모드 k_n = 2πn/L
+      const dk = TAU / TH.L;
+      for (let n = 1; n * dk <= 1.0; n++) {
+        const kn = n * dk, ln = thLambdaAt(kn, d), yl = ly(ln);
+        const active = TH.unstable && kn >= TH.band[0] && kn <= TH.band[1];
+        const dom = (n === TH.nStar && TH.amp > 1e-4);
+        if (yl >= iy0 - 2 && yl <= iy1 + 2) {
+          if (dom) { dot(g, kx(kn), yl, 3.4, C_VERM); ring(g, kx(kn), yl, 5.4, IVY_A(.9), 1.1); }
+          else if (active) { dot(g, kx(kn), yl, 1.8, IVY_A(.75)); }
+        }
+        line(g, kx(kn), iy1, kx(kn), iy1 + (active ? 5 : 2.5), active ? VRM_A(.8) : IVY_A(.22), 1);
+      }
+      if (TH.amp > 1e-4) txt(g, 'n* ' + TH.nStar + ' → λ ' + TH.lam.toFixed(1), kx(TH.nStar * dk) + 8, ly(thLambdaAt(TH.nStar * dk, d)) + 12, '500 7.4px ' + MONO, C_VERM, 'left', '0.2px');
+    }
+    txt(g, 'λ(k) — d = ' + d.toFixed(1) + (TH.unstable ? '' : '   ·   STABLE — NO UNSTABLE BAND'), BX + 10, BY - 5, '500 8.4px ' + MONO, TH.unstable ? IVY_A(.7) : SLT_A(1), 'left', '0.6px');
+    txt(g, 'k', ix1 + 8, iy1 + 3, 'italic 400 10px ' + SERIF, IVY_A(.55), 'left', '0px');
+    txt(g, 'λ', ix0 - 28, iy0 + 6, 'italic 400 10px ' + SERIF, IVY_A(.55), 'left', '0px');
+    const capY = iy1 + 32;
+    txt(g, '띠 안의 정수 모드 k_n = 2πn / L 만 자란다 · L = 50', BX + 10, capY + 12, '500 7.8px ' + MONO, IVY_A(.45), 'left', '0.5px');
+    txt(g, 'k_− ' + (TH.band ? TH.band[0].toFixed(4) : '—') + '  k_+ ' + (TH.band ? TH.band[1].toFixed(4) : '—'), BX + BW - 10, capY + 12, '500 7.8px ' + MONO, IVY_A(.45), 'right', '0.4px');
+  }
+}
+
+/* ───────── ACT II · PHASE ───────── */
+let phOff = null, phOffCtx = null, phOffImg = null, phOffU32 = null, phLUT = null;
+const PH_PLATE = { x: 120, y: 392, s: 280 };
+function phLutBuild() {
+  if (phLUT) return;
+  const G = [10, 12, 15], T = [60, 110, 114], I = [241, 232, 214];
+  phLUT = new Uint32Array(1024);
+  const mix = function (c1, c2, a) { return [c1[0] + (c2[0] - c1[0]) * a, c1[1] + (c2[1] - c1[1]) * a, c1[2] + (c2[2] - c1[2]) * a]; };
+  for (let i = 0; i < 1024; i++) {
+    const v = i / 1023;
+    let c;
+    if (v <= 0.15) c = G;
+    else if (v <= 0.30) c = mix(G, T, 0.25 * (v - 0.15) / 0.15);
+    else c = mix(G, I, 0.25 + 0.67 * Math.min(1, (v - 0.30) / 0.13));
+    phLUT[i] = (255 << 24) | (Math.round(c[2]) << 16) | (Math.round(c[1]) << 8) | Math.round(c[0]);
+  }
+}
+function phPlateBuild() {
+  phLutBuild();
+  if (!phOff) {
+    phOff = document.createElement('canvas'); phOff.width = PH.N; phOff.height = PH.N;
+    phOffCtx = phOff.getContext('2d'); phOffImg = phOffCtx.createImageData(PH.N, PH.N);
+    phOffU32 = new Uint32Array(phOffImg.data.buffer);
+  }
+  const v = PH.v, buf = phOffU32, n = PH.N * PH.N;
+  for (let i = 0; i < n; i++) {
+    let idx = Math.round(v[i] * 1023); if (idx < 0) idx = 0; else if (idx > 1023) idx = 1023;
+    buf[i] = phLUT[idx];
+  }
+  phOffCtx.putImageData(phOffImg, 0, 0);
+  PH._drawnT = PH.t;
+}
+function phMx(k) { return 40 + (k - 0.045) / 0.025 * 440; }
+function phMy(F) { return 56 + (0.060 - F) / 0.040 * 296; }
+function drawPhase(g) {
+  actHead(g, 'ACT II · PHASE — 위상', 'F ' + PH.F.toFixed(4) + ' · k ' + PH.k.toFixed(4) + ' · t ' + fmtInt(PH.t), 'NO SEED, NO PATTERN — HERE THE PATTERN GROWS FROM A FINITE SPECK.');
+  /* (k, F) 지도 */
+  const MX = 40, MY = 56, MW = 440, MH = 296;
+  fillRect(g, MX, MY, MW, MH, 'rgba(241,232,214,0.012)');
+  rectBox(g, MX, MY, MW, MH, IVY_A(.16), 1);
+  for (let i = 0; i <= 5; i++) {
+    const k = 0.045 + 0.005 * i, x = phMx(k);
+    line(g, x, MY, x, MY + MH, IVY_A(.055), 1);
+    txt(g, k.toFixed(3), x, MY + MH + 13, '500 7px ' + MONO, IVY_A(.42), 'center', '0.2px');
+  }
+  for (let i = 0; i <= 4; i++) {
+    const F = 0.02 + 0.01 * i, y = phMy(F);
+    line(g, MX, y, MX + MW, y, IVY_A(.055), 1);
+    txt(g, F.toFixed(2), MX + 5, y - 3.5, '500 7px ' + MONO, IVY_A(.38), 'left', '0.2px');
+  }
+  txt(g, 'F ↑', MX + 4, MY + 12, '500 7.6px ' + MONO, IVY_A(.5), 'left', '0.4px');
+  txt(g, 'k →', MX + MW - 4, MY + 12, '500 7.6px ' + MONO, IVY_A(.5), 'right', '0.4px');
+  // 비자명 고정점 경계 F = (1 − 8k − √(1 − 16k)) / 8
+  const bp = [];
+  for (let i = 0; i <= 64; i++) {
+    const k = 0.045 + (0.0625 - 0.045) * i / 64;
+    const s = 1 - 16 * k; if (s < 0) continue;
+    const F = (1 - 8 * k - Math.sqrt(s)) / 8;
+    if (F < 0.019 || F > 0.061) continue;
+    bp.push([phMx(k), phMy(F)]);
+  }
+  poly(g, bp, BRZ_A(.75), 1.3);
+  txt(g, 'F = (1 − 8k − √(1 − 16k)) / 8', phMx(0.0522), phMy(0.033) - 4, '500 7px ' + MONO, BRZ_A(.85), 'left', '0.2px');
+  // 다섯 프리셋 점 — 반지름 3 + 3·cov30
+  const pts = DATA.phase.points;
+  const offs = { mitosis: [9, 3, 'left'], coral: [0, -10, 'center'], maze: [-6, -7, 'right'], spots: [9, 12, 'left'], chaos: [9, 3, 'left'] };
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], x = phMx(p.k), y = phMy(p.F), r = 3 + 3 * (p.cov30 || 0);
+    dot(g, x, y, r, IVY_A(.82));
+    if (p.name === 'chaos') ring(g, x, y, r + 3.2, VRM_A(.9), 1.2);
+    const o = offs[p.name] || [8, 3, 'left'];
+    txt(g, p.name, x + o[0], y + o[1], '500 7.8px ' + MONO, p.name === PH.preset ? C_BRONZE : IVY_A(.62), o[2], '0.4px');
+  }
+  // 현재 커서
+  const cx = phMx(PH.k), cy = phMy(PH.F);
+  dash(g, cx, cy, cx, MY + MH, IVY_A(.28), 1, [2, 3]); dash(g, cx, cy, MX, cy, IVY_A(.28), 1, [2, 3]);
+  ring(g, cx, cy, 6.2, C_VERM, 1.5); dot(g, cx, cy, 1.8, C_VERM);
+  txt(g, 'F ' + PH.F.toFixed(4) + ' · k ' + PH.k.toFixed(4), MX + MW - 8, MY + 26, '500 8.2px ' + MONO, BRZ_A(.95), 'right', '0.5px');
+  /* 작은 그레이–스콧 판 (96 × 96 이 보이는 288 × 288 px) */
+  if (!PH._drawnT || PH._drawnT !== PH.t) phPlateBuild();
+  g.save(); g.imageSmoothingEnabled = true;
+  g.drawImage(phOff, 0, 0, PH.N, PH.N, PH_PLATE.x, PH_PLATE.y, PH_PLATE.s, PH_PLATE.s);
+  g.restore();
+  rectBox(g, PH_PLATE.x, PH_PLATE.y, PH_PLATE.s, PH_PLATE.s, IVY_A(.2), 1);
+  txt(g, PH.preset ? PH.preset.toUpperCase() : 'CUSTOM', PH_PLATE.x, PH_PLATE.y - 6, '500 8.4px ' + MONO, IVY_A(.62), 'left', '1.0px');
+  txt(g, '192 × 192 (화면 96 × 96)', PH_PLATE.x + PH_PLATE.s, PH_PLATE.y - 6, '500 7.6px ' + MONO, IVY_A(.42), 'right', '0.4px');
+  // 진행 막대
+  const bx = PH_PLATE.x, bw = PH_PLATE.s, by = PH_PLATE.y + PH_PLATE.s + 14;
+  line(g, bx, by, bx + bw, by, IVY_A(.16), 1.5);
+  const fr = clamp(PH.t / PH.T_end, 0, 1);
+  line(g, bx, by, bx + bw * fr, by, C_VERM, 1.5);
+  dot(g, bx + bw * fr, by, 2.4, C_IVORY);
+  txt(g, 't ' + fmtInt(PH.t) + ' / ' + fmtInt(PH.T_end), bx, by + 14, '500 8px ' + MONO, IVY_A(.6), 'left', '0.4px');
+  txt(g, PH.t >= PH.T_end ? 't = 20,000 — 다 자랐다' : (PH.playing ? 'GROWING' : 'PAUSED'), bx + bw, by + 14, '500 8px ' + MONO, IVY_A(.45), 'right', '0.6px');
+}
+
+/* ───────── ACT III · SPIRAL ───────── */
+let spOff = null, spOffCtx = null, spOffImg = null, spOffU32 = null, spLUT = null;
+function spLutBuild() {
+  if (spLUT) return;
+  spLUT = new Uint32Array(64 * 64);
+  for (let iu = 0; iu < 64; iu++) for (let iv = 0; iv < 64; iv++) {
+    const u = iu / 63, v = iv / 63;
+    // 회복기(v) → 청록, 흥분기(u) → 상아
+    const tv = Math.min(1, v * 1.6), tu = Math.min(1, u * 1.04);
+    const ue = tu * Math.sqrt(Math.max(tu, 0));
+    let r = 10 + 50 * tv, gg = 12 + 98 * tv, b = 15 + 99 * tv;
+    r = r + (241 - r) * ue; gg = gg + (232 - gg) * ue; b = b + (214 - b) * ue;
+    spLUT[(iu << 6) | iv] = (255 << 24) | (Math.round(b) << 16) | (Math.round(gg) << 8) | Math.round(r);
+  }
+}
+function spPlateBuild() {
+  spLutBuild();
+  if (!spOff) {
+    spOff = document.createElement('canvas'); spOff.width = SP.N; spOff.height = SP.N;
+    spOffCtx = spOff.getContext('2d'); spOffImg = spOffCtx.createImageData(SP.N, SP.N);
+    spOffU32 = new Uint32Array(spOffImg.data.buffer);
+  }
+  const u = SP.u, v = SP.v, buf = spOffU32, LUT = spLUT, n = SP.N * SP.N;
+  for (let i = 0; i < n; i++) {
+    let iu = Math.round(u[i] * 63); if (iu < 0) iu = 0; else if (iu > 63) iu = 63;
+    let iv = Math.round(v[i] * 63); if (iv < 0) iv = 0; else if (iv > 63) iv = 63;
+    buf[i] = LUT[(iu << 6) | iv];
+  }
+  spOffCtx.putImageData(spOffImg, 0, 0);
+  SP._drawnT = SP.t;
+}
+function drawSpiral(g) {
+  actHead(g, 'ACT III · SPIRAL — 나선', 'T ' + (SP.T ? SP.T.toFixed(3) : '—') + ' · λ ' + (SP.lam ? SP.lam.toFixed(2) : '—') + ' · t ' + SP.t.toFixed(1), 'BREAK THE FRONT — THE END CURLS INTO A SPIRAL.');
+  if (!SP._drawnT || SP._drawnT !== SP.t) spPlateBuild();
+  const PX = SP.PX, PY = SP.PY, PS = SP.PS;
+  g.save(); g.imageSmoothingEnabled = false;
+  g.drawImage(spOff, 0, 0, SP.N, SP.N, PX, PY, PS, PS);
+  g.restore();
+  rectBox(g, PX, PY, PS, PS, IVY_A(.2), 1);
+  // 코어 표시 — 작은 십자
+  if (SP.coreFound) {
+    const ccx = PX + SP.coreX / (SP.N - 1) * PS, ccy = PY + SP.coreY / (SP.N - 1) * PS;
+    ring(g, ccx, ccy, 5, VRM_A(.7), 1.1); dot(g, ccx, ccy, 1.4, VRM_A(.95));
+  }
+  txt(g, '300 × 300 칸 · dx 0.25 · L 75', PX, PY - 6, '500 7.8px ' + MONO, IVY_A(.45), 'left', '0.4px');
+  txt(g, '흥분 ' + (SP.excited * 100).toFixed(1) + ' %', PX + PS, PY - 6, '500 7.8px ' + MONO, IVY_A(.45), 'right', '0.4px');
+  /* 1차원 페이싱 분산 곡선 */
+  const BX = 40, BY = 388, BW = 440, BH = 204;
+  const ix0 = 74, ix1 = 432, iy0 = 400, iy1 = 564;
+  const cLo = 3.05, cHi = 4.50, lLo = 8, lHi = 66;
+  const xT = T => ix0 + (T - 2) / 12 * (ix1 - ix0);
+  const yC = c => iy1 - (c - cLo) / (cHi - cLo) * (iy1 - iy0);
+  const yL = l => iy1 - (l - lLo) / (lHi - lLo) * (iy1 - iy0);
+  fillRect(g, BX, BY, BW, BH, 'rgba(241,232,214,0.012)');
+  rectBox(g, BX, BY, BW, BH, IVY_A(.14), 1);
+  for (let T = 2; T <= 14; T += 2) {
+    line(g, xT(T), iy0, xT(T), iy1, IVY_A(.055), 1);
+    txt(g, String(T), xT(T), iy1 + 12, '500 7px ' + MONO, IVY_A(.42), 'center', '0.2px');
+  }
+  [3.2, 3.6, 4.0, 4.4].forEach(function (c) {
+    const y = yC(c); line(g, ix0, y, ix1, y, IVY_A(.05), 1);
+    txt(g, c.toFixed(1), ix0 - 5, y + 2.6, '500 7px ' + MONO, IVY_A(.42), 'right', '0.2px');
+  });
+  [10, 20, 30, 40, 50, 60].forEach(function (l) {
+    txt(g, String(l), ix1 + 6, yL(l) + 2.6, '500 7px ' + MONO, TEA_A(.8), 'left', '0.2px');
+  });
+  line(g, ix0, iy1, ix1, iy1, IVY_A(.2), 1); line(g, ix0, iy0, ix0, iy1, IVY_A(.12), 1); line(g, ix1, iy0, ix1, iy1, TEA_A(.2), 1);
+  txt(g, 'c(T) — ivory', BX + 10, BY - 5, '500 8.2px ' + MONO, IVY_A(.7), 'left', '0.5px');
+  txt(g, 'λ(T) — teal', BX + 104, BY - 5, '500 8.2px ' + MONO, TEA_A(.95), 'left', '0.5px');
+  txt(g, 'T →', ix1 + 8, iy1 + 12, '500 7.4px ' + MONO, IVY_A(.5), 'right', '0.3px');
+  const rows = DATA.spiral.paced;
+  const valid = rows.filter(function (r) { return !r.blocked; }).sort(function (a, b) { return a.T - b.T; });
+  const blocked = rows.filter(function (r) { return r.blocked; }).sort(function (a, b) { return a.T - b.T; });
+  // c(T) 유효 구간
+  poly(g, valid.map(function (r) { return [xT(r.T), yC(r.c)]; }), IVY_A(.92), 1.5);
+  valid.forEach(function (r) { dot(g, xT(r.T), yC(r.c), 2.6, C_IVORY); });
+  // λ(T) 유효 구간
+  poly(g, valid.map(function (r) { return [xT(r.T), yL(r.lambda)]; }), TEA_A(.88), 1.3);
+  valid.forEach(function (r) { dot(g, xT(r.T), yL(r.lambda), 1.9, '#3C6E72'); });
+  // 차단 구간 (2:1)
+  poly(g, blocked.map(function (r) { return [xT(r.T), yC(r.c)]; }), VRM_A(.45), 1, false);
+  blocked.forEach(function (r) { ring(g, xT(r.T), yC(r.c), 3.0, VRM_A(.85), 1.2); });
+  txt(g, '2:1 차단', xT(2.05), yC(3.773) + 16, '500 7.4px ' + MONO, VRM_A(.8), 'left', '0.4px');
+  // PACE T 현재 점
+  const pk = spPaceAt(SP.paceT);
+  const pxT = xT(SP.paceT);
+  dash(g, pxT, iy0, pxT, iy1, BRZ_A(.35), 1, [2, 3]);
+  ring(g, pxT, yC(pk.c), 4.6, C_BRONZE, 1.5); dot(g, pxT, yC(pk.c), 1.8, C_BRONZE);
+  ring(g, pxT, yL(pk.lam), 4.0, '#3C6E72', 1.4);
+  txt(g, 'T ' + SP.paceT.toFixed(1), pxT + 5, iy0 + 10, '500 7.4px ' + MONO, BRZ_A(.95), 'left', '0.3px');
+  // 나선의 현재 점 (페이싱 곡선 끝을 지난 자리)
+  if (SP.T && SP.c && SP.T >= 2 && SP.T <= 14) {
+    const sx = xT(SP.T), sy = yC(clamp(SP.c, cLo, cHi));
+    dot(g, sx, sy, 3.0, C_IVORY); ring(g, sx, sy, 5.2, C_VERM, 1.3);
+    txt(g, 'spiral · T ' + SP.T.toFixed(2) + ' · c ' + SP.c.toFixed(2), sx + 9, sy - 7, '500 7.4px ' + MONO, VRM_A(.95), 'left', '0.3px');
+  }
+  txt(g, 'c_∞ 4.3975 · 단일 펄스 4.39634', BX + BW - 10, BY - 5, '500 7.6px ' + MONO, IVY_A(.42), 'right', '0.3px');
+}
+
+/* ───────── ACT IV · CLOCK ───────── */
+function drawClock(g) {
+  actHead(g, 'ACT IV · CLOCK — 시계', 'f ' + CK.f.toFixed(3) + ' · T ' + (CK.T ? CK.T.toFixed(4) : '—') + ' · τ ' + CK.tau.toFixed(1), 'OUTSIDE THE HOPF EDGE THE CLOCK STOPS.');
+  const J = ckJ(CK.f);
+  /* 파형 x(τ) — 흐르는 창 */
+  const WX = 20, WY = 56, WW = 480, WH = 236;
+  const ix0 = 46, ix1 = 492, iy0 = 66, iy1 = 284;
+  fillRect(g, WX, WY, WW, WH, 'rgba(241,232,214,0.012)');
+  rectBox(g, WX, WY, WW, WH, IVY_A(.14), 1);
+  const TWIN = 24;
+  const tNow = CK.tau, t0 = tNow - TWIN;
+  const xT = t => ix0 + (t - t0) / TWIN * (ix1 - ix0);
+  const yX = v => iy1 - clamp(v, -0.03, 1.04) / 1.04 * (iy1 - iy0);
+  [0, 0.5, 1.0].forEach(function (v) {
+    line(g, ix0, yX(v), ix1, yX(v), IVY_A(v === 0 ? .2 : .07), 1);
+    txt(g, v.toFixed(1), ix0 - 6, yX(v) + 2.6, '500 7px ' + MONO, IVY_A(.42), 'right', '0.2px');
+  });
+  g.beginPath(); let st = false;
+  for (let i = 0; i < CK.buf.length; i++) {
+    const s = CK.buf[i]; if (s.t < t0) continue;
+    const x = xT(s.t), y = yX(s.x);
+    if (!st) { g.moveTo(x, y); st = true; } else g.lineTo(x, y);
+  }
+  g.strokeStyle = IVY_A(.95); g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
+  // 마지막 점
+  if (CK.buf.length) {
+    const last = CK.buf[CK.buf.length - 1];
+    if (last.t >= t0) dot(g, xT(last.t), yX(last.x), 2.4, C_VERM);
+  }
+  txt(g, 'x(τ)', WX + 10, WY + 14, '500 8.4px ' + MONO, IVY_A(.72), 'left', '0.5px');
+  txt(g, 'τ →', ix1, WY + 14, '500 8px ' + MONO, IVY_A(.45), 'right', '0.4px');
+  txt(g, '최근 ' + TWIN + ' τ', WX + 54, WY + 14, '500 7.6px ' + MONO, IVY_A(.36), 'left', '0.4px');
+  /* 위상 평면 (x, z) */
+  const PX0 = 40, PY0 = 318, PSZ = 212;
+  fillRect(g, PX0, PY0, PSZ, PSZ, 'rgba(241,232,214,0.012)');
+  rectBox(g, PX0, PY0, PSZ, PSZ, IVY_A(.14), 1);
+  const px = v => PX0 + 10 + (v + 0.02) / 1.04 * (PSZ - 20);
+  const pz = v => PY0 + PSZ - 10 - (v + 0.02) / 1.04 * (PSZ - 20);
+  dash(g, px(-0.02), pz(-0.02), px(1.02), pz(1.02), IVY_A(.13), 1, [3, 4]);
+  g.beginPath(); let st2 = false;
+  for (let i = 0; i < CK.buf.length; i++) {
+    const s = CK.buf[i]; if (s.t < t0) continue;
+    const x = px(s.x), y = pz(s.z);
+    if (!st2) { g.moveTo(x, y); st2 = true; } else g.lineTo(x, y);
+  }
+  g.strokeStyle = TEA_A(.85); g.lineWidth = 1.3; g.lineJoin = 'round'; g.stroke();
+  const xs = J.x_ss;
+  ring(g, px(xs), pz(xs), 3.4, BRZ_A(.9), 1.2); dot(g, px(xs), pz(xs), 1.3, C_BRONZE);
+  if (CK.buf.length) { const last = CK.buf[CK.buf.length - 1]; if (last.t >= t0) dot(g, px(last.x), pz(last.z), 2.4, C_VERM); }
+  txt(g, 'x', PX0 + PSZ - 8, PY0 + PSZ - 6, 'italic 400 10px ' + SERIF, IVY_A(.55), 'right', '0px');
+  txt(g, 'z', PX0 + 6, PY0 + 13, 'italic 400 10px ' + SERIF, IVY_A(.55), 'left', '0px');
+  txt(g, '위상 평면 · 고정점 (' + J.x_ss.toFixed(4) + ', ' + J.x_ss.toFixed(4) + ')', PX0, PY0 - 6, '500 7.6px ' + MONO, IVY_A(.45), 'left', '0.3px');
+  /* 시계 문자판 */
+  const ccx = 372, ccy = 420, R = 84;
+  ring(g, ccx, ccy, R, IVY_A(.3), 1.3);
+  ring(g, ccx, ccy, R - 9, IVY_A(.08), 1);
+  for (let i = 0; i < 12; i++) {
+    const a = TAU * i / 12 - PI / 2;
+    const r1 = R - (i % 3 === 0 ? 9 : 5), r2 = R - 1;
+    line(g, ccx + Math.cos(a) * r1, ccy + Math.sin(a) * r1, ccx + Math.cos(a) * r2, ccy + Math.sin(a) * r2, IVY_A(i % 3 === 0 ? .55 : .28), 1);
+  }
+  // 바늘 — 마지막 봉우리 뒤로 흐른 시간
+  let phi = 0, handOn = false;
+  if (CK.T && CK.lastCross !== null) { phi = TAU * ((CK.tau - CK.lastCross) / CK.T); handOn = true; }
+  const ha = -PI / 2 + phi;
+  line(g, ccx, ccy, ccx + Math.cos(ha) * (R - 16), ccy + Math.sin(ha) * (R - 16), handOn ? IVY_A(.95) : SLT_A(.9), handOn ? 1.8 : 1.4);
+  dot(g, ccx, ccy, 2.8, handOn ? C_IVORY : C_SLATE);
+  txt(g, CK.T ? CK.T.toFixed(4) + ' τ' : '— τ', ccx, ccy + R + 18, '500 10px ' + MONO, J.unstable ? C_BRONZE : IVY_A(.45), 'center', '0.6px');
+  txt(g, J.unstable ? 'CLOCK RUNNING' : 'STOPPED', ccx, ccy + R + 33, '500 7.6px ' + MONO, J.unstable ? IVY_A(.55) : SLT_A(1), 'center', '1.2px');
+  txt(g, '호프' + (J.unstable ? ' 안' : ' 밖'), ccx, ccy - R - 10, '500 7.6px ' + MONO, J.unstable ? BRZ_A(.9) : SLT_A(1), 'center', '0.5px');
+  /* 호프 구간 막대 */
+  const bx0 = 40, bx1 = 480, by = 624;
+  const fx = f => bx0 + (f - 0.5) / 1.9 * (bx1 - bx0);
+  line(g, bx0, by, bx1, by, IVY_A(.16), 1.5);
+  const h0 = CK.hopf[0], h1 = CK.hopf[1];
+  line(g, bx0, by, fx(h0), by, SLT_A(.9), 2.5); line(g, fx(h1), by, bx1, by, SLT_A(.9), 2.5);
+  line(g, fx(h0), by, fx(h1), by, C_BRONZE, 2.5);
+  [0.5, 1.0, 1.5, 2.0, 2.4].forEach(function (f) {
+    line(g, fx(f), by - 4, fx(f), by + 4, IVY_A(.5), 1);
+    txt(g, f.toFixed(1), fx(f), by + 15, '500 7.2px ' + MONO, IVY_A(.45), 'center', '0.2px');
+  });
+  // 현재 f
+  const cf = fx(CK.f);
+  tri(g, cf, by - 9, 3.6, 5, true, C_IVORY);
+  line(g, cf, by - 3, cf, by + 5, C_IVORY, 1.4);
+  txt(g, 'f ' + CK.f.toFixed(3), clamp(cf, bx0 + 24, bx1 - 24), by - 14, '500 8px ' + MONO, IVY_A(.85), 'center', '0.4px');
+  txt(g, 'HOPF ' + h0.toFixed(6) + ' < f < ' + h1.toFixed(6), bx0, by - 30, '500 8px ' + MONO, BRZ_A(.95), 'left', '0.4px');
+  txt(g, '안정', bx0 + 2, by + 27, '500 7.2px ' + KR_FONT, SLT_A(1), 'left', '0.3px');
+  txt(g, '안정', bx1 - 2, by + 27, '500 7.2px ' + KR_FONT, SLT_A(1), 'right', '0.3px');
+}
+const KR_FONT = KRSERIF;
+/* ═══════════ UI · 판독 · 이벤트 · 크기 · 루프 ═══════════ */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const MODES = ['threshold', 'phase', 'spiral', 'clock'];
+let ACT = 'threshold';
+let dragAct = null, downP = null, strokeDist = 0, lastP = null;
+
+const SUBINV = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+function hsub(s) { return String(s).replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (ch) { return '<sub>' + SUBINV[ch] + '</sub>'; }); }
+function row(k, v, cls) { return '<div class="r' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function rowStack(k, v, cls) { return '<div class="r stack' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><span class="v">' + hsub(v) + '</span></div>'; }
+function setTxt(id, s) { const el = $(id); if (el && el.textContent !== s) el.textContent = s; }
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+function fmtSci(v) {
+  if (!isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e-4) return v.toFixed(a >= 1 ? 4 : 6);
+  if (a === 0) return '0';
+  const e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+  return m.toFixed(1) + '×10' + String(e).split('').map(function (c) { return SUP[c] || c; }).join('');
+}
+function fmtNum(v, d) { return isFinite(v) ? v.toFixed(d) : '—'; }
+
+/* ───────── ACT I · THRESHOLD 판독 ───────── */
+function roThreshold() {
+  const d = TH.d, up = TH.unstable;
+  let s = '';
+  s += row('d — 확산비 D_v / D_u', '<span id="thD">' + d.toFixed(1) + '</span>', 'hi');
+  s += row('d_c — 임계', '<span id="thDc">' + DATA.threshold.d_c.toFixed(6) + '</span>');
+  s += row('k_max — 가장 빠른 파수', '<span id="thKmax">' + (isFinite(TH.kmax) ? TH.kmax.toFixed(5) : '—') + '</span>', up ? 'hi' : 'lo');
+  s += row('λ_max — 그 성장률', '<span id="thLammax">' + (isFinite(TH.lammax) ? TH.lammax.toFixed(6) : '—') + '</span>', up ? 'hi' : 'lo');
+  s += row('λ_lin = 2π / k_max', '<span id="thLamlin">' + (up ? TH.lamlin.toFixed(4) : '—') + '</span>');
+  s += row('불안정 띠 [k_−, k_+]', '<span id="thBand">' + (TH.band ? '[' + TH.band[0].toFixed(4) + ', ' + TH.band[1].toFixed(4) + ']' : '없음 — 안정') + '</span>');
+  s += row('판의 n* — 지금 지배 모드', '<span id="thN">' + (TH.amp > 1e-4 ? String(TH.nStar) : '—') + '</span>', 'hi');
+  s += row('λ = L / n*', '<span id="thLam">' + (TH.amp > 1e-4 ? TH.lam.toFixed(2) + ' 칸' : '—') + '</span>', 'hi');
+  s += row('진폭 max − min', '<span id="thAmp">' + fmtSci(TH.amp) + '</span>', 'hi');
+  s += row('시간 t', '<span id="thT">' + TH.t.toFixed(1) + '</span>');
+  s += rowStack('참조 — STUDY 29 계산 4 (512칸 · 씨앗 7, t = 200)',
+    'd 10 → k_max 0.56440 · λ_max 0.057191 · λ_lin 11.133 · 띠 [0.4472, 0.7071] · n* 5 → λ 10.0 · 진폭 0.774<br>' +
+    'd 20 → 0.48666 · 0.263158 · 12.911 · [0.271956, 0.822216] · n* 4 → 12.5 · 1.808<br>' +
+    'd 40 → 0.42054 · 0.411011 · 14.941 · [0.1836, 0.8610] · n* 4 → 12.5 · 2.213<br>' +
+    'd 80 → 0.36196 · 0.518987 · 17.359 · [0.1273, 0.8782] · n* 2 → 25.0 · 3.807<br>' +
+    'd 8 → 띠 없음 · λ_max −0.027067 · 진폭 4.7×10⁻⁷', 'lo');
+  s += rowStack('이 화면 — 128칸 · 씨앗 51 (같은 5점)', 'd 10 → n* 5 · λ 10.0 · 0.777 &nbsp;|&nbsp; d 20 → 4 · 12.5 · 1.804 &nbsp;|&nbsp; d 40 → 4 · 12.5 · 2.216 &nbsp;|&nbsp; d 80 → 2 · 25.0 · 3.805 &nbsp;|&nbsp; d 8 → 9.0×10⁻⁷', 'lo');
+  s += rowStack('임계 · 최소 판', 'd_c 8.567627 · k_c 0.584500 · λ_c 10.749667 · L_min = π / k_+ = 3.8209 (L 이 그보다 짧으면 아무 모드도 띠에 못 들어간다)', 'lo');
+  return s;
+}
+/* ───────── ACT II · PHASE 판독 ───────── */
+function roPhase() {
+  const m = PH.m;
+  let s = '';
+  s += row('F — 흘려넣기 · k — 죽임', '<span id="phFk">F ' + PH.F.toFixed(4) + ' · k ' + PH.k.toFixed(4) + '</span>', 'hi');
+  s += row('t — 걸음', '<span id="phT">' + fmtInt(PH.t) + ' / ' + fmtInt(PH.T_end) + '</span>');
+  s += row('평균 v', '<span id="phMeanV">' + m.mean_v.toFixed(4) + '</span>');
+  s += row('덮음 cov15 — v &gt; 0.15', '<span id="phCov">' + m.cov15.toFixed(4) + '</span> <em>' + (m.cov15 * 100).toFixed(1) + ' %</em>', 'hi');
+  s += row('H_hist — 40칸 엔트로피', '<span id="phH">' + m.H.toFixed(3) + '</span> bit');
+  s += row('덩어리 수 — v &gt; 0.15, ≥ 4칸', '<span id="phNc">' + String(m.nc) + '</span>', 'hi');
+  s += row('평균 덩어리 넓이', '<span id="phArea">' + m.area.toFixed(1) + '</span> 칸');
+  s += row('스펙트럼 봉우리 k* → λ', '<span id="phLam">' + (m.lam ? m.lam.toFixed(2) + ' 칸' : '— (경계 모드)') + '</span>', 'hi');
+  s += row('시간상관 — 12,000 ↔ 20,000', '<span id="phCorr">' + (m.corr !== null && isFinite(m.corr) ? m.corr.toFixed(3) : '— (t 20,000 에서)') + '</span>', 'hi');
+  s += rowStack('참조 — STUDY 29 계산 2 (192 × 192 · t = 20,000, 씨앗 29 … 33)',
+    '<b>mitosis</b> (0.0367, 0.0649): 평균 v 0.0967 · 덮음 0.2542 · H 3.648 · 덩어리 108 · 넓이 86.8 · λ 17.69 · 상관 0.586<br>' +
+    '<b>coral</b> (0.0545, 0.0620): 0.2035 · 0.5962 · 4.448 · 1 · 21,980 · 16.50 · 0.810<br>' +
+    '<b>maze</b> (0.0290, 0.0570): 0.1645 · 0.5260 · 4.199 · 6 · 3,231.7 · 16.16 · 0.770<br>' +
+    '<b>spots</b> (0.0300, 0.0620): 0.1106 · 0.2931 · 4.018 · 127 · 85.1 · 16.04 · 0.900<br>' +
+    '<b>chaos</b> (0.0260, 0.0510): 0.1987 · 0.9473 · 3.169 · 1 · 34,920 · 고유 파장 없음 (경계 모드) · 0.011', 'lo');
+  s += rowStack('모형', 'u_t = D_u∇²u − uv² + F(1−u) · v_t = D_v∇²v + uv² − (F+k)v · D_u 1.0 · D_v 0.5 · 9점 라플라시안 · Δt 1 · 주기 경계 · N 192<br>초기: u = 1, v = 0; 중심 20 × 20 만 u = 0.5, v = 0.25 (±1 % 잡음) — 피어슨의 조제법', 'lo');
+  s += rowStack('균일 상태의 선형 검사', '(u, v) = (1, 0) 은 모든 (F, k) 에서 선형 안정 (고유값 −F, −(F+k)). 비자명 고정점은 F u² − F u + (F+k)² = 0 이 실근을 가질 때만 — 청동 곡선 F = (1 − 8k − √(1 − 16k)) / 8.', 'lo');
+  return s;
+}
+/* ───────── ACT III · SPIRAL 판독 ───────── */
+function roSpiral() {
+  const pk = spPaceAt(SP.paceT);
+  let s = '';
+  s += row('경과 t', '<span id="spTime">' + SP.t.toFixed(1) + '</span> τ');
+  s += row('국소 통과 주기 T — 네 지점', '<span id="spPer">' + (SP.T ? SP.T.toFixed(4) : '—') + '</span>', 'hi');
+  s += row('ω = 2π / T', '<span id="spOm">' + (SP.omega ? SP.omega.toFixed(4) : '—') + '</span>');
+  s += row('파장 λ — 16 반직선 교차', '<span id="spLam">' + (SP.lam ? SP.lam.toFixed(3) + ' 칸' : '—') + '</span>', 'hi');
+  s += row('c = λ / T', '<span id="spC">' + (SP.c ? SP.c.toFixed(3) : '—') + '</span>', 'hi');
+  s += row('코어 — 위상 특이점', '<span id="spCore">' + (SP.coreFound ? '(' + (SP.coreX * SP.dx).toFixed(1) + ', ' + (SP.coreY * SP.dx).toFixed(1) + ') 단위' : '—') + '</span>');
+  s += row('흥분 비율 — u &gt; 0.5', '<span id="spExc">' + (SP.excited * 100).toFixed(1) + ' %</span>');
+  s += row('페이싱 T — 두드림 주기', '<span id="spPaceT">' + SP.paceT.toFixed(1) + (pk.blocked ? ' · 2:1 차단' : '') + '</span>');
+  s += row('(페이싱) c(T) · λ(T)', '<span id="spPaceCL">' + pk.c.toFixed(4) + ' · ' + pk.lam.toFixed(2) + '</span>', 'hi');
+  s += row('c_∞ (T = 14) · 단일 펄스', '4.3975 · 4.39634');
+  s += rowStack('참조 — STUDY 29 계산 3b · 3c (dx 0.25)',
+    '수렴한 나선: T 3.1671 (네 지점 3.1671 · 3.1671 · 3.1671 · 3.1672) · ω_phase 1.95895 → T_phase 3.2074 · λ 10.0835 (사분위 10.045 – 10.168) · c_eff 3.1438 · r 40 원 위 교차 5<br>' +
+    '이 화면 (L 75 · dt 0.004): T 3.163 · λ 10.03 · c 3.17 — 계산 3c (L 60) T 3.1671 · λ 9.992 와 같은 수렴값', 'lo');
+  s += rowStack('페이싱 — 1차원 분산 (STUDY 29 계산 3a)',
+    'T 4.0 → c 3.7736 · λ 15.094 &nbsp;|&nbsp; 4.5 → 3.9904 · 17.957 &nbsp;|&nbsp; 5.0 → 4.1374 · 20.687 &nbsp;|&nbsp; 6.0 → 4.2961 · 25.777 &nbsp;|&nbsp; 8.0 → 4.3834 · 35.067 &nbsp;|&nbsp; 10.0 → 4.3956 · 43.956 &nbsp;|&nbsp; 14.0 → 4.3975 · 61.566<br>T 2.0 · 2.5 · 3.0 · 3.5 · 3.8 은 2:1 차단 (실효 주기 2T) · 나선 절단면 고리 λ 10.5 → T 3.23 · c 3.2508', 'lo');
+  s += rowStack('모형 · 격자', 'Barkley: u_t = ∇²u + (1/ε)u(1−u)(u − (v+b)/a) · v_t = u − v · a 0.75 · b 0.02 · ε 0.02 · 노이만 경계<br>300 × 300 칸 = L 75 · dx 0.25 · Δt 0.004 (CFL 0.064) — dx 0.5 로 굵히면 T 3.27 · λ 9.49 로 어긋난다', 'lo');
+  return s;
+}
+/* ───────── ACT IV · CLOCK 판독 ───────── */
+function roClock() {
+  const J = ckJ(CK.f);
+  let s = '';
+  s += row('f — 흘려넣기', '<span id="ckF">' + CK.f.toFixed(3) + '</span>', 'hi');
+  s += row('x_ss — 고정점', '<span id="ckXss">' + J.x_ss.toFixed(6) + '</span>');
+  s += row('tr — 야코비 흔적', '<span id="ckTr">' + (J.tr >= 0 ? '+' : '') + J.tr.toFixed(3) + '</span>', J.unstable ? 'hi' : 'lo');
+  s += row('det — 야코비 행렬식', '<span id="ckDet">' + J.det.toFixed(3) + '</span>');
+  s += row('고유값 실수부', '<span id="ckLamRe">' + (J.lamRe >= 0 ? '+' : '') + J.lamRe.toFixed(3) + '</span>', J.unstable ? 'hi' : 'lo');
+  s += row('주기 T(τ)', '<span id="ckPeriod">' + (CK.T && J.unstable ? CK.T.toFixed(4) : '—') + '</span>', 'hi');
+  s += row('x_max', '<span id="ckXmax">' + (CK.xMax !== null && J.unstable ? CK.xMax.toFixed(4) : '—') + '</span>');
+  s += row('x_min (−q = −7.62×10⁻⁵ 에서 멈춘다)', '<span id="ckXmin">' + (CK.xMin !== null && J.unstable ? fmtSci(CK.xMin) : '—') + '</span>');
+  s += row('진폭', '<span id="ckAmp">' + (CK.amp !== null && J.unstable ? CK.amp.toFixed(4) : '—') + '</span>');
+  s += row('상태', '<span id="ckState">' + (J.unstable ? '진동 — 호프 안' : '안정 — 진동 없음') + '</span>', 'hi');
+  s += row('호프 구간', '0.505183 &lt; f &lt; 2.396568');
+  s += rowStack('참조 — STUDY 29 계산 5 (ds 0.05)',
+    'f → T(τ) · 진폭: 0.6 → 7.764 · 0.968 &nbsp;|&nbsp; 0.8 → 7.501 · 0.960 &nbsp;|&nbsp; <b>1.0 → 7.4424 · 0.952</b> &nbsp;|&nbsp; 1.2 → 7.452 · 0.944 &nbsp;|&nbsp; 1.5 → 7.533 · 0.933 &nbsp;|&nbsp; 1.8 → 7.672 · 0.922 &nbsp;|&nbsp; 2.0 → 7.804 · 0.915 &nbsp;|&nbsp; 2.2 → 7.991 · 0.908<br>x_ss(1.0) 0.012307 · tr +96.288 · det 2.479 · x_ss(0.5) 0.500152 · x_max(1.0) 0.9518 · x_min 7.6×10⁻⁵<br>ds 수렴: 0.1 → 7.4379 · 0.05 → 7.4424 · 0.02 → 7.4452', 'lo');
+  s += rowStack('모형', 'ε dx/dτ = x(1−x) − f z (x−q)/(q+x) · dz/dτ = x − z · ε 9.90×10⁻³ · q 7.62×10⁻⁵<br>x 는 암시적 오일러 + 뉴턴, z 는 외재적 오일러 · τ 걸음 = ε ds = 4.95×10⁻⁴', 'lo');
+  return s;
+}
+
+function refreshReadout() {
+  if (ACT === 'threshold') { const el = $('roThreshold'); if (el) el.innerHTML = roThreshold(); }
+  else if (ACT === 'phase') { const el = $('roPhase'); if (el) el.innerHTML = roPhase(); }
+  else if (ACT === 'spiral') { const el = $('roSpiral'); if (el) el.innerHTML = roSpiral(); }
+  else { const el = $('roClock'); if (el) el.innerHTML = roClock(); }
+}
+function liveUpdate() {
+  if (ACT === 'threshold') {
+    setTxt('thD', TH.d.toFixed(1));
+    setTxt('thKmax', isFinite(TH.kmax) ? TH.kmax.toFixed(5) : '—');
+    setTxt('thLammax', isFinite(TH.lammax) ? TH.lammax.toFixed(6) : '—');
+    setTxt('thLamlin', TH.unstable ? TH.lamlin.toFixed(4) : '—');
+    setTxt('thBand', TH.band ? '[' + TH.band[0].toFixed(4) + ', ' + TH.band[1].toFixed(4) + ']' : '없음 — 안정');
+    setTxt('thN', TH.amp > 1e-4 ? String(TH.nStar) : '—');
+    setTxt('thLam', TH.amp > 1e-4 ? TH.lam.toFixed(2) + ' 칸' : '—');
+    setTxt('thAmp', fmtSci(TH.amp));
+    setTxt('thT', TH.t.toFixed(1));
+  } else if (ACT === 'phase') {
+    const m = PH.m;
+    setTxt('phFk', 'F ' + PH.F.toFixed(4) + ' · k ' + PH.k.toFixed(4));
+    setTxt('phT', fmtInt(PH.t) + ' / ' + fmtInt(PH.T_end));
+    setTxt('phMeanV', m.mean_v.toFixed(4));
+    setTxt('phCov', m.cov15.toFixed(4));
+    setTxt('phH', m.H.toFixed(3));
+    setTxt('phNc', String(m.nc));
+    setTxt('phArea', m.area.toFixed(1));
+    setTxt('phLam', m.lam ? m.lam.toFixed(2) + ' 칸' : '— (경계 모드)');
+    setTxt('phCorr', (m.corr !== null && isFinite(m.corr)) ? m.corr.toFixed(3) : '— (t 20,000 에서)');
+  } else if (ACT === 'spiral') {
+    const pk = spPaceAt(SP.paceT);
+    setTxt('spTime', SP.t.toFixed(1));
+    setTxt('spPer', SP.T ? SP.T.toFixed(4) : '—');
+    setTxt('spOm', SP.omega ? SP.omega.toFixed(4) : '—');
+    setTxt('spLam', SP.lam ? SP.lam.toFixed(3) + ' 칸' : '—');
+    setTxt('spC', SP.c ? SP.c.toFixed(3) : '—');
+    setTxt('spCore', SP.coreFound ? '(' + (SP.coreX * SP.dx).toFixed(1) + ', ' + (SP.coreY * SP.dx).toFixed(1) + ') 단위' : '—');
+    setTxt('spExc', (SP.excited * 100).toFixed(1) + ' %');
+    setTxt('spPaceT', SP.paceT.toFixed(1) + (pk.blocked ? ' · 2:1 차단' : ''));
+    setTxt('spPaceCL', pk.c.toFixed(4) + ' · ' + pk.lam.toFixed(2));
+  } else {
+    const J = ckJ(CK.f);
+    setTxt('ckF', CK.f.toFixed(3));
+    setTxt('ckXss', J.x_ss.toFixed(6));
+    setTxt('ckTr', (J.tr >= 0 ? '+' : '') + J.tr.toFixed(3));
+    setTxt('ckDet', J.det.toFixed(3));
+    setTxt('ckLamRe', (J.lamRe >= 0 ? '+' : '') + J.lamRe.toFixed(3));
+    setTxt('ckPeriod', (CK.T && J.unstable) ? CK.T.toFixed(4) : '—');
+    setTxt('ckXmax', (CK.xMax !== null && J.unstable) ? CK.xMax.toFixed(4) : '—');
+    setTxt('ckXmin', (CK.xMin !== null && J.unstable) ? fmtSci(CK.xMin) : '—');
+    setTxt('ckAmp', (CK.amp !== null && J.unstable) ? CK.amp.toFixed(4) : '—');
+    setTxt('ckState', J.unstable ? '진동 — 호프 안' : '안정 — 진동 없음');
+  }
+}
+function near(a, b, tol) { return Math.abs(a - b) <= (tol || 1e-9); }
+function refresh() {
+  document.querySelectorAll('button[data-act="threshold:preset"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-d'), TH.d, 0.01) ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="threshold:curve"]').forEach(function (b) { b.setAttribute('aria-pressed', TH.showCurve ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="threshold:marks"]').forEach(function (b) { b.setAttribute('aria-pressed', TH.showMarks ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="phase:preset"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === PH.preset ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="phase:measure"]').forEach(function (b) { b.setAttribute('aria-pressed', PH.measureOn ? 'true' : 'false'); });
+  document.querySelectorAll('button[data-act="clock:preset"]').forEach(function (b) { b.setAttribute('aria-pressed', near(+b.getAttribute('data-f'), CK.f, 0.005) ? 'true' : 'false'); });
+  const pb = $('btnThPlay'); if (pb) pb.setAttribute('aria-pressed', TH.playing ? 'true' : 'false');
+  const pb2 = $('btnPhPlay'); if (pb2) pb2.setAttribute('aria-pressed', PH.playing ? 'true' : 'false');
+  const pb3 = $('btnSpPlay'); if (pb3) pb3.setAttribute('aria-pressed', SP.playing ? 'true' : 'false');
+  const pb4 = $('btnCkPlay'); if (pb4) pb4.setAttribute('aria-pressed', CK.playing ? 'true' : 'false');
+  const setSlider = function (id, outId, v, digits) {
+    const sl = $(id), out = $(outId);
+    if (sl && document.activeElement !== sl && Math.abs(+sl.value - v) > 1e-9) sl.value = String(v);
+    if (out) out.textContent = v.toFixed(digits);
+  };
+  setSlider('dSlider', 'dOut', TH.d, 1);
+  setSlider('paceSlider', 'paceOut', SP.paceT, 1);
+  setSlider('fSlider', 'fOut', CK.f, 3);
+  refreshReadout();
+  dirty = true;
+}
+function setAct(m) {
+  if (MODES.indexOf(m) < 0) return;
+  ACT = m; document.body.setAttribute('data-act', m);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  refresh();
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+document.addEventListener('click', function (ev) {
+  const tab = ev.target.closest('.tab'); if (tab) { setAct(tab.getAttribute('data-act')); return; }
+  const btn = ev.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+  const a = btn.getAttribute('data-act');
+  if (a === 'threshold:preset') { TH.playing = true; thRecalc(clamp(+btn.getAttribute('data-d'), 1, 80)); thReset(DATA.threshold.seed_live); TH.presets++; refresh(); }
+  else if (a === 'threshold:curve') { TH.showCurve = !TH.showCurve; TH.curveToggles++; refresh(); }
+  else if (a === 'threshold:marks') { TH.showMarks = !TH.showMarks; TH.markToggles++; refresh(); }
+  else if (a === 'threshold:play') { TH.playing = !TH.playing; TH.playToggles++; refresh(); }
+  else if (a === 'threshold:reset') { thReset(DATA.threshold.seed_live); refresh(); }
+  else if (a === 'phase:preset') { phSetPreset(btn.getAttribute('data-p')); PH.lastNc = PH.m.nc; refresh(); }
+  else if (a === 'phase:seed') { phReseed(); PH.lastNc = PH.m.nc; refresh(); }
+  else if (a === 'phase:step') { phAdvance(PH.stepBtn); refresh(); }
+  else if (a === 'phase:play') { PH.playing = !PH.playing; refresh(); }
+  else if (a === 'phase:measure') { PH.measureOn = !PH.measureOn; if (PH.measureOn) phMeasure(); refresh(); }
+  else if (a === 'spiral:seed') { SP.playing = true; spSeedFront(); spMeasureAll(); refresh(); }
+  else if (a === 'spiral:step') { spAdvance(SP.stepBtn); spMeasureAll(); refresh(); }
+  else if (a === 'spiral:play') { SP.playing = !SP.playing; SP.playToggles++; refresh(); }
+  else if (a === 'spiral:reset') { spResetAll(); SP.playing = true; spMeasureAll(); refresh(); }
+  else if (a === 'clock:preset') { CK.playing = true; ckSetF(+btn.getAttribute('data-f')); CK.presets++; refresh(); }
+  else if (a === 'clock:play') { CK.playing = !CK.playing; CK.playToggles++; refresh(); }
+  else if (a === 'clock:reset') { ckReset(); refresh(); }
+});
+const dSliderEl = $('dSlider');
+if (dSliderEl) dSliderEl.addEventListener('input', function () { thRecalc(+this.value); TH.dChanges++; refresh(); });
+const paceSliderEl = $('paceSlider');
+if (paceSliderEl) paceSliderEl.addEventListener('input', function () { SP.paceT = +this.value; refresh(); });
+const fSliderEl = $('fSlider');
+if (fSliderEl) fSliderEl.addEventListener('input', function () { ckSetF(+this.value); refresh(); });
+
+$('tabs').addEventListener('keydown', function (ev) {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  const i = MODES.indexOf(ACT), n = (i + (ev.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length;
+  setAct(MODES[n]);
+  const t = document.querySelector('.tab[data-act="' + MODES[n] + '"]'); if (t) t.focus();
+  ev.preventDefault();
+});
+$('btnSound').addEventListener('click', function () { AUDIO.toggle(); });
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 120); });
+try { new ResizeObserver(resizeCanvas).observe(document.getElementById('plateWrap')); } catch (e) { }
+
+let lastT = 0, frameCount = 0, fpsN = 0, fpsLast = 0, liveTick = 0;
+function frame(t) {
+  const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+  if (ACT === 'threshold') thAnimate();
+  else if (ACT === 'phase') phAnimate();
+  else if (ACT === 'spiral') spAnimate();
+  else ckAnimate();
+  draw();
+  if ((liveTick++ % 6) === 0) liveUpdate();
+  frameCount++; window.__frames = frameCount;
+  if (t - fpsLast >= 1000) { window.__fps = fpsN / ((t - fpsLast) / 1000); fpsN = 0; fpsLast = t; }
+  fpsN++;
+  requestAnimationFrame(frame);
+}
+function draw() {
+  const g = ctx;
+  if (ACT === 'threshold') drawThreshold(g);
+  else if (ACT === 'phase') drawPhase(g);
+  else if (ACT === 'spiral') drawSpiral(g);
+  else drawClock(g);
+}
+
+/* ═══════════ 크기 · 포인터 ═══════════ */
+function resizeCanvas() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const wrap = document.getElementById('plateWrap');
+  const ww = Math.max(120, wrap.clientWidth), wh = Math.max(120, wrap.clientHeight);
+  const mobile = window.matchMedia('(max-width: 780px)').matches;
+  let cw, chh;
+  if (mobile) {
+    const maxH = Math.min(window.innerHeight * 0.58, ww * 760 / 520);
+    cw = Math.min(ww - 8, maxH * 520 / 760); chh = cw * 760 / 520;
+  } else {
+    chh = wh - 12; cw = chh * 520 / 760;
+    if (cw > ww - 16) { cw = ww - 16; chh = cw * 760 / 520; }
+  }
+  cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
+  const pxw = Math.max(2, Math.round(cw * DPR)), pxh = Math.max(2, Math.round(chh * DPR));
+  if (cv.width !== pxw || cv.height !== pxh) { cv.width = pxw; cv.height = pxh; }
+  KSCALE = pxw / PL_W;
+  dirty = true;
+}
+function evToPlate(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * PL_W, y: (ev.clientY - r.top) / r.height * PL_H };
+}
+function canvasPointer(p, type) {
+  if (ACT === 'phase') {
+    if (p.x >= 40 && p.x <= 480 && p.y >= 56 && p.y <= 352) {
+      const k = 0.045 + (p.x - 40) / 440 * 0.025, F = 0.060 - (p.y - 56) / 296 * 0.040;
+      if (type === 'down' || type === 'move') { phSetCustom(F, k); PH.lastNc = PH.m.nc; return true; }
+    }
+  } else if (ACT === 'spiral') {
+    const inPlate = p.x >= SP.PX && p.x <= SP.PX + SP.PS && p.y >= SP.PY && p.y <= SP.PY + SP.PS;
+    if (!inPlate) return false;
+    const gx = (p.x - SP.PX) / SP.PS * (SP.N - 1), gy = (p.y - SP.PY) / SP.PS * (SP.N - 1);
+    if (type === 'down') { downP = p; lastP = p; strokeDist = 0; return true; }
+    if (type === 'move' && lastP) {
+      const d = Math.hypot(p.x - lastP.x, p.y - lastP.y);
+      if (d >= 0.6) {
+        spEraseLine(lastP.x, lastP.y, p.x, p.y);
+        strokeDist += d; lastP = p;
+        return true;
+      }
+    }
+    if (type === 'up') {
+      if (strokeDist < 3.0) { spIgniteCell(gx, gy); }
+      else { SP.cuts++; spClearProbeHistory(); }
+      lastP = null; downP = null;
+      return true;
+    }
+  } else if (ACT === 'clock') {
+    if (p.y >= 598 && p.y <= 652 && p.x >= 40 && p.x <= 480) {
+      const f = 0.5 + (p.x - 40) / 440 * 1.9;
+      ckSetF(Math.round(clamp(f, 0.5, 2.4) * 100) / 100);
+      return true;
+    }
+  }
+  return false;
+}
+cv.addEventListener('pointerdown', function (ev) {
+  const p = evToPlate(ev);
+  if (canvasPointer(p, 'down')) { refresh(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { } ev.preventDefault(); }
+});
+cv.addEventListener('pointermove', function (ev) {
+  if (!downP) return;
+  const p = evToPlate(ev);
+  if (canvasPointer(p, 'move')) { refresh(); ev.preventDefault(); }
+});
+cv.addEventListener('pointerup', function (ev) {
+  if (!downP) return;
+  const p = evToPlate(ev);
+  canvasPointer(p, 'up'); refresh();
+});
+cv.addEventListener('pointercancel', function () { lastP = null; downP = null; });
+
+/* ═══════════ 시작 ═══════════ */
+(function boot() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const m = q.get('act'); if (m && MODES.indexOf(m) >= 0) ACT = m;
+  } catch (e) { }
+  document.body.setAttribute('data-act', ACT);
+  document.querySelectorAll('.tab').forEach(function (t) { const on = t.getAttribute('data-act') === ACT; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  thInit();
+  phInit(); PH.lastNc = PH.m.nc;
+  spInit();
+  ckInit();
+  resizeCanvas();
+  refresh();
+  requestAnimationFrame(frame);
+  window.__ready = true;
+})();
+/* ═══════════ 검증용 API (window.__G75) ═══════════ */
+function chkData() {
+  const D = DATA, th = D.threshold, ph = D.phase, sp = D.spiral, ck = D.clock;
+  const okD = Math.abs(th.d_c - 8.5676274578) < 1e-9 && Math.abs(th.k_c - 0.5845004589) < 1e-9 && Math.abs(th.lam_c - 10.7496670209) < 1e-9 &&
+    Math.abs(th.L_min - 3.8208828277) < 1e-9 && Math.abs(th.d8_lam_max + 0.027067) < 1e-9 && Math.abs(th.d8_amp - 4.705e-7) < 1e-12 &&
+    th.rows.length === 5 && ph.points.length === 5 && ph.points[0].nc === 108 && ph.points[4].corr === 0.011 &&
+    sp.paced.length === 12 && Math.abs(sp.period - 3.167142) < 1e-6 && Math.abs(sp.wavelength - 10.083539) < 1e-6 && Math.abs(sp.c_inf - 4.397537) < 1e-6 &&
+    Math.abs(ck.hopf[0] - 0.505183268) < 1e-6 && Math.abs(ck.hopf[1] - 2.3965676407) < 1e-6 && ck.cycles.length === 8 && Math.abs(ck.cycles[2].period - 7.4424) < 1e-4;
+  return { ok: okD, rows: th.rows.length, phasePoints: ph.points.length, paced: sp.paced.length, cycles: ck.cycles.length };
+}
+/* ── ACT I · 선형 이론 ── */
+function chkLinear() {
+  const prevD = TH.d;
+  const ref = {
+    10: { kmax: 0.56440, lmax: 0.057191, llin: 11.1325, km: 0.4472, kp: 0.7071 },
+    20: { kmax: 0.48666, lmax: 0.263158, llin: 12.9107, km: 0.271956, kp: 0.822216 },
+    40: { kmax: 0.42054, lmax: 0.411011, llin: 14.9406, km: 0.1836, kp: 0.8610 },
+    80: { kmax: 0.36196, lmax: 0.518987, llin: 17.3589, km: 0.1273, kp: 0.8782 }
+  };
+  const got = {}; let ok = true, maxRel = 0;
+  const rel = function (a, b) { return Math.abs(a - b) / Math.abs(b); };
+  for (let i = 0; i < 5; i++) {
+    const d = [8, 10, 20, 40, 80][i];
+    thRecalc(d);
+    const rec = { kmax: +TH.kmax.toFixed(5), lmax: +TH.lammax.toFixed(6), lamlin: +TH.lamlin.toFixed(4), unstable: TH.unstable, band: TH.band ? [+TH.band[0].toFixed(5), +TH.band[1].toFixed(5)] : null };
+    got[d] = rec;
+    if (d === 8) {
+      if (rec.unstable) ok = false;
+      if (Math.abs(rec.lmax - (-0.027067)) > 0.0006) ok = false;
+      maxRel = Math.max(maxRel, Math.abs(rec.lmax + 0.027067) / 0.027067);
+    } else {
+      const r = ref[d];
+      const e = Math.max(rel(rec.kmax, r.kmax), rel(rec.lmax, r.lmax), rel(rec.lamlin, r.llin), rel(rec.band[0], r.km), rel(rec.band[1], r.kp));
+      maxRel = Math.max(maxRel, e);
+      if (e > 0.005) ok = false;
+    }
+  }
+  const dc = (5.6 + Math.sqrt(31.36 -2.56)) / 1.28;
+  const kc = Math.sqrt((0.8 * dc - 1) / (2 * dc));
+  const Lmin = Math.PI / ref[20].kp;
+  ok = ok && Math.abs(dc - 8.5676274578) < 1e-6 && Math.abs(kc - 0.5845004589) < 1e-6 && Math.abs(Lmin - 3.8208828277) < 1e-4;
+  thRecalc(prevD);
+  return { got: got, dc: +dc.toFixed(6), kc: +kc.toFixed(6), Lmin: +Lmin.toFixed(4), maxRel: +maxRel.toFixed(5), ok: ok };
+}
+/* ── ACT I · 1차원 판 실행 ── */
+function chkThreshold() {
+  const out = {}; let ok = true;
+  for (let i = 0; i < 5; i++) {
+    const d = [8, 10, 20, 40, 80][i];
+    const r = thRunFast(d, 200, DATA.threshold.seed_live);
+    out[d] = { n: r.n, lam: +r.lam.toFixed(2), amp: r.amp, top: +r.top.toFixed(3), peaks: r.peaks };
+  }
+  const ref = { 10: { n: 5, lam: 10, amp: 0.774 }, 20: { n: 4, lam: 12.5, amp: 1.808 }, 40: { n: 4, lam: 12.5, amp: 2.213 }, 80: { n: 2, lam: 25, amp: 3.807 } };
+  for (const d of [10, 20, 40, 80]) {
+    const r = out[d], q = ref[d];
+    if (r.n !== q.n || Math.abs(r.lam - q.lam) > 0.01 || Math.abs(r.amp - q.amp) / q.amp > 0.03) ok = false;
+  }
+  if (!(out[8].amp < 1e-5)) ok = false;
+  // L_min 보다 짧은 판: L = 3 → 아무 모드도 띠에 못 들어간다
+  thSetL(3); const r3 = thRunFast(20, 200, DATA.threshold.seed_live); thSetL(50);
+  const shortPlate = { L: 3, amp: r3.amp, decays: r3.amp < 1e-6 };
+  if (!shortPlate.decays) ok = false;
+  thRecalc(20); thReset(DATA.threshold.seed_live);
+  return { runs: out, shortPlate: shortPlate, ok: ok };
+}
+/* ── ACT II · 96×96 축소 판의 덩어리 수 ── */
+function phDecimatedCount() {
+  const N = PH.N, M = N >> 1, v = PH.v, seen = new Uint8Array(M * M), st = new Int32Array(M * M);
+  let nc = 0, sum = 0;
+  for (let i0 = 0; i0 < M * M; i0++) {
+    const x0 = i0 % M, y0 = (i0 - x0) / M;
+    if (seen[i0] || v[(y0 * 2) * N + x0 * 2] <= 0.15) continue;
+    let sp = 0; st[sp++] = i0; seen[i0] = 1; let size = 0;
+    while (sp > 0) {
+      const i = st[--sp]; size++;
+      const x = i % M, y = (i - x) / M;
+      const xm = x === 0 ? M - 1 : x - 1, xp = x === M - 1 ? 0 : x + 1;
+      const ym = y === 0 ? M - 1 : y - 1, yp = y === M - 1 ? 0 : y + 1;
+      const nb = [y * M + xm, y * M + xp, ym * M + x, yp * M + x];
+      for (let q = 0; q < 4; q++) {
+        const j = nb[q];
+        if (!seen[j] && v[((j - (j % M)) / M * 2) * N + (j % M) * 2] > 0.15) { seen[j] = 1; st[sp++] = j; }
+      }
+    }
+    if (size >= 4) { nc++; sum += size; }
+  }
+  return nc;
+}
+function phFastTo(nm) {
+  phSetPreset(nm);
+  PH.measureOn = false;
+  let guard = 0;
+  while (PH.t < PH.T_end && guard++ < 20005) phStepOnce();
+  return phMeasure();
+}
+function chkPhase() {
+  const ids = ['mitosis', 'coral', 'maze', 'spots', 'chaos'];
+  const out = {}; let ok = true;
+  for (let i = 0; i < ids.length; i++) {
+    const nm = ids[i];
+    const m = phFastTo(nm);
+    const nc96 = phDecimatedCount();
+    out[nm] = { t: PH.t, mean_v: +m.mean_v.toFixed(4), cov15: +m.cov15.toFixed(4), cov30: +m.cov30.toFixed(4), H: +m.H.toFixed(3), nc: m.nc, area: +m.area.toFixed(1), lam: m.lam === null ? null : +m.lam.toFixed(2), corr: m.corr === null ? null : +m.corr.toFixed(3), nc96: nc96 };
+  }
+  const R = {};
+  DATA.phase.points.forEach(function (p) { R[p.name] = p; });
+  const rel = function (a, b) { return Math.abs(a - b) / Math.abs(b); };
+  ['mitosis', 'coral', 'maze', 'spots'].forEach(function (nm) {
+    const o = out[nm], r = R[nm];
+    if (Math.abs(o.cov15 - r.cov15) > 0.02) ok = false;
+    if (Math.abs(o.H - r.H) > 0.08) ok = false;
+    if (rel(o.nc, r.nc) > 0.10) ok = false;
+    if (rel(o.area, r.area) > 0.08) ok = false;
+    if (o.lam === null || Math.abs(o.lam - r.lam) > 0.06 * r.lam) ok = false;
+    if (Math.abs(o.corr - r.corr) > 0.15) ok = false;
+    if (rel(o.nc96, o.nc) > 0.10) ok = false;
+  });
+  if (out.chaos.nc !== 1 || out.chaos.corr === null || Math.abs(out.chaos.corr) > 0.02) ok = false;
+  if (Math.abs(out.chaos.cov15 - R.chaos.cov15) > 0.10) ok = false;
+  if (out.chaos.nc96 !== 1) ok = false;
+  if (out.coral.nc !== 1) ok = false;
+  PH.measureOn = true;
+  phSetPreset('mitosis'); PH.lastNc = PH.m.nc;
+  return { runs: out, ok: ok };
+}
+/* ── ACT III · 나선 (스크립트 절단) ── */
+function chkSpiral() {
+  spResetAll(); spSeedFront();
+  const N = SP.N, c0 = N >> 1;
+  let k = 0, arrived = false;
+  while (k < 6000 && !arrived) {
+    spStepOnce(); k++;
+    if (k % 10 === 0) { for (let x = N - 1; x >= c0; x--) if (SP.u[c0 * N + x] > 0.5) { arrived = true; break; } }
+  }
+  const tArr = SP.t;
+  for (let y = 0; y < c0; y++) SP.u.fill(0, y * N, y * N + N);
+  SP.coreX = c0 + 0.5; SP.coreY = c0 + 0.5; SP.coreFound = false; spClearProbeHistory();
+  let j = 0;
+  while (SP.t - tArr < 30) { spStepOnce(); j++; if (j % 4 === 0) spProbeSample(); }
+  spMeasureAll();
+  const T = SP.T, lam = SP.lam, c = SP.c, omega = SP.omega, excited = SP.excited, coreFound = SP.coreFound, coreX = SP.coreX, coreY = SP.coreY;
+  const okT = T !== null && T >= 3.15 && T <= 3.18;
+  const okL = lam !== null && lam >= 9.9 && lam <= 10.2;
+  const okC = c !== null && c >= 3.08 && c <= 3.22;
+  // 페이싱 표
+  const p4 = spPaceAt(4), p5 = spPaceAt(5), p10 = spPaceAt(10), p14 = spPaceAt(14), p3 = spPaceAt(3);
+  const okPace = Math.abs(p4.c - 3.773585) < 1e-3 && Math.abs(p5.c - 4.13736) < 1e-3 && Math.abs(p14.c - 4.397537) < 1e-3 && p3.blocked === true && Math.abs(p3.c - 4.296148) < 1e-3;
+  const probesT = SP.probeHist.map(function (h) { const cs = h.crosses; return cs.length >= 2 ? +(cs[cs.length - 1] - cs[cs.length - 2]).toFixed(4) : null; });
+  spResetAll(); spSeedFront(); spMeasureAll();
+  return { tArrive: +tArr.toFixed(2), T: T === null ? null : +T.toFixed(4), omega: omega, lam: lam === null ? null : +lam.toFixed(3), c: c === null ? null : +c.toFixed(3), excited: +excited.toFixed(3), coreFound: coreFound, coreUnit: [+(coreX * SP.dx).toFixed(1), +(coreY * SP.dx).toFixed(1)], probes: probesT, pace: { c4: +p4.c.toFixed(4), c5: +p5.c.toFixed(4), c10: +p10.c.toFixed(4), c14: +p14.c.toFixed(4), blocked3: p3.blocked }, okT: okT, okL: okL, okC: okC, okPace: okPace, ok: okT && okL && okC && okPace };
+}
+/* ── ACT IV · 오리건레이터 ── */
+function ckIntegrateFast(f, tauEnd) {
+  const J = ckJ(f), dtT = CK.eps * CK.ds;
+  let x = J.x_ss * 1.05, z = J.x_ss * 0.95, tau = 0;
+  const nsteps = Math.round(tauEnd / dtT);
+  const cross = []; let armed = x < 0.2, prevX = x, prevT = 0, xmax = -1, xmin = 1e9, nLate = 0;
+  for (let i = 0; i < nsteps; i++) {
+    const xn = ckImplicitX(x, z, f, CK.ds);
+    z = z + CK.ds * CK.eps * (xn - z); x = xn; tau += dtT;
+    if (armed && prevX <= 0.5 && x > 0.5) {
+      const tc = prevT + (0.5 - prevX) / (x - prevX) * (tau - prevT);
+      cross.push(tc); if (tc >= 100) nLate++;
+      armed = false;
+    }
+    else if (!armed && x < 0.2) armed = true;
+    if (tau >= 25) { if (x > xmax) xmax = x; if (x < xmin) xmin = x; }
+    prevX = x; prevT = tau;
+  }
+  const d = []; for (let i = Math.max(1, cross.length - 4); i < cross.length; i++) d.push(cross[i] - cross[i - 1]);
+  d.sort(function (a, b) { return a - b; });
+  return { period: d.length ? d[Math.floor(d.length / 2)] : null, xmax: xmax, xmin: xmin, amp: xmax - xmin, nCross: cross.length, nLate: nLate, xEnd: x, zEnd: z };
+}
+function chkClock() {
+  const out = {}; let ok = true;
+  const fs = [1.0, 0.6, 1.5, 2.2];
+  for (let i = 0; i < fs.length; i++) {
+    const f = fs[i], r = ckIntegrateFast(f, 80);
+    out[f] = { period: r.period === null ? null : +r.period.toFixed(4), amp: +r.amp.toFixed(4), xmax: +r.xmax.toFixed(4), xmin: +r.xmin.toFixed(7) };
+  }
+  const ref = { 1.0: 7.4424, 0.6: 7.7642, 1.5: 7.5330, 2.2: 7.9906 };
+  [1.0, 0.6, 1.5, 2.2].forEach(function (f) { if (out[f].period === null || Math.abs(out[f].period - ref[f]) > 0.02) ok = false; });
+  const edges = ckHopfEdges();
+  if (Math.abs(edges[0] - 0.505183268) > 1e-5 || Math.abs(edges[1] - 2.3965676407) > 1e-5) ok = false;
+  const J1 = ckJ(1.0);
+  if (Math.abs(J1.x_ss - 0.012307) > 1e-5 || Math.abs(J1.tr - 96.288) > 0.02 || Math.abs(J1.det - 2.479) > 0.01) ok = false;
+  const J05 = ckJ(0.505183268);
+  if (Math.abs(ckSteady(0.5) - 0.500152) > 1e-5) ok = false;
+  const st24 = !ckJ(2.4).unstable, st05 = !ckJ(0.5).unstable;
+  if (!st24 || !st05) ok = false;
+  // 호프 밖 (f = 2.4): 진동이 꺼진다 (초기 과도 진동이 잦아든 뒤에는 교차가 없다)
+  const r24 = ckIntegrateFast(2.4, 260);
+  const dies = r24.nLate === 0 && Math.abs(r24.xEnd - ckSteady(2.4)) < 1e-3;
+  if (!dies) ok = false;
+  CK.f = 1.0; ckReset(); ckAdvance(CK.stepsPerFrame, true);
+  return { runs: out, edges: [+edges[0].toFixed(6), +edges[1].toFixed(6)], xss1: +J1.x_ss.toFixed(6), tr1: +J1.tr.toFixed(3), det1: +J1.det.toFixed(3), stable24: st24, stable05: st05, outsideDies: dies, f24crossAll: r24.nCross, f24crossLate: r24.nLate, f24xEnd: +r24.xEnd.toFixed(6), ok: ok };
+}
+
+function st75() {
+  const M = PH.m;
+  return {
+    act: ACT, frames: frameCount, fps: window.__fps || 0, ready: window.__ready === true,
+    sound: AUDIO.describe(),
+    canvas: { w: cv.width, h: cv.height, cssW: cv.style.width, cssH: cv.style.height, kscale: KSCALE, dpr: DPR },
+    threshold: { d: TH.d, t: +TH.t.toFixed(2), playing: TH.playing, nStar: TH.nStar, lam: +TH.lam.toFixed(3), amp: TH.amp, kStar: +TH.kStar.toFixed(4), unstable: TH.unstable, kmax: TH.kmax, lammax: TH.lammax, band: TH.band, showCurve: TH.showCurve, showMarks: TH.showMarks, presets: TH.presets, resets: TH.resets, dChanges: TH.dChanges, curveToggles: TH.curveToggles, markToggles: TH.markToggles, playToggles: TH.playToggles, dOut: $('dOut') ? $('dOut').textContent : null },
+    phase: { F: PH.F, k: PH.k, preset: PH.preset, t: PH.t, playing: PH.playing, measureOn: PH.measureOn, m: { mean_v: +M.mean_v.toFixed(4), cov15: +M.cov15.toFixed(4), cov30: +M.cov30.toFixed(4), H: +M.H.toFixed(3), nc: M.nc, area: +M.area.toFixed(1), lam: M.lam === null ? null : +M.lam.toFixed(2), corr: M.corr === null ? null : +M.corr.toFixed(3) }, presets: PH.presets, resets: PH.resets, changes: PH.changes, measureCount: PH.measureCount, seed: PH.seed, tEnd: PH.T_end },
+    spiral: { t: +SP.t.toFixed(2), playing: SP.playing, paceT: SP.paceT, T: SP.T === null ? null : +SP.T.toFixed(4), omega: SP.omega === null ? null : +SP.omega.toFixed(4), lam: SP.lam === null ? null : +SP.lam.toFixed(3), c: SP.c === null ? null : +SP.c.toFixed(3), excited: +SP.excited.toFixed(3), uMax: +SP.uMax.toFixed(3), coreFound: SP.coreFound, coreX: +SP.coreX.toFixed(1), coreY: +SP.coreY.toFixed(1), seeds: SP.seeds, cuts: SP.cuts, ignites: SP.ignites, resets: SP.resets, steps: SP.steps, crossCount: SP.crossCount, playToggles: SP.playToggles, paceOut: $('paceOut') ? $('paceOut').textContent : null },
+    clock: { f: CK.f, tau: +CK.tau.toFixed(3), x: +CK.x.toFixed(6), z: +CK.z.toFixed(6), playing: CK.playing, T: CK.T === null ? null : +CK.T.toFixed(4), xMax: CK.xMax===null?null:+CK.xMax.toFixed(4), xMin: CK.xMin===null?null:CK.xMin, amp: CK.amp === null ? null : +CK.amp.toFixed(4), crosses: CK.crosses.length, crossCount: CK.crossCount, resets: CK.resets, presets: CK.presets, changes: CK.changes, playToggles: CK.playToggles, unstable: ckJ(CK.f).unstable, xss: ckJ(CK.f).x_ss, tr: ckJ(CK.f).tr, det: ckJ(CK.f).det, lamRe: ckJ(CK.f).lamRe, hopf: CK.hopf, bufLen: CK.buf.length, fOut: $('fOut') ? $('fOut').textContent : null },
+    dom: { roThreshold: $('roThreshold') ? $('roThreshold').innerHTML.length : 0, roPhase: $('roPhase') ? $('roPhase').innerHTML.length : 0, roSpiral: $('roSpiral') ? $('roSpiral').innerHTML.length : 0, roClock: $('roClock') ? $('roClock').innerHTML.length : 0 }
+  };
+}
+
+window.__G75 = {
+  setAct: setAct,
+  dbg: { TH: TH, PH: PH, SP: SP, CK: CK },
+  getState: st75,
+  chk: { data: chkData, linear: chkLinear, threshold: chkThreshold, phase: chkPhase, spiral: chkSpiral, clock: chkClock },
+  util: { DATA: DATA, thRecalc: thRecalc, thRunFast: thRunFast, thLambdaAt: thLambdaAt, spPaceAt: spPaceAt, ckJ: ckJ, ckSteady: ckSteady, AUDIO: AUDIO, phStepOnce: phStepOnce, phMeasure: phMeasure, spStepOnce: spStepOnce, ckStepOnce: ckStepOnce },
+  set: {
+    thD: function (v, reset) { thRecalc(clamp(v, 1, 80)); if (reset !== false) thReset(DATA.threshold.seed_live); refresh(); },
+    thPreset: function (d) { thRecalc(clamp(d, 1, 80)); thReset(DATA.threshold.seed_live); TH.presets++; refresh(); },
+    thReset: function () { thReset(DATA.threshold.seed_live); refresh(); },
+    thPlay: function (b) { TH.playing = b !== false; refresh(); },
+    thCurve: function (b) { TH.showCurve = b !== false; refresh(); },
+    thMarks: function (b) { TH.showMarks = b !== false; refresh(); },
+    thFast: function (n) { for (let i = 0; i < n; i++) { thStepOnce(); } thMeasure(); refresh(); },
+    phPreset: function (name) { phSetPreset(name); PH.lastNc = PH.m.nc; refresh(); },
+    phSeed: function () { phReseed(); PH.lastNc = PH.m.nc; refresh(); },
+    phStep: function (n) { phAdvance(n || PH.stepBtn); refresh(); },
+    phPlay: function (b) { PH.playing = b !== false; refresh(); },
+    phMeasure: function (b) { PH.measureOn = b !== false; if (PH.measureOn) phMeasure(); refresh(); },
+    phCustom: function (F, k) { phSetCustom(F, k); PH.lastNc = PH.m.nc; refresh(); },
+    phFastTo: function (nm) { const m = phFastTo(nm); refresh(); return { nc: m.nc, cov15: m.cov15, lam: m.lam }; },
+    spSeed: function () { spSeedFront(); spMeasureAll(); refresh(); },
+    spStep: function (n) { spAdvance(n || SP.stepBtn); spMeasureAll(); refresh(); },
+    spPlay: function (b) { SP.playing = b !== false; refresh(); },
+    spReset: function () { spResetAll(); spMeasureAll(); refresh(); },
+    spPace: function (T) { SP.paceT = clamp(T, 2, 14); refresh(); },
+    spErase: function (px0, py0, px1, py1) { const e = spEraseLine(px0, py0, px1, py1); spMeasureAll(); refresh(); return e; },
+    spIgnite: function (gx, gy) { spIgniteCell(gx, gy); refresh(); },
+    spFast: function (n) { for (let i = 0; i < n; i++) { spStepOnce(); if (i % 4 === 0) spProbeSample(); } spMeasureAll(); refresh(); },
+    ckF: function (f) { ckSetF(f); refresh(); },
+    ckPlay: function (b) { CK.playing = b !== false; refresh(); },
+    ckReset: function () { ckReset(); refresh(); },
+    ckFast: function (n) { ckAdvance(n || 900, true); refresh(); },
+    ckPreset: function (f) { ckSetF(f); CK.presets++; refresh(); }
+  }
+};
+})();
+</script>
+</body>
+</html>
